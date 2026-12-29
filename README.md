@@ -36,3 +36,22 @@ The first Flutter plugin attempt exposed a missing split UserNotifications heade
 ## Integrated debug app assembly
 
 The original Flutter Dart app is compiled by the official Flutter 3.50.4 Linux CLI targeting iOS. The genuine native Runner and plugin are compiled and linked to the official Flutter simulator framework, with a debug App.framework marker and real kernel/assets. The resulting unsigned .app tarball is a Linux-built **experimental simulator bundle**, not an Apple SDK build or an App Store artifact. A build result does not imply that the engine can actually load or a screen can render. The separately tested runtime must prove that. The known zero-length VM snapshot is compared byte-for-byte to Flutter's own host SDK artifact rather than falsely failing on file length.
+
+## Recorded experiment results — 2026-12-29
+
+All runs below used GitHub-hosted Ubuntu 24.04; **no macOS jobs** ran in this repository. These are real, independently checkable Actions results; a passing compilation is not a passing runtime test.
+
+| Probe | Result | Evidence |
+| --- | --- | --- |
+| Original Objective-C Foundation / CoreGraphics executable | 5 checks passed | [run 52539117313](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52539117313) |
+| SwiftUI Xcode-compatible project, UIKit PNG roundtrip, headless launch/text test | 2 tests passed | [run 52539436214](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52539436214) |
+| Flutter 3.50.4 original native plugin | compiled and linked against real Flutter simulator framework | [run 52540847072](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52540847072) |
+| Flutter native Runner | compiled and linked against real Flutter simulator framework | [run 52540847083](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52540847083) |
+| Official Flutter CLI iOS debug Dart bundle | kernel and assets compiled, validated against official SDK snapshots | [run 52541393781](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52541393781) |
+| Integrated unsigned Flutter debug simulator .app | SUCCESS; artifact uploaded | [run 52541393402](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52541393402) |
+| Thin genuine Flutter simulator engine load | FAILURE: missing IOSurface.framework | [run 52541393772](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52541393772) |
+| Integrated app execution in isim | FAILURE: actual packaged Flutter.framework cannot load IOSurface.framework; no Dart frame/channel execution | [run 52542003373](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52542003373) |
+
+Integrated artifact: `LabFlutter.app.tar.gz` (26 MB compressed, artifact retention 3 days). Build SHA `fe81bf76f45df193aaab58244f9b581f887175e2`; artifact ID `18153730692`; tarball SHA-256 `d75e19c0ae71bde297001f64df53ec3b4b54409e1b9247f68190ec3b0c605b03`. The independent runtime job verified this exact hash before launching. The native plugin registration symbol, real Runner, App.framework, official Flutter x86_64 simulator slice and generated Dart kernel/assets were all checked. The experimental bundle reports `iossimulator` and SDK n/a; it is neither Apple-Xcode-built nor proven on Apple's simulator or physical devices. This does **not** establish release AOT, arm64 device IPA, macOS desktop binary, complete CocoaPods/SwiftPM integration or code signing.
+
+The failure is substantive, not an arbitrary queue failure: [isim's published API coverage](https://github.com/kolabs-dev/isim/blob/v0.36.0/docs/COVERAGE.md) lists IOSurface as unimplemented. No fake IOSurface implementation or suppressed test failure was added.
