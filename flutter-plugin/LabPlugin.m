@@ -27,3 +27,7 @@
     }
 }
 @end
+
+void RegisterLabPlugin(NSObject<FlutterPluginRegistry> *registry) {
+    [LabPlugin registerWithRegistrar:[registry registrarForPlugin:@"LabPlugin"]];
+}

@@ -16,8 +16,14 @@ function compile_dart_assets() {
   flutter pub get
   flutter build bundle --debug --target-platform=ios --asset-dir="$destination"
   test -s "$destination/kernel_blob.bin"
-  test -s "$destination/vm_snapshot_data"
+  test -f "$destination/vm_snapshot_data"
   test -s "$destination/isolate_snapshot_data"
+  # Flutter 3.50.4 Linux host intentionally supplies a zero-byte VM snapshot.
+  # Compare to the exact installed SDK instead of imposing a nonempty assertion.
+  local sdkroot="$(dirname "$(dirname "$(command -v flutter)")")"
+  cmp "$destination/vm_snapshot_data" "$sdkroot/bin/cache/artifacts/engine/linux-x64/vm_isolate_snapshot.bin"
+  cmp "$destination/isolate_snapshot_data" "$sdkroot/bin/cache/artifacts/engine/linux-x64/isolate_snapshot.bin"
+  python3 -c 'import sys; assert open(sys.argv[1], "rb").read(4) == bytes.fromhex("90abcdef"), "Not a Dart kernel"' "$destination/kernel_blob.bin"
   cmp assets/lab.txt "$destination/assets/lab.txt"
   ls -lh "$destination"
   echo "FLUTTER_DART_IOS_ASSETS_COMPILED"
