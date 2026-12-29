@@ -18,3 +18,7 @@ The experiment reports runner capacity, compiles a small original Objective-C na
 4. The actual program runs successfully, checks Foundation Unicode-string behavior and CoreGraphics bitmap pixel values, and emits a unique success marker.
 
 Future experiments should test Swift, SwiftPM, third-party native APIs, and a representative Flutter plugin separately. A green result here does not imply those work.
+
+## Second experiment: SwiftUI Xcode-project smoke
+
+Generate an Xcode-compatible project from isim's template and compile original SwiftUI and UIKit image code using Swift 6.2.4. Run an XCTest for a UIKit PNG round-trip and a headless XCUITest-style launch assertion. This also uses only the open-source compatibility SDK and Linux. Results are separate from the Objective-C smoke test.
