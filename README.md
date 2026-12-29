@@ -22,3 +22,7 @@ Future experiments should test Swift, SwiftPM, third-party native APIs, and a re
 ## Second experiment: SwiftUI Xcode-project smoke
 
 Generate an Xcode-compatible project from isim's template and compile original SwiftUI and UIKit image code using Swift 6.2.4. Run an XCTest for a UIKit PNG round-trip and a headless XCUITest-style launch assertion. This also uses only the open-source compatibility SDK and Linux. Results are separate from the Objective-C smoke test.
+
+## Third experiment: Flutter native-plugin compile and link
+
+A small original Objective-C FlutterPlugin implements a method channel and uses UIKit image rendering. Compile and link the plugin against the official Flutter 3.50.4 simulator Flutter.framework (engine revision 9cd60c2018612c4602571f959abc20236181c996) and isim's self-authored SDK. This checks the actual native plugin API and Mach-O linking, but does not execute the Flutter engine, Dart code, CocoaPods, SwiftPM, or a full Flutter app. No Apple SDK or signing materials are downloaded or redistributed.
