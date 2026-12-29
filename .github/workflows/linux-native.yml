@@ -2,6 +2,7 @@ name: Linux iOS-compatible native smoke
 on:
   push:
     branches: [main]
+    paths: ['src/native_smoke.m', 'scripts/native-smoke.sh', '.github/workflows/linux-native.yml']
   workflow_dispatch:
 permissions:
   contents: read

@@ -24,4 +24,8 @@ function adapt_headers() {
   if [ ! -e "$h/UNUserNotificationCenter.h" ]; then
     printf '#import <UserNotifications/UserNotifications.h>\n' > "$h/UNUserNotificationCenter.h"
   fi
+  if [ ! -f "$sdk/usr/include/sys/cdefs.h" ]; then
+    test -f "$sdk/usr/include/_isim_cdefs.h"
+    printf '#include <_isim_cdefs.h>\n' > "$sdk/usr/include/sys/cdefs.h"
+  fi
 }
