@@ -1,0 +1,18 @@
+name: Flutter iOS Dart kernel and asset bundle
+on:
+  push:
+    branches: [main]
+    paths: ['flutter-app/**', 'scripts/flutter-dart*.sh', '.github/workflows/linux-flutter-dart-assets.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dart-assets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Run isolated compatibility probe
+        run: bash scripts/flutter-dart-assets.sh

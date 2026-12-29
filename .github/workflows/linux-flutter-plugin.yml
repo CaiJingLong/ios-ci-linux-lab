@@ -1,15 +1,15 @@
-name: Linux Flutter plugin native compile-link probe
+name: Flutter iOS native plugin compile and link
 on:
   push:
     branches: [main]
-    paths: ['flutter-plugin/**', 'scripts/flutter-plugin.sh', '.github/workflows/linux-flutter-plugin.yml']
+    paths: ['flutter-plugin/**', 'scripts/compat-setup.sh', 'scripts/flutter-plugin.sh', '.github/workflows/linux-flutter-plugin.yml']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   plugin:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -22,5 +22,5 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends clang-22 lld-22 llvm-22 fontconfig adwaita-icon-theme
           echo /usr/lib/llvm-22/bin >> "$GITHUB_PATH"
-      - name: Compile and link original Flutter plugin against real engine headers
+      - name: Run isolated compatibility probe
         run: bash scripts/flutter-plugin.sh

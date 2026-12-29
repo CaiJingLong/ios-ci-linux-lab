@@ -26,3 +26,7 @@ Generate an Xcode-compatible project from isim's template and compile original S
 ## Third experiment: Flutter native-plugin compile and link
 
 A small original Objective-C FlutterPlugin implements a method channel and uses UIKit image rendering. Compile and link the plugin against the official Flutter 3.50.4 simulator Flutter.framework (engine revision 9cd60c2018612c4602571f959abc20236181c996) and isim's self-authored SDK. This checks the actual native plugin API and Mach-O linking, but does not execute the Flutter engine, Dart code, CocoaPods, SwiftPM, or a full Flutter app. No Apple SDK or signing materials are downloaded or redistributed.
+
+## Parallel Flutter probes
+
+Separate workflows independently check the official Flutter Dart iOS debug asset bundle, native Runner compilation/linking, actual Flutter engine dynamic loading, and plugin compilation/linking. The header-layout adapter only forwards a missing split header to an existing isim umbrella header (no fake APIs). Failures are preserved as failures. A successful asset build alone or a linked Mach-O alone is not a running Flutter app. The individual results guide the later integrated .app experiment.
