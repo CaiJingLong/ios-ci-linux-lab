@@ -1,2 +1,20 @@
-# ios-ci-linux-lab
-Isolated experiments for Linux-based iOS-compatible CI and macOS runner alternatives. No Apple SDKs, signing credentials, or production project code.
+# iOS CI Linux Lab
+
+Independent research repository for iOS-compatible CI on GitHub-hosted Linux runners. This is not a production build or release pipeline.
+
+The experiment reports runner capacity, compiles a small original Objective-C native image test as an iOS-simulator-targeted Mach-O using the open-source [isim](https://github.com/kolabs-dev/isim) SDK, and runs it headlessly under isim's own runtime. The checks are intended to catch real compile and behavioral failures without claiming Apple Xcode or Simulator equivalence.
+
+- No Apple proprietary SDK, macOS image, provisioning profile, signing credential, or production project code.
+- No macOS runner, remote Mac, or KVM is used for this experiment.
+- The result is an independent compatibility check, not a substitute for Apple Xcode build, Apple Simulator, physical-device validation, signing or App Store publication.
+- The Linux job runs on push to main and manual dispatch only, without secrets, and with a read-only token.
+- Proof CI is deliberately omitted from this first experiment: actual tests run on every job.
+
+## Success criteria
+
+1. Linux host capability information is recorded.
+2. The version-pinned isim release archive is verified against its recorded SHA-256 digest.
+3. A fresh native Objective-C program compiles to a Mach-O executable targeting the iOS simulator.
+4. The actual program runs successfully, checks Foundation Unicode-string behavior and CoreGraphics bitmap pixel values, and emits a unique success marker.
+
+Future experiments should test Swift, SwiftPM, third-party native APIs, and a representative Flutter plugin separately. A green result here does not imply those work.
