@@ -1,0 +1,51 @@
+name: Compile remaining genuine upstream UI window group
+on:
+  push:
+    branches: [engine-parallel-ui-state]
+    paths: ['.github/workflows/linux-ui-window-group.yml', 'scripts/compile-ui-window-group-provider.py', 'scripts/linux-ui-window-group.sh']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  provider:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Retrieve exact historical GN plan and generated inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          while read -r label id sha; do
+            p="$RUNNER_TEMP/flutter-runtime-$label"
+            mkdir -p "$p"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$p.zip"
+            echo "$sha  $p.zip" | sha256sum -c
+            unzip -q "$p.zip" -d "$p"
+          done <<'INPUTS'
+          inventory 18232956282 6546b180cd5fcd31ed0f2aba335e11a1d95b812de2f5f28711ca5bcf011bf78b
+          baseline 18207972764 a68df66c3484d93b52749047bace7bb0c7ab61748c41b0118ac4f85732df5374
+          prior 18235151525 8bbc0c9bd93a146043c92b8fb41535ff35c0d3141a943c20a58a8c548e390567
+          INPUTS
+      - name: Verify global provider index exact retained target coverage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          p="$RUNNER_TEMP/window-global-index"
+          mkdir -p "$p"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18239566647/zip" > "$p.zip"
+          echo "02ec76e6e4f1758d47000a047a38cfe411bac0af6cb497c7d11ad951d16f7429  $p.zip" | sha256sum -c
+          unzip -q "$p.zip" -d "$p"
+          test -s "$p/symbol-provider-index.sqlite"
+      - name: Compile only missing original window sources selected by global inventory
+        run: bash scripts/linux-ui-window-group.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ui-window-original-source-group-ubuntu-24.04
+          path: lab-output/engine-ui-window-source-group
+          retention-days: 14
