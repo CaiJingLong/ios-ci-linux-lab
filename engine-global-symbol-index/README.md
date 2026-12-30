@@ -3,7 +3,7 @@
 This is a **one-runner, artifact-only diagnostic**. The input manifest fixes
 exact authorized GitHub artifact IDs and ZIP SHA256. Native object symbol
 tables are read directly; LLVM bitcode is parsed by the original pinned
-LLVM and is **never code-generated or linked**. Every unique object byte
+LLVM (`clang -S -emit-llvm -Werror=override-module` for checked IR serialization and `llvm-nm` for symbols), and is **never code-generated or linked**. Every unique object byte
 hash is indexed once, and every archive/file occurrence and target mapping
 is retained separately.
 

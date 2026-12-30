@@ -74,7 +74,7 @@ def bitcode(b):
     # This is analysis only; never codegen and never label bitcode as a native provider.
     with tempfile.TemporaryDirectory(dir=tmp) as d:
         p=pathlib.Path(d)/"object.bc";ll=pathlib.Path(d)/"object.ll";p.write_bytes(b)
-        r=subprocess.run([str(tools/"llvm-dis"),str(p),"-o",str(ll)],capture_output=True,text=True,timeout=90)
+        r=subprocess.run([str(tools/"clang"),"-target","arm64-apple-ios15.0","-Werror=override-module","-S","-emit-llvm","-x","ir",str(p),"-o",str(ll)],capture_output=True,text=True,timeout=90)
         if r.returncode:return ("llvm-bitcode-unreadable",None,None,None,"decode-error",r.stderr[:600],[])
         triple=None
         with ll.open() as f:
