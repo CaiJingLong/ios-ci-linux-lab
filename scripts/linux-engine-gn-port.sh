@@ -85,7 +85,7 @@ for i in $(seq 1 35); do
   if [ "$(cat "$out/gn-$i.exit")" = 0 ]; then
     echo FULL_GN_GRAPH_GENERATED > "$out/status.txt"
     cp out/ios_release/args.gn "$out/actual-args.gn"
-    "$work/gn" desc out/ios_release //flutter/shell/platform/darwin/ios:flutter_framework deps --all > "$out/framework-dependencies.txt"
+    "$work/gn" desc out/ios_release //flutter/shell/platform/darwin/ios:flutter_framework deps --all --script-executable="$(command -v python3)" > "$out/framework-dependencies.txt"
     grep -n -m1 '^build flutter_framework:' out/ios_release/build.ninja | tee "$out/ninja-target.txt"
     # Source dependencies were sparse while discovering the graph; now
     # materialize their actual tracked trees before starting compilation.
@@ -107,6 +107,19 @@ for i in $(seq 1 35); do
     "$clang_dir/bin/clang" --version | tee -a "$out/versions.txt"
     probe gn-exact-clang "$work/gn" gen out/ios_release --script-executable="$(command -v python3)" --check --args="$args linux_ios_clang_dir=\"$clang_dir/bin\""
     test "$(cat "$out/gn-exact-clang.exit")" = 0
+    # Resolve genuine source files referenced by Ninja but not by GN imports.
+    # Both phases are bounded. Retain any unresolvable CIPD/generated-input
+    # blocker, but still execute Ninja once rather than claiming it ran.
+    for j in $(seq 1 25); do
+      rc=0
+      ninja -C out/ios_release -n flutter_framework > "$out/ninja-dry-$j.log" 2>&1 || rc=$?
+      echo "NINJA_DRY_RUN $j exit=$rc"
+      tail -8 "$out/ninja-dry-$j.log"
+      if [ "$rc" = 0 ]; then break; fi
+      if ! python3 "$root/scripts/gn-port-fetch-deps.py" "$src" "$out/ninja-dry-$j.log" "$checkout/DEPS" | tee "$out/ninja-fetch-$j.log"; then
+        break
+      fi
+    done
     probe ninja timeout 25m ninja -k 20 -C out/ios_release flutter_framework
     test "$(cat "$out/ninja.exit")" = 0
     test -s out/ios_release/Flutter.framework/Flutter

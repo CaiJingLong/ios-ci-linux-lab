@@ -30,10 +30,17 @@ for k,v in zip(assign["deps"].keys,assign["deps"].values):
     except (ValueError,KeyError,StopIteration,TypeError): continue
 log=log_path.read_text()
 missing=re.findall(r"Unable to load:\s*\n\s*([^\n]+)",log)
+ninja_mode=not missing
 if not missing:
-    print("No missing GN input repo to resolve.")
-    sys.exit(2)
-p=pathlib.Path(missing[0].strip())
+    # Ninja dry-run fails before compilation when a tracked source file was
+    # not part of the initial GN dependency graph discovery.
+    ninja=re.search(r"ninja: error: '([^']+)', needed by .*missing and no known rule",log)
+    if not ninja:
+        print("No missing GN or Ninja source input repo to resolve.")
+        sys.exit(2)
+    p=(root/"out/ios_release"/ninja.group(1)).resolve()
+else:
+    p=pathlib.Path(missing[0].strip())
 try: rel=str(p.relative_to(root))
 except ValueError: sys.exit(2)
 matches=[k for k in repos if rel.startswith(k+"/")]
@@ -52,7 +59,10 @@ if (dest/".git").exists():
     tracked=subprocess.run(["git","-C",str(dest),"cat-file","-e",f"HEAD:{subpath}"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     if tracked.returncode==0 and "/" in subpath:
         subtree=subpath.rsplit("/",1)[0]
-        subprocess.run(["git","-C",str(dest),"sparse-checkout","add",subtree],check=True,timeout=180)
+        if ninja_mode:
+            subprocess.run(["git","-C",str(dest),"sparse-checkout","disable"],check=True,timeout=180)
+        else:
+            subprocess.run(["git","-C",str(dest),"sparse-checkout","add",subtree],check=True,timeout=180)
         if (dest/subpath).exists():
             print("FETCHED_TRACKED_SPARSE_PATH",path,subpath,flush=True)
             sys.exit(0)
@@ -72,5 +82,7 @@ if "/" in rel[len(path)+1:]: subdirs.add(part)
 git("sparse-checkout","init","--cone")
 git("sparse-checkout","set",*sorted(subdirs))
 git("checkout","--detach","FETCH_HEAD")
+if ninja_mode:
+    git("sparse-checkout","disable")
 assert subprocess.check_output(["git","-C",str(dest),"rev-parse","HEAD"],text=True).strip()==rev
 print("FETCHED_PINNED_DEP",path,rev,flush=True)
