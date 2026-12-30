@@ -114,6 +114,12 @@ for i in $(seq 1 35); do
     # pinned sources but does not depend on building Swift/Metal framework code.
     build_target=flutter_framework
     if [ "$focus" = dart-aot ]; then
+      dart_dir="$src/flutter/third_party/dart"
+      test "$(git -C "$dart_dir" rev-parse HEAD)" = "$dart"
+      dart_patch="$root/patches/dart-runtime-ios-port.patch"
+      git -C "$dart_dir" apply --check "$dart_patch"
+      git -C "$dart_dir" apply "$dart_patch"
+      cp "$dart_patch" "$out/dart-runtime-ios-port.patch"
       dart_label=//flutter/third_party/dart/runtime:libdart_aotruntime
       "$work/gn" desc out/ios_release "$dart_label" --script-executable="$(command -v python3)" > "$out/dart-aot-gn-description.txt"
       "$work/gn" desc out/ios_release "$dart_label" deps --all --script-executable="$(command -v python3)" > "$out/dart-aot-dependencies.txt"
@@ -153,10 +159,33 @@ for i in $(seq 1 35); do
             verified=$((verified+1))
           fi
           rm -f "$out/dart-aot-native-objects/$name.ll"
+        elif python3 - "$object" <<'PY'
+import struct, sys
+b = open(sys.argv[1], 'rb').read()
+if len(b) < 32 or struct.unpack_from('<II', b) != (0xfeedfacf, 0x0100000c) or struct.unpack_from('<I', b, 12)[0] != 1:
+    sys.exit(1)
+offset = 32
+platforms = set()
+for _ in range(struct.unpack_from('<I', b, 16)[0]):
+    if offset + 8 > len(b):
+        sys.exit(1)
+    cmd, size = struct.unpack_from('<II', b, offset)
+    if size < 8 or offset + size > len(b):
+        sys.exit(1)
+    if cmd == 0x32 and size >= 24:
+        platforms.add(struct.unpack_from('<I', b, offset + 8)[0])
+    offset += size
+sys.exit(0 if platforms == {2} else 1)
+PY
+        then
+          name="$(basename "$object")"
+          cp "$object" "$out/dart-aot-native-objects/$verified-$name"
+          echo "VERIFIED_ARM64_IOS_MACH_O $object"
+          verified=$((verified+1))
         fi
         if [ "$verified" -ge 10 ]; then break; fi
       done < "$out/dart-aot-object-paths.txt"
-      echo "DART_AOT_VERIFIED_IOS_LTO_SAMPLE $verified"
+      echo "DART_AOT_VERIFIED_IOS_OBJECT_SAMPLE $verified"
       test "$(cat "$out/dart-aot-ninja.exit")" = 0
       test "$verified" -gt 0
       echo DART_AOT_UPSTREAM_TARGET_BUILD_VERIFIED_NO_RUNTIME_TEST > "$out/status.txt"
