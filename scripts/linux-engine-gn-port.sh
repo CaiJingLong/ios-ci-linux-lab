@@ -177,9 +177,7 @@ for i in $(seq 1 35); do
       probe metal-gn-sources "$work/gn" desc out/ios_release //flutter/impeller/renderer/backend/metal:metal sources --script-executable="$(command -v python3)"
       test "$(cat "$out/metal-gn-sources.exit")" = 0
       ninja -C out/ios_release -t targets all | awk -F ': ' '$1 ~ /^obj\/flutter\/impeller\/renderer\/backend\/metal\/[^:]+\.o$/ {print $1}' | sort -u > "$out/metal-device-targets.txt"
-      cp "$out/metal-device-targets.txt" "$out/metal-all-device-targets.txt"
-      grep -E '/metal\.(blit_pass_mtl)\.o$' "$out/metal-all-device-targets.txt" > "$out/metal-device-targets.txt"
-      test "$(wc -l < "$out/metal-device-targets.txt")" -eq 1
+      test "$(wc -l < "$out/metal-device-targets.txt")" -eq 24
       mapfile -t metal_targets < "$out/metal-device-targets.txt"
       echo "METAL_UPSTREAM_NATIVE_TARGETS ${#metal_targets[@]}"
       test "${#metal_targets[@]}" -gt 0
@@ -302,7 +300,10 @@ PY
       probe metal-object-check python3 "$root/scripts/verify-metal-target-objects.py" "$src/out/ios_release" "$clang_dir/bin/clang" "$out" "${#metal_targets[@]}"
       test "$(cat "$metal_exit")" = 0
       test "$(cat "$out/metal-object-check.exit")" = 0
-      echo METAL_FINAL_BLIT_OBJECT_VERIFIED_NO_SHADER_LINK_NO_RUNTIME > "$out/status.txt"
+      sha256sum "$clang_dir/bin/clang" "$clang_dir/bin/clang++" > "$out/clang-binary-digests.txt"
+      probe metal-stage-package python3 "$root/scripts/package-metal-device-stage.py" "$src/out/ios_release" "$clang_dir/bin/clang" "$out"
+      test "$(cat "$out/metal-stage-package.exit")" = 0
+      echo METAL_COMPLETE_24_OBJECT_STAGE_VERIFIED_NO_SHADER_LINK_NO_RUNTIME > "$out/status.txt"
       exit 0
     fi
     # Each individual target below comes from upstream's real GN graph.

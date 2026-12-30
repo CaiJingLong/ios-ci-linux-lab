@@ -1,4 +1,4 @@
-name: Impeller Metal final blit iPhoneOS native objects on Linux
+name: Impeller Metal complete 24-object iPhoneOS native objects on Linux
 on:
   push:
     branches: [engine-metal-native-stage]
@@ -26,6 +26,6 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: impeller-metal-final-blit-${{ matrix.runner }}
+          name: impeller-metal-complete-24-${{ matrix.runner }}
           path: lab-output/engine-gn-port
           retention-days: 14
