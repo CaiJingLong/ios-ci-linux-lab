@@ -1,0 +1,37 @@
+name: Batch query two independent runtime strict failure sets
+on:
+  push:
+    branches: [engine-parallel-global-index]
+    paths: ['.github/workflows/linux-global-index-runtime-query.yml','scripts/query-runtime-index-failures.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  query:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Exact artifact-only batch query, no compilation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/query-input" lab-output/runtime-index-query
+          while read -r name id sha; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/query-input/$name.zip"
+            echo "$sha  $RUNNER_TEMP/query-input/$name.zip" | sha256sum -c
+          done <<'INPUTS'
+          index 18239566647 02ec76e6e4f1758d47000a047a38cfe411bac0af6cb497c7d11ad951d16f7429
+          fml-closure244 18239310552 d5d78e3a94d6ca055a442a1d0262733e834c96b1688b92951ff2e310bf8fa51a
+          unwind-independent252 18238031910 42a1b4328cf6fcdfda478ba4f1aa2680ee8af9aed0ab48706a14d4c31cd13573
+          system 18238450763 4d4a379fffdf30b9e439b245c8eaaec590cdb077bdd9445a2cded565bed445e3
+          INPUTS
+          python3 -u scripts/query-runtime-index-failures.py "$RUNNER_TEMP/query-input" lab-output/runtime-index-query
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: runtime-index-query
+          path: lab-output/runtime-index-query
+          retention-days: 30
