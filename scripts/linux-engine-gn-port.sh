@@ -128,6 +128,27 @@ for i in $(seq 1 35); do
     # Each individual target below comes from upstream's real GN graph.
     # Run the native subset even if the full graph has a missing input.
     probe native-subset python3 "$root/scripts/verify-native-gn-subset.py" "$src/out/ios_release" "$clang_dir/bin/clang" "$out/native-subset"
+    # Recheck the exact previously failing target objects in the real graph.
+    header_targets=(
+      obj/flutter/fml/platform/darwin/fml.paths_darwin.o
+      obj/third_party/abseil-cpp/absl/base/internal/malloc_internal.low_level_alloc.o
+      obj/flutter/third_party/icu/source/common/icuuc.putil.o
+      obj/flutter/third_party/freetype2/src/base/libfreetype2.ftbase.o
+      obj/flutter/third_party/freetype2/src/base/libfreetype2.ftglyph.o
+      obj/flutter/third_party/freetype2/src/base/libfreetype2.ftbbox.o
+    )
+    probe header-fixes ninja -k 0 -C out/ios_release "${header_targets[@]}"
+    if [ "$(cat "$out/header-fixes.exit")" = 0 ]; then
+      mkdir -p "$out/header-fixes"
+      for object in "${header_targets[@]}"; do
+        name="$(basename "$object")"
+        "$clang_dir/bin/clang" -target arm64-apple-ios15.0 -Werror=override-module -S -emit-llvm -x ir "out/ios_release/$object" -o "$out/header-fixes/$name.ll"
+        grep -F 'target triple = "arm64-apple-ios15.0.0"' "$out/header-fixes/$name.ll"
+        rm "$out/header-fixes/$name.ll"
+        cp "out/ios_release/$object" "$out/header-fixes/$name"
+      done
+      echo "HEADER_FIXES_NATIVE_LTO_OBJECTS 6 / 6"
+    fi
     probe ninja timeout 25m ninja -k 20 -C out/ios_release flutter_framework
     test "$(cat "$out/ninja.exit")" = 0
     test -s out/ios_release/Flutter.framework/Flutter

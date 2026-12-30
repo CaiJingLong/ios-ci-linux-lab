@@ -2,7 +2,7 @@ name: Flutter Engine upstream GN Linux host port
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/linux-flutter-engine-gn-port.yml', 'scripts/linux-engine-gn-port.sh', 'scripts/gn-port-fetch-deps.py', 'patches/flutter-engine-linux-host-gn.patch']
+    paths: ['.github/workflows/linux-flutter-engine-gn-port.yml', 'scripts/linux-engine-gn-port.sh', 'scripts/gn-port-fetch-deps.py', 'scripts/adapt-engine-device-headers.py', 'scripts/verify-native-gn-subset.py', 'patches/flutter-engine-linux-host-gn.patch']
   workflow_dispatch:
 permissions:
   contents: read

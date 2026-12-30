@@ -33,4 +33,49 @@ add('sys/stat.h','int mkdirat(int, const char *, mode_t);')
 add('unistd.h','int faccessat(int, const char *, int, int);')
 # The compatibility SDK already supplies Darwin's PATH_MAX in sys/param.h.
 update('unistd.h',lambda s:s.replace('#include <sys/types.h>','#include <sys/types.h>\n#include <sys/param.h>',1))
+
+# These declarations are derived from published public Darwin ABIs, not an
+# SDK or implementations. Keep the provenance and ARM64-only condition.
+# https://github.com/apple-oss-distributions/libplatform/blob/main/include/setjmp.h
+if not (usr/'setjmp.h').exists():
+    update('setjmp.h',lambda s:'''#pragma once
+#include <sys/cdefs.h>
+#if !defined(__arm64__)
+#error This narrow jump-buffer declaration is only for the ARM64 device probe.
+#endif
+typedef int jmp_buf[48];
+typedef int sigjmp_buf[49];
+__BEGIN_DECLS
+int setjmp(jmp_buf) __attribute__((returns_twice));
+void longjmp(jmp_buf,int) __attribute__((noreturn));
+int _setjmp(jmp_buf) __attribute__((returns_twice));
+void _longjmp(jmp_buf,int) __attribute__((noreturn));
+int sigsetjmp(sigjmp_buf,int) __attribute__((returns_twice));
+void siglongjmp(sigjmp_buf,int) __attribute__((noreturn));
+__END_DECLS
+''')
+# https://github.com/apple-oss-distributions/Libc/blob/main/include/_langinfo.h
+# https://github.com/apple-oss-distributions/Libc/blob/main/include/_types.h
+if not (usr/'langinfo.h').exists():
+    update('langinfo.h',lambda s:'''#pragma once
+#include <sys/cdefs.h>
+typedef int nl_item;
+#define CODESET 0
+#define RADIXCHAR 50
+#define THOUSEP 51
+__BEGIN_DECLS
+char *nl_langinfo(nl_item);
+__END_DECLS
+''')
+# https://github.com/apple-oss-distributions/libpthread/blob/main/include/pthread/pthread.h
+update('pthread.h',lambda s:s.replace('#include <stdint.h>','#include <stdint.h>\n#include <signal.h>',1))
+add('pthread.h','int pthread_sigmask(int, const sigset_t *, sigset_t *);')
+# https://developer.apple.com/documentation/foundation/nsurl/filesystemrepresentation
+url_header='../../System/Library/Frameworks/Foundation.framework/Headers/NSURL.h'
+def url(s):
+    marker='@property (readonly, getter=isFileURL) BOOL fileURL;'
+    assert s.count(marker)==1
+    return s.replace(marker,marker+'\n@property (readonly) const char *fileSystemRepresentation;')
+update(url_header,url)
+
 out.write_text(''.join(changes))
