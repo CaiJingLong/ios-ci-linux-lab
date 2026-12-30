@@ -153,28 +153,67 @@ PY
     test "$(git -C "$src/flutter/third_party/googletest" rev-parse HEAD)" = e9907112b47255d50b4d343e7e2160bce8dc85d1
     test -f "$src/flutter/third_party/googletest/googletest/include/gtest/gtest_prod.h"
     sha256sum "$src/flutter/third_party/googletest/googletest/include/gtest/gtest_prod.h" > "$out/gtest-prod-sha.txt"
-    # Only actual device generated flatbuffers schema actions. Their real
-    # prerequisites are the pinned Linux-host flatc; no device shader jobs.
-    ninja -C out/ios_release -t targets all | awk -F ': ' '$1 ~ /^gen\/flutter\/impeller\/runtime_stage\/runtime_stage(_types)?_flatbuffers\.h$/ {print $1}' | sort -u > "$out/runtime-schema-targets.txt"
-    cat "$out/runtime-schema-targets.txt"
-    test "$(wc -l < "$out/runtime-schema-targets.txt")" -eq 2
-    mapfile -t schemata < "$out/runtime-schema-targets.txt"
-    ninja -C out/ios_release -t commands "${schemata[@]}" > "$out/runtime-schema-ninja-commands.txt"
-    python3 "$root/scripts/gn-port-fetch-deps.py" "$src" "$out/runtime-schema-ninja-commands.txt" "$checkout/DEPS" --scan-include-dirs | tee "$out/schema-header-deps.txt"
-    ninja -C out/ios_release -n "${schemata[@]}" | tee "$out/runtime-schema-dry-run.txt"
-    # The actual build must not compile any previously completed iPhoneOS
-    # objects. Only host flatc and schema generation are requested.
-    if grep -E '(^|[[:space:]])obj/flutter/.*\.o([[:space:]]|$)' "$out/runtime-schema-dry-run.txt"; then
-      echo "Unexpected device source compile in schema generation"; exit 1
-    fi
-    timeout --kill-after=15s 8m ninja -C out/ios_release -j 4 "${schemata[@]}" | tee "$out/runtime-schema-generation.log"
-    mkdir -p "$out/generated-schema-headers"
-    for t in "${schemata[@]}"; do
-      test -s "out/ios_release/$t"
-      cp "out/ios_release/$t" "$out/generated-schema-headers/"
+    # Reuse real previous GN host flatc-generated outputs; never rerun the
+    # successfully archived host generator or existing device objects.
+    mkdir -p "$out/generated-schema-headers" out/ios_release/gen/flutter/impeller/runtime_stage
+    python3 - "$RUNNER_TEMP/flutter-runtime-prior" "$out" "out/ios_release" <<'PY'
+import hashlib,pathlib,shutil,sys
+prior,out,build=map(pathlib.Path,sys.argv[1:])
+lines=(prior/"runtime-schema-generated-shas.txt").read_text().splitlines()
+hashes={pathlib.Path(x.split(None,1)[1]).name:x.split()[0] for x in lines}
+assert len(hashes)==2 and set(hashes)=={"runtime_stage_types_flatbuffers.h","runtime_stage_flatbuffers.h"}
+for name,sha in hashes.items():
+    p=prior/"generated-schema-headers"/name
+    assert hashlib.sha256(p.read_bytes()).hexdigest()==sha
+    shutil.copyfile(p,build/"gen/flutter/impeller/runtime_stage"/name)
+    shutil.copyfile(p,out/"generated-schema-headers"/name)
+sourcehashes={pathlib.Path(x.split(None,1)[1]).name:x.split()[0] for x in (prior/"runtime-schema-input-shas.txt").read_text().splitlines()}
+assert len(sourcehashes)==2
+for name,sha in sourcehashes.items():
+    p=build.parent.parent/"flutter/impeller/runtime_stage"/name
+    assert hashlib.sha256(p.read_bytes()).hexdigest()==sha
+print("REUSED_GENUINE_GN_SCHEMA_HEADERS",hashes)
+PY
+    cp "$RUNNER_TEMP/flutter-runtime-prior/runtime-schema-generated-shas.txt" "$out/runtime-schema-generated-shas.txt"
+    cp "$RUNNER_TEMP/flutter-runtime-prior/runtime-schema-input-shas.txt" "$out/runtime-schema-input-shas.txt"
+    # Genuine Apple Public Source License repository, not an SDK download.
+    # Use upstream's own Python/DSL generator to create missing public
+    # availability headers. No availability or target-identity macro override.
+    avail="$work/availability-oss"
+    git init -q "$avail"
+    git -C "$avail" remote add origin https://github.com/apple-oss-distributions/AvailabilityVersions.git
+    timeout --kill-after=15s 3m git -C "$avail" fetch --depth 1 origin 149b1777f3e8c2133042d8e188f72e3adf6a7110
+    git -C "$avail" checkout --detach FETCH_HEAD
+    test "$(git -C "$avail" rev-parse HEAD)" = 149b1777f3e8c2133042d8e188f72e3adf6a7110
+    mkdir -p "$out/public-availability-generated"
+    python3 "$avail/availability" --preprocess "$avail/availability" "$work/availability-generated"
+    for name in AvailabilityVersions.h AvailabilityMacros.h; do
+      python3 "$work/availability-generated" --preprocess "$avail/templates/$name" "$out/public-availability-generated/$name"
+      test -s "$out/public-availability-generated/$name"
+      if ! test -e "$sdk/usr/include/$name"; then
+        cp "$out/public-availability-generated/$name" "$sdk/usr/include/$name"
+      fi
     done
-    sha256sum "$out/generated-schema-headers/"* > "$out/runtime-schema-generated-shas.txt"
-    sha256sum "$src/flutter/impeller/runtime_stage/"*.fbs > "$out/runtime-schema-input-shas.txt"
+    sha256sum "$out/public-availability-generated/"* "$sdk/usr/include/AvailabilityVersions.h" "$sdk/usr/include/AvailabilityMacros.h" > "$out/availability-header-shas.txt"
+    # If the next directly included public header is absent, source the
+    # real platform bit-order inline headers from the same pinned APSL XNU
+    # release already used in earlier compatibility work; no replacement code.
+    if ! test -f "$sdk/usr/include/libkern/OSByteOrder.h"; then
+      while read -r source dest blob; do
+        if test -e "$sdk/usr/include/$dest"; then continue; fi
+        mkdir -p "$(dirname "$sdk/usr/include/$dest")"
+        curl -fLsS --retry 2 --max-time 120 "https://raw.githubusercontent.com/apple-oss-distributions/xnu/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/$source" -o "$sdk/usr/include/$dest"
+        test "$(git hash-object "$sdk/usr/include/$dest")" = "$blob"
+        sha256sum "$sdk/usr/include/$dest" >> "$out/public-xnu-byteorder-shas.txt"
+      done <<'HEADERS'
+libkern/libkern/OSByteOrder.h libkern/OSByteOrder.h 63d67d449677ef1eb72874ae9400383fbcd7efb8
+libkern/libkern/_OSByteOrder.h libkern/_OSByteOrder.h 06232695d4c881e43bf1e15ead7da3ae7fe74a00
+libkern/libkern/arm/OSByteOrder.h libkern/arm/OSByteOrder.h 4a6516a0d51b1d798ea1ae1216932c21e52dee6e
+libkern/libkern/arm/_OSByteOrder.h libkern/arm/_OSByteOrder.h ad76091822d358124cb5eaffaec30d2826e6ddb5
+bsd/sys/_types/_os_inline.h sys/_types/_os_inline.h fd68cff47a57f2cfef94db5e7b4653c01b1f5e6e
+osfmk/arm/arch.h arm/arch.h bfa00910f9c051fe0a0d5665a09f4ec0129b2ad1
+HEADERS
+    fi
     python3 "$root/scripts/package-flutter-runtime-device-stage.py" "$src/out/ios_release" "$clang_dir/bin" "$out" "$RUNNER_TEMP/flutter-runtime-inventory" "$RUNNER_TEMP/flutter-runtime-baseline" "$RUNNER_TEMP/flutter-runtime-prior"
     echo FLUTTER_RUNTIME_UPSTREAM_DEVICE_19_NATIVE_OBJECTS_VERIFIED_NO_IOS_RUNTIME > "$out/status.txt"
     exit 0

@@ -118,9 +118,9 @@ def cc1_driver_proof(args,reference,t):
     print("CC1_EXACT_EQUAL_SHADOWED_TARGET",group,t,flush=True)
 
 old_manifest=json.loads((prior/"flutter-runtime-device-stage-manifest.json").read_text())
-assert old_manifest["verified"]==10 and old_manifest["expected"]==19 and old_manifest["compiler_sha256"]==digest(clang)
+assert old_manifest["verified"]==18 and old_manifest["expected"]==19 and old_manifest["compiler_sha256"]==digest(clang)
 old_rows={r["target"]:r for r in old_manifest["objects"] if "native_sha256" in r}
-assert len(old_rows)==10 and set(old_rows)<=set(targets)
+assert len(old_rows)==18 and set(old_rows)<=set(targets)
 def compile_one(target):
     dest=(build/target).resolve()
     assert dest.is_relative_to(build/"obj/flutter/runtime")
@@ -184,10 +184,10 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
 good=[r for r in compiled if "native_sha256" in r]
 for r in compiled:
     print("FLUTTER_RUNTIME_DEVICE_NATIVE",r["target"],"VERIFIED" if r in good else str(r),flush=True)
-result={"engine_source_commit":"95122026668d749d712dbdb069255e7385e5029f","flutter-runtime_source_commit":(out/"flutter-runtime-source-revision.txt").read_text().strip(),"dart_source_commit":(out/"dart-source-revision.txt").read_text().strip(),"compiler_sha256":digest(clang),"llvm_ar_sha256":digest(ar),"coverage_audit_id":18232956282,"objects":compiled,"verified":len(good),"reused":sum(bool(r.get("reused_verified_prior")) for r in good),"expected":19,"profile":"historical full plan and current actual cc1 exact flags verified; narrow open-source header compatibility; no SDK/system link/runtime test","header_provenance":{p.name:digest(p) for p in out.glob("*.patch")} }
+result={"engine_source_commit":"95122026668d749d712dbdb069255e7385e5029f","flutter-runtime_source_commit":(out/"flutter-runtime-source-revision.txt").read_text().strip(),"dart_source_commit":(out/"dart-source-revision.txt").read_text().strip(),"compiler_sha256":digest(clang),"llvm_ar_sha256":digest(ar),"coverage_audit_id":18232956282,"objects":compiled,"verified":len(good),"reused":sum(bool(r.get("reused_verified_prior")) for r in good),"expected":19,"profile":"historical full plan and current actual cc1 exact flags verified; 18 prior native objects plus one public generated availability-header compile; no SDK/system link/runtime test","header_provenance":{p.name:digest(p) for p in out.glob("*.patch")} }
 manifest=out/"flutter-runtime-device-stage-manifest.json";manifest.write_text(json.dumps(result,indent=2)+"\n")
 print("FLUTTER_RUNTIME_VERIFIED_NATIVE_OBJECTS",len(good),"/",len(targets),flush=True)
-assert len(good)==19 and sum(bool(r.get("reused_verified_prior")) for r in good)==10,"Incomplete actual source compilation; diagnostics preserved"
+assert len(good)==19 and sum(bool(r.get("reused_verified_prior")) for r in good)==18,"Incomplete actual source compilation; diagnostics preserved"
 archive=out/"libFlutterRuntimeDeviceStage.a"
 files=[out/"flutter-runtime-native"/r["target"] for r in good]
 subprocess.run([str(ar),"rcsD",str(archive),*map(str,files)],check=True)

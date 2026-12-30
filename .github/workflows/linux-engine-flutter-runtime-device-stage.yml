@@ -13,11 +13,11 @@ jobs:
       matrix:
         include:
           - runner: ubuntu-24.04
-            prior_id: 18235510571
-            prior_sha: c6cef52940d3ca2f3d3c62de6ab7f2ebdbb27906999fe30fb0ba8c3b97b664f8
+            prior_id: 18235151525
+            prior_sha: 8bbc0c9bd93a146043c92b8fb41535ff35c0d3141a943c20a58a8c548e390567
           - runner: ubuntu-24.04-arm
-            prior_id: 18233579392
-            prior_sha: 7cdb0c9e52fc516526778eb13bff4ab8c24a85343adc33e3f078701f96e13514
+            prior_id: 18234544487
+            prior_sha: 7506c3b48e7d78ac5a3b85a31703d4d7ed42733005f1173ffafb9a992411105c
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     steps:
@@ -40,7 +40,7 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18207972764/zip" > "$RUNNER_TEMP/flutter-runtime-baseline.zip"
           echo "a68df66c3484d93b52749047bace7bb0c7ab61748c41b0118ac4f85732df5374  $RUNNER_TEMP/flutter-runtime-baseline.zip" | sha256sum -c
           unzip -q "$RUNNER_TEMP/flutter-runtime-baseline.zip" -d "$RUNNER_TEMP/flutter-runtime-baseline"
-      - name: Verify exact first-pass 10 native objects
+      - name: Verify exact second-pass 18 native objects
         env:
           GH_TOKEN: ${{ github.token }}
           PRIOR_ID: ${{ matrix.prior_id }}
