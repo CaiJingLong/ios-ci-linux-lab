@@ -1,0 +1,26 @@
+[
+  {
+    "id": 18244873080,
+    "name": "runtime-io-spring3",
+    "sha": "0613359fd41cf09f683438b8240d9f833c95d0ee0807409875febd0a3100381d",
+    "expected_new": 3,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18245379015,
+    "name": "abseil28",
+    "sha": "82cb95b8f9ead652eeb36e466f7c0cf68afff1dd72751242c4f27268fbba5590",
+    "expected_new": 28,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18244868172,
+    "name": "shell-common17",
+    "sha": "5a9fd07a8293640af4f0311be8a8f49d781fb90759b2d19c515804e4aed4bc2e",
+    "expected_new": 17,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  }
+]
