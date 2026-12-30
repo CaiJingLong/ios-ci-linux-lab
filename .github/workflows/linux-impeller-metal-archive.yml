@@ -1,0 +1,59 @@
+name: Impeller Metal verified native archive and strict link probe
+on:
+  push:
+    branches: [engine-metal-native-stage]
+    paths: ['.github/workflows/linux-impeller-metal-archive.yml', 'scripts/archive-metal-stage.py', 'scripts/strict-link-metal-stage.sh']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  archive:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            artifact: 18218723757
+            archive_sha: 5b0b58e98ff16c2c205d78874341e9e3c9f60e8e840502ebb7725abc14f8db80
+            cipd: linux-amd64
+            clang_sha: 6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3
+          - runner: ubuntu-24.04-arm
+            artifact: 18220410090
+            archive_sha: 3f72fa2e2e3cbfea834709e594b6592432160190f9bf4768cffa594c97d59afd
+            cipd: linux-arm64
+            clang_sha: d9184447ddffff3697036c312e6faf884f27ccb6889475737ee3e6d1e7603861
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Download exact prior stage artifact ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: ${{ matrix.artifact }}
+          ARCHIVE_SHA: ${{ matrix.archive_sha }}
+        run: |
+          mkdir -p lab-output/metal-archive
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/${ARTIFACT}/zip" > "$RUNNER_TEMP/stage.zip"
+          echo "$ARCHIVE_SHA  $RUNNER_TEMP/stage.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/stage.zip" -d "$RUNNER_TEMP/stage"
+          echo "artifact=$ARTIFACT sha256=$ARCHIVE_SHA" > lab-output/metal-archive/input-artifact.txt
+      - name: Download and verify exact previous Fuchsia Clang
+        env:
+          CIPD: ${{ matrix.cipd }}
+          CLANG_SHA: ${{ matrix.clang_sha }}
+        run: |
+          curl -fLsS --retry 2 --max-time 600 "https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/$CIPD/+/git_revision:07d67299a15ce03b053736e2d31a668ee0576987" -o "$RUNNER_TEMP/clang.zip"
+          echo "$CLANG_SHA  $RUNNER_TEMP/clang.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/clang.zip" -d "$RUNNER_TEMP/clang"
+      - name: Verify all 24 original native objects and archive, symbols, relocations
+        run: python3 scripts/archive-metal-stage.py "$RUNNER_TEMP/stage" "$RUNNER_TEMP/clang/bin" lab-output/metal-archive
+      - name: Attempt strict actual Mach-O dylib link, no fabricated or ignored dependencies
+        run: bash scripts/strict-link-metal-stage.sh "$RUNNER_TEMP/clang/bin" lab-output/metal-archive
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: impeller-metal-native-archive-${{ matrix.runner }}
+          path: lab-output/metal-archive
+          retention-days: 14
