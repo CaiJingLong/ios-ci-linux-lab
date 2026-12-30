@@ -225,8 +225,10 @@ PY
         cp "$archive" "$out/libdart_aotruntime.a"
       fi
       echo DART_AOT_UPSTREAM_TARGET_BUILD_VERIFIED_NO_RUNTIME_TEST > "$out/status.txt"
-      probe dart-closure python3 "$root/scripts/package-dart-aot-closure.py" "$src/out/ios_release" "$clang_dir/bin/clang" "$out"
-      test "$(cat "$out/dart-closure.exit")" = 0
+      if [ "${ENGINE_DART_PACKAGE_CLOSURE:-1}" = 1 ]; then
+        probe dart-closure python3 "$root/scripts/package-dart-aot-closure.py" "$src/out/ios_release" "$clang_dir/bin/clang" "$out"
+        test "$(cat "$out/dart-closure.exit")" = 0
+      fi
       exit 0
     fi
     if [ "$focus" = skia ]; then
