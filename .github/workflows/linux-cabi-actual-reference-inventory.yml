@@ -1,0 +1,42 @@
+name: Artifact-only actual C ABI reference inventory
+on:
+  push:
+    branches: [engine-metal-native-stage]
+    paths: ['.github/workflows/linux-cabi-actual-reference-inventory.yml','scripts/inventory-loaded-cabi-references.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Download and verify exact existing artifacts without compilation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/input" lab-output/abi-reference-inventory
+          while read -r name id sha; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/input/$name.zip"
+            echo "$sha  $RUNNER_TEMP/input/$name.zip" | sha256sum -c
+          done <<'INPUTS'
+          repair-x64 18235674252 fd1c66f865e8432db4f38c1ebf070e5af4a15b49d3a4a41ca69ee9af7cc50bd0
+          repair-arm64 18237566747 66a6bf04e6c43c51f89cc50f1dd1cefb3c4b3fee5092f6584c1d4ed30dd146d9
+          runtime-x64 18234163965 c0e9ff76c04f005395c847568ab6f8e37a537a829391c18209ee95f3a10562be
+          runtime-arm64 18236130412 04318f00dbe6a2984664dd895e43d84da6c7a7dfc53b7ae89003e161de06d0c5
+          tonic-x64 18233163950 da8c802a9b93c0067497994e443d73cf46c9b3c905b69698082b92f227eed388
+          tonic-arm64 18233093962 5d850b7751b8f343693cdcbc537bb79518bcd69bb7204c06859a381ed82ddef8
+          active-x64 18230564658 0fad4141e93332ed60fdeee4f303791c114fffc09f3a4617caf2d861616c6974
+          active-arm64 18231800157 47a049bb59bbb42c38525102409812ba900cd93164a4a51ba9eb739177d69146
+          dart 18216086571 a0756086aa402b0ce04f19cbc4f37c9c86e46de8df38b8722166e8e3dfb37bd2
+          INPUTS
+          python3 scripts/inventory-loaded-cabi-references.py "$RUNNER_TEMP/input" lab-output/abi-reference-inventory
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: abi-actual-reference-inventory
+          path: lab-output/abi-reference-inventory
+          retention-days: 14
