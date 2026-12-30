@@ -1,0 +1,67 @@
+name: Impeller second Abseil dependency group and actual strict consumer
+on:
+  push:
+    branches: [engine-metal-native-stage]
+    paths: ['.github/workflows/linux-impeller-abseil-transitive-stage.yml', 'scripts/linux-engine-impeller-abseil-transitive-stage.sh', 'scripts/compile-impeller-abseil-transitive-objects.py', 'scripts/package-impeller-abseil-transitive-stage.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  abseil:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            mixed_id: 18227986240
+            mixed_sha: ffb31072b9fd1553c390acfdf91bd2ac0c861da73a709ee0472974421aca407a
+          - runner: ubuntu-24.04-arm
+            mixed_id: 18227881084
+            mixed_sha: 80fdee68081f9b84313eeae6e8d36fa4b9bd02f98654a01b612f3607721624ff
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Download exact prior mixed-profile diagnostic archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MIXED_ID: ${{ matrix.mixed_id }}
+          MIXED_SHA: ${{ matrix.mixed_sha }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$MIXED_ID/zip" > "$RUNNER_TEMP/mixed.zip"
+          echo "$MIXED_SHA  $RUNNER_TEMP/mixed.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/mixed.zip" -d "$RUNNER_TEMP/mixed"
+      - name: Check exact previously scanned 603-object inventory against new Abseil symbols
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18226998960/zip" > "$RUNNER_TEMP/inv.zip"
+          echo "d31da281be9660dc3654e3034256b7429d473143bda9ed4d7599970787411e2b  $RUNNER_TEMP/inv.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/inv.zip" -d "$RUNNER_TEMP/inv"
+          python3 - "$RUNNER_TEMP/mixed" "$RUNNER_TEMP/inv" <<'PY'
+          import hashlib,json,pathlib,sys
+          mixed,inv=map(pathlib.Path,sys.argv[1:])
+          wanted=set(json.loads((mixed/"strict-comparison.json").read_text())["remaining_abseil"])
+          assert len(wanted)==17
+          p=inv/"abseil-definition-inventory.json"
+          assert hashlib.sha256(p.read_bytes()).hexdigest()==json.loads((inv/"abseil-reuse-manifest.json").read_text())["definition_inventory_sha256"]
+          rows=json.loads(p.read_text())
+          matches={s for r in rows for s in r["absl_definitions"]}&wanted
+          print("EXISTING_603_NEW_ABSEIL_DEFINITION_MATCHES",len(matches),sorted(matches))
+          assert not matches,"Existing definition found; consume before source build"
+          PY
+      - name: Compile only 13 previously unbuilt Abseil source objects and consume prior 94-member archive
+        env:
+          ENGINE_GN_FOCUS: metal-objects
+          ENGINE_METAL_DIRECT: '1'
+        run: bash scripts/linux-engine-impeller-abseil-transitive-stage.sh
+      - name: Enforce actual strict linker result (not a false green)
+        run: exit "$(cat lab-output/engine-impeller-abseil-transitive/strict-link.exit)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: impeller-abseil-transitive-stage-${{ matrix.runner }}
+          path: lab-output/engine-impeller-abseil-transitive
+          retention-days: 14
