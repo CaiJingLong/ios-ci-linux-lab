@@ -166,7 +166,7 @@ for i in $(seq 1 35); do
       "$work/gn" desc out/ios_release "$bssl_label" deps --all --script-executable="$(command -v python3)" > "$out/boringssl-dependencies.txt"
       # This GN source_set has no top-level Ninja alias. Select the exact
       # generated device object outputs, including its assembler source set.
-      ninja -C out/ios_release -t targets all | awk -F ': ' '$1 ~ /^obj\\/flutter\\/third_party\\/boringssl\\/[^:]+\\.o$/ {print $1}' | sort -u > "$out/boringssl-device-targets.txt"
+      ninja -C out/ios_release -t targets all | awk -F ': ' 'index($1,"obj/flutter/third_party/boringssl/")==1 && substr($1,length($1)-1)==".o" {print $1}' | sort -u > "$out/boringssl-device-targets.txt"
       mapfile -t bssl_targets < "$out/boringssl-device-targets.txt"
       echo "BORINGSSL_UPSTREAM_NATIVE_TARGETS ${#bssl_targets[@]}"
       test "${#bssl_targets[@]}" -gt 0
