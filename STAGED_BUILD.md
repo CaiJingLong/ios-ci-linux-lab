@@ -10,6 +10,7 @@ inputs did not change.
 | Dart VM | source closure archive and 534 native iPhoneOS objects | Dart/engine commit, target triple, compiler, source patches, ABI flags change |
 | Pure Dart | actual device AOT snapshot | Dart SDK, AOT source/compiler/options change |
 | UIKit/VM consumer | Runner.o and runtime_consumer.o | embedding API or consumer code, SDK header/target flags change |
+| BoringSSL | actual independent GN source-set object archive with SHA and device target manifests | BoringSSL commit, target flags, public pthread ABI headers or toolchain change |
 | Skia | 581 verified source target objects (package full objects before reuse) | Skia/engine dependencies, headers/config change |
 | Metal | 16/24 verified backend objects; genuine MSL sources separate | source, shader inputs, SDK, backend configuration |
 | Swift bridge | native object/headers from actual implementation | bridge contract, Swift toolchain/runtime or port change |

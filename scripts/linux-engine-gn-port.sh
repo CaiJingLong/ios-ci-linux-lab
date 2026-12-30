@@ -6,7 +6,7 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 work="${RUNNER_TEMP:?}/engine-gn-port"
 out="$root/lab-output/engine-gn-port"
 focus="${ENGINE_GN_FOCUS:-framework}"
-case "$focus" in framework|dart-aot|skia|metal-objects) ;; *) exit 2 ;; esac
+case "$focus" in framework|dart-aot|skia|metal-objects|boringssl) ;; *) exit 2 ;; esac
 mkdir -p "$work" "$out"
 exec > >(tee "$out/probe.log") 2>&1
 rev=95122026668d749d712dbdb069255e7385e5029f
@@ -152,6 +152,20 @@ for i in $(seq 1 35); do
       probe skparagraph-dependencies "$work/gn" desc out/ios_release //flutter/skia/modules/skparagraph:skparagraph deps --all --script-executable="$(command -v python3)"
       test "$(cat "$out/skparagraph-dependencies.exit")" = 0
       ninja -C out/ios_release -t query "$build_target" | tee "$out/skparagraph-ninja-target.txt"
+    elif [ "$focus" = boringssl ]; then
+      python3 "$root/scripts/adapt-boringssl-device-headers.py" "$sdk" "$out/boringssl-public-headers.patch"
+      "$clang_dir/bin/clang++" -target arm64-apple-ios15.0 -isysroot "$sdk" -nostdinc++ -Werror -std=c++20 -c "$root/scripts/verify-boringssl-device-header-abi.cpp" -o "$out/boringssl-public-header-probe.o"
+      "$clang_dir/bin/llvm-objdump" --macho --private-headers "$out/boringssl-public-header-probe.o" > "$out/boringssl-public-header-probe.macho.txt"
+      grep -E 'platform[[:space:]]+ios' "$out/boringssl-public-header-probe.macho.txt"
+      echo BORINGSSL_PUBLIC_HEADER_ABI_PROBE_COMPILED_IOS_ARM64
+      bssl_dir="$src/flutter/third_party/boringssl/src"
+      test "$(git -C "$bssl_dir" rev-parse HEAD)" = c7eb007fd10627f1abb41a3e368b85e24cd20af9
+      git -C "$bssl_dir" rev-parse HEAD > "$out/boringssl-source-revision.txt"
+      bssl_label=//flutter/third_party/boringssl:boringssl
+      "$work/gn" desc out/ios_release "$bssl_label" --script-executable="$(command -v python3)" > "$out/boringssl-gn-description.txt"
+      "$work/gn" desc out/ios_release "$bssl_label" deps --all --script-executable="$(command -v python3)" > "$out/boringssl-dependencies.txt"
+      build_target=boringssl
+      ninja -C out/ios_release -t query "$build_target" | tee "$out/boringssl-ninja-target.txt"
     elif [ "$focus" = metal-objects ]; then
       probe metal-gn-sources "$work/gn" desc out/ios_release //flutter/impeller/renderer/backend/metal:metal sources --script-executable="$(command -v python3)"
       test "$(cat "$out/metal-gn-sources.exit")" = 0
@@ -255,6 +269,14 @@ PY
       test "$(cat "$out/skparagraph-ninja.exit")" = 0
       test "$(cat "$out/skia-object-check.exit")" = 0
       echo SKPARAGRAPH_UPSTREAM_TARGET_BUILD_VERIFIED_NO_RUNTIME_TEST > "$out/status.txt"
+      exit 0
+    fi
+    if [ "$focus" = boringssl ]; then
+      probe boringssl-ninja timeout --kill-after=15s 20m ninja -k 20 -C out/ios_release "$build_target"
+      probe boringssl-object-check python3 "$root/scripts/package-boringssl-source-stage.py" "$src/out/ios_release" "$clang_dir/bin/clang" "$out" "$(cat "$out/boringssl-ninja.exit")"
+      test "$(cat "$out/boringssl-ninja.exit")" = 0
+      test "$(cat "$out/boringssl-object-check.exit")" = 0
+      echo BORINGSSL_UPSTREAM_TARGET_COMPILED_NO_RUNTIME_TEST > "$out/status.txt"
       exit 0
     fi
     if [ "$focus" = metal-objects ]; then
