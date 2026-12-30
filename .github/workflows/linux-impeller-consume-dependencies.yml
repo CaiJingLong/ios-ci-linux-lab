@@ -1,0 +1,66 @@
+name: Impeller strict mixed-profile diagnostic archive consumption
+on:
+  push:
+    branches: [engine-metal-native-stage]
+    paths: ['.github/workflows/linux-impeller-consume-dependencies.yml', 'scripts/consume-impeller-dependencies.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  consume:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            metal_id: 18220276372
+            metal_sha: 5152533ba459e24fe3629efe72232bb1575bfbf8162602d3b4e419594ac5c009
+            dep_id: 18220696439
+            dep_sha: 468172207341c4b09626926f6ca69d4e4cd865c172a0b99e6bc292827653608c
+            cipd: linux-amd64
+            clang_sha: 6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3
+          - runner: ubuntu-24.04-arm
+            metal_id: 18219562604
+            metal_sha: ab35c4687f0c536ac5fdc31c9c009fa8a8ce561ebbf57a9fa8ea3644f5271f14
+            dep_id: 18221146118
+            dep_sha: 7d1ff83ce153de5c99e942edbdc612684428082e6017e9fe6591bc98739cc4d8
+            cipd: linux-arm64
+            clang_sha: d9184447ddffff3697036c312e6faf884f27ccb6889475737ee3e6d1e7603861
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Digest-check exact prior archives and dependency artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          METAL_ID: ${{ matrix.metal_id }}
+          METAL_SHA: ${{ matrix.metal_sha }}
+          DEP_ID: ${{ matrix.dep_id }}
+          DEP_SHA: ${{ matrix.dep_sha }}
+        run: |
+          mkdir -p lab-output/metal-consume
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$METAL_ID/zip" > "$RUNNER_TEMP/metal.zip"
+          echo "$METAL_SHA  $RUNNER_TEMP/metal.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/metal.zip" -d "$RUNNER_TEMP/metal"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$DEP_ID/zip" > "$RUNNER_TEMP/dep.zip"
+          echo "$DEP_SHA  $RUNNER_TEMP/dep.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/dep.zip" -d "$RUNNER_TEMP/dep"
+          printf '%s\n' "metal=$METAL_ID sha256=$METAL_SHA" "dependencies=$DEP_ID sha256=$DEP_SHA" > lab-output/metal-consume/input-artifacts.txt
+      - name: Download digest-verified exact linker toolchain
+        env:
+          CIPD: ${{ matrix.cipd }}
+          CLANG_SHA: ${{ matrix.clang_sha }}
+        run: |
+          curl -fLsS --retry 2 --max-time 600 "https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/$CIPD/+/git_revision:07d67299a15ce03b053736e2d31a668ee0576987" -o "$RUNNER_TEMP/clang.zip"
+          echo "$CLANG_SHA  $RUNNER_TEMP/clang.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/clang.zip" -d "$RUNNER_TEMP/clang"
+      - name: Actual strict link before and after consuming 6 dependency objects, no source rebuild
+        run: python3 scripts/consume-impeller-dependencies.py "$RUNNER_TEMP/metal" "$RUNNER_TEMP/dep" "$RUNNER_TEMP/clang/bin" lab-output/metal-consume
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: impeller-mixed-profile-consuming-diagnostics-${{ matrix.runner }}
+          path: lab-output/metal-consume
+          retention-days: 14
