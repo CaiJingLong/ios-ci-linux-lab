@@ -1,0 +1,1 @@
+Independent exact original Flutter GN libjpeg-turbo device source group. Historical actual full plan and comprehensive existing artifact coverage establish exact targets and absence of retained objects. Strict driver preflight, target ABI and archive member checks. No Apple SDK/runtime, no complete engine claim.
