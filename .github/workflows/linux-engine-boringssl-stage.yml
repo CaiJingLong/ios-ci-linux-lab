@@ -1,0 +1,36 @@
+name: BoringSSL iPhoneOS source stage on Linux
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/linux-engine-boringssl-stage.yml'
+      - 'scripts/adapt-boringssl-device-headers.py'
+      - 'scripts/verify-boringssl-device-header-abi.cpp'
+      - 'scripts/package-boringssl-source-stage.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  boringssl:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    env:
+      ENGINE_GN_FOCUS: boringssl
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Compile actual independent BoringSSL source-set and package verified iOS objects
+        run: bash scripts/with-build-heartbeat.sh bash scripts/linux-engine-gn-port.sh
+        timeout-minutes: 40
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: boringssl-source-stage-${{ matrix.runner }}
+          path: lab-output/engine-gn-port
+          retention-days: 30
+          compression-level: 0
