@@ -1,0 +1,144 @@
+name: UI Dart state provider inventory
+on:
+  push:
+    branches: [engine-parallel-ui-state]
+    paths: ['.github/workflows/linux-ui-dart-state-provider.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  provider:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - name: Materialize exact previous evidence and compiler
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ui-state-inputs" lab-output/ui-state
+          while read -r label id sha; do
+            p="$RUNNER_TEMP/ui-state-inputs/$label.zip"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$p"
+            echo "$sha  $p" | sha256sum -c
+            printf '%s %s %s\n' "$label" "$id" "$sha" >> lab-output/ui-state/input-artifacts.txt
+          done <<'INPUTS'
+          final 18234829658 801a3fb8243d89896d1a80b9a2a18d991dbd04c17b31d5d797414626207c4a6c
+          runtime 18234163965 c0e9ff76c04f005395c847568ab6f8e37a537a829391c18209ee95f3a10562be
+          tonic 18233163950 da8c802a9b93c0067497994e443d73cf46c9b3c905b69698082b92f227eed388
+          dart 18216086571 a0756086aa402b0ce04f19cbc4f37c9c86e46de8df38b8722166e8e3dfb37bd2
+          active 18230564658 0fad4141e93332ed60fdeee4f303791c114fffc09f3a4617caf2d861616c6974
+          runtime-repair 18236437288 6696e6c1f1c6c936d1bc4e33123b5556e6b88c60f61c6d07cdf73575ca60208f
+          engine-gn 18216247943 4021dd990ba099f9fda6d863caec4c2b6d9c66b4d668d7df6f21c8e2ede513da
+          coverage 18232956282 6546b180cd5fcd31ed0f2aba335e11a1d95b812de2f5f28711ca5bcf011bf78b
+          dart-aot 18216675024 785dd756cf3bd0c08765961ea3b6065828a1ff005efe6ba177edd242bc01d3e2
+          INPUTS
+          curl -fLsS --retry 2 --max-time 600 "https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-amd64/+/git_revision:07d67299a15ce03b053736e2d31a668ee0576987" -o "$RUNNER_TEMP/ui-clang.zip"
+          echo "6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3  $RUNNER_TEMP/ui-clang.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/ui-clang.zip" -d "$RUNNER_TEMP/ui-clang"
+          "$RUNNER_TEMP/ui-clang/bin/llvm-nm" --version | tee lab-output/ui-state/llvm-nm-version.txt
+      - name: Resolve the pinned GN provider and actual retained symbol inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=lab-output/ui-state
+          repo=https://raw.githubusercontent.com/flutter/flutter/95122026668d749d712dbdb069255e7385e5029f/engine/src/flutter
+          for f in lib/ui/BUILD.gn lib/ui/ui_dart_state.cc lib/ui/ui_dart_state.h runtime/BUILD.gn; do
+            mkdir -p "$out/upstream/$(dirname "$f")"
+            curl -fLsS --retry 2 --max-time 120 "$repo/$f" > "$out/upstream/$f"
+            sha256sum "$out/upstream/$f" >> "$out/upstream-shas.txt"
+          done
+          grep -n 'ui_dart_state.cc' "$out/upstream/lib/ui/BUILD.gn"
+          grep -n -A6 'UIDartState\* UIDartState::Current()' "$out/upstream/lib/ui/ui_dart_state.cc"
+          python3 - <<'PY'
+          import collections, hashlib, io, json, os, pathlib, re, struct, subprocess, tarfile, tempfile, zipfile
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])
+          out=pathlib.Path('lab-output/ui-state')
+          nm=root/'ui-clang/bin/llvm-nm'
+          wanted='__ZN7flutter11UIDartState7CurrentEv'
+          records=[]
+          notes=[]
+          seen={}
+          def scan(name, data, depth=0):
+              if depth>4:
+                  notes.append('depth-limit '+name)
+                  return
+              n=name.lower()
+              if n.endswith(('.tar.gz','.tgz','.tar')):
+                  with tarfile.open(fileobj=io.BytesIO(data),mode='r:*') as t:
+                      for m in t:
+                          if m.isfile() and m.name.lower().endswith(('.o','.bc','.a','.dylib','.json','.csv','.txt','.gn','.ninja','.tar.gz','.tgz','.tar')):
+                              scan(name+'!'+m.name,t.extractfile(m).read(),depth+1)
+                  return
+              if n.endswith(('.json','.csv','.txt','.gn','.ninja')):
+                  s=data.decode('utf-8',errors='replace')
+                  for line in s.splitlines():
+                      if 'ui_dart_state' in line.lower() or 'UIDartState::Current' in line or wanted in line:
+                          notes.append(name+' '+line[:3000])
+                  if n.endswith('manifest.json') or n.endswith('producer_manifest.json'):
+                      try:
+                          j=json.loads(s)
+                          if isinstance(j,dict):
+                              notes.append(name+' PROFILE '+json.dumps({k:v for k,v in j.items() if k in ('engine','dart','engine_source_commit','dart_source_commit','clang','compiler_sha256','target','verified','expected','profile','runtime_mode','target_triple')},sort_keys=True))
+                      except ValueError: pass
+                  return
+              if not n.endswith(('.o','.bc','.a','.dylib')): return
+              h=hashlib.sha256(data).hexdigest()
+              kind='unknown'; platform=[]
+              if data[:4]==b'\xcf\xfa\xed\xfe' and len(data)>=32:
+                  cpu,sub,filetype,ncmd,sz=struct.unpack_from('<IIIII',data,4)
+                  kind=f'MachO-cpu={cpu:#x}-type={filetype}'
+                  off=32
+                  for _ in range(ncmd):
+                      if off+8>len(data): break
+                      cmd,nbytes=struct.unpack_from('<II',data,off)
+                      if nbytes<8 or off+nbytes>len(data): break
+                      if cmd==0x32 and nbytes>=24:
+                          platform.append(struct.unpack_from('<III',data,off+8))
+                      off+=nbytes
+              elif data.startswith((b'BC\xc0\xde',b'\xde\xc0\x17\x0b')): kind='LLVM-bitcode'
+              elif data.startswith(b'!<arch>\n'): kind='archive'
+              elif data.startswith(b'\x7fELF'): kind='ELF'
+              if h in seen: defs,refs,errs=seen[h]
+              else:
+                  with tempfile.TemporaryDirectory() as temp:
+                      p=pathlib.Path(temp)/pathlib.PurePosixPath(name).name.split('!')[-1]
+                      p.write_bytes(data)
+                      ds=subprocess.run([str(nm),'--extern-only','--defined-only','--format=posix',str(p)],capture_output=True,text=True,timeout=60)
+                      us=subprocess.run([str(nm),'--extern-only','--undefined-only','--format=posix',str(p)],capture_output=True,text=True,timeout=60)
+                      defs=[l for l in ds.stdout.splitlines() if wanted in l or wanted.lstrip('_') in l]
+                      refs=[l for l in us.stdout.splitlines() if wanted in l or wanted.lstrip('_') in l]
+                      errs=[x.stderr[:1000] for x in (ds,us) if x.returncode]
+                  seen[h]=(defs,refs,errs)
+              records.append(dict(path=name,sha256=h,kind=kind,platform=platform,defined=defs,undefined=refs,errors=errs))
+          for z in sorted((root/'ui-state-inputs').glob('*.zip')):
+              print('SCAN',z.name,flush=True)
+              with zipfile.ZipFile(z) as f:
+                  for m in f.infolist():
+                      if not m.is_dir() and m.filename.lower().endswith(('.o','.bc','.a','.dylib','.json','.csv','.txt','.gn','.ninja','.tar.gz','.tgz','.tar')):
+                          scan(z.stem+'!'+m.filename,f.read(m))
+          (out/'inventory.json').write_text(json.dumps(records,indent=2))
+          (out/'source-target-evidence.txt').write_text('\n'.join(notes)+'\n')
+          groups=collections.defaultdict(collections.Counter)
+          for r in records:
+              g=groups[r['path'].split('!')[0]]
+              g['objects']+=1
+              g[r['kind']]+=1
+              g['providers']+=bool(r['defined'])
+              g['references']+=bool(r['undefined'])
+              g['nm_errors']+=bool(r['errors'])
+              if r['defined'] or r['undefined']:
+                  print('SYMBOL_EVIDENCE',json.dumps(r),flush=True)
+          result={'symbol':wanted,'groups':groups,'providers':[r for r in records if r['defined']], 'references':[r for r in records if r['undefined']], 'nm_errors':[r for r in records if r['errors']]}
+          (out/'summary.json').write_text(json.dumps(result,indent=2))
+          print('GROUPS',json.dumps(groups),flush=True)
+          print('PROVIDER_COUNT',len(result['providers']),'REFERENCE_COUNT',len(result['references']),'NM_ERRORS',len(result['nm_errors']),flush=True)
+          assert records
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ui-dart-state-provider-inventory
+          path: lab-output/ui-state
+          retention-days: 14
