@@ -1,0 +1,30 @@
+name: ARM64 Flutter iOS release AOT on x86 Linux
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/flutter-arm64-aot.sh', '.github/workflows/linux-flutter-arm64-aot.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  attestations: read
+jobs:
+  aot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify exact engine-matched compiler archive and provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/flutter-arm64-aot.sh verify
+      - name: Compile genuine Flutter release AOT to iOS arm64 Mach-O
+        run: bash scripts/flutter-arm64-aot.sh build
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: arm64-ios-aot-x64-host
+          path: lab-output/arm64-aot-x64
+          retention-days: 3
+          if-no-files-found: warn

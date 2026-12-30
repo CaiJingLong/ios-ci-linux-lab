@@ -1,0 +1,68 @@
+name: ARM64 Linux host to ARM64 iOS probes
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/flutter-arm64-aot.sh', '.github/workflows/linux-arm64-host.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  attestations: read
+jobs:
+  native-control:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - name: Inspect real ARM64 Linux runner and official release availability
+        run: |
+          set -euo pipefail
+          uname -a
+          test "$(uname -m)" = aarch64
+          mkdir -p lab-output
+          curl -fLsS --retry 2 https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json -o lab-output/flutter-release-index.json
+          python3 - <<'PY'
+          import json
+          data=json.load(open('lab-output/flutter-release-index.json'))
+          print([x for x in data['releases'] if x['version'] in ('3.50.3','3.50.4')])
+          PY
+          engine=95122026668d749d712dbdb069255e7385e5029f
+          for asset in dart-sdk-linux-arm64.zip linux-arm64/artifacts.zip flutter_patched_sdk_product.zip; do
+            curl -fLsSI --retry 2 --max-time 30 "https://storage.googleapis.com/flutter_infra_release/flutter/$engine/$asset"
+          done
+      - name: Native clang ARM64 iOS freestanding control
+        run: |
+          set -euo pipefail
+          clang --version
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends lld llvm
+          printf 'int main(void) { return 0; }\n' > lab-output/Bare.c
+          clang -target arm64-apple-ios15.0 -c lab-output/Bare.c -o lab-output/Bare.o
+          clang -target arm64-apple-ios15.0 -fuse-ld=lld -nostdlib -Wl,-e,_main lab-output/Bare.o -o lab-output/Bare
+          file lab-output/Bare.o lab-output/Bare
+          llvm-objdump --macho --private-headers lab-output/Bare
+          echo ARM64_HOST_IOS_BARE_CONTROL_LINKED
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: arm-linux-native-control
+          path: lab-output/
+          retention-days: 3
+  aot:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify exact engine-matched ARM Linux compiler archive and provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/flutter-arm64-aot.sh verify
+      - name: Bootstrap official Flutter ARM Linux source and compile iOS arm64 AOT
+        run: bash scripts/flutter-arm64-aot.sh build
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: arm64-ios-aot-arm64-host
+          path: lab-output/arm64-aot-arm64
+          retention-days: 3
+          if-no-files-found: warn

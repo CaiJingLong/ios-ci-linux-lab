@@ -1,0 +1,40 @@
+name: ARM64 Flutter iOS native cross-compile on x86 Linux
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/flutter-arm64-native.sh', '.github/workflows/linux-flutter-arm64-native.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    name: ARM64 native (${{ matrix.target }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [simulator, device]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install LLVM
+        run: |
+          set -euo pipefail
+          curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key | sudo gpg --dearmor --yes -o /usr/share/keyrings/llvm-lab.gpg
+          echo 'deb [signed-by=/usr/share/keyrings/llvm-lab.gpg] https://apt.llvm.org/noble/ llvm-toolchain-noble-22 main' | sudo tee /etc/apt/sources.list.d/llvm-lab.list
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends clang-22 lld-22 llvm-22
+          echo /usr/lib/llvm-22/bin >> "$GITHUB_PATH"
+      - name: Cross-compile real Runner/plugin and attempt actual linkage
+        env:
+          LAB_TARGET: ${{ matrix.target }}
+        run: bash scripts/flutter-arm64-native.sh "$LAB_TARGET"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: arm64-native-${{ matrix.target }}-diagnostics
+          path: lab-output/arm64-${{ matrix.target }}
+          retention-days: 3
+          if-no-files-found: warn
