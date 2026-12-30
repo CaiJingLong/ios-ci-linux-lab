@@ -1,0 +1,38 @@
+[
+  {
+    "repo": "apple-oss-distributions/Libc",
+    "ref": "71bbe350ab79eef58113991d817ccc6165061a64",
+    "path": "include/sys/statvfs.h",
+    "sha": "8f6faeb30f7a6964bb7ce66332e7e89546cb5a91"
+  },
+  {
+    "repo": "apple-oss-distributions/copyfile",
+    "ref": "9f91eb6ced021952278816cdc76ad68da8631ccb",
+    "path": "copyfile.h",
+    "sha": "a131abc54befd011ec5fbba619b4a3ec8a73888f"
+  },
+  {
+    "repo": "apple-oss-distributions/xnu",
+    "ref": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+    "path": "bsd/sys/_types.h",
+    "sha": "5aa02f270135bca45af4d073df9ca7279091ef6e"
+  },
+  {
+    "repo": "apple-oss-distributions/xnu",
+    "ref": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+    "path": "bsd/sys/stat.h",
+    "sha": "23b01a1fe3f447d30b3ff023f3d623e97e665a8d"
+  },
+  {
+    "repo": "apple-oss-distributions/xnu",
+    "ref": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+    "path": "bsd/sys/dirent.h",
+    "sha": "5a926e86653b252f3487cf7811e7949ecba7b161"
+  },
+  {
+    "repo": "apple-oss-distributions/xnu",
+    "ref": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+    "path": "bsd/sys/fcntl.h",
+    "sha": "0fceed9045da36a4295fd318715b8bd06212164a"
+  }
+]

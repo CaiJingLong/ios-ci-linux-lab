@@ -1,0 +1,64 @@
+name: Retry three remaining libcxx filesystem objects with public Darwin ABI declarations
+on:
+  push:
+    branches: [engine-swift-device-stage]
+    paths:
+      - '.github/workflows/linux-libcxx-filesystem-retry.yml'
+      - 'runtime-libcxx-filesystem/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  runtime:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            renderer_id: 18226425918
+            renderer_sha: 98d356919db13ca493db9b2e7967a4f936a1eb8f7fd4df7ec98c81a596e8c80c
+            runtime_id: 18225789384
+            runtime_sha: 7e9131db3372e1a2ef2af7fe232bdc8633001574cf1de6c8b2721ca659937ac8
+            retry_id: 18228470463
+            retry_sha: fcab574b945d54040936ab7d4e7597c439666bc3c319b63ee868b5355888fb76
+          - runner: ubuntu-24.04-arm
+            renderer_id: 18225874174
+            renderer_sha: 54d9519f6af87d737ce37c2864ac5da7eecbc7376c8ae5ac7467f72a428bced0
+            runtime_id: 18226812290
+            runtime_sha: 7114dcd2250f17c26895259c3d617f6e9360417624a5a9eaca097650b9458691
+            retry_id: 18228300356
+            retry_sha: ba59d38d8bb51bc75897d5b708335ec080e64ab3b613798291713bbca6ebf4b7
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Download exact renderer and both matching runtime artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RENDERER_ID: ${{ matrix.renderer_id }}
+          RENDERER_SHA: ${{ matrix.renderer_sha }}
+          RUNTIME_ID: ${{ matrix.runtime_id }}
+          RUNTIME_SHA: ${{ matrix.runtime_sha }}
+          RETRY_ID: ${{ matrix.retry_id }}
+          RETRY_SHA: ${{ matrix.retry_sha }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$RENDERER_ID/zip" > "$RUNNER_TEMP/renderer.zip"
+          echo "$RENDERER_SHA  $RUNNER_TEMP/renderer.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/renderer.zip" -d "$RUNNER_TEMP/renderer"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$RUNTIME_ID/zip" > "$RUNNER_TEMP/prior-runtime.zip"
+          echo "$RUNTIME_SHA  $RUNNER_TEMP/prior-runtime.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/prior-runtime.zip" -d "$RUNNER_TEMP/prior-runtime"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$RETRY_ID/zip" > "$RUNNER_TEMP/prior-retry.zip"
+          echo "$RETRY_SHA  $RUNNER_TEMP/prior-retry.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/prior-retry.zip" -d "$RUNNER_TEMP/prior-retry"
+      - name: Verify public filesystem ABI and recompile only actual three blocked units
+        run: bash runtime-libcxx-filesystem/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: flutter-libcxx-filesystem-retry-${{ matrix.runner }}
+          path: lab-output/engine-libcxx-filesystem-retry
+          retention-days: 14
