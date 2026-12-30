@@ -35,15 +35,30 @@ def cc1_driver_proof(args,reference,t):
         r=subprocess.run(a+["-###"],cwd=build,capture_output=True,text=True,check=True)
         commands=[]
         for line in (r.stdout+r.stderr).splitlines():
-            if '"-cc1"' not in line and " -cc1 " not in line:continue
+            if not any(v in line for v in ('"-cc1"', " -cc1 ", '"-cc1as"', " -cc1as ")):continue
             commands.append(shlex.split(line))
-        assert len(commands)==1,(t,r.stderr)
-        return commands[0],r.stderr
-    old,rawold=cc1(with_shadow);new,rawnew=cc1(args)
-    assert old==new,(t,old,new)
+        assert len(commands) in (1,2),(t,r.stderr)
+        return commands,r.stderr
+    oldall,rawold=cc1(with_shadow);newall,rawnew=cc1(args)
+    assert len(oldall)==len(newall)
+    if len(oldall)==2:
+        # For an actual .S compilation only, map the compiler-generated
+        # ephemeral preprocessor output onto the exact matching assembler input.
+        def paired(cmds):
+            pp,assembler=cmds
+            assert "-cc1" in pp and "-cc1as" in assembler and "-E" in pp
+            assert pp[-1].endswith(".S") and "-o" in pp
+            tmp=pp[pp.index("-o")+1]
+            stem=re.escape(pathlib.Path(pp[-1]).stem)
+            assert re.fullmatch(r"/tmp/"+stem+r"-[0-9a-f]+\.s",tmp),tmp
+            assert pp.count(tmp)==1 and assembler.count(tmp)==1
+            return [[("<driver-temp-assembly>" if v==tmp else v) for v in c] for c in cmds]
+        assert paired(oldall)==paired(newall),(t,oldall,newall)
+    else:assert oldall==newall,(t,oldall,newall)
+    old,new=oldall[0],newall[0]
     assert "-triple" in new and new[new.index("-triple")+1]=="arm64-apple-ios15.0.0",(t,new)
     folder=out/"driver-proofs";folder.mkdir(exist_ok=True)
-    (folder/(pathlib.Path(t).name+".json")).write_text(json.dumps({"cc1_equal":True,"effective_triple":new[new.index("-triple")+1],"historical_shadowed_target":True,"original_cc1":old,"current_cc1":new},indent=2)+"\n")
+    (folder/(pathlib.Path(t).name+".json")).write_text(json.dumps({"cc1_equal":True,"effective_triple":new[new.index("-triple")+1],"historical_shadowed_target":True,"original_cc1":old,"current_cc1":new,"assembly_preprocessor_and_assembler":len(newall)==2,"raw_original_stages":oldall,"raw_current_stages":newall},indent=2)+"\n")
     print("CC1_EXACT_EQUAL_SHADOWED_TARGET",group,t,flush=True)
 def get_command(t):
     dest=build/t;cmds=[]
@@ -79,12 +94,13 @@ def verify(p):
 prior=pathlib.Path(__import__("os").environ["RUNNER_TEMP"])/"libpng-prior"
 prior_manifest={r["target"]:r for r in json.loads((prior/"native-object-manifest.json").read_text()) if "native_sha256" in r}
 import platform
-logged={"aarch64":{"obj/flutter/third_party/libpng/arm/libpng.arm_init.o":"d59d0715652f8bfe454565eaf14f43a69e262c951bac9a92574f3b677dcd2472","obj/flutter/third_party/libpng/arm/libpng.palette_neon_intrinsics.o":"e91aaf92ac7fc08c663f8c2cfddda0640ff7d7112039e1e9355bee771f4a53bb","obj/flutter/third_party/libpng/arm/libpng.filter_neon_intrinsics.o":"92a05db8ac8bfbede2e94b99c0e6fd9aa85bb9850defaaf61a48544dd3a04e06","obj/flutter/third_party/libpng/libpng.pngerror.o":"e3e54e9368a49d4c24bf71fb126bfd6c526f69f4f1c65af3222cd8ff60108315","obj/flutter/third_party/libpng/libpng.png.o":"3bfbdfe8e4edbdb8e7242ce25087d1b4f54dcb66853af92a5f73ccd4a5bcaa2a"},"x86_64":{"obj/flutter/third_party/libpng/arm/libpng.arm_init.o":"1a9e3aaf8b328f4c39ad721e366ad057409f017b1875b7b4234b33019de7359e","obj/flutter/third_party/libpng/arm/libpng.palette_neon_intrinsics.o":"76873b7a3822cd093facf367dfafb1de3dcd61a8623306c672d2a36c1d906808","obj/flutter/third_party/libpng/arm/libpng.filter_neon_intrinsics.o":"5a225f740fc728d02cf6bf61e5cae2299353feea30b1711dbd7fc9ed8c6609f4","obj/flutter/third_party/libpng/libpng.pngerror.o":"8946c8ade004d66143d66b260368c331544a1ab11d1974774d17d3351ef406df","obj/flutter/third_party/libpng/libpng.png.o":"16ce472c70b613e358844755870b19b65cce35d2a0d28cbab62047dfbb7b7e7e"}}[platform.machine()]
-assert len(logged)==5 and set(logged)<=set(targets)
+logged={"aarch64":{"obj/flutter/third_party/libpng/arm/libpng.arm_init.o":"d59d0715652f8bfe454565eaf14f43a69e262c951bac9a92574f3b677dcd2472","obj/flutter/third_party/libpng/arm/libpng.palette_neon_intrinsics.o":"e91aaf92ac7fc08c663f8c2cfddda0640ff7d7112039e1e9355bee771f4a53bb","obj/flutter/third_party/libpng/arm/libpng.filter_neon_intrinsics.o":"92a05db8ac8bfbede2e94b99c0e6fd9aa85bb9850defaaf61a48544dd3a04e06","obj/flutter/third_party/libpng/libpng.pngerror.o":"e3e54e9368a49d4c24bf71fb126bfd6c526f69f4f1c65af3222cd8ff60108315","obj/flutter/third_party/libpng/libpng.png.o":"3bfbdfe8e4edbdb8e7242ce25087d1b4f54dcb66853af92a5f73ccd4a5bcaa2a","obj/flutter/third_party/libpng/libpng.pngmem.o":"c31e1a3cb3c00df0af891ce40f476c900177014cdc886f2455882c3c1c60119c","obj/flutter/third_party/libpng/libpng.pngget.o":"e1cbf7af189d887311e8ab3e767f42b93bfc4a6dd5d9aa495be7f3cce8ca05eb"},"x86_64":{"obj/flutter/third_party/libpng/arm/libpng.arm_init.o":"1a9e3aaf8b328f4c39ad721e366ad057409f017b1875b7b4234b33019de7359e","obj/flutter/third_party/libpng/arm/libpng.palette_neon_intrinsics.o":"76873b7a3822cd093facf367dfafb1de3dcd61a8623306c672d2a36c1d906808","obj/flutter/third_party/libpng/arm/libpng.filter_neon_intrinsics.o":"5a225f740fc728d02cf6bf61e5cae2299353feea30b1711dbd7fc9ed8c6609f4","obj/flutter/third_party/libpng/libpng.pngerror.o":"8946c8ade004d66143d66b260368c331544a1ab11d1974774d17d3351ef406df","obj/flutter/third_party/libpng/libpng.png.o":"16ce472c70b613e358844755870b19b65cce35d2a0d28cbab62047dfbb7b7e7e","obj/flutter/third_party/libpng/libpng.pngget.o":"b2d42c0a22d7db18241dedb0a4624bc6f8e3300c0c1051548a163b98156f6c13"}}[platform.machine()]
+assert len(logged) in (6,7) and set(logged)<=set(targets)
 assert set(prior_manifest)<=set(logged)
 assert (prior/"source-revision.txt").read_text()==(out/"source-revision.txt").read_text()
+commands={t:get_command(t) for t in targets}
 def compile(t):
-    args,source=get_command(t)
+    args,source=commands[t]
     if t in logged:
         name=pathlib.Path(t).name
         proof=json.loads((prior/"driver-proofs"/(name+".json")).read_text())

@@ -28,14 +28,14 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18232956282/zip" > "$RUNNER_TEMP/coverage.zip"
           echo '6546b180cd5fcd31ed0f2aba335e11a1d95b812de2f5f28711ca5bcf011bf78b  '"$RUNNER_TEMP/coverage.zip" | sha256sum -c
           unzip -q "$RUNNER_TEMP/coverage.zip" -d "$RUNNER_TEMP/coverage"
-      - name: Verify and extract same-host five prior validated objects
+      - name: Verify and extract same-host prior validated objects
         env:
           GH_TOKEN: ${{ github.token }}
           RUNNER_LABEL: ${{ matrix.runner }}
         run: |
           case "$RUNNER_LABEL" in
-            ubuntu-24.04) aid=18232554202; sha=21a40355090563cdef53914ceca111e67726644866c63bc6551846c05ebceccd;;
-            ubuntu-24.04-arm) aid=18233712630; sha=5685abcea2f65bd427ba8cd896efed5055cd08d6dd37ef92ed9ba646d157d104;;
+            ubuntu-24.04) aid=18232314902; sha=3793b0d67f5fcd1bbcd13fc3dd3f75efad23a1912c53f37d7e6a7a379a87d469;;
+            ubuntu-24.04-arm) aid=18232818978; sha=654312e6a0e986cdb65ae132df06dd14d5eef1649f1e9d1792d87d1f2451676e;;
             *) exit 2;;
           esac
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > "$RUNNER_TEMP/libpng-prior.zip"
