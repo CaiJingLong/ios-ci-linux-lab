@@ -19,6 +19,8 @@ jobs:
             fml_sha: a68df66c3484d93b52749047bace7bb0c7ab61748c41b0118ac4f85732df5374
             crt_id: 18224699868
             crt_sha: 16e1df767abd4c2c7f9bae2211e276ad0923acb7f2efc61edd7eab8be52a70af
+            partial_id: 18227250605
+            partial_sha: e3925ff2ca0353ecf46daba360939add6f55a3c85c7fb3de3b3439d6a3e1d4e6
             cipd: linux-amd64
             clang_sha: 6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3
           - runner: ubuntu-24.04-arm
@@ -28,6 +30,8 @@ jobs:
             fml_sha: 9cb81050827cd1da39cbf4ef67835a317fa50d08c47e232bf6a72c87b37291e0
             crt_id: 18225592895
             crt_sha: df2592f1cc2789c4ab41d034e926b5244bc1c35da53d0a67450a16d932eb1d30
+            partial_id: 18226312241
+            partial_sha: 3edc8e47548f49a083d89899d491c00c3dad519406cc9ff26a1a92df82350ccd
             cipd: linux-arm64
             clang_sha: d9184447ddffff3697036c312e6faf884f27ccb6889475737ee3e6d1e7603861
     runs-on: ${{ matrix.runner }}
@@ -36,7 +40,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - name: Download exact three previous artifact ZIPs and verify hashes
+      - name: Download exact four previous artifact ZIPs and verify hashes
         env:
           GH_TOKEN: ${{ github.token }}
           MIXED_ID: ${{ matrix.mixed_id }}
@@ -45,9 +49,11 @@ jobs:
           FML_SHA: ${{ matrix.fml_sha }}
           CRT_ID: ${{ matrix.crt_id }}
           CRT_SHA: ${{ matrix.crt_sha }}
+          PARTIAL_ID: ${{ matrix.partial_id }}
+          PARTIAL_SHA: ${{ matrix.partial_sha }}
         run: |
           mkdir -p lab-output/impeller-existing-closure
-          for item in mixed fml crt; do
+          for item in mixed fml crt partial; do
             key="${item^^}_ID"; id="${!key}"
             key="${item^^}_SHA"; sha="${!key}"
             gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$item.zip"
@@ -64,7 +70,7 @@ jobs:
           echo "$CLANG_SHA  $RUNNER_TEMP/clang.zip" | sha256sum -c
           unzip -q "$RUNNER_TEMP/clang.zip" -d "$RUNNER_TEMP/clang"
       - name: Actual minimum internal-symbol closure using only existing objects
-        run: python3 scripts/consume-impeller-existing-closure.py "$RUNNER_TEMP/mixed" "$RUNNER_TEMP/fml" "$RUNNER_TEMP/crt" "$RUNNER_TEMP/clang/bin" lab-output/impeller-existing-closure
+        run: python3 scripts/consume-impeller-existing-closure.py "$RUNNER_TEMP/mixed" "$RUNNER_TEMP/fml" "$RUNNER_TEMP/crt" "$RUNNER_TEMP/clang/bin" lab-output/impeller-existing-closure "$RUNNER_TEMP/partial"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

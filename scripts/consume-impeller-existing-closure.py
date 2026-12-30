@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Consume existing FML/geometry and compiler-rt artifacts by real symbol closure."""
-import hashlib,json,pathlib,re,shutil,struct,subprocess,sys,tempfile
-mixed,fml,crt,tools,out=map(pathlib.Path,sys.argv[1:6])
+import functools,hashlib,json,pathlib,re,shutil,struct,subprocess,sys,tempfile
+mixed,fml,crt,tools,out,partial=map(pathlib.Path,sys.argv[1:7])
 clang=tools/"clang"; ar=tools/"llvm-ar"; linker=tools/"ld64.lld"
 out.mkdir(parents=True,exist_ok=True)
 def device_kind(p, ll):
@@ -74,7 +74,7 @@ def archive(dest,objects):
         assert hashlib.sha256(subprocess.check_output([str(ar),"p",str(dest),p.name])).hexdigest()==digest(p)
     return digest(dest)
 def eligible(s):
-    return bool(re.match(r"^__ZNK?(?:3fml|8impeller)",s)) or s in {"___udivti3","___umodti3","___udivmodti4"}
+    return bool(re.match(r"^__Z(?:N[KRV]*|TVN|TIN|TSN|GVN)(?:3fml|8impeller)",s)) or s in {"___udivti3","___umodti3","___udivmodti4"}
 old=json.loads((mixed/"strict-comparison.json").read_text())
 old_a=mixed/"libimpeller_renderer_complete_mixed_diagnostic.a"
 assert digest(old_a)==old["mixed_profile_archive_sha256"]
@@ -90,7 +90,10 @@ assert len(oldfml)==69 and all(r["result"]=="verified-iphoneos-arm64-lto" for r 
 crt_a=crt/"libFlutterCompilerRTDivision.a"
 assert digest(crt_a)=="b25e12b727d7d83a22121138c0a2aff28156986b5eac0e164ddb1a6691acf691"
 crt_checks={x.split()[1].removeprefix("./"):x.split()[0] for x in (crt/"SHA256SUMS").read_text().splitlines()}
-manifest={"source_commit":"95122026668d749d712dbdb069255e7385e5029f","compiler_sha256":digest(clang),"linker_sha256":digest(linker),"old_archive_sha256":digest(old_a),"old_fml_results_sha256":digest(fml/"native-subset/results.json"),"crt_archive_sha256":digest(crt_a),"previous_profile":"mixed diagnostic; legacy FML/header profile not coherent","selected":[],"rounds":[]}
+partial_manifest=json.loads((partial/"closure-manifest.json").read_text())
+reusable={r["name"]:r for r in partial_manifest["selected"]}
+assert len(reusable)==8
+manifest={"partial_native_artifact_manifest_sha256":digest(partial/"closure-manifest.json"),"source_commit":"95122026668d749d712dbdb069255e7385e5029f","compiler_sha256":digest(clang),"linker_sha256":digest(linker),"old_archive_sha256":digest(old_a),"old_fml_results_sha256":digest(fml/"native-subset/results.json"),"crt_archive_sha256":digest(crt_a),"previous_profile":"mixed diagnostic; legacy FML/header profile not coherent","selected":[],"rounds":[]}
 with tempfile.TemporaryDirectory() as d:
     tmp=pathlib.Path(d);old_objects=[]
     for name in names:
@@ -127,25 +130,32 @@ with tempfile.TemporaryDirectory() as d:
         cover={k:sorted(v[1]&eligible_now) for k,v in pool.items() if v[1]&eligible_now}
         if not cover: break
         universe=sorted({s for hits in cover.values() for s in hits})
-        assert len(universe)<=22,universe
         index={s:i for i,s in enumerate(universe)}
-        goal=(1<<len(universe))-1
-        dp={0:()}
-        for name,hits in sorted(cover.items()):
-            mask=sum(1<<index[s] for s in hits)
-            for existing,items in list(dp.items()):
-                nextmask=existing|mask
-                proposal=items+(name,)
-                if nextmask not in dp or (len(proposal),proposal)<(len(dp[nextmask]),dp[nextmask]):
-                    dp[nextmask]=proposal
-        chosen=dp[goal]
+        masks={k:sum(1<<index[s] for s in hits) for k,hits in cover.items()}
+        bybit={i:[k for k,mask in masks.items() if mask&(1<<i)] for i in range(len(universe))}
+        @functools.lru_cache(None)
+        def minimum(remaining):
+            if not remaining: return ()
+            i=min((i for i in bybit if remaining&(1<<i)),key=lambda j:len(bybit[j]))
+            options=[]
+            for name in sorted(bybit[i]):
+                rest=remaining&~masks[name]
+                options.append(tuple(sorted((name,*minimum(rest)))))
+            return min(options,key=lambda x:(len(x),x))
+        chosen=minimum((1<<len(universe))-1)
         print("ROUND",n,"MINIMUM_OBJECT_COVER",len(chosen),"SYMBOLS",len(universe),chosen,flush=True)
         for name in chosen:
             src,defs,origin,rel=pool.pop(name)
             dest=out/"consumed-native"/name
             dest.parent.mkdir(exist_ok=True)
             kind=device_kind(src,tmp/"tmp.ll")
-            if kind=="macho-ios-arm64": shutil.copyfile(src,dest)
+            if name in reusable:
+                oldnative=partial/"consumed-native"/name
+                assert reusable[name]["original_sha256"]==digest(src)
+                assert reusable[name]["native_sha256"]==digest(oldnative)
+                shutil.copyfile(oldnative,dest)
+                print("REUSED_PRIOR_PARTIAL_NATIVE",name,flush=True)
+            elif kind=="macho-ios-arm64": shutil.copyfile(src,dest)
             else: subprocess.run([str(clang),"-target","arm64-apple-ios15.0","-Werror=override-module","-O2","-c","-x","ir",str(src),"-o",str(dest)],check=True)
             assert device_kind(dest,tmp/"tmp.ll")=="macho-ios-arm64"
             actual_defs=symbols(dest)
