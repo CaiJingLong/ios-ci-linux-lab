@@ -1,0 +1,126 @@
+name: Verify iPhoneOS ARM64 leaf code on ARM Linux without firmware
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/linux-ios-leaf-abi-execution.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - name: Prepare exact open-source cross compiler
+        run: |
+          set -euo pipefail
+          curl -fLsS --retry 2 --max-time 300 'https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-arm64/+/git_revision:07d67299a15ce03b053736e2d31a668ee0576987' -o "$RUNNER_TEMP/clang.zip"
+          echo 'd9184447ddffff3697036c312e6faf884f27ccb6889475737ee3e6d1e7603861  '"$RUNNER_TEMP/clang.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/clang.zip" -d "$RUNNER_TEMP/ios-abi-clang"
+      - name: Cross compile and verify original iPhoneOS machine code, then run that isolated leaf on ARM Linux
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p report
+          out="$PWD/report"
+          cd "$RUNNER_TEMP"
+          tools="$RUNNER_TEMP/ios-abi-clang/bin"
+          cat > leaf.c <<'C'
+          // Own freestanding test source. No SDK, OS calls, imports, or data relocations.
+          unsigned long long ios_abi_leaf(unsigned long long a, unsigned long long b) {
+            return ((a ^ b) * 3ULL) + 7ULL;
+          }
+          C
+          "$tools/clang" -target arm64-apple-ios15.0 -O2 -ffreestanding -fno-stack-protector -fno-unwind-tables -fno-asynchronous-unwind-tables -c leaf.c -o "$out/leaf-ios.o"
+          "$tools/llvm-nm" -n "$out/leaf-ios.o" | tee "$out/macho-symbols.txt"
+          "$tools/llvm-objdump" --macho --disassemble "$out/leaf-ios.o" > "$out/disassembly.txt"
+          python3 - "$out" <<'PY'
+          import pathlib, struct, sys, hashlib, json
+          r=pathlib.Path(sys.argv[1])
+          b=(r/"leaf-ios.o").read_bytes()
+          assert struct.unpack_from("<II",b)==(0xfeedfacf,0x0100000c)
+          assert struct.unpack_from("<I",b,12)[0]==1
+          count=struct.unpack_from("<I",b,16)[0]
+          pos=32; platform=set(); text_section=None; sec_index=0; symtab=None
+          for _ in range(count):
+              cmd,size=struct.unpack_from("<II",b,pos)
+              assert size>=8 and pos+size<=len(b)
+              if cmd==0x32:
+                  platform.add(struct.unpack_from("<I",b,pos+8)[0])
+              elif cmd==0x2:
+                  symtab=struct.unpack_from("<IIII",b,pos+8)
+              elif cmd==0x19:
+                  for i in range(struct.unpack_from("<I",b,pos+64)[0]):
+                      sec_index+=1
+                      off=pos+72+80*i
+                      sectname=b[off:off+16].rstrip(b"\0")
+                      segname=b[off+16:off+32].rstrip(b"\0")
+                      addr,length,offset,align,reloff,nreloc=struct.unpack_from("<QQIIII",b,off+32)
+                      if (segname,sectname)==(b"__TEXT",b"__text"):
+                          assert text_section is None
+                          text_section=(sec_index,addr,length,offset,nreloc)
+              pos+=size
+          assert platform=={2} and text_section and symtab
+          idx,addr,length,off,nreloc=text_section
+          assert nreloc==0 and length>0 and off+length<=len(b)
+          so,n,strings,string_size=symtab
+          matches=[]
+          undefined=[]
+          for k in range(n):
+              start=so+16*k
+              strx,typ,sect,desc,value=struct.unpack_from("<IBBHQ",b,start)
+              if strx>=string_size: continue
+              end=b.find(b"\0",strings+strx,strings+string_size)
+              if end<0:continue
+              name=b[strings+strx:end]
+              if name and (typ & 0xe)==0 and (typ & 1): undefined.append(name.decode("ascii",errors="replace"))
+              if name==b"_ios_abi_leaf": matches.append((typ,sect,value))
+          assert not undefined,undefined
+          assert len(matches)==1
+          typ,sect,value=matches[0]
+          assert typ&0xe==0xe and sect==idx and value==addr
+          section=b[off:off+length]
+          (r/"leaf-text.bin").write_bytes(section)
+          result={"macho_platform":2,"cpu":"arm64","filetype":"MH_OBJECT","function_symbol":"_ios_abi_leaf",
+                  "text_bytes":len(section),"text_sha256":hashlib.sha256(section).hexdigest(),"relocations":nreloc,
+                  "external_undefined":undefined,"scope":"One freestanding own-code leaf, not a complete Mach-O loader, iOS runtime, firmware, SDK or app."}
+          (r/"object-verification.json").write_text(json.dumps(result,indent=2)+"\n")
+          print(json.dumps(result,indent=2))
+          PY
+          # Embed the exact already-generated iPhoneOS text bytes into a normal
+          # native Linux test harness; no guest OS, runtime emulation, or arbitrary loading.
+          cat > leaf.S <<ASM
+          .text
+          .p2align 2
+          .global ios_abi_leaf
+          .type ios_abi_leaf, %function
+          ios_abi_leaf:
+          .incbin "$out/leaf-text.bin"
+          .size ios_abi_leaf, .-ios_abi_leaf
+          .section .note.GNU-stack,"",%progbits
+          ASM
+          cat > harness.c <<'C'
+          #include <stdint.h>
+          #include <stdio.h>
+          #include <assert.h>
+          extern unsigned long long ios_abi_leaf(unsigned long long, unsigned long long);
+          int main(void) {
+            uint64_t a=UINT64_C(0x123456789abcdef0),b=UINT64_C(0x0102030405060708);
+            for(unsigned i=0;i<1000;i++) {
+              uint64_t expected=((a ^ b)*UINT64_C(3))+UINT64_C(7);
+              assert(ios_abi_leaf(a,b)==expected);
+              a=a*UINT64_C(6364136223846793005)+1;
+              b^=a;
+            }
+            puts("NATIVE_IPHONEOS_LEAF_ABI_CASES_PASSED 1000/1000");
+            return 0;
+          }
+          C
+          cc -O2 harness.c leaf.S -o "$RUNNER_TEMP/abi-harness"
+          "$RUNNER_TEMP/abi-harness" | tee "$out/execution.log"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: native-ios-leaf-abi-evidence
+          path: report
+          retention-days: 14
