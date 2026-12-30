@@ -1,0 +1,149 @@
+[
+  {
+    "id": 18239685327,
+    "name": "ui-dart-state",
+    "sha": "641aca3dd61fea4fcdf0cb49f8e793c5160f5b77aa529f6a9d1bfde0f59db591",
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18240375528,
+    "name": "taskrunners-platformmessage",
+    "sha": "28868f3220b9f3b5084e4152eb3bbc453a1c92c1cb0ae0dce4fe09cdf5bf22dc",
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18239966774,
+    "name": "platformconfig",
+    "sha": "241c846c1a51ddb44a5bcb190412e4596243d8ebd605add9a6b370db48d7636f",
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18240955208,
+    "name": "fml6",
+    "sha": "3841a3645eb9db6ee5958c140c75efd75ac6422de054bd43e07e369a87427220",
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18238788596,
+    "name": "icu254",
+    "sha": null,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18240176102,
+    "name": "displaylist55",
+    "sha": null,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18240791476,
+    "name": "typographer13",
+    "sha": null,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18239049194,
+    "name": "common-assets7",
+    "sha": null,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18240511639,
+    "name": "flow36",
+    "sha": null,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18240008694,
+    "name": "ui3",
+    "sha": "e2d68ad467f9b6b40089bb10fd16908f752831f6ae2233d49f7d5334add8ac32",
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18240612981,
+    "name": "graphics14",
+    "sha": null,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18241298655,
+    "name": "graphics23",
+    "sha": null,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18241881354,
+    "name": "gpu12",
+    "sha": null,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18241812292,
+    "name": "window8",
+    "sha": null,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18240934415,
+    "name": "txt15",
+    "sha": null,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18242776038,
+    "name": "painting6",
+    "sha": null,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18241681747,
+    "name": "entity66",
+    "sha": null,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18240864862,
+    "name": "entity69",
+    "sha": null,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18242330967,
+    "name": "builtin19",
+    "sha": null,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18240343170,
+    "name": "fml-mapping",
+    "sha": "8281eacb61ca3a7438f9ab8826301d20d0762803107e43f96a28b97f98f7e1b0",
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18242577158,
+    "name": "openat-repair",
+    "sha": "b9618e4bc5183084d054c86588051345cfbe0e2279e16371b8a0812d1f488be3",
+    "role": "incremental actual retained source payload",
+    "policy": "openat-overlay"
+  }
+]
