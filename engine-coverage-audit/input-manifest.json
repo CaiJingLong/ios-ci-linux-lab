@@ -84,6 +84,12 @@
     "role": "mixed renderer complete archive"
   },
   {
+    "name": "impeller_reused88",
+    "id": 18226998960,
+    "sha": "d31da281be9660dc3654e3034256b7429d473143bda9ed4d7599970787411e2b",
+    "role": "actual prior 88-member reuse inventory with source provenance"
+  },
+  {
     "name": "impeller_absl94",
     "id": 18227986240,
     "sha": "ffb31072b9fd1553c390acfdf91bd2ac0c861da73a709ee0472974421aca407a",
