@@ -1,0 +1,55 @@
+name: Impeller allocator and validation device dependencies
+on:
+  push:
+    branches: [engine-metal-native-stage]
+    paths: ['.github/workflows/linux-impeller-dependency-stage.yml', 'scripts/linux-engine-impeller-dependency-stage.sh', 'scripts/compile-impeller-dependency-objects.py', 'scripts/package-impeller-dependency-stage.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  impeller-deps:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            fml_artifact: 18207972764
+            fml_sha: a68df66c3484d93b52749047bace7bb0c7ab61748c41b0118ac4f85732df5374
+            metal_artifact: 18220276372
+            metal_sha: 5152533ba459e24fe3629efe72232bb1575bfbf8162602d3b4e419594ac5c009
+          - runner: ubuntu-24.04-arm
+            fml_artifact: 18208181891
+            fml_sha: 9cb81050827cd1da39cbf4ef67835a317fa50d08c47e232bf6a72c87b37291e0
+            metal_artifact: 18219562604
+            metal_sha: ab35c4687f0c536ac5fdc31c9c009fa8a8ce561ebbf57a9fa8ea3644f5271f14
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Download and digest-check prior FML objects and Metal symbol inventory
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FML_ARTIFACT: ${{ matrix.fml_artifact }}
+          FML_SHA: ${{ matrix.fml_sha }}
+          METAL_ARTIFACT: ${{ matrix.metal_artifact }}
+          METAL_SHA: ${{ matrix.metal_sha }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$FML_ARTIFACT/zip" > "$RUNNER_TEMP/fml.zip"
+          echo "$FML_SHA  $RUNNER_TEMP/fml.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/fml.zip" -d "$RUNNER_TEMP/fml-old"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$METAL_ARTIFACT/zip" > "$RUNNER_TEMP/metal.zip"
+          echo "$METAL_SHA  $RUNNER_TEMP/metal.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/metal.zip" -d "$RUNNER_TEMP/metal-archive"
+      - name: Compile only genuine allocator and validation GN device object commands
+        env:
+          ENGINE_GN_FOCUS: metal-objects
+          ENGINE_METAL_DIRECT: '1'
+        run: bash scripts/linux-engine-impeller-dependency-stage.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: impeller-dependency-stage-${{ matrix.runner }}
+          path: lab-output/engine-impeller-dependencies
+          retention-days: 14
