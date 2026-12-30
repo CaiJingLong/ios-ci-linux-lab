@@ -1,0 +1,59 @@
+name: Original Flutter final small source sets missing GN targets to native iPhoneOS
+on:
+  push:
+    branches: [engine-parallel-final-small]
+    paths:
+      - '.github/workflows/linux-final-small-gn-native.yml'
+      - 'scripts/linux-final-small-gn-native.sh'
+      - 'scripts/compile-final-small-gn-targets.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  final-small:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Checkout exact previously successful UI replay helpers
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: CaiJingLong/ios-ci-linux-lab
+          ref: 98ccfece9d06b75f619f23cfbcf11b68d81422fa
+          path: pinned-helpers
+          persist-credentials: false
+      - name: Retrieve exact historical GN plan and global missing target index
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          while read -r label id run head sha; do
+            p="$RUNNER_TEMP/$label"
+            mkdir -p "$p"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" > "$p.metadata.json"
+            jq -e --arg sha "sha256:$sha" --arg head "$head" --argjson id "$id" --argjson run "$run" '.id==$id and .digest==$sha and .expired==false and .workflow_run.id==$run and .workflow_run.head_sha==$head' "$p.metadata.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$p.zip"
+            echo "$sha  $p.zip" | sha256sum -c
+            unzip -q "$p.zip" -d "$p"
+          done <<'INPUTS'
+          final-small-global-index 18242549341 52755503134 7a58bc894fd04485bf7ab462c417ae53e3913066 b518532bb02f53503463c9c6917a1cfdfaad0dd4f12889e1f5e2586e50497b5d
+          final-small-historical-plan 18207972764 52670065509 ae482c16bf035b528b4a708220dc75f964a1a97a a68df66c3484d93b52749047bace7bb0c7ab61748c41b0118ac4f85732df5374
+          final-small-prior-builtin 18244085672 52757066713 8547133380897fb3c7276ff058c47b30026f06be 3bcd0eaed839dbec3967064cb2453d8ec7111295acbe042fc79d9be22c803385
+          final-small-runtime-prior 18235151525 52736403163 a4c396200b695b0002afea8c0e9369422033707d 8bbc0c9bd93a146043c92b8fb41535ff35c0d3141a943c20a58a8c548e390567
+          INPUTS
+          test -s "$RUNNER_TEMP/final-small-runtime-prior/flutter-runtime-device-stage-manifest.json"
+          test -s "$RUNNER_TEMP/final-small-prior-builtin/manifest.json"
+          test -s "$RUNNER_TEMP/final-small-global-index/baseline-missing-valid-payload.csv"
+          test -s "$RUNNER_TEMP/final-small-historical-plan/ninja-commands.txt"
+      - name: Replay exactly 3 original GN source commands; retain partial objects
+        run: bash scripts/linux-final-small-gn-native.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: original-final-small-gn-native-ubuntu-24.04
+          path: lab-output/engine-final-small-gn-native
+          retention-days: 14
