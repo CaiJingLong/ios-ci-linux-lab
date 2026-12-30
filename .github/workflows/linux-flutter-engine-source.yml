@@ -1,0 +1,71 @@
+name: Flutter Engine iPhoneOS source build on Linux
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/linux-flutter-engine-source.yml', 'scripts/linux-engine-source-probe.sh']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  engine-framework:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Attempt upstream iPhoneOS engine GN and Ninja build
+        run: bash scripts/linux-engine-source-probe.sh gn
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: engine-framework-${{ matrix.runner }}
+          path: lab-output/engine-source-gn
+          retention-days: 14
+  engine-shaders:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Compile actual upstream iOS Metal shader source
+        run: bash scripts/linux-engine-source-probe.sh shaders
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: engine-shaders-${{ matrix.runner }}
+          path: lab-output/engine-source-shaders
+          retention-days: 14
+  engine-native-component:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install public LLVM cross tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends clang llvm lld
+          echo /usr/lib/llvm-18/bin >> "$GITHUB_PATH"
+      - name: Compile actual Flutter darwin source to iPhoneOS ARM64
+        run: bash scripts/linux-engine-source-probe.sh native
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: engine-native-${{ matrix.runner }}
+          path: lab-output/engine-source-native
+          retention-days: 14
