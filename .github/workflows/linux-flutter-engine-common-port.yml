@@ -1,0 +1,28 @@
+name: Flutter Engine Darwin common native port
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/linux-flutter-engine-common-port.yml', 'scripts/linux-engine-common-port.sh']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  darwin-common:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Build actual Darwin common ObjC/C++ engine source for arm64 devices
+        run: bash scripts/linux-engine-common-port.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: engine-common-port-${{ matrix.runner }}
+          path: lab-output/engine-common-port
+          retention-days: 14
