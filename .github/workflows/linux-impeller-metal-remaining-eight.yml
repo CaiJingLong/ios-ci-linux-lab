@@ -2,6 +2,7 @@ name: Impeller Metal complete 24-object iPhoneOS native objects on Linux
 on:
   push:
     branches: [engine-metal-native-stage]
+    paths: ['scripts/linux-engine-gn-port.sh', 'scripts/adapt-metal-device-headers.py', 'scripts/package-metal-device-stage.py']
 permissions:
   contents: read
 jobs:
