@@ -122,7 +122,14 @@ for i in $(seq 1 35); do
     test "$(git -C "$src/flutter/third_party/zlib" rev-parse HEAD)" = 7eda07b1e067ef3fd7eea0419c88b5af45c9a776
     git -C "$src/flutter/third_party/zlib" rev-parse HEAD > "$out/zlib-source-revision.txt"
     git -C "$src/flutter/third_party/zlib" diff --exit-code
-    ninja -C out/ios_release -t targets all | awk -F ': ' '$1 ~ /^obj\/flutter\/third_party\/zlib\/.*\.o$/ {print $1}' | sort -u > "$out/zlib-device-targets.txt"
+    ninja -C out/ios_release -t targets all | awk -F ': ' '$1 ~ /^obj\/flutter\/third_party\/zlib\/.*\.o$/ {print $1}' | sort -u > "$out/zlib-all-device-targets.txt"
+    python3 - "$RUNNER_TEMP/zlib-inventory/next-zlib-targets.json" "$out" <<'PY'
+import json,pathlib,sys
+p,out=map(pathlib.Path,sys.argv[1:]);wanted={r["target"] for r in json.loads(p.read_text())};actual=set((out/"zlib-all-device-targets.txt").read_text().splitlines())
+assert len(wanted)==19 and wanted<=actual,(wanted-actual)
+(out/"zlib-device-targets.txt").write_text("\n".join(sorted(wanted))+"\n")
+print("EXCLUDED_NON_FRAMEWORK_ZLIB_TARGETS",sorted(actual-wanted))
+PY
     cat "$out/zlib-device-targets.txt"
     test "$(wc -l < "$out/zlib-device-targets.txt")" -eq 19
     mapfile -t targets < "$out/zlib-device-targets.txt"
