@@ -122,6 +122,7 @@ for i in $(seq 1 35); do
     probe gn-exact-clang "$work/gn" gen out/ios_release --script-executable="$(command -v python3)" --check --args="$args linux_ios_clang_dir=\"$clang_dir/bin\""
     test "$(cat "$out/gn-exact-clang.exit")" = 0
     test "$(git -C "$checkout" rev-parse HEAD)" = "$rev"
+    dart_dir="$src/flutter/third_party/dart"
     git -C "$dart_dir" diff --exit-code -- runtime/bin runtime/include
     # Audit complete exact owners from the historical missing inventory and original GN.
     # No shared loader owner, builtin, IO, ICU or retained AOT target is selected.
