@@ -1,0 +1,146 @@
+[
+  {
+    "name": "plan5010_x64",
+    "id": 18207972764,
+    "sha": "a68df66c3484d93b52749047bace7bb0c7ab61748c41b0118ac4f85732df5374",
+    "role": "baseline FML/geometry LTO + exact full plan"
+  },
+  {
+    "name": "plan5010_arm",
+    "id": 18208181891,
+    "sha": "9cb81050827cd1da39cbf4ef67835a317fa50d08c47e232bf6a72c87b37291e0",
+    "role": "ARM full plan+same producer"
+  },
+  {
+    "name": "prior_plan_x64",
+    "id": 18208065666,
+    "sha": "fb098d5c72eac0a11baeb056c71119c90609cb48853bf0950a3b3e6f7228f097",
+    "role": "earlier plan"
+  },
+  {
+    "name": "older5085_x64",
+    "id": 18207466031,
+    "sha": "ada9435dafab2b6c862fa7ef5503335906e0b5246b89fec7d532260321331887",
+    "role": "earlier evidence, not necessarily full plan"
+  },
+  {
+    "name": "stage_index",
+    "id": 18224804561,
+    "sha": "722a8fbde9a4f163066b5f5ca129aac08094018f04aed9aaddbf96210c2ebade",
+    "role": "evidence catalog"
+  },
+  {
+    "name": "dart534",
+    "id": 18216086571,
+    "sha": "a0756086aa402b0ce04f19cbc4f37c9c86e46de8df38b8722166e8e3dfb37bd2",
+    "role": "verified source VM native closure; different stage configuration"
+  },
+  {
+    "name": "skia581",
+    "id": 18215541945,
+    "sha": "0f4ae5793840b9c1a6f3904f197039a3a4145fa68ca45781846ea46fdca060bc",
+    "role": "compiled 581; retained sample only"
+  },
+  {
+    "name": "boringssl442",
+    "id": 18219910114,
+    "sha": "159e9d1ad5894afb91f7c8423bb7f0ce6aaa5eb9fa19c041a9666078f124a675",
+    "role": "native source closure"
+  },
+  {
+    "name": "metal24",
+    "id": 18218723757,
+    "sha": "5b0b58e98ff16c2c205d78874341e9e3c9f60e8e840502ebb7725abc14f8db80",
+    "role": "native backend objects"
+  },
+  {
+    "name": "impeller_dep6",
+    "id": 18220696439,
+    "sha": "468172207341c4b09626926f6ca69d4e4cd865c172a0b99e6bc292827653608c",
+    "role": "mixed FML+new objects"
+  },
+  {
+    "name": "impeller_mixed30",
+    "id": 18219833545,
+    "sha": "4fea1568d2f7636d799b159c49464975ac85ce25e6b7a9bc085420e171ec2d01",
+    "role": "mixed archive diagnostics"
+  },
+  {
+    "name": "impeller_core46",
+    "id": 18224929411,
+    "sha": "9ea4f73fbba7e023cb67cf9de44296a0172f53570a24e8cf27eaa8c17d55ed3a",
+    "role": "mixed core archive"
+  },
+  {
+    "name": "impeller_pipeline56",
+    "id": 18225766668,
+    "sha": "d680773257b2563aa569a9dc5301a6581d8536537992b35be7d520fdaeaed830",
+    "role": "mixed renderer pipeline archive"
+  },
+  {
+    "name": "impeller_rest72",
+    "id": 18226425918,
+    "sha": "98d356919db13ca493db9b2e7967a4f936a1eb8f7fd4df7ec98c81a596e8c80c",
+    "role": "mixed renderer complete archive"
+  },
+  {
+    "name": "impeller_absl107",
+    "id": 18229155801,
+    "sha": "66d04d4c7095b9082860f5827efeb9f664f92cb3a0ed5cae467845c80122e59c",
+    "role": "mixed abseil transitive archive"
+  },
+  {
+    "name": "impeller_numeric6",
+    "id": 18230225805,
+    "sha": "fbf2c94a94204ef0f965fde9c2e5d7bc8ef211fd7a26945335c17ee6e41bd0be",
+    "role": "numeric native stage"
+  },
+  {
+    "name": "impeller_cord4",
+    "id": 18231365350,
+    "sha": "d262bb005cf388ea28f045963b7acf3e5adf703ed84c3ddabe8cfb4144939101",
+    "role": "cord native stage"
+  },
+  {
+    "name": "runtime49",
+    "id": 18225789384,
+    "sha": "7e9131db3372e1a2ef2af7fe232bdc8633001574cf1de6c8b2721ca659937ac8",
+    "role": "historical exact GN command/payload mapping"
+  },
+  {
+    "name": "runtime19",
+    "id": 18228470463,
+    "sha": "fcab574b945d54040936ab7d4e7597c439666bc3c319b63ee868b5355888fb76",
+    "role": "historical exact GN command/payload mapping"
+  },
+  {
+    "name": "runtime3",
+    "id": 18229442287,
+    "sha": "1592c7e1c1966f7b9aeec033f2fd72cdc6b65b0107204b8317ce5f849ac65c96",
+    "role": "historical exact GN command/payload mapping"
+  },
+  {
+    "name": "runtime_active70",
+    "id": 18230564658,
+    "sha": "0fad4141e93332ed60fdeee4f303791c114fffc09f3a4617caf2d861616c6974",
+    "role": "final compatible profile 70 active and 71 evidence"
+  },
+  {
+    "name": "compiler_rt4",
+    "id": 18229057366,
+    "sha": "1e6f5f3bd74ffd4aaa65340279cc657229fea5d58c2192966f03791e83ff46ab",
+    "role": "extra compiler-rt archive; not necessarily GN source target"
+  },
+  {
+    "name": "swift3",
+    "id": 18220381590,
+    "sha": "53a9a6a152524321ad2109c82bfe5b879b576a1b754d6ca8233146e93b935292",
+    "role": "prototype alternatives; not original Swift graph targets"
+  },
+  {
+    "name": "swift_splash",
+    "id": 18225266887,
+    "sha": "e823ee5dc39fb816e15d87218cc728764adcb79f37a0cdd5b1623dc9a43c8b08",
+    "role": "prototype alternative; not original Swift graph target"
+  }
+]

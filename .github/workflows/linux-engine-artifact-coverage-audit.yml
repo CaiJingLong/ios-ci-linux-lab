@@ -1,0 +1,28 @@
+name: Audit original Flutter.framework Ninja plan against retained artifacts
+on:
+  push:
+    branches: [engine-swift-device-stage]
+    paths:
+      - '.github/workflows/linux-engine-artifact-coverage-audit.yml'
+      - 'engine-coverage-audit/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Inspect exact ZIPs and plans without compiler
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 engine-coverage-audit/audit.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: engine-artifact-coverage-audit
+          path: lab-output/engine-coverage-audit
+          retention-days: 30
