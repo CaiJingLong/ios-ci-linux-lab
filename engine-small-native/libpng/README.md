@@ -1,0 +1,1 @@
+Independent original GN libpng 19 target stage. Audits exact coverage rows before compiling only libpng. Fetches Flutter DEPS-pinned zlib header inputs without compiling zlib. Native iPhoneOS ARM64 object identities and strict isolated dependency diagnostics are retained, not a complete runtime or framework.
