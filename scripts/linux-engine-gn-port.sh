@@ -114,6 +114,11 @@ for i in $(seq 1 35); do
     # pinned sources but does not depend on building Swift/Metal framework code.
     build_target=flutter_framework
     if [ "$focus" = dart-aot ]; then
+      python3 "$root/scripts/adapt-dart-device-headers.py" "$sdk" "$out/dart-public-headers.patch"
+      "$clang_dir/bin/clang++" -target arm64-apple-ios15.0 -isysroot "$sdk" -nostdinc++ -Werror -std=c++20 -c "$root/scripts/verify-dart-device-header-abi.cpp" -o "$out/dart-public-header-probe.o"
+      "$clang_dir/bin/llvm-objdump" --macho --private-headers "$out/dart-public-header-probe.o" > "$out/dart-public-header-probe.macho.txt"
+      grep -E 'platform[[:space:]]+ios' "$out/dart-public-header-probe.macho.txt"
+      echo DART_PUBLIC_HEADER_ABI_PROBE_COMPILED_IOS_ARM64
       dart_dir="$src/flutter/third_party/dart"
       test "$(git -C "$dart_dir" rev-parse HEAD)" = "$dart"
       dart_patch="$root/patches/dart-runtime-ios-port.patch"
@@ -152,7 +157,7 @@ for i in $(seq 1 35); do
       echo "DART_AOT_TARGET_OBJECTS $(wc -l < "$out/dart-aot-object-paths.txt")"
       verified=0
       while IFS= read -r object; do
-        if file -b "$object" | grep -Fq 'LLVM IR bitcode'; then
+        if file -b "$object" | grep -Eq '^LLVM (IR )?bitcode'; then
           name="$(basename "$object")"
           if "$clang_dir/bin/clang" -target arm64-apple-ios15.0 -Werror=override-module -S -emit-llvm -x ir "$object" -o "$out/dart-aot-native-objects/$name.ll" && grep -F 'target triple = "arm64-apple-ios15.0.0"' "$out/dart-aot-native-objects/$name.ll"; then
             cp "$object" "$out/dart-aot-native-objects/$verified-$name"
