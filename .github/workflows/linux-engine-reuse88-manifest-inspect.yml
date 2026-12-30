@@ -1,0 +1,30 @@
+name: Inspect exact 88-member reuse producer mapping schema
+on:
+  push:
+    branches: [engine-swift-device-stage]
+    paths: ['.github/workflows/linux-engine-reuse88-manifest-inspect.yml']
+permissions:
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18226998960/zip" > reuse.zip
+          echo 'd31da281be9660dc3654e3034256b7429d473143bda9ed4d7599970787411e2b  reuse.zip' | sha256sum -c
+          python3 - <<'PY'
+          import zipfile,json
+          with zipfile.ZipFile("reuse.zip") as z:
+              print("MEMBERS",z.namelist())
+              for name in z.namelist():
+                  if name.endswith(".json"):
+                      v=json.loads(z.read(name))
+                      print("JSON",name, list(v) if isinstance(v,dict) else len(v) if isinstance(v,list) else type(v))
+                      if isinstance(v,list):print("EXAMPLE",str(v[:2])[:2000])
+                      else:
+                          for k,value in v.items():
+                              if isinstance(value,list):print("LIST",k,len(value),str(value[:2])[:2000])
+                              elif isinstance(value,dict) and ("manifest" in name or "reuse" in name):print("DICT",k,len(value),str(list(value.items())[:2])[:2000])
+          PY
