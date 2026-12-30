@@ -95,4 +95,66 @@ __END_DECLS
 p.write_text(header)
 diff.extend(difflib.unified_diff([], header.splitlines(True), fromfile="a/"+path, tofile="b/"+path))
 
+# Additional exact libc++ filesystem errors from run 52681621797.
+# Apple open-source XNU f6217f891ac0bb64f3d375211650a4c1ff8ca1ea:
+# bsd/sys/stat.h and bsd/sys/_types/_s_ifmt.h.
+add("sys/stat.h", """int fchmod(int, mode_t);
+int fchmodat(int, const char *, mode_t, int);
+#ifndef S_IFBLK
+#define S_IFBLK 0060000
+#endif
+#ifndef S_IFCHR
+#define S_IFCHR 0020000
+#endif
+#ifndef S_IFIFO
+#define S_IFIFO 0010000
+#endif
+#ifndef S_IFSOCK
+#define S_IFSOCK 0140000
+#endif
+#ifndef S_ISBLK
+#define S_ISBLK(m) (((m) & S_IFMT) == S_IFBLK)
+#endif
+#ifndef S_ISCHR
+#define S_ISCHR(m) (((m) & S_IFMT) == S_IFCHR)
+#endif
+#ifndef S_ISFIFO
+#define S_ISFIFO(m) (((m) & S_IFMT) == S_IFIFO)
+#endif
+#ifndef S_ISSOCK
+#define S_ISSOCK(m) (((m) & S_IFMT) == S_IFSOCK)
+#endif""")
+# Apple open-source copyfile 9f91eb6ced021952278816cdc76ad68da8631ccb,
+# copyfile.h. These are public types/functions, not a replacement copy routine.
+path = "copyfile.h"
+p = usr / path
+assert not p.exists(), path
+header = """#pragma once
+#include <stdint.h>
+#include <sys/cdefs.h>
+typedef struct _copyfile_state *copyfile_state_t;
+typedef uint32_t copyfile_flags_t;
+#define COPYFILE_ACL (1<<0)
+#define COPYFILE_STAT (1<<1)
+#define COPYFILE_XATTR (1<<2)
+#define COPYFILE_DATA (1<<3)
+#define COPYFILE_METADATA (COPYFILE_SECURITY | COPYFILE_XATTR)
+#define COPYFILE_SECURITY (COPYFILE_STAT | COPYFILE_ACL)
+#define COPYFILE_ALL (COPYFILE_METADATA | COPYFILE_DATA)
+#define COPYFILE_EXCL (1<<17)
+#define COPYFILE_CLONE (1<<24)
+#define COPYFILE_CLONE_FORCE (1<<25)
+#define COPYFILE_STATE_COPIED 8
+__BEGIN_DECLS
+copyfile_state_t copyfile_state_alloc(void);
+int copyfile_state_free(copyfile_state_t);
+int copyfile(const char *, const char *, copyfile_state_t, copyfile_flags_t);
+int fcopyfile(int, int, copyfile_state_t, copyfile_flags_t);
+int copyfile_state_get(copyfile_state_t, uint32_t, void *);
+int copyfile_state_set(copyfile_state_t, uint32_t, const void *);
+__END_DECLS
+"""
+p.write_text(header)
+diff.extend(difflib.unified_diff([], header.splitlines(True), fromfile="a/"+path, tofile="b/"+path))
+
 output.write_text("".join(diff))
