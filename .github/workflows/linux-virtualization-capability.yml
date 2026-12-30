@@ -1,0 +1,51 @@
+name: Probe Linux runner virtualization capability without guest software
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/linux-virtualization-capability.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 5
+    steps:
+      - name: Inspect machine architecture and KVM device access (no guest OS)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p report
+          {
+            uname -a
+            lscpu | grep -E '^Architecture:|^Virtualization:|^Hypervisor vendor:|^CPU\(s\):|^Model name:' || true
+            free -m
+            df -h /
+            if test -e /dev/kvm; then ls -l /dev/kvm; else echo KVM_DEVICE_ABSENT; fi
+            python3 - <<'PY'
+          import os, fcntl, json
+          result = {"architecture": os.uname().machine, "kvm_device_present": os.path.exists("/dev/kvm")}
+          try:
+              with open("/dev/kvm", "rb+", buffering=0) as f:
+                  version = fcntl.ioctl(f, 0xAE00) # KVM_GET_API_VERSION
+                  result["kvm_api_version"] = version
+                  fd = fcntl.ioctl(f, 0xAE01, 0) # create empty VM descriptor only; no guest boot or software
+                  os.close(fd)
+                  result["empty_vm_descriptor_created"] = True
+          except OSError as e:
+              result["error"] = str(e)
+              result["empty_vm_descriptor_created"] = False
+          print(json.dumps(result, indent=2))
+          with open("report/kvm.json", "w") as out:
+              json.dump(result, out, indent=2)
+          PY
+          } | tee report/host.txt
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: kvm-capability-${{ matrix.runner }}
+          path: report
+          retention-days: 14
