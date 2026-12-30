@@ -1,0 +1,39 @@
+name: Batch complete ICU icui18n 254 original iPhoneOS device units
+on:
+  push:
+    branches: [engine-parallel-icu-i18n]
+    paths: ['.github/workflows/linux-icu-i18n-batch.yml','engine-icu-i18n/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  icu-i18n:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify exact missing target and prior ICU public-header inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p lab-output/engine-icu-i18n-stage
+          while read -r name id sha; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$name.zip"
+            echo "$sha  $RUNNER_TEMP/$name.zip" | sha256sum -c
+            unzip -q "$RUNNER_TEMP/$name.zip" -d "$RUNNER_TEMP/$name"
+            echo "$name artifact=$id sha256=$sha" >> lab-output/engine-icu-i18n-stage/input-artifacts.txt
+          done <<'INPUTS'
+          global-index 18239566647 02ec76e6e4f1758d47000a047a38cfe411bac0af6cb497c7d11ad951d16f7429
+          coverage 18232956282 6546b180cd5fcd31ed0f2aba335e11a1d95b812de2f5f28711ca5bcf011bf78b
+          icu-profile 18236554121 4b09a52621d23ff811cee2510819e25193e1c59933d5f0696ffe47faccd2528e
+          INPUTS
+      - name: Batch original GN device commands, ABI verification and partial retention
+        run: bash engine-icu-i18n/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: icu-i18n-native-device-batch
+          path: lab-output/engine-icu-i18n-stage
+          retention-days: 14
