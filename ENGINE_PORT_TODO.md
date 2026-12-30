@@ -23,7 +23,7 @@ The milestone count is not a percentage of effort. The remaining Swift, Metal, s
 
 ## Device acceptance utility (separate from full-engine milestones)
 
-The [native firmware-compatible device probe](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52666138087/artifacts/18206270680) was built on Linux and includes actual source-built FlutterHourFormat, real GPU compute control, source MSL compilation and candidate Scion MTLB load/function checks. It contains no official/prebuilt Flutter.framework. Follow [sign/install steps](device-engine-probe/README.md); the actual iPhone S/W result remains pending. The unsigned probe itself is not evidence that the device accepts its candidate shaders.
+The [native device probe](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52666138087/artifacts/18206270680) was built on Linux and includes actual source-built FlutterHourFormat, real GPU compute control, source MSL compilation and candidate Scion MTLB load/function checks. It contains no official/prebuilt Flutter.framework. Follow [sign/install steps](device-engine-probe/README.md); the actual iPhone S/W result remains pending. The unsigned probe itself is not evidence that the device accepts its candidate shaders.
 
 ## Reproducibility corrections
 
@@ -32,3 +32,9 @@ The first isim compatibility-header snapshot hardcodes x86_64 simulator macros. 
 Upstream portability patch: [flutter-engine-linux-host-gn.patch](patches/flutter-engine-linux-host-gn.patch). The patch keeps Linux as the real host, chooses Linux host tools, configures an actual ARM64 iPhoneOS target compiler and corrects the embedder archive's host/target confusion; opt-in external SDK/header root only. Native headers are incomplete. The host sysroot is upstream's Debian sysroot and not an Apple SDK.
 
 Workgroup naming: `ios-ci-linux-` prefix for future independent repos. The current lab remains the parent experiment; no separate engine repository is necessary while the reproducible patch is still experimental.
+
+### Latest build continuation (11:10 UTC+8)
+
+- [run 52667386274](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52667386274) reached 1,920/5,085 actual Ninja steps on ARM Linux, then failed on real compatibility header errors and missing header-only source dependency. The errors were corrected independently in the local compiler probe; this older run is not successful.
+- [Latest run 52668770540](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52668770540) resolves pinned header-only DEPS from the actual generated Ninja command include roots, in addition to GN imports and dry-run missing inputs. Local `libcxx.charconv.o` previously failed on `shared/fp_bits.h`; fetching the pinned LLVM libc tree fixed this exact native Linux host object. Full framework is still not produced.
+- **New runtime-MSL device verifier**: [run 52668661554](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52668661554), [unsigned artifact](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52668661554/artifacts/18206957214), [signing/readme](device-msl-verifier/README.md). The successful Linux build packages all 64 genuine MSL sources and reflection data (16 vertex / 48 fragment); the physical iPhone should compile them through Metal, check exact function names and shader stages, record per-file and total times, and create a real solid-fill render pipeline. It contains no Scion or prebuilt engine. Runtime results remain unverified until tested on the phone.
