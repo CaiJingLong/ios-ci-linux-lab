@@ -1,0 +1,88 @@
+[
+  {
+    "name": "connection",
+    "objects": [
+      "FlutterConnectionCollection.o"
+    ],
+    "header": "swift-objc-port/FlutterConnectionCollection.h",
+    "abi": [],
+    "run": 52681874660,
+    "artifacts": [
+      {
+        "id": 18212083196,
+        "name": "swift-objc-port-ubuntu-24.04-arm",
+        "digest": "sha256:a9e864ca29b3078e0ba94ac83204e89cb4f431166b0c1e142c562a03fb1d7dc6",
+        "head_sha": "262c9dddd2edbc6e32c3bb1cc7c121d57cf26e15",
+        "host": "arm64",
+        "size": 5943
+      },
+      {
+        "id": 18211133901,
+        "name": "swift-objc-port-ubuntu-24.04",
+        "digest": "sha256:8058348b88c964910baa1a2f00398c73f73332aea0d3d1ae7d17e2e3bdb86d59",
+        "head_sha": "262c9dddd2edbc6e32c3bb1cc7c121d57cf26e15",
+        "host": "x64",
+        "size": 6287
+      }
+    ]
+  },
+  {
+    "name": "display",
+    "objects": [
+      "FlutterDisplayLinkManager.o"
+    ],
+    "header": "swift-display-link-port/FlutterDisplayLinkManager.h",
+    "abi": [],
+    "run": 52697679635,
+    "artifacts": [
+      {
+        "id": 18217613834,
+        "name": "swift-display-link-port-ubuntu-24.04",
+        "digest": "sha256:13be6b391a89e0145ff2442105b9e3ba55c008168009c24276fec37f4fe3ac48",
+        "head_sha": "419b100072a9194ac1e396c62bd7cbb69e849c2a",
+        "host": "x64",
+        "size": 17302
+      },
+      {
+        "id": 18217583516,
+        "name": "swift-display-link-port-ubuntu-24.04-arm",
+        "digest": "sha256:259e39414eada4639c792d225f8d25fa52f86aebe17bada15a10437e3a80d2dd",
+        "head_sha": "419b100072a9194ac1e396c62bd7cbb69e849c2a",
+        "host": "arm64",
+        "size": 16761
+      }
+    ]
+  },
+  {
+    "name": "logger-relay",
+    "objects": [
+      "FlutterLogger.o",
+      "FlutterBinaryMessengerRelay.o"
+    ],
+    "header": "swift-logger-port/FlutterLogger.h",
+    "abi": [
+      "LabOriginalLogger-Swift.h",
+      "generated-header-abi.o",
+      "port-header-abi.o"
+    ],
+    "run": 52701001464,
+    "artifacts": [
+      {
+        "id": 18220471653,
+        "name": "swift-logger-port-ubuntu-24.04",
+        "digest": "sha256:1fc07e2aa8ca01ece0d56328d9e512eb0c26e16920ee6e3b1d96b6108bc3f3e6",
+        "head_sha": "050aad7ec824d651765811b060d136661cd24a49",
+        "host": "x64",
+        "size": 37293
+      },
+      {
+        "id": 18220032905,
+        "name": "swift-logger-port-ubuntu-24.04-arm",
+        "digest": "sha256:7fe127d5dfd92dbd1cd8e83e49098c72c5610f0c32b5843b29ba6c63abcbf444",
+        "head_sha": "050aad7ec824d651765811b060d136661cd24a49",
+        "host": "arm64",
+        "size": 22372
+      }
+    ]
+  }
+]

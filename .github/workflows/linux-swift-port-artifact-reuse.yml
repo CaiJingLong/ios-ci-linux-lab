@@ -1,0 +1,29 @@
+name: Reuse verified Swift bridge device artifacts (Linux)
+on:
+  push:
+    branches: [engine-swift-device-stage]
+    paths:
+      - '.github/workflows/linux-swift-port-artifact-reuse.yml'
+      - 'swift-port-artifact-reuse/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Download exact successful artifacts and build archive without recompilation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 swift-port-artifact-reuse/assemble.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-swift-bridge-prototypes-reused
+          path: lab-output/swift-port-artifact-reuse
+          retention-days: 14
+          if-no-files-found: error
