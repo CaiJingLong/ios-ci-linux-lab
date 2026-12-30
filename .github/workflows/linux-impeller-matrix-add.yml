@@ -1,0 +1,64 @@
+name: Impeller real Matrix add strict link and isolated ARM64 math proof
+on:
+  push:
+    branches: [engine-metal-native-stage]
+    paths: ['.github/workflows/linux-impeller-matrix-add.yml', 'scripts/linux-engine-impeller-matrix-add-stage.sh', 'scripts/build-impeller-matrix-add-fixture.py', 'scripts/verify-impeller-matrix-add-code.py', 'impeller-matrix-add-fixture/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  consumer:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            mixed_id: 18229155801
+            mixed_sha: 66d04d4c7095b9082860f5827efeb9f664f92cb3a0ed5cae467845c80122e59c
+            runtime49_id: 18225789384
+            runtime49_sha: 7e9131db3372e1a2ef2af7fe232bdc8633001574cf1de6c8b2721ca659937ac8
+            runtime19_id: 18228470463
+            runtime19_sha: fcab574b945d54040936ab7d4e7597c439666bc3c319b63ee868b5355888fb76
+          - runner: ubuntu-24.04-arm
+            mixed_id: 18228341979
+            mixed_sha: ee28aae58b448841e15f8473ed3b016b5640fcd00a787101b2eeffd4891266dd
+            runtime49_id: 18226812290
+            runtime49_sha: 7114dcd2250f17c26895259c3d617f6e9360417624a5a9eaca097650b9458691
+            runtime19_id: 18228300356
+            runtime19_sha: ba59d38d8bb51bc75897d5b708335ec080e64ab3b613798291713bbca6ebf4b7
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify exact previous native artifact ZIPs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MIXED_ID: ${{ matrix.mixed_id }}
+          MIXED_SHA: ${{ matrix.mixed_sha }}
+          RUNTIME49_ID: ${{ matrix.runtime49_id }}
+          RUNTIME49_SHA: ${{ matrix.runtime49_sha }}
+          RUNTIME19_ID: ${{ matrix.runtime19_id }}
+          RUNTIME19_SHA: ${{ matrix.runtime19_sha }}
+        run: |
+          mkdir -p lab-output/engine-impeller-matrix-add
+          for item in mixed runtime49 runtime19; do
+            key="${item^^}_ID"; id="${!key}"
+            key="${item^^}_SHA"; sha="${!key}"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$item.zip"
+            echo "$sha  $RUNNER_TEMP/$item.zip" | sha256sum -c
+            unzip -q "$RUNNER_TEMP/$item.zip" -d "$RUNNER_TEMP/$item"
+            echo "$item artifact=$id sha256=$sha" >> lab-output/engine-impeller-matrix-add/input-artifacts.txt
+          done
+      - name: Compile only genuine Matrix add C ABI fixture, verify strict link and isolated machine code
+        env:
+          ENGINE_GN_FOCUS: metal-objects
+          ENGINE_METAL_DIRECT: '1'
+        run: bash scripts/linux-engine-impeller-matrix-add-stage.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: impeller-matrix-add-${{ matrix.runner }}
+          path: lab-output/engine-impeller-matrix-add
+          retention-days: 14
