@@ -1,0 +1,66 @@
+name: Audit Zig compiler outputs from existing probe artifacts
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/linux-zig-archive-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            id: 18224604840
+            sha: ba8362c0c440f47067f7efb2af46d5ca9161b22bebcbb38b642f3229e47baab7
+          - runner: ubuntu-24.04-arm
+            id: 18225883668
+            sha: e119b4d4243d963a16bc55f5ce0e9fb3a3d24181d8c3ae3a599d6501eff69187
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 4
+    steps:
+      - name: Download exact artifact only (no source rebuild)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p report
+          gh api repos/CaiJingLong/ios-ci-linux-lab/actions/artifacts/${{ matrix.id }}/zip > "$RUNNER_TEMP/zig-original.zip"
+          echo "${{ matrix.sha }}  $RUNNER_TEMP/zig-original.zip" | sha256sum -c
+      - name: Classify exact outputs and compiler exit statuses
+        run: |
+          python3 - "$RUNNER_TEMP/zig-original.zip" <<'PY'
+          import zipfile,struct,pathlib,json,sys
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              names=z.namelist()
+              result={"members":names,"exit":{},"object_formats":{}}
+              for n in names:
+                  if n.endswith(".exit"):
+                      result["exit"][n]=z.read(n).decode().strip()
+                  if not n.endswith(".o"):continue
+                  b=z.read(n)
+                  v={"bytes":len(b),"first_8_bytes_hex":b[:8].hex()}
+                  if len(b)>=32 and struct.unpack_from("<I",b)[0]==0xfeedfacf:
+                      _,cpu,sub,ft,count,size=struct.unpack_from("<IIIIII",b)
+                      pos=32;plat=[]
+                      for _ in range(count):
+                          cmd,nbytes=struct.unpack_from("<II",b,pos)
+                          assert nbytes>=8 and pos+nbytes<=len(b)
+                          if cmd==0x32:plat.append(struct.unpack_from("<I",b,pos+8)[0])
+                          pos+=nbytes
+                      v.update({"format":"Mach-O64","cpu_hex":hex(cpu),"filetype":ft,"platform":plat,"true_native_iPhoneOS_object":cpu==0x0100000c and ft==1 and plat==[2]})
+                  elif b.startswith(b"\x7fELF"): v["format"]="ELF"
+                  elif not b:v["format"]="empty"
+                  else:v["format"]="other"
+                  result["object_formats"][n]=v
+              print(json.dumps(result,indent=2))
+              pathlib.Path("report/zig-actual-formats.json").write_text(json.dumps(result,indent=2)+"\n")
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: zig-object-audit-${{ matrix.runner }}
+          path: report
+          retention-days: 14
