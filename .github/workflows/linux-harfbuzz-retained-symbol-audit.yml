@@ -1,0 +1,43 @@
+name: HarfBuzz retained native symbol strength audit
+on:
+  push:
+    branches: [engine-swift-device-stage]
+    paths:
+      - '.github/workflows/linux-harfbuzz-retained-symbol-audit.yml'
+      - 'engine-small-native/harfbuzz-audit/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify exact prior retained archive and native bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUNNER_LABEL: ${{ matrix.runner }}
+        run: |
+          case "$RUNNER_LABEL" in
+            ubuntu-24.04) aid=18235447631; sha=adabb6bfe1118476f7ada93cd43a1badf003c0a98c9a0b63b159c6f99a152189;;
+            ubuntu-24.04-arm) aid=18235897446; sha=b3c940ebf54357c67740ab6ac9308bc8bb67842ac9be99014ed08d8847ca4bff;;
+            *) exit 2;;
+          esac
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > "$RUNNER_TEMP/hb.zip"
+          echo "$sha  $RUNNER_TEMP/hb.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/hb.zip" -d "$RUNNER_TEMP/hb"
+      - name: Distinguish actual weak definitions from strong duplicates
+        run: python3 engine-small-native/harfbuzz-audit/audit.py "$RUNNER_TEMP/hb" lab-output/harfbuzz-audit
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: harfbuzz-native-symbol-audit-${{ matrix.runner }}
+          path: lab-output/harfbuzz-audit
+          retention-days: 30
