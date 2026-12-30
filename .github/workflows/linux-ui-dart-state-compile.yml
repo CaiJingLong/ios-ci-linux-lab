@@ -2,7 +2,7 @@ name: Compile real upstream UI Dart state provider
 on:
   push:
     branches: [engine-parallel-ui-state]
-    paths: ['.github/workflows/linux-ui-dart-state-compile.yml']
+    paths: ['.github/workflows/linux-ui-dart-state-compile.yml', 'scripts/compile-ui-state-provider.py', 'scripts/linux-ui-state-provider.sh']
 permissions:
   contents: read
   actions: read
