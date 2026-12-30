@@ -252,11 +252,17 @@ PY
       exit 0
     fi
     if [ "$focus" = metal-objects ]; then
-      probe metal-native-ninja timeout 25m ninja -k 0 -C out/ios_release "${build_targets[@]}"
+      if [ "${ENGINE_METAL_DIRECT:-0}" = 1 ]; then
+        probe metal-native-direct python3 "$root/scripts/compile-metal-native-objects.py" "$src/out/ios_release" "$clang_dir/bin" "$out/metal-device-targets.txt" "$out"
+        metal_exit="$out/metal-native-direct.exit"
+      else
+        probe metal-native-ninja timeout 25m ninja -k 0 -C out/ios_release "${build_targets[@]}"
+        metal_exit="$out/metal-native-ninja.exit"
+      fi
       probe metal-object-check python3 "$root/scripts/verify-metal-target-objects.py" "$src/out/ios_release" "$clang_dir/bin/clang" "$out" "${#metal_targets[@]}"
-      test "$(cat "$out/metal-native-ninja.exit")" = 0
+      test "$(cat "$metal_exit")" = 0
       test "$(cat "$out/metal-object-check.exit")" = 0
-      echo METAL_BACKEND_NATIVE_OBJECTS_VERIFIED_NO_LINK_NO_RUNTIME > "$out/status.txt"
+      echo METAL_BACKEND_NATIVE_OBJECTS_VERIFIED_NO_SHADER_LINK_NO_RUNTIME > "$out/status.txt"
       exit 0
     fi
     # Each individual target below comes from upstream's real GN graph.
