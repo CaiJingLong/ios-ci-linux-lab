@@ -5,7 +5,7 @@ build, tools, out, coverage, baseline = map(lambda p:pathlib.Path(p).resolve(),s
 selection=json.loads((out/"selected-missing-targets.json").read_text())
 rows={r["target"]:r for r in selection["rows"]}
 targets=sorted(rows)
-assert len(targets)==15 and all(t.startswith("obj/flutter/third_party/dart/runtime/bin/"+selection["owner"]+".") for t in targets),targets
+assert len(targets)==14 and all(t.startswith("obj/flutter/third_party/dart/runtime/bin/"+selection["owner"]+".") for t in targets),targets
 assert all(t.endswith(".o") and rows[t]["source"].endswith(".cc") for t in targets)
 assert set(targets)==set((out/"dart-builtin-device-targets.txt").read_text().splitlines())
 def commands(text):
@@ -56,7 +56,7 @@ def execute(target):
     work=out/"per-target"/target.removesuffix(".o")
     work.mkdir(parents=True,exist_ok=True)
     mf=work/"manifest.json"
-    manifest={"target":target,"source":row["source"],"coverage":row,"engine_source_commit":"95122026668d749d712dbdb069255e7385e5029f","compiler_sha256":compiler_sha,"historical_command":a,"command":b,"status":"failed","dart_source_commit":"a1c36d80a694895d4174b7229251261d7d524d2d","profile":"Exact normalized historical GN driver and effective cc1. Prior exact Dart AOT byte-order header portability hunk and public ioctl C linkage declaration; unchanged original selected source files, no SDK link or runtime."}
+    manifest={"target":target,"source":row["source"],"coverage":row,"engine_source_commit":"95122026668d749d712dbdb069255e7385e5029f","compiler_sha256":compiler_sha,"historical_command":a,"command":b,"status":"failed","dart_source_commit":"a1c36d80a694895d4174b7229251261d7d524d2d","profile":"Exact normalized historical GN driver and effective cc1. Prior exact Dart AOT byte-order header portability hunk only (ioctl and Mach trap remain blocked); unchanged original selected source files, no SDK link or runtime."}
     def save():mf.write_text(json.dumps(manifest,indent=2)+"\n")
     save()
     try:
@@ -118,7 +118,7 @@ assert prior_manifest["requested"]==35 and prior_manifest["native_verified"]==19
 prior_rows={r["target"]:r for r in prior_manifest["objects"]}
 retained=[r for r in prior_rows.values() if r["status"]=="verified-native"]
 untouched=[r for r in prior_rows.values() if r["status"]!="verified-native" and r["target"] not in targets]
-assert len(retained)==19 and len(untouched)==1 and "thread_macos.o" in untouched[0]["target"]
+assert len(retained)==19 and len(untouched)==2 and {pathlib.PurePosixPath(r["target"]).name for r in untouched}=={"libdart_builtin.thread_macos.o","libdart_builtin.fdutils_macos.o"}
 assert not (set(targets)&{r["target"] for r in retained})
 for record in retained:
     assert record["historical_current_cc1_equal"]
