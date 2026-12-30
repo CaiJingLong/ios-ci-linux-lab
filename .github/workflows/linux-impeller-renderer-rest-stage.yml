@@ -1,0 +1,48 @@
+name: Impeller renderer remaining source_set native objects and strict consumer
+on:
+  push:
+    branches: [engine-metal-native-stage]
+    paths: ['.github/workflows/linux-impeller-renderer-rest-stage.yml', 'scripts/linux-engine-impeller-renderer-rest-stage.sh', 'scripts/compile-impeller-renderer-rest-objects.py', 'scripts/package-impeller-renderer-rest-stage.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  renderer-rest:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            mixed_id: 18225766668
+            mixed_sha: d680773257b2563aa569a9dc5301a6581d8536537992b35be7d520fdaeaed830
+          - runner: ubuntu-24.04-arm
+            mixed_id: 18225397818
+            mixed_sha: 414108e1778cb379ff7fef21b91411782e172bb3bb8673ff361503a6031a0206
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Download exact prior mixed-profile diagnostic archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MIXED_ID: ${{ matrix.mixed_id }}
+          MIXED_SHA: ${{ matrix.mixed_sha }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$MIXED_ID/zip" > "$RUNNER_TEMP/mixed.zip"
+          echo "$MIXED_SHA  $RUNNER_TEMP/mixed.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/mixed.zip" -d "$RUNNER_TEMP/mixed"
+      - name: Compile only 16 new renderer source_set objects and consume prior 56-member archive
+        env:
+          ENGINE_GN_FOCUS: metal-objects
+          ENGINE_METAL_DIRECT: '1'
+        run: bash scripts/linux-engine-impeller-renderer-rest-stage.sh
+      - name: Enforce actual strict linker result (not a false green)
+        run: exit "$(cat lab-output/engine-impeller-renderer-rest/strict-link.exit)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: impeller-renderer-rest-stage-${{ matrix.runner }}
+          path: lab-output/engine-impeller-renderer-rest
+          retention-days: 14
