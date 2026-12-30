@@ -125,10 +125,9 @@ for name, expected in [('App', 6), ('app.o', 1)]:
         assert symtab is not None, 'No Mach-O symbol table'
         symoff,nsyms,stroff,strsize=symtab
         strings=b[stroff:stroff+strsize]
-        expected={
-            '_kDartVmSnapshotData', '_kDartVmSnapshotInstructions',
-            '_kDartIsolateSnapshotData', '_kDartIsolateSnapshotInstructions',
-        }
+        # Exact Dart 3.14.3 SDK API uses unified data/text snapshots.
+        # https://github.com/dart-lang/sdk/blob/a1c36d80a694895d4174b7229251261d7d524d2d/runtime/include/dart_api.h#L3792-L3809
+        expected={'_kDartSnapshotData', '_kDartSnapshotText'}
         found={}
         for i in range(nsyms):
             strx,kind,sect,desc,value=struct.unpack_from('<IBBHQ',b,symoff+16*i)
@@ -137,12 +136,24 @@ for name, expected in [('App', 6), ('app.o', 1)]:
             symbol=strings[strx:end].decode(errors='replace')
             if symbol in expected and kind & 0x0e == 0x0e and kind & 1 and sect and value:
                 found[symbol]=hex(value)
-        assert set(found)==expected, (expected-set(found),found)
-        print('Defined exported Dart AOT snapshot symbols:',found)
+        print('Defined external Dart AOT snapshot symbols in LC_SYMTAB:',found)
     print(name,'verified ARM64 Mach-O; LC_BUILD_VERSION platforms:',platforms)
 PY
     sha256sum App app.o app.dill
     ls -lh App app.o app.dill
+    # Use LLVM's export-trie reader; not every Mach-O stores exports as
+    # regular LC_SYMTAB entries. Require the exact current embedding API.
+    objdump=$(command -v llvm-objdump || command -v llvm-objdump-18 || true)
+    if [ -z "$objdump" ]; then
+      sudo apt-get update -qq
+      sudo apt-get install -y --no-install-recommends llvm
+      objdump=$(command -v llvm-objdump)
+    fi
+    "$objdump" --macho --exports-trie App | tee exports.txt
+    for symbol in _kDartSnapshotData _kDartSnapshotText; do
+      grep -E "(^|[[:space:]])$symbol([[:space:]]|$)" exports.txt
+    done
+    echo UNIFIED_DART_AOT_DYNAMIC_EXPORTS_VERIFIED
     echo FLUTTER_IOS_DEVICE_ARM64_AOT_COMPILED
     ;;
   *) exit 2 ;;
