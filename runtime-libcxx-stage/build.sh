@@ -133,6 +133,13 @@ for i in $(seq 1 35); do
     for pair in "libcxx bd557f6f764d1e40b62528a13b124ce740624f8f" "libcxxabi a4dda1589d37a7e4b4f7a81ebad01b1083f2e726" "llvm_libc 5af39a19a1ad51ce93972cdab206dcd3ff9b6afa"; do
       read -r dir sha <<< "$pair"
       path="$src/flutter/third_party/$dir"
+      upstream="$dir"; if [ "$dir" = llvm_libc ]; then upstream=libc; fi
+      if [ ! -d "$path/.git" ]; then
+        mkdir -p "$path"
+        git -C "$path" init -q
+        git -C "$path" -c protocol.version=2 fetch --depth 1 "https://llvm.googlesource.com/llvm-project/$upstream" "$sha"
+        git -C "$path" checkout --detach FETCH_HEAD
+      fi
       test "$(git -C "$path" rev-parse HEAD)" = "$sha"
       printf '%s %s\n' "$dir" "$sha" >> "$out/runtime-source-revisions.txt"
     done
