@@ -1,0 +1,275 @@
+name: Strict artifact-only LLVM UnwindLevel1 integration
+on:
+  push:
+    branches: [engine-parallel-system-audit]
+    paths: ['.github/workflows/linux-engine-parallel-unwind-integration.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Verify existing native artifacts and exact upstream linker
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          mkdir -p "$RUNNER_TEMP/unwind-trial" "$GITHUB_WORKSPACE/lab-output/unwind-trial"
+          cd "$RUNNER_TEMP/unwind-trial"
+          while read -r name id sha; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$name.zip"
+            echo "$sha  $name.zip" | sha256sum -c
+            printf '%s %s %s\n' "$name" "$id" "$sha" >> "$GITHUB_WORKSPACE/lab-output/unwind-trial/input-artifacts.txt"
+            unzip -q "$name.zip" -d "$name"
+          done <<'INPUTS'
+          runtime 18234163965 c0e9ff76c04f005395c847568ab6f8e37a537a829391c18209ee95f3a10562be
+          tonic 18233163950 da8c802a9b93c0067497994e443d73cf46c9b3c905b69698082b92f227eed388
+          dart 18216086571 a0756086aa402b0ce04f19cbc4f37c9c86e46de8df38b8722166e8e3dfb37bd2
+          active 18230564658 0fad4141e93332ed60fdeee4f303791c114fffc09f3a4617caf2d861616c6974
+          prior 18234829658 801a3fb8243d89896d1a80b9a2a18d991dbd04c17b31d5d797414626207c4a6c
+          corrected 18236554121 4b09a52621d23ff811cee2510819e25193e1c59933d5f0696ffe47faccd2528e
+          unwind 18230406222 771ea4a0728d99fddd9ee5fac817d3d26c3b9ee2bc113e5f50f2625444f7d58f
+          INPUTS
+          curl -fLsS --retry 2 --max-time 600 'https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-amd64/+/git_revision:07d67299a15ce03b053736e2d31a668ee0576987' -o clang.zip
+          echo '6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3  clang.zip' | sha256sum -c
+          unzip -q clang.zip -d clang
+          clang/bin/clang --version > "$GITHUB_WORKSPACE/lab-output/unwind-trial/clang-version.txt"
+      - name: Restore four corrected object bytes and run strict before-after linker only
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/unwind-trial"
+          python3 - "$PWD/clang/bin" "$GITHUB_WORKSPACE/lab-output/unwind-trial" "$PWD/runtime" "$PWD/tonic" "$PWD/dart" "$PWD/active" "$PWD/prior" "$PWD/corrected" "$PWD/unwind" <<'PY'
+          #!/usr/bin/env python3
+          """Artifact-only native UnwindLevel1 object integration trial. No source compilation, no iOS system libraries are substituted. Mixed debug unwind/release-compatible historical profile, ABI diagnostic only."""
+          import collections,hashlib,json,pathlib,re,shlex,shutil,struct,subprocess,sys,tarfile,tempfile
+          tools,out,runtime,tonic,dart,active,prior,corrected,unwind=map(pathlib.Path,sys.argv[1:])
+          clang=tools/"clang";ar=tools/"llvm-ar";nm=tools/"llvm-nm";ld=tools/"ld64.lld"
+          eng="95122026668d749d712dbdb069255e7385e5029f"
+          dartrev="a1c36d80a694895d4174b7229251261d7d524d2d"
+          def hashp(p):
+              with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
+          def verify(p,kind=1):
+              with p.open("rb") as f:
+                  h=f.read(32)
+                  assert len(h)==32 and struct.unpack_from("<II",h)==(0xfeedfacf,0x0100000c)
+                  assert struct.unpack_from("<I",h,12)[0]==kind
+                  n,sz=struct.unpack_from("<II",h,16)
+                  data=f.read(sz)
+              off=0;versions=[]
+              for _ in range(n):
+                  c,s=struct.unpack_from("<II",data,off)
+                  assert s>=8 and off+s<=len(data)
+                  if c==0x32:versions.append(struct.unpack_from("<II",data,off+8))
+                  off+=s
+              assert versions==[(2,0xf0000)],(p,versions)
+          def syms(p,defined):
+              cmd=[str(nm),"--extern-only","--defined-only" if defined else "--undefined-only","--format=posix",str(p)]
+              s=subprocess.check_output(cmd,text=True)
+              return {l.split()[0] for l in s.splitlines() if l.strip()}
+          def strong(p):
+              b=p.read_bytes();off=32;table=None
+              for _ in range(struct.unpack_from("<I",b,16)[0]):
+                  cmd,n=struct.unpack_from("<II",b,off)
+                  assert n>=8 and off+n<=len(b)
+                  if cmd==2:table=struct.unpack_from("<IIII",b,off+8)
+                  off+=n
+              if not table:return set()
+              symoff,nsyms,stroff,strsize=table
+              result=set()
+              for i in range(nsyms):
+                  ix,typ,sect,desc,val=struct.unpack_from("<IBBHQ",b,symoff+i*16)
+                  if typ&0xe0 or not typ&1 or not ix or desc&0x80 or (typ&0x0e)==0:continue
+                  end=b.find(b"\0",stroff+ix,stroff+strsize);assert end>=0
+                  result.add(b[stroff+ix:end].decode("utf-8"))
+              return result
+          def archive(p,files,root):
+              assert len({f.name for f in files})==len(files)
+              subprocess.run([str(ar),"--format=darwin","rcsD",str(p),*map(str,files)],check=True)
+              assert subprocess.check_output([str(ar),"t",str(p)],text=True).splitlines()==[f.name for f in files]
+              ex=root/(p.stem+"-extracted");ex.mkdir()
+              subprocess.run([str(ar),"x",str(p)],cwd=ex,check=True)
+              assert {f.name for f in ex.iterdir()}=={f.name for f in files}
+              for f in files:assert hashp(ex/f.name)==hashp(f)
+              return hashp(p)
+          def actual_command_check(r):
+              args=r["command"]
+              assert "-target" in args and args[args.index("-target")+1]=="arm64-apple-ios15.0",r["target"]
+              assert "-DNDEBUG" in args,r["target"]
+              mode=[v for v in args if v.startswith("-DFLUTTER_RUNTIME_MODE=")]
+              assert mode in ([],["-DFLUTTER_RUNTIME_MODE=3"]),r["target"]
+              if r["target"].startswith("obj/flutter/runtime/"):assert mode==["-DFLUTTER_RUNTIME_MODE=3"]
+              assert "-stdlib=libc++" in args and "-nostdinc++" in args,r["target"]
+          rm=json.loads((runtime/"flutter-runtime-device-stage-manifest.json").read_text())
+          tm=json.loads((tonic/"tonic-device-stage-manifest.json").read_text())
+          assert rm["engine_source_commit"]==tm["engine_source_commit"]==eng
+          assert rm["dart_source_commit"]==tm["dart_source_commit"]==dartrev
+          assert rm["compiler_sha256"]==tm["compiler_sha256"]==hashp(clang)
+          assert rm["verified"]==18 and rm["expected"]==19 and rm["reused"]==18
+          assert tm["verified"]==tm["expected"]==22
+          producer=json.loads((dart/"PRODUCER_MANIFEST.json").read_text())
+          assert producer["engine"]==eng and producer["dart"]==dartrev and producer["clang"]=="07d67299a15ce03b053736e2d31a668ee0576987" and producer["target"]=="arm64-apple-ios15.0"
+          native=dart/"native/dart-aot-native-device-objects.tar.gz"
+          assert hashp(native)=="3111ac55a24a5107cd31e1f57610ce8c8dc8a2ddfbbc94ee726b959e3332ad62"
+          am=json.loads((active/"final-profile-manifest.json").read_text());aa=active/"libFlutterLibcxxCompatibleIOS70.a"
+          assert hashp(aa)==am["active_ios_archive_sha256"]
+          activehash={r["name"]:r["native_sha256"] for r in am["members"] if r["name"]!=am["inactive_alternate"]}
+          assert len(activehash)==70
+          f=corrected/"fixture.o";verify(f);shutil.copyfile(f,out/"fixture.o")
+          fixture_defs=syms(f,True);fixture_undef=syms(f,False)
+          assert {"_LabFlutterRuntimeInitialize","_LabFlutterRuntimeCleanup"}<=fixture_defs
+          entry={s for s in fixture_undef if "DartVMInitializer" in s and ("InitializeE" in s or "CleanupE" in s)}
+          assert len(entry)==2,(entry,fixture_undef)
+          print("REAL_FIXTURE_ENTRY_REFS",sorted(entry),flush=True)
+          with tempfile.TemporaryDirectory() as td:
+              tmp=pathlib.Path(td);groups={};meta={}
+              rfiles=[]
+              for r in rm["objects"]:
+                  actual_command_check(r)
+                  if "native_sha256" not in r:
+                      assert r["target"]=="obj/flutter/runtime/runtime.dart_vm.o"
+                      continue
+                  p=runtime/"flutter-runtime-native"/r["target"]
+                  assert hashp(p)==r["native_sha256"];verify(p);rfiles.append(p)
+              assert len(rfiles)==18
+              assert entry<=set().union(*(syms(p,True) for p in rfiles))
+              groups["runtime18"]=rfiles
+              ra=tmp/"libFlutterRuntime18.a";meta[ra.name]=archive(ra,rfiles,tmp)
+              tfiles=[]
+              for r in tm["objects"]:
+                  actual_command_check(r)
+                  p=tonic/"tonic-native"/r["target"];assert hashp(p)==r["native_sha256"];verify(p);tfiles.append(p)
+              assert len(tfiles)==22
+              groups["tonic22"]=tfiles
+              ta=tonic/"libFlutterTonicDeviceStage.a";assert hashp(ta)==tm["archive_sha256"]
+              tx=tmp/"tonic-extract";tx.mkdir();subprocess.run([str(ar),"x",str(ta)],cwd=tx,check=True)
+              assert {p.name for p in tx.iterdir()}=={p.name for p in tfiles}
+              for p in tfiles:assert hashp(tx/p.name)==hashp(p)
+              meta[ta.name]=hashp(ta)
+              dx=tmp/"dart";dx.mkdir()
+              with tarfile.open(native,"r:gz") as tar:
+                  members=tar.getmembers();lookup={m.name:m for m in members}
+                  assert len(lookup)==len(members)
+                  manifest=json.load(tar.extractfile(lookup["native-device-object-manifest.json"]))
+                  rows=manifest["objects"]
+                  assert len(rows)==534 and {r["path"] for r in rows}=={m.name for m in members if m.isfile() and m.name.startswith("obj/") and m.name.endswith(".o")}
+                  dfiles=[];dartpaths={}
+                  for i,r in enumerate(rows):
+                      rel=pathlib.PurePosixPath(r["path"]);assert not rel.is_absolute() and ".." not in rel.parts
+                      p=dx/(f"{i:03d}-"+rel.name)
+                      with tar.extractfile(lookup[r["path"]]) as inp,p.open("wb") as dst:shutil.copyfileobj(inp,dst)
+                      assert hashp(p)==r["sha256"];verify(p);dfiles.append(p)
+                      dartpaths[p.name]={"target":str(rel),"sha256":r["sha256"]}
+              (out/"dart-member-paths.json").write_text(json.dumps(dartpaths,indent=2)+"\n")
+              groups["dart534"]=dfiles
+              da=tmp/"libDart534Historical.a";meta[da.name]=archive(da,dfiles,tmp)
+              ax=tmp/"active-extract";ax.mkdir();subprocess.run([str(ar),"x",str(aa)],cwd=ax,check=True)
+              assert {p.name for p in ax.iterdir()}==set(activehash)
+              afiles=sorted(ax.iterdir())
+              for p in afiles:assert hashp(p)==activehash[p.name];verify(p)
+              groups["libcxx70"]=afiles;meta[aa.name]=hashp(aa)
+              print("VERIFIED_EXISTING_NATIVE_INPUTS",[(k,len(v)) for k,v in groups.items()],flush=True)
+              defs={};strongdefs=collections.defaultdict(list);undef={}
+              for group,files in groups.items():
+                  d=set();u=set()
+                  for p in files:
+                      d.update(syms(p,True));u.update(syms(p,False))
+                      for s in strong(p):strongdefs[s].append(group+":"+p.name)
+                  defs[group]=d;undef[group]=u
+                  (out/(group+".defined.txt")).write_text("\n".join(sorted(d))+"\n")
+                  (out/(group+".undefined-candidates.txt")).write_text("\n".join(sorted(u-d))+"\n")
+              assert {"_Dart_Initialize","_Dart_Cleanup"}<=defs["dart534"]
+              duplicates={s:n for s,n in strongdefs.items() if len(n)>1}
+              (out/"strong-definition-candidates.json").write_text(json.dumps(duplicates,indent=2)+"\n")
+              print("STRONG_DUPLICATE_CANDIDATES",len(duplicates),flush=True)
+              earlier=json.loads((prior/"runtime-integration-audit.json").read_text())
+              assert earlier["fixture_sha256"]==hashp(f)
+              assert earlier["archive_sha256"]==meta,(earlier["archive_sha256"],meta)
+              assert len(duplicates)==0
+              corrected_report=json.loads((corrected/"icu-cabi-closed-runtime-comparison.json").read_text())
+              assert corrected_report["old_archive_sha256"]==meta
+              assert corrected_report["fixture_sha256"]==hashp(f)
+              repairs={name:json.loads((corrected/(name+"-repair-manifest.json")).read_text()) for name in ("tonic","dart","icu-putil","icu-umapfile")}
+              assert repairs==corrected_report["repair_targets"]
+              assert all(r["defined_identical"] for r in repairs.values())
+              repl=tmp/"exact-four-replacements";repl.mkdir()
+              def replace(group,old):
+                  r=repairs[group];assert hashp(old)==r["old_native_sha256"]
+                  new=repl/old.name
+                  assert not new.exists()
+                  shutil.copyfile(corrected/(group+"-corrected-native.o"),new)
+                  assert hashp(new)==r["new_native_sha256"];verify(new)
+                  assert syms(old,True)==syms(new,True)
+                  return new
+              tp=next(p for p in tfiles if p.name==pathlib.Path(repairs["tonic"]["target"]).name)
+              replaced_tonic=replace("tonic",tp)
+              tnames=subprocess.check_output([str(ar),"t",str(ta)],text=True).splitlines()
+              tmap={q.name:q for q in tfiles};tmap[tp.name]=replaced_tonic
+              tnew=tmp/"libFlutterTonicCABIRepaired.a"
+              ht=archive(tnew,[tmap[n] for n in tnames],tmp)
+              assert ht==corrected_report["new_tonic_archive_sha256"]==hashp(corrected/tnew.name)
+              replacements={}
+              for g in ("dart","icu-putil","icu-umapfile"):
+                  old=next(p for p in dfiles if dartpaths[p.name]["target"]==repairs[g]["target"])
+                  replacements[old.name]=replace(g,old)
+              assert len(replacements)==3
+              corrected_dart=tmp/"libDart534CABIClosed.a"
+              hd=archive(corrected_dart,[replacements.get(p.name,p) for p in dfiles],tmp)
+              assert hd==corrected_report["new_dart_archive_sha256"]
+              # Existing LLVM public source object exactly as retained. Source commit,
+              # source blob, object bytes, eight exported ABI spellings and LC_BUILD_VERSION.
+              assert (unwind/"llvm-revision.txt").read_text().strip()=="07d67299a15ce03b053736e2d31a668ee0576987"
+              assert "834fdae6a76d3e28bde5ece20c45f367a47b1f12 libunwind/src/UnwindLevel1.c" in (unwind/"llvm-source-blobs.txt").read_text().splitlines()
+              uobj=unwind/"UnwindLevel1.o"
+              assert hashp(uobj)=="9824a3fc4ec917486d506c8b7663c9a8d0c76a55e92dff2edd075d69f7da59cc";verify(uobj)
+              eight=set((unwind/"exact-8-definitions.txt").read_text().splitlines())
+              assert len(eight)==8 and eight<=syms(uobj,True)
+              ud=strong(uobj)
+              overlaps={s:strongdefs[s] for s in ud if s in strongdefs}
+              assert not overlaps,overlaps
+              ua=tmp/"libLLVMUnwindLevel1.a";hu=archive(ua,[uobj],tmp)
+              (out/"unwind-native-defined.txt").write_text("\n".join(sorted(syms(uobj,True)))+"\n")
+              (out/"unwind-native-undefined.txt").write_text("\n".join(sorted(syms(uobj,False)))+"\n")
+              (out/"unwind-strong-overlaps.json").write_text(json.dumps(overlaps,indent=2)+"\n")
+              # Baseline must exactly reproduce the corrected 249-list before adding just
+              # the existing LLVM object. No dyld, fake symbols or permissive linker flags.
+              prev=set((corrected/"corrected-after.undefined.txt").read_text().splitlines())
+              assert len(prev)==249 and eight<=prev
+              stages=[];oldloaded=set()
+              for label,archives in (("exact-baseline",[ra,tnew,corrected_dart,aa]),("with-unwind-level1",[ra,tnew,corrected_dart,aa,ua])):
+                  cmd=[str(ld),"-arch","arm64","-platform_version","ios","15.0","15.0","-dylib","-undefined","error","--error-limit=0","-why_load","-exported_symbol","_LabFlutterRuntimeInitialize","-exported_symbol","_LabFlutterRuntimeCleanup",str(f),*map(str,archives),"-o",str(out/(label+".dylib"))]
+                  q=subprocess.run(cmd,capture_output=True,text=True,timeout=180);log=q.stdout+q.stderr
+                  (out/(label+".log")).write_text(log)
+                  (out/(label+".command.json")).write_text(json.dumps(cmd,indent=2)+"\n")
+                  u=set(re.findall(r"undefined symbol: (.+)",log));dups=set(re.findall(r"duplicate symbol: (.+)",log))
+                  loaded=set(re.findall(r"([^\s()]+\.a\([^)]*\.o\))",log))
+                  loaded={pathlib.Path(x).name for x in loaded}
+                  (out/(label+".undefined.txt")).write_text("\n".join(sorted(u))+"\n")
+                  (out/(label+".why-load.txt")).write_text("\n".join(sorted(loaded))+"\n")
+                  if q.returncode:assert u or dups
+                  else:verify(out/(label+".dylib"),6)
+                  if label=="exact-baseline":
+                      assert u==prev and len(loaded)==359 and not dups,(len(u),len(loaded),dups)
+                      oldloaded=loaded
+                  row={"stage":label,"exit":q.returncode,"undefined_count":len(u),"duplicate_count":len(dups),"duplicates":sorted(dups),"loaded_count":len(loaded),"removed_from_corrected_249":sorted(prev-u),"new_since_corrected_249":sorted(u-prev),"unwind_eight_still_unresolved":sorted(eight&u),"new_loaded_members":sorted(loaded-oldloaded),"removed_loaded_members":sorted(oldloaded-loaded)}
+                  stages.append(row)
+                  print("UNWIND_INTEGRATION",json.dumps(row),flush=True)
+              final=stages[-1]
+              note="Actual artifact-only strict link diagnostic. UnwindLevel1 public LLVM source was previously built -D_DEBUG, -std=c99, -fexceptions targeting arm64-apple-ios15.0; baseline uses distinct historical profiles. This is ABI/spelling resolution evidence, not a production unwind integration or runtime/device correctness claim."
+              result={"baseline_archive_sha256":meta,"corrected_tonic_archive_sha256":ht,"corrected_dart_archive_sha256":hd,"unwind_archive_sha256":hu,"unwind_object_sha256":hashp(uobj),"fixture_sha256":hashp(f),"llvm_revision":(unwind/"llvm-revision.txt").read_text().strip(),"strong_overlap_count":len(overlaps),"stages":stages,"note":note}
+              (out/"unwind-integration-comparison.json").write_text(json.dumps(result,indent=2)+"\n")
+              (out/"strict-link.exit").write_text(str(final["exit"])+"\n")
+              assert not final["unwind_eight_still_unresolved"] and final["duplicate_count"]==0,final
+          PY
+      - name: Enforce actual strict final link exit
+        run: exit "$(cat lab-output/unwind-trial/strict-link.exit)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: engine-unwind-integration-x64
+          path: lab-output/unwind-trial
+          retention-days: 14
