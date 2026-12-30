@@ -1,0 +1,93 @@
+name: Zig C and C++ iPhoneOS cross-target boundary probe
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/linux-ios-zig-boundary.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: x86_64
+            sha: 3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a
+          - runner: ubuntu-24.04-arm
+            arch: aarch64
+            sha: a1546d5646eb184437918d6635ca6b762a0e889eac09cef720ee7a1ed3fe7795
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    steps:
+      - name: Download exact official open-source Zig compiler
+        run: |
+          set -euo pipefail
+          curl -fLsS --retry 2 --max-time 240 'https://ziglang.org/download/0.17.1/zig-${{ matrix.arch }}-linux-0.17.1.tar.xz' -o "$RUNNER_TEMP/zig.tar.xz"
+          echo "${{ matrix.sha }}  $RUNNER_TEMP/zig.tar.xz" | sha256sum -c
+          mkdir -p "$RUNNER_TEMP/zig"
+          tar -xJf "$RUNNER_TEMP/zig.tar.xz" -C "$RUNNER_TEMP/zig" --strip-components=1
+      - name: Probe C/C++ code generation and native link separately
+        run: |
+          set -euo pipefail
+          unset SDKROOT DEVELOPER_DIR
+          mkdir -p report
+          out="$PWD/report"
+          zig="$RUNNER_TEMP/zig/zig"
+          "$zig" version | tee "$out/version.txt"
+          cd "$RUNNER_TEMP"
+          cat > pure.c <<'C'
+          long long zig_probe_add(long long a,long long b){ return a+b; }
+          C
+          cat > libc.c <<'C'
+          #include <stdlib.h>
+          void *zig_probe_alloc(unsigned long n){ return malloc(n); }
+          C
+          cat > stl.cpp <<'CPP'
+          #include <vector>
+          #include <string>
+          extern "C" int zig_probe_size() { std::vector<std::string> v{"a"};return (int)v.size(); }
+          CPP
+          cat > pure.zig <<'ZIG'
+          export fn zig_native_add(a: i64, b: i64) i64 { return a +% b; }
+          ZIG
+          probe() {
+            name="$1"; shift
+            set +e
+            "$@" >"$out/$name.log" 2>&1
+            code=$?
+            set -e
+            echo "$code" >"$out/$name.exit"
+            echo "ZIG_PROBE $name EXIT $code"
+            sed -n '1,30p' "$out/$name.log"
+          }
+          probe zig_c_object "$zig" cc -target aarch64-ios.15.0 -c pure.c -o "$out/c.o"
+          probe zig_c_libc_headers "$zig" cc -target aarch64-ios.15.0 -c libc.c -o "$out/libc.o"
+          probe zig_cpp_stl "$zig" c++ -target aarch64-ios.15.0 -c stl.cpp -o "$out/stl.o"
+          probe zig_native_object "$zig" build-obj pure.zig -target aarch64-ios.15.0 -femit-bin="$out/zig.o"
+          probe zig_dylib "$zig" cc -target aarch64-ios.15.0 -dynamiclib libc.c -o "$out/probe.dylib"
+          python3 - "$out" <<'PY'
+          import pathlib, struct, json, sys
+          r=pathlib.Path(sys.argv[1]); results={}
+          for p in sorted(r.glob("*.o")):
+              b=p.read_bytes()
+              assert len(b)>=32 and struct.unpack_from("<II",b)==(0xfeedfacf,0x0100000c)
+              assert struct.unpack_from("<I",b,12)[0]==1
+              n=struct.unpack_from("<I",b,16)[0];off=32;platforms=set()
+              for _ in range(n):
+                  cmd,len_=struct.unpack_from("<II",b,off)
+                  assert len_>=8 and off+len_<=len(b)
+                  if cmd==0x32: platforms.add(struct.unpack_from("<I",b,off+8)[0])
+                  off+=len_
+              results[p.name]={"cpu":"arm64","format":"Mach-O MH_OBJECT","platforms":sorted(platforms),"is_iPhoneOS":platforms=={2}}
+              assert platforms=={2},p
+          print(json.dumps(results,indent=2))
+          (r/"native-objects.json").write_text(json.dumps(results,indent=2)+"\n")
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: zig-ios-boundary-${{ matrix.runner }}
+          path: report
+          retention-days: 14
