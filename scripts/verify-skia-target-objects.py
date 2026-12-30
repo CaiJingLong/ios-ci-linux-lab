@@ -7,7 +7,7 @@ import subprocess
 import sys
 import tempfile
 build, clang, output = map(pathlib.Path, sys.argv[1:4])
-build, clang, output = build.resolve(), clang.resolve(), output.resolve()
+build, clang, output = build.resolve(), clang.absolute(), output.resolve()
 success = sys.argv[4] == "0"
 objects = sorted((build / "obj/flutter/third_party/skia").rglob("*.o"))
 print(f"SKIA_TARGET_OBJECTS {len(objects)}")
@@ -20,7 +20,7 @@ def device_kind(p, ll):
                             "-Werror=override-module", "-S", "-emit-llvm", "-x", "ir",
                             str(p), "-o", str(ll)], capture_output=True, text=True)
         if q.returncode:
-            raise RuntimeError(f"IR parse failed at {p}: {q.stderr[:500]}")
+            raise RuntimeError(f"IR parse failed at {p}: {(q.stderr + q.stdout)[:1000]}")
         try:
             with ll.open() as f:
                 assert any(line.strip() == 'target triple = "arm64-apple-ios15.0.0"' for line in f), p
