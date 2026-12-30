@@ -75,19 +75,21 @@ typedef unsigned long long UInt64;
 typedef signed long long SInt64;
 typedef double Float64;
 typedef const struct __CFNull *CFNullRef;
+CF_ASSUME_NONNULL_BEGIN
 CF_EXPORT const CFNullRef kCFNull;
 CF_EXPORT CFDataRef CFDataCreateWithBytesNoCopy(CFAllocatorRef allocator, const UInt8 *bytes, CFIndex length, CFAllocatorRef bytesDeallocator) CF_RETURNS_RETAINED;
 CF_EXPORT CFStringRef CFStringCreateFromExternalRepresentation(CFAllocatorRef alloc, CFDataRef data, CFStringEncoding encoding) CF_RETURNS_RETAINED;
 CF_EXPORT CFIndex CFStringGetBytes(CFStringRef theString, CFRange range, CFStringEncoding encoding, UInt8 lossByte, Boolean isExternalRepresentation, UInt8 *buffer, CFIndex maxBufLen, CFIndex *usedBufLen);
 typedef void (*CFDictionaryApplierFunction)(const void *key, const void *value, void *context);
-CF_EXPORT void CFDictionaryApplyFunction(CFDictionaryRef theDict, CFDictionaryApplierFunction applier, void *context);
+CF_EXPORT void CFDictionaryApplyFunction(CFDictionaryRef theDict, CFDictionaryApplierFunction applier, void * _Nullable context);
+CF_ASSUME_NONNULL_END
 #ifdef __OBJC__
 #import <Foundation/Foundation.h>
 @interface NSURL (LabDevicePublicDeclarations)
 @property (readonly, copy, nullable) NSURL *URLByDeletingLastPathComponent;
 @end
 @interface NSBundle (LabDevicePublicDeclarations)
-+ (nullable NSBundle *)bundleWithURL:(NSURL *)url;
++ (nullable NSBundle *)bundleWithURL:(NSURL * _Nonnull)url;
 @property (readonly, copy, nullable) NSURL *privateFrameworksURL;
 @end
 #else
@@ -141,7 +143,23 @@ llvm-ar t "$out/libEngineDarwinCommonPort.a" | tee "$out/archive-members.txt"
 llvm-nm -g "$out/libEngineDarwinCommonPort.a" > "$out/archive-symbols.txt"
 sha256sum "$out"/objects/*.o "$out/libEngineDarwinCommonPort.a" > "$out/SHA256SUMS"
 # The original framework_common native sources all have to compile.
-for f in FlutterBinaryMessengerRelay FlutterHourFormat FlutterChannels FlutterCodecs FlutterStandardCodec FlutterStandardCodecHelper FlutterNSBundleUtils; do
+for f in FlutterHourFormat FlutterChannels FlutterCodecs FlutterStandardCodec FlutterStandardCodecHelper FlutterNSBundleUtils; do
   test "$(cat "$out/$f.exit")" = 0
 done
-echo COMMON_NATIVE_SOURCE_SET_COMPILED_NOT_FULL_ENGINE
+echo SIX_NON_SWIFT_DARWIN_COMMON_OBJC_CPP_SOURCES_COMPILED_NOT_FULL_ENGINE
+# FlutterBinaryMessengerRelay requires an actual Swift-compiler generated header.
+# Explore Swift cross compilation separately, without synthesizing this header.
+if command -v swiftc >/dev/null; then
+  swiftc --version | tee "$out/swift-version.txt"
+  swift_rc=0
+  swiftc -target arm64-apple-ios15.0 -sdk "$sdk" -parse-as-library -emit-object \
+    "$src/$common/Logger.swift" -o "$out/Logger.o" > "$out/swift-logger.log" 2>&1 || swift_rc=$?
+  cat "$out/swift-logger.log"
+  echo "$swift_rc" > "$out/swift-logger.exit"
+  if [ "$swift_rc" = 0 ]; then file "$out/Logger.o"; fi
+else
+  echo "No Swift compiler installed on this runner" | tee "$out/swift-logger.log"
+  echo 127 > "$out/swift-logger.exit"
+fi
+echo "Remaining upstream Swift-generated bridging header and full dependency graph are not verified."
+
