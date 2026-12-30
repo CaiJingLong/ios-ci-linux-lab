@@ -55,7 +55,8 @@ if (dest/".git").exists():
     # never manufacture a missing generated file.
     subpath=rel[len(path)+1:]
     actual=subprocess.check_output(["git","-C",str(dest),"rev-parse","HEAD"],text=True).strip()
-    if actual != rev: sys.exit(2)
+    pinned=subprocess.check_output(["git","-C",str(dest),"rev-parse",f"{rev}^{{commit}}"],text=True).strip()
+    if actual != pinned: sys.exit(2)
     tracked=subprocess.run(["git","-C",str(dest),"cat-file","-e",f"HEAD:{subpath}"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     if tracked.returncode==0 and "/" in subpath:
         subtree=subpath.rsplit("/",1)[0]
@@ -84,5 +85,7 @@ git("sparse-checkout","set",*sorted(subdirs))
 git("checkout","--detach","FETCH_HEAD")
 if ninja_mode:
     git("sparse-checkout","disable")
-assert subprocess.check_output(["git","-C",str(dest),"rev-parse","HEAD"],text=True).strip()==rev
-print("FETCHED_PINNED_DEP",path,rev,flush=True)
+actual=subprocess.check_output(["git","-C",str(dest),"rev-parse","HEAD"],text=True).strip()
+pinned=subprocess.check_output(["git","-C",str(dest),"rev-parse",f"{rev}^{{commit}}"],text=True).strip()
+assert actual==pinned
+print("FETCHED_PINNED_DEP",path,"object",rev,"commit",actual,flush=True)

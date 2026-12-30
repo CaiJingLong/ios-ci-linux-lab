@@ -52,6 +52,7 @@ for name,v in [('TARGET_OS_SIMULATOR',0),('TARGET_IPHONE_SIMULATOR',0),('TARGET_
 p.write_text(s)
 PY
 cp "$sdk/usr/include/TargetConditionals.h" "$out/TargetConditionals.device.h"
+python3 "$root/scripts/adapt-engine-device-headers.py" "$sdk" "$out/public-headers.patch"
 args="target_os=\"ios\" target_cpu=\"arm64\" dart_target_arch=\"arm64\" is_debug=false flutter_runtime_mode=\"release\" use_ios_simulator=false ios_use_simulator=false buildtools_path=\"//flutter/buildtools\" enable_unittests=false is_clang=true use_rbe=false ios_sdk_path=\"$sdk\" engine_version=\"$rev\" content_hash=\"$hash\" skia_version=\"$skia\" dart_version=\"$dart\" shell_enable_metal=true skia_use_metal=true shell_enable_gl=false skia_use_gl=false slimpeller=true skia_enable_ganesh=false skia_enable_graphite=false skia_gl_standard=\"gles\""
 cd "$src"
 probe() {
@@ -120,6 +121,9 @@ for i in $(seq 1 35); do
         break
       fi
     done
+    # Each individual target below comes from upstream's real GN graph.
+    # Run the native subset even if the full graph has a missing input.
+    probe native-subset python3 "$root/scripts/verify-native-gn-subset.py" "$src/out/ios_release" "$clang_dir/bin/clang" "$out/native-subset"
     probe ninja timeout 25m ninja -k 20 -C out/ios_release flutter_framework
     test "$(cat "$out/ninja.exit")" = 0
     test -s out/ios_release/Flutter.framework/Flutter
