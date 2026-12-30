@@ -5,6 +5,8 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 work="${RUNNER_TEMP:?}/engine-gn-port"
 out="$root/lab-output/engine-gn-port"
+focus="${ENGINE_GN_FOCUS:-framework}"
+case "$focus" in framework|dart-aot) ;; *) exit 2 ;; esac
 mkdir -p "$work" "$out"
 exec > >(tee "$out/probe.log") 2>&1
 rev=95122026668d749d712dbdb069255e7385e5029f
@@ -108,12 +110,22 @@ for i in $(seq 1 35); do
     "$clang_dir/bin/clang" --version | tee -a "$out/versions.txt"
     probe gn-exact-clang "$work/gn" gen out/ios_release --script-executable="$(command -v python3)" --check --args="$args linux_ios_clang_dir=\"$clang_dir/bin\""
     test "$(cat "$out/gn-exact-clang.exit")" = 0
+    # The AOT-runtime experiment uses the same upstream graph and exact
+    # pinned sources but does not depend on building Swift/Metal framework code.
+    build_target=flutter_framework
+    if [ "$focus" = dart-aot ]; then
+      dart_label=//flutter/third_party/dart/runtime:libdart_aotruntime
+      "$work/gn" desc out/ios_release "$dart_label" --script-executable="$(command -v python3)" > "$out/dart-aot-gn-description.txt"
+      "$work/gn" desc out/ios_release "$dart_label" deps --all --script-executable="$(command -v python3)" > "$out/dart-aot-dependencies.txt"
+      build_target=libdart_aotruntime
+      ninja -C out/ios_release -t query "$build_target" | tee "$out/dart-aot-ninja-target.txt"
+    fi
     # Resolve genuine source files referenced by Ninja but not by GN imports.
     # Both phases are bounded. Retain any unresolvable CIPD/generated-input
     # blocker, but still execute Ninja once rather than claiming it ran.
     for j in $(seq 1 25); do
       rc=0
-      ninja -C out/ios_release -n flutter_framework > "$out/ninja-dry-$j.log" 2>&1 || rc=$?
+      ninja -C out/ios_release -n "$build_target" > "$out/ninja-dry-$j.log" 2>&1 || rc=$?
       echo "NINJA_DRY_RUN $j exit=$rc"
       tail -8 "$out/ninja-dry-$j.log"
       if [ "$rc" = 0 ]; then break; fi
@@ -123,8 +135,33 @@ for i in $(seq 1 35); do
     done
     # Some header-only DEPS never appeared as GN or Ninja source inputs.
     # Discover them from the actual generated compiler include paths.
-    ninja -C out/ios_release -t commands flutter_framework > "$out/ninja-commands.txt"
+    ninja -C out/ios_release -t commands "$build_target" > "$out/ninja-commands.txt"
     python3 "$root/scripts/gn-port-fetch-deps.py" "$src" "$out/ninja-commands.txt" "$checkout/DEPS" --scan-include-dirs | tee "$out/header-only-deps.txt"
+    if [ "$focus" = dart-aot ]; then
+      probe dart-aot-ninja timeout 30m ninja -k 20 -C out/ios_release "$build_target"
+      # Files in the default target toolchain only; host clang_<arch>/obj
+      # is deliberately excluded. Keep samples of real upstream target objects.
+      mkdir -p "$out/dart-aot-native-objects"
+      find out/ios_release/obj/flutter/third_party/dart/runtime -type f -name '*.o' -print 2>/dev/null | sort > "$out/dart-aot-object-paths.txt" || true
+      echo "DART_AOT_TARGET_OBJECTS $(wc -l < "$out/dart-aot-object-paths.txt")"
+      verified=0
+      while IFS= read -r object; do
+        if file -b "$object" | grep -Fq 'LLVM IR bitcode'; then
+          name="$(basename "$object")"
+          if "$clang_dir/bin/clang" -target arm64-apple-ios15.0 -Werror=override-module -S -emit-llvm -x ir "$object" -o "$out/dart-aot-native-objects/$name.ll" && grep -F 'target triple = "arm64-apple-ios15.0.0"' "$out/dart-aot-native-objects/$name.ll"; then
+            cp "$object" "$out/dart-aot-native-objects/$verified-$name"
+            verified=$((verified+1))
+          fi
+          rm -f "$out/dart-aot-native-objects/$name.ll"
+        fi
+        if [ "$verified" -ge 10 ]; then break; fi
+      done < "$out/dart-aot-object-paths.txt"
+      echo "DART_AOT_VERIFIED_IOS_LTO_SAMPLE $verified"
+      test "$(cat "$out/dart-aot-ninja.exit")" = 0
+      test "$verified" -gt 0
+      echo DART_AOT_UPSTREAM_TARGET_BUILD_VERIFIED_NO_RUNTIME_TEST > "$out/status.txt"
+      exit 0
+    fi
     # Each individual target below comes from upstream's real GN graph.
     # Run the native subset even if the full graph has a missing input.
     probe native-subset python3 "$root/scripts/verify-native-gn-subset.py" "$src/out/ios_release" "$clang_dir/bin/clang" "$out/native-subset"
