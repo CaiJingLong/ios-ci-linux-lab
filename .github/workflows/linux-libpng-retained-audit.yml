@@ -1,0 +1,46 @@
+name: libpng retained device archive ABI and strict link audit
+on:
+  push:
+    branches: [engine-swift-device-stage]
+    paths:
+      - '.github/workflows/linux-libpng-retained-audit.yml'
+      - 'engine-small-native/libpng-audit/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Fetch and hash verify existing native archives only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUNNER_LABEL: ${{ matrix.runner }}
+        run: |
+          case "$RUNNER_LABEL" in
+            ubuntu-24.04) aid=18235130705; sha=fb83ea10fe63d9473e1bc86f724e51161f69380ad6cddab824bd27884f362294; zaid=18231824000; zsha=3e634151f30afc7c24c593cf94121568863e3e4838b3fdd37f11f06305185570;;
+            ubuntu-24.04-arm) aid=18234044559; sha=e64362b7c3933f407169b8edf7a44466609cff935460f43cf574c09eaaea12f2; zaid=18233044341; zsha=6005eca80188bbcf7da59c6908a6ad8ae2322fd2184c1d3f0c266ca6aab8e6a7;;
+            *) exit 2;;
+          esac
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > "$RUNNER_TEMP/libpng.zip"
+          echo "$sha  $RUNNER_TEMP/libpng.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/libpng.zip" -d "$RUNNER_TEMP/libpng"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$zaid/zip" > "$RUNNER_TEMP/zlib.zip"
+          echo "$zsha  $RUNNER_TEMP/zlib.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/zlib.zip" -d "$RUNNER_TEMP/zlib"
+      - name: Read pinned source and audit without recompiling
+        run: bash engine-small-native/libpng-audit/audit.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: libpng-retained-audit-${{ matrix.runner }}
+          path: lab-output/libpng-retained-audit
+          retention-days: 30
