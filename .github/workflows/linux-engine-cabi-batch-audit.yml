@@ -1,0 +1,79 @@
+name: Audit exact strict275 loaded native objects for C ABI declaration mismatches
+on:
+  push:
+    branches: [engine-parallel-cabi-audit]
+    paths: ['.github/workflows/linux-engine-cabi-batch-audit.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Fetch verified canonical checkpoint and exact new native artifact inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          mkdir -p "$RUNNER_TEMP/cabi-zips" "$GITHUB_WORKSPACE/lab-output/cabi-audit"
+          cd "$RUNNER_TEMP/cabi-zips"
+          while read -r label id sha; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$label.zip"
+            echo "$sha  $label.zip" | sha256sum -c
+            printf '%s %s %s\n' "$label" "$id" "$sha" >> "$GITHUB_WORKSPACE/lab-output/cabi-audit/inputs.txt"
+          done <<'INPUTS'
+          checkpoint 18240283656 d8a6c425aa2586cd6e818b51525cc7863ad843dba5847e4fdba590279103e0bf
+          dart 18216086571 a0756086aa402b0ce04f19cbc4f37c9c86e46de8df38b8722166e8e3dfb37bd2
+          fml-prior-link 18238905451 743f12db34c3b8cc87d4e7b905d8d56c9a8e91be42768ca6e8ab2c753830213b
+          fml-transitive 18239310552 d5d78e3a94d6ca055a442a1d0262733e834c96b1688b92951ff2e310bf8fa51a
+          fml-ui-closure 18239891307 f7d943751c8d7e117b6d6619301851c74ed8b0abf675adaed535609b9d2fd87e
+          fml6 18240955208 3841a3645eb9db6ee5958c140c75efd75ac6422de054bd43e07e369a87427220
+          global-index 18239566647 02ec76e6e4f1758d47000a047a38cfe411bac0af6cb497c7d11ad951d16f7429
+          mapping-providers 18240343170 8281eacb61ca3a7438f9ab8826301d20d0762803107e43f96a28b97f98f7e1b0
+          response-focus 18240008694 e2d68ad467f9b6b40089bb10fd16908f752831f6ae2233d49f7d5334add8ac32
+          strict275 18239799698 357b29e4a97435f2e1bef60facf777871607db65564ed126e89df1c2a99916fd
+          INPUTS
+          curl -fLsS --retry 2 --max-time 600 'https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-amd64/+/git_revision:07d67299a15ce03b053736e2d31a668ee0576987' -o "$RUNNER_TEMP/clang.zip"
+          echo '6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3  '"$RUNNER_TEMP/clang.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/clang.zip" -d "$RUNNER_TEMP/clang"
+      - name: Restore exact short-lived snapshot and fetch only public source declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          z="$RUNNER_TEMP/cabi-zips"
+          rt="$RUNNER_TEMP/cabi-restored"
+          unzip -q "$z/checkpoint.zip" -d "$RUNNER_TEMP/cabi-checkpoint"
+          python3 "$RUNNER_TEMP/cabi-checkpoint/restore.py" restore "$RUNNER_TEMP/cabi-checkpoint" "$z" "$rt" "$RUNNER_TEMP/clang/bin"
+          for label in mapping-providers response-focus strict275; do
+            mkdir "$rt/$label"
+            unzip -q "$z/$label.zip" -d "$rt/$label"
+          done
+          mkdir "$rt/cabi-public-headers"
+          cd "$rt/cabi-public-headers"
+          curl -fLsS --retry 2 --max-time 90 'https://raw.githubusercontent.com/flutter/flutter/95122026668d749d712dbdb069255e7385e5029f/engine/src/flutter/fml/platform/posix/file_posix.cc' -o file_posix.cc
+          test "$(git hash-object file_posix.cc)" = 110ef5589f043a184e46f8654682df1868dcf628
+          curl -fLsS --retry 2 --max-time 90 'https://raw.githubusercontent.com/apple-oss-distributions/xnu/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/sys/fcntl.h' -o xnu-fcntl.h
+          test "$(git hash-object xnu-fcntl.h)" = 0fceed9045da36a4295fd318715b8bd06212164a
+          curl -fLsS --retry 2 --max-time 180 'https://github.com/kolabs-dev/isim/releases/download/v0.36.0/isim-0.36.0-linux-x86_64.tar.gz' -o "$RUNNER_TEMP/isim.tar.gz"
+          echo 'd8c53a24daa9eddbad0bc8e51efe93d3854c9f2d868f3d7f452102aa34746520  '"$RUNNER_TEMP/isim.tar.gz" | sha256sum -c
+          tar -xOzf "$RUNNER_TEMP/isim.tar.gz" --wildcards '*/sdk/usr/include/fcntl.h' > isim-fcntl.h
+          test -s isim-fcntl.h
+          sha256sum file_posix.cc xnu-fcntl.h isim-fcntl.h > "$GITHUB_WORKSPACE/lab-output/cabi-audit/source-header-shas.txt"
+      - name: Inspect all 390 actual loaded archive members and all strict275 unresolved spellings
+        shell: bash
+        run: |
+          set -euo pipefail
+          rt="$RUNNER_TEMP/cabi-restored"
+          RUNNER_TEMP="$rt" python3 scripts/audit-strict275-cabi.py "$RUNNER_TEMP/clang/bin" lab-output/cabi-audit "$rt/runtime" "$rt/tonic" "$rt/dart" "$rt/active" "$rt/integration" "$rt/corrected"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: strict275-cabi-reference-audit-x64
+          path: lab-output/cabi-audit
+          retention-days: 30
