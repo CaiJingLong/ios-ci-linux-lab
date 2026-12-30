@@ -91,3 +91,29 @@ Earlier runs are intentionally retained: [first x86 AOT success](https://github.
 The remaining real blocker is **not CPU architecture nor Dart release AOT**: native Runner linkage needs ARM64 iOS system libraries. LLVM reports the isim v0.36.0 `libSystem.tbd` incompatible with arm64; its Foundation/UIKit dylibs are x86_64, with unresolved Objective-C/system symbols. No fake ARM shim, device SDK, permissive unresolved-symbol linker flag, signing, or Apple SDK was added. The earlier 3.50.4 native probes and 3.50.3 AOT probes remain separate (do not mix engine revisions). A valid ARM64 device AOT component is now reproducible on either Linux host; a complete linked iPhone `.app`, installation, runtime/UI behavior, full plugin/CocoaPods/SPM build and IPA/signing are **not** established.
 
 Artifacts are retained for three days; rerun the matching independent workflow to regenerate them.
+
+
+## iPhoneOS ARM64 device app candidate (2026-12-30)
+
+The independent [Linux-only device app workflow](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52658913227) passed on both Ubuntu x86_64 and Ubuntu ARM64 at commit `232c119b1a1318d28bd3eca5b437c5feffab5a3e`.
+
+- [ARM64 Linux artifact](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52658913227/artifacts/18201803937)
+- [x86_64 Linux artifact](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52658913227/artifacts/18203345640)
+
+Both include `LinuxFlutter.app.tar.gz`, `LinuxFlutter-unsigned.ipa`, `SHA256SUMS`, signing helper and logs. Actual native Runner (MH_EXECUTE), official Flutter 3.50.3 release framework and Dart AOT App.framework (MH_DYLIB) were verified as ARM64 iPhoneOS, not simulator. The AOT binary from both runners is byte-identical (SHA256 `f69e82684bd9f9fbddae55b86f3cda1f1e7d480a4043ea83b873770cc424f4b2`). The native Runner uses only public API import declarations with actual OS libraries resolving on the phone; no actual Apple SDK, fake system implementation, macOS runner or signing key is used. It adopts UIScene and renders an interactive counter plus a bundled asset. The minimum OS in the bundle is 15.0.
+
+**No device launch has been verified yet.** This is an unsigned app candidate, not an installable signed IPA or general Xcode replacement. Before installing, use standard Apple Development signing and a provisioning profile covering the connected iPhone and your registered bundle identifier. Do not upload profiles or private keys to the public repository.
+
+On a Mac with Xcode compatible with the device OS, extract the downloaded artifact and run:
+
+```bash
+shasum -a 256 -c SHA256SUMS
+tar -xzf LinuxFlutter.app.tar.gz
+security find-identity -v -p codesigning
+xcrun devicectl list devices
+bash sign-device-app.sh LinuxFlutter.app /path/to/development.mobileprovision 'Apple Development: YOUR NAME (TEAM)' your.registered.bundle.id
+xcrun devicectl device install app --device DEVICE_ID LinuxFlutter.app
+xcrun devicectl device process launch --device DEVICE_ID your.registered.bundle.id
+```
+
+Enable Developer Mode and pair/unlock the iPhone beforehand. Use a valid profile with the device registered. The helper signs embedded frameworks before the application and verifies the code signature; it has not yet been executed on an actual Mac profile. If installation or launch fails, collect the error and device crash log (no private credentials). Acceptance: visible Flutter screen, asset loaded, counter increments on taps, background/foreground works. This experiment remains restricted to a pure Flutter app; arbitrary plugins, native code, CocoaPods and SwiftPM are not yet demonstrated.
