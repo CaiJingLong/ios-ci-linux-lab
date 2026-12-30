@@ -1,0 +1,36 @@
+name: Flutter source zlib 19 missing iPhoneOS native objects
+on:
+  push:
+    branches: [engine-metal-native-stage]
+    paths: ['.github/workflows/linux-engine-zlib-device-stage.yml', 'scripts/linux-engine-zlib-device-stage.sh', 'scripts/package-zlib-device-stage.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  zlib:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Download exact cross-stage coverage audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/zlib-inventory"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18232956282/zip" > "$RUNNER_TEMP/zlib-inventory.zip"
+          echo "6546b180cd5fcd31ed0f2aba335e11a1d95b812de2f5f28711ca5bcf011bf78b  $RUNNER_TEMP/zlib-inventory.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/zlib-inventory.zip" -d "$RUNNER_TEMP/zlib-inventory"
+      - name: Build only exact missing original zlib device objects
+        run: bash scripts/linux-engine-zlib-device-stage.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: zlib-device-stage-${{ matrix.runner }}
+          path: lab-output/engine-zlib-device-stage
+          retention-days: 14
