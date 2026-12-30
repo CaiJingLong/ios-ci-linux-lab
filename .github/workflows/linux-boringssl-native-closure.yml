@@ -1,0 +1,61 @@
+name: Convert verified BoringSSL iPhoneOS stage to native Mach-O
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/linux-boringssl-native-closure.yml', 'scripts/convert-boringssl-stage-to-native.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            artifact: 18218616062
+            zip_sha: 9eba63d68927db782631f9d9e9fe38515ea64c7a4255860adfff2634924f06bb
+            tar_sha: d59da78005d88496404d1bb097580decb56c24c73a137e0e46880fd082961380
+            host: linux-amd64
+            clang_sha: 6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3
+          - runner: ubuntu-24.04-arm
+            artifact: 18218950396
+            zip_sha: 9fa05f00bb84519b5e38dc3dc73063f5fd2ab418de06b562c43152e9c8703541
+            tar_sha: 59556432f2e095d7b9e72c75c68f200f20577b692fd54084f19570ab1b8cc740
+            host: linux-arm64
+            clang_sha: d9184447ddffff3697036c312e6faf884f27ccb6889475737ee3e6d1e7603861
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Retrieve exact existing successful BoringSSL object artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/bssl-native"
+          cd "$RUNNER_TEMP/bssl-native"
+          gh api repos/CaiJingLong/ios-ci-linux-lab/actions/artifacts/${{ matrix.artifact }}/zip > source.zip
+          echo "${{ matrix.zip_sha }}  source.zip" | sha256sum -c
+          unzip -p source.zip boringssl-device-source-objects.tar.gz > source.tar.gz
+          echo "${{ matrix.tar_sha }}  source.tar.gz" | sha256sum -c
+      - name: Lower existing IR to 442 verified native objects without recompiling source
+        run: |
+          unset GH_TOKEN GITHUB_TOKEN
+          mkdir -p "$GITHUB_WORKSPACE/lab-output/native-bssl-closure"
+          cd "$RUNNER_TEMP/bssl-native"
+          curl -fLsS --retry 2 --max-time 300 'https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/${{ matrix.host }}/+/git_revision:07d67299a15ce03b053736e2d31a668ee0576987' -o clang.zip
+          echo "${{ matrix.clang_sha }}  clang.zip" | sha256sum -c
+          unzip -q clang.zip -d clang
+          clang/bin/clang --version
+          set -o pipefail
+          python3 -u "$GITHUB_WORKSPACE/scripts/convert-boringssl-stage-to-native.py" source.tar.gz "$PWD/clang/bin/clang" "$PWD/work" "$GITHUB_WORKSPACE/lab-output/native-bssl-closure" | tee "$GITHUB_WORKSPACE/lab-output/native-bssl-closure/codegen.log"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: boringssl-native-device-closure-${{ matrix.runner }}
+          path: lab-output/native-bssl-closure
+          compression-level: 0
+          retention-days: 30
