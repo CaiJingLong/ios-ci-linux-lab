@@ -25,6 +25,21 @@ for records,base in [(old_good,prior_runtime),(retry_good,prior_retry)]:
         for kind,key in [("native","native_sha256"),("original","original_sha256")]:
             p=base/kind/name
             assert hashlib.sha256(p.read_bytes()).hexdigest()==r[key],p
+bad_imports=[]; global_mangled={}
+for records,base in [(old_good,prior_runtime),(retry_good,prior_retry)]:
+    for r in records:
+        name=pathlib.Path(r["target"]).name
+        symbols=subprocess.check_output([str(nm),"--undefined-only","--format=posix",str(base/"native"/name)],text=True)
+        for line in symbols.splitlines():
+            if not line.strip(): continue
+            symbol=line.split()[0]
+            if re.match(r"__Z(4open|6openat|5fcntl|5ioctl)",symbol):
+                bad_imports.append((name,symbol))
+            if re.match(r"__Z[0-9]+[a-z_]",symbol):
+                global_mangled.setdefault(name,[]).append(symbol)
+(out/"prior-68-global-mangled-imports.json").write_text(json.dumps(global_mangled,indent=2)+"\n")
+assert not bad_imports,bad_imports
+print("RUNTIME_REUSE_68_NO_MANGLED_FCNTL_IMPORTS",flush=True)
 print("RUNTIME_REUSE_68_VERIFIED_NO_REBUILD",flush=True)
 (out/"prior-68-reused.json").write_text(json.dumps(old_good+retry_good,indent=2)+"\n")
 def get_command(t):
@@ -77,6 +92,9 @@ def compile(t):
             subprocess.run([str(clang),"-target","arm64-apple-ios15.0","-Werror=override-module","-O2","-c","-x","ir",str(dest),"-o",str(native)],check=True,capture_output=True)
         else: shutil.copyfile(dest,native)
         verify(native)
+        imports=subprocess.check_output([str(nm),"--undefined-only","--format=posix",str(native)],text=True)
+        assert not re.search(r"(?m)^__Z(4open|6openat|5fcntl|5ioctl)",imports),imports
+        (out/"diagnostics"/(dest.name+".undefined.txt")).write_text(imports)
         defined=subprocess.check_output([str(nm),"--defined-only","--extern-only","--format=posix",str(native)],text=True)
         syms={line.split()[0] for line in defined.splitlines() if line.strip()}
         record.update(native_sha256=digest(native),original_sha256=digest(original),exact_prior_matches=sorted(syms&expected),definition_count=len(syms))

@@ -80,5 +80,14 @@ __END_DECLS
 '''
 p.write_text(old+addition)
 diff.extend(difflib.unified_diff(old.splitlines(True),(old+addition).splitlines(True),fromfile="sys/stat.h before",tofile="sys/stat.h after"))
+# The existing compatibility fcntl header declares POSIX APIs with C++
+# linkage; the public XNU fcntl.h wraps these in __BEGIN_DECLS. Correct only
+# the three publicly evidenced declarations, preserving inline bodies.
+p=include/"fcntl.h";old=p.read_text();new=old
+for proto in ["int open(const char *, int, ...);","int openat(int, const char *, int, ...);","int fcntl(int, int, ...);"]:
+    assert new.count(proto)==1,proto
+    new=new.replace(proto,'#ifdef __cplusplus\nextern "C" {\n#endif\n'+proto+"\n#ifdef __cplusplus\n}\n#endif")
+p.write_text(new)
+diff.extend(difflib.unified_diff(old.splitlines(True),new.splitlines(True),fromfile="fcntl.h before",tofile="fcntl.h after"))
 (out/"public-filesystem-declarations.patch").write_text("".join(diff))
 print("PUBLIC_FILESYSTEM_DECLARATIONS_ONLY",flush=True)

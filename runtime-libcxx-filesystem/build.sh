@@ -137,6 +137,11 @@ for i in $(seq 1 35); do
     "$clang_dir/bin/clang" -target arm64-apple-ios15.0 -isysroot "$sdk" -Wall -Werror -c "$root/runtime-libcxx-filesystem/filesystem-abi.c" -o "$out/filesystem-public-abi.o"
     "$clang_dir/bin/llvm-objdump" --macho --private-headers "$out/filesystem-public-abi.o" > "$out/filesystem-public-abi.macho.txt"
     grep -E 'platform[[:space:]]+ios' "$out/filesystem-public-abi.macho.txt"
+    "$clang_dir/bin/clang++" -target arm64-apple-ios15.0 -isysroot "$sdk" -nostdinc++ -Wall -Werror -c "$root/runtime-libcxx-filesystem/filesystem-linkage.cpp" -o "$out/filesystem-linkage.o"
+    "$clang_dir/bin/llvm-nm" --undefined-only "$out/filesystem-linkage.o" > "$out/filesystem-linkage.undefined.txt"
+    for symbol in _open _openat _fcntl; do grep -Eq "U $symbol$" "$out/filesystem-linkage.undefined.txt"; done
+    ! grep -Eq 'U __Z(4open|6openat|5fcntl)' "$out/filesystem-linkage.undefined.txt"
+    echo PUBLIC_FCNTL_C_LINKAGE_VERIFIED
     # Fetch only actual pinned dependencies for the libcxx source set.
     for pair in "libcxx bd557f6f764d1e40b62528a13b124ce740624f8f" "libcxxabi a4dda1589d37a7e4b4f7a81ebad01b1083f2e726" "llvm_libc 5af39a19a1ad51ce93972cdab206dcd3ff9b6afa"; do
       read -r dir sha <<< "$pair"
