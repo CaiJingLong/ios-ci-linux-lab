@@ -143,7 +143,8 @@ for i in $(seq 1 35); do
       git -C "$skia_dir" apply "$skia_patch"
       cp "$skia_patch" "$out/skia-cf-nullptr.patch"
       build_target=skparagraph
-      "$work/gn" desc out/ios_release //flutter/third_party/skia/modules/skparagraph:skparagraph deps --all --script-executable="$(command -v python3)" > "$out/skparagraph-dependencies.txt"
+      probe skparagraph-dependencies "$work/gn" desc out/ios_release //flutter/skia/modules/skparagraph:skparagraph deps --all --script-executable="$(command -v python3)"
+      test "$(cat "$out/skparagraph-dependencies.exit")" = 0
       ninja -C out/ios_release -t query "$build_target" | tee "$out/skparagraph-ninja-target.txt"
     fi
     # Resolve genuine source files referenced by Ninja but not by GN imports.
