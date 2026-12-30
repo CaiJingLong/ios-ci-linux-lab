@@ -1,0 +1,45 @@
+name: Complete only required signed 128-bit compiler-rt division runtime
+on:
+  push:
+    branches: [engine-swift-device-stage]
+    paths:
+      - '.github/workflows/linux-compiler-rt-signed-division.yml'
+      - 'runtime-device-signed-division/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            prior_id: 18224699868
+            prior_sha: 16e1df767abd4c2c7f9bae2211e276ad0923acb7f2efc61edd7eab8be52a70af
+          - runner: ubuntu-24.04-arm
+            prior_id: 18225592895
+            prior_sha: df2592f1cc2789c4ab41d034e926b5244bc1c35da53d0a67450a16d932eb1d30
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Get exact existing unsigned compiler-rt objects
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ID: ${{ matrix.prior_id }}
+          SHA: ${{ matrix.prior_sha }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ID/zip" > "$RUNNER_TEMP/prior-unsigned.zip"
+          echo "$SHA  $RUNNER_TEMP/prior-unsigned.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/prior-unsigned.zip" -d "$RUNNER_TEMP/prior-unsigned"
+      - name: Compile signed-only builtin and strictly link native consumer
+        run: bash runtime-device-signed-division/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: compiler-rt-signed-division-${{ matrix.runner }}
+          path: lab-output/compiler-rt-signed-division
+          retention-days: 14
