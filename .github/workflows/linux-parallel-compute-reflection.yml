@@ -1,0 +1,40 @@
+name: Generate and compile three exact Impeller compute reflection targets
+on:
+  push:
+    branches: [engine-parallel-compute-reflection]
+    paths: ['.github/workflows/linux-parallel-compute-reflection.yml','engine-parallel-compute-reflection/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  actual-reflection:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify original final link graph and latest exact target index, prior shader manifest and header profile
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          while read -r id sha name; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$name.zip"
+            echo "$sha  $RUNNER_TEMP/$name.zip" | sha256sum -c
+            unzip -q "$RUNNER_TEMP/$name.zip" -d "$RUNNER_TEMP/$name"
+          done <<'LIST'
+          18246390530 bb47077837484a53893ef0d39ad2352e0aa02d3514e9f4ee0127a2ffded5dc75 link-graph
+          18245960558 e14f694724f8b767a58a78fb2f6383948eaf3f0b998837d2b47989695a5a1ca3 latest-index
+          18206957214 31c7f3049389b0c2ed2494149542e142cd93a5f7de2939e2bfc66b90676e386a previous-shaders
+          18215541945 0f4ae5793840b9c1a6f3904f197039a3a4145fa68ca45781846ea46fdca060bc skia-old
+          LIST
+      - name: Generate only three actual compute reflections and compile original target commands
+        run: bash engine-parallel-compute-reflection/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: compute-reflection-native-stage-x64
+          path: lab-output/compute-reflection
+          retention-days: 30
