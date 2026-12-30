@@ -1,0 +1,42 @@
+name: Generate two exact missing reflection headers and retry three entity device units
+on:
+  push:
+    branches: [engine-parallel-impeller-entity]
+    paths: ['.github/workflows/linux-impeller-entity-retry.yml','engine-impeller-entity-retry/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  graphics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify exact missing target, prior public-header profile and true schema inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p lab-output/engine-impeller-entity-retry-stage
+          while read -r name id sha; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$name.zip"
+            echo "$sha  $RUNNER_TEMP/$name.zip" | sha256sum -c
+            unzip -q "$RUNNER_TEMP/$name.zip" -d "$RUNNER_TEMP/$name"
+            echo "$name artifact=$id sha256=$sha" >> lab-output/engine-impeller-entity-retry-stage/input-artifacts.txt
+          done <<'INPUTS'
+          global-index 18239566647 02ec76e6e4f1758d47000a047a38cfe411bac0af6cb497c7d11ad951d16f7429
+          coverage 18232956282 6546b180cd5fcd31ed0f2aba335e11a1d95b812de2f5f28711ca5bcf011bf78b
+          tonic-profile 18233163950 da8c802a9b93c0067497994e443d73cf46c9b3c905b69698082b92f227eed388
+          runtime-schema 18234163965 c0e9ff76c04f005395c847568ab6f8e37a537a829391c18209ee95f3a10562be
+          reflection-prior 18241298655 8f0e77a62ea3804083a9b1cca6dd87cf64b2ed4ad5723ab080e4f77cbab833da
+          entity-prior 18241681747 8ed5aff97cfbb27c0a8948842c37d4ce89178c0983c838e0644477c0964e8f46
+          INPUTS
+      - name: Batch original GN device commands, ABI verification and partial retention
+        run: bash engine-impeller-entity-retry/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: impeller-entity-native-device-retry
+          path: lab-output/engine-impeller-entity-retry-stage
+          retention-days: 14
