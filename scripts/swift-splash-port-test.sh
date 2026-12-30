@@ -79,7 +79,7 @@ if [ "$host" = linux-amd64 ]; then
   export PATH="$work/clang/bin:$PATH" ISIM_DATA="$work/device" ISIM_HEADLESS=1 ISIM_STANDALONE=1 SDL_AUDIO_DRIVER=dummy
   "$isim" version
 
-  "$isim" cc -fobjc-arc -fblocks -Wall -Werror "$port/FlutterSplashScreenManager.m" "$port/test_splash.m" -framework Foundation -framework UIKit -o "$work/SplashTest"
+  "$isim" cc -fobjc-arc -fblocks -Wall -Werror "$port/FlutterSplashScreenManager.m" "$port/test_splash.m" -framework Foundation -framework UIKit -framework CoreGraphics -o "$work/SplashTest"
   timeout 90s "$isim" run "$work/SplashTest" --headless 2>&1 | tee "$out/compatibility-tests.log"
   test "$(grep -c '^PASS:' "$out/compatibility-tests.log")" = 13
   grep -Fxq SPLASH_SCREEN_MANAGER_COMPATIBILITY_TEST_PASS "$out/compatibility-tests.log"
