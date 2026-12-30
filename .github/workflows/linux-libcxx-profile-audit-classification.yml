@@ -1,0 +1,68 @@
+name: Classify exact profile audit differences without recompilation
+on:
+  push:
+    branches: [engine-swift-device-stage]
+    paths: ['.github/workflows/linux-libcxx-profile-audit-classification.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Verify and classify actual profile comparison artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18230296492/zip" > x64.zip
+          echo '680bf199279a45c19fd462605a2431e9135c3bda4c1e10b50b1e2fbbae06b7f3  x64.zip' | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18229897807/zip" > arm.zip
+          echo '9c9aae7ec46b95542f029f108cebd0db2b7c402b526ffb0dbd57c16e680e389e  arm.zip' | sha256sum -c
+          python3 - <<'PY'
+          import collections,csv,json,pathlib,zipfile
+          out=pathlib.Path("report");out.mkdir()
+          results={}
+          for platform in ("x64","arm"):
+              with zipfile.ZipFile(platform+".zip") as z: rows=json.loads(z.read("profile-audit.json"))
+              assert len(rows)==71
+              corrected=[]
+              for r in rows:
+                  target=r["target"]
+                  if r["classification"]=="already-built-with-final-profile":
+                      status="final-profile-already-built"
+                  elif r["old_sha256"]==r["final_sha256"]:
+                      assert not r["changed_files"]
+                      status="identical-preprocessor-output"
+                  else:
+                      assert len(r["changed_files"])==1,r["changed_files"]
+                      f=r["changed_files"][0]
+                      # Original classifier compared an absolute SDK prefix against
+                      # relative Clang marker paths. Exact path components identify it.
+                      assert pathlib.PurePosixPath(f).parts[-5:]==("isim-0.36.0-linux-x86_64","sdk","usr","include","wctype.h"),f
+                      assert r["old_profile"]==49
+                      diff=r["changed_file_diffs"][f]
+                      added=[x[1:].strip() for x in diff["first_diff_lines"] if x.startswith("+") and not x.startswith("+++")]
+                      removed=[x[1:].strip() for x in diff["first_diff_lines"] if x.startswith("-") and not x.startswith("---")]
+                      assert len(added)==diff["added_lines"] and len(removed)==diff["removed_lines"],diff
+                      assert all(not x for x in removed),removed
+                      assert len(added)>0
+                      status="wctype-public-declarations-only"
+                      print("DECLARATION_DELTA",platform,target,json.dumps({"added":added,"removed":removed}),flush=True)
+                  corrected.append({"target":target,"classification":status,"original_profile":r.get("old_profile",3),"changed_files":r.get("changed_files",[]),"old_sha256":r.get("old_sha256"),"final_sha256":r.get("final_sha256"),"new_dependencies":r.get("new_dependencies",[]),"removed_dependencies":r.get("removed_dependencies",[])})
+              counts=collections.Counter(r["classification"] for r in corrected)
+              assert counts=={"final-profile-already-built":3,"identical-preprocessor-output":55,"wctype-public-declarations-only":13},counts
+              assert sum(r["classification"]=="identical-preprocessor-output" and r["original_profile"]==19 for r in corrected)==19
+              results[platform]=corrected
+              (out/(platform+".json")).write_text(json.dumps(corrected,indent=2)+"\n")
+              with (out/(platform+".csv")).open("w") as f:
+                  writer=csv.DictWriter(f,fieldnames=corrected[0].keys());writer.writeheader();writer.writerows(corrected)
+              print("CORRECTED_PROFILE_COUNTS",platform,dict(counts),flush=True)
+          assert {r["target"]:r["classification"] for r in results["x64"]}=={r["target"]:r["classification"] for r in results["arm"]}
+          print("BOTH_HOSTS_IDENTICAL_CLASSIFICATION_55_REUSE_13_CONSERVATIVE_CANDIDATES_3_FINAL",flush=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: libcxx-profile-coherence-classification
+          path: report/
+          retention-days: 14
