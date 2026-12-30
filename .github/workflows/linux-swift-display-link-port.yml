@@ -1,0 +1,30 @@
+name: Experimental Swift DisplayLinkManager bridge (Linux)
+on:
+  push:
+    branches: [engine-swift-device-stage]
+    paths:
+      - '.github/workflows/linux-swift-display-link-port.yml'
+      - 'scripts/swift-display-link-port-test.sh'
+      - 'swift-display-link-port/**'
+permissions:
+  contents: read
+jobs:
+  port:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify upstream sources, compile device object and test semantics
+        run: bash scripts/swift-display-link-port-test.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: swift-display-link-port-${{ matrix.runner }}
+          path: lab-output/swift-display-link-port
+          retention-days: 14
