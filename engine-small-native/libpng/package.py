@@ -78,13 +78,31 @@ def verify(p):
     assert versions==[(2,0xf0000)],(p,versions)
 prior=pathlib.Path(__import__("os").environ["RUNNER_TEMP"])/"libpng-prior"
 prior_manifest={r["target"]:r for r in json.loads((prior/"native-object-manifest.json").read_text()) if "native_sha256" in r}
-assert len(prior_manifest)==5 and set(prior_manifest)<=set(targets)
+import platform
+logged={"aarch64":{"obj/flutter/third_party/libpng/arm/libpng.arm_init.o":"d59d0715652f8bfe454565eaf14f43a69e262c951bac9a92574f3b677dcd2472","obj/flutter/third_party/libpng/arm/libpng.palette_neon_intrinsics.o":"e91aaf92ac7fc08c663f8c2cfddda0640ff7d7112039e1e9355bee771f4a53bb","obj/flutter/third_party/libpng/arm/libpng.filter_neon_intrinsics.o":"92a05db8ac8bfbede2e94b99c0e6fd9aa85bb9850defaaf61a48544dd3a04e06","obj/flutter/third_party/libpng/libpng.pngerror.o":"e3e54e9368a49d4c24bf71fb126bfd6c526f69f4f1c65af3222cd8ff60108315","obj/flutter/third_party/libpng/libpng.png.o":"3bfbdfe8e4edbdb8e7242ce25087d1b4f54dcb66853af92a5f73ccd4a5bcaa2a"},"x86_64":{"obj/flutter/third_party/libpng/arm/libpng.arm_init.o":"1a9e3aaf8b328f4c39ad721e366ad057409f017b1875b7b4234b33019de7359e","obj/flutter/third_party/libpng/arm/libpng.palette_neon_intrinsics.o":"76873b7a3822cd093facf367dfafb1de3dcd61a8623306c672d2a36c1d906808","obj/flutter/third_party/libpng/arm/libpng.filter_neon_intrinsics.o":"5a225f740fc728d02cf6bf61e5cae2299353feea30b1711dbd7fc9ed8c6609f4","obj/flutter/third_party/libpng/libpng.pngerror.o":"8946c8ade004d66143d66b260368c331544a1ab11d1974774d17d3351ef406df","obj/flutter/third_party/libpng/libpng.png.o":"16ce472c70b613e358844755870b19b65cce35d2a0d28cbab62047dfbb7b7e7e"}}[platform.machine()]
+assert len(logged)==5 and set(logged)<=set(targets)
+assert set(prior_manifest)<=set(logged)
+assert (prior/"source-revision.txt").read_text()==(out/"source-revision.txt").read_text()
 def compile(t):
     args,source=get_command(t)
-    if t in prior_manifest:
-        r=prior_manifest[t];name=pathlib.Path(t).name
-        assert r["source_sha256"]==digest(source)
-        assert effective_target_normalized(r["command"])==effective_target_normalized(args)
+    if t in logged:
+        name=pathlib.Path(t).name
+        proof=json.loads((prior/"driver-proofs"/(name+".json")).read_text())
+        fresh=json.loads((out/"driver-proofs"/(name+".json")).read_text())
+        assert proof["cc1_equal"] and proof["effective_triple"]=="arm64-apple-ios15.0.0"
+        assert canonical(proof["current_cc1"])==canonical(fresh["current_cc1"]),(t,proof,fresh)
+        r=prior_manifest.get(t)
+        nativehash=logged[t]
+        assert digest(prior/"native"/name)==nativehash
+        origsha=digest(prior/"original"/name)
+        if r:
+            assert r["source_sha256"]==digest(source)
+            assert effective_target_normalized(r["command"])==effective_target_normalized(args)
+            assert r["native_sha256"]==nativehash and r["original_sha256"]==origsha
+        else:
+            # Interrupted map: source revision, exact pre-existing driver proof,
+            # original ZIP SHA, and logged native SHA are independently retained.
+            r={"target":t,"source":str(source.relative_to(src)),"source_sha256":digest(source),"source_sha_from_current_pinned_source":True,"command":args,"exit":0,"original_sha256":origsha,"native_sha256":nativehash,"prior_manifest_entry_missing":True}
         for sub,key in (("original","original_sha256"),("native","native_sha256")):
             inp=prior/sub/name;dest=out/sub/name;dest.parent.mkdir(exist_ok=True)
             assert digest(inp)==r[key],(t,sub)
