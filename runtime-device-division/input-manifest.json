@@ -1,0 +1,24 @@
+[
+  {
+    "stage": "dart-native-object-closure",
+    "role": "native-objects-plus-probe-input",
+    "scope": "534 actual native objects, separate snapshot/shell; only x64 aggregation artifact",
+    "run_id": 52691545553,
+    "artifact_id": 18216086571,
+    "name": "reusable-dart-ios-source-inputs",
+    "zip_size": 77643061,
+    "zip_sha256": "a0756086aa402b0ce04f19cbc4f37c9c86e46de8df38b8722166e8e3dfb37bd2",
+    "producer_head": "9ddca875bdb718b9f13995124d36672b0924f04f"
+  },
+  {
+    "stage": "fml-geometry",
+    "role": "complete-original-source-objects-different-profile",
+    "scope": "69 FML/geometry objects retained; legacy header/profile differs; must not assume coherent integration",
+    "run_id": 52670065509,
+    "artifact_id": 18207972764,
+    "name": "engine-gn-port-ubuntu-24.04",
+    "zip_size": 4823375,
+    "zip_sha256": "a68df66c3484d93b52749047bace7bb0c7ab61748c41b0118ac4f85732df5374",
+    "producer_head": "ae482c16bf035b528b4a708220dc75f964a1a97a"
+  }
+]

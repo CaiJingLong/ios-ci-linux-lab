@@ -1,0 +1,32 @@
+name: Prebuild compiler-rt iPhoneOS 128-bit division runtime
+on:
+  push:
+    branches: [engine-swift-device-stage]
+    paths:
+      - '.github/workflows/linux-compiler-rt-device-division.yml'
+      - 'runtime-device-division/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check existing objects and prebuild only missing compiler builtins
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash runtime-device-division/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: compiler-rt-device-division-${{ matrix.runner }}
+          path: lab-output/compiler-rt-device-division
+          retention-days: 14
