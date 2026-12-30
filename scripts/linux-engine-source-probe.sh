@@ -173,29 +173,61 @@ native)
   echo "d8c53a24daa9eddbad0bc8e51efe93d3854c9f2d868f3d7f452102aa34746520  $work/isim.tar.gz" | sha256sum -c
   tar -xzf "$work/isim.tar.gz" -C "$work" --wildcards \
     '*/sdk/usr/include/*' '*/sdk/System/Library/Frameworks/*/Headers/*'
-  sdk="$(find "$work" -type d -path '*/sdk' -print -quit)"
+  sdk="$work/isim-0.36.0-linux-x86_64/sdk"
   test -d "$sdk/System/Library/Frameworks/Foundation.framework/Headers"
   # Compatibility headers only. No system dylib use. Preserve exact errors.
   if [ ! -f "$sdk/usr/include/sys/cdefs.h" ] && [ -f "$sdk/usr/include/_isim_cdefs.h" ]; then
     mkdir -p "$sdk/usr/include/sys"
     printf '#include <_isim_cdefs.h>\n' > "$sdk/usr/include/sys/cdefs.h"
   fi
-  flags=(-target arm64-apple-ios15.0 -fobjc-arc -fblocks -fno-exceptions -fno-stack-protector \
+  un="$sdk/System/Library/Frameworks/UserNotifications.framework/Headers"
+  if [ ! -e "$un/UNUserNotificationCenter.h" ] && grep -q "interface UNUserNotificationCenter" "$un/UserNotifications.h"; then
+    printf '#import <UserNotifications/UserNotifications.h>\n' > "$un/UNUserNotificationCenter.h"
+  fi
+  flags=(-target arm64-apple-ios15.0 -std=c++20 -fblocks -fno-exceptions -fno-stack-protector \
     -isysroot "$sdk" -F"$sdk/System/Library/Frameworks" -I "$src" -I "$src/flutter" 
     -I "$src/flutter/shell/platform/darwin/common/framework/Headers" 
     -I "$src/flutter/shell/platform/darwin/ios/framework/Headers" -Werror)
   files=(
     flutter/shell/platform/darwin/common/framework/Source/FlutterHourFormat.mm
     flutter/shell/platform/darwin/common/framework/Source/FlutterChannels.mm
+    flutter/shell/platform/darwin/common/framework/Source/FlutterCodecs.mm
+    flutter/shell/platform/darwin/common/framework/Source/FlutterStandardCodec.mm
+    flutter/shell/platform/darwin/common/framework/Source/FlutterStandardCodecHelper.cc
+    flutter/shell/platform/darwin/common/framework/Source/FlutterNSBundleUtils.mm
+    flutter/fml/hex_codec.cc
+    flutter/impeller/geometry/color.cc
+    flutter/impeller/geometry/matrix.cc
     flutter/shell/platform/darwin/ios/framework/Source/FlutterDartProject.mm
     flutter/shell/platform/darwin/ios/framework/Source/FlutterAppDelegate.mm
     flutter/shell/platform/darwin/ios/framework/Source/FlutterEngine.mm
   )
   for file in "${files[@]}"; do
-    name="$(basename "$file" .mm)"
-    probe "compat-$name" clang "${flags[@]}" -c "$src/$file" -o "$out/compat-$name.o"
+    name="$(basename "$file")"; name="${name%.*}"
+    objcflags=(); [[ "$file" == *.mm ]] && objcflags=(-fobjc-arc)
+    probe "compat-$name" clang "${flags[@]}" "${objcflags[@]}" -c "$src/$file" -o "$out/compat-$name.o"
     if [ "$(cat "$out/compat-$name.exit")" = 0 ]; then file "$out/compat-$name.o"; fi
   done
+
+  python3 - "$out" <<'PY'
+import pathlib,sys,struct
+out=pathlib.Path(sys.argv[1]); objs=list(out.glob('compat-*.o'))
+for obj in objs:
+ b=obj.read_bytes();assert struct.unpack_from('<II',b)==(0xfeedfacf,0x0100000c),obj
+ assert struct.unpack_from('<I',b,12)[0]==1;off=32;platforms=set()
+ for _ in range(struct.unpack_from('<I',b,16)[0]):
+  c,n=struct.unpack_from('<II',b,off);assert n>=8
+  if c==0x32:platforms.add(struct.unpack_from('<I',b,off+8)[0])
+  off+=n
+ assert platforms=={2},(obj,platforms)
+ print('COMPAT_SOURCE_IPHONEOS_ARM64',obj.name)
+print('COMPAT_SOURCE_OBJECT_COUNT',len(objs))
+PY
+  if compgen -G "$out/compat-*.o" >/dev/null; then
+    llvm-ar rcs "$out/libFlutterEngineSourceComponents.a" "$out"/compat-*.o
+    llvm-ar t "$out/libFlutterEngineSourceComponents.a"
+    sha256sum "$out"/compat-*.o "$out/libFlutterEngineSourceComponents.a"
+  fi
 
   # Independently compile one unchanged real engine source with our own narrow
   # ABI declarations for documented Foundation methods. No implementations,
@@ -254,7 +286,17 @@ targets: [ arm64-ios ]
 install-name: /usr/lib/libSystem.B.dylib
 exports:
   - targets: [ arm64-ios ]
-    symbols: [ dyld_stub_binder ]
+    symbols: [ dyld_stub_binder, __Unwind_Resume ]
+...
+TBD
+  cat > "$sys/usr/lib/libc++abi.tbd" <<'TBD'
+--- !tapi-tbd
+tbd-version: 4
+targets: [ arm64-ios ]
+install-name: /usr/lib/libc++abi.dylib
+exports:
+  - targets: [ arm64-ios ]
+    symbols: [ ___gxx_personality_v0 ]
 ...
 TBD
   cat > "$sys/usr/lib/libobjc.tbd" <<'TBD'
@@ -290,7 +332,7 @@ exports:
 TBD
   probe native-link ld64.lld -dylib -arch arm64 -platform_version ios 15.0 15.0 \
     -syslibroot "$sys" -F"$sys/System/Library/Frameworks" -L"$sys/usr/lib" \
-    -framework Foundation -framework CoreFoundation -lobjc -lSystem \
+    -framework Foundation -framework CoreFoundation -lobjc -lc++abi -lSystem \
     -install_name @rpath/libFlutterHourFormatProbe.dylib \
     "$out/FlutterHourFormat.o" -o "$out/libFlutterHourFormatProbe.dylib"
   if [ "$(cat "$out/native-link.exit")" = 0 ]; then
