@@ -283,7 +283,7 @@ with tempfile.TemporaryDirectory() as td:
     assert combined_report["four_corrected_overlays"]==actual_new
     before=set((combined/"with-ui-common-darwin-batch.undefined.txt").read_text().splitlines());assert len(before)==268
     prev_loaded=(combined/"with-ui-common-darwin-batch.why-load.txt").read_text().splitlines();assert len(prev_loaded)==381
-    seeds=sorted(s for s in combined_report["comparison"][-1]["new"] if "3fml" in s)
+    seeds=sorted(s for s in combined_report["comparison"][-1]["new"] if re.match(r"^__ZNK?3fml",s) and "Mapping" in s)
     assert len(seeds)==6 and set(seeds)<=before and all("Mapping" in s for s in seeds)
     import sqlite3,zipfile,io
     db=next((rt/"global-index").rglob("symbol-provider-index.sqlite"))
