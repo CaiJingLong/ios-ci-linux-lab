@@ -1,0 +1,20 @@
+name: Inspect exact fcntl C linkage probe failure
+on:
+  push:
+    branches: [engine-swift-device-stage]
+    paths: ['.github/workflows/linux-libcxx-fcntl-probe-inventory.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Read actual native probe undefined symbols and patch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18228536718/zip" > probe.zip
+          echo 'e48014cb64ffafd7475bac2aaec7a085445637f1bd2a75a3cffd79b65f12ebf0  probe.zip' | sha256sum -c
+          unzip -p probe.zip filesystem-linkage.undefined.txt
+          unzip -p probe.zip public-filesystem-declarations.patch | tail -100
