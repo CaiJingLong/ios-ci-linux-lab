@@ -1,0 +1,48 @@
+name: Impeller UniqueID comparable native object and strict consumer
+on:
+  push:
+    branches: [engine-metal-native-stage]
+    paths: ['.github/workflows/linux-impeller-comparable-stage.yml', 'scripts/linux-engine-impeller-comparable-stage.sh', 'scripts/compile-impeller-comparable-object.py', 'scripts/package-impeller-comparable-stage.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  comparable:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            mixed_id: 18226741347
+            mixed_sha: 252daf47776019281e439c4b7c7786f5841e207a3fd53efd15f5a38c3eb306ce
+          - runner: ubuntu-24.04-arm
+            mixed_id: 18226242604
+            mixed_sha: ecd3db98f0b1df5904328a9492987f54fd648cfc4f308d65dc05d5ad26470131
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Download exact prior mixed-profile diagnostic archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MIXED_ID: ${{ matrix.mixed_id }}
+          MIXED_SHA: ${{ matrix.mixed_sha }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$MIXED_ID/zip" > "$RUNNER_TEMP/mixed.zip"
+          echo "$MIXED_SHA  $RUNNER_TEMP/mixed.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/mixed.zip" -d "$RUNNER_TEMP/mixed"
+      - name: Compile only one new UniqueID comparable object and consume prior 87-member archive
+        env:
+          ENGINE_GN_FOCUS: metal-objects
+          ENGINE_METAL_DIRECT: '1'
+        run: bash scripts/linux-engine-impeller-comparable-stage.sh
+      - name: Enforce actual strict linker result (not a false green)
+        run: exit "$(cat lab-output/engine-impeller-comparable/strict-link.exit)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: impeller-comparable-stage-${{ matrix.runner }}
+          path: lab-output/engine-impeller-comparable
+          retention-days: 14
