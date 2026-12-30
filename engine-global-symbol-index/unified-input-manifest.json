@@ -1,0 +1,122 @@
+[
+  {
+    "id": 18243455136,
+    "name": "dart-io59",
+    "sha": "74b70e0565de460ce57fb43090c99fb7fbad3c0a5e04fd8ff547fb6cf93fa19e",
+    "expected_new": 59,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18241619862,
+    "name": "reflection-final64",
+    "sha": "bc7d3e08be0a46db4045ceffc35c48ee1849fef4497ea1d59f719731124cd95e",
+    "expected_new": 64,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18244375148,
+    "name": "skshaper6",
+    "sha": "7abd581c2bcbd291989ba6c3744c0046e652d2ca86e80921b20291d7506be2dc",
+    "expected_new": 6,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18242369437,
+    "name": "absl20",
+    "sha": "2a36605c0928f609b9dbf543fe7cca16e5233298db2dcdc631f4bca3cfcd4219",
+    "expected_new": 20,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18243617709,
+    "name": "shell7",
+    "sha": "3b7e72809e6630ece8b32ac4dc67dbaa3a6b3e0c0e87cd2594555fd84208e0d0",
+    "expected_new": 7,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18244085672,
+    "name": "builtin32",
+    "sha": "3bcd0eaed839dbec3967064cb2453d8ec7111295acbe042fc79d9be22c803385",
+    "expected_new": 13,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18244207153,
+    "name": "painting31",
+    "sha": "98d7c48274ed8a210d312604ea1114d2c0c31ea140356de86dc6f0724fa5cedf",
+    "expected_new": 31,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18244525636,
+    "name": "skia-noncore37",
+    "sha": "fc95689c147514a13b469543c38b2bed812d72a63266db6097b8192fd64e5c6d",
+    "expected_new": 37,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18244172258,
+    "name": "skia94",
+    "sha": "47f97e1855f39481c47852ba3ca9d4acc911fa7246c2aeb3dbdfcac0770f156b",
+    "expected_new": 94,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18242874734,
+    "name": "skia-core100",
+    "sha": "65f835678145d0381f3d4c3dabf7639ddd54e0a7a83ba9e72529e9566306e578",
+    "expected_new": 100,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18243952526,
+    "name": "ui17",
+    "sha": "12c6b22830272dd7736c5c7f9cb7df743dd756cc955c8fbd5d63fed0868b6774",
+    "expected_new": 17,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18245225317,
+    "name": "dart-small7",
+    "sha": "00d52421f5438eee4c545203e57bdba86a59b7b87a584a6f733694983d6a7baa",
+    "expected_new": 7,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18244811843,
+    "name": "skia-core133",
+    "sha": "9b017f0831eb45333983affb7a101cb4c9e01b39d9835274596b4dc5c4356ab2",
+    "expected_new": 133,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18244996545,
+    "name": "skia-main-front100",
+    "sha": "dadeb750c2279e07c70e4659a4c9d0315f2d34448db15ead3a060bff7c8f5407",
+    "expected_new": 100,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18245365934,
+    "name": "skia-main-back100",
+    "sha": "c44ad31b8ec2cb8e938819f9321a05cc8146a508100896600c12a2cdf8bc3b64",
+    "expected_new": 100,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  }
+]
