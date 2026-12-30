@@ -1,0 +1,52 @@
+name: Flutter source FreeType 21 missing iPhoneOS native objects
+on:
+  push:
+    branches: [engine-metal-native-stage]
+    paths: ['.github/workflows/linux-engine-freetype-device-stage.yml', 'scripts/linux-engine-freetype-device-stage.sh', 'scripts/package-freetype-device-stage.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  freetype:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            retained_id: 18207972764
+            retained_sha: a68df66c3484d93b52749047bace7bb0c7ab61748c41b0118ac4f85732df5374
+          - runner: ubuntu-24.04-arm
+            retained_id: 18208181891
+            retained_sha: 9cb81050827cd1da39cbf4ef67835a317fa50d08c47e232bf6a72c87b37291e0
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Download exact cross-stage coverage audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/freetype-inventory"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18232956282/zip" > "$RUNNER_TEMP/freetype-inventory.zip"
+          echo "6546b180cd5fcd31ed0f2aba335e11a1d95b812de2f5f28711ca5bcf011bf78b  $RUNNER_TEMP/freetype-inventory.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/freetype-inventory.zip" -d "$RUNNER_TEMP/freetype-inventory"
+      - name: Verify exact old three archived FreeType LTO objects
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RETAINED_ID: ${{ matrix.retained_id }}
+          RETAINED_SHA: ${{ matrix.retained_sha }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/freetype-retained"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$RETAINED_ID/zip" > "$RUNNER_TEMP/freetype-retained.zip"
+          echo "$RETAINED_SHA  $RUNNER_TEMP/freetype-retained.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/freetype-retained.zip" -d "$RUNNER_TEMP/freetype-retained"
+      - name: Build only exact missing original FreeType device objects and lower three retained LTO objects
+        run: bash scripts/linux-engine-freetype-device-stage.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: freetype-device-stage-${{ matrix.runner }}
+          path: lab-output/engine-freetype-device-stage
+          retention-days: 14
