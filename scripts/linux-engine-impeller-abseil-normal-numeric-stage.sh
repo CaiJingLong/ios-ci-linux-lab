@@ -179,7 +179,7 @@ for i in $(seq 1 35); do
       for label in hash:city strings:internal strings:charconv strings:strings; do
         probe "abseil-gn-${label//:/-}-sources" "$work/gn" desc out/ios_release "//third_party/abseil-cpp/absl/$label" sources --script-executable="$(command -v python3)"
       done
-      ninja -C out/ios_release -t targets all | awk -F ': ' '$1 ~ /^obj\/third_party\/abseil-cpp\/absl\/.+\.(charconv_parse|charconv_bigint|memutil|utf8|city)\.o$/ || $1 ~ /\/strings\/internal\/internal\.escaping\.o$/ {print $1}' | sort -u > "$out/metal-device-targets.txt"
+      ninja -C out/ios_release -t targets all | awk -F ': ' '$1 ~ /^obj\/third_party\/abseil-cpp\/absl\/.+\.(charconv_parse|charconv_bigint|memutil|utf8|city)\.o$/ || $1 ~ /^obj\/third_party\/abseil-cpp\/absl\/strings\/internal\/internal\.escaping\.o$/ {print $1}' | sort -u > "$out/metal-device-targets.txt"
       cat "$out/metal-device-targets.txt"
       test "$(wc -l < "$out/metal-device-targets.txt")" -eq 6
       mapfile -t metal_targets < "$out/metal-device-targets.txt"
