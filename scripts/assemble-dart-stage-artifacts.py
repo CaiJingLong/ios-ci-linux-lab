@@ -78,6 +78,11 @@ def inspect_macho(data, kind):
     return defined, undefined
 
 def download(stage, tmp):
+    if os.environ.get("LOCAL_STAGE_ZIPS"):
+        p = pathlib.Path(os.environ["LOCAL_STAGE_ZIPS"]) / f"{stage['id']}.zip"
+        demand_hash(p, stage["zip_sha256"])
+        print(f"STAGE LOCAL ZIP VERIFIED {stage['stage']} artifact={stage['id']}", flush=True)
+        return p
     p = tmp / (stage["stage"] + ".zip")
     # A header read from stdin avoids putting the token in the process arguments.
     # curl does not forward Authorization across origins on a normal redirect.
@@ -100,7 +105,7 @@ with tempfile.TemporaryDirectory() as d:
         with zipfile.ZipFile(download(stage, tmp)) as z:
             if stage["stage"] in ("native", "snapshot"):
                 name = stage["inner_file"]
-                copy_zip(z, name, dest/name)
+                copy_zip(z, stage.get("zip_member", name), dest/name)
                 demand_hash(dest/name, stage["inner_sha256"])
             elif stage["stage"] == "shell":
                 for name in ("Runner.o", "runtime_consumer.o", "SHA256SUMS",

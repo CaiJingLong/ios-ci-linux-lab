@@ -25,7 +25,8 @@
       "zip_sha256": "e87ca519bed66d125402c6298b770cfbbcd615e33ade2457504b447185b7b196",
       "name": "pure-dart-ios-aot-ubuntu-24.04",
       "inner_file": "PureDartSnapshot",
-      "inner_sha256": "1092f739338eb6ce958c73da1892b8f77a14653e7d4dad55a4671414b0e64d8e"
+      "inner_sha256": "1092f739338eb6ce958c73da1892b8f77a14653e7d4dad55a4671414b0e64d8e",
+      "zip_member": "pure-dart-ios-aot-x64/PureDartSnapshot"
     },
     {
       "stage": "shell",
