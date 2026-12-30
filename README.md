@@ -65,3 +65,29 @@ Three independent workflows distinguish the host CPU from the target ABI.
 - **ARM64 Linux host to ARM64 iOS probes:** independent GitHub-hosted Ubuntu ARM64 runner test, bare Clang ARM64 iOS object and executable, official ARM64 Flutter host artifacts/source-bootstrap and matching Linux ARM64 AOT compiler. It does not make simulator compatibility or real iPhone system frameworks available automatically.
 
 These probes do not download Apple's SDK/macOS, sign anything, use signing credentials, run on macOS, or claim the results are installable. Logs and non-secret outputs are retained even for failures. Flutter versions are deliberately not mixed: the native engine test remains 3.50.4; the independently attested AOT compiler release available at experiment creation matches 3.50.3.
+
+
+## Recorded ARM64 experiment results — 2026-12-30
+
+All runs below are on real GitHub-hosted Linux runners. Neither Apple SDKs nor macOS images, device signing credentials, or Apple-hosted services were used.
+
+| Host / target | Real result | Evidence |
+| --- | --- | --- |
+| x86_64 Linux → ARM64 iOS Simulator native | Bare executable linked; official Flutter engine slice verified (platform 7); original Runner and plugin compiled to ARM64 Mach-O objects; **full native linkage failed** | [run 52648732930, simulator job](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52648732930/job/162928429395) |
+| x86_64 Linux → ARM64 iOS device native | Bare executable linked; official Flutter engine device slice verified (platform 2); original Runner/plugin ARM64 Mach-O objects compiled; **full native linkage failed** | [run 52648732930, device job](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52648732930/job/162928428903) |
+| x86_64 Linux → ARM64 iOS device Dart release AOT | **SUCCESS**; real whole-program iOS release kernel and ARM64 Mach-O `App` dynamic library and `app.o`; LC_BUILD_VERSION = iOS device (2); both unified Dart snapshot exports verified | [run 52649777547](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52649777547/job/162931930626), [artifact 18199122585](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52649777547/artifacts/18199122585) |
+| ARM64 Linux → ARM64 iOS device bare native control | **SUCCESS**; real ubuntu-24.04-arm host and Clang freestanding ARM64 iOS object/executable | [run 52649777465](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52649777465/job/162931930346) |
+| ARM64 Linux → ARM64 iOS device Dart release AOT | **SUCCESS**; Flutter 3.50.3 source bootstrap, official ARM64 Dart SDK/frontend, attested native ARM64 Linux gen_snapshot; both unified Dart snapshot exports verified | [run 52649777465](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52649777465/job/162931930882), [artifact 18199246086](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52649777465/artifacts/18199246086) |
+
+Both final AOT jobs ran at commit `5a2760dee8e46b53b7b641652f96f3069a6c3957`. They independently compile the same original Flutter app with Flutter 3.50.3 / Dart 3.14.3 / engine `95122026668d749d712dbdb069255e7385e5029f` and match the **exact bytes** of both the release kernel and the resulting device dynamic library:
+
+- `App` (about 2.3 MiB, ARM64 Mach-O MH_DYLIB): SHA-256 `2633970f5bfc222222fb32c95533190600892b134558c1f3d11b9dd9e89c2a17`
+- `app.dill` (about 14 MiB): SHA-256 `348feda69a7960fb0cda74211e88ff504fd0ce9bf4168e27788039835e4d0896`
+- `app.o` (about 2.6 MiB): x86 host SHA-256 `e7122d0fd46c90c205c6310282379f2c372908ee6f6991d61eecf450558e361a`, ARM host SHA-256 `57fb1b7d090f0c826c5962718fd4f7125779d33abea4ebf41b1237801da709c1` (the relocatable object includes debug/toolchain metadata; the final dynamic library is byte-identical).
+- Both dynamic libraries export `_kDartSnapshotText` at 0x4000 and `_kDartSnapshotData` at 0xF4000 in LLVM's Mach-O export trie, corresponding to [the exact Dart SDK embedding API](https://github.com/dart-lang/sdk/blob/a1c36d80a694895d4174b7229251261d7d524d2d/runtime/include/dart_api.h#L3792-L3809). The compiler archives and executable SHA-256 hashes and GitHub artifact attestations were independently verified before execution.
+
+Earlier runs are intentionally retained: [first x86 AOT success](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52648733109), [first ARM host probe](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52648732858) (actual ARM SDK and compiler worked but the engine artifact erroneously offered x86-64 frontend_server), and [ARM](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52649108780) / [x86](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52649108756) runs which emitted real ARM64 binaries but failed an obsolete four-symbol assertion. The final runs correct that assertion to the two required unified exports and use the matching official native Dart SDK frontend on the ARM host, not emulation.
+
+The remaining real blocker is **not CPU architecture nor Dart release AOT**: native Runner linkage needs ARM64 iOS system libraries. LLVM reports the isim v0.36.0 `libSystem.tbd` incompatible with arm64; its Foundation/UIKit dylibs are x86_64, with unresolved Objective-C/system symbols. No fake ARM shim, device SDK, permissive unresolved-symbol linker flag, signing, or Apple SDK was added. The earlier 3.50.4 native probes and 3.50.3 AOT probes remain separate (do not mix engine revisions). A valid ARM64 device AOT component is now reproducible on either Linux host; a complete linked iPhone `.app`, installation, runtime/UI behavior, full plugin/CocoaPods/SPM build and IPA/signing are **not** established.
+
+Artifacts are retained for three days; rerun the matching independent workflow to regenerate them.
