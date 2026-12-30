@@ -1,15 +1,10 @@
 #import "FlutterSplashScreenManager.h"
+#import <dispatch/dispatch.h>
 #include <stdlib.h>
 #include <stdio.h>
 static void check(BOOL ok, const char *name) {
   if (!ok) { fprintf(stderr, "FAIL: %s\n", name); exit(1); }
   printf("PASS: %s\n", name);
-}
-static void waitFor(BOOL (^condition)(void)) {
-  NSDate *deadline = [NSDate dateWithTimeIntervalSinceNow:3.0];
-  while (!condition() && [deadline timeIntervalSinceNow] > 0) {
-    [NSRunLoop.currentRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.01]];
-  }
 }
 static NSBundle *makeBundle(NSString *name, id key) {
   NSString *dir = [NSTemporaryDirectory() stringByAppendingPathComponent:[name stringByAppendingPathExtension:@"bundle"]];
@@ -23,8 +18,7 @@ static NSBundle *makeBundle(NSString *name, id key) {
   if (!bundle) exit(2);
   return bundle;
 }
-int main(void) {
-  @autoreleasepool {
+static void runTests(UIView *parent) {
     NSBundle *noKey = makeBundle(@"splash-no-key",nil);
     check(noKey.infoDictionary[@"UILaunchStoryboardName"]==nil && ![[[FlutterSplashScreenManager alloc] initWithBundle:noKey] loadDefaultSplashScreenView], "real bundle missing launch key");
     NSBundle *wrong = makeBundle(@"splash-wrong",@42);
@@ -32,9 +26,9 @@ int main(void) {
     NSBundle *missing = makeBundle(@"splash-missing",@"Nonexistent");
     FlutterSplashScreenManager *manager = [[FlutterSplashScreenManager alloc] initWithBundle:missing];
     check([missing.infoDictionary[@"UILaunchStoryboardName"] isEqual:@"Nonexistent"] && ![manager loadDefaultSplashScreenView], "real bundle missing storyboard and nib");
-    UIView *parent = [[UIView alloc] initWithFrame:CGRectMake(0,0,100,80)];
+    NSUInteger initialSubviews=parent.subviews.count;
     [manager installSplashScreenViewAsSubviewOf:parent];
-    check(parent.subviews.count==0, "empty install is noop");
+    check(parent.subviews.count==initialSubviews, "empty install is noop");
     __block NSUInteger immediate=0;
     [manager removeSplashScreenWithCompletion:^{ immediate++; }];
     check(immediate==1, "empty removal invokes completion synchronously exactly once");
@@ -46,7 +40,6 @@ int main(void) {
     check(view.autoresizingMask==UIViewAutoresizingFlexibleLeftMargin, "same identity assignment is noop");
     manager.splashScreenView = nil;
     check(manager.splashScreenView==nil, "nil assignment clears immediately");
-    waitFor(^BOOL{ return view.alpha==0; });
     UIView *installed = [UIView new];
     manager.splashScreenView=installed;
     [manager installSplashScreenViewAsSubviewOf:parent];
@@ -59,13 +52,38 @@ int main(void) {
     UIView *replacement = [UIView new];
     manager.splashScreenView=replacement;
     [manager installSplashScreenViewAsSubviewOf:parent];
-    waitFor(^BOOL{ return done==1; });
-    check(done==1 && removedBeforeCompletion && installed.alpha==0 && installed.superview==nil, "real fade completion and removal ordering");
-    check(manager.splashScreenView==replacement && replacement.superview==parent, "old completion does not clear new view");
-    manager.splashScreenView=nil;
-    waitFor(^BOOL{ return replacement.superview==nil; });
-    check(replacement.superview==nil && replacement.alpha==0, "nil setter fades and removes actual installed view");
-    puts("SPLASH_SCREEN_MANAGER_COMPATIBILITY_TEST_PASS");
-  }
-  return 0;
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 1*NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+      fprintf(stderr, "fade state: done=%lu removed=%d alpha=%f superview=%p\n", (unsigned long)done, removedBeforeCompletion, installed.alpha, (__bridge void*)installed.superview);
+      check(done==1 && removedBeforeCompletion && installed.alpha==0 && installed.superview==nil, "real fade completion and removal ordering");
+      check(manager.splashScreenView==replacement && replacement.superview==parent, "old completion does not clear new view");
+      manager.splashScreenView=nil;
+      dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 1*NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+        check(replacement.superview==nil && replacement.alpha==0, "nil setter fades and removes actual installed view");
+        puts("SPLASH_SCREEN_MANAGER_COMPATIBILITY_TEST_PASS");
+        fflush(stdout);
+        exit(0);
+      });
+    });
+}
+@interface SplashTestDelegate : UIResponder <UIApplicationDelegate>
+@property(nonatomic,strong) UIWindow *window;
+@end
+@implementation SplashTestDelegate
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)options {
+  self.window=[[UIWindow alloc] initWithFrame:UIScreen.mainScreen.bounds];
+  UIViewController *controller=[UIViewController new];
+  self.window.rootViewController=controller;
+  [self.window makeKeyAndVisible];
+  dispatch_async(dispatch_get_main_queue(), ^{
+    runTests(controller.view);
+  });
+  dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 10*NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+    fprintf(stderr,"FAIL: UIApplication test watchdog\n");
+    exit(1);
+  });
+  return YES;
+}
+@end
+int main(int argc, char **argv) {
+  @autoreleasepool { return UIApplicationMain(argc, argv, nil, NSStringFromClass(SplashTestDelegate.class)); }
 }
