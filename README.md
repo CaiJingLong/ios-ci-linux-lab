@@ -117,3 +117,36 @@ xcrun devicectl device process launch --device DEVICE_ID your.registered.bundle.
 ```
 
 Enable Developer Mode and pair/unlock the iPhone beforehand. Use a valid profile with the device registered. The helper signs embedded frameworks before the application and verifies the code signature; it has not yet been executed on an actual Mac profile. If installation or launch fails, collect the error and device crash log (no private credentials). Acceptance: visible Flutter screen, asset loaded, counter increments on taps, background/foreground works. This experiment remains restricted to a pure Flutter app; arbitrary plugins, native code, CocoaPods and SwiftPM are not yet demonstrated.
+
+
+## Flutter Engine iPhoneOS source-build experiment (2026-12-30)
+
+[Independent source-build workflow, final run 52662354306](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52662354306) checked out the actual Flutter 3.50.3 engine revision `95122026668d749d712dbdb069255e7385e5029f` and tested each stage on both x86_64 and ARM64 Linux. No iOS Flutter.framework was downloaded for this experiment.
+
+| Stage | x86_64 Linux | ARM64 Linux |
+|---|---|---|
+| Exact source checkout | Pass | Pass |
+| Upstream SDK discovery and GN generation | Failed before Ninja | Failed before Ninja |
+| Impeller entity/modern/framebuffer GLSL → iOS MSL + SPIR-V + reflection | 64/64 | 64/64 |
+| Upstream offline Metal library tool | Mac-only blocker | Mac-only blocker |
+| Actual engine implementation source → ARM64 iPhoneOS objects | 6/12 | 6/12 |
+| Link original FlutterHourFormat component into an ARM64 iPhoneOS dylib | Pass | Pass |
+| Full Flutter.framework from source | **Not produced** | **Not produced** |
+
+The genuine pinned GN binary (`81b24e01531e`) imports `build/config/darwin/darwin_sdk.gni` and encounters its `assert(host_os == "mac")` in the unmodified upstream graph. Independently, the SDK discovery function cannot find the required SDKs and the upstream SDK/Metal library Python tools reject non-Mac hosts. We did not pretend the host was Mac or obtain a proprietary Apple SDK. The full gclient dependency graph was not synchronized because actual GN fails before compilation; the separate native compilation probes checked out all tracked engine source and exposed missing dependencies/generated Swift headers and incomplete CoreFoundation/UIKit compatibility interfaces.
+
+With Clang 20 and the open-source isim compatibility headers (header extraction only, no simulator/system library binaries), the six real implementation units `FlutterHourFormat.mm`, `FlutterChannels.mm`, `FlutterCodecs.mm`, `hex_codec.cc`, `color.cc`, `matrix.cc` generated arm64 Mach-O object code verified to have the iPhoneOS device platform. All six object SHA256 values and the combined static archive SHA256 are byte-identical on both runners (archive `01687c3e0e447e80beb66883bfca88d996b91e594258158d2fc1c1633f1b6c11`). Separately, `FlutterHourFormat.mm` was compiled unchanged against narrowly declared public Foundation ABI imports and linked into a genuine dylib with no unresolved link errors. These are components, not a full engine, and they have not run on a real device.
+
+- [ARM64 native code artifact](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52662354306/artifacts/18204072180)
+- [x86_64 native code artifact](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52662354306/artifacts/18202384817)
+- [ARM64 source shader artifact](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52662354306/artifacts/18204470868)
+- [x86_64 source shader artifact](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52662354306/artifacts/18203268062)
+
+### Experimental open-source Metal library alternative
+
+[Separate Scion v0.6.3 workflow run 52662801195](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52662801195) used the exact same source-generated MSL, the verified native open-source Scion MSL compiler, and LLVM's actual bitcode reader. Both Linux architectures generated **64/64** structurally valid MTLB containers with parseable LLVM bitcode and AIR-style stage metadata. Crucially, **all backend IR target triples are `spir64`**, not established native Apple AIR/iPhoneOS targets. Scion's own compiler is intended for its compatibility runtime, not certified for loading on Apple devices. These per-shader candidates are not real-device-validated Metal libraries, not linked group libraries as expected by the stock engine, and not a replacement for the official Metal compiler. No retagging or fake SDK was used.
+
+- [ARM64 Scion experimental output](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52662801195/artifacts/18205045749)
+- [x86_64 Scion experimental output](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52662801195/artifacts/18205115310)
+
+A future full-engine port would need a real Linux-host Darwin toolchain/SDK-compatible ABI, source dependency builds, Objective-C++ and Swift embedding (including generated Swift headers), and an actual Apple-device-validated Metal library path. A small device test that calls Metal's public library-loading API on these candidates is a useful next validation, but has not been performed. The preceding complete **unsigned app bundle** experiment used an official prebuilt engine rather than building the engine from source, and remains a separate result.
