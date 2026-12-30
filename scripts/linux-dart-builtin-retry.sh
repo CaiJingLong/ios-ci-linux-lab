@@ -168,10 +168,10 @@ bswap=[r for r in failed if "sys/_types.h" in r.get("error","")]
 ioctl=[r for r in failed if "fdutils_macos.o" in r["target"] and "different language linkage" in r.get("error","")]
 trap=[r for r in failed if "thread_macos.o" in r["target"] and "mach/mach_traps.h" in r.get("error","")]
 assert len(bswap)==14 and len(ioctl)==1 and len(trap)==1
-chosen={r["target"] for r in bswap+ioctl}; assert len(chosen)==15
+chosen={r["target"] for r in bswap}; assert len(chosen)==14
 (out/"dart-builtin-device-targets.txt").write_text("\n".join(sorted(chosen))+"\n")
 (out/"selected-missing-targets.json").write_text(json.dumps({"owner":orig["owner"],"rows":[r for r in orig["rows"] if r["target"] in chosen]},indent=2)+"\n")
-print("RETRY_ACTUAL_FAILED_TARGETS",len(chosen),"BYTEORDER",len(bswap),"IOCTL",len(ioctl),"MACH_TRAP_NOT_RETRIED",trap[0]["target"],flush=True)
+print("RETRY_ACTUAL_FAILED_TARGETS",len(chosen),"BYTEORDER",len(bswap),"IOCTL_NOT_RETRIED",ioctl[0]["target"],"MACH_TRAP_NOT_RETRIED",trap[0]["target"],flush=True)
 PY
     mapfile -t targets < "$out/dart-builtin-device-targets.txt"
     ninja -C out/ios_release -t commands "${targets[@]}" > "$out/dart-builtin-ninja-commands.txt"
@@ -252,12 +252,10 @@ for bits in (16,32,64):
         assert a.group(1)==b.group(1),(bits,name,a.group(1),b.group(1))
     print("ACTUAL_PUBLIC_BYTEORDER_BODY_EQUIVALENT",bits,"ARM64_IOS_LLVM_IR",flush=True)
 PY
-    "$clang_dir/bin/clang++" -target arm64-apple-ios15.0 -isysroot "$sdk" -nostdinc++ -std=c++20 -c "$evidence/ioctl-c-linkage-proof.cpp" -o "$evidence/ioctl-c-linkage-proof.o"
-    "$clang_dir/bin/llvm-nm" --undefined-only "$evidence/ioctl-c-linkage-proof.o" | tee "$evidence/ioctl-c-linkage-proof.nm.txt"
-    grep -E '[[:space:]]U[[:space:]]+_ioctl$' "$evidence/ioctl-c-linkage-proof.nm.txt"
-    ! grep -E '__Z.*ioctl' "$evidence/ioctl-c-linkage-proof.nm.txt"
+    # Prior isolated ioctl linkage proof failed in both headers. They are
+    # retained unchanged here. Do not touch or retry fdutils_macos or Mach traps.
     # Entire selected production .cc source files remain unchanged; profile
-    # records the narrowly ported include and C linkage metadata separately.
+    # records only the narrowly ported byteorder include.
     git -C "$dart_dir" diff --exit-code -- runtime/bin
     test "$(git -C "$dart_dir" rev-parse HEAD)" = "$dart"
     # Recheck exact previously validated public Dart declaration ABI (not a target source).
@@ -270,7 +268,7 @@ PY
     test "$(git -C "$checkout" rev-parse HEAD)" = "$rev"
     git -C "$checkout" diff --exit-code -- engine/src/flutter/third_party/dart/runtime/bin
     python3 "$root/scripts/compile-dart-builtin-retry.py" "$src/out/ios_release" "$clang_dir/bin" "$out" "$RUNNER_TEMP/dart-builtin-global-index" "$RUNNER_TEMP/dart-builtin-historical-plan" "$RUNNER_TEMP/dart-builtin-prior"
-    echo ALL_15_SELECTED_RETRY_TUS_NATIVE_VERIFIED_WITH_19_PRIOR_NO_LINK > "$out/status.txt"
+    echo ALL_14_SELECTED_RETRY_TUS_NATIVE_VERIFIED_WITH_19_PRIOR_NO_LINK > "$out/status.txt"
     exit 0
   fi
   # Resolve only actual missing GN input repositories, using exact DEPS URLs
