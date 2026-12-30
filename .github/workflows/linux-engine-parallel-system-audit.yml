@@ -1,0 +1,171 @@
+name: Batch unresolved Apple ABI inventory (artifact-only)
+on:
+  push:
+    branches: [engine-parallel-system-audit]
+    paths: ['.github/workflows/linux-engine-parallel-system-audit.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Verify retained inputs; no existing objects rebuilt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/system-audit" "$GITHUB_WORKSPACE/lab-output/system-audit"
+          cd "$RUNNER_TEMP/system-audit"
+          while read -r name id sha; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$name.zip"
+            echo "$sha  $name.zip" | sha256sum -c
+            printf '%s %s %s\n' "$name" "$id" "$sha" >> "$GITHUB_WORKSPACE/lab-output/system-audit/input-artifacts.txt"
+            unzip -q "$name.zip" -d "$name"
+          done <<'INPUTS'
+          integration 18234829658 801a3fb8243d89896d1a80b9a2a18d991dbd04c17b31d5d797414626207c4a6c
+          compiler_rt 18229057366 1e6f5f3bd74ffd4aaa65340279cc657229fea5d58c2192966f03791e83ff46ab
+          unwind 18230406222 771ea4a0728d99fddd9ee5fac817d3d26c3b9ee2bc113e5f50f2625444f7d58f
+          libcxx 18230564658 0fad4141e93332ed60fdeee4f303791c114fffc09f3a4617caf2d861616c6974
+          abseil 18232236909 c6ad7b119ee815abe0ed961485822f417df15d6451976a3ed767d4b1d1a136f4
+          coverage 18232956282 6546b180cd5fcd31ed0f2aba335e11a1d95b812de2f5f28711ca5bcf011bf78b
+          INPUTS
+      - name: Retrieve only existing open-source compatibility headers and a prior public dyld source declaration
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/system-audit"
+          curl -fLsS --retry 2 --max-time 180 https://github.com/kolabs-dev/isim/releases/download/v0.36.0/isim-0.36.0-linux-x86_64.tar.gz -o isim.tar.gz
+          echo 'd8c53a24daa9eddbad0bc8e51efe93d3854c9f2d868f3d7f452102aa34746520  isim.tar.gz' | sha256sum -c
+          mkdir headers
+          tar -xzf isim.tar.gz -C headers --wildcards '*/sdk/usr/include/*' '*/sdk/System/Library/Frameworks/*/Headers/*'
+          curl -fLsS --retry 2 --max-time 60 https://raw.githubusercontent.com/apple-oss-distributions/dyld/fd8d0c4d52320ebf64db34f3cb280310d905c5ae/include/mach-o/dyld_priv.h -o dyld_priv.h
+          test "$(git hash-object dyld_priv.h)" = dc5c6323eb3a9dcefec5bca30ff48dc968f9fd38
+          printf '%s\n' 'isim v0.36.0 header-only tar SHA256 d8c53a24daa9eddbad0bc8e51efe93d3854c9f2d868f3d7f452102aa34746520' 'Apple public source dyld fd8d0c4d52320ebf64db34f3cb280310d905c5ae include/mach-o/dyld_priv.h git blob dc5c6323eb3a9dcefec5bca30ff48dc968f9fd38 (private loader API declaration, not a public SDK guarantee)' > "$GITHUB_WORKSPACE/lab-output/system-audit/header-sources.txt"
+      - name: Classify exact final unresolved and cross-match verified real definitions
+        shell: bash
+        run: |
+          set -euo pipefail
+          uname -m
+          test "$(uname -m)" = x86_64
+          command -v llvm-nm || command -v llvm-nm-18
+          python3 - "$RUNNER_TEMP/system-audit" "$GITHUB_WORKSPACE/lab-output/system-audit" <<'PY'
+          import pathlib, json, re, collections, shutil, subprocess, sys, struct, hashlib
+          root,out=map(pathlib.Path,sys.argv[1:])
+          def one(d,n):
+              p=list((root/d).rglob(n))
+              assert len(p)==1,(d,n,p)
+              return p[0]
+          def sha(p):
+              with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
+          def exe(n):
+              return shutil.which(n) or shutil.which(n+"-18") or shutil.which(n+"-19") or shutil.which(n+"-20")
+          nm,ar=exe("llvm-nm"),exe("llvm-ar")
+          assert nm and ar
+          (out/"llvm-version.txt").write_text(subprocess.check_output([nm,"--version"],text=True))
+          final=one("integration","runtime-tonic-dart-libcxx.undefined.txt")
+          unresolved=set(final.read_text().splitlines())-{""}
+          report=json.loads(one("integration","runtime-integration-audit.json").read_text())
+          assert report["stages"][-1]["unresolved_count"]==len(unresolved)==249
+          assert report["stages"][-1]["exit"]!=0
+          (out/"exact-final-249.txt").write_text("\n".join(sorted(unresolved))+"\n")
+          baseline={}
+          for group in ("runtime18","tonic22","dart534","libcxx70"):
+              baseline[group]=set(one("integration",group+".defined.txt").read_text().splitlines())
+          def verify_native(b):
+              assert struct.unpack_from("<II",b)==(0xfeedfacf,0x0100000c)
+              assert struct.unpack_from("<I",b,12)[0]==1
+              off=32; vers=[]
+              for _ in range(struct.unpack_from("<I",b,16)[0]):
+                  c,n=struct.unpack_from("<II",b,off)
+                  assert n>=8 and off+n<=len(b)
+                  if c==0x32:vers.append(struct.unpack_from("<II",b,off+8))
+                  off+=n
+              assert vers==[(2,0xf0000)],vers
+          def defs(p,demangle=False):
+              args=[nm,"--extern-only","--defined-only","--format=bsd"]
+              if demangle:args+=["--demangle"]
+              raw=subprocess.check_output(args+[str(p)],text=True)
+              return {m[1] for l in raw.splitlines() if (m:=re.match(r"^\s*[0-9A-Fa-f]+\s+[A-Za-z?]\s+(.+)$",l))}
+          providers={}
+          metadata={}
+          def inventory(name,p,count=None):
+              if p.suffix==".a":
+                  members=subprocess.check_output([ar,"t",str(p)],text=True).splitlines()
+                  assert len(set(members))==len(members)
+                  if count is not None:assert len(members)==count,(p,members)
+                  for m in members:verify_native(subprocess.check_output([ar,"p",str(p),m]))
+              else:
+                  verify_native(p.read_bytes());members=[p.name]
+              raw,dem=defs(p),defs(p,True)
+              assert raw,(name,p)
+              providers[name]=raw|dem
+              metadata[name]={"path":str(p.relative_to(root)),"sha256":sha(p),"members":len(members),"raw_definitions":len(raw),"demangled_definitions":len(dem)}
+              (out/(name+".definitions.txt")).write_text("\n".join(sorted(raw|dem))+"\n")
+          inventory("compiler_rt4",one("compiler_rt","libFlutterCompilerRTDivisionCompleteSubset.a"),4)
+          inventory("unwind_level1",one("unwind","UnwindLevel1.o"))
+          known_eight=set(one("unwind","exact-8-definitions.txt").read_text().splitlines())
+          assert len(known_eight)==8 and known_eight<=providers["unwind_level1"]
+          inventory("libcxx70_verified",one("libcxx","libFlutterLibcxxCompatibleIOS70.a"),70)
+          for i,p in enumerate(sorted((root/"abseil").rglob("*.a"))):inventory("abseil_archive_"+str(i),p)
+          # Retained audit raw symbol lists are provenance for the original link; provider
+          # archive intersections are candidates only, not a claim linker can load them.
+          providers.update(baseline)
+          def keys(s):
+              return {s,s[1:] if s.startswith("_") else "_"+s}
+          reverse=collections.defaultdict(set)
+          for name,symbols in providers.items():
+              for x in symbols:
+                  for k in keys(x):reverse[k].add(name)
+          headers=[]
+          for p in sorted((root/"headers").rglob("*.h")):
+              if p.is_file() and not p.is_symlink():
+                  headers.append((str(p.relative_to(root)),p.read_text(errors="replace")))
+          headers.append(("dyld_priv.h",(root/"dyld_priv.h").read_text()))
+          def classify(s):
+              t=s.lstrip("_")
+              if re.search(r"(?:^|_)Unwind_|^unw_",t):return "llvm-unwind"
+              if re.match(r"^(?:u?div|u?mod|u?divmod|mul|ashl|ashr|lshr|float|fix|extend|trunc|clz|ctz|popcount|parity).*(?:ti[234]|di[234]|sf|df[234])$",t):return "compiler-rt"
+              if re.search(r"std::|__cxxabiv1|^Z[NTSVFI]|^cxa_",t):return "cxx-abi-or-engine"
+              if re.match(r"^(OBJC_|objc_|NS[A-Z]|CF[A-Z])",t):return "objc-foundation-corefoundation"
+              if re.match(r"^(dyld_|dlopen|dlsym|dlclose|dlerror|dladdr|macho_|mh_|NSLookupSymbol)",t):return "dyld-loader"
+              if re.match(r"^(mach_|vm_|host_|task_|thread_|semaphore_|os_unfair_lock|kern_|mach_absolute_time)",t):return "mach-kernel"
+              if re.match(r"^(pthread_|sched_|dispatch_)",t):return "pthread-sched-dispatch"
+              if re.match(r"^(locale|setlocale|newlocale|freelocale|duplocale|uselocale|nl_langinfo|strto.*_l|[vw]?scanf_l|[vw]?printf_l|[vw]?snprintf_l|[vw]?sscanf_l|[vw]?sprintf_l|[a-z]+coll_l|[a-z]+xfrm_l|is[a-z]+_l|to[a-z]+_l|wcs.*_l|mb.*_l)",t):return "locale-wide-char"
+              if re.match(r"^(?:acos|asin|atan2?|cos|sin|tan|cosh|sinh|tanh|acosh|asinh|atanh|exp2?|expm1|log10|log2|log1p|log|pow|sqrt|cbrt|ceil|floor|round|rint|trunc|fmod|remainder|hypot|fabs|fma|frexp|ldexp|scalbn|copysign|isnan|isinf|isfinite|signbit|erf|erfc|tgamma|lgamma)(?:f|l)?$",t):return "libm"
+              if re.match(r"^(?:u_(?:cnv|str|char|init|cleanup|error|fold)|ucnv_|ucol_|udat_|uloc_|unorm|ures_|utext_|u_str|u_errorName|u_get|u_set|u_is|u_tolower|u_toupper|icu_)",t) or "icu::" in t:return "icu"
+              if re.match(r"^(?:inflate|deflate|zlib|crc32|adler32|compress|uncompress)(?:$|[A-Z_])",t):return "zlib"
+              if re.match(r"^(malloc|calloc|realloc|free|aligned_alloc|posix_memalign|mem[a-z]|str[a-z]|wcs|wc[a-z]|mb[a-z]|is[a-z]|to[a-z]|abort|exit|atexit|assert|stack_chk|chk|ctype|error|errno|getenv|setenv|unsetenv|rand|random|srand|qsort|bsearch|atoi|atol|atof|abs|labs|llabs|printf|sprintf|snprintf|vsnprintf|fprintf|vfprintf|puts|putchar|fputs|fopen|fclose|fread|fwrite|fseek|ftell|ferror|feof|fflush|fileno|fgets|fgetc|stdin|stdout|stderr|perror|setvbuf|fstat|stat|lstat|fstatat|open|close|read|write|pread|pwrite|lseek|fcntl|ioctl|mmap|munmap|mprotect|madvise|mkdir|rmdir|unlink|link|symlink|readlink|realpath|rename|access|chmod|fchmod|opendir|readdir|closedir|dirfd|rewinddir|getcwd|chdir|socket|connect|accept|listen|bind|send|recv|shutdown|getsock|setsock|select|poll|inet_|getaddrinfo|freeaddrinfo|gai_strerror|clock_|gettimeofday|nanosleep|usleep|sleep|time|localtime|gmtime|strftime|strptime|mktime|sysctl|sysconf|uname|pipe|dup|fork|exec|wait|kill|signal|sig[a-z]|getpid|getuid|geteuid|getgid|arc4random|ftruncate|truncate|fchmod|fchown|chown|umask|flock|fsync|fdatasync)",t):return "c-posix-libsystem"
+              if "flutter::" in s or "fml::" in s or "dart::" in s or "tonic::" in s or "impeller::" in s or "skia::" in s:return "engine-cxx-source"
+              return "other-review-required"
+          rows=[]
+          for s in sorted(unresolved):
+              matches=sorted(set().union(*(reverse.get(k,set()) for k in keys(s))))
+              # Raw spelling from linker and source declaration token are not assumed equivalent ABI.
+              token=s[1:] if s.startswith("_") else s
+              evidence=[]
+              if re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*",token):
+                  rx=re.compile(r"\b"+re.escape(token)+r"\b")
+                  for name,body in headers:
+                      if rx.search(body):evidence.append(name)
+              status=("retained-object-candidate-not-linked" if matches else "no-retained-definition")
+              rows.append({"symbol":s,"category":classify(s),"providers":matches,"header_name_matches":evidence[:10],"header_match_count":len(evidence),"status":status})
+          counts=collections.Counter(x["category"] for x in rows)
+          assert sum(counts.values())==249
+          hits={k:sum(k in row["providers"] for row in rows) for k in sorted(providers)}
+          uncovered=[x for x in rows if not x["providers"]]
+          (out/"symbol-inventory.json").write_text(json.dumps(rows,indent=2)+"\n")
+          (out/"symbol-inventory.tsv").write_text("symbol\tcategory\tproviders\theader_matches\n"+"\n".join("\t".join([x["symbol"],x["category"],",".join(x["providers"]),",".join(x["header_name_matches"])]) for x in rows)+"\n")
+          summary={"unresolved_exact":249,"source_artifact":18234829658,"categories":dict(counts),"retained_provider_hits":hits,"symbols_with_retained_candidate":249-len(uncovered),"symbols_without_retained_definition":len(uncovered),"symbols_with_header_reference":sum(x["header_match_count"]>0 for x in rows),"unwind_exact8":sorted(known_eight),"unwind_matches":sorted(x["symbol"] for x in rows if "unwind_level1" in x["providers"]),"metadata":metadata,"boundary":"Definition matches are evidence of retained object candidates, not a successful link. Header text matches are not an implementation, ABI guarantee or real iOS system library. Coverage artifact is provenance only. No object recompiled or executed, no system SDK acquired. Engine final link remains failed."}
+          (out/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+          print("SYSTEM_AUDIT_SUMMARY",json.dumps(summary),flush=True)
+          for x in rows:print("SYMBOL",json.dumps(x),flush=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: engine-system-dependency-audit-x64
+          path: lab-output/system-audit
+          retention-days: 14
