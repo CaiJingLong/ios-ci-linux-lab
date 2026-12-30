@@ -73,8 +73,19 @@ PY
     # targeting iOS, not Android arm64 nor host Linux.
     sdk="$FLUTTER_ROOT/bin/cache/artifacts/engine/common/flutter_patched_sdk_product"
     frontend="$FLUTTER_ROOT/bin/cache/artifacts/engine/linux-$host/frontend_server_aot.dart.snapshot"
-    if [ ! -s "$frontend" ]; then
+    # Flutter's official 3.50.3 linux-arm64 engine artifact ships an x86-64
+    # frontend snapshot (verified from its archive). The matching official
+    # ARM Dart SDK contains the native ELF aarch64 frontend. Use that
+    # exact-version native compiler instead of emulation or mismatched SDKs.
+    if [ "$host" = arm64 ]; then
+      file "$frontend"
       frontend="$FLUTTER_ROOT/bin/cache/dart-sdk/bin/snapshots/frontend_server_aot.dart.snapshot"
+      file "$frontend" | grep -F 'ARM aarch64'
+    else
+      if [ ! -s "$frontend" ]; then
+        frontend="$FLUTTER_ROOT/bin/cache/dart-sdk/bin/snapshots/frontend_server_aot.dart.snapshot"
+      fi
+      file "$frontend" | grep -F 'x86-64'
     fi
     test -s "$frontend"
     test -s "$sdk/platform_strong.dill"
@@ -100,14 +111,34 @@ for name, expected in [('App', 6), ('app.o', 1)]:
     assert struct.unpack_from('<II', b, 0)==(0xfeedfacf,0x0100000c), (name,'not arm64')
     assert struct.unpack_from('<I', b, 12)[0]==expected, name
     ncmd=struct.unpack_from('<I', b, 16)[0]
-    off=32; platforms=set()
+    off=32; platforms=set(); symtab=None
     for _ in range(ncmd):
         cmd,size=struct.unpack_from('<II', b, off)
         assert size>=8
         if cmd==0x32: platforms.add(struct.unpack_from('<I',b,off+8)[0])
+        if cmd==0x2: symtab=struct.unpack_from('<IIII',b,off+8)
         off += size
-    # The dynamic library must be for iOS DEVICE (2), not simulator (7).
-    if name=='App': assert platforms=={2}, platforms
+    # The dynamic library must be for iOS DEVICE (2), not simulator (7),
+    # and provide actual defined exported Dart AOT snapshot symbols.
+    if name=='App':
+        assert platforms=={2}, platforms
+        assert symtab is not None, 'No Mach-O symbol table'
+        symoff,nsyms,stroff,strsize=symtab
+        strings=b[stroff:stroff+strsize]
+        expected={
+            '_kDartVmSnapshotData', '_kDartVmSnapshotInstructions',
+            '_kDartIsolateSnapshotData', '_kDartIsolateSnapshotInstructions',
+        }
+        found={}
+        for i in range(nsyms):
+            strx,kind,sect,desc,value=struct.unpack_from('<IBBHQ',b,symoff+16*i)
+            if not (0<=strx<len(strings)): continue
+            end=strings.find(b'\0',strx)
+            symbol=strings[strx:end].decode(errors='replace')
+            if symbol in expected and kind & 0x0e == 0x0e and kind & 1 and sect and value:
+                found[symbol]=hex(value)
+        assert set(found)==expected, (expected-set(found),found)
+        print('Defined exported Dart AOT snapshot symbols:',found)
     print(name,'verified ARM64 Mach-O; LC_BUILD_VERSION platforms:',platforms)
 PY
     sha256sum App app.o app.dill
