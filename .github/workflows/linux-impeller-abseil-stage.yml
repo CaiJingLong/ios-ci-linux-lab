@@ -1,0 +1,48 @@
+name: Impeller initial Abseil native source targets and strict consumer
+on:
+  push:
+    branches: [engine-metal-native-stage]
+    paths: ['.github/workflows/linux-impeller-abseil-stage.yml', 'scripts/linux-engine-impeller-abseil-stage.sh', 'scripts/compile-impeller-abseil-objects.py', 'scripts/package-impeller-abseil-stage.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  abseil:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            mixed_id: 18226998960
+            mixed_sha: d31da281be9660dc3654e3034256b7429d473143bda9ed4d7599970787411e2b
+          - runner: ubuntu-24.04-arm
+            mixed_id: 18227057634
+            mixed_sha: 3666c3c7d69970fc39b18b2c0480c8dc711e3e4ac6cf91c85c9b6ffdbd8ea7f1
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Download exact prior mixed-profile diagnostic archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MIXED_ID: ${{ matrix.mixed_id }}
+          MIXED_SHA: ${{ matrix.mixed_sha }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$MIXED_ID/zip" > "$RUNNER_TEMP/mixed.zip"
+          echo "$MIXED_SHA  $RUNNER_TEMP/mixed.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/mixed.zip" -d "$RUNNER_TEMP/mixed"
+      - name: Compile only six genuine missing Abseil source objects and consume prior 88-member archive
+        env:
+          ENGINE_GN_FOCUS: metal-objects
+          ENGINE_METAL_DIRECT: '1'
+        run: bash scripts/linux-engine-impeller-abseil-stage.sh
+      - name: Enforce actual strict linker result (not a false green)
+        run: exit "$(cat lab-output/engine-impeller-abseil/strict-link.exit)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: impeller-abseil-stage-${{ matrix.runner }}
+          path: lab-output/engine-impeller-abseil
+          retention-days: 14
