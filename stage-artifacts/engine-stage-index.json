@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "repository": "CaiJingLong/ios-ci-linux-lab",
+  "engine_revision": "95122026668d749d712dbdb069255e7385e5029f",
+  "target": "arm64-apple-ios15.0",
+  "note": "Evidence catalog only. Different compatibility profiles and unverified final linker closure. Not a complete or coherent build input list.",
+  "sdk": {
+    "included": false,
+    "notes": "Do not upload or distribute Apple-proprietary SDK. A separately authorized Xcode Mac link-only control can consume original build outputs, not SDK bytes."
+  },
+  "inputs": [
+    {
+      "stage": "dart-native-object-closure",
+      "role": "native-objects-plus-probe-input",
+      "scope": "534 actual native objects, separate snapshot/shell; only x64 aggregation artifact",
+      "run_id": 52691545553,
+      "artifact_id": 18216086571,
+      "name": "reusable-dart-ios-source-inputs",
+      "zip_size": 77643061,
+      "zip_sha256": "a0756086aa402b0ce04f19cbc4f37c9c86e46de8df38b8722166e8e3dfb37bd2",
+      "producer_head": "9ddca875bdb718b9f13995124d36672b0924f04f"
+    },
+    {
+      "stage": "skia",
+      "role": "validation-samples-not-complete",
+      "scope": "581 verified compiled targets but only sample artifacts retained; not complete link input",
+      "run_id": 52690063193,
+      "artifact_id": 18216630804,
+      "name": "skia-source-ubuntu-24.04-arm",
+      "zip_size": 3926781,
+      "zip_sha256": "6cc624453b2216992385b5bb7c7de932cefb166be286b241021dee248d2d0f9d",
+      "producer_head": "7d587ef4f0273c76401d15b9ce254214402130de"
+    },
+    {
+      "stage": "skia",
+      "role": "validation-samples-not-complete",
+      "scope": "581 verified compiled targets but only sample artifacts retained; not complete link input",
+      "run_id": 52690063193,
+      "artifact_id": 18215541945,
+      "name": "skia-source-ubuntu-24.04",
+      "zip_size": 3926571,
+      "zip_sha256": "0f4ae5793840b9c1a6f3904f197039a3a4145fa68ca45781846ea46fdca060bc",
+      "producer_head": "7d587ef4f0273c76401d15b9ce254214402130de"
+    },
+    {
+      "stage": "fml-geometry",
+      "role": "complete-original-source-objects-different-profile",
+      "scope": "69 FML/geometry objects retained; legacy header/profile differs; must not assume coherent integration",
+      "run_id": 52670065509,
+      "artifact_id": 18208181891,
+      "name": "engine-gn-port-ubuntu-24.04-arm",
+      "zip_size": 4831641,
+      "zip_sha256": "9cb81050827cd1da39cbf4ef67835a317fa50d08c47e232bf6a72c87b37291e0",
+      "producer_head": "ae482c16bf035b528b4a708220dc75f964a1a97a"
+    },
+    {
+      "stage": "fml-geometry",
+      "role": "complete-original-source-objects-different-profile",
+      "scope": "69 FML/geometry objects retained; legacy header/profile differs; must not assume coherent integration",
+      "run_id": 52670065509,
+      "artifact_id": 18207972764,
+      "name": "engine-gn-port-ubuntu-24.04",
+      "zip_size": 4823375,
+      "zip_sha256": "a68df66c3484d93b52749047bace7bb0c7ab61748c41b0118ac4f85732df5374",
+      "producer_head": "ae482c16bf035b528b4a708220dc75f964a1a97a"
+    },
+    {
+      "stage": "boringssl",
+      "role": "complete-native-source-closure",
+      "scope": "442 actual native ARM64 device objects; formal static archive available separately",
+      "run_id": 52699259633,
+      "artifact_id": 18219910114,
+      "name": "boringssl-native-device-closure-ubuntu-24.04",
+      "zip_size": 12834991,
+      "zip_sha256": "159e9d1ad5894afb91f7c8423bb7f0ce6aaa5eb9fa19c041a9666078f124a675",
+      "producer_head": "c34e9d9501aebcc5b36db88fe86b286372e8a65a"
+    },
+    {
+      "stage": "boringssl",
+      "role": "complete-native-source-closure",
+      "scope": "442 actual native ARM64 device objects; formal static archive available separately",
+      "run_id": 52699259633,
+      "artifact_id": 18218989630,
+      "name": "boringssl-native-device-closure-ubuntu-24.04-arm",
+      "zip_size": 12835152,
+      "zip_sha256": "3c5296b61723e6414d605e8a4f20584b66aa5d1b63c902b2101f12df0aa85234",
+      "producer_head": "c34e9d9501aebcc5b36db88fe86b286372e8a65a"
+    },
+    {
+      "stage": "metal",
+      "role": "complete-native-backend-objects",
+      "scope": "24 actual device objects in one final compatibility profile; backend link not complete",
+      "run_id": 52700095816,
+      "artifact_id": 18220410090,
+      "name": "impeller-metal-native-lowering-ubuntu-24.04-arm",
+      "zip_size": 3128673,
+      "zip_sha256": "3f72fa2e2e3cbfea834709e594b6592432160190f9bf4768cffa594c97d59afd",
+      "producer_head": "b7269b3a43591cb0339f88ad54c1463abaea0801"
+    },
+    {
+      "stage": "metal",
+      "role": "complete-native-backend-objects",
+      "scope": "24 actual device objects in one final compatibility profile; backend link not complete",
+      "run_id": 52700095816,
+      "artifact_id": 18218723757,
+      "name": "impeller-metal-native-lowering-ubuntu-24.04",
+      "zip_size": 3128626,
+      "zip_sha256": "5b0b58e98ff16c2c205d78874341e9e3c9f60e8e840502ebb7725abc14f8db80",
+      "producer_head": "b7269b3a43591cb0339f88ad54c1463abaea0801"
+    },
+    {
+      "stage": "swift-bridge",
+      "role": "partial-alternative-prototypes",
+      "scope": "Four real native objects from three alternative bridge prototypes; not full Swift implementation/runtime",
+      "run_id": 52701957610,
+      "artifact_id": 18220381590,
+      "name": "native-swift-bridge-prototypes-reused",
+      "zip_size": 233967,
+      "zip_sha256": "53a9a6a152524321ad2109c82bfe5b879b576a1b754d6ca8233146e93b935292",
+      "producer_head": "f69a55fbce4ea50da7e38c5c3b67c04c00b11815"
+    },
+    {
+      "stage": "metal-internal-dependencies",
+      "role": "mixed-profile-focused-subset",
+      "scope": "4 reused FML + 2 new Impeller objects; profile differs from Metal producer",
+      "run_id": 52702136112,
+      "artifact_id": 18221146118,
+      "name": "impeller-dependency-stage-ubuntu-24.04-arm",
+      "zip_size": 523144,
+      "zip_sha256": "7d1ff83ce153de5c99e942edbdc612684428082e6017e9fe6591bc98739cc4d8",
+      "producer_head": "84c38074ee27236dfcc00448afb8395608da7340"
+    },
+    {
+      "stage": "metal-internal-dependencies",
+      "role": "mixed-profile-focused-subset",
+      "scope": "4 reused FML + 2 new Impeller objects; profile differs from Metal producer",
+      "run_id": 52702136112,
+      "artifact_id": 18220696439,
+      "name": "impeller-dependency-stage-ubuntu-24.04",
+      "zip_size": 523148,
+      "zip_sha256": "468172207341c4b09626926f6ca69d4e4cd865c172a0b99e6bc292827653608c",
+      "producer_head": "84c38074ee27236dfcc00448afb8395608da7340"
+    },
+    {
+      "stage": "mixed-metal-link-diagnostics",
+      "role": "diagnostic-only-not-link-ready",
+      "scope": "30 archived objects mixed profile; real strict link 252 unresolved",
+      "run_id": 52702883233,
+      "artifact_id": 18221495481,
+      "name": "impeller-mixed-profile-consuming-diagnostics-ubuntu-24.04-arm",
+      "zip_size": 6710368,
+      "zip_sha256": "be2db4b527c0b5bb5df5f26fd6ffba92273cb660550bada73b7112489124292f",
+      "producer_head": "bf66c0b29b72e72aaa497bff165fb65160e50489"
+    },
+    {
+      "stage": "mixed-metal-link-diagnostics",
+      "role": "diagnostic-only-not-link-ready",
+      "scope": "30 archived objects mixed profile; real strict link 252 unresolved",
+      "run_id": 52702883233,
+      "artifact_id": 18219833545,
+      "name": "impeller-mixed-profile-consuming-diagnostics-ubuntu-24.04",
+      "zip_size": 6710157,
+      "zip_sha256": "4fea1568d2f7636d799b159c49464975ac85ce25e6b7a9bc085420e171ec2d01",
+      "producer_head": "bf66c0b29b72e72aaa497bff165fb65160e50489"
+    }
+  ]
+}

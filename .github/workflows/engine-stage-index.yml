@@ -1,0 +1,30 @@
+name: Verify reusable Engine stage artifacts without compilation
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/engine-stage-index.yml', 'stage-artifacts/engine-stage-index.json', 'scripts/verify-engine-stage-index.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify exact artifact metadata and downloaded ZIP digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p lab-output/engine-stage-index
+          python3 -u scripts/verify-engine-stage-index.py stage-artifacts/engine-stage-index.json lab-output/engine-stage-index | tee lab-output/engine-stage-index/verification.log
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: verified-engine-stage-index
+          path: lab-output/engine-stage-index
+          retention-days: 30
