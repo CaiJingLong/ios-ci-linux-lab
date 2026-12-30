@@ -1,0 +1,57 @@
+name: Convert verified Dart iPhoneOS LTO closure to native Mach-O
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/linux-dart-native-closure.yml', 'scripts/convert-dart-closure-to-native.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native-codegen:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            artifact: 18211566186
+            tar_sha: ecd1d1ed3316017c861c440b7bdfd61991633533b62da11fd8d153b77f80bfe3
+            host: linux-amd64
+            clang_sha: 6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3
+          - runner: ubuntu-24.04-arm
+            artifact: 18209884242
+            tar_sha: b9402c6ec59e40170677cb5a920b32d2f1659009d8fcdb9a073167c1990e5cd3
+            host: linux-arm64
+            clang_sha: d9184447ddffff3697036c312e6faf884f27ccb6889475737ee3e6d1e7603861
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Retrieve exact authorized successful source closure artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/native-codegen"
+          cd "$RUNNER_TEMP/native-codegen"
+          gh api repos/CaiJingLong/ios-ci-linux-lab/actions/artifacts/${{ matrix.artifact }}/zip > source.zip
+          unzip -p source.zip dart-aot-target-objects-and-archives.tar.gz > source.tar.gz
+          echo "${{ matrix.tar_sha }}  source.tar.gz" | sha256sum -c
+      - name: Generate and verify each native iPhoneOS relocatable object
+        run: |
+          unset GH_TOKEN GITHUB_TOKEN
+          mkdir -p "$GITHUB_WORKSPACE/lab-output/native-dart-closure"
+          cd "$RUNNER_TEMP/native-codegen"
+          curl -fLsS --retry 2 --max-time 300 'https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/${{ matrix.host }}/+/git_revision:07d67299a15ce03b053736e2d31a668ee0576987' -o clang.zip
+          echo "${{ matrix.clang_sha }}  clang.zip" | sha256sum -c
+          unzip -q clang.zip -d clang
+          clang/bin/clang --version
+          set -o pipefail
+          python3 "$GITHUB_WORKSPACE/scripts/convert-dart-closure-to-native.py" source.tar.gz "$PWD/clang/bin/clang" "$PWD/work" "$GITHUB_WORKSPACE/lab-output/native-dart-closure" | tee "$GITHUB_WORKSPACE/lab-output/native-dart-closure/codegen.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: dart-native-object-closure-${{ matrix.runner }}
+          path: lab-output/native-dart-closure
+          retention-days: 14
