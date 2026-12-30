@@ -22,7 +22,8 @@ new=command(subprocess.check_output(["ninja","-C",str(build),"-t","commands",tar
 src=(build/new[new.index("-c")+1]).resolve()
 assert src == (build.parent.parent/"flutter/lib/ui/ui_dart_state.cc").resolve()
 assert (build/row["source"]).resolve()==src
-assert pathlib.Path(new[0]).resolve() in (tools/"clang",tools/"clang++")
+assert pathlib.Path(new[0]).absolute() in (tools/"clang",tools/"clang++"),new[0]
+assert pathlib.Path(new[0]).resolve() in ((tools/"clang").resolve(),(tools/"clang++").resolve()),new[0]
 assert new[new.index("-target")+1]=="arm64-apple-ios15.0"
 assert "-DNDEBUG" in new and "-stdlib=libc++" in new and "-nostdinc++" in new
 def canonical(args):
