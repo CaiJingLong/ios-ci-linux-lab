@@ -1,0 +1,65 @@
+name: Flutter runtime Tonic Dart real init link-only audit
+on:
+  push:
+    branches: [engine-metal-native-stage]
+    paths: ['.github/workflows/linux-flutter-runtime-integration-audit.yml', 'scripts/linux-flutter-runtime-integration-audit.sh', 'scripts/audit-flutter-runtime-integration.py','scripts/flutter-runtime-integration-fixture.cc']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  integration:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            runtime_id: 18234163965
+            runtime_sha: c0e9ff76c04f005395c847568ab6f8e37a537a829391c18209ee95f3a10562be
+            tonic_id: 18233163950
+            tonic_sha: da8c802a9b93c0067497994e443d73cf46c9b3c905b69698082b92f227eed388
+            active_id: 18230564658
+            active_sha: 0fad4141e93332ed60fdeee4f303791c114fffc09f3a4617caf2d861616c6974
+          - runner: ubuntu-24.04-arm
+            runtime_id: 18236130412
+            runtime_sha: 04318f00dbe6a2984664dd895e43d84da6c7a7dfc53b7ae89003e161de06d0c5
+            tonic_id: 18233093962
+            tonic_sha: 5d850b7751b8f343693cdcbc537bb79518bcd69bb7204c06859a381ed82ddef8
+            active_id: 18231800157
+            active_sha: 47a049bb59bbb42c38525102409812ba900cd93164a4a51ba9eb739177d69146
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify exact native-only inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUNTIME_ID: ${{ matrix.runtime_id }}
+          RUNTIME_SHA: ${{ matrix.runtime_sha }}
+          TONIC_ID: ${{ matrix.tonic_id }}
+          TONIC_SHA: ${{ matrix.tonic_sha }}
+          ACTIVE_ID: ${{ matrix.active_id }}
+          ACTIVE_SHA: ${{ matrix.active_sha }}
+          DART_ID: 18216086571
+          DART_SHA: a0756086aa402b0ce04f19cbc4f37c9c86e46de8df38b8722166e8e3dfb37bd2
+        run: |
+          mkdir -p lab-output/flutter-runtime-integration
+          for item in runtime tonic dart active; do
+            key="${item^^}_ID"; id="${!key}"
+            key="${item^^}_SHA"; sha="${!key}"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$item.zip"
+            echo "$sha  $RUNNER_TEMP/$item.zip" | sha256sum -c
+            unzip -q "$RUNNER_TEMP/$item.zip" -d "$RUNNER_TEMP/$item"
+            echo "$item artifact=$id sha256=$sha" >> lab-output/flutter-runtime-integration/input-artifacts.txt
+          done
+      - name: Compile only real-call fixture and conduct strict link-only diagnostics
+        run: bash scripts/linux-flutter-runtime-integration-audit.sh
+      - name: Enforce actual strict final linker status
+        run: exit "$(cat lab-output/flutter-runtime-integration/strict-link.exit)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: flutter-runtime-integration-${{ matrix.runner }}
+          path: lab-output/flutter-runtime-integration
+          retention-days: 14
