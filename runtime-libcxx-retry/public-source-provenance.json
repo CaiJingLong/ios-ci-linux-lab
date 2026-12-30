@@ -1,0 +1,56 @@
+[
+  {
+    "repo": "apple-oss-distributions/Libc",
+    "ref": "71bbe350ab79eef58113991d817ccc6165061a64",
+    "path": "include/_types.h",
+    "sha": "4b5d33fd39f23352d5c0c5754b8edb887b7a4c46"
+  },
+  {
+    "repo": "apple-oss-distributions/Libc",
+    "ref": "71bbe350ab79eef58113991d817ccc6165061a64",
+    "path": "include/xlocale/___wctype.h",
+    "sha": "04c73277c2cfa386418d2a202ae1eff50c232008"
+  },
+  {
+    "repo": "apple-oss-distributions/Libc",
+    "ref": "71bbe350ab79eef58113991d817ccc6165061a64",
+    "path": "include/xlocale/_wctype.h",
+    "sha": "12270ba6e9c398e9f3a688a4f99072e01c8bc0b9"
+  },
+  {
+    "repo": "apple-oss-distributions/Libc",
+    "ref": "71bbe350ab79eef58113991d817ccc6165061a64",
+    "path": "include/xlocale/_wchar.h",
+    "sha": "a45fcca2c861f4d05f43154a9cb3cfaf3b0c2d4f"
+  },
+  {
+    "repo": "apple-oss-distributions/Libc",
+    "ref": "71bbe350ab79eef58113991d817ccc6165061a64",
+    "path": "include/xlocale/_stdlib.h",
+    "sha": "a17d6546fd8f0f2398831d4920fc39748d0b98f1"
+  },
+  {
+    "repo": "apple-oss-distributions/Libc",
+    "ref": "71bbe350ab79eef58113991d817ccc6165061a64",
+    "path": "include/_types/_locale_t.h",
+    "sha": "5726d6039150bb2b701fd280abe51e66dc3705ae"
+  },
+  {
+    "repo": "apple-oss-distributions/Libc",
+    "ref": "71bbe350ab79eef58113991d817ccc6165061a64",
+    "path": "include/___wctype.h",
+    "sha": "6c81b445d9cb0e1c4e35870f2e9c48443924ccda"
+  },
+  {
+    "repo": "apple-oss-distributions/Libc",
+    "ref": "71bbe350ab79eef58113991d817ccc6165061a64",
+    "path": "include/_wctype.h",
+    "sha": "a94ba96724cb6cf2ffcaf61cbf1c16fcf56d4510"
+  },
+  {
+    "repo": "apple-oss-distributions/xnu",
+    "ref": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+    "path": "bsd/arm/_types.h",
+    "sha": "51cc23c7cf756e56652cdcf3c0149e22329f10dd"
+  }
+]
