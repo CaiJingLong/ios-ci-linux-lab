@@ -50,7 +50,7 @@ e=edges[link];r=rules[e["rule"]]
 write("real-link-edge.json",{"edge":e,"rule":r})
 # Ninja implements in_newline as explicit dependency vector only (graph.cc).
 # Exact path bytes remain unquoted because actual GN link paths are plain.
-assert r["rspfile_content"]=="$in_newline",r
+assert r["rspfile_content"] in ("$in_newline","${in_newline}"),r
 members=e["inputs"]["explicit"]
 assert members and all(re.fullmatch(r"[A-Za-z0-9_./+@%-]+",x) for x in members),members
 query=(out/"link-query.txt").read_text()
