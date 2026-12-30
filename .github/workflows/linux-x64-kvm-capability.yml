@@ -1,0 +1,40 @@
+name: Verify x64 hosted KVM descriptor access without guest software
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/linux-x64-kvm-capability.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Inspect standard runner privileged KVM capability only
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p report
+          # Read-only platform probe and creation of an empty VM kernel descriptor.
+          # No guest image, boot, host permissions modification, or Apple software.
+          sudo -n python3 - <<'PY' | tee report/kvm.json
+          import os, fcntl, json
+          result = {"architecture": os.uname().machine, "kvm_device_present": os.path.exists("/dev/kvm")}
+          try:
+              with open("/dev/kvm", "rb+", buffering=0) as f:
+                  result["api_version"] = fcntl.ioctl(f, 0xAE00)
+                  fd = fcntl.ioctl(f, 0xAE01, 0)
+                  os.close(fd)
+                  result["empty_vm_descriptor_created"] = True
+          except OSError as e:
+              result["error"] = str(e)
+              result["empty_vm_descriptor_created"] = False
+          print(json.dumps(result, indent=2))
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: x64-kvm-capability
+          path: report
+          retention-days: 14
