@@ -1,0 +1,1 @@
+Bounded original six unretained FML device targets, exact original GN plan + global index evidence, existing public compatibility headers only. Each genuine source is attempted independently, partial native archive and exact failures retained, no Apple system implementation or SDK.
