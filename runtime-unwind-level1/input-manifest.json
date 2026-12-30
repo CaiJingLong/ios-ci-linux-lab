@@ -1,0 +1,71 @@
+{
+  "normal": {
+    "x64": [
+      18229560675,
+      "770cdefaa5c6a79e69be27337c38004e6be3b928588505427d358ec33f9c5712"
+    ],
+    "arm": [
+      18229520497,
+      "44b950f83518a1982b672599e4c494cabe962c2979acf0c2da3a59eb46973ef1"
+    ]
+  },
+  "dart": [
+    18216086571,
+    "a0756086aa402b0ce04f19cbc4f37c9c86e46de8df38b8722166e8e3dfb37bd2"
+  ],
+  "runtime": [
+    {
+      "name": "r49",
+      "x64": [
+        18225789384,
+        "7e9131db3372e1a2ef2af7fe232bdc8633001574cf1de6c8b2721ca659937ac8"
+      ],
+      "arm": [
+        18226812290,
+        "7114dcd2250f17c26895259c3d617f6e9360417624a5a9eaca097650b9458691"
+      ],
+      "archive": "libFlutterLibcxxRuntimeSubset.a",
+      "count": 49
+    },
+    {
+      "name": "r19",
+      "x64": [
+        18228470463,
+        "fcab574b945d54040936ab7d4e7597c439666bc3c319b63ee868b5355888fb76"
+      ],
+      "arm": [
+        18228300356,
+        "ba59d38d8bb51bc75897d5b708335ec080e64ab3b613798291713bbca6ebf4b7"
+      ],
+      "archive": "libFlutterLibcxxRuntimeRetry.a",
+      "count": 19
+    },
+    {
+      "name": "r3",
+      "x64": [
+        18229442287,
+        "1592c7e1c1966f7b9aeec033f2fd72cdc6b65b0107204b8317ce5f849ac65c96"
+      ],
+      "arm": [
+        18227774543,
+        "21dbf06613731d272cb99d554c65c0ef6059575981fcc9b928a5ba58c178f89d"
+      ],
+      "archive": "libFlutterLibcxxFilesystemRetry.a",
+      "count": 3
+    },
+    {
+      "name": "crt4",
+      "x64": [
+        18229057366,
+        "1e6f5f3bd74ffd4aaa65340279cc657229fea5d58c2192966f03791e83ff46ab"
+      ],
+      "arm": [
+        18228069339,
+        "6c1214c833fd1c85f89c3ad2893e57494885335cf940dc3041a6f2978504a1b3"
+      ],
+      "archive": "libFlutterCompilerRTDivisionCompleteSubset.a",
+      "count": 4,
+      "archive_sha": "c4bf68f693ee2aeebbf618095e05e6b72e0615cbcb7eadf8feaab52c3ea27539"
+    }
+  ]
+}

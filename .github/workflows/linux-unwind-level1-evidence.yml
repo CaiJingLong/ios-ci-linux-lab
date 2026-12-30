@@ -1,0 +1,32 @@
+name: Audit existing unwinder dependencies and compile public LLVM Level1 only
+on:
+  push:
+    branches: [engine-swift-device-stage]
+    paths:
+      - '.github/workflows/linux-unwind-level1-evidence.yml'
+      - 'runtime-unwind-level1/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify exact normal consumer and runtime artifacts, compile no private dyld code
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash runtime-unwind-level1/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: llvm-unwind-level1-evidence-${{ matrix.runner }}
+          path: lab-output/llvm-unwind-level1
+          retention-days: 14
