@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Resolve missing GN dependency repos from pinned Flutter DEPS without executing it."""
-import ast, pathlib, re, subprocess, sys, urllib.parse
+import ast, pathlib, re, shlex, subprocess, sys, urllib.parse
 root=pathlib.Path(sys.argv[1]).resolve()
 log_path=pathlib.Path(sys.argv[2])
 depsfile=pathlib.Path(sys.argv[3])
@@ -29,9 +29,37 @@ for k,v in zip(assign["deps"].keys,assign["deps"].values):
         repos[p.removeprefix("engine/src/")]=(url,rev)
     except (ValueError,KeyError,StopIteration,TypeError): continue
 log=log_path.read_text()
+if len(sys.argv)>4 and sys.argv[4]=="--scan-include-dirs":
+    base=root/"out/ios_release"
+    missing_roots=set()
+    for line in log.splitlines():
+        try: args=shlex.split(line)
+        except ValueError: continue
+        for i,arg in enumerate(args):
+            if arg in ("-I","-isystem","-iquote","-F") and i+1<len(args): dep=args[i+1]
+            elif arg.startswith("-I") and len(arg)>2: dep=arg[2:]
+            elif arg.startswith("-isystem") and len(arg)>8: dep=arg[8:]
+            else: continue
+            candidate=(base/dep).resolve()
+            try: rel=str(candidate.relative_to(root))
+            except ValueError: continue
+            if candidate.exists(): continue
+            matches=[k for k in repos if rel==k or rel.startswith(k+"/")]
+            if matches: missing_roots.add(max(matches,key=len))
+    for name in sorted(missing_roots):
+        if (root/name/".git").exists(): continue
+        print("Missing actual Ninja compiler include root",name,flush=True)
+        subprocess.run([sys.executable,__file__,str(root),str(log_path),str(depsfile),"--include-root",name],check=True,timeout=240)
+    sys.exit(0)
 missing=re.findall(r"Unable to load:\s*\n\s*([^\n]+)",log)
 ninja_mode=not missing
-if not missing:
+if len(sys.argv)>5 and sys.argv[4]=="--include-root":
+    # Only pinned roots present in the actual command list scan.
+    name=sys.argv[5]
+    assert name in repos
+    p=root/name/"include"
+    ninja_mode=True
+elif not missing:
     # Ninja dry-run fails before compilation when a tracked source file was
     # not part of the initial GN dependency graph discovery.
     ninja=re.search(r"ninja: error: '([^']+)', needed by .*missing and no known rule",log)

@@ -121,6 +121,10 @@ for i in $(seq 1 35); do
         break
       fi
     done
+    # Some header-only DEPS never appeared as GN or Ninja source inputs.
+    # Discover them from the actual generated compiler include paths.
+    ninja -C out/ios_release -t commands flutter_framework > "$out/ninja-commands.txt"
+    python3 "$root/scripts/gn-port-fetch-deps.py" "$src" "$out/ninja-commands.txt" "$checkout/DEPS" --scan-include-dirs | tee "$out/header-only-deps.txt"
     # Each individual target below comes from upstream's real GN graph.
     # Run the native subset even if the full graph has a missing input.
     probe native-subset python3 "$root/scripts/verify-native-gn-subset.py" "$src/out/ios_release" "$clang_dir/bin/clang" "$out/native-subset"
