@@ -1,0 +1,48 @@
+name: Impeller renderer pipeline interface dependency group and strict consumer
+on:
+  push:
+    branches: [engine-metal-native-stage]
+    paths: ['.github/workflows/linux-impeller-renderer-pipeline-stage.yml', 'scripts/linux-engine-impeller-renderer-pipeline-stage.sh', 'scripts/compile-impeller-renderer-pipeline-objects.py', 'scripts/package-impeller-renderer-pipeline-stage.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  renderer-pipeline:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            mixed_id: 18224929411
+            mixed_sha: 9ea4f73fbba7e023cb67cf9de44296a0172f53570a24e8cf27eaa8c17d55ed3a
+          - runner: ubuntu-24.04-arm
+            mixed_id: 18225187228
+            mixed_sha: 376362c4096603b03c1aecf68bd41006b37e1382f7a0e9d3c34809652ebd3f91
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Download exact prior mixed-profile diagnostic archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MIXED_ID: ${{ matrix.mixed_id }}
+          MIXED_SHA: ${{ matrix.mixed_sha }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$MIXED_ID/zip" > "$RUNNER_TEMP/mixed.zip"
+          echo "$MIXED_SHA  $RUNNER_TEMP/mixed.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/mixed.zip" -d "$RUNNER_TEMP/mixed"
+      - name: Compile only 10 new renderer pipeline interface objects and consume prior 46-member archive
+        env:
+          ENGINE_GN_FOCUS: metal-objects
+          ENGINE_METAL_DIRECT: '1'
+        run: bash scripts/linux-engine-impeller-renderer-pipeline-stage.sh
+      - name: Enforce actual strict linker result (not a false green)
+        run: exit "$(cat lab-output/engine-impeller-renderer-pipeline/strict-link.exit)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: impeller-renderer-pipeline-stage-${{ matrix.runner }}
+          path: lab-output/engine-impeller-renderer-pipeline
+          retention-days: 14
