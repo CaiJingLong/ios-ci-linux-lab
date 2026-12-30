@@ -174,7 +174,8 @@ targets: [ arm64-ios ]
 install-name: /usr/lib/libobjc.A.dylib
 exports:
   - targets: [ arm64-ios ]
-    symbols: [ _objc_msgSend, _objc_msgSendSuper2, _objc_autoreleasePoolPush, _objc_autoreleasePoolPop, __objc_empty_cache, ___objc_personality_v0, _objc_retain, _objc_release ]
+    symbols: [ _objc_alloc, _objc_msgSend, _objc_msgSendSuper2, _objc_autoreleasePoolPush, _objc_autoreleasePoolPop, __objc_empty_cache, ___objc_personality_v0, _objc_retain, _objc_release ]
+    objc-classes: [ NSObject ]
 ...
 TBD
 cat > "$sys/System/Library/Frameworks/UIKit.framework/UIKit.tbd" <<'TBD'
