@@ -1,0 +1,44 @@
+name: FML seven-symbol batch retained provider audit
+on:
+  push:
+    branches: [engine-parallel-fml]
+    paths:
+      - '.github/workflows/linux-parallel-fml-provider-audit.yml'
+      - 'engine-parallel-fml/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Hash exact pinned LLVM tools, no SDK
+        run: |
+          curl -fLsS --retry 2 --max-time 600 "https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-amd64/+/git_revision:07d67299a15ce03b053736e2d31a668ee0576987" -o "$RUNNER_TEMP/clang.zip"
+          echo '6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3  '"$RUNNER_TEMP/clang.zip" | sha256sum -c
+          mkdir "$RUNNER_TEMP/clang"
+          unzip -q "$RUNNER_TEMP/clang.zip" -d "$RUNNER_TEMP/clang"
+      - name: Read exact original source provider definitions
+        run: |
+          dest="$RUNNER_TEMP/flutter"
+          git init -q "$dest"
+          git -C "$dest" remote add origin https://github.com/flutter/flutter.git
+          git -C "$dest" -c protocol.version=2 fetch --depth 1 --filter=blob:none origin 95122026668d749d712dbdb069255e7385e5029f
+          git -C "$dest" sparse-checkout init --cone
+          git -C "$dest" sparse-checkout set engine/src/flutter/fml
+          git -C "$dest" checkout --detach FETCH_HEAD
+          test "$(git -C "$dest" rev-parse HEAD)" = 95122026668d749d712dbdb069255e7385e5029f
+      - name: Batch scan all retained objects, exact provider identities and loaded members
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 engine-parallel-fml/audit.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: parallel-fml-provider-audit-x64
+          path: lab-output/parallel-fml
+          retention-days: 30

@@ -1,0 +1,170 @@
+[
+  {
+    "name": "plan5010_x64",
+    "id": 18207972764,
+    "sha": "a68df66c3484d93b52749047bace7bb0c7ab61748c41b0118ac4f85732df5374",
+    "role": "baseline FML/geometry LTO + exact full plan"
+  },
+  {
+    "name": "plan5010_arm",
+    "id": 18208181891,
+    "sha": "9cb81050827cd1da39cbf4ef67835a317fa50d08c47e232bf6a72c87b37291e0",
+    "role": "ARM full plan+same producer"
+  },
+  {
+    "name": "prior_plan_x64",
+    "id": 18208065666,
+    "sha": "fb098d5c72eac0a11baeb056c71119c90609cb48853bf0950a3b3e6f7228f097",
+    "role": "earlier plan"
+  },
+  {
+    "name": "dart534",
+    "id": 18216086571,
+    "sha": "a0756086aa402b0ce04f19cbc4f37c9c86e46de8df38b8722166e8e3dfb37bd2",
+    "role": "verified source VM native closure; different stage configuration"
+  },
+  {
+    "name": "metal24",
+    "id": 18218723757,
+    "sha": "5b0b58e98ff16c2c205d78874341e9e3c9f60e8e840502ebb7725abc14f8db80",
+    "role": "native backend objects"
+  },
+  {
+    "name": "impeller_dep6",
+    "id": 18220696439,
+    "sha": "468172207341c4b09626926f6ca69d4e4cd865c172a0b99e6bc292827653608c",
+    "role": "mixed FML+new objects"
+  },
+  {
+    "name": "impeller_mixed30",
+    "id": 18219833545,
+    "sha": "4fea1568d2f7636d799b159c49464975ac85ce25e6b7a9bc085420e171ec2d01",
+    "role": "mixed archive diagnostics"
+  },
+  {
+    "name": "impeller_core46",
+    "id": 18224929411,
+    "sha": "9ea4f73fbba7e023cb67cf9de44296a0172f53570a24e8cf27eaa8c17d55ed3a",
+    "role": "mixed core archive"
+  },
+  {
+    "name": "impeller_pipeline56",
+    "id": 18225766668,
+    "sha": "d680773257b2563aa569a9dc5301a6581d8536537992b35be7d520fdaeaed830",
+    "role": "mixed renderer pipeline archive"
+  },
+  {
+    "name": "impeller_rest72",
+    "id": 18226425918,
+    "sha": "98d356919db13ca493db9b2e7967a4f936a1eb8f7fd4df7ec98c81a596e8c80c",
+    "role": "mixed renderer complete archive"
+  },
+  {
+    "name": "impeller_reused88",
+    "id": 18226998960,
+    "sha": "d31da281be9660dc3654e3034256b7429d473143bda9ed4d7599970787411e2b",
+    "role": "actual prior 88-member reuse inventory with source provenance"
+  },
+  {
+    "name": "impeller_absl94",
+    "id": 18227986240,
+    "sha": "ffb31072b9fd1553c390acfdf91bd2ac0c861da73a709ee0472974421aca407a",
+    "role": "prior 94-member exact mixed archive/source provenance"
+  },
+  {
+    "name": "impeller_absl107",
+    "id": 18229155801,
+    "sha": "66d04d4c7095b9082860f5827efeb9f664f92cb3a0ed5cae467845c80122e59c",
+    "role": "mixed abseil transitive archive"
+  },
+  {
+    "name": "impeller_numeric6",
+    "id": 18230225805,
+    "sha": "fbf2c94a94204ef0f965fde9c2e5d7bc8ef211fd7a26945335c17ee6e41bd0be",
+    "role": "numeric native stage"
+  },
+  {
+    "name": "impeller_cord4",
+    "id": 18231365350,
+    "sha": "d262bb005cf388ea28f045963b7acf3e5adf703ed84c3ddabe8cfb4144939101",
+    "role": "cord native stage"
+  },
+  {
+    "name": "impeller_cord_tail",
+    "id": 18229874226,
+    "sha": "7760c0fcb9cca2013ae903d75a11ad420c22339b498627ca9344bf2ee6009a94",
+    "role": "Cord tail native stage"
+  },
+  {
+    "name": "impeller_crc",
+    "id": 18232565863,
+    "sha": "54ba32f6483eccb6d0e04b14b91cf98b80901c7a38b10efb5425c1c9d3b52a01",
+    "role": "CRC native stage"
+  },
+  {
+    "name": "runtime_active70",
+    "id": 18230564658,
+    "sha": "0fad4141e93332ed60fdeee4f303791c114fffc09f3a4617caf2d861616c6974",
+    "role": "final compatible profile 70 active and 71 evidence"
+  },
+  {
+    "name": "integration249",
+    "id": 18234829658,
+    "sha": "801a3fb8243d89896d1a80b9a2a18d991dbd04c17b31d5d797414626207c4a6c",
+    "role": "exact final249 strict run loaded members"
+  },
+  {
+    "name": "flutter_runtime18",
+    "id": 18234163965,
+    "sha": "c0e9ff76c04f005395c847568ab6f8e37a537a829391c18209ee95f3a10562be",
+    "role": "loaded input runtime18 exact retained native"
+  },
+  {
+    "name": "tonic22",
+    "id": 18233163950,
+    "sha": "da8c802a9b93c0067497994e443d73cf46c9b3c905b69698082b92f227eed388",
+    "role": "loaded input tonic22"
+  },
+  {
+    "name": "renderer_normal",
+    "id": 18229560675,
+    "sha": "770cdefaa5c6a79e69be27337c38004e6be3b928588505427d358ec33f9c5712",
+    "role": "latest 159 unresolved normal renderer"
+  },
+  {
+    "name": "coverage",
+    "id": 18232956282,
+    "sha": "6546b180cd5fcd31ed0f2aba335e11a1d95b812de2f5f28711ca5bcf011bf78b",
+    "role": "original GN object identity and artifact provenance mapping"
+  },
+  {
+    "name": "impeller_mixed87_x64",
+    "id": 18226741347,
+    "sha": "252daf47776019281e439c4b7c7786f5841e207a3fd53efd15f5a38c3eb306ce",
+    "role": "12 old FML/geometry lowered native + prior72 + compiler-rt3"
+  },
+  {
+    "name": "impeller_mixed87_arm",
+    "id": 18226242604,
+    "sha": "ecd3db98f0b1df5904328a9492987f54fd648cfc4f308d65dc05d5ad26470131",
+    "role": "ARM producer same mixed87 native FML/geometry"
+  },
+  {
+    "name": "impeller_dep6_arm",
+    "id": 18221146118,
+    "sha": "7d1ff83ce153de5c99e942edbdc612684428082e6017e9fe6591bc98739cc4d8",
+    "role": "ARM 4 reused FML native +2 Impeller"
+  },
+  {
+    "name": "impeller_mixed30_arm",
+    "id": 18221495481,
+    "sha": "be2db4b527c0b5bb5df5f26fd6ffba92273cb660550bada73b7112489124292f",
+    "role": "ARM mixed30"
+  },
+  {
+    "name": "impeller_absl107_arm",
+    "id": 18228341979,
+    "sha": "ee28aae58b448841e15f8473ed3b016b5640fcd00a787101b2eeffd4891266dd",
+    "role": "ARM complete mixed107"
+  }
+]
