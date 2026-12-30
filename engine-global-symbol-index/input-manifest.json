@@ -1,0 +1,352 @@
+[
+  {
+    "name": "coverage-map",
+    "id": 18232956282,
+    "sha": "6546b180cd5fcd31ed0f2aba335e11a1d95b812de2f5f28711ca5bcf011bf78b",
+    "role": "authoritative historical GN target/payload map",
+    "policy": "mapping-only"
+  },
+  {
+    "name": "plan5010_x64",
+    "id": 18207972764,
+    "sha": "a68df66c3484d93b52749047bace7bb0c7ab61748c41b0118ac4f85732df5374",
+    "role": "baseline FML/geometry LTO + exact full plan",
+    "policy": "candidate"
+  },
+  {
+    "name": "plan5010_arm",
+    "id": 18208181891,
+    "sha": "9cb81050827cd1da39cbf4ef67835a317fa50d08c47e232bf6a72c87b37291e0",
+    "role": "ARM full plan+same producer",
+    "policy": "candidate"
+  },
+  {
+    "name": "prior_plan_x64",
+    "id": 18208065666,
+    "sha": "fb098d5c72eac0a11baeb056c71119c90609cb48853bf0950a3b3e6f7228f097",
+    "role": "earlier plan",
+    "policy": "candidate"
+  },
+  {
+    "name": "older5085_x64",
+    "id": 18207466031,
+    "sha": "ada9435dafab2b6c862fa7ef5503335906e0b5246b89fec7d532260321331887",
+    "role": "earlier evidence, not necessarily full plan",
+    "policy": "candidate"
+  },
+  {
+    "name": "stage_index",
+    "id": 18224804561,
+    "sha": "722a8fbde9a4f163066b5f5ca129aac08094018f04aed9aaddbf96210c2ebade",
+    "role": "evidence catalog",
+    "policy": "mapping-only"
+  },
+  {
+    "name": "dart534",
+    "id": 18216086571,
+    "sha": "a0756086aa402b0ce04f19cbc4f37c9c86e46de8df38b8722166e8e3dfb37bd2",
+    "role": "verified source VM native closure; different stage configuration",
+    "policy": "candidate"
+  },
+  {
+    "name": "skia581",
+    "id": 18215541945,
+    "sha": "0f4ae5793840b9c1a6f3904f197039a3a4145fa68ca45781846ea46fdca060bc",
+    "role": "compiled 581; retained sample only",
+    "policy": "candidate"
+  },
+  {
+    "name": "boringssl442",
+    "id": 18219910114,
+    "sha": "159e9d1ad5894afb91f7c8423bb7f0ce6aaa5eb9fa19c041a9666078f124a675",
+    "role": "native source closure",
+    "policy": "candidate"
+  },
+  {
+    "name": "metal24",
+    "id": 18218723757,
+    "sha": "5b0b58e98ff16c2c205d78874341e9e3c9f60e8e840502ebb7725abc14f8db80",
+    "role": "native backend objects",
+    "policy": "candidate"
+  },
+  {
+    "name": "impeller_dep6",
+    "id": 18220696439,
+    "sha": "468172207341c4b09626926f6ca69d4e4cd865c172a0b99e6bc292827653608c",
+    "role": "mixed FML+new objects",
+    "policy": "candidate"
+  },
+  {
+    "name": "impeller_mixed30",
+    "id": 18219833545,
+    "sha": "4fea1568d2f7636d799b159c49464975ac85ce25e6b7a9bc085420e171ec2d01",
+    "role": "mixed archive diagnostics",
+    "policy": "candidate"
+  },
+  {
+    "name": "impeller_core46",
+    "id": 18224929411,
+    "sha": "9ea4f73fbba7e023cb67cf9de44296a0172f53570a24e8cf27eaa8c17d55ed3a",
+    "role": "mixed core archive",
+    "policy": "candidate"
+  },
+  {
+    "name": "impeller_pipeline56",
+    "id": 18225766668,
+    "sha": "d680773257b2563aa569a9dc5301a6581d8536537992b35be7d520fdaeaed830",
+    "role": "mixed renderer pipeline archive",
+    "policy": "candidate"
+  },
+  {
+    "name": "impeller_rest72",
+    "id": 18226425918,
+    "sha": "98d356919db13ca493db9b2e7967a4f936a1eb8f7fd4df7ec98c81a596e8c80c",
+    "role": "mixed renderer complete archive",
+    "policy": "candidate"
+  },
+  {
+    "name": "impeller_reused88",
+    "id": 18226998960,
+    "sha": "d31da281be9660dc3654e3034256b7429d473143bda9ed4d7599970787411e2b",
+    "role": "actual prior 88-member reuse inventory with source provenance",
+    "policy": "candidate"
+  },
+  {
+    "name": "impeller_absl94",
+    "id": 18227986240,
+    "sha": "ffb31072b9fd1553c390acfdf91bd2ac0c861da73a709ee0472974421aca407a",
+    "role": "prior 94-member exact mixed archive/source provenance",
+    "policy": "candidate"
+  },
+  {
+    "name": "impeller_absl107",
+    "id": 18229155801,
+    "sha": "66d04d4c7095b9082860f5827efeb9f664f92cb3a0ed5cae467845c80122e59c",
+    "role": "mixed abseil transitive archive",
+    "policy": "candidate"
+  },
+  {
+    "name": "impeller_numeric6",
+    "id": 18230225805,
+    "sha": "fbf2c94a94204ef0f965fde9c2e5d7bc8ef211fd7a26945335c17ee6e41bd0be",
+    "role": "numeric native stage",
+    "policy": "candidate"
+  },
+  {
+    "name": "impeller_cord4",
+    "id": 18231365350,
+    "sha": "d262bb005cf388ea28f045963b7acf3e5adf703ed84c3ddabe8cfb4144939101",
+    "role": "cord native stage",
+    "policy": "candidate"
+  },
+  {
+    "name": "impeller_cord_tail",
+    "id": 18229874226,
+    "sha": "7760c0fcb9cca2013ae903d75a11ad420c22339b498627ca9344bf2ee6009a94",
+    "role": "Cord tail native stage",
+    "policy": "candidate"
+  },
+  {
+    "name": "impeller_crc",
+    "id": 18232565863,
+    "sha": "54ba32f6483eccb6d0e04b14b91cf98b80901c7a38b10efb5425c1c9d3b52a01",
+    "role": "CRC native stage",
+    "policy": "candidate"
+  },
+  {
+    "name": "runtime49",
+    "id": 18225789384,
+    "sha": "7e9131db3372e1a2ef2af7fe232bdc8633001574cf1de6c8b2721ca659937ac8",
+    "role": "historical exact GN command/payload mapping",
+    "policy": "historical-runtime"
+  },
+  {
+    "name": "runtime19",
+    "id": 18228470463,
+    "sha": "fcab574b945d54040936ab7d4e7597c439666bc3c319b63ee868b5355888fb76",
+    "role": "historical exact GN command/payload mapping",
+    "policy": "historical-runtime"
+  },
+  {
+    "name": "runtime3",
+    "id": 18229442287,
+    "sha": "1592c7e1c1966f7b9aeec033f2fd72cdc6b65b0107204b8317ce5f849ac65c96",
+    "role": "historical exact GN command/payload mapping",
+    "policy": "historical-runtime"
+  },
+  {
+    "name": "runtime_active70",
+    "id": 18230564658,
+    "sha": "0fad4141e93332ed60fdeee4f303791c114fffc09f3a4617caf2d861616c6974",
+    "role": "final compatible profile 70 active and 71 evidence",
+    "policy": "canonical-runtime"
+  },
+  {
+    "name": "compiler_rt4",
+    "id": 18229057366,
+    "sha": "1e6f5f3bd74ffd4aaa65340279cc657229fea5d58c2192966f03791e83ff46ab",
+    "role": "extra compiler-rt archive; not necessarily GN source target",
+    "policy": "candidate"
+  },
+  {
+    "name": "swift3",
+    "id": 18220381590,
+    "sha": "53a9a6a152524321ad2109c82bfe5b879b576a1b754d6ca8233146e93b935292",
+    "role": "prototype alternatives; not original Swift graph targets",
+    "policy": "proof-only"
+  },
+  {
+    "name": "swift_splash",
+    "id": 18225266887,
+    "sha": "e823ee5dc39fb816e15d87218cc728764adcb79f37a0cdd5b1623dc9a43c8b08",
+    "role": "prototype alternative; not original Swift graph target",
+    "policy": "proof-only"
+  },
+  {
+    "name": "impeller_mixed87",
+    "id": 18226741347,
+    "sha": "252daf47776019281e439c4b7c7786f5841e207a3fd53efd15f5a38c3eb306ce",
+    "role": "mixed FML/geometry/renderer/CRT native closure",
+    "policy": "candidate"
+  },
+  {
+    "name": "impeller_actual88",
+    "id": 18225754823,
+    "sha": "2ab7d531e0715b1556883b68189bf26b0873672de47dffa334bb6be104c4fb97",
+    "role": "mixed internal closure archive",
+    "policy": "candidate"
+  },
+  {
+    "name": "impeller_crc_dispatch",
+    "id": 18232236909,
+    "sha": "c6ad7b119ee815abe0ed961485822f417df15d6451976a3ed767d4b1d1a136f4",
+    "role": "original targeted CRC dispatch native stage",
+    "policy": "candidate"
+  },
+  {
+    "name": "compiler_rt3",
+    "id": 18224699868,
+    "sha": "16e1df767abd4c2c7f9bae2211e276ad0923acb7f2efc61edd7eab8be52a70af",
+    "role": "native compiler-rt unsigned128 subset",
+    "policy": "candidate"
+  },
+  {
+    "name": "expat3",
+    "id": 18233252596,
+    "sha": "f8e3efa2d06909ffe877a48c836e72852f28a19e310926461807e00e551db803",
+    "role": "exact Expat device source group",
+    "policy": "candidate"
+  },
+  {
+    "name": "flatbuffers4",
+    "id": 18233432230,
+    "sha": "f68ceee82965d6ec7f607f17d65e16ca3913f7542ca296c5bd5655d52aab1b1b",
+    "role": "exact FlatBuffers device source group",
+    "policy": "candidate"
+  },
+  {
+    "name": "zlib19",
+    "id": 18231824000,
+    "sha": "3e634151f30afc7c24c593cf94121568863e3e4838b3fdd37f11f06305185570",
+    "role": "exact Zlib19 source group",
+    "policy": "candidate"
+  },
+  {
+    "name": "freetype24",
+    "id": 18233592013,
+    "sha": "7d8300d40caeb63cd486b17666215646c513b1b6b79f8a4946c6a9b175e8e70b",
+    "role": "21 new +3 historical-profile native",
+    "policy": "candidate"
+  },
+  {
+    "name": "tonic22",
+    "id": 18233163950,
+    "sha": "da8c802a9b93c0067497994e443d73cf46c9b3c905b69698082b92f227eed388",
+    "role": "Tonic22 historical pre-C ABI correction",
+    "policy": "candidate"
+  },
+  {
+    "name": "png19_compile",
+    "id": 18235130705,
+    "sha": "fb83ea10fe63d9473e1bc86f724e51161f69380ad6cddab824bd27884f362294",
+    "role": "actual libpng19 producer archive/objects",
+    "policy": "candidate"
+  },
+  {
+    "name": "png19_audit",
+    "id": 18233698935,
+    "sha": "f798da8172ef6fc3c085a58067c6095579c7bdef66053d623d2047a9100ad86f",
+    "role": "actual libpng19 verified archive",
+    "policy": "candidate"
+  },
+  {
+    "name": "jpeg45",
+    "id": 18234808743,
+    "sha": "f84c7470725daff819a368f45c4a7db5abadaaeda42b61c9e2f45eddd95612d1",
+    "role": "libjpeg44 + actual iOS jsimd_none",
+    "policy": "candidate"
+  },
+  {
+    "name": "webp122",
+    "id": 18235128749,
+    "sha": "001deb0a7376e9778fdd7bc5645bca4b315bb979f7d3ce0b76d97549dbf586f6",
+    "role": "actual WebP source group",
+    "policy": "candidate"
+  },
+  {
+    "name": "harfbuzz55",
+    "id": 18235447631,
+    "sha": "adabb6bfe1118476f7ada93cd43a1badf003c0a98c9a0b63b159c6f99a152189",
+    "role": "HB55 source group weak duplicates",
+    "policy": "candidate"
+  },
+  {
+    "name": "flutter_runtime18",
+    "id": 18234163965,
+    "sha": "c0e9ff76c04f005395c847568ab6f8e37a537a829391c18209ee95f3a10562be",
+    "role": "runtime18 actual; dart_vm.cc absent",
+    "policy": "candidate"
+  },
+  {
+    "name": "four_cabi_overlays",
+    "id": 18236554121,
+    "sha": "4b09a52621d23ff811cee2510819e25193e1c59933d5f0696ffe47faccd2528e",
+    "role": "authoritative corrected Tonic/Dart/ICU over previous 4 objects",
+    "policy": "overlay"
+  },
+  {
+    "name": "fml_batch",
+    "id": 18238905451,
+    "sha": "743f12db34c3b8cc87d4e7b905d8d56c9a8e91be42768ca6e8ab2c753830213b",
+    "role": "native and lowered FML subset",
+    "policy": "candidate"
+  },
+  {
+    "name": "unwind_probe",
+    "id": 18230406222,
+    "sha": "771ea4a0728d99fddd9ee5fac817d3d26c3b9ee2bc113e5f50f2625444f7d58f",
+    "role": "libunwind Level1 private interface prototype only; actual Flutter GN expects system unwinder",
+    "policy": "proof-only"
+  },
+  {
+    "name": "unwind_trial",
+    "id": 18238031910,
+    "sha": "42a1b4328cf6fcdfda478ba4f1aa2680ee8af9aed0ab48706a14d4c31cd13573",
+    "role": "libunwind trial private source/system dependence; not real GN provider",
+    "policy": "proof-only"
+  },
+  {
+    "name": "system_index",
+    "id": 18238450763,
+    "sha": "4d4a379fffdf30b9e439b245c8eaaec590cdb077bdd9445a2cded565bed445e3",
+    "role": "system symbol index diagnostic, no system implementation",
+    "policy": "mapping-only"
+  },
+  {
+    "name": "ui_inventory",
+    "id": 18237427459,
+    "sha": "e8eda72a42aee1e08b9618333f1fc175b2823871026b5f5b78ea4827d6d1228d",
+    "role": "UI dependency inventory no actual provider",
+    "policy": "mapping-only"
+  }
+]

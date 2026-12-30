@@ -1,0 +1,10 @@
+_Dart_Initialize
+_Dart_Cleanup
+__ZN7flutter11UIDartState7CurrentEv
+__ZN3fml10LogMessageC1EiPKciS2_
+_open
+_gettimeofday
+__Z4openPKciz
+__Z12gettimeofdayP7timevalPv
+__Unwind_Resume
+__ZN4absl12crc_internal36TryNewCRC32AcceleratedX86ARMCombinedEv
