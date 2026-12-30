@@ -149,7 +149,7 @@ for i in $(seq 1 35); do
     printf '%s %s\n' flutter "$rev" > "$out/source-revision.txt"
     # Actual pinned public header repositories; no ICU, HarfBuzz, FreeType,
     # Skia, DisplayList, Impeller, Typographer, or Flow source is compiled here.
-    test "$(git -C "$src/flutter/skia" rev-parse HEAD)" = "$skia"
+    test "$(git -C "$src/flutter/third_party/skia" rev-parse HEAD)" = "$skia"
     printf 'skia %s\n' "$skia" >> "$out/source-revision.txt"
     for pair in "harfbuzz 49844c32a7a3f6be371355a1213c952a3f4a44e7 https://flutter.googlesource.com/third_party/harfbuzz" "freetype2 db7276fd53cda30c7f0fcd6b11e2e8f43b4b5e82 https://flutter.googlesource.com/third_party/freetype2" "icu 5aa526207171ecadf31597f0980a7b7ad8872f33 https://chromium.googlesource.com/chromium/deps/icu.git"; do
       read -r dir dep upstream <<< "$pair"
