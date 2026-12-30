@@ -216,7 +216,7 @@ HEADERS
     test "$(git -C "$src/flutter/third_party/flatbuffers" rev-parse HEAD)" = 067bfdbde9b10c1beb5d6b02d67ae9db8b96f736
     schema=gen/flutter/impeller/shader_bundle/shader_bundle_flatbuffers.h
     ninja -C out/ios_release -t targets all | awk -F ': ' '$1=="gen/flutter/impeller/shader_bundle/shader_bundle_flatbuffers.h" {print $1}' | sort -u > "$out/shader-bundle-schema-targets.txt"
-    sha256sum "$src/flutter/impeller/shader_bundle/shader_bundle.fbs" > "$out/shader-bundle-input-sha.txt"
+    sha256sum "$src/flutter/impeller/shader_bundle/shader_bundle.fbs" | tee "$out/shader-bundle-input-sha.txt"
     schema_rc=1
     if test "$(wc -l < "$out/shader-bundle-schema-targets.txt")" -eq 1; then
       ninja -C out/ios_release -t commands "$schema" > "$out/shader-bundle-schema-ninja-commands.txt"
@@ -233,7 +233,10 @@ HEADERS
     echo "$schema_rc" > "$out/shader-bundle-schema.exit"
     if [ "$schema_rc" -eq 0 ] && test -s "out/ios_release/$schema"; then
       cp "out/ios_release/$schema" "$out/generated-schema-headers/"
-      sha256sum "$out/generated-schema-headers/shader_bundle_flatbuffers.h" > "$out/shader-bundle-generated-sha.txt"
+      sha256sum "$out/generated-schema-headers/shader_bundle_flatbuffers.h" | tee "$out/shader-bundle-generated-sha.txt"
+      test -x out/ios_release/clang_x64/flatc
+      sha256sum out/ios_release/clang_x64/flatc | tee "$out/shader-bundle-host-flatc-sha.txt"
+      out/ios_release/clang_x64/flatc --version | tee "$out/shader-bundle-host-flatc-version.txt"
       echo VERIFIED_REAL_GN_SHADER_BUNDLE_GENERATED "$schema"
     else
       echo SHADER_BUNDLE_GENERATION_BLOCKED_RETAIN_OTHER_ORIGINAL_GPU_EVIDENCE
