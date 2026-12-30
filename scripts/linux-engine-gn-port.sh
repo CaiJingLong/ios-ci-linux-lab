@@ -6,7 +6,7 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 work="${RUNNER_TEMP:?}/engine-gn-port"
 out="$root/lab-output/engine-gn-port"
 focus="${ENGINE_GN_FOCUS:-framework}"
-case "$focus" in framework|dart-aot|skia) ;; *) exit 2 ;; esac
+case "$focus" in framework|dart-aot|skia|metal-objects) ;; *) exit 2 ;; esac
 mkdir -p "$work" "$out"
 exec > >(tee "$out/probe.log") 2>&1
 rev=95122026668d749d712dbdb069255e7385e5029f
@@ -146,13 +146,25 @@ for i in $(seq 1 35); do
       probe skparagraph-dependencies "$work/gn" desc out/ios_release //flutter/skia/modules/skparagraph:skparagraph deps --all --script-executable="$(command -v python3)"
       test "$(cat "$out/skparagraph-dependencies.exit")" = 0
       ninja -C out/ios_release -t query "$build_target" | tee "$out/skparagraph-ninja-target.txt"
+    elif [ "$focus" = metal-objects ]; then
+      probe metal-gn-sources "$work/gn" desc out/ios_release //flutter/impeller/renderer/backend/metal:metal sources --script-executable="$(command -v python3)"
+      test "$(cat "$out/metal-gn-sources.exit")" = 0
+      ninja -C out/ios_release -t targets all | awk -F ': ' '$1 ~ /^obj\/flutter\/impeller\/renderer\/backend\/metal\/[^:]+\.o$/ {print $1}' | sort -u > "$out/metal-device-targets.txt"
+      mapfile -t metal_targets < "$out/metal-device-targets.txt"
+      echo "METAL_UPSTREAM_NATIVE_TARGETS ${#metal_targets[@]}"
+      test "${#metal_targets[@]}" -gt 0
+    fi
+    if [ "$focus" = metal-objects ]; then
+      build_targets=("${metal_targets[@]}")
+    else
+      build_targets=("$build_target")
     fi
     # Resolve genuine source files referenced by Ninja but not by GN imports.
     # Both phases are bounded. Retain any unresolvable CIPD/generated-input
     # blocker, but still execute Ninja once rather than claiming it ran.
     for j in $(seq 1 25); do
       rc=0
-      ninja -C out/ios_release -n "$build_target" > "$out/ninja-dry-$j.log" 2>&1 || rc=$?
+      ninja -C out/ios_release -n "${build_targets[@]}" > "$out/ninja-dry-$j.log" 2>&1 || rc=$?
       echo "NINJA_DRY_RUN $j exit=$rc"
       tail -8 "$out/ninja-dry-$j.log"
       if [ "$rc" = 0 ]; then break; fi
@@ -162,7 +174,7 @@ for i in $(seq 1 35); do
     done
     # Some header-only DEPS never appeared as GN or Ninja source inputs.
     # Discover them from the actual generated compiler include paths.
-    ninja -C out/ios_release -t commands "$build_target" > "$out/ninja-commands.txt"
+    ninja -C out/ios_release -t commands "${build_targets[@]}" > "$out/ninja-commands.txt"
     python3 "$root/scripts/gn-port-fetch-deps.py" "$src" "$out/ninja-commands.txt" "$checkout/DEPS" --scan-include-dirs | tee "$out/header-only-deps.txt"
     if [ "$focus" = dart-aot ]; then
       probe dart-aot-ninja timeout 30m ninja -k 20 -C out/ios_release "$build_target"
@@ -237,6 +249,14 @@ PY
       test "$(cat "$out/skparagraph-ninja.exit")" = 0
       test "$(cat "$out/skia-object-check.exit")" = 0
       echo SKPARAGRAPH_UPSTREAM_TARGET_BUILD_VERIFIED_NO_RUNTIME_TEST > "$out/status.txt"
+      exit 0
+    fi
+    if [ "$focus" = metal-objects ]; then
+      probe metal-native-ninja timeout 25m ninja -k 0 -C out/ios_release "${build_targets[@]}"
+      probe metal-object-check python3 "$root/scripts/verify-metal-target-objects.py" "$src/out/ios_release" "$clang_dir/bin/clang" "$out" "${#metal_targets[@]}"
+      test "$(cat "$out/metal-native-ninja.exit")" = 0
+      test "$(cat "$out/metal-object-check.exit")" = 0
+      echo METAL_BACKEND_NATIVE_OBJECTS_VERIFIED_NO_LINK_NO_RUNTIME > "$out/status.txt"
       exit 0
     fi
     # Each individual target below comes from upstream's real GN graph.
