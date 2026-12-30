@@ -1,0 +1,63 @@
+name: Skia original main historical proof-only recovery, back100
+on:
+  push:
+    branches: [engine-parallel-skia-main-remainder-back]
+    paths:
+      - '.github/workflows/linux-parallel-skia-main-remainder-back.yml'
+      - 'engine-parallel-skia-main-remainder-back/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify exact coverage report and missing target list
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18232956282/zip" > "$RUNNER_TEMP/coverage.zip"
+          echo '6546b180cd5fcd31ed0f2aba335e11a1d95b812de2f5f28711ca5bcf011bf78b  '"$RUNNER_TEMP/coverage.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/coverage.zip" -d "$RUNNER_TEMP/coverage"
+      - name: Verify complete original full-device command plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18207972764/zip" > "$RUNNER_TEMP/plan.zip"
+          echo 'a68df66c3484d93b52749047bace7bb0c7ab61748c41b0118ac4f85732df5374  '"$RUNNER_TEMP/plan.zip" | sha256sum -c
+          mkdir "$RUNNER_TEMP/plan"
+          unzip -p "$RUNNER_TEMP/plan.zip" ninja-commands.txt > "$RUNNER_TEMP/plan/ninja-commands.txt"
+      - name: Verify cross-stage global index of missing exact targets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18242549341/zip" > "$RUNNER_TEMP/global-index.zip"
+          echo 'b518532bb02f53503463c9c6917a1cfdfaad0dd4f12889e1f5e2586e50497b5d  '"$RUNNER_TEMP/global-index.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/global-index.zip" -d "$RUNNER_TEMP/global-index"
+      - name: Verify historical Skia source proof and public header profile artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18215541945/zip" > "$RUNNER_TEMP/skia-old.zip"
+          echo '0f4ae5793840b9c1a6f3904f197039a3a4145fa68ca45781846ea46fdca060bc  '"$RUNNER_TEMP/skia-old.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/skia-old.zip" -d "$RUNNER_TEMP/skia-old"
+      - name: Verify disjoint exact previous 94-target artifact and public profile
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18244172258/zip" > "$RUNNER_TEMP/skia-paint-algorithms-prior.zip"
+          echo '47f97e1855f39481c47852ba3ca9d4acc911fa7246c2aeb3dbdfcac0770f156b  '"$RUNNER_TEMP/skia-paint-algorithms-prior.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/skia-paint-algorithms-prior.zip" -d "$RUNNER_TEMP/skia-paint-algorithms-prior"
+      - name: Recover exact back100 of shared 200 original historical proof-only Skia targets
+        run: bash engine-parallel-skia-main-remainder-back/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: skia-main-remainder-back100-proof-only-restored-x64
+          path: lab-output/engine-parallel-skia-main-remainder-back
+          retention-days: 30
