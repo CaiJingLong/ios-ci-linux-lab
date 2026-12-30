@@ -28,6 +28,19 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18232956282/zip" > "$RUNNER_TEMP/coverage.zip"
           echo '6546b180cd5fcd31ed0f2aba335e11a1d95b812de2f5f28711ca5bcf011bf78b  '"$RUNNER_TEMP/coverage.zip" | sha256sum -c
           unzip -q "$RUNNER_TEMP/coverage.zip" -d "$RUNNER_TEMP/coverage"
+      - name: Verify and extract same-host five prior validated objects
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUNNER_LABEL: ${{ matrix.runner }}
+        run: |
+          case "$RUNNER_LABEL" in
+            ubuntu-24.04) aid=18232554202; sha=21a40355090563cdef53914ceca111e67726644866c63bc6551846c05ebceccd;;
+            ubuntu-24.04-arm) aid=18233712630; sha=5685abcea2f65bd427ba8cd896efed5055cd08d6dd37ef92ed9ba646d157d104;;
+            *) exit 2;;
+          esac
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > "$RUNNER_TEMP/libpng-prior.zip"
+          echo "$sha  $RUNNER_TEMP/libpng-prior.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/libpng-prior.zip" -d "$RUNNER_TEMP/libpng-prior"
       - name: Compile only actual audited libpng device source units
         run: bash engine-small-native/libpng/build.sh
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

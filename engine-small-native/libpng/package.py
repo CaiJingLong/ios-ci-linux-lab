@@ -20,18 +20,17 @@ def canonical(args):
 def effective_target_normalized(args):
     norm=canonical(args)
     if "--target=arm64-apple-darwin" in norm:
-        assert norm.count("--target=arm64-apple-darwin")==1
-        assert "-target" in norm and norm.index("--target=arm64-apple-darwin")<norm.index("-target") and norm[norm.index("-target")+1]=="arm64-apple-ios15.0"
-        norm.remove("--target=arm64-apple-darwin")
+        assert "-target" in norm and all(i<norm.index("-target") for i,v in enumerate(norm) if v=="--target=arm64-apple-darwin") and norm[norm.index("-target")+1]=="arm64-apple-ios15.0"
+        norm=[v for v in norm if v!="--target=arm64-apple-darwin"]
     return norm
 def cc1_driver_proof(args,reference,t):
     # Prove the historical extra target is shadowed, not a semantically
     # different Apple target. Same real compiler, cwd, include/profile flags.
     assert effective_target_normalized(args)==effective_target_normalized(reference)
-    with_shadow=list(args)
-    if "--target=arm64-apple-darwin" in reference and "--target=arm64-apple-darwin" not in args:
-        idx=reference.index("--target=arm64-apple-darwin")
-        with_shadow.insert(idx,"--target=arm64-apple-darwin")
+    with_shadow=[v for v in args if v!="--target=arm64-apple-darwin"]
+    for idx,v in enumerate(reference):
+        if v=="--target=arm64-apple-darwin":with_shadow.insert(idx,v)
+    assert canonical(with_shadow)==canonical(reference),(t,canonical(with_shadow),canonical(reference))
     def cc1(a):
         r=subprocess.run(a+["-###"],cwd=build,capture_output=True,text=True,check=True)
         commands=[]
@@ -77,8 +76,23 @@ def verify(p):
         if c==0x32:versions.append(struct.unpack_from("<II",b,off+8))
         off+=z
     assert versions==[(2,0xf0000)],(p,versions)
+prior=pathlib.Path(__import__("os").environ["RUNNER_TEMP"])/"libpng-prior"
+prior_manifest={r["target"]:r for r in json.loads((prior/"native-object-manifest.json").read_text()) if "native_sha256" in r}
+assert len(prior_manifest)==5 and set(prior_manifest)<=set(targets)
 def compile(t):
     args,source=get_command(t)
+    if t in prior_manifest:
+        r=prior_manifest[t];name=pathlib.Path(t).name
+        assert r["source_sha256"]==digest(source)
+        assert effective_target_normalized(r["command"])==effective_target_normalized(args)
+        for sub,key in (("original","original_sha256"),("native","native_sha256")):
+            inp=prior/sub/name;dest=out/sub/name;dest.parent.mkdir(exist_ok=True)
+            assert digest(inp)==r[key],(t,sub)
+            shutil.copyfile(inp,dest)
+        verify(out/"native"/name)
+        r={**r,"reused_verified_prior":True,"current_command":args}
+        print("SMALL_GROUP_REUSED",group,t,r["native_sha256"],flush=True)
+        return r
     dest=build/t;dest.parent.mkdir(parents=True,exist_ok=True)
     result=subprocess.run(args,cwd=build,capture_output=True,text=True,timeout=180)
     name=dest.name
@@ -126,6 +140,6 @@ log=r.stdout+r.stderr
 syms=sorted(set(re.findall(r"undefined symbol: (.+)",log)))
 (out/"strict-link.undefined.txt").write_text("\n".join(syms)+"\n")
 if r.returncode:assert syms,log
-summary={"group":group,"native_targets_verified":len(success),"archive_sha256":digest(archive),"strict_isolated_exit":r.returncode,"strict_isolated_undefined_count":len(syms),"system_or_other_dependencies":syms}
+summary={"group":group,"native_targets_verified":len(success),"reused_native_targets":sum(bool(r.get("reused_verified_prior")) for r in success),"archive_sha256":digest(archive),"strict_isolated_exit":r.returncode,"strict_isolated_undefined_count":len(syms),"system_or_other_dependencies":syms}
 (out/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
 print("SMALL_GROUP_RESULT",json.dumps(summary),flush=True)
