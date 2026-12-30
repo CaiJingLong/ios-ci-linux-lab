@@ -1,0 +1,55 @@
+name: Original Dart builtin missing GN targets to native iPhoneOS
+on:
+  push:
+    branches: [engine-parallel-dart-builtin]
+    paths:
+      - '.github/workflows/linux-dart-builtin-gn-native.yml'
+      - 'scripts/linux-dart-builtin-gn-native.sh'
+      - 'scripts/compile-dart-builtin-gn-targets.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  dart-builtin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Checkout exact previously successful UI replay helpers
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: CaiJingLong/ios-ci-linux-lab
+          ref: 98ccfece9d06b75f619f23cfbcf11b68d81422fa
+          path: pinned-helpers
+          persist-credentials: false
+      - name: Retrieve exact historical GN plan and global missing target index
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          while read -r label id run head sha; do
+            p="$RUNNER_TEMP/$label"
+            mkdir -p "$p"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" > "$p.metadata.json"
+            jq -e --arg sha "sha256:$sha" --arg head "$head" --argjson id "$id" --argjson run "$run" '.id==$id and .digest==$sha and .expired==false and .workflow_run.id==$run and .workflow_run.head_sha==$head' "$p.metadata.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$p.zip"
+            echo "$sha  $p.zip" | sha256sum -c
+            unzip -q "$p.zip" -d "$p"
+          done <<'INPUTS'
+          dart-builtin-global-index 18239566647 52746341768 7b21b54cac0102a168bb20a3d7f44b3932dbdefa 02ec76e6e4f1758d47000a047a38cfe411bac0af6cb497c7d11ad951d16f7429
+          dart-builtin-historical-plan 18207972764 52670065509 ae482c16bf035b528b4a708220dc75f964a1a97a a68df66c3484d93b52749047bace7bb0c7ab61748c41b0118ac4f85732df5374
+          INPUTS
+          test -s "$RUNNER_TEMP/dart-builtin-global-index/baseline-missing-valid-payload.csv"
+          test -s "$RUNNER_TEMP/dart-builtin-historical-plan/ninja-commands.txt"
+      - name: Replay exactly 35 original GN source commands; retain partial objects
+        run: bash scripts/linux-dart-builtin-gn-native.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: original-dart-builtin-gn-native-ubuntu-24.04
+          path: lab-output/engine-dart-builtin-gn-native
+          retention-days: 14
