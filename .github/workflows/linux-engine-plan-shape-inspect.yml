@@ -1,0 +1,30 @@
+name: Inspect exact Ninja plan command shape
+on:
+  push:
+    branches: [engine-swift-device-stage]
+    paths: ['.github/workflows/linux-engine-plan-shape-inspect.yml']
+permissions:
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18207972764/zip" > plan.zip
+          echo 'a68df66c3484d93b52749047bace7bb0c7ab61748c41b0118ac4f85732df5374  plan.zip' | sha256sum -c
+          python3 - <<'PY'
+          import zipfile,re,collections
+          with zipfile.ZipFile("plan.zip") as z:
+              s=z.read("ninja-commands.txt").decode()
+              lines=s.splitlines()
+              print("PLAN_LINES",len(lines))
+              print("FIRST_COMMANDS",lines[:3])
+              cc=[x for x in lines if " -c " in x and "clang" in x]
+              print("CXX_COUNT",len(cc))
+              for x in cc[:5]: print("CXX_COMMAND",x[:3500])
+              print("TARGET_ARGS",collections.Counter(tuple(re.findall(r"(?:--?target(?:=| )\S+|-arch \S+|-miphoneos-version-min=\S+)",x)) for x in cc).most_common(20))
+              for x in lines:
+                  if "flutter_framework" in x and (" -o " in x or "framework" in x): print("FRAMEWORK_COMMAND",x[:1000]);break
+          PY
