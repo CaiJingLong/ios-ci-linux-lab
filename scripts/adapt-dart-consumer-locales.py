@@ -66,4 +66,33 @@ size_t mbrtowc_l(wchar_t *, const char *, size_t, mbstate_t *, locale_t);
 int mbtowc_l(wchar_t *, const char *, size_t, locale_t);
 size_t mbrlen_l(const char *, size_t, mbstate_t *, locale_t);
 size_t mbsrtowcs_l(wchar_t *, const char **, size_t, mbstate_t *, locale_t);""")
+# Next real consumer build reached libc++ filesystem and required statvfs.
+# Public Darwin declarations: Libc 71bbe350ab79eef58113991d817ccc6165061a64
+# include/sys/statvfs.h, and XNU f6217f891ac0bb64f3d375211650a4c1ff8ca1ea
+# bsd/sys/_types.h (both filesystem counters are unsigned int).
+# This is a declaration of the public filesystem ABI, not a filesystem shim.
+path = "sys/statvfs.h"
+p = usr / path
+assert not p.exists(), path
+header = """#pragma once
+#include <sys/types.h>
+#include <sys/cdefs.h>
+typedef unsigned int fsblkcnt_t;
+typedef unsigned int fsfilcnt_t;
+struct statvfs {
+    unsigned long f_bsize, f_frsize;
+    fsblkcnt_t f_blocks, f_bfree, f_bavail;
+    fsfilcnt_t f_files, f_ffree, f_favail;
+    unsigned long f_fsid, f_flag, f_namemax;
+};
+#define ST_RDONLY 0x00000001
+#define ST_NOSUID 0x00000002
+__BEGIN_DECLS
+int fstatvfs(int, struct statvfs *);
+int statvfs(const char *, struct statvfs *);
+__END_DECLS
+"""
+p.write_text(header)
+diff.extend(difflib.unified_diff([], header.splitlines(True), fromfile="a/"+path, tofile="b/"+path))
+
 output.write_text("".join(diff))
