@@ -1,0 +1,38 @@
+name: Inspect three remaining libcxx filesystem blocker diagnostics
+on:
+  push:
+    branches: [engine-swift-device-stage]
+    paths: ['.github/workflows/linux-libcxx-filesystem-blocker-inventory.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify previous 19 exact native artifacts and print remaining errors
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18228470463/zip" > x64.zip
+          echo 'fcab574b945d54040936ab7d4e7597c439666bc3c319b63ee868b5355888fb76  x64.zip' | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18228300356/zip" > arm.zip
+          echo 'ba59d38d8bb51bc75897d5b708335ec080e64ab3b613798291713bbca6ebf4b7  arm.zip' | sha256sum -c
+          python3 - <<'PY'
+          import zipfile,json,pathlib,hashlib
+          for platform in ("x64","arm"):
+              with zipfile.ZipFile(platform+".zip") as z:
+                  records=json.loads(z.read("runtime-object-manifest.json"))
+                  good=[r for r in records if "native_sha256" in r]
+                  bad=[r for r in records if "native_sha256" not in r]
+                  assert len(good)==19 and len(bad)==3
+                  for r in good:
+                      name=pathlib.Path(r["target"]).name
+                      assert hashlib.sha256(z.read("native/"+name)).hexdigest()==r["native_sha256"]
+                  print("VERIFIED_RETRY_19",platform)
+                  for r in bad:
+                      print("BLOCKER",platform,r["target"])
+                      if "error" in r: print(r["error"])
+                      else: print(z.read("diagnostics/"+pathlib.Path(r["target"]).name+".log").decode())
+          PY
