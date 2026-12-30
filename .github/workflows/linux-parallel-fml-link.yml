@@ -1,0 +1,55 @@
+name: FML batch four-provider corrected-runtime normal link diagnostic
+on:
+  push:
+    branches: [engine-parallel-fml]
+    paths:
+      - '.github/workflows/linux-parallel-fml-link.yml'
+      - 'engine-parallel-fml-link/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  link:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Download exact pinned native inputs only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          while read -r name id sha; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$name.zip"
+            echo "$sha  $RUNNER_TEMP/$name.zip" | sha256sum -c
+            mkdir "$RUNNER_TEMP/$name"
+            unzip -q "$RUNNER_TEMP/$name.zip" -d "$RUNNER_TEMP/$name"
+          done <<'INPUTS'
+          runtime 18234163965 c0e9ff76c04f005395c847568ab6f8e37a537a829391c18209ee95f3a10562be
+          tonic 18233163950 da8c802a9b93c0067497994e443d73cf46c9b3c905b69698082b92f227eed388
+          dart 18216086571 a0756086aa402b0ce04f19cbc4f37c9c86e46de8df38b8722166e8e3dfb37bd2
+          active 18230564658 0fad4141e93332ed60fdeee4f303791c114fffc09f3a4617caf2d861616c6974
+          integration 18234829658 801a3fb8243d89896d1a80b9a2a18d991dbd04c17b31d5d797414626207c4a6c
+          corrected 18236554121 4b09a52621d23ff811cee2510819e25193e1c59933d5f0696ffe47faccd2528e
+          fml-dep6 18220696439 468172207341c4b09626926f6ca69d4e4cd865c172a0b99e6bc292827653608c
+          fml-mixed87 18226741347 252daf47776019281e439c4b7c7786f5841e207a3fd53efd15f5a38c3eb306ce
+          fml-raw69 18207972764 a68df66c3484d93b52749047bace7bb0c7ab61748c41b0118ac4f85732df5374
+          fml-audit 18236849500 c3e313229c123f19757313af41d1132416a12834ba135c6c4b187d270755b4a2
+          INPUTS
+      - name: Get exact pinned LLVM tools (no system SDK)
+        run: |
+          curl -fLsS --retry 2 --max-time 600 "https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-amd64/+/git_revision:07d67299a15ce03b053736e2d31a668ee0576987" -o "$RUNNER_TEMP/clang.zip"
+          echo '6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3  '"$RUNNER_TEMP/clang.zip" | sha256sum -c
+          mkdir "$RUNNER_TEMP/clang"
+          unzip -q "$RUNNER_TEMP/clang.zip" -d "$RUNNER_TEMP/clang"
+      - name: Reuse original three FML native providers and lower exact retained TimePoint LTO, compare corrected link
+        run: |
+          mkdir -p lab-output/parallel-fml-link
+          python3 engine-parallel-fml-link/link.py "$RUNNER_TEMP/clang/bin" lab-output/parallel-fml-link "$RUNNER_TEMP/runtime" "$RUNNER_TEMP/tonic" "$RUNNER_TEMP/dart" "$RUNNER_TEMP/active" "$RUNNER_TEMP/integration" "$RUNNER_TEMP/corrected"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: parallel-fml-corrected-link-x64
+          path: lab-output/parallel-fml-link
+          retention-days: 30
