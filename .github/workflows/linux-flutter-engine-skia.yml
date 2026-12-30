@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - name: Build actual upstream Skia paragraph and dependency targets
+      - name: Build verified Flutter Skia paragraph GN label and its dependencies
         run: |
           bash -n scripts/linux-engine-gn-port.sh
           bash scripts/linux-engine-gn-port.sh
