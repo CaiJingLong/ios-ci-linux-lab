@@ -1,0 +1,30 @@
+name: Experimental Swift Logger bridge and real Relay (Linux)
+on:
+  push:
+    branches: [engine-swift-device-stage]
+    paths:
+      - '.github/workflows/linux-swift-logger-port.yml'
+      - 'scripts/swift-logger-port-test.sh'
+      - 'swift-logger-port/**'
+permissions:
+  contents: read
+jobs:
+  port:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Build native objects and validate real logger and Relay behavior
+        run: bash scripts/swift-logger-port-test.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: swift-logger-port-${{ matrix.runner }}
+          path: lab-output/swift-logger-port
+          retention-days: 14
