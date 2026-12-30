@@ -16,3 +16,7 @@ extern "C" int real_rwlock_declarations_probe(pthread_rwlock_t *lock) {
   if(result) return result;
   return pthread_rwlock_unlock(lock);
 }
+
+extern "C" int real_atfork_declaration_probe(void (*prepare)(void), void (*parent)(void), void (*child)(void)) {
+  return pthread_atfork(prepare, parent, child);
+}

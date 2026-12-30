@@ -25,6 +25,7 @@ typedef struct _opaque_pthread_rwlockattr_t {
     char __opaque[16];
 } pthread_rwlockattr_t;
 #define PTHREAD_RWLOCK_INITIALIZER {0x2DA8B3B4, {0}}
+int pthread_atfork(void (*)(void), void (*)(void), void (*)(void));
 int pthread_rwlock_destroy(pthread_rwlock_t *);
 int pthread_rwlock_init(pthread_rwlock_t *, const pthread_rwlockattr_t *);
 int pthread_rwlock_rdlock(pthread_rwlock_t *);
