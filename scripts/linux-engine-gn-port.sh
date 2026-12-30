@@ -154,13 +154,16 @@ for i in $(seq 1 35); do
       # is deliberately excluded. Keep samples of real upstream target objects.
       mkdir -p "$out/dart-aot-native-objects"
       find out/ios_release/obj/flutter/third_party/dart/runtime -type f -name '*.o' -print 2>/dev/null | sort > "$out/dart-aot-object-paths.txt" || true
-      echo "DART_AOT_TARGET_OBJECTS $(wc -l < "$out/dart-aot-object-paths.txt")"
+      object_count="$(wc -l < "$out/dart-aot-object-paths.txt")"
+      echo "DART_AOT_TARGET_OBJECTS $object_count"
+      : > "$out/dart-aot-verified-device-objects.txt"
       verified=0
       while IFS= read -r object; do
         if file -b "$object" | grep -Eq '^LLVM (IR )?bitcode'; then
           name="$(basename "$object")"
           if "$clang_dir/bin/clang" -target arm64-apple-ios15.0 -Werror=override-module -S -emit-llvm -x ir "$object" -o "$out/dart-aot-native-objects/$name.ll" && grep -F 'target triple = "arm64-apple-ios15.0.0"' "$out/dart-aot-native-objects/$name.ll"; then
-            cp "$object" "$out/dart-aot-native-objects/$verified-$name"
+            if [ "$verified" -lt 10 ]; then cp "$object" "$out/dart-aot-native-objects/$verified-$name"; fi
+            echo "LTO_IOS_ARM64 $object" >> "$out/dart-aot-verified-device-objects.txt"
             verified=$((verified+1))
           fi
           rm -f "$out/dart-aot-native-objects/$name.ll"
@@ -184,15 +187,27 @@ sys.exit(0 if platforms == {2} else 1)
 PY
         then
           name="$(basename "$object")"
-          cp "$object" "$out/dart-aot-native-objects/$verified-$name"
+          if [ "$verified" -lt 10 ]; then cp "$object" "$out/dart-aot-native-objects/$verified-$name"; fi
+          echo "MACH_O_IOS_ARM64 $object" >> "$out/dart-aot-verified-device-objects.txt"
           echo "VERIFIED_ARM64_IOS_MACH_O $object"
           verified=$((verified+1))
         fi
-        if [ "$verified" -ge 10 ]; then break; fi
       done < "$out/dart-aot-object-paths.txt"
-      echo "DART_AOT_VERIFIED_IOS_OBJECT_SAMPLE $verified"
+      echo "DART_AOT_VERIFIED_IOS_OBJECTS $verified / $object_count"
       test "$(cat "$out/dart-aot-ninja.exit")" = 0
       test "$verified" -gt 0
+      test "$verified" = "$object_count"
+      archive=out/ios_release/obj/flutter/third_party/dart/runtime/libdart_aotruntime.a
+      test -s "$archive"
+      "$clang_dir/bin/llvm-ar" t "$archive" > "$out/dart-aot-archive-members.txt"
+      echo "DART_AOT_ARCHIVE_MEMBERS $(wc -l < "$out/dart-aot-archive-members.txt")"
+      file "$archive" | tee "$out/dart-aot-archive-format.txt"
+      sha256sum "$archive" | tee "$out/dart-aot-archive-sha.txt"
+      # A thin archive alone is not portable; preserve the independent member
+      # list and hash, not a broken archive artifact. Normal archives are saved.
+      if ! file -b "$archive" | grep -iq 'thin archive'; then
+        cp "$archive" "$out/libdart_aotruntime.a"
+      fi
       echo DART_AOT_UPSTREAM_TARGET_BUILD_VERIFIED_NO_RUNTIME_TEST > "$out/status.txt"
       exit 0
     fi
