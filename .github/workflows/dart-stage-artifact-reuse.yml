@@ -22,9 +22,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 -u scripts/assemble-dart-stage-artifacts.py lab-output/reusable-dart-stage-inputs
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b3886f43607fa02
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: reusable-dart-ios-source-inputs
           path: lab-output/reusable-dart-stage-inputs
           if-no-files-found: error
           retention-days: 30
+          compression-level: 0
