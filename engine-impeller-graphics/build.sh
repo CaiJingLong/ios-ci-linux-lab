@@ -129,7 +129,7 @@ candidate=lambda r:any(r["target"].startswith("obj/flutter/impeller/"+k+"/") for
 missing={r["target"]:r for r in csv.DictReader(p.open()) if candidate(r)}
 coverage={r["target"]:r for r in csv.DictReader(q.open()) if r["target"] in missing}
 actual=set((out/"all-graphics-device-targets.txt").read_text().splitlines())
-counts=collections.Counter(t.split("/")[3] for t in missing)
+counts=collections.Counter("skia_conversions" if "skia_conversions" in pathlib.Path(t).name else t.split("/")[3] for t in missing)
 assert len(missing)==len(coverage)==23 and counts==groups and set(missing)==set(coverage) and set(missing)<=actual,(counts,len(coverage),set(missing)-actual)
 assert all(r["status"]=="missing-retained-target-evidence" and int(r["native_occurrences"])==int(r["bitcode_occurrences"])==0 for r in coverage.values())
 # These five prefix groups exclude the separately validated Typographer,
