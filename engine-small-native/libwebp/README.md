@@ -1,0 +1,1 @@
+Independent exact original Flutter GN libwebp device source group. Full historical plan and artifact coverage establish actual missing device object paths. Verify driver commands and ABI; strict diagnostic link does not establish final system runtime or framework.
