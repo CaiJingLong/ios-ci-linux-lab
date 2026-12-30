@@ -155,8 +155,12 @@ for i in $(seq 1 35); do
         git -C "$path" -c protocol.version=2 fetch --depth 1 "$upstream" "$dep"
         git -C "$path" checkout --detach FETCH_HEAD
       fi
-      test "$(git -C "$path" rev-parse HEAD)" = "$dep"
-      printf '%s %s\n' "$dir" "$dep" >> "$out/source-revision.txt"
+      type="$(git -C "$path" cat-file -t "$dep")"
+      case "$type" in commit|tag) ;; *) exit 2;; esac
+      peeled="$(git -C "$path" rev-parse "$dep^{commit}")"
+      test "$(git -C "$path" rev-parse HEAD)" = "$peeled"
+      if [ "$type" = tag ]; then git -C "$path" cat-file -p "$dep" > "$out/$dir-pinned-tag.txt"; fi
+      printf '%s %s %s %s\n' "$dir" "$dep" "$type" "$peeled" | tee -a "$out/source-revision.txt"
     done
     path="$src/flutter/third_party/harfbuzz"
     for file in LICENSE.md LICENSE LICENSE.txt COPYING; do
