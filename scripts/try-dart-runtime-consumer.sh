@@ -41,9 +41,13 @@ for i in $(seq 1 20); do
 done
 ninja -C out/ios_release -t commands lab_dart_aot_consumer > "$out/ninja-commands.txt"
 python3 "$root/scripts/gn-port-fetch-deps.py" "$src" "$out/ninja-commands.txt" "$work/source/DEPS" --scan-include-dirs | tee "$out/consumer-header-only-deps.txt"
+python3 "$root/scripts/verify-dart-consumer-link-target.py" "$src/out/ios_release" "$clang/clang++" "$out/ninja-commands.txt" "$out/link-driver.txt"
 rc=0
-timeout 20m ninja -k 1 -C out/ios_release lab_dart_aot_consumer > "$out/actual-link.log" 2>&1 || rc=$?
-cat "$out/actual-link.log"
+export NINJA_STATUS='[%f/%t %es] '
+timeout --kill-after=15s 20m ninja -d keeprsp -k 1 -C out/ios_release lab_dart_aot_consumer 2>&1 | tee "$out/actual-link.log" || rc=$?
+if [ -f out/ios_release/lab_dart_aot_consumer.rsp ]; then
+  cp out/ios_release/lab_dart_aot_consumer.rsp "$out/"
+fi
 echo "DART_CONSUMER_LINK_EXIT=$rc"
 find out/ios_release/obj -type f -name '*lab_dart_aot_consumer*.o' -exec cp '{}' "$out/" ';'
 if [ "$rc" != 0 ]; then

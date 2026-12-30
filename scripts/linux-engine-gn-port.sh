@@ -18,16 +18,19 @@ case "$(uname -m)" in
   aarch64) host=arm64; cipd=linux-arm64; gn_sha=778da809d9fdf636ffe3d2572cfa3590782a12a175f3374e303aec77cb339a32 ;;
   *) exit 2 ;;
 esac
-sudo apt-get update -qq
-sudo apt-get install -y --no-install-recommends clang-20 llvm-20 lld-20 ninja-build
+echo "PHASE prepare-host-tools"
+timeout --kill-after=15s 5m sudo apt-get update -qq
+timeout --kill-after=15s 5m sudo apt-get install -y --no-install-recommends clang-20 llvm-20 lld-20 ninja-build
 export PATH="/usr/lib/llvm-20/bin:$PATH"
+export NINJA_STATUS='[%f/%t %es] '
 checkout="$work/source"
 git init -q "$checkout"
 git -C "$checkout" remote add origin https://github.com/flutter/flutter.git
-git -C "$checkout" -c protocol.version=2 fetch --depth 1 --filter=blob:none origin "$rev"
+echo "PHASE fetch-engine"
+timeout --kill-after=15s 5m git -C "$checkout" -c protocol.version=2 fetch --depth 1 --filter=blob:none origin "$rev"
 git -C "$checkout" sparse-checkout init --cone
-git -C "$checkout" sparse-checkout set engine/src engine/scripts bin/internal
-git -C "$checkout" checkout --detach FETCH_HEAD
+timeout --kill-after=15s 5m git -C "$checkout" sparse-checkout set engine/src engine/scripts bin/internal
+timeout --kill-after=15s 5m git -C "$checkout" checkout --detach FETCH_HEAD
 test "$(git -C "$checkout" rev-parse HEAD)" = "$rev"
 hash="$("$checkout"/bin/internal/content_aware_hash.sh)"
 echo "engine=$rev content_hash=$hash dart=$dart skia=$skia" | tee "$out/versions.txt"
@@ -59,8 +62,8 @@ args="target_os=\"ios\" target_cpu=\"arm64\" dart_target_arch=\"arm64\" is_debug
 cd "$src"
 probe() {
   local name="$1"; shift; local rc=0
-  "$@" > "$out/$name.log" 2>&1 || rc=$?
-  cat "$out/$name.log"
+  echo "PROBE_START $name at $(date -u +%FT%TZ)"
+  "$@" 2>&1 | tee "$out/$name.log" || rc=$?
   printf '%s\n' "$rc" > "$out/$name.exit"
   echo "PROBE $name exit=$rc"
 }
@@ -81,7 +84,8 @@ assert ast.literal_eval(a['gclient_gn_args'])==['checkout_llvm','build_devtools_
 assert v['checkout_llvm'] is False and v['build_devtools_from_sources'] is False
 PY
 # Install the exact upstream Linux host sysroot (not an Apple target SDK).
-python3 "$src/build/linux/sysroot_scripts/install-sysroot.py" --arch="$host"
+echo "PHASE install-upstream-linux-sysroot"
+timeout --kill-after=15s 5m python3 "$src/build/linux/sysroot_scripts/install-sysroot.py" --arch="$host"
 for i in $(seq 1 35); do
   df -h "$work"
   probe "gn-$i" "$work/gn" gen out/ios_release --script-executable="$(command -v python3)" --check --args="$args"
@@ -95,7 +99,8 @@ for i in $(seq 1 35); do
     while IFS= read -r -d '' gitdir; do
       d="${gitdir%/.git}"
       if git -C "$d" config --bool core.sparseCheckout | grep -qx true; then
-        git -C "$d" sparse-checkout disable
+        echo "PHASE materialize-source-tree $d"
+        timeout --kill-after=15s 3m git -C "$d" sparse-checkout disable
       fi
     done < <(find "$src" -type d -name .git -prune -print0)
     df -h "$work"
@@ -104,6 +109,7 @@ for i in $(seq 1 35); do
     clang_rev=07d67299a15ce03b053736e2d31a668ee0576987
     clang_dir="$src/flutter/buildtools/linux-$host/clang"
     mkdir -p "$clang_dir"
+    echo "PHASE download-pinned-clang"
     curl -fLsS --retry 2 --max-time 600 "https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/$cipd/+/git_revision:$clang_rev" -o "$work/clang.zip"
     sha256sum "$work/clang.zip" | tee "$out/clang-archive-sha.txt"
     unzip -q "$work/clang.zip" -d "$clang_dir"

@@ -473,3 +473,18 @@ diff --git a/flutter/shell/platform/embedder/BUILD.gn b/flutter/shell/platform/e
        files += [
          {
            source = "$root_out_dir/flutter_engine.dll"
+diff --git a/build/config/compiler/BUILD.gn b/build/config/compiler/BUILD.gn
+--- a/build/config/compiler/BUILD.gn
++++ b/build/config/compiler/BUILD.gn
+@@ -198,7 +198,10 @@
+       }
+     }
+ 
+-    if (is_ios) {
++    # The Linux iPhoneOS toolchain already supplies one explicit device
++    # target. A later generic Darwin target makes ld64 select macOS.
++    # Native Apple builds keep their existing flags.
++    if (is_ios && host_os != "linux") {
+       if (current_cpu == "arm64") {
+         common_mac_flags += [ "--target=arm64-apple-darwin" ]
+       } else if (current_cpu == "x64") {
