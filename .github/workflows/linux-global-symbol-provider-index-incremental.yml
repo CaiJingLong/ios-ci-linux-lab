@@ -1,0 +1,48 @@
+name: Incremental retained target and provider index
+on:
+  push:
+    branches: [engine-parallel-global-index-incremental]
+    paths: ['.github/workflows/linux-global-symbol-provider-index-incremental.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  batch-index:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Prepare pinned LLVM readers (no code generation)
+        run: |
+          mkdir -p "$RUNNER_TEMP/global-index-llvm"
+          curl -fLsS --retry 2 --max-time 600 "https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-amd64/+/git_revision:07d67299a15ce03b053736e2d31a668ee0576987" -o "$RUNNER_TEMP/global-index-clang.zip"
+          echo "6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3  $RUNNER_TEMP/global-index-clang.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/global-index-clang.zip" -d "$RUNNER_TEMP/global-index-llvm"
+          "$RUNNER_TEMP/global-index-llvm/bin/llvm-nm" --version
+          "$RUNNER_TEMP/global-index-llvm/bin/clang" --version
+      - name: Stream exact artifacts and batch actual symbol table index
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p lab-output/global-symbol-index
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18239566647/zip" > "$RUNNER_TEMP/old-index.zip"
+          echo "02ec76e6e4f1758d47000a047a38cfe411bac0af6cb497c7d11ad951d16f7429  $RUNNER_TEMP/old-index.zip" | sha256sum -c
+          unzip -p "$RUNNER_TEMP/old-index.zip" symbol-provider-index.sqlite > lab-output/global-symbol-index/symbol-provider-index.sqlite
+          unzip -p "$RUNNER_TEMP/old-index.zip" summary.json > lab-output/global-symbol-index/prior-summary.json
+          python3 -u engine-global-symbol-index/increment-index.py engine-global-symbol-index/increment-input-manifest.json "$RUNNER_TEMP/global-index-llvm/bin" lab-output/global-symbol-index "$RUNNER_TEMP/global-index-tmp"
+      - name: Demonstrate batch query on actual known symbol names
+        if: always()
+        run: |
+          if test -s lab-output/global-symbol-index/symbol-provider-index.sqlite; then
+            cp engine-global-symbol-index/query-symbol-providers.py engine-global-symbol-index/README.md engine-global-symbol-index/increment-input-manifest.json lab-output/global-symbol-index/
+            cp engine-global-symbol-index/example-symbols.txt lab-output/global-symbol-index/
+            python3 engine-global-symbol-index/query-symbol-providers.py lab-output/global-symbol-index/symbol-provider-index.sqlite engine-global-symbol-index/example-symbols.txt > lab-output/global-symbol-index/example-provider-query.json
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: global-symbol-provider-index-incremental
+          path: lab-output/global-symbol-index
+          retention-days: 90
