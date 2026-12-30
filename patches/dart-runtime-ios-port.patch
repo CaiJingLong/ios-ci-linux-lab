@@ -76,3 +76,31 @@
  
  inline char* Utils::StrError(int err, char* buffer, size_t bufsize) {
    if (strerror_r(err, buffer, bufsize) != 0) {
+--- a/runtime/vm/os_thread_macos.cc
++++ b/runtime/vm/os_thread_macos.cc
+@@ -10,12 +10,11 @@
+ #include <mach/mach_host.h>    // NOLINT
+ #include <mach/mach_init.h>    // NOLINT
+ #include <mach/mach_port.h>    // NOLINT
+-#include <mach/mach_traps.h>   // NOLINT
+ #include <mach/task_info.h>    // NOLINT
+ #include <mach/thread_act.h>   // NOLINT
+ #include <mach/thread_info.h>  // NOLINT
+ #include <signal.h>            // NOLINT
+-#include <sys/errno.h>         // NOLINT
++#include <errno.h>             // NOLINT
+ #include <sys/sysctl.h>        // NOLINT
+ #include <sys/types.h>         // NOLINT
+ 
+--- a/runtime/vm/virtual_memory_posix.cc
++++ b/runtime/vm/virtual_memory_posix.cc
+@@ -12,7 +12,9 @@
+ #include <fcntl.h>
+ #include <sys/mman.h>
+ #include <sys/stat.h>
++#if !defined(DART_HOST_OS_MACOS)
+ #include <sys/syscall.h>
++#endif
+ #include <unistd.h>
+ 
+ #if defined(DART_HOST_OS_ANDROID) || defined(DART_HOST_OS_LINUX)
