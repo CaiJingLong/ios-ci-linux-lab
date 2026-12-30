@@ -357,7 +357,8 @@ with tempfile.TemporaryDirectory() as td:
     xnu=evidence/"xnu-fcntl.h"
     compat=evidence/"isim-fcntl.h"
     fs=flutter_source.read_text();xs=xnu.read_text();cs=compat.read_text()
-    assert "openat" in fs and "openat" in xs and "openat" in cs
+    assert "openat" in fs and "openat" in xs
+    (out/"header-source-notes.json").write_text(json.dumps({"flutter_source_sha256":hashp(flutter_source),"xnu_public_sha256":hashp(xnu),"isim_unmodified_header_sha256":hashp(compat),"isim_has_openat":bool(re.search(r"\bopenat\b",cs)),"boundary":"Original isim release header; actual producing-stage header policy and any declarations added in that stage must be checked separately."},indent=2)+"\n")
     def context(text,name):
         lines=text.splitlines()
         return [{"line":i+1,"context":lines[max(0,i-3):i+4]} for i,l in enumerate(lines) if re.search(r"\b"+re.escape(name)+r"\b",l)]
