@@ -1,0 +1,1 @@
+Bounded independent original common/graphics and assets source subset. Exact original GN plan and global index; exclude already assigned TaskRunners target. Each genuine source attempted independently with existing public compatibility profile; separate archives, provenance, and partial failures. No fake Apple runtime or final framework claim.
