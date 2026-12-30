@@ -179,7 +179,7 @@ for i in $(seq 1 35); do
       for label in base:throw_delegate base:strerror debugging:leak_check container:hashtablez_sampler hash:hash status:status strings:strings strings:cord strings:cord_internal strings:cordz_info; do
         probe "abseil-gn-${label//:/-}-sources" "$work/gn" desc out/ios_release "//third_party/abseil-cpp/absl/$label" sources --script-executable="$(command -v python3)"
       done
-      ninja -C out/ios_release -t targets all | awk -F ': ' '$1 ~ /^obj\/third_party\/abseil-cpp\/absl\/.+\.(escaping|charconv|leak_check|strerror|cord_internal|cordz_info|hash|ascii|status_payload_printer|match|hashtablez_sampler|throw_delegate|cord)\.o$/ {print $1}' | sort -u > "$out/metal-device-targets.txt"
+      ninja -C out/ios_release -t targets all | awk -F ': ' '$1 ~ /^obj\/third_party\/abseil-cpp\/absl\/.+\.(escaping|charconv|leak_check|strerror|cord_internal|cordz_info|hash|ascii|status_payload_printer|match|hashtablez_sampler|throw_delegate|cord)\.o$/ && $1 !~ /\/internal\.escaping\.o$/ {print $1}' | sort -u > "$out/metal-device-targets.txt"
       cat "$out/metal-device-targets.txt"
       test "$(wc -l < "$out/metal-device-targets.txt")" -eq 13
       mapfile -t metal_targets < "$out/metal-device-targets.txt"
