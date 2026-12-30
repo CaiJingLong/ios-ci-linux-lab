@@ -7,6 +7,10 @@ build,clang,out=build.resolve(),clang.absolute(),out.resolve()
 success=sys.argv[4]=="0"
 objects=sorted((build/"obj/flutter/third_party/boringssl").rglob("*.o"))
 assert objects, "No device BoringSSL objects produced"
+expected = set((out/"boringssl-device-targets.txt").read_text().splitlines())
+assert expected
+if success:
+    assert {str(p.relative_to(build)) for p in objects} == expected, "Compiled object set differs from actual generated target list"
 print(f"BORINGSSL_TARGET_OBJECTS {len(objects)}",flush=True)
 
 def sha(p):
@@ -54,7 +58,7 @@ if success:
     with tarfile.open(archive,"w:gz",compresslevel=1) as tar:
         for p in objects:
             tar.add(p,arcname=str(p.relative_to(build)),recursive=False)
-        for name in (manifest.name,"boringssl-source-revision.txt","versions.txt","boringssl-gn-description.txt","boringssl-dependencies.txt","boringssl-ninja-target.txt","ninja-commands.txt"):
+        for name in (manifest.name,"boringssl-source-revision.txt","versions.txt","boringssl-gn-description.txt","boringssl-dependencies.txt","boringssl-ninja-target.txt","boringssl-device-targets.txt","ninja-commands.txt"):
             p=out/name
             if p.is_file():
                 tar.add(p,arcname=p.name)

@@ -164,8 +164,14 @@ for i in $(seq 1 35); do
       bssl_label=//flutter/third_party/boringssl:boringssl
       "$work/gn" desc out/ios_release "$bssl_label" --script-executable="$(command -v python3)" > "$out/boringssl-gn-description.txt"
       "$work/gn" desc out/ios_release "$bssl_label" deps --all --script-executable="$(command -v python3)" > "$out/boringssl-dependencies.txt"
-      build_target=boringssl
-      ninja -C out/ios_release -t query "$build_target" | tee "$out/boringssl-ninja-target.txt"
+      # This GN source_set has no top-level Ninja alias. Select the exact
+      # generated device object outputs, including its assembler source set.
+      ninja -C out/ios_release -t targets all | awk -F ': ' '$1 ~ /^obj\\/flutter\\/third_party\\/boringssl\\/[^:]+\\.o$/ {print $1}' | sort -u > "$out/boringssl-device-targets.txt"
+      mapfile -t bssl_targets < "$out/boringssl-device-targets.txt"
+      echo "BORINGSSL_UPSTREAM_NATIVE_TARGETS ${#bssl_targets[@]}"
+      test "${#bssl_targets[@]}" -gt 0
+      ninja -C out/ios_release -t query "${bssl_targets[0]}" | tee "$out/boringssl-ninja-target.txt"
+      build_target=boringssl-device-objects
     elif [ "$focus" = metal-objects ]; then
       probe metal-gn-sources "$work/gn" desc out/ios_release //flutter/impeller/renderer/backend/metal:metal sources --script-executable="$(command -v python3)"
       test "$(cat "$out/metal-gn-sources.exit")" = 0
@@ -176,6 +182,8 @@ for i in $(seq 1 35); do
     fi
     if [ "$focus" = metal-objects ]; then
       build_targets=("${metal_targets[@]}")
+    elif [ "$focus" = boringssl ]; then
+      build_targets=("${bssl_targets[@]}")
     else
       build_targets=("$build_target")
     fi
@@ -272,7 +280,7 @@ PY
       exit 0
     fi
     if [ "$focus" = boringssl ]; then
-      probe boringssl-ninja timeout --kill-after=15s 20m ninja -k 20 -C out/ios_release "$build_target"
+      probe boringssl-ninja timeout --kill-after=15s 20m ninja -k 20 -C out/ios_release "${build_targets[@]}"
       probe boringssl-object-check python3 "$root/scripts/package-boringssl-source-stage.py" "$src/out/ios_release" "$clang_dir/bin/clang" "$out" "$(cat "$out/boringssl-ninja.exit")"
       test "$(cat "$out/boringssl-ninja.exit")" = 0
       test "$(cat "$out/boringssl-object-check.exit")" = 0
