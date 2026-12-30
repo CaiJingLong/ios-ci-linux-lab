@@ -1,0 +1,34 @@
+name: Experimental open-source Metal library generation on Linux
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/linux-flutter-engine-metallib.yml', 'scripts/linux-engine-scion-metallib.sh']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scion-metallib:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Generate actual Flutter engine MSL from exact upstream sources
+        run: bash scripts/linux-engine-source-probe.sh shaders
+      - name: Install native LLVM bitcode reader
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libllvm20
+      - name: Scion MTLB generation and structural validation (not Apple runtime)
+        run: bash scripts/linux-engine-scion-metallib.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: scion-metal-candidates-${{ matrix.runner }}
+          path: lab-output/engine-scion-metal
+          retention-days: 14
