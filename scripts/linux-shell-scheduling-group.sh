@@ -124,7 +124,7 @@ for i in $(seq 1 35); do
     git -C "$checkout" diff --exit-code -- engine/src/flutter/runtime
     test "$(git -C "$src/flutter/third_party/dart" rev-parse HEAD)" = "$dart"
     git -C "$src/flutter/third_party/dart" rev-parse HEAD > "$out/dart-source-revision.txt"
-    git -C "$checkout" diff --exit-code -- engine/src/flutter/lib/ui engine/src/flutter/common
+    git -C "$checkout" diff --exit-code -- engine/src/flutter/shell/common
     ninja -C out/ios_release -t targets all | awk -F ': ' '$1 ~ /^obj\/flutter\/shell\/common\/.*\.o$/ {print $1}' | sort -u > "$out/all-shell-common-device-targets.txt"
     python3 - "$out" "$RUNNER_TEMP/flutter-runtime-inventory/coverage-targets.csv" "$RUNNER_TEMP/shell-increment-index/symbol-provider-index.sqlite" <<'PY'
 import csv,json,pathlib,sqlite3,sys
