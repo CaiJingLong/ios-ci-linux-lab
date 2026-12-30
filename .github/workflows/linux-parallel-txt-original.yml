@@ -39,7 +39,14 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18239566647/zip" > "$RUNNER_TEMP/global-index.zip"
           echo '02ec76e6e4f1758d47000a047a38cfe411bac0af6cb497c7d11ad951d16f7429  '"$RUNNER_TEMP/global-index.zip" | sha256sum -c
           unzip -q "$RUNNER_TEMP/global-index.zip" -d "$RUNNER_TEMP/global-index"
-      - name: Compile only fifteen original unretained txt device source units
+      - name: Verify exact eleven previous original/native payloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18242106118/zip" > "$RUNNER_TEMP/previous-txt.zip"
+          echo '246daeea2c5f00f735b30df922d66f6755cfc3e96c229e5bd8c9e1592ce0caaf  '"$RUNNER_TEMP/previous-txt.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/previous-txt.zip" -d "$RUNNER_TEMP/previous-txt"
+      - name: Reuse eleven existing native payloads and compile just four missing targets
         run: bash engine-parallel-txt/build.sh
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

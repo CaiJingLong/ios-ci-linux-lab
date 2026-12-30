@@ -130,9 +130,80 @@ for t in targets:
         err=traceback.format_exc();preflight[t]=err
         (out/(pathlib.Path(t).name+".preflight-error.txt")).write_text(err)
         print("TXT_MISSING_PREFLIGHT_BLOCKED",t,err[:2000],flush=True)
+# Exact same-source/command proof and preprocessor token equality of the
+# eleven already-successful original native objects. Do not recompile them.
+prior=pathlib.Path(os.environ["RUNNER_TEMP"])/"previous-txt"
+prior_rows=json.loads((prior/"native-object-manifest.json").read_text())
+prior_summary=json.loads((prior/"summary.json").read_text())
+prior_archive=prior/"libFlutterMissingTxtPartialNative.a"
+assert len(prior_rows)==15 and prior_summary["native_targets_verified"]==11
+assert digest(prior_archive)==prior_summary["partial_archive_sha256"]=="fe06dd7da32ac344e89bad8e7226fbd0329559232a73e12e16106fcc8216c91e"
+assert (prior/"source-revision.txt").read_text()==(out/"source-revision.txt").read_text()
+reused={r["target"]:r for r in prior_rows if "native_sha256" in r}
+failed={r["target"] for r in prior_rows if "native_sha256" not in r}
+assert len(reused)==11 and len(failed)==4 and set(reused)|failed==set(targets)
+assert len(commands)==15
+def preprocessed(t,stage):
+    args,source=commands[t];name=pathlib.Path(t).name
+    assert digest(source)==reused[t]["source_sha256"]
+    priorproof=json.loads((prior/"driver-proofs"/(name+".json")).read_text())
+    currentproof=json.loads((out/"driver-proofs"/(name+".json")).read_text())
+    assert priorproof["cc1_equal"] and canonical(priorproof["current_cc1"])==canonical(currentproof["current_cc1"]),(t,"driver profile")
+    pre=out/(name+"."+stage+".temporary.ii")
+    cmd=[];i=0
+    while i<len(args):
+        a=args[i];i+=1
+        if a in ("-MF","-MT","-MQ"):
+            i+=1;continue
+        if a in ("-MD","-MMD","-MP","-MG"):continue
+        if a=="-o":
+            cmd+=["-o",str(pre)];i+=1;continue
+        if a=="-c":cmd+=["-E","-P"];continue
+        cmd.append(a)
+    result=subprocess.run(cmd,cwd=build,capture_output=True,text=True,timeout=180)
+    assert result.returncode==0,(t,stage,result.stderr)
+    h=digest(pre);pre.unlink();return h
+before={t:preprocessed(t,"before-public-header-additions") for t in sorted(reused)}
+# Exact actual public Flutter DEPS googletest header input, no gtest compile.
+gtest=src.parent/"third_party/googletest"
+pin="e9907112b47255d50b4d343e7e2160bce8dc85d1"
+assert not (gtest/"googletest/include/gtest/gtest_prod.h").is_file()
+if not (gtest/".git").is_dir():
+    gtest.mkdir(parents=True,exist_ok=True)
+    subprocess.run(["git","-C",str(gtest),"init","-q"],check=True)
+    subprocess.run(["git","-C",str(gtest),"-c","protocol.version=2","fetch","--depth","1","https://chromium.googlesource.com/external/github.com/google/googletest",pin],check=True)
+    subprocess.run(["git","-C",str(gtest),"checkout","--detach","FETCH_HEAD"],check=True)
+assert subprocess.check_output(["git","-C",str(gtest),"rev-parse","HEAD"],text=True).strip()==pin
+gt_header=gtest/"googletest/include/gtest/gtest_prod.h";assert gt_header.is_file()
+(out/"gtest-header-provenance.json").write_text(json.dumps({"pin":pin,"path":str(gt_header.relative_to(gtest)),"sha256":digest(gt_header)},indent=2)+"\n")
+# Publicly documented real symbol, no value or implementation.
+# Apple official Objective-C declaration page:
+# https://developer.apple.com/documentation/coretext/kctfontvariationattribute?language=objc
+ct=sdk/"System/Library/Frameworks/CoreText.framework/Headers/CTFontDescriptor.h"
+old=ct.read_text();anchor="CT_EXPORT const CFStringRef kCTFontTraitsAttribute;"
+assert old.count(anchor)==1 and "kCTFontVariationAttribute" not in old
+new=old.replace(anchor,anchor+"\nCT_EXPORT CFStringRef const kCTFontVariationAttribute;")
+ct.write_text(new)
+(out/"CTFontDescriptor-before.h").write_text(old)
+(out/"CTFontDescriptor-after.h").write_text(new)
+(out/"public-CoreText-declaration-provenance.json").write_text(json.dumps({"official_documentation":"https://developer.apple.com/documentation/coretext/kctfontvariationattribute?language=objc","documented_declaration":"extern CFStringRef const kCTFontVariationAttribute;","compatibility_declaration":"CT_EXPORT CFStringRef const kCTFontVariationAttribute;","implementation_supplied":False,"old_sha256":hashlib.sha256(old.encode()).hexdigest(),"new_sha256":digest(ct)},indent=2)+"\n")
+after={t:preprocessed(t,"after-public-header-additions") for t in sorted(reused)}
+(out/"reuse-preprocessor-token-proof.json").write_text(json.dumps({t:{"before_sha256":before[t],"after_sha256":after[t],"equal":before[t]==after[t]} for t in before},indent=2)+"\n")
+assert before==after,"prior11 token changes: no mixed-profile reuse claimed"
+print("TXT_PREVIOUS11_PREPROCESSED_TOKENS_IDENTICAL",len(before),flush=True)
 def compile_inner(t):
     if t not in commands:return {"target":t,"phase":"driver-preflight","source_compiled":False,"error":preflight[t]}
     args,source=commands[t]
+    if t in reused:
+        r=reused[t];name=pathlib.Path(t).name
+        assert digest(source)==r["source_sha256"] and effective_target_normalized(r["command"])==effective_target_normalized(args)
+        for sub,key in (("original","original_sha256"),("native","native_sha256")):
+            inp=prior/sub/name;dest=out/sub/name;dest.parent.mkdir(exist_ok=True)
+            assert digest(inp)==r[key];shutil.copyfile(inp,dest)
+        assert hashlib.sha256(subprocess.check_output([str(ar),"p",str(prior_archive),name])).hexdigest()==r["native_sha256"]
+        verify(out/"native"/name)
+        print("TXT_EXACT_REUSED",t,r["native_sha256"],flush=True)
+        return {**r,"reused_prior_native":True,"preprocessed_tokens_equal":True,"current_command":args}
     dest=build/t;dest.parent.mkdir(parents=True,exist_ok=True)
     result=subprocess.run(args,cwd=build,capture_output=True,text=True,timeout=180)
     name=dest.name
@@ -151,6 +222,13 @@ def compile_inner(t):
     else:shutil.copyfile(dest,native)
     verify(native)
     r.update(original_sha256=digest(orig),native_sha256=digest(native))
+    if t.endswith("platform_mac.o"):
+        refs=subprocess.check_output([str(nm),"--undefined-only","--format=posix",str(native)],text=True)
+        defs=subprocess.check_output([str(nm),"--defined-only","--format=posix",str(native)],text=True)
+        symbol="_kCTFontVariationAttribute"
+        assert any(l.split() and l.split()[0]==symbol for l in refs.splitlines())
+        assert not any(l.split() and l.split()[0]==symbol for l in defs.splitlines())
+        r["documented_CoreText_import_undefined"]=symbol
     print("SMALL_GROUP_NATIVE",group,t,r["native_sha256"],flush=True)
     return r
 def compile(t):
@@ -167,7 +245,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         (out/"native-object-manifest.json").write_text(json.dumps(records,indent=2)+"\n")
 assert len(records)==len(targets)
 success=[r for r in records if "native_sha256" in r]
-summary={"group":"fifteen-original-missing-txt-device-targets","expected":15,"driver_preflight_passed":len(commands),"source_compiled":len(commands),"native_targets_verified":len(success),"successful_targets":[r["target"] for r in success],"blocked":[{k:r.get(k) for k in ("target","source","exit","phase","error")} for r in records if "native_sha256" not in r]}
+summary={"group":"fifteen-original-missing-txt-device-targets","expected":15,"driver_preflight_passed":len(commands),"source_compiled":len(failed),"reused_native_count":len(reused),"prior11_preprocessed_tokens_equal":True,"native_targets_verified":len(success),"successful_targets":[r["target"] for r in success],"blocked":[{k:r.get(k) for k in ("target","source","exit","phase","error")} for r in records if "native_sha256" not in r]}
 if success:
     members=[out/"native"/pathlib.Path(r["target"]).name for r in success]
     archive=out/"libFlutterMissingTxtPartialNative.a"
