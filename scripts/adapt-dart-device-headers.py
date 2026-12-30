@@ -109,4 +109,62 @@ typedef struct __darwin_ucontext {
 } ucontext_t;
 """)
 
+# Additional interfaces exposed by the next actual Dart AOT compile.
+# XNU f6217f891ac0bb64f3d375211650a4c1ff8ca1ea:
+# mach/arm/thread_status.h, mach/thread_status.h, mach/thread_act.defs.
+# Alias the exact already-declared ARM64 transparent context state instead of
+# making a second layout. Kernel calls remain external; nothing is simulated.
+new_header("mach/thread_status.h", """#pragma once
+#include <mach/mach_types.h>
+#include <sys/ucontext.h>
+typedef natural_t *thread_state_t;
+typedef int thread_state_flavor_t;
+typedef struct __darwin_arm_thread_state64 arm_thread_state64_t;
+#define ARM_THREAD_STATE64 6
+#define ARM_THREAD_STATE64_COUNT ((mach_msg_type_number_t)(sizeof(arm_thread_state64_t)/sizeof(uint32_t)))
+""")
+change("mach/thread_act.h", lambda old: old.replace("#include <mach/thread_info.h>", "#include <mach/thread_info.h>\n#include <mach/thread_status.h>", 1))
+add_decl("mach/thread_act.h", """kern_return_t thread_get_state(thread_read_t, thread_state_flavor_t, thread_state_t, mach_msg_type_number_t *);
+kern_return_t thread_suspend(thread_read_t);
+kern_return_t thread_resume(thread_read_t);""")
+
+# The platform source also uses standard pthread scheduling constants/functions,
+# whose declarations are absent from the compatibility SDK. The exact sched_param
+# fields already match libpthread's public 8-byte definition on ARM64.
+# libpthread 42d026df5b07825070f60134b980a1ec2552dfee:
+# include/pthread/pthread.h, sched.h, pthread_impl.h.
+change("pthread.h", lambda old: old.replace("#include <time.h>", "#include <time.h>\n#include <sched.h>", 1))
+change("sched.h", lambda old: old + "\n#define SCHED_OTHER 1\n#define SCHED_FIFO 4\n#define SCHED_RR 2\n")
+add_decl("pthread.h", """int pthread_getschedparam(pthread_t, int *, struct sched_param *);
+int pthread_setschedparam(pthread_t, int, const struct sched_param *);""")
+
+# Apple Libinfo 39b70c515baee5b609e7e91693edbd934b6845a1
+# lookup.subproj/grp.h, and XNU bsd/sys/_types.h + _types/_useconds_t.h.
+new_header("grp.h", """#pragma once
+#include <sys/types.h>
+#include <sys/cdefs.h>
+struct group { char *gr_name, *gr_passwd; gid_t gr_gid; char **gr_mem; };
+__BEGIN_DECLS
+struct group *getgrnam(const char *);
+__END_DECLS
+""")
+change("unistd.h", lambda old: old.replace("int usleep(unsigned int);", "typedef unsigned int useconds_t;\nint usleep(useconds_t);", 1))
+
+# XNU public vm_map.defs, mach_types.h, vm_inherit.h, memory_object_types.h.
+# This is only the declaration of the existing OS API used by unmodified
+# upstream VirtualMemory. No mapping behavior or security policy is changed.
+change("mach/vm_map.h", lambda old: old.replace("#include <mach/vm_prot.h>", "#include <mach/vm_prot.h>\n#include <mach/vm_inherit.h>", 1))
+new_header("mach/vm_inherit.h", """#pragma once
+typedef unsigned int vm_inherit_t;
+#define VM_INHERIT_COPY ((vm_inherit_t)1)
+#define VM_INHERIT_NONE ((vm_inherit_t)2)
+#define VM_INHERIT_DEFAULT VM_INHERIT_COPY
+""")
+change("mach/mach_types.h", lambda old: old + """
+typedef mach_port_t vm_task_entry_t, mem_entry_name_port_t, memory_object_t;
+#define MEMORY_OBJECT_NULL ((memory_object_t)0)
+""")
+add_decl("mach/vm_map.h", """kern_return_t vm_map(vm_task_entry_t, vm_address_t *, vm_size_t, vm_address_t, int, mem_entry_name_port_t, vm_offset_t, boolean_t, vm_prot_t, vm_prot_t, vm_inherit_t);
+kern_return_t vm_remap(vm_map_t, vm_address_t *, vm_size_t, vm_address_t, int, vm_map_t, vm_address_t, boolean_t, vm_prot_t *, vm_prot_t *, vm_inherit_t);""")
+
 output.write_text("".join(diff))
