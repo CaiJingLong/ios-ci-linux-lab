@@ -10,6 +10,13 @@ mkdir -p "$out"
 exec > >(tee "$out/consumer.log") 2>&1
 test -f "$src/out/ios_release/build.ninja"
 grep -qx DART_AOT_UPSTREAM_TARGET_BUILD_VERIFIED_NO_RUNTIME_TEST "$root/lab-output/engine-gn-port/status.txt"
+case "$(uname -m)" in x86_64) host=x64 ;; aarch64) host=arm64 ;; *) exit 2 ;; esac
+sdk="$work/isim-0.36.0-linux-x86_64/sdk"
+clang="$src/flutter/buildtools/linux-$host/clang/bin"
+python3 "$root/scripts/adapt-dart-consumer-locales.py" "$sdk" "$out/public-wide-locale.patch"
+"$clang/clang++" -target arm64-apple-ios15.0 -isysroot "$sdk" -nostdinc++ -Werror -std=c++20 -c "$root/scripts/verify-dart-consumer-locales.cpp" -o "$out/locale-abi.o"
+"$clang/llvm-objdump" --macho --private-headers "$out/locale-abi.o" | tee "$out/locale-abi-macho.txt"
+grep -E 'platform[[:space:]]+ios' "$out/locale-abi-macho.txt"
 d="$src/flutter/third_party/dart/runtime"
 cp "$root/pure-dart-probe/runtime_consumer.cc" "$d/lab_dart_aot_consumer.cc"
 cat >> "$d/BUILD.gn" <<'GN'
@@ -24,7 +31,16 @@ cd "$src"
 "$work/gn" gen out/ios_release --script-executable="$(command -v python3)" --check 2>&1 | tee "$out/gn.log"
 "$work/gn" desc out/ios_release //flutter/third_party/dart/runtime:lab_dart_aot_consumer deps --all --script-executable="$(command -v python3)" | tee "$out/actual-link-dependencies.txt"
 ninja -C out/ios_release -t query lab_dart_aot_consumer | tee "$out/ninja-query.txt"
+# Resolve the genuine extra consumer dependencies (e.g. llvm_libc for libc++).
+for i in $(seq 1 20); do
+  dry_rc=0
+  ninja -C out/ios_release -n lab_dart_aot_consumer > "$out/consumer-ninja-dry-$i.log" 2>&1 || dry_rc=$?
+  tail -5 "$out/consumer-ninja-dry-$i.log"
+  if [ "$dry_rc" = 0 ]; then break; fi
+  if ! python3 "$root/scripts/gn-port-fetch-deps.py" "$src" "$out/consumer-ninja-dry-$i.log" "$work/source/DEPS"; then break; fi
+done
 ninja -C out/ios_release -t commands lab_dart_aot_consumer > "$out/ninja-commands.txt"
+python3 "$root/scripts/gn-port-fetch-deps.py" "$src" "$out/ninja-commands.txt" "$work/source/DEPS" --scan-include-dirs | tee "$out/consumer-header-only-deps.txt"
 rc=0
 timeout 20m ninja -k 1 -C out/ios_release lab_dart_aot_consumer > "$out/actual-link.log" 2>&1 || rc=$?
 cat "$out/actual-link.log"

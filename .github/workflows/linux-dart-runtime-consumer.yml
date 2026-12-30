@@ -2,7 +2,7 @@ name: Dart source runtime native iPhoneOS link consumer
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/linux-dart-runtime-consumer.yml', 'scripts/try-dart-runtime-consumer.sh', 'pure-dart-probe/runtime_consumer.cc', 'patches/dart-runtime-ios-port.patch', 'scripts/adapt-dart-device-headers.py']
+    paths: ['.github/workflows/linux-dart-runtime-consumer.yml', 'scripts/try-dart-runtime-consumer.sh', 'scripts/adapt-dart-consumer-locales.py', 'scripts/verify-dart-consumer-locales.cpp', 'pure-dart-probe/runtime_consumer.cc', 'patches/dart-runtime-ios-port.patch', 'scripts/adapt-dart-device-headers.py']
   workflow_dispatch:
 permissions:
   contents: read
