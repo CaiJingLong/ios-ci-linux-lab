@@ -1,0 +1,37 @@
+name: Dart source runtime native iPhoneOS link consumer
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/linux-dart-runtime-consumer.yml', 'scripts/try-dart-runtime-consumer.sh', 'pure-dart-probe/runtime_consumer.cc', 'patches/dart-runtime-ios-port.patch', 'scripts/adapt-dart-device-headers.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dart-runtime-link:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    env:
+      ENGINE_GN_FOCUS: dart-aot
+      ENGINE_DART_PACKAGE_CLOSURE: '0'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Build actual device Dart AOT runtime and dependencies
+        run: bash scripts/linux-engine-gn-port.sh
+      - name: Attempt genuine GN link consumer on the same build
+        run: bash scripts/try-dart-runtime-consumer.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: dart-runtime-link-${{ matrix.runner }}
+          path: |
+            lab-output/dart-consumer-link
+            lab-output/engine-gn-port/status.txt
+            lab-output/engine-gn-port/dart-aot-ninja.exit
+            lab-output/engine-gn-port/dart-aot-gn-description.txt
+          retention-days: 14
