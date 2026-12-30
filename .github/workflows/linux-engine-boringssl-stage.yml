@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - name: Compile exact generated device BoringSSL object targets and package verified stage
+      - name: Select exact GN device BoringSSL object paths, compile and verify stage
         run: bash scripts/with-build-heartbeat.sh bash scripts/linux-engine-gn-port.sh
         timeout-minutes: 40
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
