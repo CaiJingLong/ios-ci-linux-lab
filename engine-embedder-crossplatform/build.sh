@@ -124,7 +124,17 @@ for i in $(seq 1 35); do
     git -C "$checkout" diff --exit-code -- engine/src/flutter/runtime
     test "$(git -C "$src/flutter/third_party/dart" rev-parse HEAD)" = "$dart"
     git -C "$src/flutter/third_party/dart" rev-parse HEAD > "$out/dart-source-revision.txt"
-    git -C "$checkout" diff --exit-code -- engine/src/flutter/shell/platform/embedder
+    git -C "$checkout" diff --exit-code -- engine/src/flutter/shell/platform/embedder ':(exclude)engine/src/flutter/shell/platform/embedder/BUILD.gn'
+    git -C "$checkout" diff -- engine/src/flutter/shell/platform/embedder/BUILD.gn > "$out/embedder-historical-gn-packaging.patch"
+    python3 - "$out/embedder-historical-gn-packaging.patch" <<'PY'
+import pathlib,sys
+l=pathlib.Path(sys.argv[1]).read_text().splitlines()
+removed=[x[1:] for x in l if x.startswith("-") and not x.startswith("---")]
+added=[x[1:] for x in l if x.startswith("+") and not x.startswith("+++")]
+assert removed==['if (host_os == "linux" || host_os == "win" || is_android) {','    if (host_os == "linux" || is_android) {','    if (host_os == "win") {'],removed
+assert added==['if (is_linux || is_win || is_android) {','    if (is_linux || is_android) {','    if (is_win) {'],added
+print("EXACT_EXISTING_GN_PACKAGING_ONLY_PATCH; ALL ORIGINAL EMBEDDER C/CXX SOURCES UNCHANGED",flush=True)
+PY
     ninja -C out/ios_release -t targets all | awk -F ': ' '$1 ~ /^obj\/flutter\/shell\/platform\/embedder\/.*\.o$/ {print $1}' | sort -u > "$out/all-embedder-device-targets.txt"
     python3 - "$out" "$RUNNER_TEMP/flutter-runtime-inventory/coverage-targets.csv" "$RUNNER_TEMP/current-index" "$RUNNER_TEMP/actual-graph" "$RUNNER_TEMP/recent-shell17" <<'PY'
 import collections,csv,hashlib,json,pathlib,sqlite3,sys
