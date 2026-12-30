@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "repository": "CaiJingLong/ios-ci-linux-lab",
+  "engine": "95122026668d749d712dbdb069255e7385e5029f",
+  "dart": "a1c36d80a694895d4174b7229251261d7d524d2d",
+  "clang": "07d67299a15ce03b053736e2d31a668ee0576987",
+  "target": "arm64-apple-ios15.0",
+  "note": "Exact previously verified Linux objects; not outputs from a newer compilation head. Never assume compatibility after producer inputs change.",
+  "stages": [
+    {
+      "stage": "native",
+      "run": 52682043679,
+      "id": 18212677178,
+      "head": "4813795051bcf4a59b4dbcc8b6f532813edc1fc0",
+      "zip_sha256": "8b511e9fc9cda7dcab2b874809c0019ff9ec02e6336a41f61c5b523a245ebaa3",
+      "name": "dart-native-object-closure-ubuntu-24.04",
+      "inner_file": "dart-aot-native-device-objects.tar.gz",
+      "inner_sha256": "3111ac55a24a5107cd31e1f57610ce8c8dc8a2ddfbbc94ee726b959e3332ad62"
+    },
+    {
+      "stage": "snapshot",
+      "run": 52679836358,
+      "id": 18210079314,
+      "head": "0208db3939f9641cee63733b0a5ceb744349ea4e",
+      "zip_sha256": "e87ca519bed66d125402c6298b770cfbbcd615e33ade2457504b447185b7b196",
+      "name": "pure-dart-ios-aot-ubuntu-24.04",
+      "inner_file": "PureDartSnapshot",
+      "inner_sha256": "1092f739338eb6ce958c73da1892b8f77a14653e7d4dad55a4671414b0e64d8e"
+    },
+    {
+      "stage": "shell",
+      "run": 52682485396,
+      "id": 18211284110,
+      "head": "731d6c6d24b5f5859214ff28c821a9b3377d30a2",
+      "zip_sha256": "d62a2da1789a07d9273f7807a9aea79fefa07f2c229bfd1d0accfb222b1fb899",
+      "name": "dart-native-app-shell-ubuntu-24.04"
+    }
+  ]
+}

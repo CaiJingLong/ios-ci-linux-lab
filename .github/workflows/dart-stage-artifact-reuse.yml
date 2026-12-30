@@ -1,0 +1,30 @@
+name: Assemble verified reusable Dart iPhoneOS stage artifacts
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/dart-stage-artifact-reuse.yml'
+      - 'scripts/assemble-dart-stage-artifacts.py'
+      - 'stage-artifacts/dart-source-vm.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify exact upstream stage artifacts and assemble without compilation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u scripts/assemble-dart-stage-artifacts.py lab-output/reusable-dart-stage-inputs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b3886f43607fa02
+        with:
+          name: reusable-dart-ios-source-inputs
+          path: lab-output/reusable-dart-stage-inputs
+          if-no-files-found: error
+          retention-days: 30
