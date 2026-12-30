@@ -101,8 +101,25 @@ def scan(row,p):
     result={"name":label,"id":row["id"],"sha":row["sha"],"role":row["role"],"zip_members":names,"json_inventory":jsons,"objects":objects,"records":records,"texts":texts,"archive_members":archives,"skia_evidence_targets":skia_proof}
     print("ARTIFACT_SCAN",label,"object_occurrences",len(objects),"explicit_target_records",len(records),"archives",len(archives),"plan_files",list(texts),flush=True)
     return result
+# Exact historical script establishes six explicit header-fix output mappings.
+producer_script=subprocess.check_output(["curl","-fLsS","--retry","2","https://raw.githubusercontent.com/CaiJingLong/ios-ci-linux-lab/ae482c16bf035b528b4a708220dc75f964a1a97a/scripts/linux-engine-gn-port.sh"])
+assert hashlib.sha1(f"blob {len(producer_script)}\0".encode()+producer_script).hexdigest()=="9bb4fb18c5b00fc0e4bda6fc0b35a584343cf288"
+script_text=producer_script.decode()
+header_targets=re.search(r"header_targets=\((.*?)\n    \)",script_text,re.S).group(1).split()
+assert len(header_targets)==6 and all(target_path(t)==t for t in header_targets)
+(out/"header-fix-producer-targets.json").write_text(json.dumps({"producer_commit":"ae482c16bf035b528b4a708220dc75f964a1a97a","script_blob":"9bb4fb18c5b00fc0e4bda6fc0b35a584343cf288","targets":header_targets},indent=2)+"\n")
 with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:paths=list(pool.map(download,manifest))
 results=[scan(row,p) for row,p in zip(manifest,paths)]
+for r,p in zip(results,paths):
+    if r["name"] not in ("plan5010_x64","plan5010_arm"):continue
+    with zipfile.ZipFile(p) as z:
+        assert z.read("header-fixes.exit").decode().strip()=="0"
+    for obj in r["objects"]:
+        if not obj["location"].startswith("header-fixes/"):continue
+        name=pathlib.Path(obj["location"]).name
+        matches=[t for t in header_targets if pathlib.Path(t).name==name]
+        assert len(matches)==1,(name,matches)
+        obj["target"]=matches[0];obj["mapping"]="exact-producer-script-explicit-target-list"
 def classify(line):
     try:args=shlex.split(line)
     except ValueError:return {"category":"unparsed-action","line":line[:1000]}
@@ -123,7 +140,7 @@ def classify(line):
         elif re.search(r"(?:^|/)host[^/]*/obj/",target):cat="host-source-compile"
         elif not triple and "-arch" not in args and any("/buildtools/linux-" in a and "/clang/bin/" in a for a in args[:15]) and not any("isim-" in a for a in args):cat="host-source-compile"
         else:cat="source-compile-target-unclassified"
-        return {"category":cat,"target":target_path(target) or target,"source":source,"triple":triple,"command":args}
+        return {"category":cat,"target":(target_path(target) or target) if cat=="device-source-compile" else target,"source":source,"triple":triple,"command":args}
     lower=line.lower()
     if re.search(r"(?:swiftc|swift-frontend|compile_swift|swift_toolchain|\.swift\b|-emit-module)",lower):cat="swift-action"
     elif re.search(r"(?:\bmetallib\b|\bmetal\b|\bimpellerc\b|\.metal\b|shader[_-])",lower):cat="shader-action"
@@ -149,7 +166,10 @@ def plan_summary(r):
     parsed=[classify(line) for line in v.splitlines() if line.strip()]
     counts=collections.Counter(x["category"] for x in parsed)
     device={x["target"]:x for x in parsed if x["category"]=="device-source-compile"}
-    return {"name":r["name"],"path":k,"command_plan_available":True,"command_lines":len(parsed),"category_counts":dict(counts),"device_target_count":len(device),"duplicate_device_command_target_occurrences":counts["device-source-compile"]-len(device),"device_targets":device,"dry_runs":dry,"actual_attempt_diagnostics":attempted}
+    host={x["target"]:x for x in parsed if x["category"]=="host-source-compile"}
+    with (out/(r["name"]+"-all-command-classification.csv")).open("w") as f:
+        w=csv.DictWriter(f,fieldnames=["category","target","source","triple","line"],extrasaction="ignore");w.writeheader();w.writerows(parsed)
+    return {"name":r["name"],"path":k,"command_plan_available":True,"command_lines":len(parsed),"category_counts":dict(counts),"device_target_count":len(device),"distinct_device_source_count":len(set(x["source"] for x in device.values())),"host_target_count":len(host),"distinct_host_source_count":len(set(x["source"] for x in host.values())),"duplicate_device_command_target_occurrences":counts["device-source-compile"]-len(device),"device_targets":device,"dry_runs":dry,"actual_attempt_diagnostics":attempted}
 plans=[plan_summary(r) for r in results if r["name"] in ("plan5010_x64","plan5010_arm","prior_plan_x64","older5085_x64")]
 base=next(p for p in plans if p["name"]=="plan5010_x64")
 for p in plans: print("PLAN_CLASSIFICATION",p["name"],p.get("category_counts"),p.get("device_target_count"),flush=True)
@@ -227,3 +247,7 @@ with (out/"coverage-targets.csv").open("w") as f:
 (out/"artifact-inventory.json").write_text(json.dumps([{k:v for k,v in r.items() if k!="texts"} for r in results],indent=2)+"\n")
 (out/"plan-summary.json").write_text(json.dumps([{k:v for k,v in p.items() if k!="device_targets"} for p in plans],indent=2)+"\n")
 print("COVERAGE_SUMMARY",json.dumps(summary),flush=True)
+for g in ("expat","flatbuffers","zlib","libpng"):
+    candidate=[r for r in rows if "/third_party/"+g+"/" in r["target"] and r["status"]=="missing-retained-target-evidence"]
+    print("NEXT_SMALL_SOURCE_GROUP",g,len(candidate),json.dumps([{"target":r["target"],"source":r["source"]} for r in candidate]),flush=True)
+    (out/("next-"+g+"-targets.json")).write_text(json.dumps([base_targets[r["target"]] for r in candidate],indent=2)+"\n")

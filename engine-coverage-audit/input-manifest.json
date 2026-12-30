@@ -84,6 +84,12 @@
     "role": "mixed renderer complete archive"
   },
   {
+    "name": "impeller_absl94",
+    "id": 18227986240,
+    "sha": "ffb31072b9fd1553c390acfdf91bd2ac0c861da73a709ee0472974421aca407a",
+    "role": "prior 94-member exact mixed archive/source provenance"
+  },
+  {
     "name": "impeller_absl107",
     "id": 18229155801,
     "sha": "66d04d4c7095b9082860f5827efeb9f664f92cb3a0ed5cae467845c80122e59c",
@@ -100,6 +106,18 @@
     "id": 18231365350,
     "sha": "d262bb005cf388ea28f045963b7acf3e5adf703ed84c3ddabe8cfb4144939101",
     "role": "cord native stage"
+  },
+  {
+    "name": "impeller_cord_tail",
+    "id": 18229874226,
+    "sha": "7760c0fcb9cca2013ae903d75a11ad420c22339b498627ca9344bf2ee6009a94",
+    "role": "Cord tail native stage"
+  },
+  {
+    "name": "impeller_crc",
+    "id": 18232565863,
+    "sha": "54ba32f6483eccb6d0e04b14b91cf98b80901c7a38b10efb5425c1c9d3b52a01",
+    "role": "CRC native stage"
   },
   {
     "name": "runtime49",
