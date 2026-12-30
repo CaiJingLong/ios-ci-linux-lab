@@ -20,14 +20,13 @@ assert re.search(r"__BEGIN_DECLS\s+int\s+ioctl\(int, unsigned long, \.\.\.\);\s+
 # these are not supplied as system headers or exported runtime implementations.
 macros=[]
 for bits in (16,32,64):
-    m=re.search(r"(?m)^#define __DARWIN_OSSwapConstInt"+str(bits)+r"\(x\)[^\n]*(?:\\\n[^\n]*)*",constant)
     # Extract complete physical continuation lines rather than interpreting C.
     lines=constant.splitlines()
     start=next(i for i,l in enumerate(lines) if l.startswith(f"#define __DARWIN_OSSwapConstInt{bits}(x)"))
     end=start
     while lines[end].endswith("\\"):end+=1
     macros.append("\n".join(lines[start:end+1]))
-proof=["#include <stdint.h>", "static_assert(__BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__);", "\n".join(macros)]
+proof=["#include <stdint.h>", "static_assert(__BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__);", "using __uint16_t=uint16_t; using __uint32_t=uint32_t; using __uint64_t=uint64_t;", "\n".join(macros)]
 for bits in (16,32,64):
     mask=(1<<bits)-1
     for n in list(1<<i for i in range(bits))+[0,mask,mask//3,mask//5,0x0123456789abcdef&mask]:
