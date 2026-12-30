@@ -166,7 +166,17 @@ for i in $(seq 1 35); do
       if [ ! -d "$path/.git" ]; then
         mkdir -p "$path"
         git -C "$path" init -q
-        git -C "$path" -c protocol.version=2 fetch --depth 1 "$upstream" "$dep"
+        if [ "$dir" = wuffs ]; then
+          git -C "$path" remote add origin "$upstream"
+          if ! git -C "$path" -c protocol.version=2 fetch --depth 1 --filter=blob:none origin "$dep"; then
+            if ! git -C "$path" -c protocol.version=2 fetch --depth 1 https://github.com/google/wuffs-mirror-release-c.git "$dep"; then
+              printf 'Pinned Wuffs source %s unavailable on exact public mirrors; no substitute.\n' "$dep" | tee "$out/wuffs-source-unavailable.txt"
+              continue
+            fi
+          fi
+        else
+          git -C "$path" -c protocol.version=2 fetch --depth 1 "$upstream" "$dep"
+        fi
         git -C "$path" checkout --detach FETCH_HEAD
       fi
       type="$(git -C "$path" cat-file -t "$dep")"
