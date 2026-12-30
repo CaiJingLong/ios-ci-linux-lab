@@ -1,0 +1,34 @@
+name: Engine source components real iPhone verifier (unsigned)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/linux-engine-device-verifier.yml','scripts/linux-device-engine-verifier.sh','scripts/sign-engine-source-probe.sh','device-engine-probe/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verifier:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install native LLVM cross tools and bitcode reader
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends clang lld llvm libllvm20 zip unzip
+          echo /usr/lib/llvm-18/bin >> "$GITHUB_PATH"
+      - name: Reproduce exact upstream MSL and matched Scion candidate
+        run: |
+          bash scripts/linux-engine-source-probe.sh shaders
+          bash scripts/linux-engine-scion-metallib.sh
+      - name: Compile genuine source component, link verifier and package unsigned iPhone app
+        run: bash scripts/linux-device-engine-verifier.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: engine-source-device-verification-app
+          path: lab-output/device-engine-verifier/
+          retention-days: 14
+          if-no-files-found: warn
