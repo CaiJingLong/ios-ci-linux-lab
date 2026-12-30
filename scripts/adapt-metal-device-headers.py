@@ -96,5 +96,6 @@ def vector(s):
     s = re.sub(r"\b_Bool\b", "__ISIM_VECTOR_BOOL", s)
     return "#ifdef __cplusplus\n#define __ISIM_VECTOR_BOOL bool\n#else\n#define __ISIM_VECTOR_BOOL _Bool\n#endif\n"+s+"\n#undef __ISIM_VECTOR_BOOL\n"
 edit(sdk / "usr/include/simd/vector.h", vector)
+edit(sdk / "usr/include/simd/matrix.h", vector)
 patch.write_text("".join(chunks))
 print("Narrow public Metal declarations and C++ bool spelling added; no API implementations")
