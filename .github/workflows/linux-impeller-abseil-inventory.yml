@@ -1,0 +1,73 @@
+name: Impeller existing Dart FML Abseil definition inventory and strict probe
+on:
+  push:
+    branches: [engine-metal-native-stage]
+    paths: ['.github/workflows/linux-impeller-abseil-inventory.yml', 'scripts/consume-impeller-abseil-inventory.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  closure:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            mixed_id: 18225754823
+            mixed_sha: 2ab7d531e0715b1556883b68189bf26b0873672de47dffa334bb6be104c4fb97
+            fml_id: 18207972764
+            fml_sha: a68df66c3484d93b52749047bace7bb0c7ab61748c41b0118ac4f85732df5374
+            dart_id: 18216086571
+            dart_sha: a0756086aa402b0ce04f19cbc4f37c9c86e46de8df38b8722166e8e3dfb37bd2
+            cipd: linux-amd64
+            clang_sha: 6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3
+          - runner: ubuntu-24.04-arm
+            mixed_id: 18226634443
+            mixed_sha: 55602eccdd8fea6b1dd10e62305c46079fa905e98ada35e9ebfb096ac7b08b5d
+            fml_id: 18208181891
+            fml_sha: 9cb81050827cd1da39cbf4ef67835a317fa50d08c47e232bf6a72c87b37291e0
+            dart_id: 18216086571
+            dart_sha: a0756086aa402b0ce04f19cbc4f37c9c86e46de8df38b8722166e8e3dfb37bd2
+            cipd: linux-arm64
+            clang_sha: d9184447ddffff3697036c312e6faf884f27ccb6889475737ee3e6d1e7603861
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Download exact three previous artifact ZIPs and verify hashes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MIXED_ID: ${{ matrix.mixed_id }}
+          MIXED_SHA: ${{ matrix.mixed_sha }}
+          FML_ID: ${{ matrix.fml_id }}
+          FML_SHA: ${{ matrix.fml_sha }}
+          DART_ID: ${{ matrix.dart_id }}
+          DART_SHA: ${{ matrix.dart_sha }}
+        run: |
+          mkdir -p lab-output/impeller-abseil-inventory
+          for item in mixed fml dart; do
+            key="${item^^}_ID"; id="${!key}"
+            key="${item^^}_SHA"; sha="${!key}"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$item.zip"
+            echo "$sha  $RUNNER_TEMP/$item.zip" | sha256sum -c
+            unzip -q "$RUNNER_TEMP/$item.zip" -d "$RUNNER_TEMP/$item"
+            echo "$item artifact=$id sha256=$sha" >> lab-output/impeller-abseil-inventory/input-artifacts.txt
+          done
+      - name: Download exact previous clang toolchain
+        env:
+          CIPD: ${{ matrix.cipd }}
+          CLANG_SHA: ${{ matrix.clang_sha }}
+        run: |
+          curl -fLsS --retry 2 --max-time 600 "https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/$CIPD/+/git_revision:07d67299a15ce03b053736e2d31a668ee0576987" -o "$RUNNER_TEMP/clang.zip"
+          echo "$CLANG_SHA  $RUNNER_TEMP/clang.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/clang.zip" -d "$RUNNER_TEMP/clang"
+      - name: Scan all 603 exact reused objects before considering new Abseil source compilation
+        run: python3 scripts/consume-impeller-abseil-inventory.py "$RUNNER_TEMP/mixed" "$RUNNER_TEMP/fml" "$RUNNER_TEMP/dart" "$RUNNER_TEMP/clang/bin" lab-output/impeller-abseil-inventory
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: impeller-abseil-existing-inventory-${{ matrix.runner }}
+          path: lab-output/impeller-abseil-inventory
+          retention-days: 14
