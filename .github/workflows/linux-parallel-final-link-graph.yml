@@ -1,0 +1,41 @@
+name: Original Flutter framework final link graph only
+on:
+  push:
+    branches: [engine-parallel-final-link-graph]
+    paths:
+      - '.github/workflows/linux-parallel-final-link-graph.yml'
+      - 'engine-parallel-final-link-graph/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify current parent symbol index
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18242549341/zip" > "$RUNNER_TEMP/latest-index.zip"
+          echo 'b518532bb02f53503463c9c6917a1cfdfaad0dd4f12889e1f5e2586e50497b5d  '"$RUNNER_TEMP/latest-index.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/latest-index.zip" -d "$RUNNER_TEMP/latest-index"
+      - name: Verify historical Skia source proof and public header profile artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18215541945/zip" > "$RUNNER_TEMP/skia-old.zip"
+          echo '0f4ae5793840b9c1a6f3904f197039a3a4145fa68ca45781846ea46fdca060bc  '"$RUNNER_TEMP/skia-old.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/skia-old.zip" -d "$RUNNER_TEMP/skia-old"
+      - name: Generate original graph and inventory final link edges only
+        run: bash engine-parallel-final-link-graph/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: original-final-link-graph-x64
+          path: lab-output/engine-parallel-final-link-graph
+          retention-days: 30
