@@ -1,0 +1,78 @@
+--- a/runtime/platform/utils_macos.h
++++ b/runtime/platform/utils_macos.h
+@@ -9,8 +9,20 @@
+ #error Do not include utils_macos.h directly; use utils.h instead.
+ #endif
+ 
++// The deployment-target macros below are only used by the macOS/simulator branch.
++#if !defined(DART_HOST_OS_IOS) || defined(DART_HOST_OS_SIMULATOR)
+ #include <AvailabilityMacros.h>
++#endif
++#if defined(DART_HOST_OS_IOS) && !defined(DART_HOST_OS_SIMULATOR) && \
++    defined(__aarch64__) && defined(__clang__) && \
++    !__has_include(<libkern/OSByteOrder.h>)
++// Portable equivalents when the experimental iPhoneOS compatibility headers
++// omit libkern. The target is real little-endian ARM64, not a simulator.
++static_assert(__BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__);
++#define DART_IOS_PORT_USE_BSWAP 1
++#else
+ #include <libkern/OSByteOrder.h>  // NOLINT
++#endif
+ 
+ namespace dart {
+ 
+@@ -56,28 +68,54 @@
+ #endif  // defined(DART_HOST_OS_IOS) && !defined(DART_HOST_OS_SIMULATOR)
+ 
+ inline uint16_t Utils::HostToBigEndian16(uint16_t value) {
++#if defined(DART_IOS_PORT_USE_BSWAP)
++  return __builtin_bswap16(value);
++#else
+   return OSSwapHostToBigInt16(value);
++#endif
+ }
+ 
+ inline uint32_t Utils::HostToBigEndian32(uint32_t value) {
++#if defined(DART_IOS_PORT_USE_BSWAP)
++  return __builtin_bswap32(value);
++#else
+   return OSSwapHostToBigInt32(value);
++#endif
+ }
+ 
+ inline uint64_t Utils::HostToBigEndian64(uint64_t value) {
++#if defined(DART_IOS_PORT_USE_BSWAP)
++  return __builtin_bswap64(value);
++#else
+   return OSSwapHostToBigInt64(value);
++#endif
+ }
+ 
+ inline uint16_t Utils::HostToLittleEndian16(uint16_t value) {
++#if defined(DART_IOS_PORT_USE_BSWAP)
++  return value;
++#else
+   return OSSwapHostToLittleInt16(value);
++#endif
+ }
+ 
+ inline uint32_t Utils::HostToLittleEndian32(uint32_t value) {
++#if defined(DART_IOS_PORT_USE_BSWAP)
++  return value;
++#else
+   return OSSwapHostToLittleInt32(value);
++#endif
+ }
+ 
+ inline uint64_t Utils::HostToLittleEndian64(uint64_t value) {
++#if defined(DART_IOS_PORT_USE_BSWAP)
++  return value;
++#else
+   return OSSwapHostToLittleInt64(value);
++#endif
+ }
++
++#undef DART_IOS_PORT_USE_BSWAP
+ 
+ inline char* Utils::StrError(int err, char* buffer, size_t bufsize) {
+   if (strerror_r(err, buffer, bufsize) != 0) {
