@@ -17,6 +17,8 @@ jobs:
             runtime_sha: c0e9ff76c04f005395c847568ab6f8e37a537a829391c18209ee95f3a10562be
             tonic_id: 18233163950
             tonic_sha: da8c802a9b93c0067497994e443d73cf46c9b3c905b69698082b92f227eed388
+            repair_prior_id: 18236437288
+            repair_prior_sha: 6696e6c1f1c6c936d1bc4e33123b5556e6b88c60f61c6d07cdf73575ca60208f
             integration_id: 18234829658
             integration_sha: 801a3fb8243d89896d1a80b9a2a18d991dbd04c17b31d5d797414626207c4a6c
             active_id: 18230564658
@@ -26,6 +28,8 @@ jobs:
             runtime_sha: 04318f00dbe6a2984664dd895e43d84da6c7a7dfc53b7ae89003e161de06d0c5
             tonic_id: 18233093962
             tonic_sha: 5d850b7751b8f343693cdcbc537bb79518bcd69bb7204c06859a381ed82ddef8
+            repair_prior_id: 18235594036
+            repair_prior_sha: 8b8c1051212dad0f6bdaa366b15178174fbd3a35553b79e35c2d6948d5eaeebc
             integration_id: 18234953475
             integration_sha: 22aac1143dd7b87de1eb07290ef5b9d7bf0db66102a2aafa61891cd538d08839
             active_id: 18231800157
@@ -47,13 +51,15 @@ jobs:
           ACTIVE_SHA: ${{ matrix.active_sha }}
           INTEGRATION_ID: ${{ matrix.integration_id }}
           INTEGRATION_SHA: ${{ matrix.integration_sha }}
+          REPAIR_PRIOR_ID: ${{ matrix.repair_prior_id }}
+          REPAIR_PRIOR_SHA: ${{ matrix.repair_prior_sha }}
           DART_OLD_ID: 18211566186
           DART_OLD_SHA: 375dbeaf87ba198f5995189c3441b584fbaf02a8992b650fe879eccde6402668
           DART_ID: 18216086571
           DART_SHA: a0756086aa402b0ce04f19cbc4f37c9c86e46de8df38b8722166e8e3dfb37bd2
         run: |
           mkdir -p lab-output/engine-abi-c-linkage-stage
-          for item in runtime tonic dart active integration dart-old; do
+          for item in runtime tonic dart active integration dart-old repair-prior; do
             key="${item^^}"; key="${key//-/_}_ID"; id="${!key}"
             key="${item^^}"; key="${key//-/_}_SHA"; sha="${!key}"
             gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$item.zip"
@@ -61,7 +67,7 @@ jobs:
             unzip -q "$RUNNER_TEMP/$item.zip" -d "$RUNNER_TEMP/$item"
             echo "$item artifact=$id sha256=$sha" >> lab-output/engine-abi-c-linkage-stage/input-artifacts.txt
           done
-      - name: Rebuild only two measured affected source units and reuse exact real-call fixture
+      - name: Reuse verified Tonic, generate real Perfetto flags, repair only remaining Dart source and reuse entry fixture
         run: bash scripts/linux-flutter-runtime-c-abi-repair.sh
       - name: Enforce actual strict final linker status
         run: exit "$(cat lab-output/engine-abi-c-linkage-stage/strict-link.exit)"

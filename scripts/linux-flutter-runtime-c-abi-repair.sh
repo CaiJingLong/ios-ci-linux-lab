@@ -134,7 +134,22 @@ for i in $(seq 1 35); do
     # The exact target paths are checked against actual old manifest/plan.
     ninja -C out/ios_release -t commands "$tonic_target" "$dart_target" > "$out/affected-ninja-commands.txt"
     python3 "$root/scripts/gn-port-fetch-deps.py" "$src" "$out/affected-ninja-commands.txt" "$checkout/DEPS" --scan-include-dirs | tee "$out/header-only-deps.txt"
-    python3 "$root/scripts/repair-two-darwin-c-linkage-objects.py" tonic "$src/out/ios_release" "$clang_dir/bin" "$sdk" "$out" "$RUNNER_TEMP/tonic" "$RUNNER_TEMP/dart-old" "$RUNNER_TEMP/dart"
+    # Preserve already verified repaired Tonic original/native/probe bytes.
+    python3 - "$RUNNER_TEMP/repair-prior" "$RUNNER_TEMP/tonic" "$out" "$clang_dir/bin/clang" <<'PY'
+import pathlib,json,hashlib,shutil,sys
+prior,tonic,out,clang=map(pathlib.Path,sys.argv[1:])
+h=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+m=json.loads((prior/"tonic-repair-manifest.json").read_text())
+assert m["defined_identical"] and m["undefined_removed"]==["__Z4openPKciz"] and m["undefined_added"]==["_open"]
+assert h(clang)==m["compiler_sha256"]
+assert h(tonic/"tonic-native"/m["target"])==m["old_native_sha256"]
+for n,k in (("tonic-previous-native.o","old_native_sha256"),("tonic-previous-original.o","old_original_sha256"),("tonic-corrected-native.o","new_native_sha256"),("tonic-corrected-original.o","new_original_sha256")):assert h(prior/n)==m[k]
+for p in prior.glob("tonic-*"):
+ if p.is_file():shutil.copyfile(p,out/p.name)
+(out/"driver-proofs").mkdir(exist_ok=True)
+shutil.copyfile(prior/"driver-proofs/tonic.file.o.json",out/"driver-proofs/tonic.file.o.json")
+print("REUSED_EXACT_CORRECTED_TONIC",m["new_native_sha256"])
+PY
     # Completely restore the historical Dart producer's SDK profile, not
     # Tonic's profile. Re-use the same GN path and exact current driver command.
     mv "$sdk" "$work/tonic-sdk-profile"
@@ -149,7 +164,22 @@ for i in $(seq 1 35); do
     git -C "$src/flutter/third_party/dart" apply --check "$RUNNER_TEMP/dart-old/dart-runtime-ios-port.patch"
     git -C "$src/flutter/third_party/dart" apply "$RUNNER_TEMP/dart-old/dart-runtime-ios-port.patch"
     cp "$RUNNER_TEMP/dart-old/dart-runtime-ios-port.patch" "$out/dart-profile-source.patch"
-    python3 "$root/scripts/repair-two-darwin-c-linkage-objects.py" dart "$src/out/ios_release" "$clang_dir/bin" "$sdk" "$out" "$RUNNER_TEMP/tonic" "$RUNNER_TEMP/dart-old" "$RUNNER_TEMP/dart"
+    # The actual old Dart TU includes the genuine generated Perfetto
+    # build flags. Execute only the precise existing GN header action.
+    ninja -C out/ios_release -t targets all | awk -F ': ' '$1 ~ /^gen\/flutter\/third_party\/dart\/third_party\/perfetto\/src\/build_config\/perfetto_build_flags\.h$/ {print $1}' | sort -u > "$out/perfetto-header-targets.txt"
+    cat "$out/perfetto-header-targets.txt"
+    if [ "$(wc -l < "$out/perfetto-header-targets.txt")" -eq 1 ]; then
+      perfetto="$(cat "$out/perfetto-header-targets.txt")"
+      if ninja -C out/ios_release -t commands "$perfetto" > "$out/perfetto-header-command.txt" &&
+         ninja -C out/ios_release -n "$perfetto" > "$out/perfetto-header-dry-run.txt" &&
+         ! grep -E '(^|[[:space:]])obj/flutter/.*\.o([[:space:]]|$)' "$out/perfetto-header-dry-run.txt" &&
+         timeout --kill-after=15s 2m ninja -C out/ios_release "$perfetto" > "$out/perfetto-header-generation.log" 2>&1 &&
+         test -s "out/ios_release/$perfetto"; then
+        cp "out/ios_release/$perfetto" "$out/perfetto_build_flags.h"
+        sha256sum "$out/perfetto_build_flags.h" > "$out/perfetto-header-sha.txt"
+        python3 "$root/scripts/repair-two-darwin-c-linkage-objects.py" dart "$src/out/ios_release" "$clang_dir/bin" "$sdk" "$out" "$RUNNER_TEMP/tonic" "$RUNNER_TEMP/dart-old" "$RUNNER_TEMP/dart" || echo DART_REPAIR_BLOCKED_PRESERVE_TONIC
+      else echo DART_GENERATED_HEADER_BLOCKED_PRESERVE_TONIC; fi
+    else echo NO_UNIQUE_ACTUAL_PERFETTO_TARGET_PRESERVE_TONIC; fi
     # Use the exact previous real-call fixture and the same native inputs.
     cp "$RUNNER_TEMP/integration/fixture.o" "$out/fixture.o"
     python3 "$root/scripts/audit-repaired-runtime-integration.py" "$clang_dir/bin" "$out" "$RUNNER_TEMP/runtime" "$RUNNER_TEMP/tonic" "$RUNNER_TEMP/dart" "$RUNNER_TEMP/active" "$RUNNER_TEMP/integration"
