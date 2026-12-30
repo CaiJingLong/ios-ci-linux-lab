@@ -1,0 +1,1 @@
+Bounded 15 authentic original Flutter txt device TUs. Historical exact original GN plan and global missing-object index; pinned public existing compatibility headers and public source headers only. No other source groups compiled. Partial outputs and genuine platform SDK blockers retained; no system implementation or complete device claim.
