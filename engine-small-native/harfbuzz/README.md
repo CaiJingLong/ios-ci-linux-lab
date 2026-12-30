@@ -1,0 +1,1 @@
+Independent exact original Flutter GN HarfBuzz device source group; pinned ICU and FreeType source headers only, no dependent library recompile. Historical original device plan and exact artifact coverage establish missing targets. Strict driver comparison, Mach-O ABI, symbols and link diagnostic do not establish Apple system runtime or final device framework.
