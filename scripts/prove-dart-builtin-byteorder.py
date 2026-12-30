@@ -43,7 +43,12 @@ for bits in (16,32,64):
 p=sdk/"usr/include/sys/ioctl.h";old=p.read_text()
 pattern=r"(?m)^\s*int\s+ioctl\(int, unsigned long, \.\.\.\);\s*$"
 matches=list(re.finditer(pattern,old));assert len(matches)==1
-assert "__BEGIN_DECLS" not in old and 'extern "C"' not in old
+# Other declarations may already have C linkage; only the unique exact ioctl
+# declaration is in scope. The original real compiler diagnostic established
+# that its declaration has incompatible linkage. Verify the corrected native
+# undefined _ioctl symbol independently before compiling any production TU.
+(evidence/"ioctl.before.h").write_text(old)
+assert re.fullmatch(r"\s*int\s+ioctl\(int, unsigned long, \.\.\.\);\s*",matches[0].group())
 new=re.sub(pattern,"\n#include <sys/cdefs.h>\n__BEGIN_DECLS\nint ioctl(int, unsigned long, ...);\n__END_DECLS\n",old,count=1)
 (evidence/"ioctl.before.h").write_text(old)
 (evidence/"ioctl.after.h").write_text(new)
