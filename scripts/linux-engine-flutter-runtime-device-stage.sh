@@ -144,7 +144,38 @@ PY
     mapfile -t targets < "$out/flutter-runtime-device-targets.txt"
     ninja -C out/ios_release -t commands "${targets[@]}" > "$out/flutter-runtime-ninja-commands.txt"
     python3 "$root/scripts/gn-port-fetch-deps.py" "$src" "$out/flutter-runtime-ninja-commands.txt" "$checkout/DEPS" --scan-include-dirs | tee "$out/header-only-deps.txt"
-    python3 "$root/scripts/package-flutter-runtime-device-stage.py" "$src/out/ios_release" "$clang_dir/bin" "$out" "$RUNNER_TEMP/flutter-runtime-inventory" "$RUNNER_TEMP/flutter-runtime-baseline"
+    # Fetch only the exact public tracked googletest header dependency via
+    # existing DEPS resolver. No stub header or simulated VM ABI.
+    test "$(git -C "$src/flutter/third_party/flatbuffers" rev-parse HEAD)" = 067bfdbde9b10c1beb5d6b02d67ae9db8b96f736
+    if ! test -f "$src/flutter/third_party/googletest/googletest/include/gtest/gtest_prod.h"; then
+      python3 "$root/scripts/gn-port-fetch-deps.py" "$src" "$out/flutter-runtime-ninja-commands.txt" "$checkout/DEPS" --include-root flutter/third_party/googletest
+    fi
+    test "$(git -C "$src/flutter/third_party/googletest" rev-parse HEAD)" = e9907112b47255d50b4d343e7e2160bce8dc85d1
+    test -f "$src/flutter/third_party/googletest/googletest/include/gtest/gtest_prod.h"
+    sha256sum "$src/flutter/third_party/googletest/googletest/include/gtest/gtest_prod.h" > "$out/gtest-prod-sha.txt"
+    # Only actual device generated flatbuffers schema actions. Their real
+    # prerequisites are the pinned Linux-host flatc; no device shader jobs.
+    ninja -C out/ios_release -t targets all | awk -F ': ' '$1 ~ /^gen\/flutter\/impeller\/runtime_stage\/runtime_stage(_types)?_flatbuffers\.h$/ {print $1}' | sort -u > "$out/runtime-schema-targets.txt"
+    cat "$out/runtime-schema-targets.txt"
+    test "$(wc -l < "$out/runtime-schema-targets.txt")" -eq 2
+    mapfile -t schemata < "$out/runtime-schema-targets.txt"
+    ninja -C out/ios_release -t commands "${schemata[@]}" > "$out/runtime-schema-ninja-commands.txt"
+    python3 "$root/scripts/gn-port-fetch-deps.py" "$src" "$out/runtime-schema-ninja-commands.txt" "$checkout/DEPS" --scan-include-dirs | tee "$out/schema-header-deps.txt"
+    ninja -C out/ios_release -n "${schemata[@]}" | tee "$out/runtime-schema-dry-run.txt"
+    # The actual build must not compile any previously completed iPhoneOS
+    # objects. Only host flatc and schema generation are requested.
+    if grep -E '(^|[[:space:]])obj/flutter/.*\.o([[:space:]]|$)' "$out/runtime-schema-dry-run.txt"; then
+      echo "Unexpected device source compile in schema generation"; exit 1
+    fi
+    timeout --kill-after=15s 8m ninja -C out/ios_release -j 4 "${schemata[@]}" | tee "$out/runtime-schema-generation.log"
+    mkdir -p "$out/generated-schema-headers"
+    for t in "${schemata[@]}"; do
+      test -s "out/ios_release/$t"
+      cp "out/ios_release/$t" "$out/generated-schema-headers/"
+    done
+    sha256sum "$out/generated-schema-headers/"* > "$out/runtime-schema-generated-shas.txt"
+    sha256sum "$src/flutter/impeller/runtime_stage/"*.fbs > "$out/runtime-schema-input-shas.txt"
+    python3 "$root/scripts/package-flutter-runtime-device-stage.py" "$src/out/ios_release" "$clang_dir/bin" "$out" "$RUNNER_TEMP/flutter-runtime-inventory" "$RUNNER_TEMP/flutter-runtime-baseline" "$RUNNER_TEMP/flutter-runtime-prior"
     echo FLUTTER_RUNTIME_UPSTREAM_DEVICE_19_NATIVE_OBJECTS_VERIFIED_NO_IOS_RUNTIME > "$out/status.txt"
     exit 0
   fi
