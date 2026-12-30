@@ -1,0 +1,44 @@
+name: Inspect existing libcxx native and blocked targets without rebuilding
+on:
+  push:
+    branches: [engine-swift-device-stage]
+    paths: ['.github/workflows/linux-libcxx-blocker-inventory.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Inventory both pinned, exact runtime artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18225789384/zip" > x64.zip
+          echo '7e9131db3372e1a2ef2af7fe232bdc8633001574cf1de6c8b2721ca659937ac8  x64.zip' | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18226812290/zip" > arm.zip
+          echo '7114dcd2250f17c26895259c3d617f6e9360417624a5a9eaca097650b9458691  arm.zip' | sha256sum -c
+          python3 - <<'PY'
+          import zipfile,json,hashlib,pathlib,re
+          for platform in ("x64","arm"):
+              with zipfile.ZipFile(platform+".zip") as z:
+                  records=json.loads(z.read("runtime-object-manifest.json"))
+                  good=[r for r in records if "native_sha256" in r]
+                  bad=[r for r in records if "native_sha256" not in r]
+                  assert len(good)==49 and len(bad)==22
+                  for r in good:
+                      p=pathlib.Path(r["target"]).name
+                      assert hashlib.sha256(z.read("native/"+p)).hexdigest()==r["native_sha256"]
+                  print("EXACT_49_REUSED",platform)
+                  for r in bad:
+                      p=pathlib.Path(r["target"]).name
+                      print("BLOCKER",platform,r["target"])
+                      if "error" in r: print(r["error"])
+                      else:
+                          log=z.read("diagnostics/"+p+".log").decode()
+                          for line in log.splitlines():
+                              if "error:" in line: print(line)
+                  print("BLOCKER_INVENTORY_DONE",platform)
+          PY
