@@ -30,7 +30,7 @@ grep -F '3.14.3' "$out/dart-version.txt"
 "$sdk/bin/dart" "$root/pure-dart-probe/main.dart"
 echo PURE_DART_HOST_REFERENCE_PASS
 kernel="$sdk/bin/snapshots/gen_kernel_aot.dart.snapshot"
-platform="$sdk/lib/_internal/vm_platform_strong_product.dill"
+platform="$sdk/lib/_internal/vm_platform_product.dill"
 test -s "$kernel" && test -s "$platform"
 file "$kernel" "$sdk/bin/dartaotruntime"
 # Exact standalone Dart AOT kernel frontend options used by
