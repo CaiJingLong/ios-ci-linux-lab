@@ -52,7 +52,7 @@ for name,v in [('TARGET_OS_SIMULATOR',0),('TARGET_IPHONE_SIMULATOR',0),('TARGET_
 p.write_text(s)
 PY
 cp "$sdk/usr/include/TargetConditionals.h" "$out/TargetConditionals.device.h"
-args="target_os=\"ios\" target_cpu=\"arm64\" dart_target_arch=\"arm64\" is_debug=false flutter_runtime_mode=\"release\" use_ios_simulator=false ios_use_simulator=false buildtools_path=\"//flutter/buildtools\" enable_unittests=false is_clang=true use_rbe=false ios_sdk_path=\"$sdk\" engine_version=\"$rev\" content_hash=\"$hash\" skia_version=\"$skia\" dart_version=\"$dart\""
+args="target_os=\"ios\" target_cpu=\"arm64\" dart_target_arch=\"arm64\" is_debug=false flutter_runtime_mode=\"release\" use_ios_simulator=false ios_use_simulator=false buildtools_path=\"//flutter/buildtools\" enable_unittests=false is_clang=true use_rbe=false ios_sdk_path=\"$sdk\" engine_version=\"$rev\" content_hash=\"$hash\" skia_version=\"$skia\" dart_version=\"$dart\" shell_enable_metal=true skia_use_metal=true shell_enable_gl=false skia_use_gl=false slimpeller=true skia_enable_ganesh=false skia_enable_graphite=false skia_gl_standard=\"gles\""
 cd "$src"
 probe() {
   local name="$1"; shift; local rc=0
@@ -84,6 +84,19 @@ for i in $(seq 1 35); do
   probe "gn-$i" "$work/gn" gen out/ios_release --script-executable="$(command -v python3)" --check --args="$args"
   if [ "$(cat "$out/gn-$i.exit")" = 0 ]; then
     echo FULL_GN_GRAPH_GENERATED > "$out/status.txt"
+    cp out/ios_release/args.gn "$out/actual-args.gn"
+    "$work/gn" desc out/ios_release //flutter/shell/platform/darwin/ios:flutter_framework deps --all > "$out/framework-dependencies.txt"
+    grep -n -m1 '^build flutter_framework:' out/ios_release/build.ninja | tee "$out/ninja-target.txt"
+    # Source dependencies were sparse while discovering the graph; now
+    # materialize their actual tracked trees before starting compilation.
+    while IFS= read -r -d '' gitdir; do
+      d="${gitdir%/.git}"
+      if git -C "$d" config --bool core.sparseCheckout | grep -qx true; then
+        git -C "$d" sparse-checkout disable
+      fi
+    done < <(find "$src" -type d -name .git -prune -print0)
+    df -h "$work"
+
     # Build with the exact Linux host Clang toolchain from Flutter's DEPS.
     clang_rev=07d67299a15ce03b053736e2d31a668ee0576987
     clang_dir="$src/flutter/buildtools/linux-$host/clang"
@@ -94,7 +107,7 @@ for i in $(seq 1 35); do
     "$clang_dir/bin/clang" --version | tee -a "$out/versions.txt"
     probe gn-exact-clang "$work/gn" gen out/ios_release --script-executable="$(command -v python3)" --check --args="$args linux_ios_clang_dir=\"$clang_dir/bin\""
     test "$(cat "$out/gn-exact-clang.exit")" = 0
-    probe ninja timeout 25m ninja -C out/ios_release flutter_framework
+    probe ninja timeout 25m ninja -k 20 -C out/ios_release flutter_framework
     test "$(cat "$out/ninja.exit")" = 0
     test -s out/ios_release/Flutter.framework/Flutter
     file out/ios_release/Flutter.framework/Flutter
