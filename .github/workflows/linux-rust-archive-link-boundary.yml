@@ -1,0 +1,69 @@
+name: Consume existing Rust iPhoneOS static archives with actual strict linker
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/linux-rust-archive-link-boundary.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  link-boundary:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            artifact: 18225249433
+            zip_sha: b08ed537877ac554086b5f49e636572b8e9aafe3b6a39467ea6e49323336b676
+            host: linux-amd64
+            clang_sha: 6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3
+          - runner: ubuntu-24.04-arm
+            artifact: 18224753904
+            zip_sha: ecfcfecd26e95a4058db34dc05fb85bbd5b958113d8cd7534d6afb0df3d3579a
+            host: linux-arm64
+            clang_sha: d9184447ddffff3697036c312e6faf884f27ccb6889475737ee3e6d1e7603861
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    steps:
+      - name: Download exactly the previous Rust object/static archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p report
+          gh api repos/CaiJingLong/ios-ci-linux-lab/actions/artifacts/${{ matrix.artifact }}/zip > "$RUNNER_TEMP/previous-rust.zip"
+          echo "${{ matrix.zip_sha }}  $RUNNER_TEMP/previous-rust.zip" | sha256sum -c
+          unzip -p "$RUNNER_TEMP/previous-rust.zip" librust_probe.a > "$RUNNER_TEMP/librust_probe.a"
+          unzip -p "$RUNNER_TEMP/previous-rust.zip" rust-probe.o > "$RUNNER_TEMP/rust-probe.o"
+      - name: Verify actual archive symbol and strict iPhoneOS links
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN SDKROOT DEVELOPER_DIR
+          curl -fLsS --retry 2 --max-time 300 'https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/${{ matrix.host }}/+/git_revision:07d67299a15ce03b053736e2d31a668ee0576987' -o "$RUNNER_TEMP/clang.zip"
+          echo "${{ matrix.clang_sha }}  $RUNNER_TEMP/clang.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/clang.zip" -d "$RUNNER_TEMP/rust-link-tools"
+          tools="$RUNNER_TEMP/rust-link-tools/bin"
+          "$tools/llvm-ar" t "$RUNNER_TEMP/librust_probe.a" > report/archive-members.txt
+          "$tools/llvm-nm" --defined-only "$RUNNER_TEMP/librust_probe.a" > report/archive-symbols.txt
+          grep -E '[[:space:]]_rust_probe_add$' report/archive-symbols.txt
+          # Consume the exact previously compiled archive. No source or SDK download.
+          set +e
+          "$tools/ld64.lld" -arch arm64 -platform_version ios 15.0 15.0 -dylib -undefined error -force_load "$RUNNER_TEMP/librust_probe.a" -lSystem -lc -lm -o "$RUNNER_TEMP/libfull.dylib" > report/full-archive-link.log 2>&1
+          code=$?
+          set -e
+          echo "FULL_ARCHIVE_STRICT_LINK_EXIT $code" | tee report/full-archive-link.exit
+          head -35 report/full-archive-link.log
+          # The sample object is a separate freestanding contrast, not a linked Rust stdlib, SDK, or Engine.
+          set +e
+          "$tools/ld64.lld" -arch arm64 -platform_version ios 15.0 15.0 -dylib -undefined error "$RUNNER_TEMP/rust-probe.o" -o "$RUNNER_TEMP/libobject.dylib" > report/object-only-link.log 2>&1
+          code=$?
+          set -e
+          echo "OBJECT_ONLY_STRICT_LINK_EXIT $code" | tee report/object-only-link.exit
+          head -35 report/object-only-link.log
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: rust-static-link-boundary-${{ matrix.runner }}
+          path: report
+          retention-days: 14
