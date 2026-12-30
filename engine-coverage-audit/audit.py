@@ -111,11 +111,17 @@ def classify(line):
     if comp and "-c" in args and "-o" in args:
         source=args[args.index("-c")+1] if args.index("-c")+1<len(args) else ""
         target=args[args.index("-o")+1] if args.index("-o")+1<len(args) else ""
-        triple=next((a.split("=",1)[1] for a in args if a.startswith(("--target=","-target="))),None)
-        if not triple and "-target" in args:triple=args[args.index("-target")+1]
+        # Clang accepts multiple target flags; last one wins. Historical GN
+        # uses --target=arm64-apple-darwin then -target arm64-apple-ios15.0.
+        triples=[]
+        for i,a in enumerate(args):
+            if a.startswith(("--target=","-target=")):triples.append(a.split("=",1)[1])
+            elif a in ("--target","-target") and i+1<len(args):triples.append(args[i+1])
+        triple=triples[-1] if triples else None
         if triple and "apple-ios" in triple and "arm64" in triple and "simulator" not in triple:cat="device-source-compile"
         elif triple and any(x in triple for x in ("linux","darwin","macos")):cat="host-source-compile"
         elif re.search(r"(?:^|/)host[^/]*/obj/",target):cat="host-source-compile"
+        elif not triple and "-arch" not in args and any("/buildtools/linux-" in a and "/clang/bin/" in a for a in args[:15]) and not any("isim-" in a for a in args):cat="host-source-compile"
         else:cat="source-compile-target-unclassified"
         return {"category":cat,"target":target_path(target) or target,"source":source,"triple":triple,"command":args}
     lower=line.lower()
@@ -146,6 +152,7 @@ def plan_summary(r):
     return {"name":r["name"],"path":k,"command_plan_available":True,"command_lines":len(parsed),"category_counts":dict(counts),"device_target_count":len(device),"duplicate_device_command_target_occurrences":counts["device-source-compile"]-len(device),"device_targets":device,"dry_runs":dry,"actual_attempt_diagnostics":attempted}
 plans=[plan_summary(r) for r in results if r["name"] in ("plan5010_x64","plan5010_arm","prior_plan_x64","older5085_x64")]
 base=next(p for p in plans if p["name"]=="plan5010_x64")
+for p in plans: print("PLAN_CLASSIFICATION",p["name"],p.get("category_counts"),p.get("device_target_count"),flush=True)
 assert base["command_plan_available"] and base["device_target_count"]>0
 for p in plans:
     print("PLAN",json.dumps({k:v for k,v in p.items() if k!="device_targets"}),flush=True)
