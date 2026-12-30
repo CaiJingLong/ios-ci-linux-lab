@@ -1,0 +1,42 @@
+name: Parse and verify preserved original Flutter final link graph only
+on:
+  push:
+    branches: [engine-parallel-final-link-graph]
+    paths:
+      - '.github/workflows/linux-parallel-final-link-graph-audit.yml'
+      - 'engine-parallel-final-link-graph-audit/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  graph-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Reuse immutable earlier graph and index only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18244099316/zip" > "$RUNNER_TEMP/graph.zip"
+          echo '32159fb4fa195839186471a03fc290be55f83f2795a3e8ecebee9c5554367c51  '"$RUNNER_TEMP/graph.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/graph.zip" -d "$RUNNER_TEMP/previous-graph"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18242549341/zip" > "$RUNNER_TEMP/latest-index.zip"
+          echo 'b518532bb02f53503463c9c6917a1cfdfaad0dd4f12889e1f5e2586e50497b5d  '"$RUNNER_TEMP/latest-index.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/latest-index.zip" -d "$RUNNER_TEMP/latest-index"
+      - name: Parse original preserved Ninja graph; no source, compiler, GN, or linker invocation
+        run: |
+          ninja --version
+          out="$PWD/lab-output/original-final-link-graph-audit"
+          mkdir -p "$out" "$RUNNER_TEMP/graph"
+          cp "$RUNNER_TEMP/previous-graph/"{link-query.txt,link-command.txt,full-ninja-commands.txt,link-graph.dot,all-generated-targets.txt,gn-link-target.json,actual-args.gn,raw-generated-ninja-graph.tar.gz} "$out/"
+          tar -xzf "$out/raw-generated-ninja-graph.tar.gz" -C "$RUNNER_TEMP/graph"
+          python3 engine-parallel-final-link-graph-audit/audit.py "$RUNNER_TEMP/graph/out/ios_release" "$out" "$RUNNER_TEMP/latest-index"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: original-final-link-graph-audit-x64
+          path: lab-output/original-final-link-graph-audit
+          retention-days: 30
