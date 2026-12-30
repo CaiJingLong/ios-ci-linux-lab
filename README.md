@@ -150,3 +150,10 @@ With Clang 20 and the open-source isim compatibility headers (header extraction 
 - [x86_64 Scion experimental output](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52662801195/artifacts/18205115310)
 
 A future full-engine port would need a real Linux-host Darwin toolchain/SDK-compatible ABI, source dependency builds, Objective-C++ and Swift embedding (including generated Swift headers), and an actual Apple-device-validated Metal library path. A small device test that calls Metal's public library-loading API on these candidates is a useful next validation, but has not been performed. The preceding complete **unsigned app bundle** experiment used an official prebuilt engine rather than building the engine from source, and remains a separate result.
+
+
+## Continued Linux iPhoneOS engine port (2026-12-30)
+
+See the living [12-milestone Engine port TODO](ENGINE_PORT_TODO.md) for current evidence, blockers and next steps. The new independent workflows ([device-correct common native source](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52666026731), [upstream GN Linux host port](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52667948282)) use real upstream source and explicit device target macros. The full GN graph has now generated successfully on **both** Linux architectures; the local x64 Ninja plan has 5,085 steps, and actual GN/Ninja compiled 69/69 FML/Impeller geometry ARM64 iPhoneOS LTO objects with the exact DEPS-pinned Clang 24. Full source-built framework, Swift, final Metal and physical-device runtime remain unverified.
+
+[Independent unsigned native device verification App](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52666138087/artifacts/18206270680) ([signing/test guide](device-engine-probe/README.md)) is ready for the user's iPhone; it verifies original source-built HourFormat and actual device Metal checks and does not contain a prebuilt Flutter.framework. Please report actual device results before claiming the Scion candidates are Apple-compatible.
