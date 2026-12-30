@@ -1,0 +1,34 @@
+[
+  {
+    "id": 18246771537,
+    "name": "compute-reflection3",
+    "sha": "6b56d58b40b7f3645278e5160c3c860df0b4b3a3ccd3e5be4a4da23e2d09ca65",
+    "expected_new": 3,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18246218123,
+    "name": "abseil29-combined",
+    "sha": "6d46cd98dcf2877bf31a11c99031f3c1e6e28f7744406d5ffdcd78f31914e892",
+    "expected_new": 1,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18246722563,
+    "name": "embedder18",
+    "sha": "480f06128e24bf7bf0e762ddf3ff8670444a35bdef9219e756e981e3240bb87f",
+    "expected_new": 18,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  },
+  {
+    "id": 18248420142,
+    "name": "shell-portable6",
+    "sha": "509c88ce405ec27f6b0930b2aaeecdb9f7fa0c4c18f81d29f4ade35614a70cd4",
+    "expected_new": 6,
+    "role": "incremental actual retained source payload",
+    "policy": "candidate"
+  }
+]
