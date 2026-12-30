@@ -1,7 +1,7 @@
 name: Original Flutter GPU missing GN targets to native iPhoneOS
 on:
   push:
-    branches: [engine-parallel-flow]
+    branches: [engine-parallel-flutter-gpu]
     paths:
       - '.github/workflows/linux-flutter-gpu-gn-native.yml'
       - 'scripts/linux-flutter-gpu-gn-native.sh'
