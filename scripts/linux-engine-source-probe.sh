@@ -31,6 +31,9 @@ git -C "$src" -c protocol.version=2 fetch --depth 1 --filter=blob:none origin "$
 git -C "$src" sparse-checkout init --cone
 git -C "$src" sparse-checkout set engine/src/build engine/src/flutter/fml engine/src/flutter/impeller \
   engine/src/flutter/shell/platform/darwin engine/src/flutter/tools engine/scripts bin/internal
+if [ "$mode" = native ]; then
+  git -C "$src" sparse-checkout set engine/src/build engine/src/flutter engine/scripts bin/internal
+fi
 git -C "$src" checkout --detach FETCH_HEAD
 test "$(git -C "$src" rev-parse HEAD)" = "$revision"
 printf '%s\n' "$revision" > "$out/source-revision.txt"
@@ -156,6 +159,11 @@ PY
   fi
   ;;
 native)
+  # Match the minimum Clang release required by the compatibility libc++.
+  sudo apt-get install -y --no-install-recommends clang-20 llvm-20 lld-20
+  export PATH="/usr/lib/llvm-20/bin:$PATH"
+  clang --version
+  ld64.lld --version
   # A separate source-level compatibility probe on real engine translation
   # units using an openly available compatibility header set. Only extract
   # headers from isim; do NOT use its x86 simulator dylibs or executable.
@@ -173,7 +181,9 @@ native)
     printf '#include <_isim_cdefs.h>\n' > "$sdk/usr/include/sys/cdefs.h"
   fi
   flags=(-target arm64-apple-ios15.0 -fobjc-arc -fblocks -fno-exceptions -fno-stack-protector \
-    -isysroot "$sdk" -F"$sdk/System/Library/Frameworks" -I "$src" -Werror)
+    -isysroot "$sdk" -F"$sdk/System/Library/Frameworks" -I "$src" -I "$src/flutter" 
+    -I "$src/flutter/shell/platform/darwin/common/framework/Headers" 
+    -I "$src/flutter/shell/platform/darwin/ios/framework/Headers" -Werror)
   files=(
     flutter/shell/platform/darwin/common/framework/Source/FlutterHourFormat.mm
     flutter/shell/platform/darwin/common/framework/Source/FlutterChannels.mm
@@ -195,7 +205,7 @@ native)
   cat > "$abi/Foundation/Foundation.h" <<'OBJC'
 #ifndef LAB_PUBLIC_FOUNDATION_ABI_H
 #define LAB_PUBLIC_FOUNDATION_ABI_H
-typedef _Bool BOOL;
+typedef bool BOOL;
 typedef unsigned long NSUInteger;
 typedef long NSInteger;
 typedef struct _NSRange { NSUInteger location; NSUInteger length; } NSRange;
