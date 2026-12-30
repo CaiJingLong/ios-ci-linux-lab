@@ -1,0 +1,61 @@
+name: Archive and strictly link existing BoringSSL iPhoneOS objects
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/linux-boringssl-archive-link.yml', 'scripts/archive-boringssl-native-stage.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            artifact: 18219910114
+            zip_sha: 159e9d1ad5894afb91f7c8423bb7f0ce6aaa5eb9fa19c041a9666078f124a675
+            tar_sha: 2fcede16b31ebad1f6c98e1e80d7171a308cad2f8ab37a9383bf397c4fd8e986
+            host: linux-amd64
+            clang_sha: 6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3
+          - runner: ubuntu-24.04-arm
+            artifact: 18218989630
+            zip_sha: 3c5296b61723e6414d605e8a4f20584b66aa5d1b63c902b2101f12df0aa85234
+            tar_sha: cc14924f02f7ae0898c6b541363333c97f7eb44ba485450fe97e0a7a8aa7c821
+            host: linux-arm64
+            clang_sha: d9184447ddffff3697036c312e6faf884f27ccb6889475737ee3e6d1e7603861
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Retrieve exact existing successful BoringSSL object artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/bssl-archive"
+          cd "$RUNNER_TEMP/bssl-archive"
+          gh api repos/CaiJingLong/ios-ci-linux-lab/actions/artifacts/${{ matrix.artifact }}/zip > source.zip
+          echo "${{ matrix.zip_sha }}  source.zip" | sha256sum -c
+          unzip -p source.zip boringssl-native-device-objects.tar.gz > source.tar.gz
+          echo "${{ matrix.tar_sha }}  source.tar.gz" | sha256sum -c
+      - name: Archive and inspect 442 existing native objects; attempt strict link
+        run: |
+          unset GH_TOKEN GITHUB_TOKEN
+          mkdir -p "$GITHUB_WORKSPACE/lab-output/bssl-archive-link"
+          cd "$RUNNER_TEMP/bssl-archive"
+          curl -fLsS --retry 2 --max-time 300 'https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/${{ matrix.host }}/+/git_revision:07d67299a15ce03b053736e2d31a668ee0576987' -o clang.zip
+          echo "${{ matrix.clang_sha }}  clang.zip" | sha256sum -c
+          unzip -q clang.zip -d clang
+          clang/bin/clang --version
+          set -o pipefail
+          python3 -u "$GITHUB_WORKSPACE/scripts/archive-boringssl-native-stage.py" source.tar.gz "$PWD/clang/bin" "$PWD/work" "$GITHUB_WORKSPACE/lab-output/bssl-archive-link" | tee "$GITHUB_WORKSPACE/lab-output/bssl-archive-link/archive-link.log"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: boringssl-archive-link-${{ matrix.runner }}
+          path: lab-output/bssl-archive-link
+          compression-level: 0
+          retention-days: 30
