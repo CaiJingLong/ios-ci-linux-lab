@@ -58,6 +58,7 @@ p.write_text(s)
 PY
 cp "$sdk/usr/include/TargetConditionals.h" "$out/TargetConditionals.device.h"
 python3 "$root/scripts/adapt-engine-device-headers.py" "$sdk" "$out/public-headers.patch"
+python3 "$root/scripts/adapt-metal-device-headers.py" "$sdk" "$out/metal-public-headers.patch"
 args="target_os=\"ios\" target_cpu=\"arm64\" dart_target_arch=\"arm64\" is_debug=false flutter_runtime_mode=\"release\" use_ios_simulator=false ios_use_simulator=false buildtools_path=\"//flutter/buildtools\" enable_unittests=false is_clang=true use_rbe=false ios_sdk_path=\"$sdk\" engine_version=\"$rev\" content_hash=\"$hash\" skia_version=\"$skia\" dart_version=\"$dart\" shell_enable_metal=true skia_use_metal=true shell_enable_gl=false skia_use_gl=false slimpeller=true skia_enable_ganesh=false skia_enable_graphite=false skia_gl_standard=\"gles\""
 cd "$src"
 probe() {
@@ -176,6 +177,9 @@ for i in $(seq 1 35); do
       probe metal-gn-sources "$work/gn" desc out/ios_release //flutter/impeller/renderer/backend/metal:metal sources --script-executable="$(command -v python3)"
       test "$(cat "$out/metal-gn-sources.exit")" = 0
       ninja -C out/ios_release -t targets all | awk -F ': ' '$1 ~ /^obj\/flutter\/impeller\/renderer\/backend\/metal\/[^:]+\.o$/ {print $1}' | sort -u > "$out/metal-device-targets.txt"
+      cp "$out/metal-device-targets.txt" "$out/metal-all-device-targets.txt"
+      grep -E '/metal\.(allocator_mtl|blit_pass_mtl|command_buffer_mtl|context_mtl|gpu_tracer_mtl|pipeline_library_mtl|render_pass_mtl|surface_mtl)\.o$' "$out/metal-all-device-targets.txt" > "$out/metal-device-targets.txt"
+      test "$(wc -l < "$out/metal-device-targets.txt")" -eq 8
       mapfile -t metal_targets < "$out/metal-device-targets.txt"
       echo "METAL_UPSTREAM_NATIVE_TARGETS ${#metal_targets[@]}"
       test "${#metal_targets[@]}" -gt 0
@@ -298,7 +302,7 @@ PY
       probe metal-object-check python3 "$root/scripts/verify-metal-target-objects.py" "$src/out/ios_release" "$clang_dir/bin/clang" "$out" "${#metal_targets[@]}"
       test "$(cat "$metal_exit")" = 0
       test "$(cat "$out/metal-object-check.exit")" = 0
-      echo METAL_BACKEND_NATIVE_OBJECTS_VERIFIED_NO_SHADER_LINK_NO_RUNTIME > "$out/status.txt"
+      echo METAL_REMAINING_EIGHT_OBJECTS_VERIFIED_NO_SHADER_LINK_NO_RUNTIME > "$out/status.txt"
       exit 0
     fi
     # Each individual target below comes from upstream's real GN graph.
