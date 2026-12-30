@@ -1,0 +1,32 @@
+name: Native iPhone verifier for all upstream Impeller MSL (unsigned)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/linux-device-msl-runtime-verifier.yml','scripts/linux-device-msl-verifier.sh','scripts/sign-msl-runtime-verifier.sh','device-msl-verifier/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verifier:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install public LLVM cross compiler
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends clang lld llvm zip unzip
+          echo /usr/lib/llvm-18/bin >> "$GITHUB_PATH"
+      - name: Generate all exact Impeller iOS MSL from pinned upstream source
+        run: bash scripts/linux-engine-source-probe.sh shaders
+      - name: Build native iPhoneOS verifier and package exact MSL sources
+        run: bash scripts/linux-device-msl-verifier.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: all-impeller-msl-device-verifier
+          path: lab-output/device-msl-verifier/
+          retention-days: 14
+          if-no-files-found: warn
