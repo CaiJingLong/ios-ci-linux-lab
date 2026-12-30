@@ -1,0 +1,33 @@
+name: Pure Dart iPhoneOS AOT runtime fixture
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/linux-pure-dart-ios-aot.yml', 'scripts/pure-dart-ios-aot.sh', 'scripts/flutter-arm64-aot.sh', 'pure-dart-probe/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  attestations: read
+jobs:
+  pure-aot:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify matching compiler manifest, checksum and attestation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/flutter-arm64-aot.sh verify
+      - name: Standalone Dart kernel and ARM64 iPhoneOS snapshot
+        run: bash scripts/pure-dart-ios-aot.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pure-dart-ios-aot-${{ matrix.runner }}
+          path: lab-output/pure-dart-ios-aot-*
+          retention-days: 14
