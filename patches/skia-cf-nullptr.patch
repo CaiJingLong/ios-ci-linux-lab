@@ -1,0 +1,44 @@
+--- a/include/ports/SkCFObject.h
++++ b/include/ports/SkCFObject.h
+@@ -67,7 +67,7 @@
+      */
+     ~sk_cfp() {
+         SkCFSafeRelease(fObject);
+-        SkDEBUGCODE(fObject = nil);
++        SkDEBUGCODE(fObject = nullptr);
+     }
+ 
+     sk_cfp<T>& operator=(std::nullptr_t) { this->reset(); return *this; }
+@@ -94,7 +94,7 @@
+         return *this;
+     }
+ 
+-    explicit operator bool() const { return this->get() != nil; }
++    explicit operator bool() const { return this->get() != nullptr; }
+ 
+     T get() const { return fObject; }
+     T operator*() const {
+@@ -106,7 +106,7 @@
+      *  Adopt the new object, and call CFRelease() on any previously held object (if not null).
+      *  No call to CFRetain() will be made.
+      */
+-    void reset(T object = nil) {
++    void reset(T object = nullptr) {
+         // Need to unref after assigning, see
+         // http://wg21.cmeerw.net/lwg/issue998
+         // http://wg21.cmeerw.net/lwg/issue2262
+@@ -132,12 +132,12 @@
+      */
+     [[nodiscard]] T release() {
+         T obj = fObject;
+-        fObject = nil;
++        fObject = nullptr;
+         return obj;
+     }
+ 
+ private:
+-    T fObject = nil;
++    T fObject = nullptr;
+ };
+ 
+ template <typename T> inline bool operator==(const sk_cfp<T>& a,

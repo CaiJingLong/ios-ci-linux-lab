@@ -6,7 +6,7 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 work="${RUNNER_TEMP:?}/engine-gn-port"
 out="$root/lab-output/engine-gn-port"
 focus="${ENGINE_GN_FOCUS:-framework}"
-case "$focus" in framework|dart-aot) ;; *) exit 2 ;; esac
+case "$focus" in framework|dart-aot|skia) ;; *) exit 2 ;; esac
 mkdir -p "$work" "$out"
 exec > >(tee "$out/probe.log") 2>&1
 rev=95122026668d749d712dbdb069255e7385e5029f
@@ -130,6 +130,21 @@ for i in $(seq 1 35); do
       "$work/gn" desc out/ios_release "$dart_label" deps --all --script-executable="$(command -v python3)" > "$out/dart-aot-dependencies.txt"
       build_target=libdart_aotruntime
       ninja -C out/ios_release -t query "$build_target" | tee "$out/dart-aot-ninja-target.txt"
+    elif [ "$focus" = skia ]; then
+      python3 "$root/scripts/adapt-skia-device-headers.py" "$sdk" "$out/skia-public-headers.patch"
+      "$clang_dir/bin/clang++" -target arm64-apple-ios15.0 -isysroot "$sdk" -nostdinc++ -Werror -std=c++20 -c "$root/scripts/verify-skia-device-header-abi.cpp" -o "$out/skia-public-header-probe.o"
+      "$clang_dir/bin/llvm-objdump" --macho --private-headers "$out/skia-public-header-probe.o" > "$out/skia-public-header-probe.macho.txt"
+      grep -E 'platform[[:space:]]+ios' "$out/skia-public-header-probe.macho.txt"
+      echo SKIA_PUBLIC_HEADER_ABI_PROBE_COMPILED_IOS_ARM64
+      skia_dir="$src/flutter/third_party/skia"
+      test "$(git -C "$skia_dir" rev-parse HEAD)" = "$skia"
+      skia_patch="$root/patches/skia-cf-nullptr.patch"
+      git -C "$skia_dir" apply --check "$skia_patch"
+      git -C "$skia_dir" apply "$skia_patch"
+      cp "$skia_patch" "$out/skia-cf-nullptr.patch"
+      build_target=skparagraph
+      "$work/gn" desc out/ios_release //flutter/third_party/skia/modules/skparagraph:skparagraph deps --all --script-executable="$(command -v python3)" > "$out/skparagraph-dependencies.txt"
+      ninja -C out/ios_release -t query "$build_target" | tee "$out/skparagraph-ninja-target.txt"
     fi
     # Resolve genuine source files referenced by Ninja but not by GN imports.
     # Both phases are bounded. Retain any unresolvable CIPD/generated-input
@@ -209,6 +224,16 @@ PY
         cp "$archive" "$out/libdart_aotruntime.a"
       fi
       echo DART_AOT_UPSTREAM_TARGET_BUILD_VERIFIED_NO_RUNTIME_TEST > "$out/status.txt"
+      probe dart-closure python3 "$root/scripts/package-dart-aot-closure.py" "$src/out/ios_release" "$clang_dir/bin/clang" "$out"
+      test "$(cat "$out/dart-closure.exit")" = 0
+      exit 0
+    fi
+    if [ "$focus" = skia ]; then
+      probe skparagraph-ninja timeout 30m ninja -k 20 -C out/ios_release "$build_target"
+      probe skia-object-check python3 "$root/scripts/verify-skia-target-objects.py" "$src/out/ios_release" "$clang_dir/bin/clang" "$out" "$(cat "$out/skparagraph-ninja.exit")"
+      test "$(cat "$out/skparagraph-ninja.exit")" = 0
+      test "$(cat "$out/skia-object-check.exit")" = 0
+      echo SKPARAGRAPH_UPSTREAM_TARGET_BUILD_VERIFIED_NO_RUNTIME_TEST > "$out/status.txt"
       exit 0
     fi
     # Each individual target below comes from upstream's real GN graph.
