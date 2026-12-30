@@ -14,6 +14,35 @@ def canonical(args):
     if "/source/engine/src/" not in tool: return args
     prefix=tool.split("/source/engine/src/",1)[0]
     return [s.replace(prefix,"<WORK>").replace("linux-x64/clang","linux-HOST/clang").replace("linux-arm64/clang","linux-HOST/clang") for s in args]
+def effective_target_normalized(args):
+    norm=canonical(args)
+    if "--target=arm64-apple-darwin" in norm:
+        assert norm.count("--target=arm64-apple-darwin")==1
+        assert "-target" in norm and norm.index("--target=arm64-apple-darwin")<norm.index("-target") and norm[norm.index("-target")+1]=="arm64-apple-ios15.0"
+        norm.remove("--target=arm64-apple-darwin")
+    return norm
+def cc1_driver_proof(args,reference,t):
+    # Prove the historical extra target is shadowed, not a semantically
+    # different Apple target. Same real compiler, cwd, include/profile flags.
+    assert effective_target_normalized(args)==effective_target_normalized(reference)
+    with_shadow=list(args)
+    if "--target=arm64-apple-darwin" in reference and "--target=arm64-apple-darwin" not in args:
+        idx=reference.index("--target=arm64-apple-darwin")
+        with_shadow.insert(idx,"--target=arm64-apple-darwin")
+    def cc1(a):
+        r=subprocess.run(a+["-###"],cwd=build,capture_output=True,text=True,check=True)
+        commands=[]
+        for line in (r.stdout+r.stderr).splitlines():
+            if '"-cc1"' not in line and " -cc1 " not in line:continue
+            commands.append(shlex.split(line))
+        assert len(commands)==1,(t,r.stderr)
+        return commands[0],r.stderr
+    old,rawold=cc1(with_shadow);new,rawnew=cc1(args)
+    assert old==new,(t,old,new)
+    assert "-triple" in new and new[new.index("-triple")+1]=="arm64-apple-ios15.0.0",(t,new)
+    folder=out/"driver-proofs";folder.mkdir(exist_ok=True)
+    (folder/(pathlib.Path(t).name+".json")).write_text(json.dumps({"cc1_equal":True,"effective_triple":new[new.index("-triple")+1],"historical_shadowed_target":True,"original_cc1":old,"current_cc1":new},indent=2)+"\n")
+    print("CC1_EXACT_EQUAL_SHADOWED_TARGET",group,t,flush=True)
 def get_command(t):
     dest=build/t;cmds=[]
     for line in subprocess.check_output(["ninja","-C",str(build),"-t","commands",t],text=True).splitlines():
@@ -30,8 +59,9 @@ def get_command(t):
     # Historical baseline x64 target graph is actual. Host-specific compiler
     # paths normalize; target flags/source path must stay exact.
     reference=base_rows[t]["command"]
-    flags_match=canonical(args)==canonical(reference)
+    flags_match=effective_target_normalized(args)==effective_target_normalized(reference)
     assert flags_match,(t,canonical(args),canonical(reference))
+    cc1_driver_proof(args,reference,t)
     return args,source
 def verify(p):
     b=p.read_bytes()
