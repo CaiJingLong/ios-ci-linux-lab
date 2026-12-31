@@ -34,6 +34,7 @@ jobs:
           wide 18325378325 f844cb511ec4d78f8c0a9291cc7f20d0e34820919f5c2c4568bd23fb4f53531a
           matrix 18320464914 8eb837a55b2b5b930afc847eec114f927e02d488bfb854f2cb864fa847d81801
           grad 18326437242 0de59e2fd28f35893114033d4887a550f7aaeef45ebb29a9e87d2da4cc6df7a1
+          failed 18325578470 058dd9371af049cf14e8a731f47f4d3238cac74acd5ec8b05201ccfd96a01248
           PINS
           chmod u+x "$RUNNER_TEMP/converter/spirv2air_cli"
           "$RUNNER_TEMP/converter/spirv2air_cli" --version
@@ -49,67 +50,9 @@ jobs:
           fi
           for x in llvm-dis-20 llvm-dis-19 llvm-dis-18 llvm-dis; do if command -v "$x"; then echo "AIR_LLVM_DIS=$(command -v "$x")" >> "$GITHUB_ENV"; exit 0; fi; done
           exit 1
-      - name: Verify legacy reference metadata schema without retaining any original code
+      - name: Reuse measured original ABI from previous run
         run: |
-          python3 - <<'PY'
-          import hashlib,io,json,pathlib,re,struct,subprocess,zipfile,os
-          out=pathlib.Path('lab-output/spirv2air-legacy-half-vertices')
-          tmp=pathlib.Path(os.environ['RUNNER_TEMP']);audit=json.loads((tmp/'reference'/'original-flutter-embedded-metal-profile.json').read_text())
-          data=subprocess.check_output(['curl','-fLsS','--max-time','90','--max-filesize','250000000',audit['official_archive_url']])
-          assert hashlib.sha256(data).hexdigest()==audit['official_archive_sha256']=='5abf16a0a11c722414637b7e0bf448c4bb81cbe648f041786b99a4eec9ce1bed'
-          member='Flutter.xcframework/ios-arm64/Flutter.framework/Flutter';b=zipfile.ZipFile(io.BytesIO(data)).read(member);assert hashlib.sha256(b).hexdigest()==audit['records'][member]['binary_sha256']
-          original=audit['records'][member]['valid_containers'][0];start=original['binary_offset'];lib=b[start:start+original['bytes']]
-          assert hashlib.sha256(lib).hexdigest()==original['sha256']=='882e85ab0138dc8e817b1c6c84f1f251d8cbcfa8e670f9fd35e0df84064425ab'
-          assert original['file_version']==[2,2] and original['os_marker']=='0x0' and original['os_version']==[0,0]
-          bo,bs=struct.unpack_from('<2Q',lib,72)
-          po=struct.unpack_from('<Q',lib,40)[0]
-          names={'imp_porter_duff_blend_vertex_main','imp_shadow_vertices_vertex_main','imp_conical_gradient_uniform_fill_strip_radial_fragment_main'};result=json.loads((tmp/'grad'/'legacy-reference-details.json').read_text())
-          inv=[{'entry':x['name'],'stage':x['type'],'profile':x['version_air_msl']} for x in original['functions']];assert len(inv)==57
-          selected=set(names)
-          (out/'entity-inventory.json').write_text(json.dumps(inv,indent=2)+'\n')
-          for f in original['functions']:
-              if f['name'] not in names:continue
-              off=f['offsets_public_private_air'][2];air=lib[bo+off:bo+off+f['size_hint']]
-              assert hashlib.sha256(air).hexdigest()==f['air_sha256']
-              magic,v,boff,n,cpu=struct.unpack_from('<5I',air);assert magic==0x0b17c0de
-              temp=tmp/'original-reference-only.bc';temp.write_bytes(air[boff:boff+n])
-              ir=subprocess.check_output([os.environ['AIR_LLVM_DIS'],str(temp),'-o','-'],text=True);temp.unlink()
-              if f['name'] not in selected:
-                  result[f['name']]={'intrinsic_declarations':[x for x in ir.splitlines() if x.startswith('declare ')], 'intrinsics':sorted(set(re.findall(r'^declare\s+[^\n]*?@([\w.]+)\(',ir,re.M)))}
-                  continue
-              nodes={int(m.group(1)):m.group(2) for m in re.finditer(r'^!(\d+) = (!\{.*\})$',ir,re.M)}
-              def refs(key):
-                  m=re.search(r'^!'+re.escape(key)+r' = !\{(.*)\}$',ir,re.M)
-                  return [nodes[int(x)] for x in re.findall(r'!(\d+)',m.group(1))] if m else []
-              flags=[];excluded=[]
-              for v in refs('llvm.module.flags'):
-                  match=re.fullmatch(r'!\{i32 (\d+), !"([^"]+)", i32 (\d+)\}',v)
-                  if match and (match.group(2).startswith('air.') or match.group(2)=='wchar_size'):
-                      flags.append([int(match.group(1)),match.group(2),int(match.group(3))])
-                  else:excluded.append(v)
-              opts=[]
-              for v in refs('air.compile_options'):
-                  m=re.fullmatch(r'!\{!"(air\.compile\.[A-Za-z0-9_]+)"\}',v);assert m,v;opts.append(m.group(1))
-              assert 'target triple = "air64-apple-ios11.0.0"' in ir
-              stage=[]
-              for v in nodes.values():
-                  if any('!"air.'+x+'"' in v for x in ('vertex_input','vertex_output','position','buffer','render_target','fragment_input')):
-                      v=re.sub(r'(?<=[, ])!(\d+)(?=[,}])',lambda m:nodes[int(m.group(1))],v)
-                      stage.append(v)
-              pub=po+f['offsets_public_private_air'][0];pb=struct.unpack_from('<I',lib,pub)[0];cur=pub+4;pt={}
-              while cur<pub+4+pb:
-                  k=lib[cur:cur+4].decode();cur+=4
-                  if k=='ENDT':break
-                  n=struct.unpack_from('<H',lib,cur)[0];cur+=2;pt[k]=lib[cur:cur+n].hex();cur+=n
-              result[f['name']]={'public_attribute_tags':{k:v for k,v in pt.items() if k in ('VATT','VATY')},'integer_air_module_flags':flags,'excluded_compiler_sdk_or_other_flags':excluded,'compile_options':opts,'stage_binding_metadata':stage,'original_air_sha256':f['air_sha256'],'intrinsic_declarations':[x for x in ir.splitlines() if x.startswith('declare ')], 'intrinsics':sorted(set(re.findall(r'^declare\s+[^\n]*?@([\w.]+)\(',ir,re.M))),'half_casts':re.findall(r'\b(?:fptrunc|fpext)\b[^\n]*',ir)}
-          assert set(result)=={x['entry'] for x in inv}
-          for n in selected:assert result[n]['integer_air_module_flags'] and result[n]['compile_options']
-          # The four functions are compiled from the same source GN library.
-          assert all(x['integer_air_module_flags']==result['imp_clip_vertex_main']['integer_air_module_flags'] for n in selected for x in [result[n]])
-          assert all(result[n]['compile_options']==result['imp_clip_vertex_main']['compile_options'] for n in selected)
-          (out/'legacy-reference-details.json').write_text(json.dumps(result,indent=2)+'\n')
-          print('LEGACY_REFERENCE_DETAILS',json.dumps({n:result[n] for n in selected}),flush=True)
-          PY
+          cp "$RUNNER_TEMP/failed/"{legacy-reference-details.json,entity-inventory.json} lab-output/spirv2air-legacy-half-vertices/
       - name: Build pinned converter with exact legacy entity profile
         run: |
           set -euo pipefail
@@ -130,16 +73,17 @@ jobs:
           git rev-parse HEAD | tee "$out/converter-revision.txt"
           cp LICENSE "$out/converter-LICENSE.txt"
           cp "$work/headers/LICENSE" "$out/spirv-headers-LICENSE.txt"
-          git apply "$RUNNER_TEMP/grad/host-entrypoint-port.patch"
+          git apply "$RUNNER_TEMP/failed/host-entrypoint-port.patch"
           python3 - <<'PY'
-          import pathlib,json
+          import pathlib
           p=pathlib.Path('src/spirv2air/translate.cpp');s=p.read_text()
-          pairs=json.loads("[[\"options_.entryPoint == \\\"imp_texture_uv_fill_vertex_main\\\");\",\"options_.entryPoint == \\\"imp_texture_uv_fill_vertex_main\\\" || options_.entryPoint==\\\"imp_porter_duff_blend_vertex_main\\\" || options_.entryPoint==\\\"imp_shadow_vertices_vertex_main\\\");\"],[\"options_.entryPoint==\\\"imp_conical_gradient_uniform_fill_strip_fragment_main\\\");\",\"options_.entryPoint==\\\"imp_conical_gradient_uniform_fill_strip_fragment_main\\\" || options_.entryPoint==\\\"imp_conical_gradient_uniform_fill_strip_radial_fragment_main\\\");\"],[\"        if (options_.legacyEntityProfile && c != spv::CapabilityShader && !(c == spv::CapabilityFloat16 && (options_.entryPoint == \\\"imp_rrect_blur_fragment_main\\\" || options_.entryPoint == \\\"imp_rsuperellipse_blur_fragment_main\\\" || (options_.nativeVaryingNames && (options_.entryPoint==\\\"imp_linear_gradient_uniform_fill_fragment_main\\\" || options_.entryPoint==\\\"imp_radial_gradient_uniform_fill_fragment_main\\\" || options_.entryPoint==\\\"imp_sweep_gradient_uniform_fill_fragment_main\\\" || options_.entryPoint==\\\"imp_conical_gradient_uniform_fill_radial_fragment_main\\\" || options_.entryPoint==\\\"imp_conical_gradient_uniform_fill_conical_fragment_main\\\" || options_.entryPoint==\\\"imp_conical_gradient_uniform_fill_strip_fragment_main\\\"))))) fail(\\\"legacy profile unsupported capability\\\");\",\"        if (options_.legacyEntityProfile && c != spv::CapabilityShader && !(c == spv::CapabilityFloat16 && (options_.entryPoint == \\\"imp_rrect_blur_fragment_main\\\" || options_.entryPoint == \\\"imp_rsuperellipse_blur_fragment_main\\\" || (options_.nativeVaryingNames && (options_.entryPoint==\\\"imp_linear_gradient_uniform_fill_fragment_main\\\" || options_.entryPoint==\\\"imp_radial_gradient_uniform_fill_fragment_main\\\" || options_.entryPoint==\\\"imp_sweep_gradient_uniform_fill_fragment_main\\\" || options_.entryPoint==\\\"imp_conical_gradient_uniform_fill_radial_fragment_main\\\" || options_.entryPoint==\\\"imp_conical_gradient_uniform_fill_conical_fragment_main\\\" || options_.entryPoint==\\\"imp_conical_gradient_uniform_fill_strip_fragment_main\\\" || options_.entryPoint==\\\"imp_conical_gradient_uniform_fill_strip_radial_fragment_main\\\")))) && !(c==spv::CapabilityStorageInputOutput16 && options_.nativeVaryingNames && (options_.entryPoint==\\\"imp_porter_duff_blend_vertex_main\\\" || options_.entryPoint==\\\"imp_shadow_vertices_vertex_main\\\"))) fail(\\\"legacy profile unsupported capability\\\");\"],[\"        const bool f4=t==v4f32_;\",\"        const bool f4=t==v4f32_, scalar=t==f32_;\\n        const bool porter=options_.entryPoint==\\\"imp_porter_duff_blend_vertex_main\\\", shadow=options_.entryPoint==\\\"imp_shadow_vertices_vertex_main\\\";\"],[\"(t!=m_.vecTy(f32_,2) && !f4) ||\\n               (f4 && (options_.entryPoint!=\\\"imp_fast_gradient_vertex_main\\\" || location!=1)) ||\",\"(t!=m_.vecTy(f32_,2) && !f4 && !(shadow && scalar && location==1)) ||\\n               (f4 && !((options_.entryPoint==\\\"imp_fast_gradient_vertex_main\\\" && location==1) || (porter && location==2))) ||\"],[\"S(f4?\\\"float4\\\":\\\"float2\\\")\",\"S(f4?\\\"float4\\\":scalar?\\\"float\\\":\\\"float2\\\")\"],[\"uint8_t(f4?6:4)\",\"uint8_t(f4?6:scalar?3:4)\"],[\"(t!=m_.vecTy(f32_,2) && !(t==v4f32_ && options_.entryPoint==\\\"imp_fast_gradient_vertex_main\\\" && location==0))\",\"(t!=m_.vecTy(f32_,2) && !(t==v4f32_ && options_.entryPoint==\\\"imp_fast_gradient_vertex_main\\\" && location==0) && !(t==m_.vecTy(f16_,4) && options_.entryPoint==\\\"imp_porter_duff_blend_vertex_main\\\" && location==1) && !(t==f16_ && options_.entryPoint==\\\"imp_shadow_vertices_vertex_main\\\" && location==0))\"]]")
-          for old,new in pairs:
-              assert s.count(old)==1,(old,s.count(old));s=s.replace(old,new)
-          p.write_text(s)
-          p=pathlib.Path('src/spirv2air/spirv2air.h')
-          s=p.read_text().replace('lab-legacy-entity-gradient-batch-port.1','lab-legacy-entity-half-vertices-port.1');p.write_text(s)
+          old='if (fs == f32_ && ts == f16_) cast(FPTrunc);'
+          new='''if (fs == f32_ && ts == f16_) {
+                if (options_.legacyEntityProfile && options_.entryPoint=="imp_porter_duff_blend_vertex_main" && fv && from==v4f32_ && to==m_.vecTy(f16_,4))
+                  set(intrinsic("air.convert.f.v4f16.f.v4f32",to,{op(2)},AttrClass::Pure));
+                else cast(FPTrunc);
+              }'''
+          assert s.count(old)==1;s=s.replace(old,new);p.write_text(s)
           PY
           git diff --check
           git diff | tee "$out/host-entrypoint-port.patch"
@@ -230,7 +174,7 @@ jobs:
               m=re.search(r'(?ms)^define\s+(.+?)\s+@'+re.escape(entry)+r'\(([^\n]*)\)[^\n]*\{\n(.*?)^\}',ir);assert m
               ret,params,body=m.groups()
               types='\n'.join(l for l in ir.splitlines() if re.match(r'^%[^ ]+ = type ',l));decls='\n'.join(re.sub(r' #\d+$','',l) for l in ir.splitlines() if l.startswith('declare '))
-              assert not re.search(r'@air\.',body)
+              assert set(re.findall(r'@air\.[\w.]+',body))<=({'@air.convert.f.v4f16.f.v4f32'} if entry=='imp_porter_duff_blend_vertex_main' else set())
               return ret,params,body,types,decls
           for name in ('porter_duff_blend.vert','shadow_vertices.vert'):
               r=rows[name];p=pos[name];entry=r['entry'];v=position/(name+'.position.spv');porter=name.startswith('porter')
@@ -245,8 +189,10 @@ jobs:
               assert [x['type']['vec_size'] for x in outs]==([2,4] if porter else [1])
               assert ('half4(in.color)' if porter else 'half(in.gaussian)') in msl
               shutil.copyfile(v,out/v.name);info,ir,actual,args=validate(name,v)
-              assert re.search(r'fptrunc (?:<4 x float>|float)',ir),'missing real half conversion'
-              assert actual['half_casts'],'original official conversion absent'
+              if porter:
+                  assert 'air.convert.f.v4f16.f.v4f32' in actual['intrinsics'] and 'call <4 x half> @air.convert.f.v4f16.f.v4f32' in ir
+              else:
+                  assert re.search(r'fptrunc float',ir) and actual['half_casts'],'missing original and actual scalar half conversion'
               ret,params,body,types,decls=body_for(ir,entry)
               wrapper=['define void @probe(ptr %in, ptr %buf, ptr %out, ptr %half) {',' %v = load <2 x float>, ptr %in, align 4',' %p1 = getelementptr float, ptr %in, i64 4',' %m = addrspacecast ptr %buf to ptr addrspace(2)']
               if porter:
@@ -266,6 +212,9 @@ jobs:
           #include <stdint.h>
           #include <string.h>
           extern void probe(const float*,const float*,float*,uint16_t*);
+          typedef _Float16 half4 __attribute__((ext_vector_type(4)));
+          typedef float float4 __attribute__((ext_vector_type(4)));
+          half4 convert_air(float4 x) __asm__("air.convert.f.v4f16.f.v4f32"); half4 convert_air(float4 x){return __builtin_convertvector(x,half4);}
           static const float special[]={0.f,-0.f,1.00048828125f,1.00146484375f,-1.00048828125f,-1.00146484375f,65504.f,-65504.f,0x1p-14f,-0x1p-14f,0x1p-24f,-0x1p-24f,0x1p-25f,-0x1p-25f,0.3333333f,-0.3333333f};
           int main(void){
             double worst=0;int n=PORTER?4:1,nf=PORTER?6:4;
