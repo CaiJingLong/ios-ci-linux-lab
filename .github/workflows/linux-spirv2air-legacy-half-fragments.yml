@@ -1,0 +1,507 @@
+name: Legacy Flutter half fragment and native sampled image ABI batch (Linux)
+on:
+  push:
+    branches: [engine-metal-legacy-half-fragments]
+    paths: ['.github/workflows/linux-spirv2air-legacy-half-fragments.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Restore verified original inputs and existing converter (no rebuild)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p lab-output/spirv2air-legacy-half-fragments
+          while read -r name id sha; do
+            timeout 90s gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$name.zip"
+            echo "$sha  $RUNNER_TEMP/$name.zip" | sha256sum -c
+            unzip -q "$RUNNER_TEMP/$name.zip" -d "$RUNNER_TEMP/$name"
+            echo "$name $id $sha" >> lab-output/spirv2air-legacy-half-fragments/inputs.txt
+          done <<'PINS'
+          shaders 18292081518 3c67986e74ad28bb05a8c4fc194d11aee3508b7775987d81d4552d73f74ac24b
+          converter 18323211452 23eb35071fc55a5d919ab84ceb0c1cbe51c2cd490b6c2a0875a71a6d8422a1ef
+          reference 18325100961 ff942a50782b3b64a15da15ff32ca11eb94f83d6efc35c0c42a07ee3009cb3ae
+          position 18323220263 978b928fe857a0f2bbf6604a37969965c81fe0958acddb207fe959b156f4670d
+          legacy 18325286382 b01f7d545ffba33496ab2de6092ebba9ad160a9d4ab3c5eae488ceab4ac9b5b5
+          varying 18323612557 ebb221b8e7bdd418fcc20f9759ba66096af2bc659e682aad8f458d91157599fa
+          family 18324712814 f011c596dca2337d65e6c8ceeda3bff1eff9fdf05972c1bcea7056661072db40
+          blur 18326156134 63d5cf48ace2d726b0c584145dacb8e4fe15d783e6e444550d31f25a78b083f8
+          wide 18325378325 f844cb511ec4d78f8c0a9291cc7f20d0e34820919f5c2c4568bd23fb4f53531a
+          matrix 18320464914 8eb837a55b2b5b930afc847eec114f927e02d488bfb854f2cb864fa847d81801
+          grad 18326437242 0de59e2fd28f35893114033d4887a550f7aaeef45ebb29a9e87d2da4cc6df7a1
+          half 18325778928 83881c486c528abe3a0277f04c50ced706d193b2574985fd25dfa2cb65224b98
+          PINS
+          chmod u+x "$RUNNER_TEMP/converter/spirv2air_cli"
+          "$RUNNER_TEMP/converter/spirv2air_cli" --version
+          sha256sum "$RUNNER_TEMP/converter/spirv2air_cli"
+      - name: Restore tools only if missing (bounded)
+        run: |
+          set -euo pipefail
+          if ! command -v spirv-val; then
+            if ! timeout 75s sudo apt-get install -y --no-install-recommends spirv-tools; then
+              timeout 90s sudo apt-get update -qq
+              timeout 75s sudo apt-get install -y --no-install-recommends spirv-tools
+            fi
+          fi
+          for x in llvm-dis-20 llvm-dis-19 llvm-dis-18 llvm-dis; do if command -v "$x"; then echo "AIR_LLVM_DIS=$(command -v "$x")" >> "$GITHUB_ENV"; exit 0; fi; done
+          exit 1
+      - name: Verify legacy reference metadata schema without retaining any original code
+        run: |
+          python3 - <<'PY'
+          import hashlib,io,json,pathlib,re,struct,subprocess,zipfile,os
+          out=pathlib.Path('lab-output/spirv2air-legacy-half-fragments')
+          tmp=pathlib.Path(os.environ['RUNNER_TEMP']);audit=json.loads((tmp/'reference'/'original-flutter-embedded-metal-profile.json').read_text())
+          data=subprocess.check_output(['curl','-fLsS','--max-time','90','--max-filesize','250000000',audit['official_archive_url']])
+          assert hashlib.sha256(data).hexdigest()==audit['official_archive_sha256']=='5abf16a0a11c722414637b7e0bf448c4bb81cbe648f041786b99a4eec9ce1bed'
+          member='Flutter.xcframework/ios-arm64/Flutter.framework/Flutter';b=zipfile.ZipFile(io.BytesIO(data)).read(member);assert hashlib.sha256(b).hexdigest()==audit['records'][member]['binary_sha256']
+          original=audit['records'][member]['valid_containers'][0];start=original['binary_offset'];lib=b[start:start+original['bytes']]
+          assert hashlib.sha256(lib).hexdigest()==original['sha256']=='882e85ab0138dc8e817b1c6c84f1f251d8cbcfa8e670f9fd35e0df84064425ab'
+          assert original['file_version']==[2,2] and original['os_marker']=='0x0' and original['os_version']==[0,0]
+          bo,bs=struct.unpack_from('<2Q',lib,72)
+          po=struct.unpack_from('<Q',lib,40)[0]
+          names={"imp_shadow_vertices_fragment_main","imp_texture_fill_fragment_main","imp_texture_fill_strict_src_fragment_main","imp_linear_to_srgb_filter_fragment_main","imp_srgb_to_linear_filter_fragment_main","imp_border_mask_blur_fragment_main"};result=json.loads((tmp/'half'/'legacy-reference-details.json').read_text())
+          inv=[{'entry':x['name'],'stage':x['type'],'profile':x['version_air_msl']} for x in original['functions']];assert len(inv)==57
+          selected=set(names)
+          (out/'entity-inventory.json').write_text(json.dumps(inv,indent=2)+'\n')
+          for f in original['functions']:
+              if f['name'] not in names:continue
+              off=f['offsets_public_private_air'][2];air=lib[bo+off:bo+off+f['size_hint']]
+              assert hashlib.sha256(air).hexdigest()==f['air_sha256']
+              magic,v,boff,n,cpu=struct.unpack_from('<5I',air);assert magic==0x0b17c0de
+              temp=tmp/'original-reference-only.bc';temp.write_bytes(air[boff:boff+n])
+              ir=subprocess.check_output([os.environ['AIR_LLVM_DIS'],str(temp),'-o','-'],text=True);temp.unlink()
+              if f['name'] not in selected:
+                  result[f['name']]={'intrinsic_declarations':[x for x in ir.splitlines() if x.startswith('declare ')], 'intrinsics':sorted(set(re.findall(r'^declare\s+[^\n]*?@([\w.]+)\(',ir,re.M)))}
+                  continue
+              nodes={int(m.group(1)):m.group(2) for m in re.finditer(r'^!(\d+) = (!\{.*\})$',ir,re.M)}
+              def refs(key):
+                  m=re.search(r'^!'+re.escape(key)+r' = !\{(.*)\}$',ir,re.M)
+                  return [nodes[int(x)] for x in re.findall(r'!(\d+)',m.group(1))] if m else []
+              flags=[];excluded=[]
+              for v in refs('llvm.module.flags'):
+                  match=re.fullmatch(r'!\{i32 (\d+), !"([^"]+)", i32 (\d+)\}',v)
+                  if match and (match.group(2).startswith('air.') or match.group(2)=='wchar_size'):
+                      flags.append([int(match.group(1)),match.group(2),int(match.group(3))])
+                  else:excluded.append(v)
+              opts=[]
+              for v in refs('air.compile_options'):
+                  m=re.fullmatch(r'!\{!"(air\.compile\.[A-Za-z0-9_]+)"\}',v);assert m,v;opts.append(m.group(1))
+              assert 'target triple = "air64-apple-ios11.0.0"' in ir
+              stage=[]
+              for v in nodes.values():
+                  if any('!"air.'+x+'"' in v for x in ('vertex_input','vertex_output','position','buffer','render_target','fragment_input','texture','sampler')):
+                      v=re.sub(r'(?<=[, ])!(\d+)(?=[,}])',lambda m:nodes[int(m.group(1))],v)
+                      stage.append(v)
+              pub=po+f['offsets_public_private_air'][0];pb=struct.unpack_from('<I',lib,pub)[0];cur=pub+4;pt={}
+              while cur<pub+4+pb:
+                  k=lib[cur:cur+4].decode();cur+=4
+                  if k=='ENDT':break
+                  n=struct.unpack_from('<H',lib,cur)[0];cur+=2;pt[k]=lib[cur:cur+n].hex();cur+=n
+              result[f['name']]={'public_attribute_tags':{k:v for k,v in pt.items() if k in ('VATT','VATY')},'integer_air_module_flags':flags,'excluded_compiler_sdk_or_other_flags':excluded,'compile_options':opts,'stage_binding_metadata':stage,'original_air_sha256':f['air_sha256'],'intrinsic_declarations':[x for x in ir.splitlines() if x.startswith('declare ')], 'intrinsics':sorted(set(re.findall(r'^declare\s+[^\n]*?@([\w.]+)\(',ir,re.M))),'sample_calls':[x.strip() for x in ir.splitlines() if 'call ' in x and '@air.sample_texture_2d.v4f16(' in x], 'half_casts':re.findall(r'\b(?:fptrunc|fpext)\b[^\n]*',ir)}
+          assert set(result)=={x['entry'] for x in inv}
+          for n in selected:assert result[n]['integer_air_module_flags'] and result[n]['compile_options']
+          # The four functions are compiled from the same source GN library.
+          assert all(x['integer_air_module_flags']==result['imp_clip_vertex_main']['integer_air_module_flags'] for n in selected for x in [result[n]])
+          assert all(result[n]['compile_options']==result['imp_clip_vertex_main']['compile_options'] for n in selected)
+          (out/'legacy-reference-details.json').write_text(json.dumps(result,indent=2)+'\n')
+          print('LEGACY_REFERENCE_DETAILS',json.dumps({n:result[n] for n in selected}),flush=True)
+          PY
+      - name: Build pinned converter with exact legacy entity profile
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/spirv2air-legacy-half-fragments"
+          exec > >(tee "$out/build.log") 2>&1
+          work="$RUNNER_TEMP/spirv2air-candidate"
+          mkdir -p "$work"
+          fetch_pin() {
+            git init -q "$1"
+            git -C "$1" remote add origin "$2"
+            timeout 2m git -C "$1" fetch --depth 1 origin "$3"
+            git -C "$1" checkout --detach FETCH_HEAD
+            test "$(git -C "$1" rev-parse HEAD)" = "$3"
+          }
+          fetch_pin "$work/converter" https://github.com/xenios-jp/spirv2air.git b8075d8e5ed43f5f0f4c2554629226daffb13370
+          fetch_pin "$work/headers" https://github.com/KhronosGroup/SPIRV-Headers.git ce4f29cd5a7b810166292fcf2bb0f7fb9918c60e
+          cd "$work/converter"
+          git rev-parse HEAD | tee "$out/converter-revision.txt"
+          cp LICENSE "$out/converter-LICENSE.txt"
+          cp "$work/headers/LICENSE" "$out/spirv-headers-LICENSE.txt"
+          git apply "$RUNNER_TEMP/half/host-entrypoint-port.patch"
+          python3 - <<'PY'
+          import pathlib,json
+          p=pathlib.Path('src/spirv2air/translate.cpp');s=p.read_text()
+          pairs=json.loads("[[\"  bool directBindings() const {\",\"  bool legacyHalfFragmentName() const {\\n    return options_.legacyEntityProfile && options_.nativeVaryingNames &&\\n      (options_.entryPoint==\\\"imp_shadow_vertices_fragment_main\\\" || options_.entryPoint==\\\"imp_texture_fill_fragment_main\\\" || options_.entryPoint==\\\"imp_texture_fill_strict_src_fragment_main\\\" || options_.entryPoint==\\\"imp_linear_to_srgb_filter_fragment_main\\\" || options_.entryPoint==\\\"imp_srgb_to_linear_filter_fragment_main\\\" || options_.entryPoint==\\\"imp_border_mask_blur_fragment_main\\\");\\n  }\\n  bool legacyHalfFragment() const { return model_==spv::ExecutionModelFragment && legacyHalfFragmentName(); }\\n  bool directBindings() const {\"],[\"        if (options_.legacyEntityProfile && c != spv::CapabilityShader && !(c == spv::CapabilityFloat16 && (options_.entryPoint == \\\"imp_rrect_blur_fragment_main\\\" || options_.entryPoint == \\\"imp_rsuperellipse_blur_fragment_main\\\" || (options_.nativeVaryingNames && (options_.entryPoint==\\\"imp_linear_gradient_uniform_fill_fragment_main\\\" || options_.entryPoint==\\\"imp_radial_gradient_uniform_fill_fragment_main\\\" || options_.entryPoint==\\\"imp_sweep_gradient_uniform_fill_fragment_main\\\" || options_.entryPoint==\\\"imp_conical_gradient_uniform_fill_radial_fragment_main\\\" || options_.entryPoint==\\\"imp_conical_gradient_uniform_fill_conical_fragment_main\\\" || options_.entryPoint==\\\"imp_conical_gradient_uniform_fill_strip_fragment_main\\\" || options_.entryPoint==\\\"imp_conical_gradient_uniform_fill_strip_radial_fragment_main\\\")))) && !(c==spv::CapabilityStorageInputOutput16 && options_.nativeVaryingNames && (options_.entryPoint==\\\"imp_porter_duff_blend_vertex_main\\\" || options_.entryPoint==\\\"imp_shadow_vertices_vertex_main\\\"))) fail(\\\"legacy profile unsupported capability\\\");\",\"        if (options_.legacyEntityProfile && c != spv::CapabilityShader && !(c == spv::CapabilityFloat16 && (options_.entryPoint == \\\"imp_rrect_blur_fragment_main\\\" || options_.entryPoint == \\\"imp_rsuperellipse_blur_fragment_main\\\" || (options_.nativeVaryingNames && (options_.entryPoint==\\\"imp_linear_gradient_uniform_fill_fragment_main\\\" || options_.entryPoint==\\\"imp_radial_gradient_uniform_fill_fragment_main\\\" || options_.entryPoint==\\\"imp_sweep_gradient_uniform_fill_fragment_main\\\" || options_.entryPoint==\\\"imp_conical_gradient_uniform_fill_radial_fragment_main\\\" || options_.entryPoint==\\\"imp_conical_gradient_uniform_fill_conical_fragment_main\\\" || options_.entryPoint==\\\"imp_conical_gradient_uniform_fill_strip_fragment_main\\\" || options_.entryPoint==\\\"imp_conical_gradient_uniform_fill_strip_radial_fragment_main\\\")))) && !(c==spv::CapabilityStorageInputOutput16 && options_.nativeVaryingNames && (options_.entryPoint==\\\"imp_porter_duff_blend_vertex_main\\\" || options_.entryPoint==\\\"imp_shadow_vertices_vertex_main\\\")) && !(legacyHalfFragmentName() && (c==spv::CapabilityFloat16 || c==spv::CapabilityStorageInputOutput16 || c==spv::CapabilityUniformAndStorageBuffer16BitAccess || c==spv::CapabilityFloat16ImageAMD))) fail(\\\"legacy profile unsupported capability\\\");\"],[\"            c != spv::CapabilityFloat16 && c != spv::CapabilityStorageInputOutput16)\",\"            c != spv::CapabilityFloat16 && c != spv::CapabilityStorageInputOutput16 && !(legacyHalfFragmentName() && (c==spv::CapabilityUniformAndStorageBuffer16BitAccess || c==spv::CapabilityFloat16ImageAMD)))\"],[\"|| legacyUniformGradient());\",\"|| legacyUniformGradient() || legacyHalfFragment());\"],[\"      c = t == f32_ ? m_.constFPBits(f32_, in.operand(2)) : m_.constInt(t, int64_t(int32_t(in.operand(2))));\",\"      c = t == f32_ ? m_.constFPBits(f32_, in.operand(2)) : (legacyHalfFragment() && t==f16_ ? m_.constFPBits(f16_,uint16_t(in.operand(2))) : m_.constInt(t, int64_t(int32_t(in.operand(2)))));\"],[\"(location != 0 || t != m_.vecTy(f32_,2) || inputs.size()!=1 || d.flat ||\",\"(location != 0 || (t != m_.vecTy(f32_,2) && !(legacyHalfFragment() && options_.entryPoint==\\\"imp_shadow_vertices_fragment_main\\\" && t==f16_)) || inputs.size()!=1 || d.flat ||\"],[\"  if (directBindings()) {\\n    for (uint32_t var : directResources) addDirectResourceArg(var);\",\"  if (directBindings()) {\\n    if(legacyHalfFragment()) std::stable_sort(directResources.begin(),directResources.end(),[&](uint32_t a,uint32_t b){return type(varType_[a]).storage==spv::StorageClassUniform && type(varType_[b]).storage!=spv::StorageClassUniform;});\\n    for (uint32_t var : directResources) addDirectResourceArg(var);\"],[\"      if (legacyUniformGradient()) {\",\"      if (legacyHalfFragment()) {\\n        const SType& block=type(pt.elem);const auto& md=memberDecor_[pt.elem];\\n        if(decor_[pt.elem].bufferBlock || block.op!=spv::OpTypeStruct || binding(var).buffer!=0)fail(\\\"legacy half fragment UBO\\\");\\n        struct Field {unsigned off,size;Type* ty;const char* type;const char* name;};\\n        std::vector<Field> fields;unsigned bytes=0,align=0;\\n        if(options_.entryPoint==\\\"imp_shadow_vertices_fragment_main\\\") {\\n          bytes=8;align=8;fields={{0,8,m_.vecTy(f16_,4),\\\"half4\\\",\\\"shadow_color\\\"}};\\n        } else if(options_.entryPoint==\\\"imp_texture_fill_fragment_main\\\") {\\n          bytes=4;align=4;fields={{0,4,f32_,\\\"float\\\",\\\"alpha\\\"}};\\n        } else if(options_.entryPoint==\\\"imp_texture_fill_strict_src_fragment_main\\\") {\\n          bytes=32;align=16;fields={{0,16,v4f32_,\\\"float4\\\",\\\"source_rect\\\"},{16,4,f32_,\\\"float\\\",\\\"alpha\\\"}};\\n        } else if(options_.entryPoint==\\\"imp_border_mask_blur_fragment_main\\\") {\\n          bytes=12;align=4;fields={{0,2,f16_,\\\"half\\\",\\\"src_factor\\\"},{2,2,f16_,\\\"half\\\",\\\"inner_blur_factor\\\"},{4,2,f16_,\\\"half\\\",\\\"outer_blur_factor\\\"},{6,2,f16_,\\\"half\\\",\\\"alpha\\\"},{8,4,m_.vecTy(f16_,2),\\\"half2\\\",\\\"sigma_uv\\\"}};\\n        } else {\\n          bytes=2;align=2;fields={{0,2,f16_,\\\"half\\\",\\\"input_alpha\\\"}};\\n        }\\n        if(block.members.size()!=fields.size())fail(\\\"legacy half fragment UBO member count\\\");\\n        std::vector<Metadata*> mds;\\n        for(unsigned i=0;i<fields.size();i++) {\\n          auto f=fields[i];if(md.offset.at(i)!=f.off || llvmType(block.members[i])!=f.ty)fail(\\\"legacy half fragment UBO member type/offset\\\");\\n          mds.insert(mds.end(),{I(f.off),I(f.size),I(0),S(f.type),S(f.name)});\\n        }\\n        argOfInput_[var]=int(addArg(m_.ptrTy(i8_,2),{S(\\\"air.buffer\\\"),S(\\\"air.buffer_size\\\"),I(bytes),S(\\\"air.location_index\\\"),I(0),I(1),S(\\\"air.read\\\"),\\n          S(\\\"air.struct_type_info\\\"),m_.mdNode(std::move(mds)),S(\\\"air.arg_type_size\\\"),I(bytes),S(\\\"air.arg_type_align_size\\\"),I(align),S(\\\"air.arg_type_name\\\"),S(\\\"FragInfo\\\"),S(\\\"air.arg_name\\\"),S(\\\"frag_info\\\")}));\\n        break;\\n      }\\n      if (legacyUniformGradient()) {\"],[\"  std::vector<mtlb::VertexAttribute> nativeVertexAttributes_;\",\"  std::vector<mtlb::VertexAttribute> nativeVertexAttributes_;\\n  std::map<uint32_t,int> combinedSamplerArgs_;\"],[\"      const SType& image = type(pt.elem);\\n      if (image.op != spv::OpTypeImage) fail(\\\"resource \\\" + what);\",\"      if(legacyHalfFragment() && type(pt.elem).op==spv::OpTypeSampledImage) {\\n        const SType& image=type(type(pt.elem).elem);const SType& texel=type(image.elem);\\n        if(image.op!=spv::OpTypeImage || image.dim!=spv::Dim2D || image.arrayed || image.multisampled || image.storageImage ||\\n           texel.op!=spv::OpTypeFloat || texel.count!=16 || binding(var).texture!=0 || !originalNames_.count(var))\\n          fail(\\\"legacy sampled resource must be exact nonarrayed half texture and sampler0\\\");\\n        if(!tex2d_) tex2d_=m_.structTy(\\\"struct._texture_2d_t\\\");\\n        const std::string& label=originalNames_.at(var);\\n        argOfInput_[var]=int(addArg(m_.ptrTy(tex2d_,1),{S(\\\"air.texture\\\"),S(\\\"air.location_index\\\"),I(0),I(1),S(\\\"air.sample\\\"),S(\\\"air.arg_type_name\\\"),S(\\\"texture2d<half, sample>\\\"),S(\\\"air.arg_name\\\"),S(label)}));\\n        combinedSamplerArgs_[var]=int(addArg(m_.ptrTy(samplerTy_,2),{S(\\\"air.sampler\\\"),S(\\\"air.location_index\\\"),I(0),I(1),S(\\\"air.arg_type_name\\\"),S(\\\"sampler\\\"),S(\\\"air.arg_name\\\"),S(label+\\\"Smplr\\\")}));\\n        break;\\n      }\\n      const SType& image = type(pt.elem);\\n      if (image.op != spv::OpTypeImage) fail(\\\"resource \\\" + what);\"],[\"    case spv::OpLoad:\\n      set(load(ptrs_[in.operand(2)]));\",\"    case spv::OpLoad:\\n      if(legacyHalfFragment() && ptrs_[in.operand(2)].kind==Pointer::Resource && type(ptrs_[in.operand(2)].type).op==spv::OpTypeSampledImage) {\\n        const Pointer& p=ptrs_[in.operand(2)];\\n        if(!combinedSamplerArgs_.count(p.variable))fail(\\\"legacy combined sampler binding missing\\\");\\n        sampledImages_[res()]={p.ptr,main_->args[combinedSamplerArgs_.at(p.variable)]};\\n        sampledImageType_[res()]=type(p.type).elem;\\n        break;\\n      }\\n      set(load(ptrs_[in.operand(2)]));\"],[\"  Type* resultTy = m_.literalStructTy({v4f32_, i8_});\",\"  if(legacyHalfFragment()) {\\n    if(in.op!=spv::OpImageSampleImplicitLod || image.dim!=spv::Dim2D || image.arrayed || image.multisampled || image.storageImage ||\\n       type(image.elem).count!=16 || coord->type!=m_.vecTy(f32_,2) || (mask && mask!=spv::ImageOperandsBiasMask))\\n      fail(\\\"legacy native sample only exact half2D implicit or bias\\\");\\n    return intrinsic(\\\"air.sample_texture_2d.v4f16\\\",m_.vecTy(f16_,4),\\n      {tex,smp,coord,m_.constInt(i1_,1),m_.constNull(m_.vecTy(i32_,2)),m_.constInt(i1_,0),value,cint(0)},AttrClass::Texture);\\n  }\\n  Type* resultTy = m_.literalStructTy({v4f32_, i8_});\"],[\"      return b_->load(t.llvm, bufferAddress(p, t.llvm), 4);\",\"      return b_->load(t.llvm, bufferAddress(p, t.llvm), legacyHalfFragment() && (t.llvm==f16_ || (t.llvm->kind==Type::Vector && t.llvm->elem==f16_))?2:4);\"],[\"else if (st.op == spv::OpTypeVector) stride = 4;\",\"else if (st.op == spv::OpTypeVector) stride = legacyHalfFragment() && llvmType(st.elem)==f16_?2:4;\"],[\"    case GLSLstd450FSign:\\n      return perComponent\",\"    case GLSLstd450FSign:\\n      if(legacyHalfFragment() && a(0)->type==f16_) return intrinsic(\\\"air.sign.f16\\\",f16_,{a(0)},AttrClass::Pure);\\n      return perComponent\"],[\"    case GLSLstd450Pow:\\n      return fast(options_.legacyEntityProfile ? \\\"powr\\\" : \\\"pow\\\", {a(0), a(1)});\",\"    case GLSLstd450Pow:\\n      if(legacyHalfFragment() && a(0)->type==f16_ && a(1)->type==f16_)return intrinsic(\\\"air.powr.f16\\\",f16_,{a(0),a(1)},AttrClass::Pure);\\n      return fast(options_.legacyEntityProfile ? \\\"powr\\\" : \\\"pow\\\", {a(0), a(1)});\"],[\"    case GLSLstd450FAbs: return fast(\\\"fabs\\\", {a(0)});\",\"    case GLSLstd450FAbs: if(legacyHalfFragment() && a(0)->type==f16_)return intrinsic(\\\"air.fabs.f16\\\",f16_,{a(0)},AttrClass::Pure); return fast(\\\"fabs\\\", {a(0)});\"],[\"      else cast(FPTrunc);\\n    }\\n      else if (fs == f16_\",\"      else if(legacyHalfFragment() && options_.entryPoint==\\\"imp_border_mask_blur_fragment_main\\\" && fv && from==m_.vecTy(f32_,2) && to==m_.vecTy(f16_,2))\\n        set(intrinsic(\\\"air.convert.f.v2f16.f.v2f32\\\",to,{op(2)},AttrClass::Pure));\\n      else cast(FPTrunc);\\n    }\\n      else if (fs == f16_\"]]")
+          for old,new in pairs:
+              assert s.count(old)==1,(old,s.count(old));s=s.replace(old,new)
+          p.write_text(s)
+          p=pathlib.Path('src/spirv2air/spirv2air.h')
+          s=p.read_text().replace('lab-legacy-entity-half-vertices-port.1','lab-legacy-entity-half-fragments-port.1');p.write_text(s)
+          PY
+          git diff --check
+          git diff | tee "$out/host-entrypoint-port.patch"
+          echo "START_COMPILER $(date -u +%FT%TZ)"
+          timeout --kill-after=10s 2m g++ -O1 -std=c++17 -Isrc -Isrc/airbc -Isrc/spirv2air -I"$work/headers/include" src/metallib/metallib.cpp src/airbc/airbc.cpp src/spirv2air/{translate,mem2reg,scalarize,cse,instsimplify,simplifycfg,jumpthread,cleanup,branchfold}.cpp tools/spirv2air_cli.cpp -lcrypto -o "$work/spirv2air_cli" &
+          pid=$!
+          while kill -0 "$pid" 2>/dev/null; do echo "HOST_COMPILER_HEARTBEAT $(date -u +%FT%TZ)"; ps -eo pid,etime,%cpu,rss,comm | grep -E 'g\+\+|cc1plus|timeout' || true; sleep 10; done
+          wait "$pid"
+          "$work/spirv2air_cli" --version
+          cp "$work/spirv2air_cli" "$out/spirv2air_cli"
+          sha256sum "$out/spirv2air_cli" > "$out/compiler.sha256"
+      - name: Validate six actual half fragments, native requests and preserve 26 prior stages
+        run: |
+          python3 - "$GITHUB_WORKSPACE/lab-output/spirv2air-legacy-half-fragments" "$RUNNER_TEMP" <<'PY'
+          import pathlib,re,subprocess,hashlib,json,struct,sys,os,shutil
+          out,tmp=map(pathlib.Path,sys.argv[1:]);new=out/'spirv2air_cli';dis=os.environ['AIR_LLVM_DIS']
+          raw=tmp/'shaders';position=tmp/'position';prior=tmp/'half'
+          rows={r['shader']:r for r in json.loads((raw/'summary.json').read_text())['results']}
+          pos={r['shader']:r for r in json.loads((position/'summary.json').read_text())['results']}
+          ref=json.loads((out/'legacy-reference-details.json').read_text())
+          records=json.loads((prior/'summary.json').read_text())['results']
+          sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          def run(args,log):
+              q=subprocess.run([str(x) for x in args],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=45);log.write_text(q.stdout);return q
+          def tags(data):
+              i=0;r={}
+              while i<len(data):
+                  k=data[i:i+4].decode();i+=4
+                  if k=='ENDT':break
+                  n=struct.unpack_from('<H',data,i)[0];i+=2;r[k]=data[i:i+n];i+=n
+              return r
+          def inspect(lib,name,stage):
+              b=lib.read_bytes();assert b[:4]==b'MTLB' and struct.unpack_from('<3H',b,4)==(1,2,2) and b[10:16]==bytes(6)
+              total,fo,fs,po,ps,qo,qs,bo,bs=struct.unpack_from('<9Q',b,16)
+              assert total==len(b) and fo==88 and fo+4+fs+4==po and po+ps==qo and qo+qs==bo and bo+bs==total
+              ft=tags(b[fo+8:po]);assert ft['TYPE']==bytes([stage]) and ft['HASH']==hashlib.sha256(b[bo:bo+bs]).digest() and struct.unpack('<4H',ft['VERS'])==(2,0,1,2)
+              pt=tags(b[po+4:po+ps]);air=out/(name+'.legacy.air');air.write_bytes(b[bo:bo+bs]);ll=out/(name+'.legacy.ll')
+              q=run([dis,air,'-o',ll],out/(name+'.dis.log'));assert q.returncode==0,q.stdout
+              ir=ll.read_text();assert 'target triple = "air64-apple-ios11.0.0"' in ir
+              return {'entry':ft['NAME'].rstrip(b'\0').decode(),'metallib_sha256':sha(lib),'air_sha256':sha(air),'stage':stage,'file_version':[2,2],'os_marker':0,'os_version':[0,0],'air_msl_version':[2,0,1,2],'public_attribute_tags':{k:v.hex() for k,v in pt.items()}},ir
+          def metadata(ir):
+              nodes={int(m.group(1)):m.group(2) for m in re.finditer(r'^!(\d+) = (!\{.*\})$',ir,re.M)}
+              def refs(key):
+                  m=re.search(r'^!'+re.escape(key)+r' = !\{(.*)\}$',ir,re.M)
+                  return [nodes[int(x)] for x in re.findall(r'!(\d+)',m.group(1))] if m else []
+              stage=[]
+              for v in nodes.values():
+                  if any('!"air.'+x+'"' in v for x in ('vertex_input','vertex_output','position','buffer','render_target','fragment_input','texture','sampler')):
+                      v=re.sub(r'(?<=[, ])!(\d+)(?=[,}])',lambda m:nodes[int(m.group(1))],v);stage.append(v)
+              flags=[]
+              for v in refs('llvm.module.flags'):
+                  m=re.fullmatch(r'!\{i32 (\d+), !"([^"]+)", i32 (\d+)\}',v)
+                  if m and (m.group(2).startswith('air.') or m.group(2)=='wchar_size'):flags.append([int(m.group(1)),m.group(2),int(m.group(3))])
+              opts=[]
+              for v in refs('air.compile_options'):
+                  m=re.fullmatch(r'!\{!"(air\.compile\.[A-Za-z0-9_]+)"\}',v);assert m,v;opts.append(m.group(1))
+              return {'integer_air_module_flags':flags,'compile_options':opts,'stage_binding_metadata':stage,'air_version':refs('air.version'),'air_language_version':refs('air.language_version')}
+          # Preserve all 26 previous verified source-generated outputs.
+          assert len(records)==26
+          for c in records:
+              name=c['shader'];r=rows[name]
+              src=position/(name+'.position.spv') if c['stage']==0 else raw/(name+'.normalized.spv')
+              if name=='conical_gradient_uniform_fill_strip_radial.frag':src=prior/(name+'.dead-declarations.spv')
+              elif not src.exists():src=tmp/'blur'/(name+'.verified-normalized.spv')
+              assert sha(src)==c['used_spirv_sha256']
+              extra=[] if name in ('clip.vert','clip.frag','solid_fill.vert','solid_fill.frag') else ['--native-varying-names']
+              dest=out/(name+'.legacy.metallib')
+              bargs=['--buffer','0:64:0'] if name=='conical_gradient_uniform_fill_strip_radial.frag' else r['bindings']
+              q=run([new,src,dest,'--platform','ios','--min-os','11','--entry-point',r['entry'],'--direct-bindings','--legacy-ios11-msl12']+bargs+extra,out/(name+'.preserve.log'))
+              assert q.returncode==0 and sha(dest)==c['metallib_sha256']==sha(prior/(name+'.legacy.metallib')), (name,q.stdout)
+              shutil.copyfile(prior/(name+'.legacy.air'),out/(name+'.legacy.air'))
+              c['public_attribute_tags']=ref[c['entry']]['public_attribute_tags']
+              print('PRESERVED_LEGACY',name,sha(dest),flush=True)
+          cases={'shadow_vertices.frag':0,'texture_fill.frag':1,'texture_fill_strict_src.frag':2,'linear_to_srgb_filter.frag':3,'srgb_to_linear_filter.frag':4,'border_mask_blur.frag':5}
+          for name,kind in cases.items():
+              r=rows[name];entry=r['entry'];orig=raw/(name+'.spv')
+              assert sha(orig)==r['spirv_sha256'] and sha(raw/(name+'.json'))==r['reflection_sha256'] and sha(raw/(name+'.metal'))==r['msl_sha256']
+              j=json.loads((raw/(name+'.json')).read_text());msl=(raw/(name+'.metal')).read_text();asm=(raw/(name+'.spvasm')).read_text()
+              assert j['stage_outputs'][0]['type']['vec_size']==4 and j['stage_outputs'][0]['type']['bit_width']==16
+              assert j['stage_inputs'][0]['type']['bit_width']==(16 if kind==0 else 32)
+              assert 'OpCapability Float16' in asm and 'OpTypeFloat 16' in asm and 'OpCapability StorageInputOutput16' in asm
+              assert r['reflection_slots']=={'buffer':[0],'texture':[] if kind==0 else [0],'sampler':[] if kind==0 else [0]}
+              assert ('[[texture(0)]]' in msl)==(kind!=0) and ('[[sampler(0)]]' in msl)==(kind!=0)
+              q=run(['spirv-val',orig],out/(name+'.original.val.log'));assert q.returncode==0,q.stdout
+              # This is explicit source-specific OpenGL->Metal target-stage
+              # adaptation, not a claim that implicit LOD is coordinate-independent:
+              # the measured same-pin original MSL samples its identical user UV
+              # via native Metal sampling. No FragCoord or explicit derivatives.
+              code=asm[asm.rfind('OpName %main'):]
+              assert not re.search(r'BuiltIn|Op(?:DPdx|DPdy|Fwidth|ImageSampleExplicit|ImageQuery|ImageFetch|FunctionCall)',code)
+              if kind:
+                  assert code.count('OpImageSampleImplicitLod')==1 and 'texture2d<half>' in msl and '.sample(' in msl and 'OpCapability Float16ImageAMD' in asm
+              else:assert 'OpImage' not in code
+              ws=list(struct.unpack('<'+'I'*(orig.stat().st_size//4),orig.read_bytes()));i=5;changed=[]
+              while i<len(ws):
+                  n=ws[i]>>16;op=ws[i]&65535
+                  if op==16 and n==3 and ws[i+2]==8:ws[i+2]=7;changed.append(i+2)
+                  i+=n
+              assert len(changed)==1
+              v=out/(name+'.metal-origin.spv');v.write_bytes(struct.pack('<'+'I'*len(ws),*ws))
+              q=run(['spirv-val',v],out/(name+'.variant.val.log'));assert q.returncode==0,q.stdout
+              dest=out/(name+'.legacy.metallib');args=['--platform','ios','--min-os','11','--entry-point',entry,'--direct-bindings','--legacy-ios11-msl12','--native-varying-names']+r['bindings']
+              q=run([new,v,dest]+args,out/(name+'.translate.log'));assert q.returncode==0,q.stdout
+              info,ir=inspect(dest,name,1);assert info['entry']==entry
+              actual=ref[entry];md=metadata(ir)
+              assert info['public_attribute_tags']==actual['public_attribute_tags']
+              for key in ('integer_air_module_flags','compile_options','stage_binding_metadata'):
+                  assert sorted(md[key])==sorted(actual[key]),(name,key,md[key],actual[key])
+              assert md['air_version']==['!{i32 2, i32 0, i32 0}'] and md['air_language_version']==['!{!"Metal", i32 1, i32 2, i32 0}']
+              assert sha(out/(name+'.legacy.air'))!=actual['original_air_sha256']
+              intr=set(re.findall(r'^declare\s+[^\n]*?@([\w.]+)\(',ir,re.M));assert {x for x in intr if x.startswith('air.')}<=set(actual['intrinsics']),(name,intr,actual['intrinsics'])
+              calls=[x.strip() for x in ir.splitlines() if 'call ' in x and '@air.sample_texture_2d.v4f16(' in x]
+              if kind:
+                  assert len(calls)==len(actual['sample_calls'])==1
+                  signature=r'declare <4 x half> @air\.sample_texture_2d\.v4f16\(ptr addrspace\(1\)(?: [a-z_]+)*, ptr addrspace\(2\)(?: [a-z_]+)*, <2 x float>, i1, <2 x i32>, i1, float, i32\)'
+                  assert re.search(signature,ir) and any(re.search(signature,x) for x in actual['intrinsic_declarations'])
+                  pattern=r'(i1 (?:true|false), <2 x i32> [^,]+, i1 (?:true|false), float [^,]+, i32 \d+)\)'
+                  oldtail=re.search(pattern,actual['sample_calls'][0]);newtail=re.search(pattern,calls[0])
+                  assert oldtail and newtail and oldtail[1]==newtail[1],(name,actual['sample_calls'],calls)
+                  print('NATIVE_SAMPLE_REQUEST',name,newtail[1],flush=True)
+              else:assert not calls and not actual['sample_calls']
+              dup=out/(name+'.repeat.metallib');q=run([new,v,dup]+args,out/(name+'.repeat.log'));assert q.returncode==0 and sha(dup)==sha(dest);dup.unlink()
+              # Execute generated AIR arithmetic on host. The host-only sample
+              # callback records native request ABI and provides a controlled
+              # single-level nearest-clamp fixture; NOT a GPU sampling proof.
+              m=re.search(r'(?ms)^define\s+(.+?)\s+@'+re.escape(entry)+r'\(([^\n]*)\)[^\n]*\{\n(.*?)^\}',ir);assert m
+              ret,params,body=m.groups()
+              types='\n'.join(l for l in ir.splitlines() if re.match(r'^%[^ ]+ = type ',l));decls='\n'.join(re.sub(r' #\d+$','',l) for l in ir.splitlines() if l.startswith('declare '))
+              wrapper=['define void @probe(ptr %uv, ptr %buf, ptr %tex, ptr %smp, ptr %out) {',' %m = addrspacecast ptr %buf to ptr addrspace(2)']
+              if kind:
+                  wrapper+=[' %v = load <2 x float>, ptr %uv, align 4',' %t = addrspacecast ptr %tex to ptr addrspace(1)',' %s = addrspacecast ptr %smp to ptr addrspace(2)',' %r = call '+ret+' @'+entry+'(<2 x float> %v, ptr addrspace(2) %m, ptr addrspace(1) %t, ptr addrspace(2) %s)']
+              else:
+                  wrapper+=[' %v = load half, ptr %uv, align 2',' %r = call '+ret+' @'+entry+'(half %v, ptr addrspace(2) %m)']
+              wrapper+=[' %a = extractvalue '+ret+' %r, 0',' %bits = bitcast <4 x half> %a to <4 x i16>',' store <4 x i16> %bits, ptr %out, align 2',' ret void','}']
+              host=out/(name+'.host.ll');host.write_text('target triple = "x86_64-pc-linux-gnu"\n'+types+'\n'+decls+'\ndefine '+ret+' @'+entry+'('+params+') {\n'+body+'}\n'+'\n'.join(wrapper)+'\n')
+              h=out/(name+'.host.c');h.write_text(r'''#include <math.h>
+          #include <stdio.h>
+          #include <stdint.h>
+          #include <stdbool.h>
+          #include <string.h>
+          typedef _Float16 H;
+          typedef float F2 __attribute__((ext_vector_type(2)));
+          typedef int I2 __attribute__((ext_vector_type(2)));
+          typedef H H2 __attribute__((ext_vector_type(2)));
+          typedef H H4 __attribute__((ext_vector_type(4)));
+          extern void probe(const void*,const void*,const void*,const void*,uint16_t*);
+          static H hadd(H a,H b){volatile H z=(H)(a+b);return z;}static H hsub(H a,H b){volatile H z=(H)(a-b);return z;}
+          static H hmul(H a,H b){volatile H z=(H)(a*b);return z;}static H hdiv(H a,H b){volatile H z=(H)(a/b);return z;}
+          static H signh(H q){return q<(H)0?(H)-1:q>(H)0?(H)1:(H)0;}
+          H abs_air(H a) __asm__("air.fabs.f16"); H abs_air(H a){return (H)fabsf(a);}
+          H sign_air(H a) __asm__("air.sign.f16"); H sign_air(H a){return signh(a);}
+          H powr_air(H a,H b) __asm__("air.powr.f16"); H powr_air(H a,H b){return (H)powf(a,b);}
+          H2 conv_air(F2 a) __asm__("air.convert.f.v2f16.f.v2f32"); H2 conv_air(F2 a){return __builtin_convertvector(a,H2);}
+          H bool_air(bool a) __asm__("air.convert.f.f16.u.i1"); H bool_air(bool a){return a?(H)1:(H)0;}
+          float clamp_air(float a,float b,float c) __asm__("air.fast_clamp.f32");float clamp_air(float a,float b,float c){return fminf(fmaxf(a,b),c);}
+          static void *expected_tex,*expected_smp;static float expected_uv[2],expected_bias;static int samples,bad;
+          H4 sample_air(void* tex,void* smp,F2 uv,bool norm,I2 off,bool lod,float bias,int access) __asm__("air.sample_texture_2d.v4f16");
+          H4 sample_air(void* tex,void* smp,F2 uv,bool norm,I2 off,bool lod,float bias,int access){
+            samples++;if(tex!=expected_tex||smp!=expected_smp||!norm||off.x||off.y||lod||bias!=expected_bias||access!=0||fabsf(uv.x-expected_uv[0])>1e-7||fabsf(uv.y-expected_uv[1])>1e-7)bad++;
+            int x=(int)floorf(uv.x*4),y=(int)floorf(uv.y*4);x=x<0?0:x>3?3:x;y=y<0?0:y>3?3:y;
+            return ((H4*)tex)[y*4+x]; // fixture only: no actual Metal hardware/LOD assertion
+          }
+          static H cdf(H x){
+            H a=(H)fabsf(x),p=hadd((H).2303466796875,hmul(hmul((H).07806396484375,a),a));
+            p=hadd((H).2783203125,hmul(p,a));p=hadd((H)1,hmul(p,a));H q=hmul(hmul(hmul(p,p),p),p);
+            return hmul(hadd((H)1,hmul(signh(x),hsub((H)1,hdiv((H)1,q)))),(H).5f);
+          }
+          static void reference(const void* f,const float* uv,H gauss,const H4* tex,H4* o,int*zero,int*low,int*high,int*inside_count){
+            const H* h=(const H*)f;const float* a=(const float*)f;
+            if(KIND==0){H t=cdf(hsub(hmul(gauss,(H)4),(H)2));for(int i=0;i<4;i++)(*o)[i]=hmul(h[i],t);return;}
+            float x=uv[0],y=uv[1];if(KIND==2){x=fminf(a[2],fmaxf(a[0],x));y=fminf(a[3],fmaxf(a[1],y));}
+            expected_uv[0]=x;expected_uv[1]=y;
+            // Independent nearest fixture addressing, separate from callback:
+            int ix=x<=0?0:x>=1?3:(int)(x*4),iy=y<=0?0:y>=1?3:(int)(y*4);
+            H4 px=tex[iy*4+ix];
+            if(KIND==1||KIND==2){H al=(H)a[KIND==1?0:4];for(int i=0;i<4;i++)(*o)[i]=hmul(px[i],al);return;}
+            if(KIND==3||KIND==4){
+              H4 c;for(int i=0;i<4;i++)c[i]=hmul(px[i],h[0]);
+              if(c[3]==(H)0){(*zero)++;c=(H4){0,0,0,0};}
+              else for(int i=0;i<3;i++)c[i]=hdiv(c[i],c[3]);
+              for(int i=0;i<3;i++){
+                if(KIND==3){
+                  if(c[i]<=(H)0.0031299591064453125){(*low)++;c[i]=hmul(c[i],(H)12.9140625);}
+                  else{(*high)++;c[i]=hsub(hmul((H)1.0546875,(H)powf(c[i],(H).41650390625)),(H).05499267578125);}
+                }else{
+                  if(c[i]<=(H).040435791015625){(*low)++;c[i]=hdiv(c[i],(H)12.9140625);}
+                  else{(*high)++;c[i]=(H)powf(hdiv(hadd(c[i],(H).05499267578125),(H)1.0546875),(H)2.3984375);}
+                }
+                (*o)[i]=hmul(c[i],c[3]);
+              }
+              (*o)[3]=c[3];return;
+            }
+            H hx=(H)uv[0],hy=(H)uv[1],sx=hdiv((H).70703125,h[4]),sy=hdiv((H).70703125,h[5]);
+            H g=hmul(hmul(hmul(cdf(hmul(hx,sx)),cdf(hmul(hy,sy))),cdf(hmul(hsub((H)1,hx),sx))),cdf(hmul(hsub((H)1,hy),sy)));
+            bool inside=uv[0]>=0&&uv[0]<1&&uv[1]>=0&&uv[1]<1;if(inside)(*inside_count)++;
+            H factor=hadd(hmul(hadd(hmul(h[1],g),h[0]),(H)inside),hmul(hmul(h[2],g),inside?(H)0:(H)1));
+            for(int i=0;i<4;i++)(*o)[i]=hmul(px[i],factor);
+          }
+          int main(void){
+            int zero=0,low=0,high=0,inside=0,exact=0,total=0;double worst=0;
+            for(int k=0;k<160;k++){
+              union {float a[8];H h[16];} f,before;H4 tex[16],tb[16],want;uint16_t o[5]={0,0,0,0,0xdead};int smp=123;
+              float uv[2]={(k%17-4)*.11f,(k%13-3)*.13f};H gauss=(H)((k%31)*.033f);
+              memset(&f,0,sizeof(f));if(KIND==0){for(int i=0;i<4;i++)f.h[i]=(H)(.2f+i*.1f);}
+              else if(KIND==1)f.a[0]=.2f+(k%5)*.17f;
+              else if(KIND==2){f.a[0]=.19;f.a[1]=.21;f.a[2]=.82;f.a[3]=.76;f.a[4]=.2f+(k%5)*.17f;}
+              else if(KIND==3||KIND==4)f.h[0]=(H)(k%11==0?0:.31f+(k%5)*.12f);
+              else{f.h[0]=(H).17;f.h[1]=(H).65;f.h[2]=(H).34;f.h[3]=(H).9;f.h[4]=(H).31;f.h[5]=(H).42;}
+              for(int i=0;i<16;i++){float a=(i+k)%7==0?0:.2f+((i*3+k)%7)*.1f;
+                tex[i]=(H4){(H)(((i+k)%5==0?.001f:.37f)*a),(H)(((i+k)%3==0?.024f:.71f)*a),(H)(.15f*a),(H)a};}
+              memcpy(&before,&f,sizeof(f));memcpy(tb,tex,sizeof(tex));expected_tex=tex;expected_smp=&smp;expected_bias=(KIND==1||KIND==2)?-.4749999940395355f:0;
+              reference(&f,uv,gauss,tex,&want,&zero,&low,&high,&inside);int n=samples;
+              probe(KIND==0?(void*)&gauss:(void*)uv,&f,tex,&smp,o);
+              if(memcmp(&before,&f,sizeof(f))||memcmp(tb,tex,sizeof(tex))||o[4]!=0xdead||bad||samples!=n+(KIND?1:0)||smp!=123)return 2;
+              for(int i=0;i<4;i++){uint16_t e;H expected=want[i],actual;memcpy(&e,&expected,2);memcpy(&actual,&o[i],2);exact+=o[i]==e;total++;
+                double err=fabs((double)actual-(double)expected);if(err>worst)worst=err;if(!isfinite(actual)||err>0.0025){fprintf(stderr,"kind=%d k=%d i=%d expected=%g got=%g bits=%04x/%04x\n",KIND,k,i,(double)expected,(double)actual,e,o[i]);return 3;}}
+            }
+            if((KIND==3||KIND==4)&&(!zero||!low||!high))return 4;
+            if(KIND==5&&(!inside||inside==160))return 5;
+            printf("HALF_FRAGMENT_CPU 160 cases, %d half outputs, %d exact raw bits, 160 guards, max_error=%.9g, native requests=%d, zero/low/high=%d/%d/%d inside=%d\n",total,exact,worst,samples,zero,low,high,inside);return 0;
+          }
+          '''.replace('KIND',str(kind)))
+              q=run(['clang','-Wno-override-module','-O0','-c',host,'-o',out/(name+'.host.o')],out/(name+'.host-compile.log'));assert q.returncode==0,q.stdout
+              q=run(['clang','-O0',h,out/(name+'.host.o'),'-lm','-o',out/(name+'.host')],out/(name+'.host-link.log'));assert q.returncode==0,q.stdout
+              q=run([out/(name+'.host')],out/(name+'.host-run.log'));assert q.returncode==0,q.stdout
+              info.update(shader=name,original_spirv_sha256=r['spirv_sha256'],used_spirv_sha256=sha(v),original_official_air_sha256=actual['original_air_sha256'],deterministic=True,physical_gpu_verified=False,actual_cpu_validation=q.stdout.strip(),exact_original_legacy_stage_and_profile_metadata=True,origin_mode_word_changed=changed,native_sample_request_signature_and_operands_exact=bool(kind),gpu_sampling_or_lod_verified=False,host_sampling_fixture_only=bool(kind))
+              records.append(info);print('HALF_FRAGMENT_RESULT',json.dumps(info),flush=True)
+          # Valid SPIR-V with half input-alpha offset moved from 0->2
+          # must not match the exact reflected original UBO contract.
+          name='linear_to_srgb_filter.frag';v=out/(name+'.metal-origin.spv');ws=list(struct.unpack('<'+'I'*(v.stat().st_size//4),v.read_bytes()));i=5;changes=[]
+          while i<len(ws):
+              n=ws[i]>>16;op=ws[i]&65535
+              if op==72 and n==5 and ws[i+2]==0 and ws[i+3]==35 and ws[i+4]==0:ws[i+4]=2;changes.append(i+4)
+              i+=n
+          assert len(changes)==1
+          neg=out/'half-ubo-offset-negative.spv';neg.write_bytes(struct.pack('<'+'I'*len(ws),*ws));q=run(['spirv-val',neg],out/'half-ubo-offset.val.log');assert q.returncode==0,q.stdout
+          r=rows[name];q=run([new,neg,out/'half-ubo-offset.metallib','--platform','ios','--min-os','11','--entry-point',r['entry'],'--direct-bindings','--legacy-ios11-msl12','--native-varying-names']+r['bindings'],out/'half-ubo-offset.log');assert q.returncode!=0 and 'legacy half fragment UBO member type/offset' in q.stdout,q.stdout
+          assert len(records)==32
+          summary={'results':records,'legacy_individual_structural_candidates':len(records),'prior_legacy_preserved':26,'new_half_fragments':6,'new_native_sample_candidates':5,'whole_original_entity_library_replacement':False,'original_ios15_full_embeds_added':0,'device_runtime_verified':False,'gpu_sampling_verified':False,'original_prebuilt_shader_bytes_used_as_output':False,'wrong_half_ubo_offset_rejected':True}
+          (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print('SUMMARY',json.dumps({k:v for k,v in summary.items() if k!='results'}),flush=True)
+          PY
+      - name: Build genuine partial multi-entry library in original relative order
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/spirv2air-legacy-half-fragments"
+          src="$RUNNER_TEMP/spirv2air-candidate/converter"
+          python3 - "$out" "$RUNNER_TEMP" <<'PY'
+          import json,pathlib,sys,struct
+          out,tmp=map(pathlib.Path,sys.argv[1:]);summary=json.loads((out/'summary.json').read_text());rows=json.loads((tmp/'shaders'/'summary.json').read_text())['results']
+          inv=json.loads((out/'entity-inventory.json').read_text());candidates={r['entry']:r for r in summary['results']};allrows={r['entry']:r for r in rows}
+          assert len(inv)==57 and len(candidates)==32
+          names=[]
+          for r in inv:
+              n=r['entry'];r['shader']=allrows[n]['shader'];r['verified_legacy_individual']=n in candidates
+              r['original_modern_converter_diagnostic']=allrows[n]['diagnostic']
+              if n in candidates:
+                  c=candidates[n];assert c['stage']==r['stage'] and c['air_msl_version']==r['profile']
+                  tags=c['public_attribute_tags'];attrs=[]
+                  if r['stage']==0:
+                      v=bytes.fromhex(tags['VATT']);t=bytes.fromhex(tags['VATY']);nattrs=struct.unpack_from('<H',v)[0];assert struct.unpack_from('<H',t)[0]==nattrs and len(t)==nattrs+2
+                      at=2
+                      for k in range(nattrs):
+                          e=v.index(0,at);label=v[at:e].decode();idx=struct.unpack_from('<H',v,e+1)[0];at=e+3
+                          assert idx&0x8000 and (idx&0x7fff)==k and t[k+2] in (3,4,6) and label.isidentifier()
+                          attrs.append('%s:%d:%d'%(label,k,t[k+2]))
+                      assert at==len(v)
+                  r['public_attribute_tags']=tags
+                  names.append((n,r['stage'],str(out/(c['shader']+'.legacy.air')),','.join(attrs)))
+          (out/'entity-closure.json').write_text(json.dumps(inv,indent=2)+'\n')
+          (out/'writer-input.tsv').write_text(''.join('%s\t%d\t%s\t%s\n'%n for n in names))
+          print('PARTIAL_ORDER',[(n,s) for n,s,_,_ in names],flush=True)
+          PY
+          cat > "$RUNNER_TEMP/partial-writer.cpp" <<'CPP'
+          #include "metallib.h"
+          #include <fstream>
+          #include <iostream>
+          #include <string>
+          #include <vector>
+          #include <iterator>
+          #include <cassert>
+          struct Input {
+            std::string name, path;
+            int stage;
+            std::vector<uint8_t> air;
+            std::vector<std::string> attr_names;
+            std::vector<unsigned> attr_types;
+            std::vector<mtlb::VertexAttribute> attrs;
+          };
+          int main(int argc,char** argv) {
+            if(argc!=3)return 1;
+            std::ifstream m(argv[1]);std::vector<Input> inputs;std::string line;
+            while(std::getline(m,line)){
+              auto a=line.find('\t'),b=line.find('\t',a+1),c=line.find('\t',b+1);if(a==std::string::npos||b==std::string::npos||c==std::string::npos)return 2;
+              Input i; i.name=line.substr(0,a); i.stage=std::stoi(line.substr(a+1,b-a-1));i.path=line.substr(b+1,c-b-1);std::string attrs=line.substr(c+1);
+              while(!attrs.empty()) {
+                auto e=attrs.find(',');std::string item=attrs.substr(0,e);auto x=item.find(':'),y=item.find(':',x+1);
+                if(x==std::string::npos||y==std::string::npos||std::stoi(item.substr(x+1,y-x-1))!=int(i.attr_names.size()))return 6;
+                i.attr_names.push_back(item.substr(0,x));i.attr_types.push_back(std::stoi(item.substr(y+1)));
+                attrs=e==std::string::npos?"":attrs.substr(e+1);
+              }
+              if((i.stage==0)!=(!i.attr_names.empty()))return 7;
+              std::ifstream f(i.path,std::ios::binary);i.air.assign(std::istreambuf_iterator<char>(f),{});
+              if(i.air.size()<20||i.air[0]!=0xde||i.air[1]!=0xc0||i.air[2]!=0x17||i.air[3]!=0x0b||i.stage<0||i.stage>1)return 3;
+              inputs.push_back(std::move(i));
+            }
+            if(inputs.size()!=32)return 4;
+            std::vector<mtlb::Function> funcs;
+            for(auto& i:inputs){
+              mtlb::Function f; f.name=i.name;f.type=static_cast<mtlb::FunctionType>(i.stage);
+              f.bitcode=i.air.data();f.bitcode_size=i.air.size();f.air={2,0};f.language={1,2};
+              for(unsigned k=0;k<i.attr_names.size();k++)i.attrs.push_back({i.attr_names[k],uint16_t(k),true,uint8_t(i.attr_types[k])});
+              if(i.stage==0){f.attributes=i.attrs.data();f.num_attributes=i.attrs.size();}
+              funcs.push_back(f);
+            }
+            auto target=mtlb::make_legacy_ios11_target();std::vector<uint8_t> buffer(mtlb::library_size(funcs.data(),funcs.size()));
+            if(mtlb::write(buffer.data(),target,funcs.data(),funcs.size())!=buffer.size())return 5;
+            std::ofstream o(argv[2],std::ios::binary);o.write(reinterpret_cast<const char*>(buffer.data()),buffer.size());
+            return !o;
+          }
+          CPP
+          g++ -O1 -std=c++17 -I"$src/src/metallib" "$RUNNER_TEMP/partial-writer.cpp" "$src/src/metallib/metallib.cpp" -lcrypto -o "$RUNNER_TEMP/partial-writer"
+          "$RUNNER_TEMP/partial-writer" "$out/writer-input.tsv" "$out/partial-entity-32-of-57.metallib"
+          "$RUNNER_TEMP/partial-writer" "$out/writer-input.tsv" "$out/partial-repeat.metallib"
+          cmp "$out/partial-entity-32-of-57.metallib" "$out/partial-repeat.metallib"; rm "$out/partial-repeat.metallib"
+          cp "$RUNNER_TEMP/partial-writer.cpp" "$out/"
+          python3 - "$out" <<'PY'
+          import struct,hashlib,pathlib,sys,json
+          out=pathlib.Path(sys.argv[1]);p=out/'partial-entity-32-of-57.metallib';b=p.read_bytes()
+          rows=json.loads((out/'entity-closure.json').read_text());names=[r['entry'] for r in rows if r['verified_legacy_individual']]
+          assert b[:4]==b'MTLB' and struct.unpack_from('<3H',b,4)==(1,2,2) and b[10:16]==bytes(6)
+          total,fo,fs,po,ps,qo,qs,bo,bs=struct.unpack_from('<9Q',b,16)
+          assert total==len(b)==bo+bs and fo+4+fs+4==po and po+ps==qo and qo+qs==bo and struct.unpack_from('<I',b,fo)[0]==len(names)==32
+          def tags(s):
+              i=0;r={}
+              while i<len(s):
+                  k=s[i:i+4].decode();i+=4
+                  if k=='ENDT':assert i==len(s);return r
+                  n=struct.unpack_from('<H',s,i)[0];i+=2
+                  assert k not in r;r[k]=s[i:i+n];i+=n
+              raise AssertionError('missing ENDT')
+          prev=(0,0,0);cursor=fo+4;verified=[]
+          for name in names:
+              n=struct.unpack_from('<I',b,cursor)[0];t=tags(b[cursor+4:cursor+n]);cursor+=n
+              assert t['NAME']==name.encode()+b'\0' and struct.unpack('<4H',t['VERS'])==(2,0,1,2)
+              r=next(x for x in rows if x['entry']==name);assert t['TYPE']==bytes([r['stage']])
+              off=struct.unpack('<3Q',t['OFFT']);assert off==prev
+              size=struct.unpack('<Q',t['MDSZ'])[0];air=b[bo+off[2]:bo+off[2]+size]
+              assert air==(out/(r['shader']+'.legacy.air')).read_bytes() and t['HASH']==hashlib.sha256(air).digest()
+              pn=struct.unpack_from('<I',b,po+off[0])[0];pt=tags(b[po+off[0]+4:po+off[0]+4+pn])
+              qn=struct.unpack_from('<I',b,qo+off[1])[0];qt=tags(b[qo+off[1]+4:qo+off[1]+4+qn]);assert not qt
+              assert {k:v.hex() for k,v in pt.items()}==r['public_attribute_tags']
+              prev=(off[0]+4+pn,off[1]+4+qn,off[2]+size);verified.append(name)
+          assert prev==(ps,qs,bs) and cursor+4==po and b[cursor:po]==b'ENDT'
+          # Reject a missing stage as full closure, and verify no unmeasured entries.
+          assert set(verified)==set(names) and len(verified)!=len(rows)
+          result={'partial_library_entries':len(verified),'required_entity_entries':len(rows),'remaining':len(rows)-len(verified),'sha256':hashlib.sha256(b).hexdigest(),'bytes':len(b),'entries_in_original_relative_order':verified,'all_embedded_air_exact_verified_source_outputs':True,'deterministic':True,'whole_entity_replacement':False,'physical_gpu_verified':False}
+          (out/'partial-library-validation.json').write_text(json.dumps(result,indent=2)+'\n');print('PARTIAL_LIBRARY',json.dumps(result),flush=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: linux-spirv2air-legacy-half-fragments
+          path: lab-output/spirv2air-legacy-half-fragments
+          retention-days: 90
