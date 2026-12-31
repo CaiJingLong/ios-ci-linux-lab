@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root="$GITHUB_WORKSPACE"
-work="$RUNNER_TEMP/engine-darwin-ios-three-public-originals"
-out="$root/lab-output/engine-darwin-ios-three-public-originals"
+work="$RUNNER_TEMP/engine-darwin-ios-three-keyscene-spell"
+out="$root/lab-output/engine-darwin-ios-three-keyscene-spell"
 mkdir -p "$work" "$out"
 exec > >(tee "$out/probe.log") 2>&1
 rev=95122026668d749d712dbdb069255e7385e5029f
@@ -16,6 +16,9 @@ unzip -p "$work/inventory.zip" manifest.json > "$out/darwin-common-exact-missing
 gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18293620719/zip" > "$work/prior-four.zip"
 echo "5bebc53b23040c43b9b37efd0396bbb0c6fa6b9af360fd4633e7bd631e28a2a8  $work/prior-four.zip" | sha256sum -c
 unzip -p "$work/prior-four.zip" manifest.json > "$out/prior-four-manifest.json"
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18293635368/zip" > "$work/prior-three.zip"
+echo "2d1fcf8d98efd6e832d56d3ed6c15ba489205f753b60f37240072de140d95aa8  $work/prior-three.zip" | sha256sum -c
+unzip -p "$work/prior-three.zip" manifest.json > "$out/prior-three-manifest.json"
 echo "PHASE fetch exact Engine source headers and TUs, no GN rebuild"
 checkout="$work/source"
 git init -q "$checkout"
