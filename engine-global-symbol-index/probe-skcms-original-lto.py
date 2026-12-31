@@ -19,6 +19,13 @@ def get(aid,h):
     with p.open("wb") as f:subprocess.run(["gh","api",base+"/zip"],stdout=f,check=True,timeout=180)
     assert p.stat().st_size==m["size_in_bytes"] and fh(p)==h
     return p
+# Keep the prior first strict link result visible; no new source compilation.
+with zipfile.ZipFile(get(18291766945,"a9de8d56f3055e42d8a194c0246c48d84ccb46350fc47fac467356c7d8d7d203")) as z:
+    for nm0 in ("matrix.nm.txt","matrix.link.log","matrix.map"):
+        if nm0 in z.namelist():
+            data=z.read(nm0).decode(errors="replace")
+            (OUT/f"prior-{nm0}").write_text(data)
+            print("PRIOR_STRICT_LINK_DIAGNOSTIC",nm0,data[:2500],flush=True)
 with zipfile.ZipFile(get(AUDIT_ID,AUDIT_SHA)) as z:
     audit=json.loads(z.read("summary.json")); recs=json.loads(z.read("skcms-mini-input-candidates.json"))
 assert audit["canonical_index_artifact"]==INDEX_ID and audit["canonical_index_sha256"]==INDEX_SHA
@@ -104,10 +111,17 @@ for key,sym in [("matrix","_skcms_Matrix3x3_concat"),("transform","_skcms_Transf
         res["output"]=inspect_macho(out)
         und=subprocess.check_output([str(nm),"-u",str(out)],text=True)
         defs=subprocess.check_output([str(nm),"--extern-only","--defined-only",str(out)],text=True)
-        (OUT/f"{key}.nm.txt").write_text(und+"\n"+defs)
-        assert not und.strip() and sym in defs
-        res["undefined_after_strict_link"]=[]
+        all_defs=subprocess.check_output([str(nm),"--defined-only",str(out)],text=True)
+        (OUT/f"{key}.nm.txt").write_text("undefined:\n"+und+"\nexternally defined:\n"+defs+"\nall defined:\n"+all_defs)
+        disassembly=subprocess.check_output([str(objdump),"--macho","-d",str(out)],text=True)
+        (OUT/f"{key}.disassembly.txt").write_text(disassembly)
+        res["undefined_after_strict_link"]=und.splitlines()
         res["exported_defined_symbol_listing"]=defs.strip()
+        res["rooted_symbol_in_all_defined"]=any(l.split() and l.split()[-1]==sym for l in all_defs.splitlines())
+        res["rooted_symbol_in_disassembly"]=sym in disassembly
+        res["externally_exported"]=any(l.split() and l.split()[-1]==sym for l in defs.splitlines())
+        res["verified_clean_rooted_code"]=not und.strip() and res["rooted_symbol_in_all_defined"] and res["rooted_symbol_in_disassembly"]
+        res["visibility_note"]="Original skcms compile uses -fvisibility=hidden. Private rooted code is an LTO test, not a newly exported/public API."
         (OUT/f"{key}.headers.txt").write_text(subprocess.check_output([str(objdump),"--macho","--private-headers",str(out)],text=True))
     else:
         if out.exists():out.unlink()
@@ -116,7 +130,7 @@ for key,sym in [("matrix","_skcms_Matrix3x3_concat"),("transform","_skcms_Transf
     results.append(res)
 # Matrix must genuinely link if the pinned LTO profile is usable for this
 # portable closure; Transform success/failure is evidence, not masked.
-assert results[0]["exit"]==0,"Strict isolated matrix LTO failed; inspect exact log"
+assert results[0]["exit"]==0 and results[0].get("verified_clean_rooted_code"),"Strict isolated matrix LTO/code evidence failed; inspect exact log"
 write(OUT/"summary.json",{"exact_archive_members":members,"versions":versions,"original_link_flags":filelist["bindings"]["ldflags"],
     "tested_link_differences":"no SDK or framework/system library, no full engine inputs, narrow genuine symbol export with real dead-strip; no code generated from source, no undefined relaxation",
     "results":results,"scope":"True source-free LTO of exact original IR members on Linux only. No full Skia/Flutter engine link or iPhone runtime claim."})
