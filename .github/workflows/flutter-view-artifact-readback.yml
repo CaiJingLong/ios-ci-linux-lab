@@ -1,0 +1,28 @@
+name: Verify exact FlutterView raw and native artifact bytes
+on:
+  push:
+    branches: [engine-index-canonical-3024-flutter-view]
+    paths: ['.github/workflows/flutter-view-artifact-readback.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Inspect original and native object digests without codegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18324558532/zip" > prior.zip
+          echo '855e7923ceb5fa08cf59088fee008042ec082a35e860f125dbf42ec03d2b4f95  prior.zip' | sha256sum -c
+          python3 - <<'PY'
+          import zipfile,json,hashlib
+          z=zipfile.ZipFile("prior.zip");m=json.loads(z.read("manifest.json"))
+          for r in m["objects"]:
+              for vk,pk in [("native_sha256","native_path"),("original_sha256","original_path")]:
+                  data=z.read(r[pk]);actual=hashlib.sha256(data).hexdigest()
+                  print("VIEW_ARTIFACT_READBACK",vk,r[pk],"expected",r[vk],"actual",actual,"bytes",len(data),"magic",data[:4].hex(),"match",actual==r[vk],flush=True)
+          print("CANDIDATE_VIEW_TARGETS",[(r["target"],r["source_sha256"]) for r in m["objects"]],flush=True)
+          PY
