@@ -1,0 +1,88 @@
+name: Verify residual slot runtime roles and latest public API artifacts
+on:
+  push:
+    branches: [engine-final-slot-behavior-audit-20261231]
+    paths: ['.github/workflows/engine-final-slot-behavior-audit.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Read pinned sources and actual previous native and stock release metadata without compiler
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p lab-output/final-slot-behavior-audit
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18331154188/zip" > "$RUNNER_TEMP/slots.zip"
+          echo 'a85064513806d9ca285ff73c8b69a9d2ca044199b607106448f34c8fffc06493  '"$RUNNER_TEMP/slots.zip" | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18330999875/zip" > "$RUNNER_TEMP/public-api.zip"
+          echo '62c1ba63e7395318bdfbb13ab8184bcb69945c5457fe3cb44126f70571e2d505  '"$RUNNER_TEMP/public-api.zip" | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18325100961/zip" > "$RUNNER_TEMP/official-metal.zip"
+          echo 'ff942a50782b3b64a15da15ff32ca11eb94f83d6efc35c0c42a07ee3009cb3ae  '"$RUNNER_TEMP/official-metal.zip" | sha256sum -c
+          python3 - "$RUNNER_TEMP" lab-output/final-slot-behavior-audit <<'PY'
+          import hashlib,json,pathlib,sys,zipfile,urllib.request,re,struct
+          work,out=map(pathlib.Path,sys.argv[1:]);rev="95122026668d749d712dbdb069255e7385e5029f"
+          slot=json.loads(zipfile.ZipFile(work/"slots.zip").read("exact-residual-inventory.json"))
+          assert slot["selected_slots"]==3069 and slot["actual_unrepresented_count"]==5 and slot["proof_only_excluded_count"]==3
+          sourcebase="https://raw.githubusercontent.com/flutter/flutter/"+rev+"/engine/src/flutter/"
+          pin={}
+          for path,blob,requirements in [
+           ("shell/platform/darwin/ios/framework/Source/FlutterEngineGroup.mm","3202c195d9db2b933719dd72c2c2ed6182e67e17",["weakObjectsPointerArray","compact","spawnWithEntrypoint","runWithEntrypoint"]),
+           ("shell/platform/darwin/ios/framework/Headers/FlutterEngineGroup.h","d4e951e556cd88738a01a2c3b36cc5ea5b6ce088",["FlutterEngineGroupOptions","share resources"]),
+           ("shell/platform/darwin/ios/framework/Source/FlutterHeadlessDartRunner.mm","f85da98240a17168f35db54d5b6d921c8af10864",["allowHeadlessExecution","restorationEnabled","[super initWithName:"]),
+           ("shell/platform/darwin/ios/framework/Headers/FlutterHeadlessDartRunner.h","dc0dc1edc00ffa6ceb7dcc027cf3c89c3fd65e10",["FLUTTER_DEPRECATED","@interface FlutterHeadlessDartRunner : FlutterEngine"]),
+           ("shell/platform/darwin/common/framework/Source/Tracing+TraceScope.swift","de4e7ac5f94d7192df1d7d7d89f236e16458f928",["Tracing.beginSection","Tracing.endSection","withTrace<T>","rethrows","defer { scope.end() }"]),
+           ("shell/platform/darwin/ios/framework/Source/TranslateViewController.swift","5ff136c945ce321288096f07a7b1a796327bbf15",["import SwiftUI","import Translation","@available(iOS 17.4, *)","UIHostingController(rootView: contentView)",".translationPresentation(","onDismiss"]),
+          ]:
+           b=urllib.request.urlopen(sourcebase+path,timeout=25).read()
+           assert hashlib.sha1(("blob "+str(len(b))+"\0").encode()+b).hexdigest()==blob
+           assert all(t.encode() in b for t in requirements),(path,requirements)
+           pin[path]={"url":sourcebase+path,"git_blob":blob,"sha256":hashlib.sha256(b).hexdigest(),"confirmed_behavior_tokens":requirements}
+          build=urllib.request.urlopen(sourcebase+"impeller/renderer/BUILD.gn",timeout=25).read()
+          match=re.search(rb'(?s)impeller_shaders\("compute_shaders"\)\s*\{(.+?)\n\s*shaders\s*=\s*\[(.*?)\]',build)
+          assert match
+          assert re.findall(rb'"([^"]+)"',match.group(2))==[b"compute_3d_test.comp",b"prefix_sum_test.comp",b"threadgroup_sizing_test.comp"]
+          assert b'public_deps += [ ":compute_shaders" ]' in build
+          metal=json.loads(zipfile.ZipFile(work/"official-metal.zip").read("original-flutter-embedded-metal-profile.json"))
+          assert metal["engine"]==rev and metal["scope"]["metadata_only"] and not metal["scope"]["prebuilt_shader_binary_retained"]
+          official={}
+          for name,r in metal["records"].items():
+           counts=sorted(x["function_count"] for x in r["valid_containers"]);assert counts==[2,5,57]
+           names=[f["name"] for x in r["valid_containers"] for f in x["functions"]]
+           assert len(names)==64 and not any("test" in x or "compute" in x for x in names)
+           official[name]={"binary_sha256":r["binary_sha256"],"container_counts":counts,"compute_or_test_entry_count":0}
+          assert len(official)==2
+          api=zipfile.ZipFile(work/"public-api.zip");manifest=json.loads(api.read("manifest.json"))
+          assert manifest["native_verified"]==manifest["modified_port_candidates"]==2 and manifest["canonical_candidates"]==0
+          accepted={}
+          for r in manifest["objects"]:
+           assert r["status"]=="verified-port-profile-native" and r["source_sha256"]==r["upstream_source_sha256"]==r["port_source_sha256"]
+           b=api.read(r["native_path"]);ir=api.read(r["original_path"])
+           assert hashlib.sha256(b).hexdigest()==r["native_sha256"] and hashlib.sha256(ir).hexdigest()==r["original_sha256"]
+           assert struct.unpack_from("<II",b)==(0xfeedfacf,0x0100000c)
+           name=pathlib.Path(r["target"]).stem.split(".")[-1]
+           accepted[name]={"target":r["target"],"native_sha256":r["native_sha256"],"raw_sha256":r["original_sha256"],"source_sha256":r["source_sha256"],"original_source_unchanged":True,"modified_generated_header_profile":True,"native_imports":r["observed_undefined"]}
+           print("VERIFIED_ACTUAL_PUBLIC_API",name,r["native_sha256"],r["original_sha256"],flush=True)
+          assert set(accepted)=={"FlutterEngineGroup","FlutterHeadlessDartRunner"}
+          report={"engine_pin":rev,"selected_strict_slots_before_public_api_batch":3069,"canonical_original_count":3035,"public_additional_port_candidates":accepted,"strict_integration_rerun_not_performed":True,"next_if_selected_slots":3071,
+          "source_pins":pin,
+          "remaining_unrepresented_after_these_actual_candidates":[
+           {"target_suffix":"Tracing+TraceScope.o","role":"Genuine tracing scope lifecycle/assertion plus generic Swift closure/rethrows/defer API. Current partial profile has no direct ObjC consumer observed; exact Swift ABI not represented. Not a claim of inactive code or full tracing compatibility.","blocker":"ARM64 iOS Swift target runtime/modules and generic Swift ABI, not nominal ObjC replacement."},
+           {"target_suffix":"TranslateViewController.o","role":"Actual iOS 17.4+ translation sheet/popover UI, SwiftUI View/Binding, hosting controller and dismissal; required current direct unresolved class on intended iOS device.","blocker":"Real SwiftUI and Translation target framework modules/runtime, no legal Linux-native equivalent proved; no fake implementation."},
+           {"target_suffix":"compute_shaders.o","role":"Generated embed of three test compute shaders only; real original GN graph slot but absent stock Release metal container inventory; no missing production shader entry implied.","blocker":"Original offline compiler and exact test shader payload unrepresented; no placeholder."}],
+          "proof_only_three":{"targets":[r["ordered_identity"]["target"] for r in slot["proof_only"]],"role":"Historical generated test reflection objects retained (native/IR) but excluded from strict profile by provenance; not counted as active current device candidate.","all_related_to_compute_test_only_gn_group":True},
+          "official_stock_release_metal_inventory":official,
+          "compute_gn_source":{"url":sourcebase+"impeller/renderer/BUILD.gn","sha256":hashlib.sha256(build).hexdigest(),"test_only_sources":["compute_3d_test.comp","prefix_sum_test.comp","threadgroup_sizing_test.comp"],"renderer_public_deps":True},
+          "full_engine_or_device_runtime_claim":False}
+          (out/"residual-slot-behavior-proof.json").write_text(json.dumps(report,indent=2)+"\n")
+          print("VERIFIED_REAL_RUNTIME_ROLE_SUMMARY",json.dumps({"prior_slots":3069,"new_actual_port_candidates":2,"next_selected_if_added":3071,"remaining_true_unrepresented":3,"proof_only_test_reflection":3,"official_stock_release_metal":official,"no_codegen":True}),flush=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: residual-runtime-role-and-public-api-proof
+          path: lab-output/final-slot-behavior-audit
+          retention-days: 90
