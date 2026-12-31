@@ -125,6 +125,48 @@ if CMD=="init":
     print("RETENTION_INIT",json.dumps({"prior_bounded":162,"prior_shards":len(prior),"already_covered":len(covered),"charged_zip_bytes":charge,"cap":CAP}),flush=True)
     sys.exit(0)
 
+if CMD=="audit":
+    plan=load_plan();state=load_state();covered=set(state["covered"])
+    essential={h for s in plan["shards"] if s["phase"].endswith("-essential") for h in shard_h(s)}
+    optional={h for s in plan["shards"] if s["phase"].endswith("-additional-ir") for h in shard_h(s)}
+    assert essential<=covered,("unverified essential shard contents",len(essential-covered))
+    # Revalidate the four long-lived source records, then combine their known
+    # prior byte occurrences with all independently reread new bundles.
+    rid=18290766079;rsha="0124a4ff5c3572b0a777a03b148777e8da30eed18ecb032a52a94db7b538b871"
+    with zipfile.ZipFile(get_zip(rid,rsha,BASE/"selection-report.zip",534889)) as z:
+        report=json.loads(z.read("selection.json"))
+    infos={a["id"]:a for a in report["all_artifact_metadata"]}
+    longids={aid for aid,m in infos.items() if m["expires_at"]>="2027-02-01T00:00:00Z"}
+    assert len(longids)==4
+    for aid in sorted(longids):checked_meta(aid,infos[aid]["digest"][7:],planned=infos[aid])
+    db=sqlite3.connect(f"file:{BASE/'index.sqlite'}?mode=ro",uri=True);db.row_factory=sqlite3.Row
+    allowed={"candidate","canonical-runtime","overlay","openat-overlay","historical-runtime"}
+    longpublic={aid for aid in longids if infos[aid]["policy"] in allowed}
+    hlong={r["sha256"] for r in db.execute("SELECT * FROM occurrences") if r["artifact_id"] in longpublic}
+    avail=covered|hlong
+    link=json.loads((BASE/"link.json").read_text())
+    n=ir=anycount=active=0;lost=[]
+    for r in link:
+        c=[x for x in r["candidates"] if x["sha256"] in avail and not x["disposition"].startswith("superseded-")]
+        nv=any(x["status"]=="verified-native" for x in c); iv=any(x["status"]=="verified-ir-not-native" for x in c)
+        n+=nv;ir+=iv;anycount+=(nv or iv);active+=any(x["sha256"] in r["active_native_sha256"] for x in c)
+        if r["candidates"] and not c:lost.append(r["target"])
+    assert not lost and n==2893 and anycount==2957,(n,anycount,lost[:10])
+    still=set(report["full"]["required_hashes"])-covered
+    summary={"result":"all original retained link target identities protected through original March deadlines or new verified bundles",
+        "canonical_index_id":INDEX_ID,"engine":ENGINE,"new_unique_payloads_verified":len(covered),
+        "essential_hashes_verified":len(essential),"optional_ir_hashes_verified":len(optional&covered),"optional_ir_hashes_total":len(optional),
+        "native_target_identity":n,"ir_target_identity":ir,"active_native_target_identity":active,"any_target_identity":anycount,
+        "missing_original_link_targets":3077-anycount,"long_original_artifact_ids":sorted(longids),
+        "remaining_short_variant_hashes":len(still),
+        "new_shards_cumulative_zip_bytes":state["charged_zip_bytes"],
+        "caveat":"Retention only, no new compiler, ABI or framework link result. Long original artifacts not duplicated; will require later retention before March expiry."}
+    out=pathlib.Path(sys.argv[3]);out.mkdir(parents=True,exist_ok=True)
+    write(out/"retention-coverage-audit.json",summary)
+    write(out/"verified-shards.json",state["verified_shards"])
+    print("RETENTION_COVERAGE_AUDIT",json.dumps(summary),flush=True)
+    sys.exit(0)
+
 SID=sys.argv[3]; plan=load_plan(); s=next(x for x in plan["shards"] if x["id"]==SID)
 state=load_state();covered=set(state["covered"]);wantall=shard_h(s)
 assert len(wantall)==s["payload_hashes"] and not wantall&covered
