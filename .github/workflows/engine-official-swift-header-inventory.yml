@@ -1,0 +1,27 @@
+name: Read-only official Flutter Swift bridge packaging inventory
+on:
+  push:
+    branches: [engine-public-swift-header-inventory]
+    paths: ['.github/workflows/engine-official-swift-header-inventory.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Read exact public archive central directories and tiny packaging metadata only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u engine-global-symbol-index/inventory-official-swift-bridges.py lab-output/official-swift-header-inventory "$RUNNER_TEMP/official-swift-header-inventory"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: official-flutter-swift-header-inventory
+          path: lab-output/official-swift-header-inventory
+          retention-days: 90
+          if-no-files-found: warn
