@@ -1,0 +1,25 @@
+name: Genuine Swift56 target compatibility source frontier
+on:
+  push:
+    branches: [engine-swift-compatibility56-source-ios]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compile-diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify actual target sources and attempt exact group with public declaration inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash swift-compatibility56-source/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: actual-swift56-target-group-diagnostic
+          path: lab-output/swift56-source/
+          if-no-files-found: error

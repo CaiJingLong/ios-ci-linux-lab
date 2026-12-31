@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+set -euo pipefail
+o="$GITHUB_WORKSPACE/lab-output/swift56-source"; w="$RUNNER_TEMP/swift56-source"; mkdir -p "$o" "$w"
+exec > >(tee "$o/probe.log") 2>&1
+# Retrieve previously signed official Linux toolchain digest, not Apple SDK material.
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18332821458" > "$o/toolchain-proof.json"
+jq -e '.id==18332821458 and .workflow_run.id==52970997053 and .digest=="sha256:b1f407f1ddf307411cebe73e7483ca5afb124162d6cb4760e122b67ffc6127d6"' "$o/toolchain-proof.json"
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18332821458/zip" > "$w/toolchain-proof.zip"
+echo "b1f407f1ddf307411cebe73e7483ca5afb124162d6cb4760e122b67ffc6127d6  $w/toolchain-proof.zip" | sha256sum -c
+unzip -p "$w/toolchain-proof.zip" toolchain-sha256.txt > "$o/toolchain-sha256.txt"
+rm "$w/toolchain-proof.zip"
+unset GH_TOKEN GITHUB_TOKEN
+fetch() {
+  local dest="$1" url="$2" pin="$3"; shift 3
+  git init -q "$dest"; git -C "$dest" remote add origin "$url"
+  timeout 3m git -C "$dest" -c protocol.version=2 fetch --depth 1 --filter=blob:none origin "$pin"
+  git -C "$dest" sparse-checkout init --cone; git -C "$dest" sparse-checkout set "$@"
+  timeout 3m git -C "$dest" checkout --detach FETCH_HEAD
+  test "$(git -C "$dest" rev-parse HEAD)" = "$pin"
+}
+fetch "$w/swift" https://github.com/swiftlang/swift.git 51bb1b87378c36f0b1dc9cfbb5491d6bb4af3ac2 include stdlib/toolchain stdlib/public/SwiftShims lib/Threading &
+p1=$!
+fetch "$w/llvm" https://github.com/swiftlang/llvm-project.git fb5f84d903a3b4e7aea15cd5666598a46f56c833 libcxx/include libcxx/cmake libcxxabi/include llvm/include cmake/Modules &
+p2=$!
+curl -fLsS --retry 2 --max-time 180 https://github.com/kolabs-dev/isim/releases/download/v0.36.0/isim-0.36.0-linux-x86_64.tar.gz -o "$w/isim.tar.gz" &
+p3=$!
+version=6.4.3; tarname="swift-$version-RELEASE-ubuntu24.04.tar.gz"; url="https://download.swift.org/swift-$version-release/ubuntu2404/swift-$version-RELEASE/$tarname"
+curl -fLsS --retry 2 --max-time 300 "$url" -o "$w/$tarname" &
+p4=$!
+wait "$p1"; wait "$p2"; wait "$p3"; wait "$p4"
+echo "d8c53a24daa9eddbad0bc8e51efe93d3854c9f2d868f3d7f452102aa34746520  $w/isim.tar.gz" | sha256sum -c
+tar -xzf "$w/isim.tar.gz" -C "$w" --wildcards '*/sdk/usr/include/*'; rm "$w/isim.tar.gz"
+sdk="$w/isim-0.36.0-linux-x86_64/sdk"
+# This is an OSS compatibility declaration set only, never passed as a real Apple SDK.
+python3 - "$sdk/usr/include/TargetConditionals.h" <<'PY'
+import pathlib,sys,re
+p=pathlib.Path(sys.argv[1]); s=p.read_text()
+for name,val in [('TARGET_OS_SIMULATOR',0),('TARGET_IPHONE_SIMULATOR',0),('TARGET_CPU_X86_64',0),('TARGET_CPU_ARM64',1),('TARGET_OS_ISIM',0)]:
+    s,n=re.subn(r'(?m)^#define '+name+r' [01]$',f'#define {name} {val}',s); assert n==1
+p.write_text(s)
+PY
+wanted="$(cut -d' ' -f1 "$o/toolchain-sha256.txt")"; test "${#wanted}" = 64
+echo "$wanted  $w/$tarname" | sha256sum -c
+mkdir -p "$w/toolchain"; tar -xzf "$w/$tarname" -C "$w/toolchain" --strip-components=1; rm "$w/$tarname"
+"$w/toolchain/usr/bin/clang++" --version | tee "$o/compiler-version.txt"
+python3 "$GITHUB_WORKSPACE/swift-compatibility56-source/probe.py" "$w" "$o" "$sdk"
