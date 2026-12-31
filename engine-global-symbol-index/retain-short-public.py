@@ -98,12 +98,46 @@ def select(cutoff):
 full=select("2027-02-01T00:00:00Z")
 early=select("2027-01-15T00:00:00Z")
 fits=lambda p:p["required_raw_bytes"]<=RAW_CAP and p["download_zip_bytes"]<=ZIP_INPUT_CAP
-plan=full if fits(full) else early
+# For the first bounded preservation run, preserve the latest small explicitly
+# known expiring producer groups only. The full inventory has already
+# demonstrated >1GB uncompressed short-only payload, not a tiny bundle.
+# Do not silently claim that all short inputs moved or that expiry was extended.
+priority_ids=[18244085672,18245225317,18244873080,18244868172,18246722563,18248420142]
+near=set(early["short_artifacts"])
+nearneed=set(early["required_hashes"])
+materialize={}
+saved=set()
+for aid in priority_ids:
+    if aid not in near: continue
+    hs={h for h in nearneed-saved if aid in occ[h]}
+    if hs:
+        materialize[aid]=sorted(hs);saved.update(hs)
+plan={"cutoff":early["cutoff"],"short_artifacts":early["short_artifacts"],
+      "required_hashes":sorted(saved),"source_artifacts":{str(a):hs for a,hs in materialize.items()},
+      "required_raw_bytes":sum(obj[h]["bytes"] for h in saved),
+      "download_zip_bytes":sum(infos[a]["size_in_bytes"] for a in materialize),
+      "selection_strategy":"bounded named short-retention sources; all other bytes still rely on original artifacts"} 
+# Estimate the minimal target-oriented next stage independently. Prefer current
+# active native candidates; if no native, retain exact IR-only evidence. Treat
+# longer-lived same-quality candidates as already retained. No transfer here.
+needed_for_targets=set()
+for r in link:
+    if not r["candidates"]:continue
+    allowed=[c for c in r["candidates"] if c["sha256"] in occ and not c["disposition"].startswith("superseded-")]
+    best=[c for c in allowed if c["sha256"] in r["active_native_sha256"]] or [c for c in allowed if c["status"]=="verified-native"] or allowed
+    if not best:continue
+    if any(set(occ[c["sha256"]])-near for c in best):continue
+    if any(c["sha256"] in saved for c in best):continue
+    h=min((c["sha256"] for c in best),key=lambda h:(obj[h]["bytes"],h))
+    needed_for_targets.add(h)
+print("MINIMUM_TARGET_FOLLOWUP",json.dumps({"remaining_hashes":len(needed_for_targets),
+    "remaining_raw_bytes":sum(obj[h]["bytes"] for h in needed_for_targets),
+    "note":"one selected candidate per still-at-risk target, excludes the bounded bundle; not proven coherent profile"}),flush=True)
 write_json(REPORT/"selection.json",{"canonical_index_id":INDEX_ID,"canonical_index_sha256":INDEX_SHA,"engine":ENGINE,
     "retention_scope":"exact link-mapped public verified object bytes; no SDK/source tree/host tools; skip clearly superseded variants",
     "all_artifact_metadata":[infos[x] for x in sorted(infos)],"excluded_superseded_mapping_count":dict(excluded),
     "hashes_without_eligible_public_occurrence":excluded_no_public_occ,"full":full,"early":early,"chosen_cutoff":plan["cutoff"],
-    "caps":{"raw":RAW_CAP,"input_zip":ZIP_INPUT_CAP,"compressed":COMPRESSED_CAP}})
+    "remaining_target_focused_hashes":sorted(needed_for_targets),"remaining_target_focused_raw_bytes":sum(obj[h]["bytes"] for h in needed_for_targets),"chosen":plan,"caps":{"raw":RAW_CAP,"input_zip":ZIP_INPUT_CAP,"compressed":COMPRESSED_CAP}})
 print("RETENTION_PLAN",json.dumps({"full":{k:v for k,v in full.items() if k not in ("required_hashes","source_artifacts")},
     "early":{k:v for k,v in early.items() if k not in ("required_hashes","source_artifacts")},
     "chosen":plan["cutoff"],"sources":{k:len(v) for k,v in plan["source_artifacts"].items()},
@@ -229,7 +263,7 @@ v={"result":"verified","cutoff":plan["cutoff"],"objects":len(stored),
    "ir":sum(s["status"]=="verified-ir-not-native" for s in stored.values()),
    "raw_bytes":plan["required_raw_bytes"],"bundle_bytes":bundle.stat().st_size,"bundle_sha256":fh(bundle),
    "source_artifacts":[infos[int(a)] for a in plan["source_artifacts"]],
-   "full_cutoff_covered":plan["cutoff"]==full["cutoff"],"verified_by_bundle_readback":len(seen)}
+   "full_cutoff_covered":set(stored)==set(full["required_hashes"]),"early_cutoff_covered":set(stored)==set(early["required_hashes"]), "selection_strategy":plan["selection_strategy"],"verified_by_bundle_readback":len(seen)}
 write_json(REPORT/"verified.json",v)
 PAYLOAD.mkdir()
 bundle.rename(PAYLOAD/bundle.name)
