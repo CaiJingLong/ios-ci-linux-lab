@@ -125,7 +125,7 @@ for i in $(seq 1 35); do
     test "$(git -C "$src/flutter/third_party/dart" rev-parse HEAD)" = "$dart"
     git -C "$src/flutter/third_party/dart" rev-parse HEAD > "$out/dart-source-revision.txt"
     git -C "$checkout" diff --exit-code -- engine/src/flutter/shell/gpu engine/src/flutter/shell/platform/common engine/src/flutter/shell/profiling engine/src/flutter/shell/version
-    git -C "$checkout" diff --exit-code -- engine/src/flutter/shell/platform/embedder/embedder_external_texture_metal.mm engine/src/flutter/shell/platform/embedder/embedder_external_texture_resolver.cc
+    git -C "$checkout" diff --exit-code -- engine/src/flutter/shell/platform/embedder/embedder.cc engine/src/flutter/shell/platform/embedder/platform_view_embedder.cc
     ninja -C out/ios_release -t targets all | awk -F ': ' '$1 ~ /^obj\/flutter\/shell\/(gpu|platform\/(common|embedder)|profiling|version)\/.*\.o$/ {print $1}' | sort -u > "$out/all-portable-shell-device-targets.txt"
     python3 - "$out" "$RUNNER_TEMP/flutter-runtime-inventory/coverage-targets.csv" "$RUNNER_TEMP/current-index" "$RUNNER_TEMP/actual-graph" "$RUNNER_TEMP/recent-shell17" "$RUNNER_TEMP/recent-embedder18" <<'PY'
 import collections,csv,hashlib,json,pathlib,sqlite3,sys
@@ -147,7 +147,7 @@ remaining={t:r for t,r in shell.items() if t not in recovered}
 assert len(remaining)==78
 graph_rows={r["target"]:r for r in json.loads((graph/"ordered-link-object-census.json").read_text())}
 actual=set((out/"all-portable-shell-device-targets.txt").read_text().splitlines())
-names={"embedder_as_internal_library.embedder_external_texture_metal.o","embedder_as_internal_library.embedder_external_texture_resolver.o"}
+names={"embedder_as_internal_library.embedder.o","embedder_as_internal_library.platform_view_embedder.o"}
 selected=[]
 left=[]
 for t,r in sorted(remaining.items()):
