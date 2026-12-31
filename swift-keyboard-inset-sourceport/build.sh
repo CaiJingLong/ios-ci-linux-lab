@@ -79,7 +79,7 @@ cat >> "$uikit" <<'HEADER'
 HEADER
 clang="$work/clang/bin/clang"
 "$clang" --version
-device=(-target arm64-apple-ios15.0 -isysroot "$sdk" -fobjc-arc -fblocks -Wall -Werror -Wno-unused-parameter -I "$port" -I "$work/verified-port-headers" -I "$ios/Headers" -I "$ios/Source" -I "$common/Headers" -I "$src")
+device=(-x objective-c -target arm64-apple-ios15.0 -isysroot "$sdk" -fobjc-arc -fblocks -Wall -Werror -Wno-unused-parameter -I "$port" -I "$work/verified-port-headers" -I "$ios/Headers" -I "$ios/Source" -I "$common/Headers" -I "$src")
 verify_object() {
   local obj="$1"
   "$work/clang/bin/llvm-objdump" --macho --private-headers "$obj" > "$obj.load-commands.txt"
@@ -113,7 +113,7 @@ if [ "$host" = linux-amd64 ]; then
   isim="$work/compatibility-runtime/isim-0.36.0-linux-x86_64/bin/isim"
   export PATH="$work/clang/bin:$PATH" ISIM_DATA="$work/device" ISIM_HEADLESS=1 ISIM_STANDALONE=1 SDL_AUDIO_DRIVER=dummy
   "$isim" version
-  "$isim" cc -I "$port/test-double" -I "$port" -I "$src" -fobjc-arc -fblocks -Wall -Werror -Wno-unused-parameter -include math.h "$port/FlutterKeyboardInsetManager.mm" "$port/test_compatibility.mm" "$src/flutter/third_party/spring_animation/spring_animation.mm" -framework Foundation -framework UIKit -framework QuartzCore -o "$work/TestKeyboardInset"
+  "$isim" cc -x objective-c -I "$port/test-double" -I "$port" -I "$src" -fobjc-arc -fblocks -Wall -Werror -Wno-unused-parameter -include math.h "$port/FlutterKeyboardInsetManager.mm" "$port/test_compatibility.mm" "$src/flutter/third_party/spring_animation/spring_animation.mm" -framework Foundation -framework UIKit -framework QuartzCore -o "$work/TestKeyboardInset"
   timeout 60s "$isim" run "$work/TestKeyboardInset" --headless 2>&1 | tee "$out/compatibility-tests.log"
   grep -Fxq 'KEYBOARD_INSET_COMPATIBILITY_PASS 26 assertions' "$out/compatibility-tests.log"
 fi
