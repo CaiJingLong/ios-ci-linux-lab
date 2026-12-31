@@ -1,0 +1,214 @@
+{
+  "engine": "95122026668d749d712dbdb069255e7385e5029f",
+  "canonical": {
+    "id": 18295300536,
+    "run": 52880784419,
+    "zip_sha256": "2913fa5480d02d408b36bed86c0d89fadd0857a37c0e85907af957e1accb782f"
+  },
+  "previous_receipt": {
+    "commit": "61e3f05938f2f145f68a1dbb1dc75325d5039d29",
+    "cumulative_actual_bytes": 578149298
+  },
+  "plan_artifact": {
+    "id": 18295011840,
+    "run": 52881225299,
+    "head": "31aae926ed8c6f015e2b8d900e6f2bccbe1aac5e",
+    "zip_sha256": "31b482c283dc1ae7c7d9dc847b7007114e682cf9d1350171ec6267a43f8982b0",
+    "zip_bytes": 23830,
+    "expires_at": "2027-03-31T01:46:52Z"
+  },
+  "preserved_artifact": {
+    "id": 18295785759,
+    "run": 52881410083,
+    "head": "312b01d72f865ba6a0de5bccc0646723a580af92",
+    "zip_sha256": "3fb0f359958b247cc4ce7b142ad07cf0c9d9b89795723f5b3ce59f95c5420afb",
+    "zip_bytes": 1135805,
+    "expires_at": "2027-03-31T01:48:19Z"
+  },
+  "independent_readback_artifact": {
+    "id": 18294259600,
+    "run": 52881738580,
+    "head": "dec96a01b3872944fc8610847adaf1eaa77f2215",
+    "zip_sha256": "b1ae498b675138404cf5235c8c590541f44004f08cee28c52bd7aa52a8191678",
+    "zip_bytes": 9131,
+    "expires_at": "2027-03-31T01:50:57Z"
+  },
+  "plan": {
+    "prior_targets": 2957,
+    "current_targets": 3020,
+    "new_hash_mapping_count": 125,
+    "covered_hashes": 17,
+    "new_long_hashes": 105,
+    "short_missing_hashes": 3,
+    "short_missing_raw_bytes": 3843776,
+    "short_source_count": 1,
+    "short_source_zip_bytes": 1634055,
+    "short_provenance_source_count": 6,
+    "short_provenance_source_zip_bytes": 15651012,
+    "budget_remaining": 21850702
+  },
+  "receipt": {
+    "bundle_sha256": "d87e87d96d3e818327484021f473fd569ddebd7cb75c18e8ea5830d6d3893f5e",
+    "bundle_bytes": 1134453,
+    "new_unique_blobs": 25,
+    "raw_bytes": 4450246,
+    "native_or_ir_exact_new": 3,
+    "all_targets_covered": 3020,
+    "shader_metallib_hashes": [
+      "648df118a31f0129746b26daa54508b12e69720d4842b370bb230df7a715d615",
+      "94d76280123055c47e84a96eb73e5bb74ea28e61d4f5cb7d4d2ad7d0ce25e22b",
+      "d00e68f3622ab3f6c9fecf7d1c653e4c59b320513b5f3a3372316a364a8b654b",
+      "ed904c4adf44a54539d5a60ec2a1bf6c1c3fc0e0e97f01b9d919d4874e5cfe1f"
+    ],
+    "sources": [
+      {
+        "id": 18294535723,
+        "run": 52878714329,
+        "original_expiry": "2027-01-14T01:31:03Z",
+        "original_sha256": "023fa54105a30b85fa9fd180efcb5865b4da7a65a5a48545333b324d1d613ff4",
+        "selected": 36,
+        "reused": 28
+      },
+      {
+        "id": 18294569517,
+        "run": 52880843145,
+        "original_expiry": "2027-01-30T01:44:17Z",
+        "original_sha256": "104d7d9b35aae116eb823486404e972c6abcaf920d19c637671236a9e2f47c3a",
+        "selected": 70,
+        "reused": 53
+      }
+    ]
+  },
+  "readback": {
+    "artifact": 18295785759,
+    "zip_sha256": "3fb0f359958b247cc4ce7b142ad07cf0c9d9b89795723f5b3ce59f95c5420afb",
+    "bundle_sha256": "d87e87d96d3e818327484021f473fd569ddebd7cb75c18e8ea5830d6d3893f5e",
+    "new_verified": 25,
+    "prior_reused_unique": 52,
+    "native": [
+      {
+        "path": "native/obj/flutter/shell/platform/darwin/graphics/graphics.FlutterDarwinExternalTextureMetal.o",
+        "bytes": 1647264,
+        "sha256": "9ec7edcb8fa055c914fdfd58ccf923ff020a806800b8bdbeff662f807abefabc",
+        "kind": "exact-new-canonical-target",
+        "stored": "blobs/9ec7edcb8fa055c914fdfd58ccf923ff020a806800b8bdbeff662f807abefabc"
+      }
+    ],
+    "original_ir": [
+      {
+        "path": "original/obj/flutter/shell/platform/darwin/graphics/graphics.FlutterDarwinContextMetalSkia.o",
+        "bytes": 3056,
+        "sha256": "31cbdd4e6c690f81f37575a154280eb680a16f5e9a57eb9b33f9fad087ec6479",
+        "kind": "exact-new-canonical-target",
+        "stored": "blobs/31cbdd4e6c690f81f37575a154280eb680a16f5e9a57eb9b33f9fad087ec6479"
+      },
+      {
+        "path": "original/obj/flutter/shell/platform/darwin/graphics/graphics.FlutterDarwinExternalTextureMetal.o",
+        "bytes": 2193456,
+        "sha256": "851c763f77ca676761e67c8c08db22705edfa92dc3a1c87471a77bc85244bbb5",
+        "kind": "exact-new-canonical-target",
+        "stored": "blobs/851c763f77ca676761e67c8c08db22705edfa92dc3a1c87471a77bc85244bbb5"
+      }
+    ],
+    "inactive_native_alias": [
+      {
+        "source_id": 18294535723,
+        "path": "native/obj/flutter/shell/platform/darwin/graphics/graphics.FlutterDarwinContextMetalSkia.o",
+        "sha256": "8b66796480f1b2d7a13939488786306d64fa7e503f535d0da7cff217db776da2",
+        "bytes": 920,
+        "reused_from": {
+          "artifact": 18294315239,
+          "stored": "blobs/8b66796480f1b2d7a13939488786306d64fa7e503f535d0da7cff217db776da2"
+        },
+        "new_target_identity": "graphics.FlutterDarwinContextMetalSkia.o; original inactive exact source"
+      }
+    ],
+    "shader_metallib": [
+      {
+        "path": "compute_3d_test.comp.original.metallib",
+        "bytes": 3078,
+        "sha256": "ed904c4adf44a54539d5a60ec2a1bf6c1c3fc0e0e97f01b9d919d4874e5cfe1f",
+        "kind": "shader",
+        "reused_from": {
+          "artifact": 18294315239,
+          "stored": "blobs/ed904c4adf44a54539d5a60ec2a1bf6c1c3fc0e0e97f01b9d919d4874e5cfe1f"
+        }
+      },
+      {
+        "path": "compute_3d_test.comp.variant.metallib",
+        "bytes": 3078,
+        "sha256": "ed904c4adf44a54539d5a60ec2a1bf6c1c3fc0e0e97f01b9d919d4874e5cfe1f",
+        "kind": "shader",
+        "reused_from": {
+          "artifact": 18294315239,
+          "stored": "blobs/ed904c4adf44a54539d5a60ec2a1bf6c1c3fc0e0e97f01b9d919d4874e5cfe1f"
+        }
+      },
+      {
+        "path": "linear_gradient_ssbo_fill.frag.variant.metallib",
+        "bytes": 4193,
+        "sha256": "94d76280123055c47e84a96eb73e5bb74ea28e61d4f5cb7d4d2ad7d0ce25e22b",
+        "kind": "shader",
+        "stored": "blobs/94d76280123055c47e84a96eb73e5bb74ea28e61d4f5cb7d4d2ad7d0ce25e22b"
+      },
+      {
+        "path": "radial_gradient_ssbo_fill.frag.variant.metallib",
+        "bytes": 4305,
+        "sha256": "d00e68f3622ab3f6c9fecf7d1c653e4c59b320513b5f3a3372316a364a8b654b",
+        "kind": "shader",
+        "stored": "blobs/d00e68f3622ab3f6c9fecf7d1c653e4c59b320513b5f3a3372316a364a8b654b"
+      },
+      {
+        "path": "uber_sdf_ssbo.frag.variant.metallib",
+        "bytes": 9573,
+        "sha256": "648df118a31f0129746b26daa54508b12e69720d4842b370bb230df7a715d615",
+        "kind": "shader",
+        "stored": "blobs/648df118a31f0129746b26daa54508b12e69720d4842b370bb230df7a715d615"
+      }
+    ],
+    "requested_new_shader_hashes": [
+      "648df118a31f0129746b26daa54508b12e69720d4842b370bb230df7a715d615",
+      "94d76280123055c47e84a96eb73e5bb74ea28e61d4f5cb7d4d2ad7d0ce25e22b",
+      "d00e68f3622ab3f6c9fecf7d1c653e4c59b320513b5f3a3372316a364a8b654b"
+    ],
+    "supplement_unique": 8,
+    "supplement_raw_bytes": 31786,
+    "exact_target_coverage": 3020
+  },
+  "omitted_redundant_broad_command_graph": {
+    "source_artifact": 18294535723,
+    "path": "graphics-batch-commands.txt",
+    "bytes": 5720114,
+    "sha256": "735228e1a0d6e0e6b545f91f794ca6f19e97e63a34d5823d43c72b235de5d2f1",
+    "reason": "Exact per-target driver proofs, canonical index commands and actual producer manifest are retained."
+  },
+  "actual_long_source_expiries": [
+    "18290449720 exact-darwin-common-public-cf-plist-object 228392 2027-03-31T00:51:10Z sha256:1c3e5cd31b617197d209d19af070fbbf3b0921192c31169258b66697004d8043",
+    "18291278063 dart-io-public-stdio-one-exact-target 134906 2027-03-31T00:47:45Z sha256:3f41a620a019b227d7794e53cea79798a3d10bdd9d9d9f9b47d124d8e0355517",
+    "18291427035 exact-darwin-common-public-objects 344609 2027-03-31T00:45:49Z sha256:2eb7b903cd9ab0ee9f4a9a55cf2c53d96f5f7719b2627aef6b67235a2bb9c5cd",
+    "18291459299 original-darwin-public-mutex-retry-ubuntu-24.04 461358 2027-03-31T00:57:20Z sha256:0b6560f1b1e83f30667599f99fbde67c72b592949e8be74d81af0c08b6cf4d6a",
+    "18291465165 exact-wuffs-two-device-targets 1030825 2027-03-31T00:29:19Z sha256:25a2a7fa4a803dac3fcef2120748583d42b9fdd5f241ec24df5b3299e892b838",
+    "18291550286 original-darwin-public-time-pthread-ubuntu-24.04 501434 2027-03-31T00:28:13Z sha256:b82c6a000e17db2076c06fd7aa8da37441dedc6890a26526a6888efcf8230692",
+    "18291570790 original-darwin-public-sync-batch-ubuntu-24.04 636395 2027-03-31T00:35:18Z sha256:b8991e1e7d1ff92d56c928626740b891d91f3404e1cdafec3d49d89e9695137d",
+    "18291717992 dart-io-public-constants-four-exact-targets 699046 2027-03-31T00:43:32Z sha256:aa9e828505afa2801b89149f341b4c40965a19e001447d67e172007c8871b9d5",
+    "18292159758 original-absl-public-execinfo-active-ubuntu-24.04 288524 2027-03-31T01:16:51Z sha256:837f233e77835d1bb73a9590e0a517b28035fdc26c48fb128a65c372382858af",
+    "18292187753 exact-darwin-common-objc-original-objects 390544 2027-03-31T01:02:18Z sha256:1dff99476700f5c0f69d544228db346f5260ba9c166f7cec8e1a1aed224558a3",
+    "18292280584 exact-darwin-common-public-cf-retry-objects 205133 2027-03-31T00:49:13Z sha256:74b35718c09385cb3c6d23290c8ce746662dd939b5465cb6f00227fdc60ad85a",
+    "18292827997 exact-darwin-ios-three-keyscene-spell-objects 442271 2027-03-31T01:14:10Z sha256:84066553b8d95740a2df5791a9f5c13f5acab3aeafa6199c625ed86dc87bf86c",
+    "18292894912 dart-public-platform-signal-one-exact-target 181964 2027-03-31T01:14:34Z sha256:f81f9c4f2720175bdee67b1ee0e0dc2f1b8c414f4e236e160c78b39dca336786",
+    "18292930751 dart-public-file-ioctl-socket-three-exact-targets 300011 2027-03-31T00:54:50Z sha256:2ae85ba66c85887b63088b1e8a596a9cf32c3558f6d8ec8fd6afac7d1bd14fef",
+    "18293191678 exact-darwin-common-objc-public-retry-objects 255803 2027-03-31T01:04:48Z sha256:c5642d5e3cb0ab8df5ffef45dc3c40890b9bddb2ddc0e42640c0212e1d7ed2f3",
+    "18293271802 dart-public-final-file-ioctl-two-exact-targets 364999 2027-03-31T01:03:50Z sha256:129b65c1ae6beaa681d71090bae30a481fdb56fae2a1460c25c7a38ced84b2a9",
+    "18293391949 exact-darwin-ios-shared-application-public-retry-object 225544 2027-03-31T01:18:04Z sha256:a71ecd2cf5abc9351c634b49f2dbed588989bdf5cbe884c9bab7de1f5d46c8f8",
+    "18293462458 original-absl-platform-gated-inactive-ubuntu-24.04 224361 2027-03-31T01:11:00Z sha256:fe8b965cde31b2c4fe92e9d075117d0ef2f3abbefbd0b28fac6bf44c0250f535",
+    "18293620719 exact-darwin-ios-four-portable-original-objects 655606 2027-03-31T01:09:04Z sha256:5bebc53b23040c43b9b37efd0396bbb0c6fa6b9af360fd4633e7bd631e28a2a8",
+    "18293635368 exact-darwin-ios-three-public-original-objects 676290 2027-03-31T01:11:25Z sha256:2d1fcf8d98efd6e832d56d3ed6c15ba489205f753b60f37240072de140d95aa8",
+    "18294263178 exact-darwin-ios-scene-delegate-public-profile-object 236112 2027-03-31T01:32:07Z sha256:275889eb9358bb8edc337b3afef45cc11e6c553af2fd251756e66ca2c3ecc9b4",
+    "18294498471 exact-darwin-ios-profiler-public-mach-object 240590 2027-03-31T01:35:38Z sha256:be020cad783c961e941dc8011b342deab5ac89acd12fdf045144dfdbdbc6d806",
+    "18294648757 original-absl-public-sys-active-ubuntu-24.04 301900 2027-03-31T01:38:23Z sha256:6762ba302f49da39d1b881bb2905fe6d9175a2ab80e8f7f432e20af9d510c1a9",
+    "18294810059 original-absl-sem-inactive-ubuntu-24.04 88554 2027-03-31T01:26:38Z sha256:793e47acea8a4d15d5b7463572210fa7ac062033524d25360274d9191e4bc6f7"
+  ],
+  "cumulative_actual_bytes": 579318064,
+  "cap_bytes": 600000000,
+  "note": "All 3020 exact mapped canonical identities have retained bytes in prior audited storage, long-lived original artifacts, or this delta. The inactive alias is separately sourced, not a new duplicate object. Original raw IR preserved independently from Mach-O. Full library/link/runtime compatibility not established. March31 retention must later be renewed or copied via another explicitly budgeted preservation decision."
+}
