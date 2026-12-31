@@ -1,0 +1,119 @@
+name: Genuine Compatibility56 Actor upstream min7 availability source profile
+on:
+  push:
+    branches: [engine-compatibility56-actor-upstream-min7-port1]
+    paths: ['.github/workflows/engine-compatibility56-actor-upstream-min7-port1.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  actor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Reuse 14 exact native members and rebuild only actual upstream Actor with iOS7 compatibility target
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PATCH_PY'
+          from pathlib import Path
+          b=Path("swift-compatibility56-source/build.sh");s=b.read_text()
+          s=s.replace("18334111015","18333492502").replace("52974966173","52975343079").replace("0d3b3f181425698be3d2c401926641f042a9cde228c312323a636057a22cf298","7eece914665f8ce64e638417521f1c4a87d56005b14aa4c715308fbe2ec6935e")
+          mark="unset GH_TOKEN GITHUB_TOKEN"
+          assert s.count(mark)==1
+          s=s.replace(mark,r'''
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18335433419/zip" > "$w/system-proof.zip"
+          echo "8473db17137e4404265e8434243feb2e77d7f100bdaf57822d7b418d157ff080  $w/system-proof.zip" | sha256sum -c
+          unzip -p "$w/system-proof.zip" compatibility56-independent-imports.json > "$o/compatibility56-independent-imports.json"
+          unzip -p "$w/system-proof.zip" compatibility56-real-source-proof.json > "$o/compatibility56-real-source-proof.json"
+          curl -fLsS --retry 2 --max-time 60 "https://raw.githubusercontent.com/apple-oss-distributions/libdispatch/2361ffb78a76f7ee488cd052eb0bc5c767118bf9/os/voucher_private.h" -o "$o/oss-voucher-source-declaration.h"
+          test "$(git hash-object "$o/oss-voucher-source-declaration.h")" = 3e0f5d3d606774773d97487f869e5fa45cdd0b3a
+          curl -fLsS --retry 2 --max-time 60 "https://raw.githubusercontent.com/apple-oss-distributions/libdispatch/2361ffb78a76f7ee488cd052eb0bc5c767118bf9/os/object.h" -o "$o/oss-object-source-declaration.h"
+          test "$(git hash-object "$o/oss-object-source-declaration.h")" = 0558895002b2efa4a5ba8c214fefc858c0ce74a7
+          '''+mark)
+          b.write_text(s)
+          p=Path("swift-compatibility56-source/probe.py");s=p.read_text()
+          s=s.replace("assert len(prior_ok)==14","assert len(prior_ok)==15")
+          mark='def native_audit(dst):'
+          assert s.count(mark)==1
+          s=s.replace(mark,r'''# The actual upstream toolchain builds Compatibility56 at iOS 7.0.
+          assert blob(swift/"CMakeLists.txt")=="c47789bc72ebd1d5b708a5d95d0a11bc0439d263"
+          assert 'set(COMPATIBILITY_MINIMUM_DEPLOYMENT_VERSION_IOS "7.0")' in (swift/"CMakeLists.txt").read_text()
+          actor=base/"Concurrency/Actor.cpp"
+          assert blob(actor)=="459c118b92f8c3eec2e3d6551e01592c271a9f8e"
+          actor_source_sha=sha(actor)
+          assert "osVersion.majorVersion == 15" in actor.read_text() and "osVersion.minorVersion >= 0 && osVersion.minorVersion < 2" in actor.read_text()
+          v=base/"include/Concurrency/VoucherShims.h"
+          assert blob(v)=="8aa6f0d8e9a08993105e26abcf1ed3c76774da2a"
+          vb=v.read_text()
+          source=(o/"oss-voucher-source-declaration.h").read_text()
+          assert "Voucher Transport SPI" in source and "SPI_AVAILABLE(macos(10.10), ios(8.0))" in source and "voucher_adopt(voucher_t _Nullable voucher OS_OBJECT_CONSUMED);" in source
+          pub=(o/"oss-object-source-declaration.h").read_text()
+          assert "API_AVAILABLE(macos(10.10), ios(8.0))" in pub and "os_release(void *object);" in pub
+          # Exact publicly released source-backed availability only. No weak_import
+          # manually forced, no invented private header, no symbol implementation.
+          assert not (sdk/"usr/include/os/voucher_private.h").exists()
+          old='extern "C" voucher_t _Nullable voucher_adopt(voucher_t _Nullable voucher);'
+          new='extern "C" voucher_t _Nullable voucher_adopt(voucher_t _Nullable voucher) __attribute__((availability(ios,introduced=8.0)));\nextern "C" void os_release(void *object) __attribute__((availability(ios,introduced=8.0)));'
+          assert vb.count(old)==1
+          va=vb.replace(old,new)
+          assert va.replace(new,old)==vb
+          v.write_text(va)
+          import difflib
+          (o/"VoucherShims-public-availability-only.diff").write_text("".join(difflib.unified_diff(vb.splitlines(True),va.splitlines(True),fromfile="upstream/VoucherShims.h",tofile="port/VoucherShims.h")))
+          actor_flags=flags.copy(); actor_flags[actor_flags.index("-target")+1]="arm64-apple-ios7.0"
+          assert actor_flags[:1]==flags[:1] and actor_flags[2:]==flags[2:]
+          (o/"Actor-upstream-compatibility-min7-argv.json").write_text(json.dumps([str(clang),*actor_flags],indent=2))
+          (o/"Actor-public-availability-profile.json").write_text(json.dumps({"actor_original_source_sha256":actor_source_sha,"actor_original_git_blob":blob(actor),"compatibility_min_source":"CMakeLists.txt c47789bc72ebd1d5b708a5d95d0a11bc0439d263","upstream_min":"7.0","voucher_shims_original_git_blob":"8aa6f0d8e9a08993105e26abcf1ed3c76774da2a","voucher_shims_modified_sha256":sha(v),"source_profile":"exact Actor source, two source-backed availability declarations in actual upstream fallback only; real iOS7 compile; no fake implementation; voucher_adopt remains upstream runtime SPI","others":"14 exact prior consumer min15 native objects"},indent=2))
+          '''+mark)
+          s=s.replace('assert platform==2 and minos==0xf0000, (dst,platform,minos)','assert platform==2 and minos==(0x70000 if dst.name.endswith("_Actor.cpp.o") else 0xf0000), (dst,platform,minos)')
+          s=s.replace("if path in prior_ok:","if path in prior_ok and p.name!=\"Actor.cpp\":")
+          s=s.replace('args=[clang,*flags,"-c",p,"-o",dst]','args=[clang,*(actor_flags if p.name=="Actor.cpp" else flags),"-c",p,"-o",dst]')
+          mark='with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: results=list(pool.map(try_one,sources+thread))'
+          assert s.count(mark)==1
+          s=s.replace(mark,mark+r'''
+          actor_tag=str(actor.relative_to(swift)).replace("/","_")+".o"
+          old_actor=w/"prior/native"/actor_tag
+          assert sha(old_actor)==prior_ok[str(actor.relative_to(swift))]["native_sha256"]
+          new_actor=objects/actor_tag
+          assert sha(actor)==actor_source_sha
+          def refs(b):
+              so=n=st=ss=None;nc,sz=struct.unpack_from("<II",b,16);off=32
+              for i in range(nc):
+                  c,l=struct.unpack_from("<II",b,off)
+                  if c==2:so,n,st,ss=struct.unpack_from("<IIII",b,off+8)
+                  off+=l
+              undefined={};defined=set()
+              for i in range(n):
+                  ix,t,se,desc,val=struct.unpack_from("<IBBHQ",b,so+i*16)
+                  if t&1 and not t&0xe0:
+                      name=b[st+ix:b.index(b"\0",st+ix,st+ss)].decode()
+                      if t&0xe==0:undefined[name]=desc
+                      else:defined.add(name)
+              return undefined,defined
+          if new_actor.exists():
+              a,ad=refs(old_actor.read_bytes()); b,bd=refs(new_actor.read_bytes())
+              differences={k:{"prior":a.get(k),"new":b.get(k)} for k in set(a)|set(b) if a.get(k)!=b.get(k)}
+              report={"old_native_sha256":sha(old_actor),"new_native_sha256":sha(new_actor),"old_undefined":a,"new_undefined":b,"changed_undefined":differences,"defined_added":sorted(bd-ad),"defined_removed":sorted(ad-bd)}
+              (o/"Actor-native-reference-strength.json").write_text(json.dumps(report,indent=2,sort_keys=True))
+              print("ACTOR_ACTUAL_REFERENCE_STRENGTH",json.dumps(report),flush=True)
+              assert set(a)==set(b) and ad==bd,(sorted(set(a)-set(b)),sorted(set(b)-set(a)),sorted(ad-bd),sorted(bd-ad))
+              assert all(not a[k]&64 and b[k]&64 for k in ("_os_release","_voucher_adopt")),(a,b)
+              assert set(differences)=={"_os_release","_voucher_adopt"},differences
+          else:raise AssertionError("actual Actor source failed to compile")
+          ''' )
+          s=s.replace('"genuine_full_archive_candidate"]=True','"genuine_full_archive_candidate"]=True\n        summary["actor_upstream_min7_profile"]=True\n        summary["actor_old_native_sha256"]=sha(old_actor)\n        summary["actor_new_native_sha256"]=sha(new_actor)\n        summary["actor_reference_strength_verified"]=True\n        summary["canonical_original_credit"]=0')
+          p.write_text(s)
+          PATCH_PY
+          python3 -m py_compile swift-compatibility56-source/probe.py
+          bash swift-compatibility56-source/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: swift-compatibility56-actor-upstream-min7-port
+          path: lab-output/swift56-source
+          retention-days: 90
