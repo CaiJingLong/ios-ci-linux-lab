@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Validate target ABI against precise Apple OSS public declarations. No system implementations."""
+import difflib,hashlib,pathlib,re,subprocess,sys
+sdk,clang,out=map(pathlib.Path,sys.argv[1:])
+e=out/"public-darwin-evidence"
+time=(e/"_time.h").read_text()
+pth=(e/"pthread.h").read_text()
+types=(e/"_pthread_types.h").read_text()
+assert re.search(r"struct tm\s*\{\s*int\s+tm_sec;",time)
+fields=re.search(r"struct tm\s*\{(.*?)\};",time,re.S).group(1)
+assert all(re.search(r"\bint\s+"+n+r"\s*;",fields) for n in ("tm_sec","tm_min","tm_hour","tm_mday","tm_mon","tm_year","tm_wday","tm_yday","tm_isdst"))
+assert re.search(r"\blong\s+tm_gmtoff\s*;",fields)
+assert re.search(r"\bchar\s+\*\s*_LIBC_CSTR\s+tm_zone\s*;",fields)
+assert re.search(r"__PTHREAD_MUTEX_SIZE__\s+56\b",types)
+assert re.search(r"__PTHREAD_COND_SIZE__\s+40\b",types)
+for k in ("mutex","cond"):
+    assert re.search(r"struct _opaque_pthread_"+k+r"_t\s*\{\s*long __sig;\s*char __opaque\[__PTHREAD_"+k.upper()+r"_SIZE__\];\s*\};",types)
+decl=re.search(r"int pthread_cond_timedwait_relative_np\([^;]+;",pth).group(0)
+assert re.fullmatch(r"int pthread_cond_timedwait_relative_np\(pthread_cond_t \*, pthread_mutex_t \*,\s*const struct timespec \* _Nullable\);",decl)
+assert "__API_AVAILABLE(macos(10.4), ios(2.0))" in pth[pth.index(decl)-180:pth.index(decl)]
+header=sdk/"usr/include/pthread.h"
+before=header.read_text()
+if not re.search(r"\bpthread_cond_timedwait_relative_np\s*\([^;]+\)\s*;",before):
+    add="\n/* Declaration from public APSL libpthread-539 header, exact pin in evidence; no implementation. */\n#ifndef LAB_PUBLIC_PTHREAD_RELATIVE_WAIT\n#define LAB_PUBLIC_PTHREAD_RELATIVE_WAIT\n#ifdef __cplusplus\nextern \"C\" {\n#endif\n"+decl+"\n#ifdef __cplusplus\n}\n#endif\n#endif\n"
+    after=before+add
+    header.write_text(after)
+else:after=before
+(out/"darwin-relative-wait-header.patch").write_text("".join(difflib.unified_diff(before.splitlines(True),after.splitlines(True),"a/pthread.h","b/pthread.h")))
+(out/"darwin-relative-wait-header-sha.txt").write_text(hashlib.sha256(before.encode()).hexdigest()+" original\n"+hashlib.sha256(after.encode()).hexdigest()+" patched\n")
+print("DARWIN_PUBLIC_RELATIVE_WAIT_DECLARATION", "existing" if before==after else "public declaration appended",flush=True)
+checks={
+"time":r'''#include <time.h>
+_Static_assert(sizeof(time_t)==8, "Darwin arm64 time_t");
+_Static_assert(__builtin_types_compatible_p(time_t,signed long), "Darwin LP64 time_t");
+_Static_assert(sizeof(struct tm)==56, "Darwin struct tm");
+_Static_assert(_Alignof(struct tm)==8, "Darwin struct tm alignment");
+_Static_assert(__builtin_offsetof(struct tm,tm_sec)==0, "tm_sec");
+_Static_assert(__builtin_offsetof(struct tm,tm_min)==4, "tm_min");
+_Static_assert(__builtin_offsetof(struct tm,tm_hour)==8, "tm_hour");
+_Static_assert(__builtin_offsetof(struct tm,tm_mday)==12, "tm_mday");
+_Static_assert(__builtin_offsetof(struct tm,tm_mon)==16, "tm_mon");
+_Static_assert(__builtin_offsetof(struct tm,tm_year)==20, "tm_year");
+_Static_assert(__builtin_offsetof(struct tm,tm_wday)==24, "tm_wday");
+_Static_assert(__builtin_offsetof(struct tm,tm_yday)==28, "tm_yday");
+_Static_assert(__builtin_offsetof(struct tm,tm_isdst)==32, "tm_isdst");
+_Static_assert(__builtin_offsetof(struct tm,tm_gmtoff)==40, "tm_gmtoff");
+_Static_assert(__builtin_offsetof(struct tm,tm_zone)==48, "tm_zone");
+_Static_assert(__builtin_types_compatible_p(__typeof__(((struct tm*)0)->tm_gmtoff),long), "tm_gmtoff type");
+_Static_assert(sizeof(((struct tm*)0)->tm_zone)==8, "tm_zone pointer width");
+static struct tm* (*const g)(const time_t*,struct tm*)=gmtime_r;
+static struct tm* (*const l)(const time_t*,struct tm*)=localtime_r;
+static time_t (*const m)(struct tm*)=mktime;
+''',
+"pthread":r'''#include <pthread.h>
+#include <time.h>
+_Static_assert(sizeof(long)==8, "Darwin LP64");
+_Static_assert(sizeof(pthread_cond_t)==48, "Darwin cond long + char[40]");
+_Static_assert(_Alignof(pthread_cond_t)==8, "Darwin cond alignment");
+_Static_assert(sizeof(pthread_mutex_t)==64, "Darwin mutex long + char[56]");
+_Static_assert(_Alignof(pthread_mutex_t)==8, "Darwin mutex alignment");
+_Static_assert(sizeof(struct timespec)==16, "Darwin timespec");
+_Static_assert(__builtin_offsetof(struct timespec,tv_nsec)==8, "Darwin timespec tv_nsec");
+static int (*const r)(pthread_cond_t*,pthread_mutex_t*,const struct timespec*)=pthread_cond_timedwait_relative_np;
+'''
+}
+for name,src in checks.items():
+    p=out/("abi-"+name+".c");p.write_text(src)
+    args=[str(clang),"-target","arm64-apple-ios15.0","-isysroot",str(sdk),"-isystem",str(sdk/"usr/include"),"-fsyntax-only","-Werror=incompatible-function-pointer-types",str(p)]
+    result=subprocess.run(args,text=True,capture_output=True,timeout=40)
+    (out/("abi-"+name+".exit")).write_text(str(result.returncode)+"\n")
+    (out/("abi-"+name+".log")).write_text(result.stdout+result.stderr)
+    print("DARWIN_PUBLIC_ABI_GATE",name,result.returncode,(result.stdout+result.stderr)[-2000:],flush=True)
