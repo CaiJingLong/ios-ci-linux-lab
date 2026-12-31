@@ -1,0 +1,181 @@
+name: Build unsigned iPhoneOS18 clip and solid-fill GPU render verifier on Linux
+on:
+  push:
+    branches: [engine-metal-device-render-verifier]
+    paths: ['.github/workflows/linux-device-air-render-verifier.yml','device-air-render-verifier/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verifier:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Restore six exact iPhoneOS18 shader artifacts and original MSL inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p lab-output/device-air-render-verifier
+          while read -r name id sha; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$name.zip"
+            echo "$sha  $RUNNER_TEMP/$name.zip" | sha256sum -c
+            unzip -q "$RUNNER_TEMP/$name.zip" -d "$RUNNER_TEMP/$name"
+            echo "$name $id $sha" >> lab-output/device-air-render-verifier/input-artifacts.txt
+          done <<'PINS'
+          raw 18292081518 3c67986e74ad28bb05a8c4fc194d11aee3508b7775987d81d4552d73f74ac24b
+          vertex 18323211452 23eb35071fc55a5d919ab84ceb0c1cbe51c2cd490b6c2a0875a71a6d8422a1ef
+          PINS
+      - name: Check preinstalled LLVM host tools, no Apple SDK
+        run: |
+          for bin in /usr/lib/llvm-20/bin /usr/lib/llvm-19/bin /usr/lib/llvm-18/bin /usr/lib/llvm-17/bin; do
+            if test -x "$bin/clang" && test -x "$bin/ld64.lld" && test -x "$bin/llvm-objdump"; then
+              echo "$bin" >> "$GITHUB_PATH"; "$bin/clang" --version; "$bin/ld64.lld" --version; exit 0
+            fi
+          done
+          timeout 90s sudo apt-get update -qq
+          timeout 3m sudo apt-get install -y --no-install-recommends clang lld llvm
+          echo /usr/lib/llvm-18/bin >> "$GITHUB_PATH"
+      - name: Build verified ARM64 iPhoneOS18 native app using actual public Metal interfaces
+        run: |
+          set -euo pipefail
+          root="$GITHUB_WORKSPACE"
+          work="$RUNNER_TEMP/device-air-render-verifier"
+          out="$root/lab-output/device-air-render-verifier"
+          app="$work/Payload/AIRRenderVerifier.app"
+          mkdir -p "$app/Shaders" "$out"
+          exec > >(tee "$out/build.log") 2>&1
+          python3 - "$RUNNER_TEMP/raw" "$RUNNER_TEMP/vertex" "$app" "$out" <<'PY'
+          import pathlib,json,sys,hashlib,struct,shutil,plistlib,re
+          raw,vertex,app,out=map(pathlib.Path,sys.argv[1:])
+          sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          old={r['shader']:r for r in json.loads((raw/'summary.json').read_text())['results']}
+          new_summary=json.loads((vertex/'summary.json').read_text());assert new_summary['original_ios18_structural_candidates_added']==2 and not new_summary['physical_gpu_verified']
+          new={r['shader']:r for r in new_summary['results']}
+          expected={
+            'threadgroup_sizing_test.comp':('811fb1ecdd759d1cd7ef091252109b04ffa0ba3d7be38f181bf5ba3aa4841c2d',3,1),
+            'compute_3d_test.comp':('ed904c4adf44a54539d5a60ec2a1bf6c1c3fc0e0e97f01b9d919d4874e5cfe1f',3,2),
+            'clip.vert':('0b9a2c8c8928557d26507b358eadc65815076b82d12e33934662d31d7ece02d0',1,0),
+            'clip.frag':('a58d43e5b3f2c50fba694e0db5483abd897a94bc13612d60b3ccc9445de7b12c',2,0),
+            'solid_fill.vert':('da42153f62d1fa407ee06423d253892a8c216481f8bf44c5d89906cb87adb895',1,0),
+            'solid_fill.frag':('d6acf16a47f27c69f17d7d5447ae48bb473856f2b904b85921af7b0441fd0331',2,0)}
+          manifest=[]
+          for name,(digest,stage,variant) in expected.items():
+              prior=old[name];current=new[name] if stage==1 else prior
+              lib=(vertex if stage==1 else raw)/(name+'.metallib')
+              msl=raw/(name+'.metal');refl=raw/(name+'.json')
+              assert sha(lib)==digest==current['metallib_sha256'] and current['deterministic']
+              assert sha(msl)==prior['msl_sha256'] and sha(refl)==prior['reflection_sha256']
+              ref=json.loads(refl.read_text());entry=ref['entrypoint'];assert entry==prior['entry']
+              assert re.search(r'\b'+entry+r'\s*\(',msl.read_text())
+              if stage==1:
+                  assert current['entry']==entry and current['native_reflection_matches'] and not current['physical_gpu_verified']
+                  att=current['attributes'];assert att==[{'name':'position','slot':0,'used':True,'type':4}]
+                  assert ref['stage_inputs'][0]['name']=='position' and ref['stage_inputs'][0]['location']==0 and ref['stage_inputs'][0]['type']['vec_size']==2 and ref['stage_inputs'][0]['type']['bit_width']==32
+                  block=ref['buffers'][0];assert block['ext_res_0']==0 and block['type']['members'][0]['offset']==0 and block['type']['members'][0]['byte_length']==64
+                  if name=='clip.vert':
+                      assert block['type']['members'][1]['name']=='depth' and block['type']['members'][1]['offset']==64 and block['type']['members'][1]['byte_length']==4
+                      assert ref['struct_definitions'][1]['byte_length']==128 and current['cpu_validation'].startswith('ACTUAL_IOS_CLIP_CPU')
+              else:
+                  assert current['function']==entry and current['exact_entry_and_resource_slots_match']
+                  if name=='clip.frag':assert 'fragment void '+entry in msl.read_text() and not ref['stage_outputs']
+                  if name=='solid_fill.frag':assert ref['buffers'][0]['ext_res_0']==0 and ref['buffers'][0]['type']['members'][0]['byte_length']==16
+              b=lib.read_bytes();assert b[:4]==b'MTLB' and b[11]==0x82 and struct.unpack_from('<H',b,12)[0]==18
+              paths={}
+              for file,key in [(lib,'metallib'),(msl,'msl'),(refl,'reflection')]:
+                  dest=app/'Shaders'/file.name;shutil.copyfile(file,dest);assert sha(dest)==sha(file);paths[key]=str(dest.relative_to(app))
+              manifest.append(dict(shader=name,entrypoint=entry,stage=stage,variant=variant,metallib_sha256=digest,msl_sha256=sha(msl),reflection_sha256=sha(refl),original_spirv_sha256=prior['spirv_sha256'],used_spirv_sha256=current.get('variant_sha256',prior.get('normalized_sha256',prior['spirv_sha256'])),**paths))
+          assert len(manifest)==6 and sum(r['stage']==3 for r in manifest)==2
+          (app/'AIRManifest.plist').write_bytes(plistlib.dumps(manifest));(out/'shader-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+          shutil.copyfile(vertex/'summary.json',out/'vertex-source-port-summary.json');shutil.copyfile(vertex/'converter-LICENSE.txt',app/'converter-LICENSE.txt')
+          print('RESTORED_EXACT_SIX_IPHONEOS18_METALLIBS_AND_REFERENCE_MSL',json.dumps(manifest),flush=True)
+          PY
+          curl -fLsS --retry 2 --max-time 60 'https://raw.githubusercontent.com/flutter/flutter/95122026668d749d712dbdb069255e7385e5029f/engine/src/flutter/LICENSE' -o "$app/FlutterEngine-LICENSE.txt"
+          # Same narrow public ABI import declarations as the prior independent device MSL verifier.
+          # No Apple system code, SDK, private symbol, prebuilt Flutter framework or substitute is copied.
+          sys="$work/imports"
+          python3 - "$sys" <<'PY'
+          import pathlib,sys
+          root=pathlib.Path(sys.argv[1])
+          def tbd(path,install,symbols=(),classes=()):
+              path=root/path;path.parent.mkdir(parents=True,exist_ok=True)
+              s="--- !tapi-tbd\ntbd-version: 4\ntargets: [ arm64-ios ]\ninstall-name: "+install+"\nexports:\n  - targets: [ arm64-ios ]\n"
+              if symbols:s+="    symbols: [ "+", ".join(symbols)+" ]\n"
+              if classes:s+="    objc-classes: [ "+", ".join(classes)+" ]\n"
+              path.write_text(s+"...\n")
+          tbd("usr/lib/libSystem.tbd","/usr/lib/libSystem.B.dylib",
+              ["dyld_stub_binder","_memset","_memcpy","_mach_absolute_time","_mach_timebase_info","_dispatch_data_create","_dispatch_get_global_queue"])
+          tbd("usr/lib/libobjc.tbd","/usr/lib/libobjc.A.dylib",
+              ["_objc_alloc","_objc_alloc_init","_objc_msgSend","_objc_msgSendSuper2","_objc_autoreleasePoolPush","_objc_autoreleasePoolPop",
+               "_objc_retainAutoreleasedReturnValue","_objc_release","_objc_storeStrong","_objc_retain","_objc_autoreleaseReturnValue",
+               "__objc_empty_cache","___objc_personality_v0","_objc_retainAutoreleaseReturnValue"],["NSObject"])
+          tbd("System/Library/Frameworks/Foundation.framework/Foundation.tbd","/System/Library/Frameworks/Foundation.framework/Foundation",
+              ["_NSStringFromClass","_NSHomeDirectory"],["NSString","NSMutableString","NSArray","NSDictionary","NSNumber","NSError","NSBundle","NSThread","NSData"])
+          tbd("System/Library/Frameworks/CoreFoundation.framework/CoreFoundation.tbd","/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+              ["___CFConstantStringClassReference"])
+          tbd("System/Library/Frameworks/UIKit.framework/UIKit.tbd","/System/Library/Frameworks/UIKit.framework/UIKit",
+              ["_UIApplicationMain"],["UIResponder","UIWindow","UIView","UIViewController","UITextView","UIColor","UIFont","UIDevice"])
+          tbd("System/Library/Frameworks/Metal.framework/Metal.tbd","/System/Library/Frameworks/Metal.framework/Metal",
+              ["_MTLCreateSystemDefaultDevice"],["MTLRenderPipelineDescriptor","MTLVertexDescriptor","MTLTextureDescriptor","MTLDepthStencilDescriptor","MTLStencilDescriptor","MTLRenderPassDescriptor"])
+          PY
+          clang -target arm64-apple-ios18.0 -fblocks -fno-objc-arc -fno-stack-protector -Wall -Werror -c "$root/device-air-render-verifier/Runner.m" -o "$work/Runner.o"
+          llvm-nm -u "$work/Runner.o" | tee "$out/runner-undefined-imports.txt"
+          ld64.lld -arch arm64 -platform_version ios 18.0 18.0 -syslibroot "$sys" -F"$sys/System/Library/Frameworks" -L"$sys/usr/lib" -framework UIKit -framework Foundation -framework CoreFoundation -framework Metal -lobjc -lSystem -e _main -o "$app/Runner" "$work/Runner.o"
+          llvm-objdump --macho --dylibs-used "$app/Runner" | tee "$out/runner-dylibs.txt"
+          grep -F '/System/Library/Frameworks/Metal.framework/Metal' "$out/runner-dylibs.txt"
+          ! grep -F Flutter.framework "$out/runner-dylibs.txt"
+          python3 - "$app" <<'PY'
+          import pathlib,plistlib,sys,struct,hashlib
+          app=pathlib.Path(sys.argv[1])
+          plist=dict(CFBundleName='AIRRenderVerifier',CFBundleIdentifier='com.example.ioscilinuxlab.airrenderverifier',CFBundleExecutable='Runner',CFBundlePackageType='APPL',CFBundleVersion='1',CFBundleShortVersionString='1.0.0',CFBundleInfoDictionaryVersion='6.0',CFBundleSupportedPlatforms=['iPhoneOS'],MinimumOSVersion='18.0',CFBundleDisplayName='AIR Render Verifier',LSRequiresIPhoneOS=True,UIDeviceFamily=[1,2],UILaunchScreen={},UISupportedInterfaceOrientations=['UIInterfaceOrientationPortrait'],UIFileSharingEnabled=True,LSSupportsOpeningDocumentsInPlace=True,UIApplicationSceneManifest={'UIApplicationSupportsMultipleScenes':False,'UISceneConfigurations':{'UIWindowSceneSessionRoleApplication':[{'UISceneConfigurationName':'AIR Verify','UISceneClassName':'UIWindowScene','UISceneDelegateClassName':'LabSceneDelegate'}]}})
+          (app/'Info.plist').write_bytes(plistlib.dumps(plist));p=app/'Runner';b=p.read_bytes()
+          assert struct.unpack_from('<II',b)==(0xfeedfacf,0x0100000c) and struct.unpack_from('<I',b,12)[0]==2
+          off=32;versions=[]
+          for _ in range(struct.unpack_from('<I',b,16)[0]):
+              cmd,n=struct.unpack_from('<II',b,off);assert n>=8
+              if cmd==0x32:versions.append(struct.unpack_from('<II',b,off+8))
+              off+=n
+          assert versions==[(2,18<<16)],versions;p.chmod(0o755)
+          m=plistlib.loads((app/'AIRManifest.plist').read_bytes())
+          assert len(m)==6 and all(hashlib.sha256((app/r['metallib']).read_bytes()).hexdigest()==r['metallib_sha256'] for r in m)
+          assert len(list(app.rglob('*.metallib')))==6 and not list(app.rglob('Flutter.framework')) and not list(app.rglob('embedded.mobileprovision'))
+          print('ARM64_IPHONEOS18_UNSIGNED_BINARY',hashlib.sha256(b).hexdigest(),'EXACT_METALLIBS',len(m),'DEVICE_EXECUTION_NOT_PERFORMED',flush=True)
+          PY
+          cp "$root/device-air-render-verifier/sign-air-render-verifier.sh" "$out/sign-air-render-verifier.sh"
+          cp "$root/device-air-render-verifier/Runner.m" "$out/Runner.m"
+          cat > "$out/README.md" <<'DOC'
+          # Native iPhoneOS 18 Clip + Solid Fill AIR render verifier (unsigned)
+          Built entirely on Ubuntu from six pinned source-derived Impeller MTLB assets. No Apple SDK, system implementation, signing data or Flutter framework is packaged. The native app imports public Foundation/UIKit/Metal APIs only. The exact Clip/Solid vertex and fragment pairs are both loaded from bundled offline bytes and also independently compiled from their original MSL source on the iPhone, with no fallback between the two tests.
+
+          Use a legitimate development identity and mobile provisioning profile covering your iPhone UDID and registered bundle ID. On your own Mac with Xcode installed:
+          ```sh
+          shasum -a 256 -c SHA256SUMS
+          tar -xzf AIRRenderVerifier.app.tar.gz
+          bash sign-air-render-verifier.sh ./AIRRenderVerifier.app /path/development.mobileprovision 'Apple Development: ...' your.registered.bundle.id
+          xcrun devicectl list devices
+          xcrun devicectl device install app --device DEVICE_ID ./AIRRenderVerifier.app
+          xcrun devicectl device process launch --device DEVICE_ID your.registered.bundle.id
+          ```
+          Keep the iPhone in Developer Mode and the app foreground until COMPLETE. Copy the report from the app UI or Documents/air-report.txt in Files.
+
+          Expected tests:
+          - Independent MSL compute plus two exact original compute kernels, checking 64 and 288 values and eight guard words per readback.
+          - Both original Clip and Solid Fill entry pairs separately: actual Metal library load, exact names/function types, and actual GPU render-pipeline creation.
+          - Real 64x64 offscreen rendering: Clip writes stencil using its original void fragment and original vertex; Solid Fill draws a full-screen red quad via its original stages with stencil==1. Clear color is opaque black. Three independent cases: depth=.25/w=2 and depth=.25/w=.5 should have 1024 red center pixels and 3072 black exterior; depth=.75/w=2 must remain all 4096 black via depth rejection. This distinguishes correct depth*w from incorrect depth only. Each case reads all 4096 RGBA pixels, 32 host output guard bytes, and five unchanged input buffers; original MSL and Linux AIR paths must separately pass.
+          - Intentional absent vertex entry: actual library lookup returns nil and required-stage gate refuses rendering. No fallback. A fragmentless depth-only Metal pipeline can be legitimate, so the negative is not an assertion to the contrary.
+          - A failure in offline loading/pipeline/draw is reported as actual failure; no GPU/device result was obtained during Linux packaging. If the app stops unexpectedly, progress is saved before each draw.
+
+          This is a targeted Metal shader prerequisite test, not full Flutter/Impeller runtime execution or a first-frame success claim; no original iOS15 shader replacement is claimed. No signing credentials leave the Mac.
+          DOC
+          tar -czf "$out/AIRRenderVerifier.app.tar.gz" -C "$work/Payload" AIRRenderVerifier.app
+          (cd "$work" && zip -qry "$out/AIRRenderVerifier-unsigned.ipa" Payload)
+          (cd "$out" && sha256sum AIRRenderVerifier.app.tar.gz AIRRenderVerifier-unsigned.ipa | tee SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: device-air-render-verifier-unsigned
+          path: lab-output/device-air-render-verifier
+          retention-days: 30
+          if-no-files-found: error
