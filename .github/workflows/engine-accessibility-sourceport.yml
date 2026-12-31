@@ -1,0 +1,25 @@
+name: Accessibility genuine source port and full current ViewController consumer probe
+on:
+  push:
+    branches: [engine-vsync-objc-sourceport-20261231]
+    paths:
+      - 'swift-accessibility-sourceport/**'
+      - '.github/workflows/engine-accessibility-sourceport.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native-accessibility-current-consumer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - run: bash swift-accessibility-sourceport/build.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: accessibility-source-port-and-viewcontroller
+          path: lab-output/swift-accessibility-sourceport
+          retention-days: 90
