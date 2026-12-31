@@ -184,8 +184,8 @@ for i in $(seq 1 35); do
     cp flutter/build/secondary/flutter/third_party/libcxx/config/__config_site "$out/libcxx.__config_site"
     grep -F '#define _LIBCPP_ABI_NAMESPACE __fl' "$out/libcxx.__config_site"
     ninja -C out/ios_release -t targets all | awk -F ': ' '$1 ~ /^obj\/flutter\/third_party\/dart\/runtime\/bin\// && $1 ~ /\/(common_embedder_dart_io|libdart_builtin)\.[^/]+\.o$/ {print $1}' | sort -u > "$out/all-generated-group-device-targets.txt"
-    # Source patch is intentionally restricted to a guard around the missing,
-    # inactive iOS spawn header. All body bytes remain exactly unchanged.
+    # Source patch is restricted to guarding the inactive spawn include and directly
+    # including proven public sys/resource.h. All body bytes remain unchanged.
     test "$(git -C "$dartdir" hash-object runtime/bin/process_macos.cc)" = 9a85d49cb147fbe8637fa439c0b1282d6d3b6805
     cmp "$dartdir/runtime/bin/process_macos.cc" "$out/public-process-evidence/process_macos.cc"
     cp "$out/process_macos.modified.cc" "$dartdir/runtime/bin/process_macos.cc"

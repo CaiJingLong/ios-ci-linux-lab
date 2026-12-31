@@ -1,0 +1,50 @@
+name: Dart Process iOS active path resource source-port ABI gate
+on:
+  push:
+    branches: [engine-dart-process-ios-resource-port2]
+    paths:
+      - 'engine-dart-process-ios-include-port1/**'
+      - '.github/workflows/engine-dart-process-ios-resource-port2.yml'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  dart-io-public:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify exact historical GN commands and latest missing index
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18207972764/zip" > "$RUNNER_TEMP/plan.zip"
+          echo 'a68df66c3484d93b52749047bace7bb0c7ab61748c41b0118ac4f85732df5374  '"$RUNNER_TEMP/plan.zip" | sha256sum -c
+          mkdir "$RUNNER_TEMP/plan"
+          unzip -p "$RUNNER_TEMP/plan.zip" ninja-commands.txt > "$RUNNER_TEMP/plan/ninja-commands.txt"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18295300536/zip" > "$RUNNER_TEMP/global-index.zip"
+          echo '2913fa5480d02d408b36bed86c0d89fadd0857a37c0e85907af957e1accb782f  '"$RUNNER_TEMP/global-index.zip" | sha256sum -c
+          mkdir "$RUNNER_TEMP/global-index"
+          unzip -p "$RUNNER_TEMP/global-index.zip" symbol-provider-index.sqlite > "$RUNNER_TEMP/global-index/symbol-provider-index.sqlite"
+      - name: Verify exact original Dart AOT header profile artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18211566186/zip" > "$RUNNER_TEMP/dart-old.zip"
+          echo '375dbeaf87ba198f5995189c3441b584fbaf02a8992b650fe879eccde6402668  '"$RUNNER_TEMP/dart-old.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/dart-old.zip" -d "$RUNNER_TEMP/dart-old"
+      - name: Audit exact public process ABI; compile one modified source-port TU
+        run: |
+          bash -n engine-dart-process-ios-include-port1/build.sh
+          python3 -m py_compile engine-dart-process-ios-include-port1/source-port.py engine-dart-process-ios-include-port1/package.py
+          bash engine-dart-process-ios-include-port1/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: dart-process-ios-resource-port-noncanonical
+          path: lab-output/engine-dart-process-ios-include-port1
+          retention-days: 90
+          if-no-files-found: error

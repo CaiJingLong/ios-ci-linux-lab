@@ -7,8 +7,11 @@ assert not (sdk/"usr/include/spawn.h").exists()
 assert orig.count("#include <spawn.h>")==1
 before="#include <spawn.h>"
 after="#if !defined(DART_HOST_OS_IOS)\n#include <spawn.h>\n#endif"
-patched=orig.replace(before,after,1)
-assert patched.replace(after,before,1)==orig
+resource_before="#include <sys/event.h>"
+resource_after="#include <sys/event.h>\n#include <sys/resource.h>"
+assert orig.count(resource_before)==1 and "#include <sys/resource.h>" not in orig
+patched=orig.replace(before,after,1).replace(resource_before,resource_after,1)
+assert patched.replace(after,before,1).replace(resource_after,resource_before,1)==orig
 # No source code is rewritten; prove original platform behavior and
 # the exact source region that contains all spawn names.
 mac=orig[orig.index("// Spawning new processes"):orig.index("int Process::Start(")]
@@ -71,4 +74,4 @@ static_assert(__is_same(decltype(&execvp),Exec));
 using SigAction=int(*)(int,const struct sigaction*,struct sigaction*);
 static_assert(__is_same(decltype(&sigaction),SigAction));
 """)
-(out/"process-source-port-manifest.json").write_text(json.dumps({"canonical_eligible":False,"source_modified":True,"source_delta":"Guard only inactive spawn.h on DART_HOST_OS_IOS; all body bytes unchanged","original_sha256":digest(evidence/"process_macos.cc"),"modified_sha256":digest(out/"process_macos.modified.cc"),"public_XNU_pin":"f6217f891ac0bb64f3d375211650a4c1ff8ca1ea","public_evidence":{p.name:digest(p) for p in evidence.iterdir()}},indent=2)+"\n")
+(out/"process-source-port-manifest.json").write_text(json.dumps({"canonical_eligible":False,"source_modified":True,"source_delta":"Guard only inactive spawn.h on DART_HOST_OS_IOS and directly include the verified public sys/resource.h needed by MaxRSS; all body bytes unchanged","original_sha256":digest(evidence/"process_macos.cc"),"modified_sha256":digest(out/"process_macos.modified.cc"),"public_XNU_pin":"f6217f891ac0bb64f3d375211650a4c1ff8ca1ea","public_evidence":{p.name:digest(p) for p in evidence.iterdir()}},indent=2)+"\n")
