@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Materialize one approved exact retention shard with SHA/metadata/readback checks.
 No compiler, SDK, source checkout, code execution from artifacts, merge or release."""
-import collections, hashlib, json, os, pathlib, re, sqlite3, struct, subprocess, sys, tarfile, tempfile, zipfile
+import collections, hashlib, json, os, pathlib, re, sqlite3, struct, subprocess, sys, tarfile, tempfile, time, zipfile
 
 INDEX_ID=18248551405
 INDEX_SHA="ee89458db7c1858c70191f83d53e8e38e64aad847e48408e41d8ed122bbd7451"
@@ -20,16 +20,28 @@ def fh(p):
     with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
 def write(p,x):p.write_text(json.dumps(x,indent=2,sort_keys=True)+"\n")
 def api(aid,suffix=""):return ["gh","api",f"repos/{REPO}/actions/artifacts/{int(aid)}{suffix}"]
-def meta(aid):return json.loads(subprocess.check_output(api(aid),timeout=60))
-def get_zip(aid,expected,p,size=None):
+def gh_with_visibility_retry(args,stdout=None,new=False):
+    # Newly created artifacts may not be visible to the REST read replica at
+    # the instant upload returns. Bounded same-resource retry on HTTP 404 only.
+    delays=(0,2,4,8,12) if new else (0,)
+    for delay in delays:
+        if delay:time.sleep(delay)
+        if stdout is not None:stdout.seek(0);stdout.truncate()
+        q=subprocess.run(args,stdout=subprocess.PIPE if stdout is None else stdout,stderr=subprocess.PIPE,timeout=300,check=False)
+        if q.returncode==0:return q.stdout
+        if not new or b"HTTP 404" not in q.stderr or delay==delays[-1]:
+            raise RuntimeError("GitHub exact artifact read failed: "+q.stderr.decode(errors="replace")[:300])
+        print("NEW_ARTIFACT_VISIBILITY_RETRY",args[-1],delay,flush=True)
+def meta(aid,new=False):return json.loads(gh_with_visibility_retry(api(aid),new=new))
+def get_zip(aid,expected,p,size=None,new=False):
     assert re.fullmatch("[0-9a-f]{64}",expected)
     if not p.exists():
-        with p.open("wb") as f:subprocess.run(api(aid,"/zip"),stdout=f,check=True,timeout=300)
+        with p.open("w+b") as f:gh_with_visibility_retry(api(aid,"/zip"),stdout=f,new=new)
     if size is not None:assert p.stat().st_size==size,("ZIP size mismatch",aid,p.stat().st_size,size)
     assert fh(p)==expected,("ZIP digest mismatch",aid)
     return p
-def checked_meta(aid,expected,*,planned=None):
-    m=meta(aid);wf=m["workflow_run"]
+def checked_meta(aid,expected,*,planned=None,new=False):
+    m=meta(aid,new=new);wf=m["workflow_run"]
     assert m["id"]==aid and m["digest"]=="sha256:"+expected and not m["expired"]
     if planned:
         assert m["size_in_bytes"]==planned["size_in_bytes"] and m["expires_at"]==planned["expires_at"]
@@ -120,11 +132,11 @@ OUT=pathlib.Path(sys.argv[4]); assert not OUT.exists() if CMD=="materialize" els
 if CMD=="verify-upload":
     aid=int(os.environ["UPLOADED_ARTIFACT_ID"])
     dg=os.environ["UPLOADED_ARTIFACT_DIGEST"].removeprefix("sha256:")
-    m=checked_meta(aid,dg);wf=m["workflow_run"]
+    m=checked_meta(aid,dg,new=True);wf=m["workflow_run"]
     assert wf["id"]==int(os.environ["GITHUB_RUN_ID"]) and wf["head_sha"]==os.environ["GITHUB_SHA"]
     assert m["name"]==f"engine-retained-{SID}"
     v=json.loads((OUT/"bundle-verification.json").read_text())
-    p=get_zip(aid,dg,BASE/f"uploaded-{SID}.zip",m["size_in_bytes"])
+    p=get_zip(aid,dg,BASE/f"uploaded-{SID}.zip",m["size_in_bytes"],new=True)
     v2,_=validate_bundle(p,wantall,expected_summary=v,expected_shard=SID)
     p.unlink()
     charge=state["charged_zip_bytes"]+m["size_in_bytes"]
