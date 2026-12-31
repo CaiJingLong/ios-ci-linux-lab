@@ -285,39 +285,51 @@ assert "initWithTerm:(NSString*)" in h and "popoverSourceRect:(CGRect)" in h
 PY
 cp "$root/engine-frontier-dartproject-platform/FlutterTranslateConsumerDeclarations.h" "$ios/Source/"
 cp "$root/engine-frontier-dartproject-platform/FlutterTranslateConsumerDeclarations.h" "$out/"
-echo "PHASE actual original FlutterPlatformPlugin constants, body-independent genuine definition subset"
-python3 - "$ios/Source/FlutterPlatformPlugin.mm" "$ios/Source/FlutterPlatformPlugin.h" "$out" "$clang_dir/bin" <<'PY'
-import pathlib,sys,subprocess,re,json,hashlib,struct
-p,h,out,tools=map(pathlib.Path,sys.argv[1:5])
-assert subprocess.check_output(["git","hash-object",str(p)],text=True).strip()=="72973b410b329a00d63c1cb898f7b4a1e0719d13"
-assert subprocess.check_output(["git","hash-object",str(h)],text=True).strip()=="14dd6dd5f55f98e77e620c24d3d7c5b2ad34c60a"
-names=["kOrientationUpdateNotificationName","kOrientationUpdateNotificationKey","kOverlayStyleUpdateNotificationName","kOverlayStyleUpdateNotificationKey"]
-declarations=[];definitions=[];values=[]
-for n in names:
- d=re.findall(r"(?m)^extern const char\* const "+n+r";$",h.read_text());assert len(d)==1;declarations+=d
- r=re.findall(r'(?m)^const char\* const '+n+r' =\n    "([^"\n]+)";$',p.read_text());assert len(r)==1
- full=re.search(r'(?m)^const char\* const '+n+r' =\n    "[^"\n]+";$',p.read_text());assert full
- definitions.append(full.group(0));values+=r
-src=out/"exact-platform-notification-definitions-subset.cc"
-src.write_text("namespace flutter {\n"+"\n".join(declarations+definitions)+"\n}\n")
-obj=out/"FlutterPlatformNotificationDefinitionsSubset.o"
-cmd=[str(tools/"clang++"),"-target","arm64-apple-ios15.0","-std=c++20","-ffreestanding","-fvisibility=hidden","-fno-exceptions","-fno-rtti","-Werror","-c",str(src),"-o",str(obj)]
-subprocess.run(cmd,check=True)
-b=obj.read_bytes();assert struct.unpack_from("<II",b)==(0xfeedfacf,0x0100000c) and struct.unpack_from("<I",b,12)[0]==1
-ncmd=struct.unpack_from("<I",b,16)[0];off=32;platform=[]
-for _ in range(ncmd):
- c,s=struct.unpack_from("<II",b,off);assert s>=8 and off+s<=len(b)
- if c==0x32:platform.append(struct.unpack_from("<II",b,off+8))
- off+=s
-assert platform==[(2,0xf0000)]
-syms=subprocess.check_output([str(tools/"llvm-nm"),"--extern-only","--defined-only","--format=posix",str(obj)],text=True)
-actual={l.split()[0] for l in syms.splitlines() if l.split()}
-expected={"__ZN7flutter"+str(len(n))+n+"E" for n in names}
-assert actual==expected,(actual,expected)
-assert all(v.encode()+b"\0" in b for v in values)
-(out/"platform-notification-subset-symbols.txt").write_text(syms)
-(out/"platform-notification-subset-manifest.json").write_text(json.dumps({"profile":"exact four original checked-in definitions+extern declarations only; no FlutterPlatformPlugin implementation or original target credit","canonical_credit":0,"source_blob":"72973b410b329a00d63c1cb898f7b4a1e0719d13","header_blob":"14dd6dd5f55f98e77e620c24d3d7c5b2ad34c60a","definitions":definitions,"declarations":declarations,"native_sha256":hashlib.sha256(b).hexdigest(),"native_object":obj.name,"symbols":sorted(actual),"command":cmd,"do_not_link_with_full_platformplugin":True},indent=2)+"\n")
-print("VERIFIED_EXACT_NOTIFICATION_DEFINITION_SUBSET",hashlib.sha256(b).hexdigest(),sorted(actual),flush=True)
-PY
+echo "PHASE reuse real exact notification subset from the completed prior artifact, no recompile"
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18326305135/zip" > "$work/prior-frontier.zip"
+echo "05871459db8c1129fc92e0be280c771d85713f703e94e90b775733b581a74b5f  $work/prior-frontier.zip" | sha256sum -c
+unzip -p "$work/prior-frontier.zip" FlutterPlatformNotificationDefinitionsSubset.o > "$work/NotificationPrior.o"
+echo "e514ef820ca98cb8d0b04244cbaabecd0592e7b779f3da74061b11b14ae68b7a  $work/NotificationPrior.o" | sha256sum -c
+unzip -p "$work/prior-frontier.zip" platform-notification-subset-manifest.json > "$out/prior-platform-notification-subset-manifest.json"
+echo "PHASE narrow measured public compatibility declarations, no implementation"
+urlheader="$sdk/System/Library/Frameworks/Foundation.framework/Headers/NSURL.h"
+appheader="$sdk/System/Library/Frameworks/UIKit.framework/Headers/UIApplication.h"
+responder="$sdk/System/Library/Frameworks/UIKit.framework/Headers/UIResponder.h"
+uikit="$sdk/System/Library/Frameworks/UIKit.framework/Headers/UIKit.h"
+for q in "$urlheader" "$appheader" "$responder" "$uikit"; do test -s "$q"; cp "$q" "$out/$(basename "$q").before-frontier.h"; done
+cat >> "$urlheader" <<'HEADER'
+// Declaration of documented Foundation method, no implementation.
+// https://developer.apple.com/documentation/foundation/nsurl/checkresourceisreachableandreturnerror(_:)?language=objc
+@interface NSURL (FlutterLabPublicReachability)
+- (BOOL)checkResourceIsReachableAndReturnError:(NSError**)error;
+@end
+HEADER
+cat >> "$appheader" <<'HEADER'
+// Public documented deprecated application status-bar controls; no implementation.
+// https://developer.apple.com/documentation/uikit/uiapplication/setstatusbarhidden%3Aanimated%3A
+// https://developer.apple.com/documentation/uikit/uiapplication/setstatusbarstyle(_:animated:)?language=objc
+@interface UIApplication (FlutterLabPublicStatusBar)
+- (void)setStatusBarHidden:(BOOL)hidden animated:(BOOL)animated;
+- (void)setStatusBarStyle:(UIStatusBarStyle)style animated:(BOOL)animated;
+@end
+HEADER
+cat >> "$responder" <<'HEADER'
+// Public UIKit selector, no local implementation.
+// https://developer.apple.com/documentation/uikit/uiresponder/capturetextfromcamera(_:)?language=objc
+@interface UIResponder (FlutterLabPublicCameraText)
+- (void)captureTextFromCamera:(id)sender;
+@end
+HEADER
+cat >> "$uikit" <<'HEADER'
+// Apple documents userInterfaceIdiom as the equivalent for iOS>=3.2.
+// This compatibility expansion is restricted to actual iPhoneOS15+.
+ // https://developer.apple.com/documentation/uikit/ui_user_interface_idiom()
+#ifndef UI_USER_INTERFACE_IDIOM
+#if defined(__ENVIRONMENT_IPHONE_OS_VERSION_MIN_REQUIRED__) && __ENVIRONMENT_IPHONE_OS_VERSION_MIN_REQUIRED__ >= 150000
+#define UI_USER_INTERFACE_IDIOM() ([UIDevice currentDevice].userInterfaceIdiom)
+#endif
+#endif
+HEADER
+for q in "$urlheader" "$appheader" "$responder" "$uikit"; do cp "$q" "$out/$(basename "$q").after-frontier.h"; done
 echo "PHASE actual full current DartProject and PlatformPlugin historical GN consumers"
 python3 -u "$root/engine-frontier-dartproject-platform/compile.py" "$src/out/ios_release" "$clang_dir/bin" "$out" "$work"

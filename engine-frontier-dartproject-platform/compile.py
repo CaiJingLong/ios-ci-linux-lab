@@ -48,7 +48,7 @@ def execute(r):
  assert (build/cmd[cmd.index("-isysroot")+1]).resolve()==work/"isim-0.36.0-linux-x86_64/sdk"
  assert "-flto" in cmd and "-nostdinc++" in cmd and "-fobjc-arc" in cmd
  d=out/"per-target"/t.removesuffix(".o");d.mkdir(parents=True,exist_ok=True)
- m={"target":t,"source":source,"historical_command":old,"command":cmd,"exact_canonical_driver_replay":False,"historical_GN_audit_artifact":18293510875,"canonical_missing_index_artifact":18295300536,"engine_source_commit":"95122026668d749d712dbdb069255e7385e5029f","compiler_sha256":sha(tools/"clang"),"status":"failed","profile":"exact original source method bodies historical GN driver path-only; explicit validated Logger and prior UIKit bridge imports, source-derived Translate declaration only; no original canonical credit"}
+ m={"target":t,"source":source,"historical_command":old,"command":cmd,"exact_canonical_driver_replay":False,"historical_GN_audit_artifact":18293510875,"canonical_missing_index_artifact":18295300536,"engine_source_commit":"95122026668d749d712dbdb069255e7385e5029f","compiler_sha256":sha(tools/"clang"),"status":"failed","profile":"historical GN driver path-only; explicit validated Logger and prior UIKit bridge imports; PlatformPlugin two documented equivalent no-animation calls; source-derived Translate declaration only; no canonical credit"}
  def save():(d/"manifest.json").write_text(json.dumps(m,indent=2)+"\n")
  save()
  try:
@@ -59,6 +59,17 @@ def execute(r):
   m["source_change"]="only one reversible Logger umbrella redirect; original body unchanged"
   m["source_import_adaptation"]=adapt(p,got,common,'#import "FlutterLogger.h"')
   m["transitive_header_import_adaptations"]=headerchanges
+  if "FlutterPlatformPlugin" in t:
+   old=p.read_text()
+   changes=[("flutterApplication.statusBarHidden = hidden;","[flutterApplication setStatusBarHidden:hidden animated:NO];"),("[flutterApplication setStatusBarStyle:style];","[flutterApplication setStatusBarStyle:style animated:NO];")]
+   adapted=old
+   for before,after in changes:assert adapted.count(before)==1;adapted=adapted.replace(before,after)
+   check=adapted
+   for before,after in reversed(changes):check=check.replace(after,before)
+   assert check==old
+   p.write_text(adapted)
+   (d/"documented-deprecated-equivalent-no-animation.patch").write_text("".join(difflib.unified_diff(old.splitlines(True),adapted.splitlines(True),fromfile="port-profile/"+p.name,tofile="port-profile-equivalent/"+p.name)))
+   m["source_change"]="Logger import plus two explicitly documented equivalent no-animation legacy status-bar method calls; other original method bodies unchanged; modified source-port profile"
   m["source_sha256"]=sha(p)
   drv=subprocess.run(cmd+["-###"],cwd=build,text=True,capture_output=True,check=True,timeout=30)
   cc1=[shlex.split(l) for l in (drv.stdout+drv.stderr).splitlines() if '"-cc1"' in l]

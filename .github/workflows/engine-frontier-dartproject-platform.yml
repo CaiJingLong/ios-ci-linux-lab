@@ -1,4 +1,4 @@
-name: Actual DartProject and PlatformPlugin source-port frontier
+name: Retry narrowly measured public API declaration errors in DartProject and PlatformPlugin
 on:
   push:
     branches: [engine-frontier-dartproject-platform]
@@ -24,7 +24,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: dartproject-platform-and-actual-notification-definitions
+          name: dartproject-platform-public-api-retry
           path: lab-output/engine-frontier-dartproject-platform
           retention-days: 90
           if-no-files-found: error
