@@ -1,0 +1,90 @@
+name: Exact measured local geometry consumer overlays
+on:
+  push:
+    branches: [engine-cg-inline-evidence-20261231]
+    paths:
+      - 'engine-cg-inline-overlay/**'
+      - '.github/workflows/engine-cg-inline-overlay.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  consumer:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: view
+            ref: 0c79a30dcc1530b19490dd9a491d1b40f52d097f
+            artifact: 18324558532
+            zip_sha: 855e7923ceb5fa08cf59088fee008042ec082a35e860f125dbf42ec03d2b4f95
+            expected: '{"target":"obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterView.o","old_native_sha256":"866e3859a65d13ecdb60bdb011f300c68fb2f26f27b142df198ae8f3b7c17ebe","old_raw_sha256":"4a930c21ffe9950652257c1cd7da0308b83249e311c785dc0793238a456314e9","functions":["CGSizeEqualToSize"]}'
+          - lane: platform
+            ref: c7ea4ecd9876e5ca95d16bde6c9c46501efb89e5
+            artifact: 18326795795
+            zip_sha: 18d177dbb2d67191ef926094568a245f4ca3f1520a33d6a3f9dbadc1bab58625
+            expected: '{"target":"obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterPlatformViews.o","old_native_sha256":"f4c3da709268e27a5d49776e2b61fe459d791c0d5569933029a148891cfbd8d7","old_raw_sha256":"69fde4de2921ad92662ae9affc63d2a3bf9b1f8414b909f90efd92a9d1a6d046","functions":["CGAffineTransformMake"]}'
+          - lane: engine
+            ref: 17d53c00f4fd9f109b3444991d94bf5837bf8d33
+            artifact: 18326316277
+            zip_sha: 2e057dac7a18128128d77167363d810cad48f166712aa143a123116b921ccf7a
+            expected: '{"target":"obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterEngine.o","old_native_sha256":"58ad09565a98d750b6ab44cd3052efbda282b2b6aedf1ca9ea398c543be0b338","old_raw_sha256":"8af4d5fb44b80e1910075dbd047d321c913a1c6e6a497f28c4dd40f7c18c6231","functions":["CGSizeEqualToSize"]}'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ matrix.ref }}
+          path: prior
+          persist-credentials: false
+      - name: Actual source-replay and only local proven arithmetic declaration changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CG_LANE: ${{ matrix.lane }}
+          CG_EXPECTED: ${{ matrix.expected }}
+        run: |
+          set -euo pipefail
+          export CG_RESULT_DIR="$GITHUB_WORKSPACE/lab-output/cg-inline-$CG_LANE"
+          export CG_CORRECTION_SCRIPT="$GITHUB_WORKSPACE/engine-cg-inline-overlay"
+          export CG_OLD_ZIP="$RUNNER_TEMP/geometry-prior.zip"
+          mkdir -p "$CG_RESULT_DIR"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/${{ matrix.artifact }}/zip" > "$CG_OLD_ZIP"
+          echo "${{ matrix.zip_sha }}  $CG_OLD_ZIP" | sha256sum -c
+          cd prior
+          test "$(git rev-parse HEAD)" = "${{ matrix.ref }}"
+          export GITHUB_WORKSPACE="$PWD"
+          if [ "$CG_LANE" = platform ]; then
+            python3 - <<'PY'
+          import pathlib,os
+          p=pathlib.Path(".github/workflows/engine-platform-views-controller-sourceport.yml")
+          a=p.read_text().splitlines();blocks=[]
+          for i,l in enumerate(a):
+           if l!="        run: |":continue
+           b=[]
+           for ll in a[i+1:]:
+            if ll.strip() and not ll.startswith("          "):break
+            b.append(ll[10:] if ll.startswith("          ") else ll)
+           blocks.append("\n".join(b)+"\n")
+          assert len(blocks)==2
+          temp=pathlib.Path(os.environ["RUNNER_TEMP"])
+          (temp/"platform-fetch.sh").write_text(blocks[0])
+          b=blocks[1];mark="mkdir -p lab-output/engine-flutter-view-exact";assert b.count(mark)==1
+          (temp/"platform-patch.sh").write_text(b[:b.index(mark)])
+          PY
+            bash -e "$RUNNER_TEMP/platform-fetch.sh"
+            bash -e "$RUNNER_TEMP/platform-patch.sh"
+          fi
+          if [ "$CG_LANE" = engine ];then group=engine-frontier-engine-connections;else group=engine-flutter-view-exact;fi
+          python3 "$CG_CORRECTION_SCRIPT/inject.py" "$group/compile.py"
+          python3 -m py_compile "$group/compile.py"
+          bash "$group/build.sh"
+          python3 "$CG_CORRECTION_SCRIPT/verify.py" "$PWD/lab-output/$group"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: actual-geometry-inline-${{ matrix.lane }}
+          path: lab-output/cg-inline-${{ matrix.lane }}
+          retention-days: 90
