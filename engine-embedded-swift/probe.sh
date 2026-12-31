@@ -12,8 +12,11 @@ url="https://download.swift.org/swift-$version-release/ubuntu2404/swift-$version
 cd "$tmp"
 curl -fSL --retry 2 --max-time 240 "$url" -o "$tarname"
 curl -fSL --retry 2 --max-time 60 "$url.sig" -o "$tarname.sig"
-curl -fSL --retry 2 --max-time 60 https://swift.org/keys/release-key-swift-6.x.asc -o release.asc
+# The documented swift.org key URL returned HTML on the runner. Use the
+# project's documented Ubuntu keyserver, pinning its 40-digit fingerprint.
+curl -fSL --retry 2 --max-time 60 'https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x52BB7E3DE28A71BE22EC05FFEF80A866B47A981F' -o release.asc
 gpg --batch --homedir "$tmp/gnupg" --import release.asc
+gpg --homedir "$tmp/gnupg" --with-colons --fingerprint 52BB7E3DE28A71BE22EC05FFEF80A866B47A981F | grep -F '52BB7E3DE28A71BE22EC05FFEF80A866B47A981F'
 gpg --batch --homedir "$tmp/gnupg" --status-fd 1 --verify "$tarname.sig" "$tarname" > "$out/toolchain-signature.txt" 2>&1
 grep -q '52BB7E3DE28A71BE22EC05FFEF80A866B47A981F' "$out/toolchain-signature.txt"
 grep -q 'VALIDSIG' "$out/toolchain-signature.txt"
@@ -85,7 +88,7 @@ for v in Int32(0)..<2048 {
 }
 print("HOST_EXACT_SOURCE_SLICE: VSync 16/16 values, Accessibility 2048/2048 combinations")
 SWIFT
-"$swiftc" -O probes/VSyncSlice.swift probes/AccessibilitySlice.swift probes/main.swift -o "$tmp/host-test" > host-compile.log 2>&1
+"$swiftc" -O probes/VSyncSlice.swift probes/AccessibilitySlice.swift probes/main.swift -o "$tmp/host-test" > host-compile.log 2>&1 || { cat host-compile.log; exit 1; }
 "$tmp/host-test" | tee host-tests.log
 # Prove ordinary iPhoneOS compilation's actual diagnostic boundary on all 11 original sources.
 mkdir -p original-checks
