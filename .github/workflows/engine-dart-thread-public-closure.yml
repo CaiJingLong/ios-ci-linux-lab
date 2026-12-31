@@ -32,6 +32,8 @@ jobs:
           unzip -q "$RUNNER_TEMP/dart-old.zip" -d "$RUNNER_TEMP/dart-old"
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18294498641/zip" > "$RUNNER_TEMP/prior-failure.zip"
           echo 'ea095e245a2e323618a64debc65471a9472d83b3da2db884dab820ab027ca72f  '"$RUNNER_TEMP/prior-failure.zip" | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18323267037/zip" > "$RUNNER_TEMP/prior-one-error.zip"
+          echo '164de5eae817bd57b9eadc927a63962bd7d5c93181eca7974e5c30cdee26cd02  '"$RUNNER_TEMP/prior-one-error.zip" | sha256sum -c
       - name: Repair two public dependency edges and iPhoneOS inode ABI; remove private SPI preflight
         run: |
           python3 - <<'PY'
@@ -53,6 +55,7 @@ jobs:
           assert re.search(r'#ifdef PLATFORM_iPhoneOS\s*/\* Platform: iPhoneOS \*/\s*#define __DARWIN_ONLY_64_BIT_INO_T\s+1',public_cdefs)
           assert re.search(r'#\s+if __DARWIN_ONLY_64_BIT_INO_T\s*#\s+define __DARWIN_64_BIT_INO_T 1',public_cdefs)
           assert re.search(r'#if __DARWIN_64_BIT_INO_T\s*typedef __darwin_ino64_t __darwin_ino_t;', (evidence/"sys/_types.h").read_text())
+          assert re.search(r"(?m)^#define __kernel_ptr_semantics[ \t]*$",public_cdefs)
           cdefs=usr/"sys/cdefs.h"
           before=sha(cdefs);cdefs.write_text(cdefs.read_text()+"""
           /* iPhoneOS public XNU product configuration: 64-bit inode ABI. */
@@ -60,6 +63,10 @@ jobs:
           #ifndef __DARWIN_64_BIT_INO_T
           #define __DARWIN_64_BIT_INO_T 1
           #endif
+          #endif
+          /* Exact public XNU cdefs.h annotation expands empty in user space. */
+          #if !defined(KERNEL) && !defined(__kernel_ptr_semantics)
+          #define __kernel_ptr_semantics
           #endif
           """)
           installed.append({"header":"sys/cdefs.h","policy":"iPhoneOS ABI rule verified from exact public XNU cdefs.h; compatibility only","before_sha256":before,"actual_sha256":sha(cdefs),"public_source_sha256":sha(evidence/"public-cdefs.h")})
@@ -93,6 +100,7 @@ jobs:
           static_assert(__DARWIN_64_BIT_INO_T==1);
           static_assert(sizeof(vm_purgable_t)==4);
           static_assert(sizeof(mach_voucher_attr_key_t)==4);
+          static_assert(sizeof(mach_voucher_attr_value_handle_t)==8);
           static_assert(sizeof(mach_voucher_attr_raw_recipe_t)==8);
           static_assert(sizeof(mach_voucher_attr_raw_recipe_array_t)==8);'''
           assert oldproof in s
