@@ -1,0 +1,84 @@
+name: Observed independent CoreFoundation import provider
+on:
+  push:
+    branches: [engine-system-import-provenance-20261231]
+    paths: ['.github/workflows/engine-corefoundation-observed-imports.yml']
+permissions:
+  contents: read
+jobs:
+  observed-import-provider:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify official public project source and real device dylib import ordinals
+        run: |
+          python3 - <<'PY'
+          import hashlib,io,json,pathlib,plistlib,re,struct,subprocess,urllib.request,zipfile
+          out=pathlib.Path('evidence');out.mkdir()
+          def fetch(url,sha,max_bytes):
+              data=subprocess.check_output(['curl','-fLsS','--retry','2','--max-time','90','--max-filesize',str(max_bytes),url])
+              assert len(data)<=max_bytes and hashlib.sha256(data).hexdigest()==sha,(url,len(data),hashlib.sha256(data).hexdigest())
+              return data
+          source_rev='f1cdc20daa0b04402f8b3fc4626b610387038459'
+          distribution_rev='3df876f8f2c6c591b0f66a29b3e216020afc885c'
+          source_url='https://raw.githubusercontent.com/maplibre/maplibre-native/'+source_rev+'/platform/darwin/src/MLNMapSnapshotter.mm'
+          license_url='https://raw.githubusercontent.com/maplibre/maplibre-native/'+source_rev+'/LICENSE.md'
+          manifest_url='https://raw.githubusercontent.com/maplibre/maplibre-gl-native-distribution/'+distribution_rev+'/Package.swift'
+          source_sha='34813c20f50c7b0210a03f04d0d83191717d37385f4b21fb3efa1bd4a9fd1879'
+          license_sha='554cff8b6f6d2e77629e8c6eab769844ab86adc610ca2d60401ba2e0dce3c229'
+          manifest_sha='f81a8b4dd1df2ea9ab5956027a83f4374a35451d896e7ea33154f24a5ce0e61e'
+          archive_url='https://github.com/maplibre/maplibre-native/releases/download/ios-v6.0.0/MapLibre.dynamic.xcframework.zip'
+          archive_sha='0ef9e1219d89094283b1cd94cc2cb8935e92699a22e8049d0e6ffa41b74c7317'
+          src=fetch(source_url,source_sha,100000)
+          license=fetch(license_url,license_sha,10000)
+          manifest=fetch(manifest_url,manifest_sha,10000)
+          assert b'BSD 2-Clause License' in license
+          assert archive_url.encode() in manifest and archive_sha.encode() in manifest
+          source_lines=[i+1 for i,line in enumerate(src.decode().splitlines()) if '[NSException raise:NSInternalInconsistencyException' in line]
+          assert source_lines==[313,319]
+          data=fetch(archive_url,archive_sha,15000000)
+          assert len(data)==9129795
+          z=zipfile.ZipFile(io.BytesIO(data))
+          member='MapLibre.xcframework/ios-arm64/MapLibre.framework/MapLibre'
+          info=plistlib.loads(z.read('MapLibre.xcframework/Info.plist'))
+          assert any(x=={'LibraryIdentifier':'ios-arm64','LibraryPath':'MapLibre.framework','SupportedArchitectures':['arm64'],'SupportedPlatform':'ios'} for x in info['AvailableLibraries'])
+          b=z.read(member)
+          assert len(b)==9033304 and hashlib.sha256(b).hexdigest()=='8d8e6aecfd44e98b1a3f22582ded95bcd74d5f03e5778f401ad4e02ac9e3cc6b'
+          magic,cpu,sub,typ,ncmd,sz,flags,res=struct.unpack_from('<8I',b)
+          assert (magic,cpu,typ)==(0xfeedfacf,0x100000c,6) and flags&0x80
+          pos=32;symtab=None;platform=[];libs=[];ds=None
+          for _ in range(ncmd):
+              c,n=struct.unpack_from('<2I',b,pos)
+              if c==0x32:platform.append(struct.unpack_from('<3I',b,pos+8))
+              if c==2:symtab=struct.unpack_from('<4I',b,pos+8)
+              if c==0xb:ds=struct.unpack_from('<18I',b,pos+8)
+              if c in (0xc,0x80000018,0x8000001f,0x20,0x80000023):
+                  i,ts,cv,compat=struct.unpack_from('<4I',b,pos+8)
+                  libs.append({'ordinal':len(libs)+1,'name':b[pos+i:b.index(b'\0',pos+i,pos+n)].decode(),'load_command':hex(c),'current':cv,'compatibility':compat})
+              pos+=n
+          assert platform==[(2,0xc0000,0x100400)],platform
+          assert symtab and ds
+          expected={'_OBJC_CLASS_$_NSException','_NSInternalInconsistencyException'}
+          symoff,ns,stroff,sz=symtab
+          observed={}
+          for i in range(ds[4],ds[4]+ds[5]):
+              ix,typ,sect,desc,val=struct.unpack_from('<IBBHQ',b,symoff+i*16)
+              name=b[stroff+ix:b.index(b'\0',stroff+ix,stroff+sz)].decode()
+              if name not in expected:continue
+              assert typ&1 and typ&0xe==0 and sect==0 and val==0 and not desc&0x40
+              ordinal=desc>>8
+              assert ordinal==20 and libs[ordinal-1]['name']=='/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation'
+              assert libs[ordinal-1]['load_command']=='0xc'
+              observed[name]={'n_desc':hex(desc),'weak':False,'external_undefined':True,'ordinal':ordinal,'library':libs[ordinal-1]}
+          assert set(observed)==expected
+          assert libs[16]['name']=='/System/Library/Frameworks/Foundation.framework/Foundation' and libs[16]['load_command']=='0xc'
+          report={'public_project':'MapLibre Native (BSD-2-Clause)','source_pin':source_rev,'source':{'url':source_url,'sha256':source_sha,'actual_reference_line_numbers':source_lines},'license':{'name':'BSD-2-Clause','url':license_url,'sha256':license_sha},'official_swiftpm_distribution':{'pin':distribution_rev,'manifest_url':manifest_url,'manifest_sha256':manifest_sha,'published_archive_url':archive_url,'published_archive_sha256':archive_sha,'verified_archive_bytes':len(data)},'binary':{'member':member,'sha256':hashlib.sha256(b).hexdigest(),'bytes':len(b),'platform':2,'minimum_ios':'12.0','sdk_version':'16.4','cpu_type':hex(cpu),'type':'MH_DYLIB','two_level_namespace':True,'actual_imports':observed,'separate_foundation_load':libs[16]},'evidence_scope':{'independent_public_project_version_not_flutter_pin':True,'exact_flutter_ios15_sdk_provider_observed':False,'current_device_runtime_verified':False,'system_dylib_or_sdk_copied':False,'project_binary_retained_in_artifact':False}}
+          (out/'observed-corefoundation-provider.json').write_text(json.dumps(report,indent=2)+'\n')
+          print('OBSERVED_EXTERNAL_COREFOUNDATION_PROVIDER',json.dumps(report))
+          
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: observed-corefoundation-provider
+          path: evidence/
+          retention-days: 90
