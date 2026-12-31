@@ -22,9 +22,9 @@ for line in plan.read_text().splitlines():
         elif a in ("--target","-target") and i+1<len(args):triples.append(args[i+1])
     if not triples or triples[-1]!="arm64-apple-ios15.0":continue
     rows.append({"target":target,"source":args[args.index("-c")+1],"command":args})
-names=("eventhandler_macos","socket","socket_base_macos","stdio_macos")
+names=("stdio_macos",)
 targets=sorted("obj/flutter/third_party/dart/runtime/bin/common_embedder_dart_io."+n+".o" for n in names)
-assert len(targets)==4 and set(targets)<={r["target"] for r in rows}
+assert len(targets)==1 and set(targets)<={r["target"] for r in rows}
 print("DART_IO_EXACT_PUBLIC_CONSTANT_RETRY_TARGETS",targets,flush=True)
 import sqlite3
 db=next((pathlib.Path(os.environ["RUNNER_TEMP"])/"global-index").rglob("symbol-provider-index.sqlite"))
@@ -173,7 +173,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
         (out/"native-object-manifest.json").write_text(json.dumps(records,indent=2)+"\n")
 assert len(records)==len(targets)
 success=[r for r in records if "native_sha256" in r]
-summary={"group":"common_embedder_dart_io-four-public-constant-gap-targets","expected":4,"driver_preflight_passed":len(commands),"source_compiled":len(commands),"native_targets_verified":len(success),"successful_targets":[r["target"] for r in success],"blocked":[{k:r.get(k) for k in ("target","source","exit","phase","error")} for r in records if "native_sha256" not in r]}
+summary={"group":"common_embedder_dart_io-stdio-only-public-terminal-window-ABI","expected":1,"driver_preflight_passed":len(commands),"source_compiled":len(commands),"native_targets_verified":len(success),"successful_targets":[r["target"] for r in success],"blocked":[{k:r.get(k) for k in ("target","source","exit","phase","error")} for r in records if "native_sha256" not in r]}
 if success:
     members=[out/"native"/pathlib.Path(r["target"]).name for r in success]
     archive=out/"libDartCommonEmbedderIOPartialNative.a"
