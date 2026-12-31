@@ -28,7 +28,7 @@ jobs:
           done
           curl -fLsS --retry 2 --max-time 180 https://github.com/kolabs-dev/isim/releases/download/v0.36.0/isim-0.36.0-linux-x86_64.tar.gz -o "$w/isim.tar.gz"
           echo "d8c53a24daa9eddbad0bc8e51efe93d3854c9f2d868f3d7f452102aa34746520  $w/isim.tar.gz" | sha256sum -c
-          tar -xzf "$w/isim.tar.gz" -C "$w"
+          tar -xzf "$w/isim.tar.gz" -C "$w" --wildcards '*/sdk/usr/include/*' '*/sdk/System/Library/Frameworks/*/Headers/*'
           sdk="$w/isim-0.36.0-linux-x86_64/sdk"
           helper="$w/pinned-helper"; mkdir -p "$helper"
           while read -r name blob; do
@@ -132,11 +132,12 @@ jobs:
           echo '#import "PublicAccessibilityImports.h"' > "$w/negative.m"
           echo 'void bad(void) { (void)FlutterObservedAXAnimatedImagesEnabled(); (void)FlutterObservedAXPrefersNonBlinkingTextInsertionIndicator(); (void)FlutterObservedAXAnimatedImagesEnabledDidChangeNotification(); }' >> "$w/negative.m"
           if "$cc" "${common[@]}" -fsyntax-only "$w/negative.m" > "$out/unguarded-negative.log" 2>&1; then echo 'unexpected unguarded success'; exit 1; fi
+          cat "$out/unguarded-negative.log"
           for name in FlutterObservedAXAnimatedImagesEnabled FlutterObservedAXPrefersNonBlinkingTextInsertionIndicator FlutterObservedAXAnimatedImagesEnabledDidChangeNotification; do grep -F "$name" "$out/unguarded-negative.log" >/dev/null; done
           echo '#import "PublicAccessibilityImports.h"' > "$w/positive.m"
           echo '_Static_assert(__builtin_types_compatible_p(BOOL,_Bool), "actual iOS ARM64 BOOL is bool");' >> "$w/positive.m"
           echo 'void good(void) { if (@available(iOS 18.0,*)) { (void)FlutterObservedAXAnimatedImagesEnabled(); (void)FlutterObservedAXPrefersNonBlinkingTextInsertionIndicator(); (void)FlutterObservedAXAnimatedImagesEnabledDidChangeNotification(); } }' >> "$w/positive.m"
-          "$cc" "${common[@]}" -fsyntax-only "$w/positive.m" > "$out/guarded-positive.log" 2>&1
+          "$cc" "${common[@]}" -fsyntax-only "$w/positive.m" > "$out/guarded-positive.log" 2>&1 || { cat "$out/guarded-positive.log"; exit 1; }
           "$cc" "${common[@]}" -c "$port/FlutterAccessibilityFeatures.m" -o "$out/FlutterAccessibilityFeatures.o"
           "$cc" "${common[@]}" -S -emit-llvm "$port/FlutterAccessibilityFeatures.m" -o "$out/Accessibility.device.ll"
           "$clang_dir/bin/llvm-objdump" --macho --private-headers "$out/FlutterAccessibilityFeatures.o" > "$out/Accessibility.load-commands.txt"
