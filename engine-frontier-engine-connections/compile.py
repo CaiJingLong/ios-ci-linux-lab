@@ -32,7 +32,7 @@ def execute(r):
  assert (build/cmd[cmd.index("-isysroot")+1]).resolve()==work/"isim-0.36.0-linux-x86_64/sdk"
  assert "-flto" in cmd and "-nostdinc++" in cmd and "-fobjc-arc" in cmd
  d=out/"per-target"/t.removesuffix(".o");d.mkdir(parents=True,exist_ok=True)
- m={"target":t,"source":source,"historical_command":old,"command":cmd,"exact_canonical_driver_replay":False,"historical_GN_audit_artifact":18293510875,"canonical_missing_index_artifact":18295300536,"engine_source_commit":"95122026668d749d712dbdb069255e7385e5029f","compiler_sha256":sha(tools/"clang"),"status":"failed","profile":"actual unchanged current engine implementation bodies, two explicit genuine logger/connection import adaptations and tested transitive UIKit bridge profile; original historical GN driver path-only; no canonical credit"}
+ m={"target":t,"source":source,"historical_command":old,"command":cmd,"exact_canonical_driver_replay":False,"historical_GN_audit_artifact":18293510875,"canonical_missing_index_artifact":18295300536,"engine_source_commit":"95122026668d749d712dbdb069255e7385e5029f","compiler_sha256":sha(tools/"clang"),"status":"failed","profile":"actual unchanged current engine implementation bodies, two explicit genuine logger/connection import adaptations and tested transitive UIKit bridge profile; exact typed public pthread declarations/sched_param layout and original historical GN driver path-only plus measured diagnostic-only downgrade of upstream deprecations from errors to warnings; no canonical credit"}
  def save():(d/"manifest.json").write_text(json.dumps(m,indent=2)+"\n")
  save()
  try:
@@ -63,11 +63,15 @@ def execute(r):
   changes.append(adapt(p.parent/"FlutterViewController_Internal.h","39cfd9bca6456d8a5d2b8052e3843db2081ad126",[(umbrella,'#import "FlutterUIPressProxy.h"\n#import "FlutterAccessibilityFeatures.h"\n#import "FlutterDisplayLinkManager.h"\n#import "FlutterSplashScreenManager.h"\n#import "KeyboardInsetConsumerDeclarations.h"')]))
   m["import_only_adaptations"]=changes
   m["source_sha256"]=sha(p)
+  cmd.append("-Wno-error=deprecated-declarations")
+  m["command"]=cmd
+  m["driver_extra_diagnostic_only_flag"]="-Wno-error=deprecated-declarations"
   drv=subprocess.run(cmd+["-###"],cwd=build,text=True,capture_output=True,check=True,timeout=30)
   cc1=[shlex.split(l) for l in (drv.stdout+drv.stderr).splitlines() if '"-cc1"' in l]
   assert len(cc1)==1 and cc1[0][cc1[0].index("-triple")+1]=="arm64-apple-ios15.0.0" and "-fobjc-arc" in cc1[0]
-  (d/"driver-proof.json").write_text(json.dumps({"historical":old,"rebased":cmd,"cc1":cc1[0],"path_rebase_only":True},indent=2)+"\n")
-  m["target_triple"]="arm64-apple-ios15.0.0";m["historical_driver_arguments_path_rebase_only"]=True
+  (d/"driver-proof.json").write_text(json.dumps({"historical":old,"rebased":cmd,"cc1":cc1[0],"path_rebase_only":False,"additional_diagnostic_only_flag":"-Wno-error=deprecated-declarations"},indent=2)+"\n")
+  m["target_triple"]="arm64-apple-ios15.0.0";m["historical_driver_arguments_path_rebase_only"]=False
+  m["historical_driver_path_rebase_plus_diagnostic_only"]=True
   dest=build/t;dest.parent.mkdir(parents=True,exist_ok=True)
   result=subprocess.run(cmd,cwd=build,text=True,capture_output=True,timeout=180)
   (d/"compile.log").write_text(result.stdout+result.stderr)

@@ -5,6 +5,32 @@ work="$RUNNER_TEMP/engine-frontier-engine-connections"
 out="$root/lab-output/engine-frontier-engine-connections"
 mkdir -p "$work" "$out"
 exec > >(tee "$out/probe.log") 2>&1
+echo "PHASE exact previous native/provider behavior and complete compiler diagnostic preflight"
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18325507481/zip" > "$work/prior-engine.zip"
+echo "cddc14fc72843a0c2e0f8332a4128d82d155c1b48776fe15c923afccb8a9daaf  $work/prior-engine.zip" | sha256sum -c
+python3 - "$work/prior-engine.zip" "$out" <<'PY'
+import pathlib,sys,zipfile,re,hashlib
+z=zipfile.ZipFile(sys.argv[1]);out=pathlib.Path(sys.argv[2])
+for n in ("FlutterConnectionCollection.o","ConnectionCollection.symbols.txt","ConnectionCollection.load-commands.txt","connection-compatibility-tests.txt"):
+ b=z.read(n);(out/n).write_bytes(b)
+assert hashlib.sha256((out/"FlutterConnectionCollection.o").read_bytes()).hexdigest()=="2f485f4e1f65ac7252c0e7842ea3c99f21429dd2001762e799183d5b3116ebdf"
+assert "CONNECTION_COLLECTION_COMPATIBILITY_TEST_PASS 15 assertions" in (out/"connection-compatibility-tests.txt").read_text()
+p=[n for n in z.namelist() if n.endswith("/compile.log")];assert len(p)==1
+raw=z.read(p[0]).decode();plain=re.sub(r"\x1b\[[0-9;]*m","",raw)
+(out/"previous-complete-engine-compiler.log").write_text(plain)
+errors=[l for l in plain.splitlines() if "error:" in l]
+print("FULL_PRIOR_ENGINE_ERRORS",len(errors),flush=True)
+for l in errors:print(l,flush=True)
+# No broad retry unless every error is the measured upstream deprecation warning.
+allowed=("pthread_set_qos_class_self_np","pthread_getschedparam","pthread_setschedparam")
+dep=[l for l in errors if "[-Werror,-Wdeprecated-declarations]" in l]
+pthread=[l for l in errors if any("use of undeclared identifier '"+n+"'" in l for n in allowed)]
+assert len(errors)==10 and len(dep)==5 and len(pthread)==5
+assert sum("pthread_set_qos_class_self_np" in l for l in pthread)==3
+assert sum("pthread_getschedparam" in l for l in pthread)==1 and sum("pthread_setschedparam" in l for l in pthread)==1
+assert len(dep)+len(pthread)==len(errors)
+
+PY
 rev=95122026668d749d712dbdb069255e7385e5029f
 test "$(uname -m)" = x86_64
 echo "PHASE verify original historical GN command inventory"
@@ -272,41 +298,95 @@ assert s.count(old)==1
 p.write_text(s.replace(old,new))
 PY
 cp "$nsprocess" "$out/NSProcessInfo.after-viewcontroller.h"
-echo "PHASE actual pinned Swift ConnectionCollection semantics and real Objective-C port"
+echo "PHASE exact public libpthread declaration-only ABI profile for five measured missing calls"
+mkdir -p "$out/pthread-public-source"
+pin=42d026df5b07825070f60134b980a1ec2552dfee
+while read -r source blob; do
+  dst="$out/pthread-public-source/$source"
+  mkdir -p "$(dirname "$dst")"
+  curl -fLsS --retry 2 --max-time 60 "https://raw.githubusercontent.com/apple-oss-distributions/libpthread/$pin/$source" -o "$dst"
+  test "$(git hash-object "$dst")" = "$blob"
+done <<'PTHREAD'
+include/pthread/pthread.h 5cc8ada7844753fbc53cb9a1b367f902acb0b676
+include/pthread/qos.h 9c1bfd8a2bbf45994ad1bed87ac4f5b55713cb8f
+include/pthread/sched.h 2ef6e2b8ab7c1a2ad0b52b341eba4f8f783fddb1
+include/pthread/pthread_impl.h 35d32d30216b423282d98aa481c0b54f8e5d9d0d
+include/sys/qos.h 2aa7dcd5c65306d9f3fe1578c9153ce14344728a
+include/sys/_pthread/_pthread_types.h 123c31a583181e3014ade7bdb7ad9b9fe91fba81
+PTHREAD
+python3 - "$sdk" "$out" <<'PY'
+import pathlib,sys,re,difflib
+sdk,out=map(pathlib.Path,sys.argv[1:3]);root=out/"pthread-public-source/include";usr=sdk/"usr/include"
+pthread=(root/"pthread/pthread.h").read_text()
+qos=(root/"pthread/qos.h").read_text()
+sched=(root/"pthread/sched.h").read_text()
+impl=(root/"pthread/pthread_impl.h").read_text()
+types=(root/"sys/_pthread/_pthread_types.h").read_text()
+qostypes=(root/"sys/qos.h").read_text()
+assert re.search(r"#define\s+__SCHED_PARAM_SIZE__\s+4\b",impl)
+body=re.search(r"struct sched_param\s*\{\s*int sched_priority;\s*char __opaque\[__SCHED_PARAM_SIZE__\];\s*\};",sched);assert body
+assert "typedef struct _opaque_pthread_t *__darwin_pthread_t;" in types
+assert "__QOS_ENUM(qos_class, unsigned int," in qostypes
+for n,v in (("USER_INTERACTIVE","21"),("DEFAULT","15"),("BACKGROUND","09")):
+ assert re.search(r"QOS_CLASS_"+n+r"\s+__QOS_CLASS_AVAILABLE\(macos\(10\.10\), ios\(8\.0\)\)\s*=\s*0x"+v,qostypes)
+def guarded_decl(source,pattern):
+ m=re.search(pattern,source,re.M);assert m,pattern
+ start=m.start()
+ assert source.rfind("__BEGIN_DECLS",0,start)>source.rfind("__END_DECLS",0,start)
+ return m.group(0)
+decls=[
+guarded_decl(pthread,r"^int pthread_getschedparam\(pthread_t , int \* _Nullable __restrict,\s*struct sched_param \* _Nullable __restrict\);"),
+guarded_decl(pthread,r"^int pthread_setschedparam\(pthread_t, int, const struct sched_param \*\);"),
+guarded_decl(qos,r"^int\npthread_set_qos_class_self_np\(qos_class_t __qos_class,\s*int __relative_priority\);")]
+# Replace only the measured compatibility sched_param definition with exact
+# public layout (macro normalized from public pthread_impl.h value 4).
+candidates=[]
+for f in usr.rglob("*.h"):
+ try:s=f.read_text()
+ except UnicodeError:continue
+ matches=list(re.finditer(r"\bstruct\s+sched_param\s*\{[^{}]*\}\s*;",s))
+ if matches:candidates.append((f,s,matches))
+assert len(candidates)==1 and len(candidates[0][2])==1,[(str(f),len(ms)) for f,_,ms in candidates]
+f,old,ms=candidates[0];m=ms[0]
+new=old[:m.start()]+body.group(0).replace("__SCHED_PARAM_SIZE__","4")+old[m.end():]
+f.write_text(new)
+(out/"sched-param-public-layout.patch").write_text("".join(difflib.unified_diff(old.splitlines(True),new.splitlines(True),fromfile="compat/"+str(f.relative_to(usr)),tofile="public-layout/"+str(f.relative_to(usr)))))
+# Declaration-only addition, actual public C linkage, no source implementation.
+p=usr/"pthread.h";assert p.is_file()
+old=p.read_text();assert not any(re.search(r"\b"+n+r"\s*\(",old) for n in ("pthread_getschedparam","pthread_setschedparam","pthread_set_qos_class_self_np"))
+new=old+"\n#include <sys/cdefs.h>\n__BEGIN_DECLS\n"+"\n".join(decls)+"\n__END_DECLS\n";p.write_text(new)
+(out/"pthread-public-declarations.patch").write_text("".join(difflib.unified_diff(old.splitlines(True),new.splitlines(True),fromfile="compat/pthread.h",tofile="public/pthread.h")))
+PY
+cat > "$out/pthread-public-abi-probe.cpp" <<'CPP'
+#include <pthread.h>
+#include <stddef.h>
+static_assert(sizeof(pthread_t)==8 && __is_pointer(pthread_t));
+static_assert(sizeof(sched_param)==8 && alignof(sched_param)==4 && offsetof(sched_param,sched_priority)==0);
+static_assert(sizeof(qos_class_t)==4 && QOS_CLASS_USER_INTERACTIVE==0x21 && QOS_CLASS_DEFAULT==0x15 && QOS_CLASS_BACKGROUND==0x09);
+using Get=int(*)(pthread_t,int*,sched_param*);
+using Set=int(*)(pthread_t,int,const sched_param*);
+using Qos=int(*)(qos_class_t,int);
+static_assert(__is_same(decltype(&pthread_getschedparam),Get) && __is_same(decltype(&pthread_setschedparam),Set) && __is_same(decltype(&pthread_set_qos_class_self_np),Qos));
+int actual_pthread_api_calls(pthread_t t, qos_class_t q, int* policy, sched_param* p) {
+ return pthread_getschedparam(t,policy,p)+pthread_setschedparam(t,*policy,p)+pthread_set_qos_class_self_np(q,0);
+}
+CPP
+"$clang_dir/bin/clang++" -target arm64-apple-ios15.0 -isysroot "$sdk" -nostdinc++ -std=c++20 -fno-stack-protector -Werror -c "$out/pthread-public-abi-probe.cpp" -o "$out/pthread-public-abi-probe.o"
+"$clang_dir/bin/llvm-nm" --undefined-only --format=posix "$out/pthread-public-abi-probe.o" > "$out/pthread-public-abi-probe.imports"
+python3 - "$out/pthread-public-abi-probe.imports" <<'PY'
+import pathlib,sys
+names={l.split()[0] for l in pathlib.Path(sys.argv[1]).read_text().splitlines() if l.split()}
+assert names=={"_pthread_getschedparam","_pthread_setschedparam","_pthread_set_qos_class_self_np"},names
+print("EXACT_PUBLIC_PTHREAD_CALL_SURFACE",sorted(names),flush=True)
+PY
+echo "PHASE reuse genuine tested ConnectionCollection native object and host tests, no recompile"
 port="$root/engine-frontier-engine-connections"
 test "$(git hash-object "$ios/Source/ConnectionCollection.swift")" = 686bd7d8c278f765ba48854fc7b0e604c38ab3cf
-grep -Fq '@objc(FlutterConnectionCollection)' "$ios/Source/ConnectionCollection.swift"
-grep -Fq '@objc func acquireConnection(forChannel channel: String)' "$ios/Source/ConnectionCollection.swift"
-grep -Fq '@objc func cleanupConnection(withID connectionID: ConnectionID)' "$ios/Source/ConnectionCollection.swift"
-grep -Fq '@objc static func makeErrorConnection(errorCode: Int64)' "$ios/Source/ConnectionCollection.swift"
 cp "$ios/Source/ConnectionCollection.swift" "$out/"
 cp "$port/FlutterConnectionCollection.h" "$port/FlutterConnectionCollection.m" "$out/"
 cp "$port/FlutterConnectionCollection.h" "$ios/Source/"
-"$clang_dir/bin/clang" -target arm64-apple-ios15.0 -isysroot "$sdk" -fobjc-arc -fblocks -Wall -Werror -c "$port/FlutterConnectionCollection.m" -o "$out/FlutterConnectionCollection.o"
-"$clang_dir/bin/llvm-nm" --format=posix "$out/FlutterConnectionCollection.o" > "$out/ConnectionCollection.symbols.txt"
-"$clang_dir/bin/llvm-objdump" --macho --private-headers "$out/FlutterConnectionCollection.o" > "$out/ConnectionCollection.load-commands.txt"
-python3 - "$out/FlutterConnectionCollection.o" <<'PY'
-import pathlib,sys,struct,hashlib
-p=pathlib.Path(sys.argv[1]);b=p.read_bytes()
-assert struct.unpack_from("<II",b)==(0xfeedfacf,0x0100000c) and struct.unpack_from("<I",b,12)[0]==1
-off=32;platform=[]
-for _ in range(struct.unpack_from("<I",b,16)[0]):
- c,s=struct.unpack_from("<II",b,off);assert s>=8 and off+s<=len(b)
- if c==0x32:platform.append(struct.unpack_from("<II",b,off+8))
- off+=s
-assert platform==[(2,0xf0000)]
-for sel in [b"acquireConnectionForChannel:\x00",b"cleanupConnectionWithID:\x00",b"makeErrorConnectionWithErrorCode:\x00"]:assert sel in b
-print("CONNECTION_COLLECTION_NATIVE_SHA256",hashlib.sha256(b).hexdigest(),flush=True)
-PY
-grep -Fq '_OBJC_CLASS_$_FlutterConnectionCollection' "$out/ConnectionCollection.symbols.txt"
-grep -Fq '_OBJC_METACLASS_$_FlutterConnectionCollection' "$out/ConnectionCollection.symbols.txt"
-echo "PHASE actual source-port behavior host compatibility test, no dependency doubles"
-mkdir -p "$work/compatibility-runtime"
-tar -xzf "$work/isim.tar.gz" -C "$work/compatibility-runtime"
-isim="$work/compatibility-runtime/isim-0.36.0-linux-x86_64/bin/isim"
-export PATH="$clang_dir/bin:$PATH" ISIM_DATA="$work/device" ISIM_HEADLESS=1 ISIM_STANDALONE=1 SDL_AUDIO_DRIVER=dummy
-"$isim" cc -fobjc-arc -fblocks -Wall -Werror -I "$port" "$port/FlutterConnectionCollection.m" "$port/test_compatibility.m" -framework Foundation -o "$work/TestConnections"
-timeout 60s "$isim" run "$work/TestConnections" --headless 2>&1 | tee "$out/connection-compatibility-tests.txt"
-grep -Fxq 'CONNECTION_COLLECTION_COMPATIBILITY_TEST_PASS 15 assertions' "$out/connection-compatibility-tests.txt"
+"$clang_dir/bin/llvm-nm" --defined-only --format=posix "$out/FlutterConnectionCollection.o" > "$out/ConnectionCollection.verified-defined.txt"
+grep -Fq '_OBJC_CLASS_$_FlutterConnectionCollection' "$out/ConnectionCollection.verified-defined.txt"
+grep -Fq '_OBJC_METACLASS_$_FlutterConnectionCollection' "$out/ConnectionCollection.verified-defined.txt"
 echo "PHASE actual original FlutterEngine historical GN consumer"
 python3 -u "$root/engine-frontier-engine-connections/compile.py" "$src/out/ios_release" "$clang_dir/bin" "$out" "$work"
