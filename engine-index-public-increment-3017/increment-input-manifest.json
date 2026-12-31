@@ -1,0 +1,51 @@
+[
+  {
+    "id": 18294810059,
+    "name": "absl-sem-inactive",
+    "sha": "793e47acea8a4d15d5b7463572210fa7ac062033524d25360274d9191e4bc6f7",
+    "expected_run": 52878607156,
+    "expected_head": "a3fdf65188695d9dcdb63797a1eb21296779ed11",
+    "expected_conclusion": "success",
+    "manifest": "manifest.json",
+    "format": "inactive-native",
+    "expected_native": {
+      "obj/third_party/abseil-cpp/absl/synchronization/internal/synchronization.sem_waiter.o": "e16559cd4a883618fcc36304a2ce554f543c87325cf6f510eadf07574d4adbe5"
+    },
+    "expected_new": 1,
+    "policy": "candidate",
+    "role": "exact original retained iPhoneOS source target"
+  },
+  {
+    "id": 18294535723,
+    "name": "graphics-two",
+    "sha": "023fa54105a30b85fa9fd180efcb5865b4da7a65a5a48545333b324d1d613ff4",
+    "expected_run": 52878714329,
+    "expected_head": "6f3dc54b75dc2483d80ce560d09aac464cd80677",
+    "expected_conclusion": "success",
+    "manifest": "metal-cpp-shell-native-manifest.json",
+    "format": "metal-direct",
+    "expected_native": {
+      "obj/flutter/shell/platform/darwin/graphics/graphics.FlutterDarwinContextMetalSkia.o": "8b66796480f1b2d7a13939488786306d64fa7e503f535d0da7cff217db776da2",
+      "obj/flutter/shell/platform/darwin/graphics/graphics.FlutterDarwinExternalTextureMetal.o": "9ec7edcb8fa055c914fdfd58ccf923ff020a806800b8bdbeff662f807abefabc"
+    },
+    "expected_new": 2,
+    "policy": "candidate",
+    "role": "exact original retained iPhoneOS source target"
+  },
+  {
+    "id": 18294263178,
+    "name": "ios-scene-delegate",
+    "sha": "275889eb9358bb8edc337b3afef45cc11e6c553af2fd251756e66ca2c3ecc9b4",
+    "expected_run": 52879310411,
+    "expected_head": "6dbb3d1401471f014ff003e7ce13855a6fd53a72",
+    "expected_conclusion": "success",
+    "manifest": "manifest.json",
+    "format": "generic",
+    "expected_native": {
+      "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterSceneDelegate.o": "f3096b2586d266162bc97e201ebe02921ffa35e8783a9b572e50968066560501"
+    },
+    "expected_new": 1,
+    "policy": "candidate",
+    "role": "exact original retained iPhoneOS source target"
+  }
+]
