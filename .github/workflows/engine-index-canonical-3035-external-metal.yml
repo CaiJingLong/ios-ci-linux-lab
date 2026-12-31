@@ -1,0 +1,165 @@
+name: Exact ordered canonical index plus original External Texture Metal
+on:
+  push:
+    branches: [engine-index-canonical-3035-external-metal]
+    paths: ['.github/workflows/engine-index-canonical-3035-external-metal.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  index:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Prepare exact pinned LLVM readers, no codegen
+        run: |
+          mkdir -p "$RUNNER_TEMP/global-index-llvm"
+          curl -fLsS --retry 2 --max-time 600 "https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-amd64/+/git_revision:07d67299a15ce03b053736e2d31a668ee0576987" -o "$RUNNER_TEMP/global-index-clang.zip"
+          echo "6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3  $RUNNER_TEMP/global-index-clang.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/global-index-clang.zip" -d "$RUNNER_TEMP/global-index-llvm"
+          "$RUNNER_TEMP/global-index-llvm/bin/clang" --version
+          "$RUNNER_TEMP/global-index-llvm/bin/llvm-nm" --version
+      - name: Reuse prior exact index and verify unchanged External Texture Metal
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p lab-output/global-symbol-index "$RUNNER_TEMP/original-link-graph"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18326999909" > lab-output/global-symbol-index/prior-index-metadata.json
+          python3 - <<'PY'
+          import json
+          p=json.load(open("lab-output/global-symbol-index/prior-index-metadata.json"))
+          assert p["id"]==18326999909 and p["expired"] is False
+          assert p["digest"]=="sha256:7e43dc3f73bfd90b9af668ec802232647af06d3fa457a36fa25719de98edb799"
+          assert p["workflow_run"]["head_sha"]=="ccd7de4a7c1b767f68e74e4bab790021ccfe5078"
+          assert p["workflow_run"]["id"]==52961083742
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18326999909/zip" > "$RUNNER_TEMP/old-index.zip"
+          echo '7e43dc3f73bfd90b9af668ec802232647af06d3fa457a36fa25719de98edb799  '"$RUNNER_TEMP/old-index.zip" | sha256sum -c
+          unzip -p "$RUNNER_TEMP/old-index.zip" symbol-provider-index.sqlite > lab-output/global-symbol-index/symbol-provider-index.sqlite
+          unzip -p "$RUNNER_TEMP/old-index.zip" summary.json > lab-output/global-symbol-index/prior-summary.json
+          unzip -p "$RUNNER_TEMP/old-index.zip" verified-increment-input-manifest.json > lab-output/global-symbol-index/prior-verified-increment-input-manifest.json
+          unzip -p "$RUNNER_TEMP/old-index.zip" expected-inactive-unscaledcycleclock-proof.json > lab-output/global-symbol-index/expected-inactive-unscaledcycleclock-proof.json
+          unzip -p "$RUNNER_TEMP/old-index.zip" original-stacktrace-fallback-proof.json > lab-output/global-symbol-index/original-stacktrace-fallback-proof.json
+          unzip -q "$RUNNER_TEMP/old-index.zip" 'link-required-map.json' 'link-graph-coverage-summary.json' 'original-link-archives.json' 'real-solink-filelist.json' 'original-graph-summary.json' -d "$RUNNER_TEMP/original-link-graph"
+          python3 - <<'PY'
+          import pathlib,json
+          folder=pathlib.Path("engine-index-public-increment-3020")
+          def substitute(text,old,new,n=1):
+              assert text.count(old)==n,(old,text.count(old))
+              return text.replace(old,new)
+          p=folder/"increment-index.py";s=p.read_text()
+          s=substitute(s,"len(prior)==3018","len(prior)==3034")
+          s=substitute(s,"either==3018+len(expected)","either==3034+len(expected)")
+          s=substitute(s,"fetchone()[0]==123","fetchone()[0]==132")
+          s=substitute(s,"123+len(rows)","132+len(rows)",2)
+          s=substitute(s,'{"id":18294568454,"sha256":"ec07a04fe8f209a7caf493f5020698f0e6cff0d40f173c0f680eb028f675abe1"}','{"id":18326999909,"sha256":"7e43dc3f73bfd90b9af668ec802232647af06d3fa457a36fa25719de98edb799"}')
+          s=substitute(s,'"libdart_builtin.file_macos.o":["_copyfile"],','"libdart_builtin.file_macos.o":["_copyfile"],"libdart_builtin.thread_macos.o":["_pthread_attr_destroy","_pthread_attr_init","_pthread_attr_setdetachstate","_pthread_attr_setstacksize","_pthread_create","_pthread_setname_np"],')
+          s=substitute(s,'        elif label.get("format")=="metal-direct":',r'''        elif label.get("format")=="external-metal-direct":
+                      pins={"ios_external_texture_metal":("3414f7fd159c04af1d05db1ccbc57a7338560fc5","ios_external_texture_metal.mm")}
+                      cls=pathlib.Path(t).stem.split(".")[-1];blob,name=pins[cls]
+                      assert aid==18329213129 and r["source"].endswith(name)
+                      assert manifest["schema"]=="ios-platform-integration-frontier-v1" and manifest["engine"]=="95122026668d749d712dbdb069255e7385e5029f"
+                      assert manifest["group"]=="external" and manifest["canonical_candidates"]==manifest["native_verified"]==1 and manifest["requested"]==1 and manifest["modified_port_candidates"]==0
+                      assert r["status"]=="verified-exact-source-native" and r["source_change"]=="none" and r["canonical_original_candidate"] is True and not r["transitive_header_import_adaptations"]
+                      import urllib.request
+                      path="engine/src/flutter/shell/platform/darwin/ios/"+name
+                      source=urllib.request.urlopen("https://raw.githubusercontent.com/flutter/flutter/95122026668d749d712dbdb069255e7385e5029f/"+path,timeout=30).read()
+                      assert hashlib.sha1(("blob "+str(len(source))+"\0").encode()+source).hexdigest()==r["upstream_source_git_blob"]==blob
+                      assert sha(source)==r["source_sha256"]==r["upstream_source_sha256"]
+                      assert r["compile_exit"]==r["lower_exit"]==0 and r["exact_canonical_driver_replay"] is True
+                      assert r["mach_o"]=={"cpu":"ARM64","filetype":"MH_OBJECT","platform":2,"minimum":"15.0.0"}
+                      proof=json.loads(z.read("per-target/"+t.removesuffix(".o")+"/driver-proof.json"))
+                      assert proof["path_rebase_only"] is True and proof["historical"]==r["historical_command"] and proof["rebased"]==r["command"]
+                      canonical_row=db.execute("SELECT source,command_json FROM targets WHERE target=?",(t,)).fetchone()
+                      assert canonical_row and canonical_row[0]==r["source"] and json.loads(canonical_row[1])==proof["historical"]
+                      old,new=proof["historical"],proof["rebased"]
+                      oldroot=old[0].split("/source/engine/src/")[0];newroot=new[0].split("/source/engine/src/")[0]
+                      assert [x.replace(newroot,oldroot) for x in new]==old
+                      cc=proof["cc1"];assert cc[cc.index("-triple")+1]=="arm64-apple-ios15.0.0" and "-fobjc-arc" in cc
+                      layer=z.read("CAMetalLayer.public.h")
+                      assert hashlib.sha1(("blob "+str(len(layer))+"\0").encode()+layer).hexdigest()=="fa0b35686c9b51dd4f0dc7f3a01c6727b3913d82"
+                      typed=json.loads(z.read("public-corevideo-create-declaration.json"))
+                      assert typed["precise_identifier"]=="c:@F@CVMetalTextureCacheCreate" and typed["no_implementation"] is True
+                      assert "{" not in typed["actual_objc_declaration"] and typed["actual_objc_declaration"].endswith(";")
+                      assert ("+"+typed["actual_objc_declaration"]).encode() in z.read("public-corevideo-create-declaration.patch")
+                      opaque=z.read("public-corevideo-opaque-import.patch").decode()
+                      assert "+typedef struct __CVMetalTextureCache * CVMetalTextureCacheRef;" in opaque and "+typedef CVImageBufferRef CVMetalTextureRef;" in opaque
+                      assert "{" not in opaque and "@implementation" not in opaque
+                      header_proof=json.loads(z.read("shader-declaration-evidence/proof.json"))
+                      assert header_proof["engine_pin"]=="95122026668d749d712dbdb069255e7385e5029f" and header_proof["generator_git_blob"]=="53e1dfc56a73e0b990189325f08a09e4783f4fd9"
+                      assert header_proof["generator_original_header_ast_block_only"] is True and header_proof["historical_current_GN_action_arguments_equal"] is True
+                      assert header_proof["shader_data_generated"] is False and header_proof["shader_payloads_present"] is False
+                      assert header_proof["data_and_length_types"]=="extern C const unsigned char[] / unsigned long"
+                      headers={"entity_shaders":"1a9506636862c02bd27d69ab9a817b7493e023f6e8cf49a98414583cf8f54dae","framebuffer_blend_shaders":"a66eb6bc8d4ec7b8ec9a6f4e1e31a55166a7c293564e5f6a62549d9df02fb5d1","modern_shaders":"f3a5ebc5e244def4fa3d58767efa64a0cdc0bae3b6a944eca63b61e2e52cc444"}
+                      assert set(header_proof["headers"])==set(headers)
+                      for n,hdrsha in headers.items():
+                          hdr=z.read("shader-declaration-evidence/"+n+".h")
+                          assert sha(hdr)==header_proof["headers"][n]["header_sha256"]==hdrsha
+                          assert header_proof["headers"][n]["header_only"] is True and header_proof["headers"][n]["shader_payload_present"] is False
+                          expected_header=('#pragma once\n#ifdef __cplusplus\nextern "C" {\n#endif\n\nextern const unsigned char impeller_'+n+'_data[];\nextern const unsigned long impeller_'+n+'_length;\n\n#ifdef __cplusplus\n}\n#endif\n').encode()
+                          assert hdr==expected_header
+                      assert not any(n.endswith(".metallib") or n.endswith("_shaders.cc") for n in z.namelist())
+                  elif label.get("format")=="metal-direct":''')
+          s=substitute(s,'        if aid==18294648757:',r'''        if aid==18329213129:
+                      obj=z.read(np);actual=macho(obj)[-1]
+                      imports={v[0] for v in actual if v[1]=="undefined"};defs={v[0] for v in actual if v[1]=="defined"}
+                      assert imports==set(r["observed_undefined"])
+                      cls=pathlib.Path(t).stem.split(".")[-1]
+                      defined=z.read("per-target/"+t.removesuffix(".o")+"/all-defined.txt").decode()
+                      required=["__ZN7flutter23IOSExternalTextureMetalC1EP33FlutterDarwinExternalTextureMetal","IOSExternalTextureMetalD1","IOSExternalTextureMetal5Paint","MarkNewFrameAvailable","OnGrContextCreated","OnTextureUnregistered"]
+                      assert cls=="ios_external_texture_metal" and r["required_real_definitions"]==required and all(x in defined for x in required)
+                      assert required[0] in defs and any("IOSExternalTextureMetalD1" in x for x in defs) and "_objc_msgSend" in imports
+                      import re as proof_re
+                      shader_pattern=proof_re.compile(r"\bimpeller_(?:entity|framebuffer_blend|modern)_shaders_(?:data|length)\b")
+                      assert not any(shader_pattern.search(v.lstrip("_")) for v in defs)
+                      assert not any(shader_pattern.search(v.lstrip("_")) for v in defined.splitlines())
+                      print("VERIFIED_EXACT_ORIGINAL_EXTERNAL_METAL",t,"native imports",len(imports),"defined",len(defs),"raw",original,"native",h,flush=True)
+                  if aid==18294648757:''')
+          p.write_text(s)
+          p=folder/"join-ordered-graph.py";s=p.read_text()
+          s=substitute(s,'["any_exact_retained"]==3018','["any_exact_retained"]==3034',2)
+          s=substitute(s,'len(missing)==59-len(expected)','len(missing)==43-len(expected)')
+          s=substitute(s,'len(was_missing)==59','len(was_missing)==43')
+          s=substitute(s,'"link_graph_reused_from_sha_verified_index_artifact":18294568454','"link_graph_reused_from_sha_verified_index_artifact":18326999909')
+          s=substitute(s,'assert r["native_sha256"]==[h] and r["scope"]=="device-object",','assert r["native_sha256"]==[h] and r["active_native_sha256"]==[h] and r["scope"]=="device-object",')
+          p.write_text(s)
+          
+          PY
+          cat > engine-index-public-increment-3020/increment-input-manifest.json <<'JSON'
+          [
+            {
+              "id": 18329213129,
+              "name": "genuine-ios-platform-frontier-external",
+              "sha": "7c32f252fe29ab8bc82b2d52f3a8dcf44721fb11f2211675a6ef4e92b1f2f84b",
+              "expected_run": 52963673335,
+              "expected_head": "71669559e317cf3e13c5375fe97d4f4b50ec2de7",
+              "expected_conclusion": "success",
+              "manifest": "manifest.json",
+              "format": "external-metal-direct",
+              "expected_native": {
+                "obj/flutter/shell/platform/darwin/ios/flutter_framework_source.ios_external_texture_metal.o": "1167032cbb2ebf3213084755079c77035275103f2f24440bef6883b67910b7d9"
+              },
+              "expected_new": 1,
+              "policy": "candidate",
+              "role": "exact original IOSExternalTextureMetal provider; unchanged source, real ctor and methods, no shader payload definitions"
+            }
+          ]
+          JSON
+          git diff -- engine-index-public-increment-3020/ > lab-output/global-symbol-index/index-3035-delta.patch
+          python3 -u engine-index-public-increment-3020/increment-index.py engine-index-public-increment-3020/increment-input-manifest.json "$RUNNER_TEMP/global-index-llvm/bin" lab-output/global-symbol-index "$RUNNER_TEMP/global-index-tmp"
+      - name: Independently reconcile original ordered graph with exact 3035 count
+        run: |
+          python3 -u engine-index-public-increment-3020/join-ordered-graph.py lab-output/global-symbol-index "$RUNNER_TEMP/original-link-graph"
+          cp "$RUNNER_TEMP/original-link-graph/original-graph-summary.json" "$RUNNER_TEMP/original-link-graph/real-solink-filelist.json" "$RUNNER_TEMP/original-link-graph/original-link-archives.json" lab-output/global-symbol-index/
+          cp engine-global-symbol-index/query-symbol-providers.py engine-global-symbol-index/README.md engine-global-symbol-index/example-symbols.txt engine-index-public-increment-3020/increment-input-manifest.json lab-output/global-symbol-index/
+          python3 engine-global-symbol-index/query-symbol-providers.py lab-output/global-symbol-index/symbol-provider-index.sqlite engine-global-symbol-index/example-symbols.txt > lab-output/global-symbol-index/example-provider-query.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: canonical-ordered-3035-external-metal-increment
+          path: lab-output/global-symbol-index
+          retention-days: 90
+          if-no-files-found: error
