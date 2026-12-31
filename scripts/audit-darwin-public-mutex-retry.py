@@ -81,6 +81,14 @@ exact_struct=re.search(r"struct sched_param\s*\{\s*int sched_priority;\s*char __
 scheddecl=re.search(r"int pthread_getschedparam\([^;]+;",pth).group(0)
 assert re.fullmatch(r"int pthread_getschedparam\(pthread_t\s*, int \* _Nullable __restrict,\s*struct sched_param \* _Nullable __restrict\);",scheddecl)
 assert "__API_AVAILABLE(macos(10.4), ios(2.0))" in pth[pth.index(scheddecl)-100:pth.index(scheddecl)]
+assert pth.index("#include <pthread/sched.h>")<pth.index(scheddecl)
+# Pinned public header includes the scheduling parameter type at file
+# scope before declaring the function. Compatibility header omitted that
+# include; make the same ordering explicit using the existing real header.
+sched_include="pthread/sched.h" if (sdk/"usr/include/pthread/sched.h").is_file() else "sched.h"
+assert (sdk/"usr/include"/sched_include).is_file()
+(out/"public-sched-include-order.txt").write_text("public upstream pthread.h includes pthread/sched.h before pthread_getschedparam\ncompatibility alias="+sched_include+"\nsha256="+hashlib.sha256((sdk/"usr/include"/sched_include).read_bytes()).hexdigest()+"\n")
+
 edits=[]
 # Gate original struct layout separately. If compatibility implementation
 # only declares 'int sched_priority', replace that exact body with OSS
@@ -108,12 +116,12 @@ if orig.returncode:
     edits.append("".join(difflib.unified_diff(old.splitlines(True),new.splitlines(True),"a/"+str(q.relative_to(sdk)),"b/"+str(q.relative_to(sdk)))))
 before=header.read_text()
 if not re.search(r"\bpthread_getschedparam\s*\([^;]+\)\s*;",before):
-    add="\n/* Public libpthread-539 declaration, no implementation. */\n#ifndef LAB_PUBLIC_PTHREAD_GETSCHEDPARAM\n#define LAB_PUBLIC_PTHREAD_GETSCHEDPARAM\n#ifdef __cplusplus\nextern \"C\" {\n#endif\n"+scheddecl+"\n#ifdef __cplusplus\n}\n#endif\n#endif\n"
+    add="\n/* Public libpthread-539 declaration, no implementation. */\n#ifndef LAB_PUBLIC_PTHREAD_GETSCHEDPARAM\n#define LAB_PUBLIC_PTHREAD_GETSCHEDPARAM\n#include <"+sched_include+">\n#ifdef __cplusplus\nextern \"C\" {\n#endif\n"+scheddecl+"\n#ifdef __cplusplus\n}\n#endif\n#endif\n"
     after=before+add;header.write_text(after)
     edits.append("".join(difflib.unified_diff(before.splitlines(True),after.splitlines(True),"a/pthread.h","b/pthread.h")))
 (out/"public-sched-declaration-only.patch").write_text("".join(edits))
 checks["mutex"]=checks["thread"]+r'''
-#include <sched.h>
+/* pthread.h must now provide complete sched_param before its prototype. */
 _Static_assert(sizeof(struct sched_param)==8, "Darwin sched param");
 _Static_assert(_Alignof(struct sched_param)==4, "Darwin sched align");
 _Static_assert(__builtin_offsetof(struct sched_param,sched_priority)==0, "Darwin sched priority");
