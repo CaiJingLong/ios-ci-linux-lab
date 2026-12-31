@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root="$GITHUB_WORKSPACE"
-work="$RUNNER_TEMP/engine-darwin-common-objc-originals"
-out="$root/lab-output/engine-darwin-common-objc-originals"
+work="$RUNNER_TEMP/engine-darwin-common-objc-public-retry"
+out="$root/lab-output/engine-darwin-common-objc-public-retry"
 mkdir -p "$work" "$out"
 exec > >(tee "$out/probe.log") 2>&1
 rev=95122026668d749d712dbdb069255e7385e5029f
@@ -123,6 +123,24 @@ CFString.h 9aaa942f2609bdb061fb3096f9d6531716a057be
 CFDictionary.h b5c6194bd7ce6eea8774e6574413b46f998c9094
 CFArray.h 96d98febdb012fd46a4975784125b7699fcf7eb5
 HEADERS
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18292187753/zip" > "$work/objc-baseline.zip"
+echo "1dff99476700f5c0f69d544228db346f5260ba9c166f7cec8e1a1aed224558a3  $work/objc-baseline.zip" | sha256sum -c
+unzip -p "$work/objc-baseline.zip" manifest.json > "$out/objc-baseline-manifest.json"
+python3 - "$out/objc-baseline-manifest.json" <<'PY'
+import json,sys
+m=json.load(open(sys.argv[1]));assert m['requested']==5 and m['native_verified']==3
+assert {x['target'].split('/')[-1] for x in m['objects'] if x['status']!='verified-native'}=={'framework_common.FlutterNSBundleUtils.o','framework_common.FlutterStandardCodec.o'}
+PY
+mkdir -p "$out/public-foundation-declarations"
+while read -r header blob; do
+  curl -fLsS --retry 2 --max-time 60 "https://raw.githubusercontent.com/gnustep/libs-base/09bf5dc2c0b648f27c52a601f30033e06feb2b99/Headers/Foundation/$header" -o "$out/public-foundation-declarations/$header"
+  test "$(git hash-object "$out/public-foundation-declarations/$header")" = "$blob"
+  printf '%s %s %s\n' '09bf5dc2c0b648f27c52a601f30033e06feb2b99' "$header" "$blob" >> "$out/public-foundation-declarations/pins.txt"
+done <<'HEADERS'
+NSBundle.h 61b8f47fa66e700f43a2527c76bda5e2e66aa719
+NSURL.h ef166a7d21d679ed0a9f37c464c66ed81a9e476e
+HEADERS
+python3 "$root/engine-darwin-common-public/patch-objc-public.py" "$sdk" "$out" "$work/objc-baseline.zip"
 # Retain the real public-compatible headers used for ABI review, not an Apple SDK.
 find "$sdk" -name 'CoreFoundation.h' -o -name 'CFBase.h' -o -name 'CFData.h' -o -name 'CFString.h' -o -name 'CFNumber.h' -o -name 'CFDictionary.h' -o -name 'CFArray.h' -o -name 'CFPropertyList.h' -o -name 'NSDateFormatter.h' -o -name 'NSLocale.h' -o -name 'NSData.h' -o -name 'NSProcessInfo.h' | sort > "$out/compat-header-paths.txt"
 mkdir -p "$out/compat-header-evidence"
