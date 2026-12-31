@@ -63,7 +63,7 @@ with zipfile.ZipFile(io.BytesIO(bundle)) as z:
         # Retrieve specific newly relevant command/input/validation manifests.
         # No old input byte copy, no SDK or API execution.
         if aid==GRAPHICS:
-            names={"external-video-real-imports.txt","graphics-batch-commands.txt","graphics-targets.txt","input-artifacts.txt","latest-canonical-graphics-missing.json","metal-cpp-shell-native-manifest.json","ninja-target.txt","provider-device-targets.txt","public-corevideo-evidence.txt","skia-slimpeller-symbols.txt"}
+            names={"external-video-real-imports.txt","graphics-batch-commands.txt","graphics-targets.txt","input-artifacts.txt","latest-canonical-graphics-missing.json","metal-cpp-shell-native-manifest.json","public-corevideo-evidence.txt","skia-slimpeller-symbols.txt"}
         else:
             names={"inputs.txt"}|{x["path"] for x in src["omitted"] if x["path"].endswith((".original.dis.log",".original.val.log",".variant.dis.log",".variant.val.log"))}
         with fetch(aid,src["source"]["digest"][7:]) as orig:
@@ -80,7 +80,7 @@ with zipfile.ZipFile(io.BytesIO(bundle)) as z:
     assert len(new)==m["new_unique_blobs"]==25 and set(z.namelist())=={"manifest.json"}|{"blobs/"+h for h in new}
     assert len(native)==1 and len(ir)==2 and len(aliases)==1
     assert MTLB<={x["sha256"] for x in metal}
-print("SUPPLEMENT_RAW",sum(map(len,extra.values())),flush=True)
+print("SUPPLEMENT_RAW",sum(map(len,extra.values())),[(x["path"],x["bytes"]) for x in extras],flush=True)
 assert sum(map(len,extra.values()))<=3000000
 assert not set(extra)&(new|set(prev))
 for h,b in extra.items():
