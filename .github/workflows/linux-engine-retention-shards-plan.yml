@@ -1,0 +1,27 @@
+name: Plan exact retention shards without copying object bytes
+on:
+  push:
+    branches: [engine-retention-public-exact-20261231]
+    paths: ['.github/workflows/linux-engine-retention-shards-plan.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  shard-plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Build a deterministic plan from the exact index and retention report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u engine-global-symbol-index/plan-public-retention-shards.py lab-output/public-retention-shards "$RUNNER_TEMP/public-retention-shards"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: engine-public-retention-shards-plan
+          path: lab-output/public-retention-shards
+          retention-days: 90
+          if-no-files-found: error
