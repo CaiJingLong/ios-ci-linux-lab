@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root="$GITHUB_WORKSPACE"
-work="$RUNNER_TEMP/engine-darwin-common-public-cf-retry"
-out="$root/lab-output/engine-darwin-common-public-cf-retry"
+work="$RUNNER_TEMP/engine-darwin-common-public-cf-plist"
+out="$root/lab-output/engine-darwin-common-public-cf-plist"
 mkdir -p "$work" "$out"
 exec > >(tee "$out/probe.log") 2>&1
 rev=95122026668d749d712dbdb069255e7385e5029f
@@ -97,6 +97,8 @@ CFNumber.h e97511375d0a0dbfb869ec4b0c12d80f9cca0756
 CFString.h 9aaa942f2609bdb061fb3096f9d6531716a057be
 CFDictionary.h b5c6194bd7ce6eea8774e6574413b46f998c9094
 CFArray.h 96d98febdb012fd46a4975784125b7699fcf7eb5
+CFPropertyList.h d07fa4a81148568c38b04f5cd8dd2f52bde71706
+CFError.h 0b5ff491c0cd3ae9900ee9575bec7052222001e4
 HEADERS
 curl -fsSL --retry 2 --max-time 60 https://raw.githubusercontent.com/apple-oss-distributions/objc4/fb265098298302243cd7eeaa1f63f0ba7786dd9a/runtime/objc.h -o "$out/public-cf-source/objc.h"
 test "$(git hash-object "$out/public-cf-source/objc.h")" = bed8b9d8bc4c23326e613ec64f3d572e03695052
