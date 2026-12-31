@@ -123,7 +123,7 @@ for i,m in enumerate(methods):
  ranges.append((a,z,f));m.update(end=z,file=f)
 for i,c in enumerate(x for x in calls if "Advances" in x["symbol"]):
  a=c["addr"];f=f"glyph-advance-{i}.txt";ranges.append((max(base,a-100),min(a+320,end),f));c["file"]=f
-for i,(name,typ,sect,desc,val) in enumerate(x for x in symbols if x[4] and base<=x[4]<end and ("SkScalerContext_Mac" in x[0] or "MatrixToCGAffineTransform" in x[0]))):
+for i,(name,typ,sect,desc,val) in enumerate(x for x in symbols if x[4] and base<=x[4]<end and ("SkScalerContext_Mac" in x[0] or "MatrixToCGAffineTransform" in x[0])):
  if "generateMetrics" not in name and "MatrixToCGAffineTransform" not in name:continue
  f=f"skia-{i}.txt";ranges.append((val,upper(val),f));methods.append(dict(name=name,address=val,end=upper(val),source="local-nlist",file=f))
 files={f:(out/f).open("w") for _,_,f in ranges}
