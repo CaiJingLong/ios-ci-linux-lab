@@ -28,6 +28,32 @@ for h,fs in checks.items():
 for n,v in [("kSecTrustResultProceed",1),("kSecTrustResultUnspecified",4)]:
     for prefix in ("","current-"):
         assert re.search(r"(?m)^\s*"+n+r"\s+CF_ENUM_AVAILABLE\(10_3, 2_0\) = "+str(v)+",",src(prefix+"SecTrust.h"))
+# Resolve one measured macro-arity mismatch from intact Swift OSS CF source.
+# Keep exact branch conditions and macro bodies, omit unrelated CF_OPTIONS/closed enum macros.
+cf_source=src("CFAvailability-public.h")
+attrs=re.search(r"(?m)^#if __has_attribute\(enum_extensibility\)\n(.*?)^#endif$",cf_source,re.S|re.M)
+assert attrs
+attr_lines=[line for line in attrs.group(0).splitlines() if not line.startswith(("#define __CF_CLOSED_ENUM_ATTRIBUTES","#define __CF_OPTIONS_ATTRIBUTES"))]
+assert len(attr_lines)==5
+def one(name):
+    rr=re.findall(r"(?m)^#define "+re.escape(name)+r"(?=[( \t])[^\n]+",cf_source)
+    assert len(rr)==1,(name,rr)
+    return rr[0]
+def arms(name):
+    rr=re.findall(r"(?m)^#define "+re.escape(name)+r"(?=[( \t])[^\n]+",cf_source)
+    assert len(rr)==2,(name,rr)
+    return rr
+named=arms("__CF_NAMED_ENUM");anon=arms("__CF_ANON_ENUM")
+assert named[0].endswith("enum _name : _type") and anon[0].endswith("enum __CF_ENUM_ATTRIBUTES : _type")
+block="\n".join(attr_lines+[one("__CF_ENUM_GET_MACRO"),one("__CF_ENUM_FIXED_IS_AVAILABLE"),"#if __CF_ENUM_FIXED_IS_AVAILABLE",named[0],anon[0],"#else",named[1],anon[1],"#endif",one("CF_ENUM")])+"\n"
+base=sdk/"System/Library/Frameworks/CoreFoundation.framework/Headers/CFBase.h"
+oldbase=base.read_text()
+newbase,n=re.subn(r"(?m)^#define CF_ENUM\(_type, _name\)[^\n]+$",lambda _:block.rstrip(),oldbase)
+assert n==1,n
+base.write_text(newbase)
+(out/"public-cf-enum-source-closure.txt").write_text(block)
+import difflib
+(out/"public-cf-enum.patch").write_text("".join(difflib.unified_diff(oldbase.splitlines(True),newbase.splitlines(True),fromfile="a/CFBase.h",tofile="b/CFBase.h")))
 installed=[]
 for n in oldnames:
     p=headers/n;raw=evidence/n
@@ -43,6 +69,9 @@ proof=out/"public-abi-proofs";proof.mkdir(exist_ok=True)
 #include <stdint.h>
 static_assert(sizeof(void*)==8 && sizeof(OSStatus)==4 && sizeof(SecTrustResultType)==4 && sizeof(Boolean)==1);
 static_assert(kSecTrustResultProceed==1 && kSecTrustResultUnspecified==4);
+static_assert(sizeof(SSLCipherSuite)==2 && TLS_AES_128_GCM_SHA256==0x1301);
+static_assert(sizeof(SecTrustResultType)==4);
+static_assert(__is_same(__underlying_type(SecTrustResultType),uint32_t));
 using CreateCert = SecCertificateRef (*)(CFAllocatorRef,CFDataRef);
 using CreatePolicy = SecPolicyRef (*)(Boolean,CFStringRef);
 using CreateTrust = OSStatus (*)(CFTypeRef,CFTypeRef,SecTrustRef*);
