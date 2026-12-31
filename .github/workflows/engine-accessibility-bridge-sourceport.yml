@@ -1,0 +1,155 @@
+name: Actual accessibility bridge and TextInput semantics consumers
+on:
+  push:
+    branches: [engine-accessibility-bridge-sourceport-20261231]
+    paths: ['.github/workflows/engine-accessibility-bridge-sourceport.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  accessibility-bridge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Inspect actual verified semantic providers against canonical3032 and prior real bridge evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18327771117/zip" > "$RUNNER_TEMP/semantics-canonical.zip"
+          echo '1bef141b6a9e772e6303f883da2dae5b319dd99e62cf7bbb8e7b471a46620781  '"$RUNNER_TEMP/semantics-canonical.zip" | sha256sum -c
+          unzip -p "$RUNNER_TEMP/semantics-canonical.zip" symbol-provider-index.sqlite > "$RUNNER_TEMP/semantics-canonical.sqlite"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18327970890/zip" > "$RUNNER_TEMP/semantics-real.zip"
+          echo '0758b59d15f8b7afe5e7102cf730fd30aa4f624d53433af66670e091b2b31e6b  '"$RUNNER_TEMP/semantics-real.zip" | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18327121524/zip" > "$RUNNER_TEMP/textinput-real.zip"
+          echo 'c8668e3e106abc22b0207163d6ac42c9c9bfcea7bb0262f906aa5d438f027b19  '"$RUNNER_TEMP/textinput-real.zip" | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18321808100/zip" > "$RUNNER_TEMP/uipress-real.zip"
+          echo 'ef4ff26f79874931cfdef1c86a74940aee3d9ed01288de9b86462c4a9832b239  '"$RUNNER_TEMP/uipress-real.zip" | sha256sum -c
+          mkdir -p lab-output/engine-flutter-view-exact
+          python3 - "$RUNNER_TEMP" lab-output/engine-flutter-view-exact <<'PY'
+          import zipfile,hashlib,pathlib,sqlite3,json,sys,struct
+          work,out=map(pathlib.Path,sys.argv[1:])
+          z=zipfile.ZipFile(work/"semantics-real.zip");manifest=json.loads(z.read("manifest.json"));assert manifest["native_verified"]==3
+          db=sqlite3.connect(work/"semantics-canonical.sqlite")
+          allowed={"authoritative-ABI-corrected","canonical-runtime-native","native-mixed-profile-candidate"}
+          results=[]
+          for r in manifest["objects"]:
+           obj=z.read(r["native_path"]);assert hashlib.sha256(obj).hexdigest()==r["native_sha256"]
+           n,sz=struct.unpack_from("<II",obj,16);off=32;st=None
+           for _ in range(n):
+            c,s=struct.unpack_from("<II",obj,off)
+            assert s>=8 and off+s<=32+sz
+            if c==2:st=struct.unpack_from("<IIII",obj,off+8)
+            off+=s
+           assert st and off==32+sz
+           so,ns,ss,sl=st;imports=set()
+           for i in range(ns):
+            si,typ,sect,desc,value=struct.unpack_from("<IBBHQ",obj,so+16*i)
+            if typ&0xe0 or not typ&1 or typ&0xe or value:continue
+            end=obj.index(0,ss+si,ss+sl);imports.add(obj[ss+si:end].decode())
+           assert imports==set(r["observed_undefined"])
+           unavailable=[]
+           for name in sorted(imports):
+            if not any(d in allowed for d, in db.execute("SELECT DISTINCT disposition FROM provider_inventory WHERE symbol=? AND direction='defined'",(name,))):unavailable.append(name)
+           internal=[x for x in unavailable if any(k in x for k in ("Flutter","SemanticsObject","flutter","fml","AccessibilityBridge"))]
+           results.append({"target":r["target"],"actual_imports":sorted(imports),"no_active_exact_candidate":unavailable,"internal_named_missing":internal})
+           print("SEMANTICS_IMPORT_READBACK",r["target"],"actual",len(imports),"no_active",len(unavailable),"internal",json.dumps(internal),flush=True)
+          (out/"verified-semantic-consumer-imports.json").write_text(json.dumps(results,indent=2)+"\n")
+          proof=json.loads(zipfile.ZipFile(work/"textinput-real.zip").read("public-api-proof.json"))
+          assert proof["direction"]["precise_identifier"] and any("UITextWritingDirection" in v and "NSWritingDirection" in v for v in proof["direction"]["declarations"])
+          (out/"previous-public-writing-direction-proof.json").write_text(json.dumps(proof["direction"],indent=2)+"\n")
+          PY
+      - name: Compile actual complete current AccessibilityBridge and TextInputSemanticsObject via tested explicit headers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PATCH_PY'
+          from pathlib import Path
+          p=Path("engine-flutter-view-exact/compile.py");s=p.read_text()
+          s=s.replace('selection={"flutter_framework_source.FlutterView.o":"af49675c6b2341715c3dd81930c9a61d814bd5d9"}','selection={"flutter_framework_source.accessibility_bridge.o":"a8c666c8defef65b93c7b4ee0e7d57a0d3baa849","flutter_framework_source.TextInputSemanticsObject.o":"bf1e8bbb7c6885dcf692ea8b3beec3a947a569e2"}')
+          anchor='assert len(rows)==len(selection)'
+          assert s.count(anchor)==1
+          s=s.replace(anchor,anchor+r'''
+          import sqlite3,difflib
+          db=sqlite3.connect(str(pathlib.Path(os.environ["RUNNER_TEMP"])/"semantics-canonical.sqlite"))
+          assert db.execute("PRAGMA integrity_check").fetchone()[0]=="ok"
+          for row in rows:
+           r=db.execute("SELECT source,command_json FROM targets WHERE target=?",(row["target"],)).fetchone()
+           assert r and r[0]==row["source"] and json.loads(r[1])==json.loads(row["target_record"][3])
+           assert db.execute("SELECT COUNT(*) FROM mappings JOIN objects USING(sha256) WHERE target=? AND status IN ('verified-native','verified-ir-not-native')",(row["target"],)).fetchone()[0]==0
+          db.close()
+          tudir=(build/rows[0]["source"]).resolve().parent
+          umbrella='#import "flutter/shell/platform/darwin/ios/InternalFlutterSwift/InternalFlutterSwift.h"'
+          contracts={
+           "FlutterKeyPrimaryResponder.h":("4714fcfbf5b4af6885549de11fe1a6ecd99fddb7",'#import "FlutterUIPressProxy.h"'),
+           "FlutterKeySecondaryResponder.h":("bf06b44512c813fd4a4b7bbe66a3cf02cdabe1a5",'#import "FlutterUIPressProxy.h"'),
+           "FlutterKeyboardManager.h":("45915452bce7a509ae2006bcf36031b1a573e053",'#import "FlutterUIPressProxy.h"'),
+           "FlutterViewController_Internal.h":("39cfd9bca6456d8a5d2b8052e3843db2081ad126",'#import "FlutterUIPressProxy.h"\n#import "FlutterAccessibilityFeatures.h"\n#import "FlutterDisplayLinkManager.h"\n#import "KeyboardInsetConsumerDeclarations.h"'),
+          }
+          contract_changes={}
+          for name,(blob,replacement) in contracts.items():
+           path=tudir/name
+           assert subprocess.check_output(["git","hash-object",str(path)],text=True).strip()==blob
+           before=path.read_text();assert before.count(umbrella)==1
+           after=before.replace(umbrella,replacement);assert after.replace(replacement,umbrella)==before
+           path.write_text(after)
+           (out/(name+".import-only.patch")).write_text("".join(difflib.unified_diff(before.splitlines(True),after.splitlines(True),fromfile="upstream",tofile="explicit-profile")))
+           contract_changes[name]={"original_blob":blob,"adapted_sha256":hashlib.sha256(path.read_bytes()).hexdigest()}
+          (out/"explicit-contract-header-adaptations.json").write_text(json.dumps(contract_changes,indent=2)+"\n")
+          ''')
+          needle='  m.update(source_change="none",source_sha256=sha(p))'
+          s=s.replace(needle,needle+r'''
+            is_text=pathlib.Path(t).name=="flutter_framework_source.TextInputSemanticsObject.o"
+            before=p.read_text()
+            # The actual bridge never uses the declarations of the unrelated Swift classes.
+            for name in ("FlutterAccessibilityFeatures","FlutterDisplayLinkManager","FlutterKeyboardInsetManager","FlutterUIPressProxy"):assert name not in before
+            if is_text:
+             assert before.count("(UITextWritingDirection)")==4 and before.count("UITextWritingDirectionNatural")==1
+             after=before.replace("(UITextWritingDirection)","(NSWritingDirection)").replace("UITextWritingDirectionNatural","NSWritingDirectionNatural")
+             p.write_text(after)
+             (d/"public-writing-direction-alias.patch").write_text("".join(difflib.unified_diff(before.splitlines(True),after.splitlines(True),fromfile="upstream",tofile="explicit-public-alias-port")))
+            m.update(source_change="actual source unchanged except documented deprecated public writing direction alias in TextInput semantics; transitive imports substitute tested explicit bridge contracts",source_sha256=sha(p),port_source_sha256=sha(p),profile="actual source-port profile; zero original canonical credit",exact_canonical_driver_replay=False,contract_header_adaptations=contract_changes)
+          ''')
+          s=s.replace('"canonical_missing_index_artifact":18292078965','"canonical_missing_index_artifact":18327771117')
+          i=s.index('  assert "_OBJC_CLASS_$_FlutterView"')
+          j=s.index('  m["status"]="verified-exact-source-native"',i)
+          s=s[:i]+r'''  defs={l.split()[0] for l in (d/"defined.txt").read_text().splitlines() if l.split()}
+            imports=set(m["observed_undefined"]);contents=native.read_bytes()
+            if is_text:
+             assert {"_OBJC_CLASS_$_TextInputSemanticsObject","_OBJC_METACLASS_$_TextInputSemanticsObject","_OBJC_CLASS_$_FlutterInactiveTextInput"}<=defs
+             assert "_OBJC_CLASS_$_SemanticsObject" in imports
+             for selector in [b"accessibilityValue\0",b"insertText:\0",b"setSelectedTextRange:\0",b"baseWritingDirectionForPosition:inDirection:\0"]:assert selector in contents,selector
+            else:
+             for symbol in ["AccessibilityBridgeC","AccessibilityBridgeD","UpdateSemantics","SetViewController","HasSemantics","clearState"]:assert any("AccessibilityBridge" in v and (symbol in v) for v in defs),symbol
+             assert {"_OBJC_CLASS_$_TextInputSemanticsObject","_OBJC_CLASS_$_FlutterSemanticsObject","_OBJC_CLASS_$_SemanticsObjectContainer","_OBJC_CLASS_$_FlutterScrollableSemanticsObject"}<=imports
+          '''+s[j:]
+          s=s.replace('verified-exact-source-native','verified-port-profile-native').replace('original-flutter-view-exact-source-v1','actual-accessibility-bridge-textinput-semantics-sourceport-v1').replace('"canonical_candidates":len(ok)','"canonical_candidates":0,"modified_port_candidates":len(ok)').replace('libFlutterViewExactNative','libFlutterAccessibilityBridgePortNative').replace('EXACT_ORIGINAL_FLUTTER_VIEW_TARGET','ACTUAL_ACCESSIBILITY_BRIDGE_PROVIDER_TARGET').replace('EXACT_FLUTTER_VIEW_NATIVE','ACTUAL_ACCESSIBILITY_BRIDGE_PROVIDER_NATIVE').replace('exact-source-native','port-profile-native').replace('exact-source-raw','port-profile-raw')
+          p.write_text(s)
+          p=Path("engine-flutter-view-exact/build.sh");s=p.read_text()
+          mark='echo "PHASE actual complete exact original FlutterView target, no Swift bridge modifications"'
+          assert s.count(mark)==1
+          s=s.replace(mark,r'''# Exact existing source-port contract headers from already verified consumers.
+          tudir="$src/flutter/shell/platform/darwin/ios/framework/Source"
+          while read -r head folder name blob; do
+            curl -fLsS --retry 2 --max-time 60 "https://raw.githubusercontent.com/CaiJingLong/ios-ci-linux-lab/$head/$folder/$name" -o "$tudir/$name"
+            test "$(git hash-object "$tudir/$name")" = "$blob"
+            cp "$tudir/$name" "$out/"
+          done <<'LIST'
+          64fe9a4d9932702df4ca83ce5ec1618738b21408 swift-uipress-sourceport FlutterUIPressProxy.h 7c3300fa442d2888cf188ce05b69f81b45c58084
+          b5ba9823b9119b3abd25f4f439d1ccbf6587d545 swift-accessibility-sourceport FlutterAccessibilityFeatures.h 0910f1d96731f76b0f8c2b133d3eb81045975866
+          419b100072a9194ac1e396c62bd7cbb69e849c2a swift-display-link-port FlutterDisplayLinkManager.h e46f094b3b7c5523b28d73e12652a32d336877ac
+          b5ba9823b9119b3abd25f4f439d1ccbf6587d545 swift-accessibility-sourceport KeyboardInsetConsumerDeclarations.h 17fbaf9da663c9857c65425188ecdd64ee2c57d1
+          LIST
+          '''+mark);p.write_text(s)
+          PATCH_PY
+          git diff -- engine-flutter-view-exact/ > lab-output/engine-flutter-view-exact/accessibility-bridge-probe.patch
+          python3 -m py_compile engine-flutter-view-exact/compile.py
+          bash engine-flutter-view-exact/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: actual-accessibility-bridge-textinput-semantics-sourceport
+          path: lab-output/engine-flutter-view-exact
+          retention-days: 90
