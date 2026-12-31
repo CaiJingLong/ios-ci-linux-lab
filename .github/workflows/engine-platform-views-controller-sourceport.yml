@@ -125,20 +125,16 @@ jobs:
           assert len(found)==1,found
           decl=next(iter(found));assert re.search(r'-\s*\(instancetype\)\s*initWithCapacity:\s*\(NSUInteger\)',decl),decl
           root=sdk/"System/Library/Frameworks/Foundation.framework/Headers"
-          candidates=[]
-          for path in root.glob("*.h"):
-           before=path.read_text(errors="strict")
-           m=re.search(r"(?ms)^@interface\s+NSMutableSet\b.*?^@end\b",before)
-           if m:candidates.append((path,before,m))
-          assert len(candidates)==1,[str(x[0]) for x in candidates]
-          path,before,m=candidates[0]
-          assert not re.search(r'-\s*\([^)]*\)\s*initWithCapacity:',m.group(0))
-          idx=before.rfind("@end",m.start(),m.end())
-          assert idx>=m.start()
-          after=before[:idx]+decl+"\n"+before[idx:]
+          # Existing open-source compatibility has guarded NSMutableSet definitions
+          # across multiple files; attach only the actual documented instance method
+          # declaration after the real Foundation umbrella, not duplicate class or implementation.
+          path=root/"Foundation.h"
+          before=path.read_text()
+          assert not re.search(r'(?m)^@interface\s+NSMutableSet\s+\(FlutterLabPublicInitCapacityDeclaration\)',before)
+          after=before+"\n#ifndef FLUTTER_LAB_PUBLIC_MUTABLE_SET_CAPACITY_DECL\n#define FLUTTER_LAB_PUBLIC_MUTABLE_SET_CAPACITY_DECL\n#ifdef __OBJC__\n@interface NSMutableSet (FlutterLabPublicInitCapacityDeclaration)\n"+decl+"\n@end\n#endif\n#endif\n"
           path.write_text(after)
           (out/"public-nsmutableset-init-capacity.patch").write_text("".join(difflib.unified_diff(before.splitlines(True),after.splitlines(True),fromfile=str(path.name)+".before",tofile=str(path.name)+".after")))
-          (out/"public-nsmutableset-init-capacity-proof.json").write_text(json.dumps({"url":url,"doc_sha256":hashlib.sha256(data).hexdigest(),"precise_identifier":doc["metadata"]["externalID"],"objective_c_declaration":decl,"compatibility_header":path.name,"no_implementation":True},indent=2)+"\n")
+          (out/"public-nsmutableset-init-capacity-proof.json").write_text(json.dumps({"url":url,"doc_sha256":hashlib.sha256(data).hexdigest(),"precise_identifier":doc["metadata"]["externalID"],"objective_c_declaration":decl,"compatibility_header":path.name,"no_implementation":True,"declaration_only_category":True},indent=2)+"\n")
           print("VERIFIED_PUBLIC_MUTABLE_SET_INITIALIZER",decl,flush=True)
           DOCSET
           '''+mark);p.write_text(s)
