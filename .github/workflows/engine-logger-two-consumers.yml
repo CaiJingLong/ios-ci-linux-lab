@@ -1,0 +1,30 @@
+name: Exact two Logger consumers source-port native verification
+on:
+  push:
+    branches: [engine-logger-two-consumers]
+    paths: ['engine-logger-two-consumers/**', '.github/workflows/engine-logger-two-consumers.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  logger-two:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Compile exactly two actual consumers with proven Logger import adaptation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash -n engine-logger-two-consumers/build.sh
+          python3 -m py_compile engine-logger-two-consumers/compile.py
+          bash engine-logger-two-consumers/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exact-two-logger-consumer-port-profile-native
+          path: lab-output/engine-logger-two-consumers
+          retention-days: 90
+          if-no-files-found: error
