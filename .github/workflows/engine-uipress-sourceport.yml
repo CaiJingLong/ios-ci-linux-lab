@@ -11,6 +11,7 @@ permissions:
   actions: read
 jobs:
   native-source-port:
+    if: ${{ !contains(github.event.head_commit.message, 'consumer-only') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
