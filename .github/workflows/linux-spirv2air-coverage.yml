@@ -30,7 +30,8 @@ jobs:
           PINS
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18240864862" > lab-output/spirv2air-coverage/extra1-metadata.json
           jq '{id,name,digest,workflow_run}' lab-output/spirv2air-coverage/extra1-metadata.json
-          extra_sha="$(jq -er '.digest | select(startswith("sha256:")) | ltrimstr("sha256:")' lab-output/spirv2air-coverage/extra1-metadata.json)"
+          extra_sha=e175701e116045f9faefe56ab8f600e454e750d682a8854de10664499bf13d69
+          test "$(jq -er .digest lab-output/spirv2air-coverage/extra1-metadata.json)" = "sha256:$extra_sha"
           timeout 90s gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18240864862/zip" > "$RUNNER_TEMP/extra1.zip"
           echo "$extra_sha  $RUNNER_TEMP/extra1.zip" | sha256sum -c
           echo "extra1 18240864862 $extra_sha" >> lab-output/spirv2air-coverage/input-artifacts.txt
@@ -138,20 +139,22 @@ jobs:
                   txt=asm.read_text();ref=json.loads(reflection[0].read_text());metal=msl[0].read_text();entry=ref['entrypoint']
                   assert re.search(r'\b'+re.escape(entry)+r'\s*\(',metal)
                   r['entry']=entry
-                  bindings=[];expected={'buffer':[],'texture':[],'sampler':[]}
+                  bindings=[];expected={'buffer':[],'texture':[],'sampler':[]};r['unmapped_reflection_resources']=[]
                   for x in ref['buffers']:
-                      slot=x['ext_res_0']; assert 0<=slot<64
+                      slot=x['ext_res_0']
+                      if not 0<=slot<64:r['unmapped_reflection_resources'].append(x);continue
                       expected['buffer'].append(slot);bindings+=['--buffer',f"{x['set']}:{x['binding']}:{slot}"]
                   for x in ref['sampled_images']:
                       dtype=x['descriptor_type']
                       if dtype!='DescriptorType::kSampledSampler':
-                          slot=x['ext_res_0'];assert 0<=slot<128
+                          slot=x['ext_res_0']
+                          if not 0<=slot<128:r['unmapped_reflection_resources'].append(x);continue
                           expected['texture'].append(slot);bindings+=['--texture',f"{x['set']}:{x['binding']}:{slot}"]
                       if dtype=='DescriptorType::kSampledImage':expected['sampler'].append(x['ext_res_1'])
                       elif dtype=='DescriptorType::kSampledSampler':expected['sampler'].append(x['ext_res_0'])
                   msl_slots={k:sorted(set(map(int,re.findall(r'\[\['+k+r'\((\d+)\)\]\]',metal)))) for k in expected}
                   r['reflection_slots']=expected;r['msl_slots']=msl_slots;r['bindings']=bindings
-                  r['reflection_msl_slots_match']=all(sorted(set(expected[k]))==msl_slots[k] for k in expected)
+                  r['reflection_msl_slots_match']=not r['unmapped_reflection_resources'] and all(sorted(set(expected[k]))==msl_slots[k] for k in expected)
                   dest=out/(name+'.metallib')
                   args=[cli,spv[0],dest,'--platform','ios','--min-os','18','--entry-point',entry]+bindings
                   if stage==1:args+=['--direct-bindings']
@@ -164,6 +167,24 @@ jobs:
                       assert sha(exact)=='d2845b1e09c86c148ad1d4b27cac141b2f6680ed471c402eb434a9a811b6716d'
                       args[1]=exact;r['adaptation']='Previously verified exact coordinate-independent solid_fill OriginLowerLeft -> OriginUpperLeft only';r['normalized_sha256']=sha(exact)
                       q=run(args,out/(name+'.adapted-translate.log'))
+                  elif q.returncode!=0 and stage==1 and 'execution mode 8' in q.stdout:
+                      # OriginLowerLeft controls fragment coordinate convention. Only retry where
+                      # disassembly proves exactly one fragment entry and no fragment/point
+                      # coordinates, derivatives, any image operations, subgroup or calls.
+                      # Never change bindings, declarations, operations, or precision.
+                      forbidden=re.findall(r'FragCoord|PointCoord|OpDPdx\w*|OpDPdy\w*|OpFwidth\w*|OpImage\w*|OpGroupNonUniform\w*|OpFunctionCall|OpInterpolate\w*',txt)
+                      r['origin_adaptation_excluded_by']=sorted(set(forbidden))
+                      if not forbidden and not expected['texture'] and not expected['sampler'] and not r['unmapped_reflection_resources'] and len(re.findall(r'\bOpEntryPoint Fragment\b',txt))==1 and txt.count('OriginLowerLeft')==1:
+                          data=spv[0].read_bytes();words=list(struct.unpack('<'+'I'*(len(data)//4),data));original=words.copy();at=5;changed=[]
+                          while at<len(words):
+                              n,op=words[at]>>16,words[at]&65535;assert n>0 and at+n<=len(words)
+                              if op==16 and n==3 and words[at+2]==8:words[at+2]=7;changed.append(at+2)
+                              at+=n
+                          assert at==len(words) and len(changed)==1 and sum(x!=y for x,y in zip(words,original))==1
+                          exact=out/(name+'.normalized.spv');exact.write_bytes(struct.pack('<'+'I'*len(words),*words))
+                          val=run(['spirv-val',exact],out/(name+'.normalized-validate.log'));assert val.returncode==0,val.stdout
+                          args[1]=exact;r['adaptation']='One OriginLowerLeft -> OriginUpperLeft word; no coordinate, derivative, image, subgroup, call or explicit interpolation instructions; no texture/sampler resources';r['normalized_sha256']=sha(exact);r['normalized_word_offset']=changed[0]
+                          q=run(args,out/(name+'.adapted-translate.log'))
                   r['translate_exit']=q.returncode;r['diagnostic']=q.stdout[-2000:]
                   if q.returncode==0:
                       r.update(inspect(dest,name,stage,18));assert r['function']==entry
