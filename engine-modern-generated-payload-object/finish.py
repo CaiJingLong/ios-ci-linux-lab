@@ -37,13 +37,15 @@ assert line==next(l for l in old_ir.splitlines() if l.startswith("@impeller_mode
 # LLVM optimizes long trailing zero sequences into a packed struct of the
 # nonzero prefix array plus an explicit zeroinitializer array. Decode both
 # actual typed members, never append guessed/padded bytes.
-m=re.search(r'\bconstant\s+<\{\s*\[(\d+) x i8\],\s*\[(\d+) x i8\]\s*\}>\s+<\{\s*\[\1 x i8\]\s+c"((?:\\[0-9a-fA-F]{2}|[^"\\])*)",\s*\[\2 x i8\]\s+zeroinitializer\s*\}>,\s*align\s+(\d+)',line)
+m=re.search(r'\bconstant\s+<\{\s*\[(\d+) x i8\],\s*\[(\d+) x i8\]\s*\}>\s+<\{\s*\[\1 x i8\]\s+c"((?:\\(?:[0-9a-fA-F]{2}|["\\])|[^"\\])*)",\s*\[\2 x i8\]\s+zeroinitializer\s*\}>,\s*align\s+(\d+)',line)
 assert m,(line[:150],line[-150:])
 prefix_count,zero_count,encoded,align=int(m.group(1)),int(m.group(2)),m.group(3),int(m.group(4))
 def decode(s):
  result=bytearray();i=0
  while i<len(s):
-  if s[i]=="\\":result.append(int(s[i+1:i+3],16));i+=3
+  if s[i]=="\\":
+   if s[i+1] in '\\\\"':result.append(ord(s[i+1]));i+=2
+   else:result.append(int(s[i+1:i+3],16));i+=3
   else:assert ord(s[i])<=127;result.append(ord(s[i]));i+=1
  return bytes(result)
 prefix=decode(encoded);assert len(prefix)==prefix_count and prefix_count+zero_count==len(b)
