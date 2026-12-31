@@ -37,9 +37,10 @@ base=[swift,'-target',target,'-resource-dir',resource,'-I',module.parent,'-I',sh
 # pure standard-library test only. No change to any Flutter source or target.
 # If missing optional module reports are not the blocker, preserve exact error.
 variants=[
- ('ordinary-core-only',[*base,'-Xfrontend','-disable-implicit-concurrency-module-import','-Xfrontend','-disable-implicit-string-processing-module-import']),
- ('ordinary-core-only-wmo',[*base,'-Xfrontend','-disable-implicit-concurrency-module-import','-Xfrontend','-disable-implicit-string-processing-module-import','-whole-module-optimization'])
+ ('ordinary-release-core-only',[*base,'-O','-Xfrontend','-disable-implicit-concurrency-module-import','-Xfrontend','-disable-implicit-string-processing-module-import']),
+ ('ordinary-release-core-only-wmo',[*base,'-O','-Xfrontend','-disable-implicit-concurrency-module-import','-Xfrontend','-disable-implicit-string-processing-module-import','-whole-module-optimization'])
 ]
+summary['measured_previous_debug_blocker']="SwiftOnoneSupport (Onone optimizer support), release -O is genuine optimized consumer not feature reduction"
 for name,flags in variants:
  obj=out/(name+'.o');ec=run(name,[*flags,'-emit-object',consumer,'-o',obj])
  record={'name':name,'exit':ec}
