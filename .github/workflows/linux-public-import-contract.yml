@@ -1,0 +1,75 @@
+name: Public exact Flutter iPhoneOS link import contract inventory
+on:
+  push:
+    branches: [engine-public-import-contract]
+    paths:
+      - '.github/workflows/linux-public-import-contract.yml'
+      - 'scripts/inventory-public-import-contract.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Retrieve verified exact previous residuals and official release reference
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/public-import-contract"
+          mkdir -p "$out" "$RUNNER_TEMP/residual"
+          repo="$GITHUB_REPOSITORY"
+          id=18242237334
+          digest=05cedd397a1c99b818dce847f50085b084172c5d60e8fee95aabb6dd2dcade48
+          gh api "repos/$repo/actions/artifacts/$id" > "$out/residual-metadata.json"
+          jq -e --arg sha "sha256:$digest" '.id==18242237334 and .workflow_run.id==52754576995 and .workflow_run.head_sha=="74b11dcc874e7319fa0ea9defbf9e5485c572e7d" and .digest==$sha and .expired==false' "$out/residual-metadata.json"
+          gh api "repos/$repo/actions/artifacts/$id/zip" > "$RUNNER_TEMP/residual.zip"
+          echo "$digest $RUNNER_TEMP/residual.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/residual.zip" -d "$RUNNER_TEMP/residual"
+          base="$RUNNER_TEMP/residual/with-openat-cabi-and-response-base.undefined.txt"
+          test -s "$base"
+          jq -e '.comparison[-1].undefined==273 and .comparison[-1].loaded_count==391 and .comparison[-1].exit!=0' "$RUNNER_TEMP/residual/openat-base-link-comparison.json"
+          sha256sum "$base" > "$out/residual-sha256.txt"
+          release=493b58a7f990b9f69491a0116208c713946ece77
+          curl -fLsS --retry 2 --max-time 30 "https://raw.githubusercontent.com/flutter/flutter/$release/bin/internal/engine.version" -o "$out/release-engine.version"
+          test "$(git hash-object "$out/release-engine.version")" = fcde3bc1ab18e3f7fddda151e20ef22be323f06f
+          engine="$(cat "$out/release-engine.version")"
+          test "$engine" = 95122026668d749d712dbdb069255e7385e5029f
+          url="https://storage.googleapis.com/flutter_infra_release/flutter/$engine/ios-release/artifacts.zip"
+          printf 'release_sha=%s\nengine=%s\nurl=%s\n' "$release" "$engine" "$url" > "$out/public-release-provenance.txt"
+          curl -fLsS --retry 2 --max-time 420 --max-filesize 1073741824 -D "$out/public-release-http-headers.txt" "$url" -o "$RUNNER_TEMP/released-flutter-ios.zip"
+          sha256sum "$RUNNER_TEMP/released-flutter-ios.zip" > "$out/official-zip-sha256.txt"
+          python3 scripts/inventory-public-import-contract.py "$RUNNER_TEMP/released-flutter-ios.zip" "$base" "$out"
+          # Independent LLVM Mach-O inspector for the normal device slice.
+          member="$(jq -r '.default_variant' "$out/public-import-contract.json")"
+          unzip -p "$RUNNER_TEMP/released-flutter-ios.zip" "$member" > "$RUNNER_TEMP/reference-iphoneos-Flutter"
+          if command -v llvm-objdump-20 >/dev/null; then obj=llvm-objdump-20; nm=llvm-nm-20
+          elif command -v llvm-objdump >/dev/null && command -v llvm-nm >/dev/null; then obj=llvm-objdump; nm=llvm-nm
+          else
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends llvm-20
+            obj=llvm-objdump-20; nm=llvm-nm-20
+          fi
+          "$obj" --version > "$out/llvm-inspector-version.txt"
+          "$obj" --macho --dylibs-used "$RUNNER_TEMP/reference-iphoneos-Flutter" > "$out/llvm-dylibs-used.txt"
+          "$nm" -m --undefined-only "$RUNNER_TEMP/reference-iphoneos-Flutter" > "$out/llvm-nm-undefined.txt"
+          if jq -e '.records[.default_variant].chained_fixups' "$out/public-import-contract.json" >/dev/null; then
+            "$obj" --macho --chained-fixups "$RUNNER_TEMP/reference-iphoneos-Flutter" > "$out/llvm-chain-fixups.txt"
+          else
+            "$obj" --macho --bind --lazy-bind --weak-bind "$RUNNER_TEMP/reference-iphoneos-Flutter" > "$out/llvm-bindings.txt"
+          fi
+          rm -f "$RUNNER_TEMP/reference-iphoneos-Flutter"
+          # Never upload the reference binary or zip; only independently parsed import metadata.
+          rm -f "$RUNNER_TEMP/released-flutter-ios.zip"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: public-flutter-release-import-contract-only
+          path: lab-output/public-import-contract
+          retention-days: 90
