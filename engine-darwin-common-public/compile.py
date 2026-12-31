@@ -4,7 +4,9 @@ import concurrent.futures,hashlib,json,os,pathlib,shlex,shutil,struct,subprocess
 build,tools,out,work=map(lambda p:pathlib.Path(p).resolve(),sys.argv[1:5])
 rows=json.loads((out/"darwin-common-exact-missing.json").read_text())
 assert len(rows)==48
-selection={"flutter_framework_source.FlutterSceneDelegate.o":"8973bd91a38b0fdefe958a04f3f81069f9783e49"}
+selection={"flutter_framework_source.profiler_metrics_ios.o":"0a4ba99a0dd1d68888a4a5b889052d72648948a6"}
+p_scene=json.loads((out/"prior-scene-manifest.json").read_text());assert p_scene["requested"]==p_scene["native_verified"]==1
+assert not (set(selection) & {pathlib.Path(x["target"]).name for x in p_scene["objects"]})
 p2=json.loads((out/"prior-keyscene-manifest.json").read_text());assert p2["native_verified"]==2
 p1=json.loads((out/"prior-sharedapp-manifest.json").read_text());assert p1["native_verified"]==1
 assert not (set(selection) & {pathlib.Path(x["target"]).name for m in (p2,p1) for x in m["objects"]})
@@ -37,9 +39,9 @@ def execute(r):
  assert cmd[cmd.index("-c")+1]==source and cmd[cmd.index("-o")+1]==t
  assert cmd[cmd.index("-target")+1]=="arm64-apple-ios15.0"
  assert (build/cmd[cmd.index("-isysroot")+1]).resolve()==work/"isim-0.36.0-linux-x86_64/sdk"
- assert "-flto" in cmd and "-nostdinc++" in cmd and "-fobjc-arc" in cmd
+ assert "-flto" in cmd and "-nostdinc++" in cmd and "-fobjc-arc" in cmd and "-DFLUTTER_RUNTIME_MODE=3" in cmd and "-DFLUTTER_RUNTIME_MODE_RELEASE=3" in cmd
  d=out/"per-target"/t.removesuffix(".o");d.mkdir(parents=True,exist_ok=True)
- m={"target":t,"source":source,"historical_command":old,"command":cmd,"exact_canonical_driver_replay":True,"historical_GN_audit_artifact":18293510875,"canonical_missing_index_artifact":18292078965,"engine_source_commit":"95122026668d749d712dbdb069255e7385e5029f","compiler_sha256":sha(tools/"clang"),"status":"failed","profile":"exact historical driver argument replay, root path rebasing only; previous public compatibility headers; no Apple SDK or link"}
+ m={"target":t,"source":source,"historical_command":old,"command":cmd,"exact_canonical_driver_replay":True,"historical_GN_audit_artifact":18293510875,"canonical_missing_index_artifact":18293664355,"engine_source_commit":"95122026668d749d712dbdb069255e7385e5029f","compiler_sha256":sha(tools/"clang"),"status":"failed","profile":"exact historical driver argument replay, root path rebasing only; existing genuine Mach declarations compared with public XNU source and target ABI; no new declarations; previous public compatibility headers; no Apple SDK or link"}
  def save():(d/"manifest.json").write_text(json.dumps(m,indent=2)+"\n")
  save()
  try:
@@ -84,7 +86,7 @@ def execute(r):
  return m
 with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:res=list(pool.map(execute,rows))
 ok=[r for r in res if r["status"]=="verified-native"]
-summary={"schema":"original-darwin-ios-portable-v1","engine":"95122026668d749d712dbdb069255e7385e5029f","canonical_missing_index_artifact":18292078965,"requested":len(rows),"exact_driver_replay":sum(r.get("exact_canonical_driver_replay",False) for r in res),"native_verified":len(ok),"objects":res}
+summary={"schema":"original-darwin-ios-portable-v1","engine":"95122026668d749d712dbdb069255e7385e5029f","canonical_missing_index_artifact":18293664355,"requested":len(rows),"exact_driver_replay":sum(r.get("exact_canonical_driver_replay",False) for r in res),"native_verified":len(ok),"objects":res}
 if ok:
  archive=out/f"libFlutterDarwinIOSPortableNative{len(ok)}.a"
  members=[out/r["native_path"] for r in ok];assert len({p.name for p in members})==len(members)
