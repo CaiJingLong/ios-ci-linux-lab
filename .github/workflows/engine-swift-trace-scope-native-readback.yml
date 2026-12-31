@@ -1,0 +1,44 @@
+name: Independently read back preserved genuine Swift TraceScope native object
+on:
+  push:
+    branches: [engine-swift-trace-scope-objc-runtime-port]
+    paths: ['.github/workflows/engine-swift-trace-scope-native-readback.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native-readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Exact preserved native Swift and ObjC objects, no recompilation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out=lab-output/swift-trace-scope-native-readback
+          mkdir -p "$out"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18332991360" > "$out/prior-artifact.json"
+          jq -e '.id==18332991360 and .expired==false and .workflow_run.id==52972360221 and .digest=="sha256:eb914e45f2fd668f9c4270d8ff50ce8a9b7b791033aa4c1e487feb610bd826e8"' "$out/prior-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18332991360/zip" > "$RUNNER_TEMP/trace-port-native.zip"
+          echo "eb914e45f2fd668f9c4270d8ff50ce8a9b7b791033aa4c1e487feb610bd826e8  $RUNNER_TEMP/trace-port-native.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/trace-port-native.zip" -d "$out"
+          unset GH_TOKEN GITHUB_TOKEN
+          python3 swift-trace-scope-objc-runtime-port/native-readback.py "$out"
+          for p in /usr/lib/llvm-{20,19,18,17}/bin/llvm-objdump; do
+            if test -x "$p"; then
+              "$p" --macho --objc-meta-data "$out/TraceScope.o" > "$out/actual-objc-metadata.txt" 2>&1 || true
+              "$p" --macho --objc-meta-data "$out/TracePort.o" > "$out/actual-wrapper-objc-metadata.txt" 2>&1 || true
+              break
+            fi
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: swift-trace-scope-exact-native-object-readback
+          path: lab-output/swift-trace-scope-native-readback
+          retention-days: 90
+          if-no-files-found: error
