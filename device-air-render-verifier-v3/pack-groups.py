@@ -40,7 +40,8 @@ for name,directory,member,digest,closure,n in profiles:
  validation=read(directory/'partial-library-validation.json')
  # Require the independently published overall hash, exact count and original order; never construct missing entries.
  assert validation['sha256']==digest and validation['partial_library_entries']==n and validation['remaining']==0
- assert validation['physical_gpu_verified'] is False
+ assert validation['physical_gpu_verified'] is False and validation['all_embedded_air_exact_verified_source_outputs'] is True and validation['deterministic'] is True
+ assert validation['whole_'+name.lower()+'_structural_source_candidate'] is True
  assert validation['entries_in_original_relative_order']==[r['entry'] for r in rows]
  assert b[:4]==b'MTLB' and struct.unpack_from('<3H',b,4)==(1,2,2) and b[10:16]==bytes(6)
  total,fo,fs,po,ps,qo,qs,bo,bs=struct.unpack_from('<9Q',b,16)
