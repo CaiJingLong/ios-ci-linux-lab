@@ -4,6 +4,18 @@
 @interface MTLFunctionConstantValues : NSObject
 - (void)setConstantValue:(const void *)value type:(NSUInteger)type atIndex:(NSUInteger)index;
 @end
+@interface NSDictionary (V3Count)
+- (NSUInteger)count;
+@end
+@interface MTLFunctionConstant : NSObject
+- (NSString *)name;
+- (NSUInteger)type;
+- (NSUInteger)index;
+- (BOOL)required;
+@end
+@protocol V3Function <MTLFunction>
+- (NSDictionary *)functionConstantsDictionary;
+@end
 @protocol V3Library <MTLLibrary>
 - (id<MTLFunction>)newFunctionWithName:(NSString *)name constantValues:(MTLFunctionConstantValues *)values error:(NSError **)error;
 @end
@@ -57,10 +69,11 @@ static void AuditAccessibility(NSMutableString *report) {
   }
   if(handle)dlclose(handle);
 }
-static id<MTLLibrary> AuditFullGroup(id<MTLDevice> device,NSString *root,NSString *group,NSString *manifestName,NSUInteger expectedCount,NSMutableString *report){
+static id<MTLLibrary> AuditFullGroup(id<MTLDevice> device,NSString *root,NSString *group,NSString *manifestName,NSUInteger expectedCount,BOOL *inventoryPassed,NSMutableString *report,UITextView *view){
+  *inventoryPassed=0;
   NSString *p=[[NSBundle mainBundle] pathForResource:manifestName ofType:@"plist"];
   NSArray *rows=p?[NSArray arrayWithContentsOfFile:p]:nil;
-  [report appendFormat:@"\n=== Full source-generated %@ group ===\n",group];
+  [report appendFormat:@"\n=== Full source-generated %@ group ===\n",group];Present(view,report);
   if([rows count]!=expectedCount){[report appendFormat:@"[FAIL] %@ manifest count %lu, expected %lu.\n",group,[rows count],expectedCount];return nil;}
   NSDictionary *first=[rows objectAtIndex:0];NSString *file=[first objectForKey:@"library"];
   NSData *bytes=[NSData dataWithContentsOfFile:[root stringByAppendingPathComponent:file]];
@@ -74,16 +87,38 @@ static id<MTLLibrary> AuditFullGroup(id<MTLDevice> device,NSString *root,NSStrin
   for(NSUInteger i=0;i<expectedCount;i++){
     NSDictionary *row=[rows objectAtIndex:i];NSString *name=[row objectForKey:@"entrypoint"];
     NSUInteger stage=[(NSNumber *)[row objectForKey:@"stage"] unsignedLongValue];
-    // A function with constants may be unspecialized here, deliberately; this is metadata,
-    // not render pipeline validation. The Glyph fixture separately specializes it.
-    id<MTLFunction> f=[lib newFunctionWithName:name];BOOL ok=f&&[actual containsObject:name]&&[f functionType]==stage;
+    NSArray *constants=[row objectForKey:@"constants"];
+    id<MTLFunction> f=[lib newFunctionWithName:name];BOOL metaOK=1;
+    // Apple docs: a function returned without specialization may ONLY be
+    // queried for functionConstantsDictionary when constants exist, not type.
+    if([constants count]>0) {
+      NSDictionary *got=f?[(id<V3Function>)f functionConstantsDictionary]:nil;
+      metaOK=[got count]==[constants count];
+      for(NSUInteger k=0;k<[constants count];k++){
+        NSDictionary *expectedConst=[constants objectAtIndex:k];NSString *n=[expectedConst objectForKey:@"name"];
+        MTLFunctionConstant *c=[got objectForKey:n];NSUInteger type=[(NSNumber *)[expectedConst objectForKey:@"type"] unsignedLongValue],idx=[(NSNumber *)[expectedConst objectForKey:@"index"] unsignedLongValue],req=[(NSNumber *)[expectedConst objectForKey:@"required"] unsignedLongValue];
+        BOOL match=c&&[[c name] isEqualToString:n]&&[c type]==type&&[c index]==idx&&[c required]==req;
+        metaOK=metaOK&&match;[report appendFormat:@"[%@] %@ constant %@ index=%lu type=%lu required=%@\n",match?@"PASS":@"FAIL",name,n,c?[c index]:0,c?[c type]:0,c&&[c required]?@"yes":@"no"];
+      }
+      [(id)f release];f=nil;
+      // All source-generation CNST entries are independently verified optional.
+      // Specialize empty default values for actual type, never use unspecialized
+      // function stage/property to satisfy the group gate.
+      [report appendFormat:@"Attempting %@ default specialization for actual stage type.\n",name];Present(view,report);
+      NSError *err=nil;MTLFunctionConstantValues *defaults=[[MTLFunctionConstantValues alloc] init];
+      f=[(id<V3Library>)lib newFunctionWithName:name constantValues:defaults error:&err];[defaults release];
+      [report appendFormat:@"[%@] %@ default specialization stage probe: %@\n",f?@"PASS":@"FAIL",name,ErrorText(err)];
+    }
+    BOOL ok=metaOK&&f&&[actual containsObject:name]&&[f functionType]==stage;
     if(ok)correct++;
     [report appendFormat:@"[%@] %@ %@ type=%lu expected=%lu\n",ok?@"PASS":@"FAIL",group,name,f?[f functionType]:0,stage];
-    [(id)f release];
+    [(id)f release];Present(view,report);
   }
   BOOL exact=correct==expectedCount&&[actual count]==expectedCount;
   [report appendFormat:@"[%@] %@ metadata inventory %lu/%lu, actual exports=%lu. No complete group GPU execution claim.\n",exact?@"PASS":@"FAIL",group,correct,expectedCount,[actual count]];
-  if(!exact){[(id)lib release];return nil;}return lib;
+  *inventoryPassed=exact;
+  // Retain the actual full library for independent selected-pair fixtures even if an unrelated inventory entry failed.
+  return lib;
 }
 typedef struct {float isColorGlyph,useTextColor;unsigned short textColor[4];float textContrast,pad;} V3GlyphFragInfo;
 _Static_assert(sizeof(V3GlyphFragInfo)==24,"actual Glyph FragInfo size");
