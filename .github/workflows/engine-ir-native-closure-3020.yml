@@ -1,0 +1,54 @@
+name: Lower exact retained 64 Engine IR inputs to diagnostic ARM64 iPhoneOS native objects
+on:
+  push:
+    branches: [engine-ir-native-closure-3020]
+    paths: ['engine-ir-native-closure-3020/**', '.github/workflows/engine-ir-native-closure-3020.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  lower:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Fetch exact retained raw inputs and metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          p="$RUNNER_TEMP/ir-native"
+          out="$GITHUB_WORKSPACE/lab-output/ir-native-closure"
+          mkdir -p "$p" "$out"
+          while read -r label id sha; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" > "$out/$label-metadata.json"
+            jq -e --arg sha "sha256:$sha" --argjson id "$id" '.id==$id and .digest==$sha and .expired==false' "$out/$label-metadata.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$p/$label.zip"
+            echo "$sha  $p/$label.zip" | sha256sum -c
+          done <<'INPUTS'
+          index 18295300536 2913fa5480d02d408b36bed86c0d89fadd0857a37c0e85907af957e1accb782f
+          profiles 18291992687 b81c05e52efcf041de2708fd3541686e3773df870a375694afdd2fd0a7ec3043
+          retained 18291675292 7591a9972eeed08a950a4703ff6d2433415549f976800c79e04a6b46481c9e05
+          closure 18320198957 140190cd5c5cf8eec3773b585a0d84fdf1bb89293c825e7ed57a4f14171d8bd4
+          INPUTS
+      - name: Install pinned original LLVM
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/llvm"
+          curl -fLsS --retry 2 --max-time 600 "https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-amd64/+/git_revision:07d67299a15ce03b053736e2d31a668ee0576987" -o "$RUNNER_TEMP/clang.zip"
+          echo "6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3  $RUNNER_TEMP/clang.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/clang.zip" -d "$RUNNER_TEMP/llvm"
+          "$RUNNER_TEMP/llvm/bin/clang" --version
+      - name: Lower independently and verify actual per-module Mach-O plus closure delta
+        run: |
+          python3 -m py_compile engine-ir-native-closure-3020/lower.py
+          python3 -u engine-ir-native-closure-3020/lower.py "$RUNNER_TEMP/ir-native" "$GITHUB_WORKSPACE/lab-output/ir-native-closure" "$RUNNER_TEMP/llvm/bin"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exact-64-IR-lowered-native-candidates-and-name-closure
+          path: lab-output/ir-native-closure
+          retention-days: 14
+          if-no-files-found: error
