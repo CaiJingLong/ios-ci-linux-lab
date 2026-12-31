@@ -1,0 +1,42 @@
+name: Read exact emitted Swift notification getter ARC ownership
+on:
+  push:
+    branches: [engine-accessibility-swift-observed-abi-port1]
+    paths: ['.github/workflows/engine-accessibility-swift-observed-ownership-readback.yml']
+permissions:
+  actions: read
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verify actual emitted ABI without recompilation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18333632746/zip" > "$RUNNER_TEMP/metadata.zip"
+          echo "25a38764362be94e635746eca6b09d9a5994bdeed7f10f749c915b770bf3b847  $RUNNER_TEMP/metadata.zip" | sha256sum -c
+          python3 - "$RUNNER_TEMP/metadata.zip" <<'PY'
+          import sys,zipfile,json,hashlib,re
+          z=zipfile.ZipFile(sys.argv[1]);m=json.loads(z.read("manifest.json"))
+          b=z.read("FlutterAccessibilityFeatures.o");assert hashlib.sha256(b).hexdigest()==m["native_sha256"]=="a869236833feffc6779efac04209687464dcdab015e4d6b8c7d43cf992a3e3a7"
+          ll=z.read("Accessibility.device.ll").decode()
+          functions=re.findall(r"(?ms)^define[^\n]*\{\n.*?^\}",ll)
+          for name,sym in m["mapping"].items():
+           match=[f for f in functions if sym[1:] in f]
+           assert len(match)==1,(name,len(match))
+           f=match[0];print("EMITTED_REAL_METHOD",name,"\n"+f)
+           if "Notification" in name:
+            assert "animatedImagesAutoPlayStatusDidChangeNotification" in f
+            lines=f.splitlines()
+            calls=[l for l in lines if sym[1:] in l and "call swiftcc" in l]
+            assert len(calls)==1,calls
+            value=calls[0].strip().split("=")[0].strip()
+            ret=[l for l in lines if "objc.autoreleaseReturnValue" in l]
+            assert len(ret)==1 and value in ret[0],(value,ret)
+            assert not any("objc.retain" in l for l in lines)
+           else:
+            assert "__isPlatformVersionAtLeast" in f and "call swiftcc" in f
+          print("EXACT_ARC_OWNERSHIP_AND_GUARDED_SWIFTCALL_CONFIRMED")
+          PY
