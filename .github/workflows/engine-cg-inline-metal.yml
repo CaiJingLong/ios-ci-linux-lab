@@ -1,0 +1,56 @@
+name: Exact current iOS Metal surface local size equality overlay
+on:
+  push:
+    branches: [engine-cg-inline-evidence-20261231]
+    paths: ['.github/workflows/engine-cg-inline-metal.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  surface:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 06190d6b82988d103cd56b2d44a627ffb9651af6
+          path: prior
+          persist-credentials: false
+      - name: Replay only actual selected original Surface TU
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CG_LANE: metal
+          FRONTIER_GROUP: metal
+          CG_EXPECTED: '{"target":"obj/flutter/shell/platform/darwin/ios/flutter_framework_source.ios_surface_metal_impeller.o","old_native_sha256":"fed97d55aa74642dffadc60bff3098c21136f986788cddc312a28950c17c4d58","old_raw_sha256":"0d9e18e242741ce42c925b7f8f8fc0b352860952b9aaf3f3287041c7f193f7db","functions":["CGSizeEqualToSize"]}'
+        run: |
+          set -euo pipefail
+          export CG_RESULT_DIR="$GITHUB_WORKSPACE/lab-output/cg-inline-metal"
+          export CG_CORRECTION_SCRIPT="$GITHUB_WORKSPACE/engine-cg-inline-overlay"
+          export CG_OLD_ZIP="$RUNNER_TEMP/geometry-prior.zip"
+          mkdir -p "$CG_RESULT_DIR"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18327143202/zip" > "$CG_OLD_ZIP"
+          echo "ea11f9af907659ab99bd1d59b8906ed4681a89ef9d618e07f797f3c49da49715  $CG_OLD_ZIP" | sha256sum -c
+          cd prior
+          test "$(git rev-parse HEAD)" = 06190d6b82988d103cd56b2d44a627ffb9651af6
+          export GITHUB_WORKSPACE="$PWD"
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path("engine-ios-platform-frontier/compile.py")
+          s=p.read_text();old="selection=groups[group]"
+          assert s.count(old)==1
+          s=s.replace(old,old+'\nselection={k:v for k,v in selection.items() if k=="flutter_framework_source.ios_surface_metal_impeller.o"}\nassert len(selection)==1')
+          p.write_text(s)
+          PY
+          python3 "$CG_CORRECTION_SCRIPT/inject.py" engine-ios-platform-frontier/compile.py
+          python3 -m py_compile engine-ios-platform-frontier/compile.py
+          bash engine-ios-platform-frontier/build.sh
+          python3 "$CG_CORRECTION_SCRIPT/verify.py" "$PWD/lab-output/engine-ios-platform-frontier-metal"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: actual-geometry-inline-metal-surface
+          path: lab-output/cg-inline-metal
+          retention-days: 90
