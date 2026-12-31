@@ -149,8 +149,8 @@ cat > "$fixture" <<'CPP'
 @end
 void check_extension_guard() { [LabAvailabilityGuard unavailableInAppExtension]; }
 CPP
-"$clang_dir/bin/clang++" -target arm64-apple-ios15.0 -isysroot "$sdk" -fobjc-arc -fsyntax-only -Werror "$fixture" > "$out/extension-positive.log" 2>&1
-if "$clang_dir/bin/clang++" -target arm64-apple-ios15.0 -isysroot "$sdk" -fobjc-arc -fapplication-extension -fsyntax-only -Werror "$fixture" > "$out/extension-negative.log" 2>&1; then echo "extension restriction was not enforced"; exit 1; fi
+"$clang_dir/bin/clang++" -target arm64-apple-ios15.0 -isysroot "$sdk" -fobjc-arc -nostdinc++ -I"$src/flutter/third_party/libcxx/include" -I"$src/flutter/third_party/libcxxabi/include" -I"$src/flutter/build/secondary/flutter/third_party/libcxx/config" -fsyntax-only -Werror "$fixture" > "$out/extension-positive.log" 2>&1 || { cat "$out/extension-positive.log"; exit 1; }
+if "$clang_dir/bin/clang++" -target arm64-apple-ios15.0 -isysroot "$sdk" -fobjc-arc -nostdinc++ -I"$src/flutter/third_party/libcxx/include" -I"$src/flutter/third_party/libcxxabi/include" -I"$src/flutter/build/secondary/flutter/third_party/libcxx/config" -fapplication-extension -fsyntax-only -Werror "$fixture" > "$out/extension-negative.log" 2>&1; then echo "extension restriction was not enforced"; exit 1; fi
 grep -F 'lab extension guard' "$out/extension-negative.log"
 echo "EXACT_APP_EXTENSION_AVAILABILITY_GUARD normal=passed extension=expected-rejection"
 python3 -u "$root/engine-darwin-common-public/compile.py" "$src/out/ios_release" "$clang_dir/bin" "$out" "$work" 
