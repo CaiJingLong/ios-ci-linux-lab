@@ -1,0 +1,238 @@
+{
+  "engine": "95122026668d749d712dbdb069255e7385e5029f",
+  "previous_retention_receipt_commit": "4840d1b9dafe2be3744afb43ff3216c6c9db74aa",
+  "inventory": {
+    "id": 18293182648,
+    "run": 52877757600,
+    "producer_head": "780e6fc723b6785faaceb816d9559f840d6939eb",
+    "zip_sha256": "b3e81ee30e377c0dc29921bde8ab4acc58f385b1eaad740b8c75804f96cfbf5e",
+    "zip_bytes": 12581,
+    "expires_at": "2027-03-31T01:20:13Z"
+  },
+  "bundle_artifact": {
+    "id": 18294315239,
+    "run": 52877969358,
+    "producer_head": "e972c7015d7d068a69c247f6962e08f08a8e5a76",
+    "zip_sha256": "42968d8a470ffc084f27ea5b1c968c9a5e22a2656cc108e8c5f4ec4c3a4cf1cd",
+    "zip_bytes": 11038221,
+    "expires_at": "2027-03-31T01:21:46Z"
+  },
+  "independent_readback": {
+    "id": 18294425660,
+    "run": 52878182561,
+    "producer_head": "bc331424c29ffa2618c81863b26f2bd0f0546128",
+    "zip_sha256": "04c88b313546669a6079443954e3e7b346f7ca7eb02415c54804b977b8e67d79",
+    "zip_bytes": 48688,
+    "expires_at": "2027-03-31T01:23:23Z"
+  },
+  "receipt": {
+    "bundle_sha256": "493fc66be513555a759e93ce623dbdffafd0a1b4d2beca007fbe7627a01d8444",
+    "bundle_bytes": 11035748,
+    "sources": [
+      {
+        "id": 18292611985,
+        "members": 29,
+        "original_sha256": "f8ddd2dd890c5c4a56e97fc19ca06a87220843c9e129e9c5bd54484dfefa574e",
+        "run": 52874488389,
+        "omitted": 83,
+        "original_expiry": "2027-01-14T00:59:10Z"
+      },
+      {
+        "id": 18293305167,
+        "members": 29,
+        "original_sha256": "9cf0ee330807cd431f40ede806fbf5ac668f8c78d68550fe3c905d03d68568a8",
+        "run": 52875092203,
+        "omitted": 86,
+        "original_expiry": "2027-01-14T01:03:39Z"
+      },
+      {
+        "id": 18292458053,
+        "members": 29,
+        "original_sha256": "ed427768ea26bd41f332376da46b6e6f3758dd012a5015d0a6af14031df1bb58",
+        "run": 52875825318,
+        "omitted": 89,
+        "original_expiry": "2027-01-14T01:09:15Z"
+      },
+      {
+        "id": 18292807459,
+        "members": 29,
+        "original_sha256": "72215b2dc217adadde4db78d54b95920ff53feed356eb864982c620b426562dc",
+        "run": 52876424253,
+        "omitted": 89,
+        "original_expiry": "2027-01-14T01:13:41Z"
+      },
+      {
+        "id": 18292275716,
+        "members": 10,
+        "original_sha256": "0788a083da7f86e2801af3f5851742fa0911a669942c4e3f83384ffc0b95ce68",
+        "run": 52873216244,
+        "omitted": 1,
+        "original_expiry": "2027-01-30T00:46:46Z"
+      },
+      {
+        "id": 18291223536,
+        "members": 56,
+        "original_sha256": "b9c1815a720baa8e34611e0e62ac0e4907f8389a7551ed69c46b5c5bde8f62bf",
+        "run": 52870565229,
+        "omitted": 3,
+        "original_expiry": "2027-01-30T00:41:41Z"
+      },
+      {
+        "id": 18290279615,
+        "members": 39,
+        "original_sha256": "b90512bc36e29515c05f9850f2ccfd1f4e60b356838d3d38a7867e9a361e133b",
+        "run": 52872852652,
+        "omitted": 2,
+        "original_expiry": "2027-01-30T00:44:41Z"
+      },
+      {
+        "id": 18292081518,
+        "members": 535,
+        "original_sha256": "3c67986e74ad28bb05a8c4fc194d11aee3508b7775987d81d4552d73f74ac24b",
+        "run": 52874006116,
+        "omitted": 10,
+        "original_expiry": "2027-01-30T00:53:16Z"
+      }
+    ],
+    "raw_bytes": 67376007,
+    "unique_blobs": 411,
+    "previous_verified_bytes": 567049808
+  },
+  "readback": {
+    "unique_blobs": 411,
+    "native_platform2": 8,
+    "original_ir": 8,
+    "compiler": 1,
+    "metallibs": 15,
+    "air": 15,
+    "verifier": 2,
+    "supplement": 87,
+    "supplement_unique": 23,
+    "supplement_raw_bytes": 179198
+  },
+  "native": [
+    {
+      "input": 18292611985,
+      "path": "native/obj/flutter/shell/gpu/gpu_surface_metal.gpu_surface_metal_impeller.o",
+      "bytes": 2767488,
+      "sha256": "e3b872cb4322285ddab025be6700590c3df3b8b9a5cbbed03ff63de1ea373a80"
+    },
+    {
+      "input": 18292611985,
+      "path": "native/obj/flutter/shell/gpu/gpu_surface_metal.gpu_surface_metal_skia.o",
+      "bytes": 20304,
+      "sha256": "cb3c5336d429d29d56697e642dd774a7b9d7fd6102fa0b7202e5281da85bdb8d"
+    },
+    {
+      "input": 18293305167,
+      "path": "native/obj/flutter/shell/gpu/gpu_surface_metal.gpu_surface_metal_delegate.o",
+      "bytes": 25320,
+      "sha256": "91bd3c3de7d151ec9d657dcab92d632ad2fc3829f3e496a426e3ea96b14eecf7"
+    },
+    {
+      "input": 18293305167,
+      "path": "native/obj/flutter/shell/platform/embedder/embedder_as_internal_library.embedder_surface_metal_skia.o",
+      "bytes": 920,
+      "sha256": "8b66796480f1b2d7a13939488786306d64fa7e503f535d0da7cff217db776da2"
+    },
+    {
+      "input": 18292458053,
+      "path": "native/obj/flutter/shell/platform/embedder/embedder_as_internal_library.embedder_external_texture_resolver.o",
+      "bytes": 1433112,
+      "sha256": "40cad592d7f352815e0b94250219650b883522f43e865f06c6f660c530942acd"
+    },
+    {
+      "input": 18292458053,
+      "path": "native/obj/flutter/shell/platform/embedder/embedder_as_internal_library.embedder_external_texture_metal.o",
+      "bytes": 1704016,
+      "sha256": "74acb1b24390460ad00670c6cefb6152e5e8cfd8ea64c28b8be7d415dbb29ce6"
+    },
+    {
+      "input": 18292807459,
+      "path": "native/obj/flutter/shell/platform/embedder/embedder_as_internal_library.embedder.o",
+      "bytes": 7597880,
+      "sha256": "720129cebe26b1576d457c85d1099bd87ef71f34f5c2c52713519c953517b168"
+    },
+    {
+      "input": 18292807459,
+      "path": "native/obj/flutter/shell/platform/embedder/embedder_as_internal_library.platform_view_embedder.o",
+      "bytes": 3833744,
+      "sha256": "29d34a9259d1ea8b27775769d814ae0ab3b84705472a054f93d24d347b3da258"
+    }
+  ],
+  "ir": [
+    {
+      "input": 18292611985,
+      "path": "original/obj/flutter/shell/gpu/gpu_surface_metal.gpu_surface_metal_impeller.o",
+      "bytes": 3620160,
+      "sha256": "adf2f237e84615b82b7a9e5335d8770470157c153015c1cabcbae8e87eefbd84"
+    },
+    {
+      "input": 18292611985,
+      "path": "original/obj/flutter/shell/gpu/gpu_surface_metal.gpu_surface_metal_skia.o",
+      "bytes": 30624,
+      "sha256": "cfed506a1a5240a70d340c3bcb3610acbfbd300966425167319816d7dd14fb40"
+    },
+    {
+      "input": 18293305167,
+      "path": "original/obj/flutter/shell/gpu/gpu_surface_metal.gpu_surface_metal_delegate.o",
+      "bytes": 38288,
+      "sha256": "7968325c8003fd2780d2316f1c0fcbfbede1e238f0860d5c0866158dd839e903"
+    },
+    {
+      "input": 18293305167,
+      "path": "original/obj/flutter/shell/platform/embedder/embedder_as_internal_library.embedder_surface_metal_skia.o",
+      "bytes": 3024,
+      "sha256": "6afc696d4ceb2ade855ddec7012e798a22d89246d1014e05d56c779821fb12d4"
+    },
+    {
+      "input": 18292458053,
+      "path": "original/obj/flutter/shell/platform/embedder/embedder_as_internal_library.embedder_external_texture_metal.o",
+      "bytes": 2273312,
+      "sha256": "cdd7792c6a14642a49c165c014053d5815aab0c31e0d0a165376e2724a7be216"
+    },
+    {
+      "input": 18292458053,
+      "path": "original/obj/flutter/shell/platform/embedder/embedder_as_internal_library.embedder_external_texture_resolver.o",
+      "bytes": 1902288,
+      "sha256": "4bff542afcb59e28a74407f494f6a8423c808925c944f400ecf1b5913846d691"
+    },
+    {
+      "input": 18292807459,
+      "path": "original/obj/flutter/shell/platform/embedder/embedder_as_internal_library.embedder.o",
+      "bytes": 9793456,
+      "sha256": "e10cfcd8c700d48a8d4a122865ce7f34ae14cdef2135c08cfda681f0ef1de9cc"
+    },
+    {
+      "input": 18292807459,
+      "path": "original/obj/flutter/shell/platform/embedder/embedder_as_internal_library.platform_view_embedder.o",
+      "bytes": 5137952,
+      "sha256": "e0031c1144b58efb1f844c4aa60d23d8a88c03af6ab2d6a8db770fccca872a8d"
+    }
+  ],
+  "compiler": [
+    {
+      "input": 18290279615,
+      "path": "spirv2air_cli",
+      "bytes": 881784,
+      "sha256": "39641e59cf574879564ec2e382ce54fa69fffe62004f18b8c01066ede798dbc1"
+    }
+  ],
+  "verifier": [
+    {
+      "input": 18292275716,
+      "path": "AIRRuntimeVerifier-unsigned.ipa",
+      "bytes": 28153,
+      "sha256": "a3c559dbebbdc25b7be574f5c13ebd839e791668073fd453f8d45e58880f4e62"
+    },
+    {
+      "input": 18292275716,
+      "path": "AIRRuntimeVerifier.app.tar.gz",
+      "bytes": 18272,
+      "sha256": "58190affed2c1461d723c81d2517019a4b6eb6265a9637818391a16c4496506f"
+    }
+  ],
+  "cumulative_actual_bytes": 578149298,
+  "cap_bytes": 600000000,
+  "note": "Both payload and independent readback supplement retained until March31. Selected exact members by source artifact/path/SHA in manifest; not full original ZIP reconstitution. Neither compiled nor executed anything. Public generated schema metadata and original proof supplement only, no Apple SDK or system binaries. Current target identity count unaffected."
+}
