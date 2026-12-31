@@ -1,0 +1,150 @@
+name: Full-precision legal SPIR-V variant of exact RelaxedPrecision Impeller inputs (iOS18)
+on:
+  push:
+    branches: [engine-spirv2air-offline-probe]
+    paths: ['.github/workflows/linux-spirv2air-relaxed-fullprecision.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  classify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Restore verified original inputs and existing converter (no rebuild)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p lab-output/spirv2air-relaxed-fullprecision
+          while read -r name id sha; do
+            timeout 90s gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$name.zip"
+            echo "$sha  $RUNNER_TEMP/$name.zip" | sha256sum -c
+            unzip -q "$RUNNER_TEMP/$name.zip" -d "$RUNNER_TEMP/$name"
+            echo "$name $id $sha" >> lab-output/spirv2air-relaxed-fullprecision/inputs.txt
+          done <<'PINS'
+          shaders 18292081518 3c67986e74ad28bb05a8c4fc194d11aee3508b7775987d81d4552d73f74ac24b
+          converter 18290279615 b90512bc36e29515c05f9850f2ccfd1f4e60b356838d3d38a7867e9a361e133b
+          PINS
+          chmod u+x "$RUNNER_TEMP/converter/spirv2air_cli"
+          "$RUNNER_TEMP/converter/spirv2air_cli" --version
+          sha256sum "$RUNNER_TEMP/converter/spirv2air_cli"
+      - name: Restore tools only if missing (bounded)
+        run: |
+          set -euo pipefail
+          if ! command -v spirv-val; then
+            timeout 90s sudo apt-get update -qq
+            timeout 3m sudo apt-get install -y --no-install-recommends spirv-tools
+          fi
+          for x in llvm-dis-20 llvm-dis-19 llvm-dis-18 llvm-dis; do if command -v "$x"; then echo "AIR_LLVM_DIS=$(command -v "$x")" >> "$GITHUB_ENV"; exit 0; fi; done
+          exit 1
+      - name: Prove full-precision selection preserves all non-relaxation instructions, then translate real shaders
+        run: |
+          set -euo pipefail
+          python3 - "$GITHUB_WORKSPACE/lab-output/spirv2air-relaxed-fullprecision" "$RUNNER_TEMP" <<'PY'
+          import pathlib, re, subprocess, hashlib, json, struct, sys, shutil, os
+          out,tmp=map(pathlib.Path,sys.argv[1:]); out=out.resolve(); cli=tmp/'converter/spirv2air_cli'; llvm_dis=os.environ['AIR_LLVM_DIS']
+          prior=tmp/'shaders'; old=json.loads((prior/'summary.json').read_text()); assert old['verified_container_count']==9 and old['inputs']==67
+          oldrows={x['shader']:x for x in old['results']}
+          sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          def run(args,log):
+              p=subprocess.run([str(a) for a in args],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=30)
+              log.write_text(p.stdout);return p
+          def inspect(path,name,stage,ver):
+              b=path.read_bytes();assert b[:4]==b'MTLB'
+              major,minor=struct.unpack_from('<HH',b,6); platform=struct.unpack_from('<H',b,4)[0]; ftype,os=b[10:12]; omin=struct.unpack_from('<HH',b,12)
+              total,fo,fs,po,ps,qo,qs,bo,bs=struct.unpack_from('<9Q',b,16)
+              assert (platform,ftype,os,omin,total,fo)==(1,0,0x82,(ver,0),len(b),88),(platform,ftype,os,omin,total,fo)
+              assert fo+4+fs+4==po and po+ps==qo and qo+qs==bo and bo+bs==len(b)
+              assert struct.unpack_from('<I',b,fo)[0]==1
+              pos=fo+4;size=struct.unpack_from('<I',b,pos)[0];end=pos+size;pos+=4;tags={}
+              while b[pos:pos+4]!=b'ENDT':
+                  tag=b[pos:pos+4].decode();n=struct.unpack_from('<H',b,pos+4)[0];pos+=6;tags[tag]=b[pos:pos+n];pos+=n;assert pos<=end
+              assert pos+4==end
+              assert len(tags['TYPE'])==1 and tags['TYPE'][0]==stage
+              assert struct.unpack('<Q',tags['MDSZ'])[0]==bs and struct.unpack('<3Q',tags['OFFT'])==(0,0,0)
+              air=b[bo:bo+bs]
+              assert tags['HASH']==hashlib.sha256(air).digest(),name
+              assert air[:4] in [bytes.fromhex('4243c0de'),bytes.fromhex('dec0170b')],air[:4].hex()
+              airfile=out/(name+'.air');airfile.write_bytes(air)
+              ll=out/(name+'.air.ll'); dis=run([llvm_dis,airfile,'-o',ll],out/(name+'.llvm-dis.log'))
+              ir=ll.read_text() if dis.returncode==0 else ''
+              return {'metallib_sha256':sha(path),'air_sha256':sha(airfile),'bytes':len(b),'platform':platform,'os_marker':hex(os),'min_ios':omin[0],'file_version':[major,minor],'function':tags['NAME'].rstrip(b'\0').decode(),'stage':stage,'air_language_version':list(struct.unpack('<4H',tags['VERS'])),'llvm_dis_exit':dis.returncode,'air_ir_triple':next((l for l in ir.splitlines() if l.startswith('target triple')),None)}
+          def decode(src):
+              data=src.read_bytes();assert len(data)%4==0
+              words=list(struct.unpack('<'+'I'*(len(data)//4),data));assert words[0]==0x07230203
+              at=5;ins=[]
+              while at<len(words):
+                  wc,op=words[at]>>16,words[at]&65535;assert wc>0 and at+wc<=len(words)
+                  ins.append((at,op,words[at:at+wc]));at+=wc
+              assert at==len(words)
+              return words[:5],ins
+          def fullprecision(src,dest):
+              # Khronos SPIR-V 2.14 permits 16..32-bit execution for decorated
+              # *32-bit* numerical values. Choose allowed 32-bit execution, not
+              # fake half support. Preserve all types, bindings, layout, actual
+              # storage widths, control flow, ops, constants, specialization,
+              # capabilities, execution modes, and every other decoration.
+              header,ins=decode(src)
+              assert not any(op in (73,74,75) for _,op,_ in ins),'decoration groups not handled'
+              keep=[];removed=[]
+              for off,op,w in ins:
+                  if op==71 and len(w)==3 and w[2]==0:
+                      removed.append({'word_offset':off,'instruction':'OpDecorate RelaxedPrecision','target_id':w[1]})
+                  elif op==72 and len(w)==4 and w[3]==0:
+                      removed.append({'word_offset':off,'instruction':'OpMemberDecorate RelaxedPrecision','target_id':w[1],'member':w[2]})
+                  else:keep.append(w)
+              words=header+[x for w in keep for x in w];dest.write_bytes(struct.pack('<'+'I'*len(words),*words))
+              h2,i2=decode(dest);assert h2==header and [w for _,_,w in i2]==keep
+              assert len(ins)-len(i2)==len(removed)
+              # Type/layout/operation equality is exact instruction equality,
+              # not an approximate disassembly comparison.
+              return {'removed':removed,'all_other_instruction_words_identical':True,'original_sha256':sha(src),'variant_sha256':sha(dest),'original_ops':len(ins),'variant_ops':len(i2),'explicit_float_types':[w[2] for _,op,w in ins if op==22],'explicit_integer_types':[w[2] for _,op,w in ins if op==21]}
+          cases=['linear_gradient_ssbo_fill.frag','radial_gradient_ssbo_fill.frag','uber_sdf_ssbo.frag','prefix_sum_test.comp','solid_fill.vert','compute_3d_test.comp']
+          rec=[]
+          for name in cases:
+              row=oldrows[name];r={'shader':name,'role':'target' if name in cases[:3] else 'negative_control' if name in cases[3:5] else 'positive_control','entry':row['entry']};rec.append(r)
+              src=prior/(name+'.spv');ref=prior/(name+'.json');msl=prior/(name+'.metal')
+              for p,h in [(src,row['spirv_sha256']),(ref,row['reflection_sha256']),(msl,row['msl_sha256'])]:
+                  assert sha(p)==h;shutil.copyfile(p,out/p.name)
+              assert json.loads(ref.read_text())['entrypoint']==row['entry']
+              for tag,p in [('original',src)]:
+                  q=run(['spirv-val',p],out/(name+'.'+tag+'.val.log'));assert q.returncode==0,q.stdout
+              a=out/(name+'.fullprecision.spv');r.update(fullprecision(src,a))
+              q=run(['spirv-val',a],out/(name+'.variant.val.log'));assert q.returncode==0,q.stdout
+              for tag,p in [('original',src),('variant',a)]:
+                  q=run(['spirv-dis',p,'-o',out/(name+'.'+tag+'.spvasm')],out/(name+'.'+tag+'.dis.log'));assert q.returncode==0,q.stdout
+              bindings=row['bindings'];r['bindings']=bindings;r['original_msl_slots']=row['msl_slots']
+              assert row['reflection_msl_slots_match'] and not row['msl_slots']['texture'] and not row['msl_slots']['sampler']
+              stage=row['stage'];expected=row['entry'];orig_out=out/(name+'.original.metallib');variant_out=out/(name+'.variant.metallib')
+              args=[cli,src,orig_out,'--platform','ios','--min-os','18','--entry-point',expected]+bindings
+              if stage==1:args+=['--direct-bindings']
+              q=run(args,out/(name+'.original.translate.log'));r['original_exit']=q.returncode;r['original_diagnostic']=q.stdout[-2000:]
+              args[1]=a;args[2]=variant_out;q=run(args,out/(name+'.variant.translate.log'));r['variant_exit']=q.returncode;r['variant_diagnostic']=q.stdout[-2000:]
+              if r['role']=='target':
+                  assert r['original_exit']!=0 and 'decoration 0' in r['original_diagnostic'] and r['removed'],r
+              elif r['role']=='negative_control':
+                  assert r['original_exit']!=0 and r['variant_exit']!=0 and r['original_diagnostic']==r['variant_diagnostic'],r
+              else:
+                  assert r['original_exit']==r['variant_exit']==0 and not r['removed'] and sha(src)==sha(a)
+                  assert sha(orig_out)==sha(variant_out)==row['metallib_sha256']
+              if q.returncode==0:
+                  r.update(inspect(variant_out,name,stage,18));assert r['function']==expected and r['llvm_dis_exit']==0
+                  assert r['air_ir_triple']=='target triple = "air64_v27-apple-ios18.0.0"'
+                  ir=(out/(name+'.air.ll')).read_text();assert re.search(r'\bdefine\b[^\n]*@'+re.escape(expected)+r'\(',ir)
+                  md=[l for l in ir.splitlines() if '!"air.buffer"' in l]
+                  slots=sorted(int(x) for l in md for x in re.findall(r'!"air.location_index", i32 (\d+), i32 1',l))
+                  assert slots==row['msl_slots']['buffer'];r['actual_air_buffer_slots']=slots;r['actual_air_buffer_metadata']=md
+                  dup=out/(name+'.duplicate.metallib');args[2]=dup;v=run(args,out/(name+'.replay.log'));assert v.returncode==0 and sha(dup)==sha(variant_out);dup.unlink();r['deterministic']=True
+                  r['name_slots_verified']=True
+              print('FULL_PRECISION_SHADER',json.dumps(r),flush=True)
+          summary={'source_spec':'https://registry.khronos.org/SPIR-V/specs/unified1/SPIRV.html#_relaxed_precision','converter_commit':'b8075d8e5ed43f5f0f4c2554629226daffb13370','results':rec,'new_candidate_count':sum(r['role']=='target' and r.get('name_slots_verified') and r.get('deterministic') for r in rec),'gpu_runtime_verified':False,'original_ios15_embed_replacements':0}
+          (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print('SUMMARY',json.dumps({k:v for k,v in summary.items() if k!='results'}),flush=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: linux-spirv2air-relaxed-fullprecision
+          path: lab-output/spirv2air-relaxed-fullprecision
+          retention-days: 30
+          if-no-files-found: error
