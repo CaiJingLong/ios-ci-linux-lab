@@ -22,7 +22,7 @@ for key,record in raw['records'].items():
  rows=[];other=[]
  for symbol,entries in observed.items():
   providers={r['install_name'] for r in entries if r.get('install_name')}
-  if any(re.search(r'/(SwiftUI|SwiftUICore|Translation)\.framework/',p) for p in providers):
+  if any((re.search(r'/(SwiftUI|SwiftUICore)\.framework/',p) or 'Translation' in p) for p in providers):
    rows.append({'symbol':symbol,'demangled':demangle(symbol),'observations':entries})
   elif any(word in symbol for word in ('SwiftUI','Translation','UIHostingController','translationPresentation')):
    other.append({'symbol':symbol,'demangled':demangle(symbol),'observations':entries})
@@ -31,13 +31,15 @@ for key,record in raw['records'].items():
  # inventory; not proof the system doesn't export it. Trace wrapper internal
  # calls and compatibility static force-load have different provider classes.
  assert rows
- loaded=[d for d in record['load_dylibs'] if re.search(r'/(SwiftUI|SwiftUICore|Translation)\.framework/',d['install_name'])]
+ loaded=[d for d in record['load_dylibs'] if (re.search(r'/(SwiftUI|SwiftUICore)\.framework/',d['install_name']) or 'Translation' in d['install_name'])]
  result['variants'][name]={'archive_member':key,'binary_sha256':record['binary_sha256'],'dylib_loads':loaded,'swiftui_translation_provider_symbols':rows,'other_mangling_mentions':other,'actual_trace_and_consumer_import_observations':actual}
  counts=collections.Counter()
  for row in rows:
   for p in {r.get('install_name') for r in row['observations']}:counts[p]+=1
  print('TRANSLATION_PROVIDER_COUNTS',name,dict(counts),flush=True)
  for row in rows:print('ACTUAL_SWIFTUI_TRANSLATION_IMPORT',name,json.dumps(row),flush=True)
+ for row in other:print('ACTUAL_OTHER_TRANSLATION_OR_SWIFTUI_MANGLING',name,json.dumps(row),flush=True)
+ print('ACTUAL_TRANSLATION_LOAD_COMMANDS',name,json.dumps(loaded),flush=True)
  for s,obs in actual.items():print('ACTUAL_TRACE_CONSUMER_PROVIDER_OBSERVATION',name,s,json.dumps(obs),flush=True)
 (out/'translation-runtime-import-boundary.json').write_text(json.dumps(result,indent=2)+'\n')
 print('SUMMARY',json.dumps({'variants':{n:{'native_sha256':v['binary_sha256'],'provider_entries':len(v['swiftui_translation_provider_symbols']),'trace_consumer_observed':sum(bool(x) for x in v['actual_trace_and_consumer_import_observations'].values()),'trace_consumer_unseen':sum(not x for x in v['actual_trace_and_consumer_import_observations'].values())} for n,v in result['variants'].items()},'claim':'metadata only, not SDK headers, Swift module, provider export catalog or runtime validation'}),flush=True)
