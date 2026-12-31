@@ -33,9 +33,38 @@ for r in ref.glob("public-import-contract.json"):
 # Exactly known public declarations and macros from old XNU userland section;
 # the complete XNU sysctl header has unrelated kernel/private dependencies.
 # Do not create implementations or pretend this is an SDK.
+
+# Recover the genuine small BSD typedef header. Both public XNU revisions
+# include this exact header from sys/types.h and have identical contents.
+# Use the complete source header, not a guessed alias or a replacement for
+# sys/types.h; only restore the required include at the sysctl boundary.
+import urllib.request
+pins=[
+    ("19c3b8c28c31cb8130e034cfb5df6bf9ba342d90","bsd/sys/types.h","0286b171ef667a64125f041296be82df91e22931","sys-types-old.h"),
+    ("f6217f891ac0bb64f3d375211650a4c1ff8ca1ea","bsd/sys/types.h","32e8af69a5d7ffcfa0103526067497a6c46e8e10","sys-types-modern.h"),
+    ("19c3b8c28c31cb8130e034cfb5df6bf9ba342d90","bsd/sys/_types/_u_int.h","161b3baf14192e3b90c355409581d89dd83f1457","u_int-old.h"),
+    ("f6217f891ac0bb64f3d375211650a4c1ff8ca1ea","bsd/sys/_types/_u_int.h","161b3baf14192e3b90c355409581d89dd83f1457","u_int-modern.h")
+]
+records=[]
+for rev,path,blob,leaf in pins:
+    url=f"https://raw.githubusercontent.com/apple-oss-distributions/xnu/{rev}/{path}"
+    data=urllib.request.urlopen(url,timeout=30).read()
+    assert hashlib.sha1(("blob "+str(len(data))+"\0").encode()+data).hexdigest()==blob,(path,blob)
+    (e/leaf).write_bytes(data)
+    records.append({"url":url,"blob":blob,"sha256":hashlib.sha256(data).hexdigest()})
+assert all(b"#include <sys/_types/_u_int.h>" in (e/f).read_bytes() for f in ("sys-types-old.h","sys-types-modern.h"))
+assert (e/"u_int-old.h").read_bytes()==(e/"u_int-modern.h").read_bytes()
+assert re.search(r"typedef\s+unsigned int\s+u_int;",(e/"u_int-old.h").read_text())
+typedefhdr=sdk/"usr/include/sys/_types/_u_int.h"
+typedefhdr.parent.mkdir(parents=True,exist_ok=True)
+existing_typedef=typedefhdr.is_file()
+if not existing_typedef:shutil.copyfile(e/"u_int-old.h",typedefhdr)
+else:assert re.search(r"typedef\s+unsigned int\s+u_int;",typedefhdr.read_text()),"Existing compatibility u_int header not source-equivalent"
+(out/"public-u-int-provenance.json").write_text(json.dumps({"sources":records,"selected_path":str(typedefhdr),"selected_sha256":hashlib.sha256(typedefhdr.read_bytes()).hexdigest(),"selected_exact_public_header":not existing_typedef,"sys_types_not_replaced":True,"type":"unsigned int","implementation":False},indent=2)+"\n")
+print("PUBLIC_U_INT_BSD_SOURCE_HEADER_VERIFIED",hashlib.sha256(typedefhdr.read_bytes()).hexdigest(),flush=True)
 sysctl=sdk/"usr/include/sys/sysctl.h";sysctl.parent.mkdir(parents=True,exist_ok=True)
 before=sysctl.read_text() if sysctl.is_file() else ""
-block="\n/* Public declaration subset of pinned XNU userland sysctl.h; no implementation. */\n#ifndef LAB_PUBLIC_SYSCTL_DECLARATIONS\n#define LAB_PUBLIC_SYSCTL_DECLARATIONS\n#include <sys/types.h>\n#include <stddef.h>\n"
+block="\n/* Public declaration subset of pinned XNU userland sysctl.h; no implementation. */\n#ifndef LAB_PUBLIC_SYSCTL_DECLARATIONS\n#define LAB_PUBLIC_SYSCTL_DECLARATIONS\n#include <sys/types.h>\n#include <sys/_types/_u_int.h>\n#include <stddef.h>\n"
 for name in ("CTL_HW","HW_CPU_FREQ"):
     line=re.search(r"(?m)^#define\s+"+name+r"\s+\d+.*$",old).group()
     block+="#ifndef "+name+"\n"+line+"\n#endif\n"
