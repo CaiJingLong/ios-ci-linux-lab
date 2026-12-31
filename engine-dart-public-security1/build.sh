@@ -136,6 +136,8 @@ curl -fLsS --retry 2 --max-time 120 https://raw.githubusercontent.com/apple-oss-
 test "$(git hash-object "$evidence/CFDictionary-public.h")" = b5c6194bd7ce6eea8774e6574413b46f998c9094
 curl -fLsS --retry 2 --max-time 120 https://raw.githubusercontent.com/apple-oss-distributions/CF/dc54c6bb1c1e5e0b9486c1d26dd5bef110b20bf3/CFArray.h -o "$evidence/CFArray-public.h"
 test "$(git hash-object "$evidence/CFArray-public.h")" = 96d98febdb012fd46a4975784125b7699fcf7eb5
+curl -fLsS --retry 2 --max-time 120 https://raw.githubusercontent.com/apple-oss-distributions/CF/dc54c6bb1c1e5e0b9486c1d26dd5bef110b20bf3/CFBase.h -o "$evidence/CFBase-array-public.h"
+test "$(git hash-object "$evidence/CFBase-array-public.h")" = aaca68ba7a1beaa6e6f1672b11a6f43cb7eda83a
 curl -fLsS --retry 2 --max-time 120 https://raw.githubusercontent.com/apple-oss-distributions/Security/db15acbe6a7f257a859ad9a3bb86097bfe0679d9/base/SecBase.h -o "$evidence/current-SecBase.h"
 test "$(git hash-object "$evidence/current-SecBase.h")" = 84fd5386f80fb9a2ea240198762353323d410c39
 curl -fLsS --retry 2 --max-time 120 https://raw.githubusercontent.com/dart-lang/sdk/a1c36d80a694895d4174b7229251261d7d524d2d/runtime/bin/security_context_macos.cc -o "$evidence/security_context_macos.cc"
