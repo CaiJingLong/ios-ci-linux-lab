@@ -42,7 +42,7 @@ sha256sum probes/* > probe-sha256.txt
 "$tmp/host-tests" | tee host-swift-results.log
 "$swiftc" -O -parse-as-library -module-name KeyboardPolicy -emit-object probes/KeyboardPolicy.swift -o "$tmp/HostPolicy.o"
 clang -DHOST_TEST -O2 -c probes/PolicyConsumer.c -o "$tmp/HostConsumer.o"
-"$swiftc" "$tmp/HostPolicy.o" "$tmp/HostConsumer.o" -o "$tmp/host-c-tests" > host-c-compile.log 2>&1 || { cat host-c-compile.log; exit 1; }
+"$swiftc" "$tmp/HostPolicy.o" "$tmp/HostConsumer.o" -lm -o "$tmp/host-c-tests" > host-c-compile.log 2>&1 || { cat host-c-compile.log; exit 1; }
 "$tmp/host-c-tests" | tee host-c-results.log
 # Genuine iPhoneOS18 minimum, same public embedded Swift compiler as prior run.
 "$swiftc" -v -target arm64-apple-ios18.0 -O -parse-as-library -enable-experimental-feature Embedded -wmo -module-name KeyboardPolicy -emit-object probes/KeyboardPolicy.swift -o KeyboardPolicy.o > device-swift-compile.log 2>&1 || { cat device-swift-compile.log; exit 1; }
