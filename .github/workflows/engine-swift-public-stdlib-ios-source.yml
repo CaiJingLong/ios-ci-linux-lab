@@ -1,0 +1,26 @@
+name: Actual public Swift source standard library iPhoneOS frontier on Linux
+on:
+  push:
+    branches: [engine-swift-public-stdlib-ios-source]
+    paths: ['.github/workflows/engine-swift-public-stdlib-ios-source.yml']
+permissions:
+  contents: read
+jobs:
+  source-stdlib:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify signed Linux toolchain and genuine upstream source module-building boundary
+        run: |
+          python3 -m py_compile swift-public-stdlib-ios-source/probe.py
+          bash swift-public-stdlib-ios-source/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: swift-public-stdlib-ios-source-evidence
+          path: lab-output/swift-public-stdlib-ios-source
+          retention-days: 90
+          if-no-files-found: error
