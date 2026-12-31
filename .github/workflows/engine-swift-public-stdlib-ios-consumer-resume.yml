@@ -1,0 +1,29 @@
+name: Resume actual source-built Swift target module native consumer without rebuild
+on:
+  push:
+    branches: [engine-swift-public-stdlib-ios-source]
+    paths: ['.github/workflows/engine-swift-public-stdlib-ios-consumer-resume.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  source-consumer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Restore exact real native Swift target module artifact and retry separate ordinary consumer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m py_compile swift-public-stdlib-ios-source/consumer-resume.py
+          bash swift-public-stdlib-ios-source/consumer-resume.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: swift-source-module-native-consumer-resume
+          path: lab-output/swift-public-stdlib-ios-consumer-resume
+          retention-days: 90
+          if-no-files-found: error
