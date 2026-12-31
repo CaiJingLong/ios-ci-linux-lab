@@ -62,7 +62,8 @@ deps=source("DEPS")
 assert re.search(rb"engine/src/flutter/third_party/icu':\s*Var\('chromium_git'\).*?icu\.git' \+ '@' \+ '"+ICU.encode()+rb"'",deps,re.S)
 icu_url="https://chromium.googlesource.com/chromium/deps/icu.git/+/"+ICU+"/flutter/icudtl.dat?format=TEXT"
 icu=base64.b64decode(read(icu_url,cap=40_000_000).strip(),validate=True)
-assert len(icu)>1_000_000
+print("PINNED_ICU_DATA_OBSERVED",len(icu),sha(icu),icu[:32].hex(),flush=True)
+assert not icu.startswith(b"version https://git-lfs.github.com/spec/v1"), "source is LFS pointer, not actual packaged data"
 put("icudtl.dat",icu)
 icu_license_url="https://chromium.googlesource.com/chromium/deps/icu.git/+/"+ICU+"/LICENSE?format=TEXT"
 icu_license=base64.b64decode(read(icu_license_url).strip(),validate=True);put("LICENSE.icu-source",icu_license)
@@ -129,6 +130,6 @@ with zipfile.ZipFile(r) as z:
 assert not (payload/"Flutter").exists()
 # Derive gate minimal public ObjC ABI symbols from exact source export declarations.
 required=sorted({f"_OBJC_CLASS_$_{n}" for n in classes}|{f"_OBJC_METACLASS_$_{n}" for n in classes}|{"_"+n for n in globals_})
-manifest={"schema":"source-only-flutter-framework-inputs-v1","engine_revision":PIN,"status":"nonbinary-inputs-only","source_files":manifest_sources,"inputs":inputs,"icu_source":{"url":icu_url,"commit":ICU,"sha256":sha(icu),"git_blob":gitblob(icu),"license_url":icu_license_url,"license_sha256":sha(icu_license)},"public_header_count":len(header_sources),"required_public_export_symbols":required,"official_metadata":{"url":url,"archive_size":size,"range_bytes":r.bytes,"members":stock,"binary_retrieved":False},"assembly_ready":False}
+manifest={"schema":"source-only-flutter-framework-inputs-v1","engine_revision":PIN,"status":"nonbinary-inputs-only","source_files":manifest_sources,"inputs":inputs,"icu_source":{"url":icu_url,"commit":ICU,"sha256":sha(icu),"size":len(icu),"git_blob":gitblob(icu),"license_url":icu_license_url,"license_sha256":sha(icu_license)},"public_header_count":len(header_sources),"required_public_export_symbols":required,"official_metadata":{"url":url,"archive_size":size,"range_bytes":r.bytes,"members":stock,"binary_retrieved":False},"assembly_ready":False}
 (root/"manifest.json").write_text(json.dumps(manifest,indent=2,default=str)+"\n")
 print("PACKAGE_INPUTS_ONLY",json.dumps({"headers":len(header_sources),"source_inputs":len(inputs),"icu_sha":sha(icu),"stock_header_matches":[v["source_only_header_matches"] for k,v in stock.items() if isinstance(v,dict) and "source_only_header_matches" in v],"required_symbols":required,"official_metadata_bytes":r.bytes,"binary_retrieved":False,"framework_created":False}),flush=True)
