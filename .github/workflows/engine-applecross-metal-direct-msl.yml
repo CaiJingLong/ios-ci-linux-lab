@@ -1,0 +1,161 @@
+name: Independent direct Flutter MSL on Linux
+on:
+  push:
+    branches: [engine-applecross-metal-direct-msl]
+    paths: ['.github/workflows/engine-applecross-metal-direct-msl.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  representative:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Restore verified original MSL and prior ABI artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/applecross-metal-direct-msl"
+          work="$RUNNER_TEMP/applecross-metal";mkdir -p "$out" "$work"
+          while read -r kind id sha run;do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" > "$out/input-$kind.json"
+            jq -e --arg sha "sha256:$sha" --argjson id "$id" --argjson run "$run" '.id==$id and .expired==false and .digest==$sha and .workflow_run.id==$run' "$out/input-$kind.json"
+            timeout 90s gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$work/$kind.zip"
+            echo "$sha  $work/$kind.zip" | sha256sum -c
+          done <<'PINS'
+          shaders 18292081518 3c67986e74ad28bb05a8c4fc194d11aee3508b7775987d81d4552d73f74ac24b 52874006116
+          entity 18331126069 2db0c48be8b24412b59d30c05b4e28938f72996e9971b6726731460f00c60a14 52967854476
+          modern 18329339364 578637936d554c08c9cdc718687145445481f36cc1f23159db8f18dd90133009 52964832475
+          framebuffer 18329193235 a7a983e262d388f0f547b5caeb1003cda6544ad3bb732e1bc3513896142de708 52965618362
+          PINS
+      - name: Build Apache licensed pinned metal Rust tools and exact open LLVM
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/applecross-metal-direct-msl";work="$RUNNER_TEMP/applecross-metal"
+          exec > >(tee "$out/build.log") 2>&1
+          pin=7cdda1c3e6a45f44b563a32edb7c8c4affa9b0ce
+          src="$work/source";git init -q "$src";git -C "$src" remote add origin https://github.com/apple-cross-toolchain/rules_applecross.git
+          timeout 2m git -C "$src" fetch --depth 1 origin "$pin";git -C "$src" checkout --detach FETCH_HEAD
+          test "$(git -C "$src" rev-parse HEAD)" = "$pin"
+          while read -r path blob;do
+            test "$(git -C "$src" hash-object "$src/$path")" = "$blob"
+            printf '%s %s %s\n' "$pin" "$path" "$blob" >> "$out/public-source-pins.txt"
+          done <<'PINS'
+          LICENSE d645695673349e3947e8e5ae42332d0ac3164cd7
+          tools/apple_tools/Cargo.lock 085d7e6a62244074fe3c763f0f5709ee3804842f
+          tools/apple_tools/crates/metal/Cargo.toml 05be0e23c2b6b6d8c9811a0ec570e5e2d7ccb49d
+          tools/apple_tools/crates/metal/src/target.rs 29b8e10482536cf5670ee68bb01f4aab1a78f6a1
+          tools/apple_tools/crates/metal/src/driver.rs d2b2636d2006592a1bc3bf991f80d83d22daf63d
+          tools/apple_tools/crates/metal/include/metal_stdlib 1c404448aff388f2064945e6b221c4da867cf017
+          toolchain/metal_llvm.bzl 1bc39d0e9f8044a90291afc2d4223d86ca8319da
+          toolchain/metal_clang.sha256 8a5c2da141315c7fe6cd6d1ade1030188f6d0ee1
+          PINS
+          cp "$src/LICENSE" "$out/LICENSE-applecross.txt";cp "$src/tools/apple_tools/Cargo.lock" "$out/Cargo.lock"
+          cp "$src/tools/apple_tools/crates/metal/src/target.rs" "$out/target.rs"
+          cp "$src/toolchain/"{metal_llvm.bzl,metal_clang.sha256} "$out/"
+          name=clang+llvm-15.0.6-bf16-x86_64-linux-gnu
+          curl -fLsS --max-time 90 --retry 2 "https://github.com/apple-cross-toolchain/rules_applecross/releases/download/metal-clang-15.0.6-bf16.13/$name.tar.xz" -o "$work/$name.tar.xz"
+          echo "a3a25b4808956257c5d90d6a40aaae7fad101d0ea9d7c6e4fe527df83c3e78ac  $work/$name.tar.xz" | sha256sum -c
+          tar -tJf "$work/$name.tar.xz" > "$out/llvm-archive-members.txt"
+          if grep -E '(^|/)(Xcode[.]app|[^/]+[.]sdk|iPhoneOS[.]platform|MacOSX[.]platform)(/|$)' "$out/llvm-archive-members.txt";then exit 3;fi
+          tar -xJf "$work/$name.tar.xz" -C "$work"
+          "$work/$name/bin/clang" --version; "$work/$name/bin/opt" --version
+          rustc --version;cargo --version
+          export CARGO_TARGET_DIR="$work/cargo-target";cd "$src/tools/apple_tools"
+          timeout --kill-after=10s 6m cargo build --locked -p metal --bin metal --bin metallib &
+          pid=$!
+          while kill -0 "$pid" 2>/dev/null; do echo "RUST_BUILD_HEARTBEAT $(date -u +%FT%TZ)";sleep 10;done
+          wait "$pid"
+          sha256sum "$CARGO_TARGET_DIR/debug/"{metal,metallib} > "$out/tool-sha256.txt"
+      - name: Five exact original MSL stages and one target contrast
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/applecross-metal-direct-msl";work="$RUNNER_TEMP/applecross-metal"
+          python3 - "$out" "$work" <<'PY'
+          import json,hashlib,zipfile,pathlib,sys,subprocess,struct,re,shutil
+          out,work=map(pathlib.Path,sys.argv[1:]);metal=work/'cargo-target/debug/metal';metallib=work/'cargo-target/debug/metallib';llvm=work/'clang+llvm-15.0.6-bf16-x86_64-linux-gnu/bin'
+          sha=lambda b:hashlib.sha256(b if isinstance(b,bytes) else b.read_bytes()).hexdigest()
+          def run(args,log,seconds=40):
+              try:
+                  q=subprocess.run(list(map(str,args)),capture_output=True,text=True,timeout=seconds);log.write_text(q.stdout+q.stderr);return q.returncode
+              except subprocess.TimeoutExpired as e:
+                  log.write_text(str(e));return 124
+          def tags(s):
+              i=0;r={}
+              while i<len(s):
+                  k=s[i:i+4].decode();i+=4
+                  if k=='ENDT':assert i==len(s);return r
+                  n=struct.unpack_from('<H',s,i)[0];i+=2
+                  assert k not in r and i+n<=len(s);r[k]=s[i:i+n];i+=n
+              raise AssertionError('ENDT missing')
+          def inspect(p,name,stage,target):
+              b=p.read_bytes();assert b[:4]==b'MTLB';header=struct.unpack_from('<6H',b,4)
+              vers=(2,4,2,4) if target==15 else (2,0,2,0)
+              assert header==(1,2,7,0,0,0),(header,target)
+              total,fo,fs,po,ps,qo,qs,bo,bs=struct.unpack_from('<9Q',b,16)
+              assert struct.unpack_from('<I',b,fo)[0]==1 and total==len(b)==bo+bs and fo==88 and fo+fs+8==po and po+ps==qo and qo+qs==bo
+              cursor=fo+4;n=struct.unpack_from('<I',b,cursor)[0];ft=tags(b[cursor+4:cursor+n]);cursor+=n
+              assert ft['NAME'].rstrip(b'\0').decode()==name and ft['TYPE']==bytes([stage]) and struct.unpack('<4H',ft['VERS'])==vers
+              px,qx,bx=struct.unpack('<3Q',ft['OFFT']);size=struct.unpack('<Q',ft['MDSZ'])[0];air=b[bo+bx:bo+bx+size]
+              assert len(air)==size and ft['HASH']==hashlib.sha256(air).digest() and air[:4]==b'\xde\xc0\x17\x0b'
+              pn=struct.unpack_from('<I',b,po+px)[0];pt=tags(b[po+px+4:po+px+4+pn])
+              qn=struct.unpack_from('<I',b,qo+qx)[0];assert not tags(b[qo+qx+4:qo+qx+4+qn])
+              ap=out/(p.stem+'.linked.air');ap.write_bytes(air);ll=out/(p.stem+'.linked.ll')
+              assert run([llvm/'llvm-dis',ap,'-o',ll],out/(ap.name+'.dis.log'))==0
+              ir=ll.read_text();triple='air64_v2%d-apple-ios%d.0.0'%(vers[1],target);assert 'target triple = "'+triple+'"' in ir
+              assert re.search(r'^define\s+.*?@'+re.escape(name)+r'\(',ir,re.M)
+              assert '!air.'+['vertex','fragment','kernel'][stage]+' =' in ir
+              assert cursor+4==po and b[cursor:po]==b'ENDT'
+              return {'sha256':sha(b),'bytes':len(b),'header':list(header),'entry':name,'stage':stage,'air_sha256':sha(air),'public_tags':{k:v.hex() for k,v in pt.items()},'ir_path':ll.name,'triple':triple,'profile':list(vers)}
+          def stage_md(ir):
+              nodes={int(m.group(1)):m.group(2) for m in re.finditer(r'^!(\d+) = (?:distinct )?(!\{.*\})$',ir,re.M)}
+              stage=[]
+              for v in nodes.values():
+                  if any('!"air.'+x+'"' in v for x in ('vertex_input','vertex_output','position','buffer','render_target','fragment_input','texture','sampler')):
+                      for _ in range(5):v=re.sub(r'(?<=[, ])!(\d+)(?=[,}])',lambda m:nodes[int(m.group(1))],v)
+                      stage.append(v)
+              return sorted(stage)
+          def translate(source,label,target=15):
+              air=out/(label+'.air');log=out/(label+'.metal.log')
+              ret=run([metal,'--llvm-bin',llvm,'-c','-target','air64-apple-ios%d.0'%target,'-ffast-math','-o',air,source],log,50)
+              if ret or not air.exists():return {'status':'compile-failed','exit':ret,'diagnostic':log.read_text()[-3500:]}
+              p=out/(label+'.metallib');ret=run([metallib,'--llvm-bin',llvm,'-o',p,air],out/(label+'.metallib.log'),40)
+              if ret or not p.exists():return {'status':'metallib-failed','exit':ret,'diagnostic':(out/(label+'.metallib.log')).read_text()[-3500:]}
+              return {'status':'compiled','air_path':str(air),'lib_path':str(p)}
+          c=out/'control.metal';c.write_text('#include <metal_stdlib>\nusing namespace metal;\nkernel void lab_add(device float* dst [[buffer(0)]], uint idx [[thread_position_in_grid]]) { dst[idx] = float(idx) + 1.0; }\n')
+          cr=translate(c,'control');assert cr['status']=='compiled',cr
+          cv=inspect(pathlib.Path(cr['lib_path']),'lab_add',2,15)
+          n=out/'invalid.metal';n.write_text(c.read_text().replace('float(idx) + 1.0','not_defined(idx)'))
+          nr=translate(n,'invalid');assert nr['status']=='compile-failed' and not (out/'invalid.air').exists()
+          cases=[('clip.vert','entity',0),('clip.frag','entity',1),('glyph_atlas.frag','entity',1),('linear_gradient_ssbo_fill.frag','modern',1),('framebuffer_blend.frag','framebuffer',1)]
+          records=[];raw=zipfile.ZipFile(work/'shaders.zip');shaders={r['shader']:r for r in json.loads(raw.read('summary.json'))['results']}
+          priors={g:zipfile.ZipFile(work/(g+'.zip')) for g in ('entity','modern','framebuffer')}
+          previous_dis=next((shutil.which(n) for n in ('llvm-dis-20','llvm-dis-19','llvm-dis-18','llvm-dis') if shutil.which(n)),None);assert previous_dis
+          for shader,group,stage in cases:
+              row=shaders[shader];entry=row['entry'];source=out/(shader+'.metal')
+              source.write_bytes(raw.read(shader+'.metal'));assert sha(source)==row['msl_sha256']
+              refl=out/(shader+'.reflection.json');refl.write_bytes(raw.read(shader+'.json'));assert sha(refl)==row['reflection_sha256']
+              prior=priors[group];pr=next(r for r in json.loads(prior.read('summary.json'))['results'] if r['entry']==entry)
+              old=out/(shader+'.prior.air');old.write_bytes(prior.read(shader+'.legacy.air'));assert sha(old)==pr['air_sha256']
+              oldll=out/(shader+'.prior.ll');assert run([previous_dis,old,'-o',oldll],out/(shader+'.prior.dis.log'))==0
+              for target in ([15,11] if shader=='clip.vert' else [15]):
+                label=shader+'.ios%d'%target;result={'shader':shader,'entry':entry,'stage':stage,'source_sha256':sha(source),'target_requested':target,'original_official_air_sha256':pr['original_official_air_sha256'],'prior_source_generated_air_sha256':pr['air_sha256'],'physical_gpu_verified':False,'is_original_iOS11_MSL12_profile':False}
+                try:
+                  tr=translate(source,label,target);result.update(tr)
+                  if tr['status']=='compiled':
+                      assert sha(source)==row['msl_sha256']
+                      info=inspect(pathlib.Path(tr['lib_path']),entry,stage,target);actual=stage_md((out/info['ir_path']).read_text());expected=stage_md(oldll.read_text())
+                      result.update(container=info,exact_prior_original_abi_stage_metadata=(actual==expected),exact_prior_original_public_tags=(info['public_tags']==pr['public_attribute_tags']),actual_stage_metadata=actual,expected_prior_stage_metadata=expected,independent_air_not_previous=(info['air_sha256']!=pr['air_sha256']),independent_air_not_official=(info['air_sha256']!=pr['original_official_air_sha256']))
+                except Exception as e:result.update(status='structural-failed',diagnostic=repr(e))
+                records.append(result);print('MSL_DIRECT',json.dumps(result),flush=True)
+          positive=[r for r in records if r['status']=='compiled' and 'container' in r]
+          summary={'source_system':'apple-cross-toolchain/rules_applecross','source_pin':'7cdda1c3e6a45f44b563a32edb7c8c4affa9b0ce','source_license':'Apache-2.0','open_llvm_pin':'metal-clang-15.0.6-bf16.13','apple_sdk_downloaded':False,'original_flutter_engine_pin':'95122026668d749d712dbdb069255e7385e5029f','original_legacy_profile':[2,0,1,2],'control':cv,'invalid_source_rejected':True,'actual_original_msl_trials':len(records),'structural_success':len(positive),'exact_abi_match_count':sum(r['exact_prior_original_abi_stage_metadata'] and r['exact_prior_original_public_tags'] for r in positive),'actual_legacy_original_profile_candidates':0,'physical_gpu_verified':False,'results':records}
+          (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print('DIRECT_MSL_SUMMARY',json.dumps({k:v for k,v in summary.items() if k not in ('results','control')}),flush=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: independent-applecross-metal-direct-msl
+          path: lab-output/applecross-metal-direct-msl
+          retention-days: 90
