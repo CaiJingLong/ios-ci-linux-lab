@@ -34,3 +34,15 @@ with zipfile.ZipFile(p) as z:
  unique={json.dumps(x,sort_keys=True):x for x in rows}
  rows=list(unique.values());(out/"actual-selected-geometry-rows.json").write_text(json.dumps(rows,indent=2)+"\n")
  for x in rows:print("SELECTED_GEOMETRY_ROW",json.dumps(x)[:10000],flush=True)
+
+ if "selected-inputs.json" in z.namelist():
+  d=json.loads(z.read("selected-inputs.json"))
+  print("SELECTED_INPUTS_KEYS",list(d),flush=True)
+  h="677767a1e717df743fa5f3c00a279bcfc132e478fedd931dbcd2ec01c3d39835"
+  for key,value in d.items():
+   if isinstance(value,dict) and h in value:
+    print("SELECTED_SKIA_PROVENANCE",key,json.dumps(value[h]),flush=True)
+  for row in rows:
+   if not row.get("artifact"):continue
+   e=row.get("evidence",{})
+   print("SELECTED_COMPACT",json.dumps(dict(artifact=row.get("artifact"),target=row.get("target",e.get("target")),native_sha256=e.get("native_sha256",row.get("native_sha256")),raw_sha256=e.get("original_sha256",row.get("raw_sha256")),native_path=e.get("native_path"),raw_path=e.get("original_path"),status=e.get("status"),source_change=e.get("source_change"),profile=e.get("profile"))),flush=True)
