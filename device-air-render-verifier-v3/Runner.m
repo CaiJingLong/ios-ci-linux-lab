@@ -627,6 +627,7 @@ static BOOL TestComputeRow(id<MTLDevice> device, NSString *root, NSDictionary *r
   return referenceOK&&offlineOK;
 }
 #include "V3Fixtures.inc"
+#include "V3GradientFramebuffer.inc"
 
 @protocol UIApplicationDelegate
 @end
@@ -709,8 +710,10 @@ static BOOL TestComputeRow(id<MTLDevice> device, NSString *root, NSDictionary *r
     id<MTLLibrary> modern=AuditFullGroup(device,root,@"Modern SSBO",@"ModernGroupManifest",5,report);Present(_text,report);
     id<MTLLibrary> framebuffer=AuditFullGroup(device,root,@"Framebuffer",@"FramebufferGroupManifest",2,report);Present(_text,report);
     BOOL glyph=GlyphGate(device,entity,report);Present(_text,report);
+    BOOL gradient=ModernGate(device,entity,modern,report);Present(_text,report);
+    BOOL fb=FramebufferGate(device,framebuffer,report);Present(_text,report);
     AuditAccessibility(report);Present(_text,report);
-    [report appendFormat:@"\nV3 independent group metadata verdicts: Entity %@; Modern %@; Framebuffer %@; Glyph specialization %@. AX probe above is independent data, not aggregate PASS.\n",entity?@"PASS":@"FAIL",modern?@"PASS":@"FAIL",framebuffer?@"PASS":@"FAIL",entity?(glyph?@"PASS":@"FAIL"):@"NOT RUN"];
+    [report appendFormat:@"\nV3 independent group metadata verdicts: Entity %@; Modern %@; Framebuffer %@; Glyph specialization %@; Modern linear runtime SSBO %@; Framebuffer actual input color %@. AX probe above is independent data, not aggregate PASS.\n",entity?@"PASS":@"FAIL",modern?@"PASS":@"FAIL",framebuffer?@"PASS":@"FAIL",entity?(glyph?@"PASS":@"FAIL"):@"NOT RUN",(entity&&modern)?(gradient?@"PASS":@"FAIL"):@"NOT RUN",framebuffer?(fb?@"PASS":@"FAIL"):@"NOT RUN"];
     [(id)entity release];[(id)modern release];[(id)framebuffer release];
     [report appendFormat:@"\n=== Independent verdicts ===\nCOMPUTE original references and modern offline: %@ (%lu/%lu).\nARM 1 Original MSL render: %@\nARM 2 Linux iOS18 offline render: %@\nARM 3 Linux legacy combined render: %@\nLegacy individual separate diagnostic: %@\nCOMPLETE. Completion is not an aggregate PASS. Standalone Metal subset only; no actual Flutter Engine, first-frame execution, complete all-shader execution or iOS15 device-runtime claim.\n",
       passed==2&&computeCount==2?@"PASS":@"FAIL",passed,computeCount,reference?@"PASS":@"FAIL",offline?@"PASS":@"FAIL",legacy?@"PASS":([legacyManifest count]==10?@"FAIL":@"NOT RUN"),diagnosticRan?(diagnostic?@"PASS":@"FAIL"):@"NOT RUN"];
