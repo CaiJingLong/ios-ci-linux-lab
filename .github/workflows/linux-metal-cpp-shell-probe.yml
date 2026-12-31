@@ -1,0 +1,46 @@
+name: Exact original Metal shell device targets, public Metal-cpp API evidence
+on:
+  push:
+    branches: [engine-metal-cpp-shell-probe]
+    paths: ['.github/workflows/linux-metal-cpp-shell-probe.yml','engine-metal-cpp-shell-probe/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  graphics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify exact missing target, prior public-header profile and true schema inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p lab-output/engine-metal-cpp-shell-probe
+          while read -r name id sha; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$name.zip"
+            echo "$sha  $RUNNER_TEMP/$name.zip" | sha256sum -c
+            unzip -q "$RUNNER_TEMP/$name.zip" -d "$RUNNER_TEMP/$name"
+            echo "$name artifact=$id sha256=$sha" >> lab-output/engine-metal-cpp-shell-probe/input-artifacts.txt
+          done <<'INPUTS'
+          current-index 18245960558 e14f694724f8b767a58a78fb2f6383948eaf3f0b998837d2b47989695a5a1ca3
+          flutter-runtime-inventory 18232956282 6546b180cd5fcd31ed0f2aba335e11a1d95b812de2f5f28711ca5bcf011bf78b
+          tonic-profile 18233163950 da8c802a9b93c0067497994e443d73cf46c9b3c905b69698082b92f227eed388
+          flutter-runtime-prior 18235151525 8bbc0c9bd93a146043c92b8fb41535ff35c0d3141a943c20a58a8c548e390567
+          reflection-prior 18241298655 8f0e77a62ea3804083a9b1cca6dd87cf64b2ed4ad5723ab080e4f77cbab833da
+          entity-retry-prior 18240864862 e175701e116045f9faefe56ab8f600e454e750d682a8854de10664499bf13d69
+          reflection-final 18241619862 bc7d3e08be0a46db4045ceffc35c48ee1849fef4497ea1d59f719731124cd95e
+          actual-graph 18246390530 bb47077837484a53893ef0d39ad2352e0aa02d3514e9f4ee0127a2ffded5dc75
+          recent-shell17 18244868172 5a9fd07a8293640af4f0311be8a8f49d781fb90759b2d19c515804e4aed4bc2e
+          recent-embedder18 18246722563 480f06128e24bf7bf0e762ddf3ff8670444a35bdef9219e756e981e3240bb87f
+          INPUTS
+      - name: Batch original GN device commands, ABI verification and partial retention
+        run: bash engine-metal-cpp-shell-probe/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: metal-cpp-shell-native-probe
+          path: lab-output/engine-metal-cpp-shell-probe
+          retention-days: 14
