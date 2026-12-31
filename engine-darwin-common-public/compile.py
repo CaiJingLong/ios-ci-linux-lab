@@ -5,9 +5,11 @@ build,tools,out,work=map(lambda p:pathlib.Path(p).resolve(),sys.argv[1:5])
 rows=json.loads((out/"darwin-common-exact-missing.json").read_text())
 assert len(rows)==48
 selection={
-"flutter_framework_source.FlutterCallbackCache.o":"1d752ebcccb4e19a65e8aabe22506c6b4cdcdd6e",
-"flutter_framework_source.platform_message_handler_ios.o":"06110e1b5b7890afa09ab7bf78ee3e83cd2218cf",
-"flutter_framework_source.FlutterUndoManagerPlugin.o":"32810dcacc9c18695a5e61edad99ca7b0d935bf0"}
+"flutter_framework_source.KeyCodeMap.g.o":"d8303ab129b27046792389a69e4a50ce48c9a62b",
+"flutter_framework_source.FlutterSharedApplication.o":"6589a825dd0eface5a7b4c04a7ef75812675a84d",
+"flutter_framework_source.FlutterSpellCheckPlugin.o":"a32ba843504cea824c94acfc661c65d625e1c518"}
+prior3=json.loads((out/"prior-three-manifest.json").read_text());assert prior3["requested"]==prior3["native_verified"]==3
+assert not (set(selection) & {pathlib.Path(x["target"]).name for x in prior3["objects"]})
 prior=json.loads((out/"prior-four-manifest.json").read_text());assert prior["native_verified"]==prior["requested"]==4
 assert not (set(selection) & {pathlib.Path(x["target"]).name for x in prior["objects"]})
 rows=[r for r in rows if pathlib.Path(r["target"]).name in selection]
