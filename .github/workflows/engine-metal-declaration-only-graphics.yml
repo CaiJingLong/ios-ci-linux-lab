@@ -1,0 +1,220 @@
+name: Exact original Metal consumers with genuine declaration-only header generator
+on:
+  push:
+    branches: [engine-metal-declaration-only-graphics-20261231]
+    paths: ['.github/workflows/engine-metal-declaration-only-graphics.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  graphics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Reuse exact prior generated schemas, reflection and original ordered target records
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p lab-output/engine-metal-cpp-shell-probe
+          while read -r name id sha; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$name.zip"
+            echo "$sha  $RUNNER_TEMP/$name.zip" | sha256sum -c
+            unzip -q "$RUNNER_TEMP/$name.zip" -d "$RUNNER_TEMP/$name"
+            echo "$name artifact=$id sha256=$sha" >> lab-output/engine-metal-cpp-shell-probe/input-artifacts.txt
+          done <<'INPUTS'
+          latest-canonical 18324770207 8a3f6b9cce12a750b210054990af3624bf76f8fb2d2358af594aa3e6d7cb5593
+          historical-plan 18207972764 a68df66c3484d93b52749047bace7bb0c7ab61748c41b0118ac4f85732df5374
+          flutter-runtime-inventory 18232956282 6546b180cd5fcd31ed0f2aba335e11a1d95b812de2f5f28711ca5bcf011bf78b
+          flutter-runtime-prior 18235151525 8bbc0c9bd93a146043c92b8fb41535ff35c0d3141a943c20a58a8c548e390567
+          reflection-prior 18241298655 8f0e77a62ea3804083a9b1cca6dd87cf64b2ed4ad5723ab080e4f77cbab833da
+          entity-retry-prior 18240864862 e175701e116045f9faefe56ab8f600e454e750d682a8854de10664499bf13d69
+          reflection-final 18241619862 bc7d3e08be0a46db4045ceffc35c48ee1849fef4497ea1d59f719731124cd95e
+          INPUTS
+      - name: Batch only the two original missing consumers, never generate or embed shader bytes
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("engine-metal-cpp-darwin-graphics/build.sh");s=p.read_text()
+          start=s.index('    python3 - "$out" "$RUNNER_TEMP/flutter-runtime-inventory/coverage-targets.csv"')
+          stop=s.index('    mapfile -t targets',start)
+          s=s[:start]+r'''    python3 - "$out" "$RUNNER_TEMP/latest-canonical" <<'PY'
+          import json,pathlib,sqlite3,sys
+          out,index=map(pathlib.Path,sys.argv[1:])
+          db=sqlite3.connect((index/"symbol-provider-index.sqlite").resolve().as_uri()+"?mode=ro",uri=True)
+          assert db.execute("PRAGMA integrity_check").fetchone()[0]=="ok"
+          summary=json.loads((index/"link-graph-coverage-summary.json").read_text())
+          assert summary["expanded_link_required"]["targets"]==3077 and summary["expanded_link_required"]["any_exact_retained"]==3021
+          graph={r["target"]:r for r in json.loads((index/"link-required-map.json").read_text())}
+          names={"obj/flutter/shell/platform/darwin/graphics/graphics.FlutterDarwinContextMetalImpeller.o","obj/flutter/shell/platform/embedder/embedder_as_internal_library.embedder_surface_metal_impeller.o"}
+          actual=set((out/"all-portable-shell-device-targets.txt").read_text().splitlines())
+          assert names<=actual
+          selected=[]
+          for t in sorted(names):
+           r=graph[t]
+           assert r["scope"]=="device-object" and r["status"]=="missing-exact-retained-payload" and not r["candidates"]
+           idx=db.execute("SELECT source,status FROM targets WHERE target=?",(t,)).fetchone()
+           assert idx and idx[0]==r["source"]
+           assert db.execute("SELECT COUNT(*) FROM mappings JOIN objects USING(sha256) WHERE target=? AND objects.status IN('verified-native','verified-ir-not-native')",(t,)).fetchone()[0]==0
+           selected.append(t)
+          (out/"provider-device-targets.txt").write_text("\n".join(selected)+"\n")
+          (out/"coverage-evidence.json").write_text(json.dumps([graph[t] for t in selected],indent=2)+"\n")
+          print("EXACT_MISSING_TWO_METAL_CONSUMERS",selected,flush=True)
+          PY
+          '''+s[stop:]
+          # Both production source files stay untouched.
+          needle='    git -C "$checkout" diff --exit-code -- engine/src/flutter/shell/platform/darwin/graphics/FlutterDarwinContextMetalSkia.mm engine/src/flutter/shell/platform/darwin/graphics/FlutterDarwinExternalTextureMetal.mm'
+          assert s.count(needle)==1
+          s=s.replace(needle,'    git -C "$checkout" diff --exit-code -- engine/src/flutter/shell/platform/darwin/graphics/FlutterDarwinContextMetalImpeller.mm engine/src/flutter/shell/platform/embedder/embedder_surface_metal_impeller.mm')
+          # Prior profile's known public cache declaration is incomplete for actual context ctor.
+          # Independently recover exact public DocC C declaration; no system implementation.
+          at=s.index('    rc=0\n    python3 -u "$root/engine-metal-cpp-shell-probe/compile-batch.py"')
+          s=s[:at]+r'''    python3 - "$sdk" "$out" <<'PY'
+          import hashlib,json,pathlib,re,sys,urllib.request,urllib.parse
+          sdk,out=map(pathlib.Path,sys.argv[1:])
+          base="https://developer.apple.com/tutorials/data/documentation/corevideo/"
+          urls=[base+urllib.parse.quote("cvmetaltexturecachecreate(_:_:_:_:_:).json",safe=""),base+"cvmetaltexturecachecreate.json"]
+          doc=None
+          for url in urls:
+           try:
+            data=urllib.request.urlopen(url,timeout=25).read();value=json.loads(data)
+            if value.get("metadata",{}).get("externalID")=="c:@F@CVMetalTextureCacheCreate":doc=value;break
+           except (OSError,ValueError):pass
+          assert doc is not None,"Apple public declaration could not be verified"
+          found=set()
+          def walk(v):
+           if isinstance(v,dict):
+            if "tokens" in v and isinstance(v["tokens"],list):
+             try:t="".join(x["text"] for x in v["tokens"])
+             except (TypeError,KeyError):t=""
+             if all(x in t for x in ("CVMetalTextureCacheCreate","CFAllocatorRef","CFDictionaryRef","MTLDevice","CVMetalTextureCacheRef","CVReturn")) and ";" in t:found.add(t)
+            for x in v.values():walk(x)
+           elif isinstance(v,list):
+            for x in v:walk(x)
+          walk(doc)
+          assert len(found)==1,found
+          declaration=next(iter(found)).strip()
+          assert declaration.count("CVMetalTextureCacheCreate")==1 and declaration.endswith(";") and "{" not in declaration
+          cache=sdk/"System/Library/Frameworks/CoreVideo.framework/Headers/CVMetalTextureCache.h"
+          before=cache.read_text()
+          assert "CVMetalTextureCacheCreate(" not in before
+          assert before.count("CV_EXPORT void CVMetalTextureCacheFlush")==1
+          after=before.replace("CV_EXPORT void CVMetalTextureCacheFlush",declaration+"\nCV_EXPORT void CVMetalTextureCacheFlush")
+          cache.write_text(after)
+          import difflib
+          (out/"public-corevideo-create-declaration.patch").write_text("".join(difflib.unified_diff(before.splitlines(True),after.splitlines(True),fromfile="prior-public-compatibility",tofile="documented-cache-create")))
+          (out/"public-corevideo-create-declaration.json").write_text(json.dumps({"official_url":url,"doc_sha256":hashlib.sha256(data).hexdigest(),"precise_identifier":doc["metadata"]["externalID"],"actual_objc_declaration":declaration,"no_implementation":True},indent=2)+"\n")
+          print("PUBLIC_CACHE_CREATE_DECLARATION_VERIFIED",declaration,flush=True)
+          PY
+              # Replay only the exact public generator's input-independent declaration
+              # block. No source blob is fabricated/read, no .cc shader data is emitted.
+              python3 - "$src" "$src/out/ios_release" "$out" "$RUNNER_TEMP/historical-plan/ninja-commands.txt" <<'PY'
+          import ast,hashlib,json,pathlib,re,shlex,subprocess,sys,types
+          src,build,out,plan=map(pathlib.Path,sys.argv[1:])
+          generator=src/"flutter/impeller/tools/xxd.py";gni=src/"flutter/impeller/tools/embed_blob.gni";metal_gni=src/"flutter/impeller/tools/shaders_mtl.gni"
+          for file,blob in [(generator,"53e1dfc56a73e0b990189325f08a09e4783f4fd9"),(gni,"49c9f15a5c8af374d095c6289db0b7b39d2d979a"),(metal_gni,"0364d8cae91df16872175b004848cf5a13332710")]:
+           assert subprocess.check_output(["git","hash-object",str(file)],text=True).strip()==blob
+          assert 'script = "//flutter/impeller/tools/xxd.py"' in gni.read_text()
+          assert 'symbol_name = shaders_base_name' in metal_gni.read_text() and 'hdr = "$target_gen_dir/mtl/$shaders_base_name.h"' in metal_gni.read_text()
+          tree=ast.parse(generator.read_text())
+          main=next(x for x in tree.body if isinstance(x,ast.FunctionDef) and x.name=="main")
+          matches=[x for x in main.body if isinstance(x,ast.With) and any(isinstance(i.context_expr,ast.Call) and i.context_expr.args and isinstance(i.context_expr.args[0],ast.Name) and i.context_expr.args[0].id=="output_header" for i in x.items)]
+          assert len(matches)==1
+          block=matches[0]
+          # The exact block accesses no source, data_len, output_source, or bytes variables.
+          assert {x.id for x in ast.walk(block) if isinstance(x,ast.Name) and isinstance(x.ctx,ast.Load)}=={"open","output_header","output","args"}
+          assert {(x.value.id,x.attr) for x in ast.walk(block) if isinstance(x,ast.Attribute) and isinstance(x.value,ast.Name)}=={("output","write"),("args","symbol_name")}
+          code=compile(ast.Module(body=[block],type_ignores=[]),str(generator),"exec")
+          chosen={"entity_shaders","framebuffer_blend_shaders","modern_shaders"}
+          def actions(text):
+           found={}
+           for line in text.splitlines():
+            try:a=shlex.split(line)
+            except ValueError:continue
+            if "--symbol-name" not in a or "--output-header" not in a or not any(x.endswith("/xxd.py") for x in a):continue
+            n=a[a.index("--symbol-name")+1];hdr=a[a.index("--output-header")+1]
+            if n not in chosen or hdr!="gen/flutter/impeller/entity/mtl/"+n+".h":continue
+            item={"symbol_name":n,"output_header":hdr,"output_source":a[a.index("--output-source")+1],"original_source_blob":a[a.index("--source")+1]}
+            assert item["output_source"]==hdr[:-2]+".cc" and item["original_source_blob"].endswith(".metallib")
+            if n in found:assert found[n]==item
+            found[n]=item
+           assert set(chosen)==set(found),(chosen,found)
+           return found
+          old=actions(plan.read_text())
+          current=actions((out/"graphics-batch-commands.txt").read_text())
+          assert old==current,(old,current)
+          outheaders=out/"exact-declaration-only-headers";outheaders.mkdir()
+          proof={}
+          for n,r in sorted(old.items()):
+           dest=build/r["output_header"]
+           assert not dest.exists(),dest
+           dest.parent.mkdir(parents=True,exist_ok=True)
+           # Execute the unmodified original AST header-writer only, in a restricted
+           # variable environment that contains neither source data nor generator source-output path.
+           exec(code,{"__builtins__":{},"open":open,"output_header":str(dest),"args":types.SimpleNamespace(symbol_name=n)})
+           text=dest.read_text()
+           assert text.count("extern const unsigned char impeller_"+n+"_data[];")==1
+           assert text.count("extern const unsigned long impeller_"+n+"_length;")==1
+           assert 'extern "C" {' in text and "=" not in text
+           assert not (build/r["output_source"]).exists()
+           assert not (build/r["original_source_blob"]).exists()
+           (outheaders/dest.name).write_bytes(dest.read_bytes())
+           proof[n]={**r,"header_sha256":hashlib.sha256(dest.read_bytes()).hexdigest(),"header_only":True,"shader_payload_present":False}
+          (out/"exact-header-writer-block.txt").write_text(ast.get_source_segment(generator.read_text(),block)+"\n")
+          (out/"exact-shader-declaration-header-proof.json").write_text(json.dumps({"engine_pin":"95122026668d749d712dbdb069255e7385e5029f","generator_git_blob":"53e1dfc56a73e0b990189325f08a09e4783f4fd9","generator_original_header_ast_block_only":True,"historical_current_GN_action_arguments_equal":True,"data_and_length_types":"extern C const unsigned char[] / unsigned long","headers":proof,"shader_data_generated":False,"shader_payloads_present":False},indent=2)+"\n")
+          print("EXACT_PUBLIC_GENERATOR_DECLARATIONS_ONLY",json.dumps(proof),flush=True)
+          PY
+          '''+s[at:]
+          start=s.index('    python3 - "$out" "$clang_dir/bin/llvm-nm" <<\'PY\'')
+          stop=s.index('    exit 0',start)
+          s=s[:start]+r'''    python3 - "$out" "$clang_dir/bin/llvm-nm" <<'PY'
+          import pathlib,json,subprocess,sys
+          out,nm=map(pathlib.Path,sys.argv[1:])
+          m=json.loads((out/"metal-cpp-shell-native-manifest.json").read_text())
+          required={"_impeller_"+a+"_shaders_"+b for a in ("entity","framebuffer_blend","modern") for b in ("data","length")}
+          results=[]
+          for r in m["objects"]:
+           if "native_sha256" not in r:continue
+           p=out/"native"/r["target"]
+           def names(flag):
+            return {l.split()[0] for l in subprocess.check_output([str(nm),"--extern-only",flag,"--format=posix",str(p)],text=True).splitlines() if l.split()}
+           u=names("--undefined-only");d=names("--defined-only")
+           assert required<=u and not required&d,(r["target"],required-u,required&d)
+           assert any("ContextMTL" in x and "Create" in x for x in u)
+           if r["target"].endswith("FlutterDarwinContextMetalImpeller.o"):
+            assert "_OBJC_CLASS_$_FlutterDarwinContextMetalImpeller" in d and "_OBJC_METACLASS_$_FlutterDarwinContextMetalImpeller" in d
+            assert "_CVMetalTextureCacheCreate" in u
+           else:
+            assert any("EmbedderSurfaceMetalImpeller" in x for x in d)
+           results.append({"target":r["target"],"native_sha256":r["native_sha256"],"actual_undefined_shader_data_symbols":sorted(required),"shader_symbol_definitions":sorted(required&d),"all_actual_undefined":sorted(u),"actual_defined_count":len(d)})
+          (out/"shader-consumer-unresolved-imports.json").write_text(json.dumps({"verified":len(results),"original_source_compile_only":True,"shader_payloads_defined":False,"full_link":False,"results":results},indent=2)+"\n")
+          print("ORIGINAL_METAL_CONSUMER_NATIVE_UNDEFINED_SHADER_PAYLOADS",json.dumps(results),flush=True)
+          assert len(results)==2 and m["actual_cc1_equal_count"]==2
+          PY
+              test "$rc" = 0
+          '''+s[stop:]
+          p.write_text(s)
+          p=Path("engine-metal-cpp-shell-probe/compile-batch.py");s=p.read_text()
+          needle='        r["source_sha256"]=digest(source)'
+          assert s.count(needle)==1
+          s=s.replace(needle,needle+'''
+                  expected_blob={"graphics.FlutterDarwinContextMetalImpeller.o":"350ab38654575d369e064d72d22711ef15cecad8","embedder_as_internal_library.embedder_surface_metal_impeller.o":"87244db0d2da5941da1f3df169ab72d895d653fd"}[pathlib.Path(t).name]
+                  assert subprocess.check_output(["git","hash-object",str(source)],text=True).strip()==expected_blob
+                  r["upstream_source_git_blob"]=expected_blob
+                  r["compile_profile"]="exact original TU and historical CC1; exact xxd.py header-only generation; shader payload definitions absent; compile-only, no linkability claim"
+          ''')
+          p.write_text(s)
+          
+          PY
+          git diff -- engine-metal-cpp-darwin-graphics engine-metal-cpp-shell-probe > lab-output/engine-metal-cpp-shell-probe/consumer-compile-profile.patch
+          bash -n engine-metal-cpp-darwin-graphics/build.sh
+          python3 -m py_compile engine-metal-cpp-shell-probe/compile-batch.py
+          bash engine-metal-cpp-darwin-graphics/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: metal-exact-declaration-only-consumer-objects
+          path: lab-output/engine-metal-cpp-shell-probe
+          retention-days: 90
