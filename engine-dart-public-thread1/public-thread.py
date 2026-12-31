@@ -20,7 +20,7 @@ assert "int pthread_attr_setstacksize(pthread_attr_t *, size_t);" in pt
 assert "int pthread_attr_init(pthread_attr_t *);" in pt
 assert "int pthread_attr_destroy(pthread_attr_t *);" in pt
 assert re.search(r"(?m)^int\s+pthread_setname_np\(const char\*\);",pt)
-names=("mach/mach_traps.h","mach/std_types.h","mach/clock_types.h","mach/time_value.h","machine/endian.h","sys/_endian.h","sys/_types/_uuid_t.h")
+names=("mach/mach_traps.h","mach/std_types.h","mach/clock_types.h","mach/time_value.h","machine/endian.h","sys/_endian.h","sys/_types/_uuid_t.h","sys/_types.h","machine/_types.h","sys/_pthread/_pthread_types.h")
 installed=[]
 for n in names:
     p=usr/n;raw=evidence/n
@@ -40,6 +40,10 @@ proof=out/"public-abi-proofs";proof.mkdir(exist_ok=True)
 #include <mach/thread_act.h>
 #include <mach/thread_info.h>
 #include <stddef.h>
+#include <sys/types.h>
+static_assert(sizeof(uuid_t)==16 && sizeof(__darwin_uuid_t)==16);
+static_assert(sizeof(__darwin_pthread_attr_t)==64 && alignof(__darwin_pthread_attr_t)==8);
+static_assert(sizeof(__darwin_ino_t)==sizeof(ino_t) && sizeof(ino_t)==8);
 static_assert(sizeof(void*)==8 && sizeof(long)==8 && sizeof(pthread_t)==8);
 static_assert(sizeof(pthread_attr_t)==64 && alignof(pthread_attr_t)==8 && PTHREAD_CREATE_DETACHED==2);
 static_assert(sizeof(mach_port_name_t)==4 && sizeof(kern_return_t)==4);
