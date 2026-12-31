@@ -1,0 +1,41 @@
+name: Read exact public-compatible Metal MTLFeatureSet enum shape
+on:
+  push:
+    branches: [engine-metal-featureset-header-readback-20261231]
+    paths: ['.github/workflows/engine-metal-featureset-header-readback.yml']
+permissions:
+  contents: read
+jobs:
+  readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify exact pinned public release and inspect only Metal header
+        run: |
+          mkdir -p lab-output/metal-featureset-header-readback
+          curl -fLsS --retry 2 --max-time 180 https://github.com/kolabs-dev/isim/releases/download/v0.36.0/isim-0.36.0-linux-x86_64.tar.gz -o "$RUNNER_TEMP/isim.tar.gz"
+          echo "d8c53a24daa9eddbad0bc8e51efe93d3854c9f2d868f3d7f452102aa34746520  $RUNNER_TEMP/isim.tar.gz" | sha256sum -c
+          python3 - "$RUNNER_TEMP/isim.tar.gz" lab-output/metal-featureset-header-readback <<'PY'
+          import pathlib,sys,tarfile,re,hashlib,json
+          path,out=map(pathlib.Path,sys.argv[1:]);matches=[]
+          with tarfile.open(path,"r:gz") as tf:
+           for m in tf:
+            if not m.isfile() or not re.search(r"/Metal\.framework/Headers/[^/]+\.h$",m.name):continue
+            b=tf.extractfile(m).read();s=b.decode(errors="replace")
+            if "MTLFeatureSet" not in s:continue
+            lines=s.splitlines();context=set()
+            for i,l in enumerate(lines):
+             if "MTLFeatureSet" in l or "supportsFeatureSet" in l:
+              context.update(range(max(0,i-4),min(len(lines),i+5)))
+            matches.append({"path":m.name,"sha256":hashlib.sha256(b).hexdigest(),"git_blob":hashlib.sha1(("blob "+str(len(b))+"\0").encode()+b).hexdigest(),"context":[[i+1,lines[i]] for i in sorted(context)]})
+          assert matches
+          data={"archive_sha256":"d8c53a24daa9eddbad0bc8e51efe93d3854c9f2d868f3d7f452102aa34746520","headers":matches,"no_compile":True}
+          (out/"header-context.json").write_text(json.dumps(data,indent=2)+"\n")
+          for m in matches:print("MTLFEATURESET_HEADER",json.dumps(m),flush=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exact-public-compatible-metal-featureset-header-readback
+          path: lab-output/metal-featureset-header-readback
+          retention-days: 90
