@@ -1,0 +1,18 @@
+[
+  {
+    "id": 18294498471,
+    "name": "ios-profiler-metrics",
+    "sha": "be020cad783c961e941dc8011b342deab5ac89acd12fdf045144dfdbdbc6d806",
+    "expected_run": 52879765375,
+    "expected_head": "f0cd8e8429a1aacbcc7a488e6978ea9eb9ab2b57",
+    "expected_conclusion": "success",
+    "manifest": "manifest.json",
+    "format": "generic",
+    "expected_native": {
+      "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.profiler_metrics_ios.o": "c04a4925749b22c0b4c684c1d7acbeaa22c53bf37bec68a142c346addf07772d"
+    },
+    "expected_new": 1,
+    "policy": "candidate",
+    "role": "exact original iPhoneOS native source target"
+  }
+]
