@@ -628,6 +628,42 @@ with zipfile.ZipFile(trace_p) as z:
     batch_variants.append(trace_native_evidence)
 
 
+
+# Same exact TraceScope slot, new authentic ordinary Swift source-port using
+# standard AnyObject bridge, with genuine companion ObjC fail-closed NSString
+# class identity guard. Prior direct SPI variant is removed from link, not
+# silently retained or combined. Generic exports remain actual.
+trace_old_h=trace_h;trace_old_wrapper_h=trace_wrapper_h
+trace_h="c7f05cbf326c8be03334ccfdaac3c562260932e738557e0d2c48c5adf7affd9f"
+trace_wrapper_h="21117d7557c3873908e3b32869fab1391b8e2b5b31ecc90edb02b3f595e8ed04"
+standard_p=fetch(18334826988,"5da084d52fee3dd638320546ab9cffce47949d9f9476d3100cc419a4b0945a17",37688,52976054567,"012006b197f2716c203f3c8b7c5ad26833c58dac")
+swift_helper="_$ss38_bridgeAnythingNonVerbatimToObjectiveCyyXlxnlF"
+direct_spi="_$sSS23_bridgeToObjectiveCImplyXlyF"
+with zipfile.ZipFile(standard_p) as z:
+    bs=json.loads(z.read("standard-bridge-summary.json"))
+    assert bs["canonical_credit"]==0 and not bs["device_runtime_verified"] and bs["source_module_preserved"] and bs["source_generic_suffix_unchanged"]
+    assert bs["retired_direct_bridge_import"]==direct_spi and bs["NSString_identity_runtime_check_present"] and not bs["NSString_identity_runtime_check_executed"]
+    assert bs["old_native_objects_preserved"]=={"TraceScope.o":trace_old_h,"TracePort.o":trace_old_wrapper_h}
+    assert bs["native_swift"]["sha256"]==trace_h and bs["native_objc_wrapper"]["sha256"]==trace_wrapper_h
+    assert bs["native_swift"]["platform"]==bs["native_objc_wrapper"]["platform"]==2 and bs["native_swift"]["minimum"]==bs["native_objc_wrapper"]["minimum"]=="15.0.0"
+    assert bs["actual_dynamic_bridge_symbols"]==[swift_helper]
+    sh=z.read("InternalFlutterSwiftCommon.generated-internal-port.h")
+    assert sha(sh)==bs["header_sha256"] and re.search(rb"@interface\s+FlutterTraceScope\b",sh) and re.search(rb"-\s*\(void\)\s*end\b",sh)
+    guard=z.read("TracePort.m").decode()
+    assert 'objc_getClass("NSString")' in guard and "isKindOfClass:cls" in guard and guard.count("if (!FlutterTraceIsNSStringObject(object)) abort();")==2
+    save(trace_h,z.read("TraceScope.o"),18334826988,"TraceScope.o","native")
+    save(trace_wrapper_h,z.read("TracePort.o"),18334826988,"TracePort.o","native")
+    assert batch_add[trace_t]==trace_old_h and trace_t not in batch_raw
+    std_defs=nit(trace_h,"--defined-only");std_undef=nit(trace_h,"--undefined-only")
+    std_wdefs=nit(trace_wrapper_h,"--defined-only");std_wundef=nit(trace_wrapper_h,"--undefined-only")
+    assert required_defs<=std_defs and td<=std_defs and wd<=std_wdefs and "_FlutterTraceIsNSStringObject" in std_wdefs
+    assert direct_spi not in std_undef and swift_helper in std_undef and {"_objc_getClass","_abort","_OBJC_CLASS_$_FlutterTracing"}<=std_wundef
+    assert std_undef==set(bs["native_swift"]["native_undefined"]) and std_wundef==set(bs["native_objc_wrapper"]["native_undefined"])
+    batch_add[trace_t]=trace_h
+    td,tu,wd,wu=std_defs,std_undef,std_wdefs,std_wundef
+    trace_std_evidence={"actual_target":trace_t,"old_native":trace_old_h,"old_wrapper":trace_old_wrapper_h,"native_sha256":trace_h,"supplementary_wrapper_sha256":trace_wrapper_h,"actual_native_defs":sorted(td),"actual_native_undefined":sorted(tu),"actual_wrapper_defs":sorted(wd),"actual_wrapper_undefined":sorted(wu),"artifact":18334826988,"source_port_proof":bs,"canonical_credit":0,"no_raw_swift_ir_fabricated":True,"device_runtime_verified":False}
+    write(OUT/"genuine-swift-standard-bridge-replacement-evidence.json",trace_std_evidence)
+    batch_variants.append(trace_std_evidence)
 # Actual revised Accessibility source-port; replace old native-only bridge in
 # the SAME target slot. Real public Swift getters observed weak on the exact
 # same-pin release, guard preserved and actual ARC ownership independently
@@ -676,9 +712,9 @@ with zipfile.ZipFile(compat_art) as z:
     assert members==expected_members and len(set(members))==15
     all_defined=set();all_imports=set();compat_active=0
     for r in cs["results"]:
-        member=r["path"].replace("/","_")+".o";digest=r["native_sha256"];blob=z.read("native/"+member)
-        assert sha(blob)==digest==sha(subprocess.check_output([str(TOOLS/"llvm-ar"),"p",str(compat_path),member]))
-        save(digest,blob,18333492502,"native/"+member,"native")
+        member=r["path"].replace("/","_")+".o";digest=r["native_sha256"];compat_member_bytes=z.read("native/"+member)
+        assert sha(compat_member_bytes)==digest==sha(subprocess.check_output([str(TOOLS/"llvm-ar"),"p",str(compat_path),member]))
+        save(digest,compat_member_bytes,18333492502,"native/"+member,"native")
         assert r["native_audit"]["platform"]==2 and r["native_audit"]["minos"]==0xf0000 and r["exit"]==0
         d=nit(digest,"--defined-only");u=nit(digest,"--undefined-only")
         assert d==set(r["native_audit"]["defined"]) and u==set(r["native_audit"]["undefined"]),(member,d,u)
@@ -1040,6 +1076,39 @@ isx_refs=ind_actual.get("_isxdigit",[])
 if isx_refs:
     third_groups.setdefault(system_key,{})["_isxdigit"]=[{"source_backed_only":True,"artifact":18328645175,"actual_native_refs":isx_refs,"not_current_binary_provider":True}]
 write(OUT/"independent-provider-seven-plus-source-backed.json",{"metadata":independent7,"admitted":ind_admitted,"rejected":ind_rejected,"source_only_isxdigit":isxproof,"actual_isxdigit_refs":isx_refs})
+
+# Two separately verified public iPhoneOS app imports only. Both actual
+# strong references with independent iOS14/15 minimum observations, matched
+# to existing same-pin actual library contracts (not claimed same-pin symbol
+# exports or independent version numbers). No other independent names added.
+bridge_p=fetch(18335440449,"b2a35c3b6534cef105b30db42883c6616529850bd810a38d280cfad50b8c77eb",1752,52976735432,"9f9c1bc15c945bd395b39858d36e337ce1810768")
+with zipfile.ZipFile(bridge_p) as z: bridge_observed=json.loads(z.read("provider-observation.json"))
+verified_bridge_records={
+"0cd96b05d495eb39ef937430ba4131290ed41fb36b18612866e27f14aefec34a":("Aidoku/Aidoku","v0.9.1","565497e095bbd7f37d437d3d78a9be2676cec9f9c9e9f6248b8a8d6f8868ff18",[15,0,0],{swift_helper:("/usr/lib/swift/libswiftCore.dylib",42)}),
+"d534b6c1b8abb83c2b3cc1987a0b0ef70924e3b4e52c6126ac2b759c8f2ade34":("Aidoku/Aidoku","v0.4","9fe74d90a60ce30d388ab9e95f5e656f5a1cdb98e13e962d74d96bdcaf7a82fb",[14,0,0],{swift_helper:("/usr/lib/swift/libswiftCore.dylib",26),"_objc_getClass":("/usr/lib/libobjc.A.dylib",3)}),
+"1896be1b3de5923c6222192c1d02b04d6ad223924bad177f69ba564ea4d6dc3e":("altstoreio/AltStore","v2.3","3cffaf3045f34a6728f51f1462fa14de7555130a4342c62837604563bdabef34",[17,4,0],{swift_helper:("/usr/lib/swift/libswiftCore.dylib",44),"_objc_getClass":("/usr/lib/libobjc.A.dylib",11)})}
+bridge_admitted={}
+for n,path in [(swift_helper,"/usr/lib/swift/libswiftCore.dylib"),("_objc_getClass","/usr/lib/libobjc.A.dylib")]:
+    observed=[]
+    for r in bridge_observed["observations"]:
+        if r["native_slice_sha256"] not in verified_bridge_records:continue
+        repo,tag,asset,minimum,symbols=verified_bridge_records[r["native_slice_sha256"]]
+        assert r["repository"]==repo and r["release_tag"]==tag and r["asset_sha256"]==asset and r["minimum_os"]==[minimum] and r["platform"]==2
+        if n not in symbols:continue
+        expected_path,ordn=symbols[n];assert expected_path==path
+        rr=r["observed"][n];assert {x["source"] for x in rr}=={"actual_nlist_undefined","actual_chained_fixups_import"}
+        assert all(x["name"]==path and x["ordinal"]==ordn and not x["weak_reference"] and x["load_command"]=="0xc" for x in rr)
+        observed.append({"binary_sha256":r["native_slice_sha256"],"minimum":minimum,"release_tag":tag,"asset_sha256":asset,"observations":rr})
+    assert any(r["minimum"]<=[15,0,0] for r in observed) and len(observed)>=2
+    keys=[k for k in groups if k[0]==path];assert len(keys)==1
+    refs=[]
+    for t,h in [(trace_t,trace_h),("supplemental-tracescope-wrapper",trace_wrapper_h)]:
+        for ref in actual_macho_refs(stored[h].read_bytes(),{n}).get(n,[]):refs.append({"target":t,"native_sha256":h,**ref})
+    assert refs and all(not r["weak_reference"] for r in refs)
+    if n not in third_groups.get(keys[0],{}):
+        third_groups.setdefault(keys[0],{})[n]=[{"independent_public_binary_provider_only":True,"artifact":18335440449,"actual_native_refs":refs,"independent_observations":observed,"same_pin_library_contract_not_independent_version":keys[0],"provider_definition_strength_unverified":True}]
+    bridge_admitted[n]={"provider_contract":keys[0],"actual_native_refs":refs,"independent_observations":observed,"not_same_pin_symbol_observation":True}
+write(OUT/"independent-swift-standard-bridge-provider-evidence.json",{"metadata":bridge_observed,"admitted":bridge_admitted,"ordinary_source_port_runtime_verified":False})
 third_tbds,third_manifest=render_interfaces("independent-provider-plus-source-backed-and-observed",third_groups)
 third_args=[]
 for p,m in zip(third_tbds,third_manifest):
@@ -1138,7 +1207,7 @@ for label,rf,interfaces0 in [
         (OUT/(label+".partial-load-commands.txt")).write_text(subprocess.check_output([str(TOOLS/"llvm-objdump"),"--macho","--private-headers",str(dest)],text=True))
         dest.unlink()
     rec["before_prior_trace6"]=sorted(prior_trace6n);rec["resolved_vs_prior_trace6"]=sorted(prior_trace6n-names);rec["introduced_vs_prior_trace6"]=sorted(names-prior_trace6n);rec["before_prior_4"]=sorted(prior4n);rec["resolved_vs_prior_4"]=sorted(prior4n-names);rec["introduced_vs_prior_4"]=sorted(names-prior4n);rec["before_prior_6"]=sorted(prior6n);rec["resolved_vs_prior_6"]=sorted(prior6n-names);rec["introduced_vs_prior_6"]=sorted(names-prior6n);rec["before_prior_10"]=sorted(prior10n);rec["resolved_vs_prior_10"]=sorted(prior10n-names);rec["introduced_vs_prior_10"]=sorted(names-prior10n);rec["before_prior_14"]=sorted(prior14n);rec["resolved_vs_prior_14"]=sorted(prior14n-names);rec["introduced_vs_prior_14"]=sorted(names-prior14n);rec["before_prior_35"]=sorted(prior35n);rec["resolved_vs_prior_35"]=sorted(prior35n-names);rec["introduced_vs_prior_35"]=sorted(names-prior35n);rec["before_prior_19"]=sorted(prior19n);rec["resolved_vs_prior_19"]=sorted(prior19n-names);rec["introduced_vs_prior_19"]=sorted(names-prior19n);rec["supplemental_actual_object_count"]=2;rec["supplemental_actual_archive_count"]=1;rec["compatibility56_archive_load_evidence"]=[l for l in txt.splitlines() if "libswiftCompatibility56-candidate.a" in l];rec["before_prior_8"]=sorted(prior8);rec["resolved_vs_prior_8"]=sorted(prior8-names);rec["introduced_vs_prior_8"]=sorted(names-prior8);rec["before_prior_1"]=sorted(prior1["native-independent-corefoundation"]);rec["resolved_vs_prior_1"]=sorted(prior1["native-independent-corefoundation"]-names);rec["introduced_vs_prior_1"]=sorted(names-prior1["native-independent-corefoundation"]);rec["profile_object_slots"]=3017+len(batch_add);rec["profile_remains_without_original_or_port"]=57-len(batch_add);rec["canonical_missing"]=3077-latest_canonical;rec["before_prior_3"]=sorted(previous3["native-corrected-source-backed"]);rec["resolved_vs_prior_3"]=sorted(previous3["native-corrected-source-backed"]-names);rec["introduced_vs_prior_3"]=sorted(names-previous3["native-corrected-source-backed"]);rec["before_original_12"]=sorted(old_logs["native-observed-interfaces.log"]);rec["resolved_vs_previous"]=sorted(old_logs["native-observed-interfaces.log"]-names);rec["introduced_vs_previous"]=sorted(names-old_logs["native-observed-interfaces.log"]);reports.append(rec);print("STRICT_PARTIAL_PROFILE",json.dumps(rec),flush=True)
-summary={"canonical_original_targets_retained":latest_canonical,"actual_partial_selected_slots":latest_canonical-3,"canonical_selected_ordered_link_entries":2945+len(orignew),"batched_ordered_link_entries":2945+len(batch_add),"missing":3077-latest_canonical,"proof_excluded":3,"archive_count":6,"archive_member_count":78,"non_lto_native_variants":64,"lowered_modules_missing_some_ir_definitions":13,"observed_link_interface_names":sum(len(x["symbols"]) for x in provider_manifest),"observed_link_interface_provider_count":len(provider_manifest),"source_backed_only_names":sorted(names7|new_source_only|({"_isxdigit"} if isx_refs else set())),"independent_public_binary_provider_names":sorted(ind_admitted),"corrected_original_raw_ir_variants":len(overlay_ir),"same_pin_open_fcntl_confirmed":True,"new_six_exact_same_pin_confirmed":sorted(six),"batched_profile_slots":3017+len(batch_add),"supplemental_actual_object_count":2,"supplemental_actual_archive_count":1,"swiftCompatibility56_archive_member_count":15,"swiftCompatibility56_archive_sha256":compat_hash,"swiftCompatibility56_actual_extraction_per_profile":[r["compatibility56_archive_load_evidence"] for r in reports],"swift_trace_native_only_profile_slot":trace_t,"swift_trace_wrapper_supplementary":True,"swift_trace_actual_undefined":sorted(tu),"swift_trace_actual_wrapper_undefined":sorted(wu),"geometry_replacement_count":len(cg_overlays),"generated_shader_payload_variant_count":len(shader_payloads),"generated_payloads_no_original_canonical_credit":True,"generated_payload_gpu_runtime_verified":False,"canonical_target_identities_unchanged_by_profile_overlays":True,"weak_reference_compatible_observed_names":sorted(weak_admitted),"observed_weak_library_loads":sorted(weak_library_loads),"independent_sdl_provider_names":sorted(sdl_admitted),"modified_profile_count":len(batch_add)-len(orignew)-(0 if pub_accepted else 1),"verified_original_candidate_not_yet_canonical_count":0 if pub_accepted else 1,"independent_provider_only_cf_names":sorted(cf_names),"artifact_read_bytes":downloaded,"original_unexported_list_used":exp.exists(),"reports":reports,
+summary={"canonical_original_targets_retained":latest_canonical,"actual_partial_selected_slots":latest_canonical-3,"canonical_selected_ordered_link_entries":2945+len(orignew),"batched_ordered_link_entries":2945+len(batch_add),"missing":3077-latest_canonical,"proof_excluded":3,"archive_count":6,"archive_member_count":78,"non_lto_native_variants":64,"lowered_modules_missing_some_ir_definitions":13,"observed_link_interface_names":sum(len(x["symbols"]) for x in provider_manifest),"observed_link_interface_provider_count":len(provider_manifest),"source_backed_only_names":sorted(names7|new_source_only|({"_isxdigit"} if isx_refs else set())),"independent_public_binary_provider_names":sorted(ind_admitted),"corrected_original_raw_ir_variants":len(overlay_ir),"same_pin_open_fcntl_confirmed":True,"new_six_exact_same_pin_confirmed":sorted(six),"batched_profile_slots":3017+len(batch_add),"supplemental_actual_object_count":2,"supplemental_actual_archive_count":1,"swiftCompatibility56_archive_member_count":15,"swiftCompatibility56_archive_sha256":compat_hash,"swiftCompatibility56_actual_extraction_per_profile":[r["compatibility56_archive_load_evidence"] for r in reports],"swift_trace_native_only_profile_slot":trace_t,"swift_trace_wrapper_supplementary":True,"swift_trace_actual_undefined":sorted(tu),"swift_standard_bridge_independent_provider_names":sorted(bridge_admitted),"swift_standard_bridge_runtime_identity_verified":False,"swift_trace_actual_wrapper_undefined":sorted(wu),"geometry_replacement_count":len(cg_overlays),"generated_shader_payload_variant_count":len(shader_payloads),"generated_payloads_no_original_canonical_credit":True,"generated_payload_gpu_runtime_verified":False,"canonical_target_identities_unchanged_by_profile_overlays":True,"weak_reference_compatible_observed_names":sorted(weak_admitted),"observed_weak_library_loads":sorted(weak_library_loads),"independent_sdl_provider_names":sorted(sdl_admitted),"modified_profile_count":len(batch_add)-len(orignew)-(0 if pub_accepted else 1),"verified_original_candidate_not_yet_canonical_count":0 if pub_accepted else 1,"independent_provider_only_cf_names":sorted(cf_names),"artifact_read_bytes":downloaded,"original_unexported_list_used":exp.exists(),"reports":reports,
 "scope":"Strict real ld64.lld partial original-order diagnostics only. Missing/proof targets intentionally omitted. Native lowering separate from original IR LTO; observed interfaces are not SDK or runtime. No partial binary uploaded."}
 write(OUT/"strict-partial-summary.json",summary)
 write(OUT/"verified-artifact-inputs.json",inputs)
