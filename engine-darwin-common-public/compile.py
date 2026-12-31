@@ -4,10 +4,9 @@ import concurrent.futures,hashlib,json,os,pathlib,shlex,shutil,struct,subprocess
 build,tools,out,work=map(lambda p:pathlib.Path(p).resolve(),sys.argv[1:5])
 rows=json.loads((out/"darwin-common-exact-missing.json").read_text())
 assert len(rows)==48
-selection={
-"flutter_framework_source.KeyCodeMap.g.o":"d8303ab129b27046792389a69e4a50ce48c9a62b",
-"flutter_framework_source.FlutterSharedApplication.o":"6589a825dd0eface5a7b4c04a7ef75812675a84d",
-"flutter_framework_source.FlutterSpellCheckPlugin.o":"a32ba843504cea824c94acfc661c65d625e1c518"}
+selection={"flutter_framework_source.FlutterSharedApplication.o":"6589a825dd0eface5a7b4c04a7ef75812675a84d"}
+prior2=json.loads((out/"prior-keyscene-manifest.json").read_text());assert prior2["requested"]==3 and prior2["native_verified"]==2
+assert {pathlib.Path(x["target"]).name for x in prior2["objects"] if x["status"]!="verified-native"}==set(selection)
 prior3=json.loads((out/"prior-three-manifest.json").read_text());assert prior3["requested"]==prior3["native_verified"]==3
 assert not (set(selection) & {pathlib.Path(x["target"]).name for x in prior3["objects"]})
 prior=json.loads((out/"prior-four-manifest.json").read_text());assert prior["native_verified"]==prior["requested"]==4
@@ -39,7 +38,7 @@ def execute(r):
  assert (build/cmd[cmd.index("-isysroot")+1]).resolve()==work/"isim-0.36.0-linux-x86_64/sdk"
  assert "-flto" in cmd and "-nostdinc++" in cmd and "-fobjc-arc" in cmd
  d=out/"per-target"/t.removesuffix(".o");d.mkdir(parents=True,exist_ok=True)
- m={"target":t,"source":source,"historical_command":old,"command":cmd,"exact_canonical_driver_replay":True,"historical_GN_audit_artifact":18293510875,"canonical_missing_index_artifact":18292078965,"engine_source_commit":"95122026668d749d712dbdb069255e7385e5029f","compiler_sha256":sha(tools/"clang"),"status":"failed","profile":"exact historical driver argument replay, root path rebasing only; previous public compatibility headers; no Apple SDK or link"}
+ m={"target":t,"source":source,"historical_command":old,"command":cmd,"exact_canonical_driver_replay":True,"historical_GN_audit_artifact":18293510875,"canonical_missing_index_artifact":18292078965,"engine_source_commit":"95122026668d749d712dbdb069255e7385e5029f","compiler_sha256":sha(tools/"clang"),"status":"failed","profile":"exact historical driver argument replay, root path rebasing only; public app-extension availability macro and NSBundle API declaration supplement; previous public compatibility headers; no Apple SDK or link"}
  def save():(d/"manifest.json").write_text(json.dumps(m,indent=2)+"\n")
  save()
  try:
