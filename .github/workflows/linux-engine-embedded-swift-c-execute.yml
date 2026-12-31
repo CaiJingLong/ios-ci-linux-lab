@@ -87,15 +87,30 @@ jobs:
             if m:inst.append((int(m[1],16),m[2],m[3]))
           assert [i[0] for i in inst]==list(range(addr,addr+size,4)),inst
           branches=[]
-          for loc,op,args in inst:
+          # Audit control-flow reachable from the C entry point. The separate
+          # Swift exception-personality trap is present but not referenced by
+          # any reachable branch or fallthrough; do not mistake that for a
+          # reachable trap. Parse TBZ/TBNZ's last immediate, not its bit index.
+          table={loc:(op,args) for loc,op,args in inst}
+          reachable=set(); pending=[addr]
+          while pending:
+            loc=pending.pop()
+            if loc in reachable: continue
+            assert loc in table,hex(loc)
+            reachable.add(loc)
+            op,args=table[loc]
             assert op not in ('br','blr','svc','hvc','smc','adr','adrp','eret','brk'),(loc,op,args)
             assert not (op.startswith('ldr') and '[' not in args),(loc,op,args)
             if op in ('b','bl','cbz','cbnz','tbz','tbnz') or op.startswith('b.'):
-              t=re.search(r'0x([0-9a-fA-F]+)',args)
-              assert t,(loc,op,args)
-              target=int(t[1],16)
-              assert addr<=target<addr+size and (target-addr)%4==0
+              targets=re.findall(r'0x([0-9a-fA-F]+)',args.split(' <')[0])
+              assert targets,(loc,op,args)
+              target=int(targets[-1],16)
+              assert addr<=target<addr+size and (target-addr)%4==0,(loc,op,args,hex(target))
               branches.append([loc,op,target])
+              pending.append(target)
+            if op not in ('ret','b'):pending.append(loc+4)
+          assert set(table)-reachable=={addr+size-4}
+          assert table[addr+size-4][0]=='brk'
           code=b[offset:offset+size]
           # W^X: anonymous memory is writable only during copy, then read-execute.
           mem=mmap.mmap(-1,mmap.PAGESIZE,prot=mmap.PROT_READ|mmap.PROT_WRITE)
@@ -128,7 +143,7 @@ jobs:
           for i,args in enumerate([(None,C.pointer(z),C.pointer(k)),(C.pointer(a),None,C.pointer(k)),(C.pointer(a),C.pointer(z),None)]):
             assert fn(120.0,2047,*args)==0
             assert (a.value,z.value,k.value)==(42,43,44)
-          result={'exact_image_sha256':sha,'raw_text_sha256':hashlib.sha256(code).hexdigest(),'platform2_min18':True,'text_size':size,'instruction_count':len(inst),'local_direct_branches':branches,'positive_cases':successful,'scalar_outputs_verified':successful*3,'null_pointer_negative_cases':3,'guard_values_intact':True,'host_execution':'ARM Linux native primitive arithmetic C ABI only','iOS_runtime_verified':False,'original_engine_targets_compiled':0}
+          result={'exact_image_sha256':sha,'raw_text_sha256':hashlib.sha256(code).hexdigest(),'platform2_min18':True,'text_size':size,'instruction_count':len(inst),'reachable_instruction_count':len(reachable),'local_direct_branches':branches,'positive_cases':successful,'scalar_outputs_verified':successful*3,'null_pointer_negative_cases':3,'guard_values_intact':True,'host_execution':'ARM Linux native primitive arithmetic C ABI only','iOS_runtime_verified':False,'original_engine_targets_compiled':0}
           Path('summary.json').write_text(json.dumps(result,indent=2)+'\n')
           print('EXACT_SWIFT_C_ABI_ARM_EXECUTION',json.dumps(result))
           PY
