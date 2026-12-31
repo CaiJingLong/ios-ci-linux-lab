@@ -1,0 +1,130 @@
+name: Actual Flutter keyboard consumers with tested UIPress source port
+on:
+  push:
+    branches: [engine-uipress-keyboard-consumers-20261231]
+    paths: ['.github/workflows/engine-uipress-keyboard-consumers.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  keyboard-consumers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify tested UIPress/Channel and latest exact canonical index
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18321808100/zip" > "$RUNNER_TEMP/prior-uipress.zip"
+          echo 'ef4ff26f79874931cfdef1c86a74940aee3d9ed01288de9b86462c4a9832b239  '"$RUNNER_TEMP/prior-uipress.zip" | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18321133854/zip" > "$RUNNER_TEMP/prior-channel.zip"
+          echo '5d92483d7ea5b419a1d37745b6ee0850bb5f46e21402f2dd3d4262a6b04b2b3e  '"$RUNNER_TEMP/prior-channel.zip" | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18324770207/zip" > "$RUNNER_TEMP/keyboard-canonical.zip"
+          echo '8a3f6b9cce12a750b210054990af3624bf76f8fb2d2358af594aa3e6d7cb5593  '"$RUNNER_TEMP/keyboard-canonical.zip" | sha256sum -c
+          unzip -p "$RUNNER_TEMP/keyboard-canonical.zip" symbol-provider-index.sqlite > "$RUNNER_TEMP/keyboard-canonical.sqlite"
+      - name: Batch two real current keyboard TUs only; unchanged TU bytes, explicit port headers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("swift-uipress-consumer/build.sh")
+          s=p.read_text()
+          assert s.count("engine/src/flutter/shell/platform/darwin/ios engine/src/flutter/build")==1
+          s=s.replace("engine/src/flutter/shell/platform/darwin/ios engine/src/flutter/build","engine/src/flutter/shell/platform/darwin/ios engine/src/flutter/shell/platform/embedder engine/src/flutter/build")
+          anchor='echo "PHASE exact pinned Flutter Clang driver"'
+          assert s.count(anchor)==1
+          s=s.replace(anchor,'''# Public Objective-C runtime source header only when actual compatibility header is absent.
+          mkdir -p "$out/public-objc-source"
+          curl -fLsS --retry 2 --max-time 60 "https://raw.githubusercontent.com/apple-oss-distributions/objc4/fb265098298302243cd7eeaa1f63f0ba7786dd9a/runtime/NSObjCRuntime.h" -o "$out/public-objc-source/NSObjCRuntime.h"
+          test "$(git hash-object "$out/public-objc-source/NSObjCRuntime.h")" = 12976ab7314d23bdf2536dfa585e854c44f09931
+          if ! test -f "$sdk/usr/include/objc/NSObjCRuntime.h"; then
+            mkdir -p "$sdk/usr/include/objc"
+            cp "$out/public-objc-source/NSObjCRuntime.h" "$sdk/usr/include/objc/NSObjCRuntime.h"
+          fi
+          sha256sum "$sdk/usr/include/objc/NSObjCRuntime.h" > "$out/objc-header-sha.txt"
+          '''+anchor)
+          p.write_text(s)
+          p=Path("swift-uipress-consumer/compile.py");s=p.read_text()
+          s=s.replace('"""Compile one real current FlutterChannelKeyResponder TU using explicit tested port headers; never canonical credit."""','"""Compile two unchanged current keyboard consumers using explicit tested UIPress source-port interfaces; never canonical credit."""')
+          assert s.count('selection={"flutter_framework_source.FlutterChannelKeyResponder.o":"107686ca3bf841c0beda47d247b114b4ea9ea690"}')==1
+          s=s.replace('selection={"flutter_framework_source.FlutterChannelKeyResponder.o":"107686ca3bf841c0beda47d247b114b4ea9ea690"}','selection={"flutter_framework_source.FlutterEmbedderKeyResponder.o":"b2035a13600afb688d08dcf2fb21b03474e336ff","flutter_framework_source.FlutterKeyboardManager.o":"83d1e22a1aabe2355bc5263e193b9fb998bd33d8"}')
+          anchor='assert len(rows)==len(selection)'
+          assert s.count(anchor)==1
+          s=s.replace(anchor,anchor+'''
+          # Both exact original target identities must still be missing in the latest
+          # independent original-only canonical graph. No canonical credit for this experiment.
+          import sqlite3,difflib
+          db=sqlite3.connect(str(pathlib.Path(os.environ["RUNNER_TEMP"])/"keyboard-canonical.sqlite"))
+          assert db.execute("PRAGMA integrity_check").fetchone()[0]=="ok"
+          for row in rows:
+           t=row["target"]
+           assert db.execute("SELECT target FROM targets WHERE target=?",(t,)).fetchone()==(t,)
+           assert db.execute("SELECT COUNT(*) FROM mappings m JOIN objects o USING(sha256) WHERE m.target=? AND o.status IN ('verified-native','verified-ir-not-native')",(t,)).fetchone()[0]==0,t
+          db.close()
+          tudir=(build/rows[0]["source"]).resolve().parent
+          assert all((build/r["source"]).resolve().parent==tudir for r in rows)
+          umbrella='#import "flutter/shell/platform/darwin/ios/InternalFlutterSwift/InternalFlutterSwift.h"'
+          replacement='#import "FlutterUIPressProxy.h"'
+          contract_changes={}
+          for name,blob in [("FlutterKeyPrimaryResponder.h","4714fcfbf5b4af6885549de11fe1a6ecd99fddb7"),("FlutterKeySecondaryResponder.h","bf06b44512c813fd4a4b7bbe66a3cf02cdabe1a5"),("FlutterKeyboardManager.h","45915452bce7a509ae2006bcf36031b1a573e053")]:
+           contract=tudir/name
+           assert subprocess.check_output(["git","hash-object",str(contract)],text=True).strip()==blob
+           before=contract.read_text()
+           assert before.count(umbrella)==1
+           after=before.replace(umbrella,replacement)
+           assert after.replace(replacement,umbrella)==before
+           contract.write_text(after)
+           (out/(name+".import-only.patch")).write_text("".join(difflib.unified_diff(before.splitlines(True),after.splitlines(True),fromfile="upstream/"+name,tofile="port-profile/"+name)))
+           contract_changes[name]={"original_blob":blob,"modified_sha256":hashlib.sha256(contract.read_bytes()).hexdigest()}
+          (out/"port-contract-adaptations.json").write_text(json.dumps(contract_changes,indent=2)+"\\n")
+          ''')
+          i=s.index('  oldsrc=p.read_text()')
+          j=s.index('  drv=subprocess.run',i)
+          s=s[:i]+'''  # The actual current implementation file is unchanged. Only transitively
+            # used contract headers were explicitly adapted to the real UIPress source port.
+            m.update(port_source_sha256=sha(p),source_change="none: exact original TU bytes; shared contract-header imports only replaced by tested actual Objective-C UIPress source port",port_headers={"FlutterUIPressProxy.h":sha(p.parent/"FlutterUIPressProxy.h")},contract_import_adaptation=contract_changes)
+            assert m["upstream_source_sha256"]==m["port_source_sha256"]
+          '''+s[j:]
+          s=s.replace('"canonical_missing_index_artifact":18292078965','"canonical_missing_index_artifact":18324770207')
+          s=s.replace('one explicit Swift umbrella import replaced by one genuine explicit source-port header','exact original TU bytes and transitively used shared explicit UIPress source-port header; not canonical')
+          i=s.index('  assert any("FlutterChannelKeyResponder"')
+          j=s.index('  m["status"]="verified-port-profile-native"',i)
+          s=s[:i]+'''  cls=pathlib.Path(t).stem.split(".")[-1]
+            impl=out/r"port-profile-native"/t
+            contents=native.read_bytes()
+            declared={l.split()[0] for l in (d/"defined.txt").read_text().splitlines() if l.split()}
+            assert "_OBJC_CLASS_$_"+cls in declared and "_OBJC_METACLASS_$_"+cls in declared,(cls,declared)
+            if cls=="FlutterEmbedderKeyResponder":
+             for selector in [b"phase\\x00",b"key\\x00",b"modifierFlags\\x00",b"charactersIgnoringModifiers\\x00"]:
+              assert selector in contents,selector
+             assert all(any(x in u for u in m["observed_undefined"]) for x in ("keyCodeToPhysicalKey","keyCodeToLogicalKey","keyCodeToModifierFlag")),m["observed_undefined"]
+            elif cls=="FlutterKeyboardManager":
+             for selector in [b"phase\\x00",b"handlePress:callback:\\x00",b"handlePress:\\x00"]:
+              assert selector in contents,selector
+             assert {"_CFRunLoopGetCurrent","_CFRunLoopStop","_CFRunLoopRunInMode"}<=set(m["observed_undefined"]),m["observed_undefined"]
+             assert any("kMessageLoopCFRunLoopMode" in u for u in m["observed_undefined"])
+            else:raise AssertionError(cls)
+          '''+s[j:]
+          s=s.replace('modified-uipress-consumer-port-profile-v1','modified-uipress-keyboard-consumers-port-profile-v1')
+          p.write_text(s)
+          
+          PY
+          git diff -- swift-uipress-consumer/ > "$RUNNER_TEMP/keyboard-port-profile.patch"
+          bash -n swift-uipress-consumer/build.sh
+          python3 -m py_compile swift-uipress-consumer/compile.py
+          bash swift-uipress-consumer/build.sh
+      - name: Preserve exact experiment delta
+        if: always()
+        run: |
+          mkdir -p lab-output/swift-uipress-consumer
+          cp "$RUNNER_TEMP/keyboard-port-profile.patch" lab-output/swift-uipress-consumer/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: uipress-two-keyboard-consumers-port-profile
+          path: lab-output/swift-uipress-consumer
+          retention-days: 90
