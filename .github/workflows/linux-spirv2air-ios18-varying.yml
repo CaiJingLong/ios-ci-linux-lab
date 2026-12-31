@@ -1,0 +1,497 @@
+name: Native iOS18 single-position varying contract (Linux)
+on:
+  push:
+    branches: [engine-metal-ios18-varying]
+    paths: ['.github/workflows/linux-spirv2air-ios18-varying.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Restore verified original inputs and existing converter (no rebuild)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p lab-output/spirv2air-ios18-varying
+          while read -r name id sha; do
+            timeout 90s gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$name.zip"
+            echo "$sha  $RUNNER_TEMP/$name.zip" | sha256sum -c
+            unzip -q "$RUNNER_TEMP/$name.zip" -d "$RUNNER_TEMP/$name"
+            echo "$name $id $sha" >> lab-output/spirv2air-ios18-varying/inputs.txt
+          done <<'PINS'
+          shaders 18292081518 3c67986e74ad28bb05a8c4fc194d11aee3508b7775987d81d4552d73f74ac24b
+          converter 18323211452 23eb35071fc55a5d919ab84ceb0c1cbe51c2cd490b6c2a0875a71a6d8422a1ef
+          fconvert 18320489089 a4ae23dd9fefc7e0f4362ce56e23d46a1a0fc3d9f9728822ac90c9932feaf642
+          position 18323220263 978b928fe857a0f2bbf6604a37969965c81fe0958acddb207fe959b156f4670d
+          PINS
+          chmod u+x "$RUNNER_TEMP/converter/spirv2air_cli"
+          "$RUNNER_TEMP/converter/spirv2air_cli" --version
+          sha256sum "$RUNNER_TEMP/converter/spirv2air_cli"
+      - name: Restore tools only if missing (bounded)
+        run: |
+          set -euo pipefail
+          if ! command -v spirv-val; then
+            if ! timeout 75s sudo apt-get install -y --no-install-recommends spirv-tools; then
+              timeout 90s sudo apt-get update -qq
+              timeout 75s sudo apt-get install -y --no-install-recommends spirv-tools
+            fi
+          fi
+          for x in llvm-dis-20 llvm-dis-19 llvm-dis-18 llvm-dis; do if command -v "$x"; then echo "AIR_LLVM_DIS=$(command -v "$x")" >> "$GITHUB_ENV"; exit 0; fi; done
+          exit 1
+      - name: Build pinned converter with narrow exact native varying stage contract
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/spirv2air-ios18-varying"
+          exec > >(tee "$out/build.log") 2>&1
+          work="$RUNNER_TEMP/spirv2air-candidate"
+          mkdir -p "$work"
+          fetch_pin() {
+            git init -q "$1"
+            git -C "$1" remote add origin "$2"
+            timeout 2m git -C "$1" fetch --depth 1 origin "$3"
+            git -C "$1" checkout --detach FETCH_HEAD
+            test "$(git -C "$1" rev-parse HEAD)" = "$3"
+          }
+          fetch_pin "$work/converter" https://github.com/xenios-jp/spirv2air.git b8075d8e5ed43f5f0f4c2554629226daffb13370
+          fetch_pin "$work/headers" https://github.com/KhronosGroup/SPIRV-Headers.git ce4f29cd5a7b810166292fcf2bb0f7fb9918c60e
+          cd "$work/converter"
+          git rev-parse HEAD | tee "$out/converter-revision.txt"
+          cp LICENSE "$out/converter-LICENSE.txt"
+          cp "$work/headers/LICENSE" "$out/spirv-headers-LICENSE.txt"
+          python3 - <<'PY'
+          import pathlib
+          def amend(path, pairs):
+              p=pathlib.Path(path);data=p.read_text()
+              for old,new,count in pairs:
+                  assert data.count(old)==count,(path,old,data.count(old));data=data.replace(old,new)
+              p.write_text(data)
+          amend('src/metallib/metallib.cpp', [('#include <CommonCrypto/CommonDigest.h>','#include <openssl/sha.h>',1),('CC_SHA256(out + l.bitcode_off + bc_rel, static_cast<CC_LONG>(f.bitcode_size), c.p);','SHA256(out + l.bitcode_off + bc_rel, f.bitcode_size, c.p);',1)])
+          amend('src/spirv2air/spirv2air.h',[('spirv2air 1.1.0','spirv2air 1.1.0 + lab-name-port.1',1),('struct Options {','struct Options {\n  std::string entryPoint = "main";',1)])
+          amend('src/spirv2air/translate.cpp',[('m_.addFunction("main",','m_.addFunction(options_.entryPoint,',2),('fn.name = "main";','fn.name = options_.entryPoint;',1),('m_.sourceFileName = "main";','m_.sourceFileName = options_.entryPoint;',1)])
+          amend('tools/spirv2air_cli.cpp',[('if (flag == "--no-jump-thread") opts.jumpThread = false;','if (flag == "--entry-point" && i + 1 < argc) opts.entryPoint = argv[++i];\n      else if (flag == "--no-jump-thread") opts.jumpThread = false;',1)])
+          # Real typed conversion only: no removal of Float16 or related operations.
+          # The converter's existing validator rejects unsupported decorations/controls.
+          cast_case='''    case spv::OpFConvert: {
+                Type* from = op(2)->type;
+                Type* to = rt();
+                const bool fv = from->kind == Type::Vector;
+                const bool tv = to->kind == Type::Vector;
+                if (fv != tv || (fv && from->n != to->n)) fail("FConvert shape mismatch");
+                Type* fs = fv ? from->elem : from;
+                Type* ts = tv ? to->elem : to;
+                if (fs == f32_ && ts == f16_) cast(FPTrunc);
+                else if (fs == f16_ && ts == f32_) cast(FPExt);
+                else fail("unsupported FConvert width pair");
+                break;
+              }
+          '''
+          amend('src/spirv2air/translate.cpp',[('    case spv::OpQuantizeToF16:',cast_case+'    case spv::OpQuantizeToF16:',1)])
+          amend('src/spirv2air/spirv2air.h',[('spirv2air 1.1.0 + lab-name-port.1','spirv2air 1.1.0 + lab-fconvert-port.1',1)])
+          # Only float32 3x3 SSA matrices. Buffer matrix layout decorations remain
+          # unsupported (we do not ignore them) and the existing validator rejects those.
+          amend('src/spirv2air/translate.cpp',[
+              ('      case spv::OpTypeVector: case spv::OpTypeArray:', '      case spv::OpTypeMatrix:\n      case spv::OpTypeVector: case spv::OpTypeArray:',1),
+              ('    case spv::OpTypeArray:\n      t.elem = in.operand(1);','''    case spv::OpTypeMatrix:
+                  t.elem = in.operand(1);
+                  t.count = in.operand(2);
+                  if (t.count != 3 || llvmType(t.elem) != m_.vecTy(f32_, 3))
+                    fail("only SSA float32 mat3 is supported");
+                  t.llvm = m_.arrayTy(llvmType(t.elem), t.count);
+                  break;
+                case spv::OpTypeArray:
+                  t.elem = in.operand(1);''',1)])
+          matrix_ops='''    case spv::OpMatrixTimesVector:
+                case spv::OpMatrixTimesMatrix: {
+                  Type* v3 = m_.vecTy(f32_, 3);
+                  Type* m3 = m_.arrayTy(v3, 3);
+                  Value* lhs = op(2);
+                  Value* rhs = op(3);
+                  if (lhs->type != m3) fail("mat3 multiply lhs type");
+                  auto mulvec = [&](Value* v) -> Value* {
+                    if (v->type != v3) fail("mat3 multiply vector type");
+                    Value* result = nullptr;
+                    for (unsigned col = 0; col < 3; ++col) {
+                      Value* cv = b_->extractValue(lhs, {col});
+                      Value* scale = b_->extractElement(v, cint(col));
+                      Value* term = b_->binop(FMul, cv, splat(scale, 3));
+                      result = result ? b_->binop(FAdd, result, term) : term;
+                    }
+                    return result;
+                  };
+                  if (in.op == spv::OpMatrixTimesVector) {
+                    if (rt() != v3) fail("mat3 vector result type");
+                    set(mulvec(rhs));
+                  } else {
+                    if (rhs->type != m3 || rt() != m3) fail("mat3 multiply matrix type");
+                    Value* result = m_.constUndef(m3);
+                    for (unsigned col = 0; col < 3; ++col)
+                      result = b_->insertValue(result, mulvec(b_->extractValue(rhs, {col})), {col});
+                    set(result);
+                  }
+                  break;
+                }
+          '''
+          amend('src/spirv2air/translate.cpp',[('    case spv::OpVectorTimesScalar:',matrix_ops+'    case spv::OpVectorTimesScalar:',1)])
+          matrix_inverse='''    case GLSLstd450MatrixInverse: {
+                  Type* v3 = m_.vecTy(f32_, 3);
+                  Type* m3 = m_.arrayTy(v3, 3);
+                  Value* m = a(0);
+                  if (m->type != m3 || llvmType(in.operand(0)) != m3)
+                    fail("only SSA float32 mat3 inverse is supported");
+                  // SPIR-V matrices are column-major logical values. Rows of the
+                  // adjugate are c1 x c2, c2 x c0, c0 x c1, in that order.
+                  auto elem = [&](Value* v, unsigned i) { return b_->extractElement(v, cint(i)); };
+                  auto cross = [&](Value* x, Value* y) -> Value* {
+                    Value* r = m_.constUndef(v3);
+                    for (unsigned i = 0; i < 3; ++i) {
+                      unsigned j = (i + 1) % 3, k = (i + 2) % 3;
+                      Value* v = b_->binop(FSub, b_->binop(FMul, elem(x,j), elem(y,k)),
+                                                 b_->binop(FMul, elem(x,k), elem(y,j)));
+                      r = b_->insertElement(r, v, cint(i));
+                    }
+                    return r;
+                  };
+                  Value* c0 = b_->extractValue(m, {0});
+                  Value* c1 = b_->extractValue(m, {1});
+                  Value* c2 = b_->extractValue(m, {2});
+                  Value* rows[] = {cross(c1,c2), cross(c2,c0), cross(c0,c1)};
+                  Value* det = nullptr;
+                  for (unsigned i = 0; i < 3; ++i) {
+                    Value* term = b_->binop(FMul, elem(c0,i), elem(rows[0],i));
+                    det = det ? b_->binop(FAdd, det, term) : term;
+                  }
+                  Value* result = m_.constUndef(m3);
+                  for (unsigned col = 0; col < 3; ++col) {
+                    Value* v = m_.constUndef(v3);
+                    for (unsigned row = 0; row < 3; ++row)
+                      v = b_->insertElement(v, elem(rows[row],col), cint(row));
+                    // MatrixInverse is undefined for singular matrices; leave genuine division,
+                    // do not silently substitute identity or clamp the determinant.
+                    v = b_->binop(FDiv, v, splat(det, 3));
+                    result = b_->insertValue(result, v, {col});
+                  }
+                  return result;
+                }
+          '''
+          anchor='    case GLSLstd450Length:\n    case GLSLstd450Distance:\n    case GLSLstd450Cross:'
+          amend('src/spirv2air/translate.cpp',[(anchor,matrix_inverse+anchor,1)])
+          amend('src/spirv2air/spirv2air.h',[('spirv2air 1.1.0 + lab-fconvert-port.1','spirv2air 1.1.0 + lab-mat3-port.1',1)])
+          # Native vertex input ABI uses the upstream writer's existing
+          # VATT/VATY implementation, not a fabricated or post-hoc container patch.
+          # Scope is exactly the f32 Position-only + mat4 uniform layout used by clip.
+          amend('src/spirv2air/translate.cpp',[
+              ('  std::vector<uint32_t> offset, builtin;', '  std::vector<uint32_t> offset, builtin, matrixStride, columnMajor;',1),
+              ('  unsigned addrSpace = 0;     // Buffer','  unsigned addrSpace = 0;     // Buffer\n  uint32_t matrixStride = 0;  // explicit column-major matrix member stride',1),
+              ('Value* offset);','Value* offset, uint32_t matrixStride = 0);',1),
+              ('    return compute() || (model_ == spv::ExecutionModelFragment && options_.directBindings);','    return compute() || ((model_ == spv::ExecutionModelFragment || model_ == spv::ExecutionModelVertex) && options_.directBindings);',1),
+              ('  std::vector<mtlb::FunctionConstant> fcEntries_;','  std::vector<mtlb::FunctionConstant> fcEntries_;\n  std::vector<mtlb::VertexAttribute> nativeVertexAttributes_;',1),
+              ('          d.builtin.resize(member + 1, kNone);','          d.builtin.resize(member + 1, kNone);\n          d.matrixStride.resize(member + 1, 0);\n          d.columnMajor.resize(member + 1, 0);',1),
+              ('          case spv::DecorationOffset: d.offset[member] = in.operand(3); break;','''          case spv::DecorationColMajor:
+                      if (model_ != spv::ExecutionModelVertex || !options_.directBindings) fail("ColMajor requires native vertex bindings");
+                      d.columnMajor[member] = 1; break;
+                    case spv::DecorationMatrixStride:
+                      if (model_ != spv::ExecutionModelVertex || !options_.directBindings || in.operand(3) != 16)
+                        fail("only explicit native vertex MatrixStride 16 is supported");
+                      d.matrixStride[member] = in.operand(3); break;
+                    case spv::DecorationOffset: d.offset[member] = in.operand(3); break;''',1),
+              ('if (t.count != 3 || llvmType(t.elem) != m_.vecTy(f32_, 3))\n          fail("only SSA float32 mat3 is supported");','''if (!((t.count == 3 && llvmType(t.elem) == m_.vecTy(f32_, 3)) ||
+                        (t.count == 4 && llvmType(t.elem) == m_.vecTy(f32_, 4) && model_ == spv::ExecutionModelVertex && options_.directBindings)))
+                    fail("only SSA float32 mat3 or native vertex mat4 is supported");''',1),
+              ('  uint32_t vertexIndex = kNone, primitiveId = kNone,','  uint32_t directPosition = kNone;\n  uint32_t vertexIndex = kNone, primitiveId = kNone,',1),
+              ('        else if (!vertex && d.builtin == kNone && d.location != kNone) inputs[d.location] = var;','''        else if (vertex && !tese() && directBindings() && d.builtin == kNone && d.location != kNone) {
+                      if (inputs.count(d.location)) fail("duplicate native vertex input location");
+                      inputs[d.location] = var;
+                    }
+                    else if (!vertex && d.builtin == kNone && d.location != kNone) inputs[d.location] = var;''',1),
+              ('        if (vertex && type(pt.elem).op == spv::OpTypeStruct) perVertex = var;','''        if (vertex && !tese() && directBindings() && d.builtin == spv::BuiltInPosition) {
+                      if (directPosition != kNone || llvmType(pt.elem) != v4f32_) fail("native Position output");
+                      directPosition = var;
+                    }
+                    else if (vertex && type(pt.elem).op == spv::OpTypeStruct) perVertex = var;''',1),
+              ('    if (!isFloatVector(t) && !isIntVector(t)) fail("interpolator type");','''    if (vertex) {
+                  // Native vertex path is deliberately limited to the exact original
+                  // Flutter clip/solid-fill vertex position input.
+                  if (!directBindings() || location != 0 || t != m_.vecTy(f32_,2) ||
+                      inputs.size() != 1 || d.flat || d.centroid || d.noperspective || d.sample)
+                    fail("unsupported native vertex attribute layout");
+                  argOfInput_[var] = int(addArg(t, {S("air.vertex_input"), S("air.location_index"), I(location), I(1),
+                      S("air.arg_type_name"), S("float2"), S("air.arg_name"), S("position")}));
+                  nativeVertexAttributes_.push_back({"position", uint16_t(location), true, 4});
+                  continue;
+                }
+                if (!isFloatVector(t) && !isIntVector(t)) fail("interpolator type");''',1),
+              ('  if (perVertex != kNone) {','''  if (vertex && directBindings()) {
+                if (perVertex != kNone || directPosition == kNone || !stored_[directPosition] ||
+                    nativeVertexAttributes_.size() != 1 || !outputs.empty())
+                  fail("native vertex path requires one direct Position and one float2 attribute");
+                addOutput(directPosition, -1, v4f32_,
+                    {S("air.position"), S("air.arg_type_name"), S("float4"), S("air.arg_name"), S("gl_Position")}, true);
+              }
+              if (perVertex != kNone) {''',1),
+              ('    if (outputs_[i].position && options_.positionInfToNan) {','    if (outputs_[i].position && options_.positionInfToNan && !(model_ == spv::ExecutionModelVertex && directBindings())) {',1),
+              ('  fn.constants = fcEntries_.data();','  fn.attributes = nativeVertexAttributes_.data();\n  fn.num_attributes = uint32_t(nativeVertexAttributes_.size());\n  fn.constants = fcEntries_.data();',1),
+              ('Value* Translator::loadBuffer(uint32_t typeId, Value* base, unsigned addrSpace, Value* offset) {','Value* Translator::loadBuffer(uint32_t typeId, Value* base, unsigned addrSpace, Value* offset, uint32_t matrixStride) {',1),
+              ('    case spv::OpTypeArray: {\n      Value* agg = m_.constUndef(llvmType(typeId));','''    case spv::OpTypeMatrix: {
+                  if (matrixStride != 16 || t.count != 4 || llvmType(t.elem) != v4f32_ || addrSpace != 2)
+                    fail("matrix buffer load requires read-only f32 mat4 ColMajor MatrixStride 16");
+                  Value* agg = m_.constUndef(t.llvm);
+                  for (uint32_t i = 0; i < 4; ++i) {
+                    Value* v = loadBuffer(t.elem, base, addrSpace, addOffset(offset, m_.constInt(i64_, 16*i)));
+                    agg = b_->insertValue(agg, v, {i});
+                  }
+                  return agg;
+                }
+                case spv::OpTypeArray: {
+                  Value* agg = m_.constUndef(llvmType(typeId));''',1),
+              ('        Value* e = loadBuffer(t.members[i], base, addrSpace, addOffset(offset, m_.constInt(i64_, md.offset.at(i))));','''        uint32_t stride = type(t.members[i]).op == spv::OpTypeMatrix ? md.matrixStride.at(i) : 0;
+                    if (stride && !md.columnMajor.at(i)) fail("matrix member lacks ColMajor");
+                    Value* e = loadBuffer(t.members[i], base, addrSpace, addOffset(offset, m_.constInt(i64_, md.offset.at(i))), stride);''',1),
+              ('    case Pointer::Buffer: return loadBuffer(p.type, p.ptr, p.addrSpace, p.offset);','    case Pointer::Buffer: return loadBuffer(p.type, p.ptr, p.addrSpace, p.offset, p.matrixStride);',1),
+              ('        off = addOffset(off, m_.constInt(i64_, memberDecor_[t].offset.at(m)));\n        t = st.members.at(m);','''        const MemberDecorations& md = memberDecor_[t];
+                    off = addOffset(off, m_.constInt(i64_, md.offset.at(m)));
+                    t = st.members.at(m);
+                    if (type(t).op == spv::OpTypeMatrix) {
+                      if (!md.columnMajor.at(m) || md.matrixStride.at(m) != 16 || k+1 != n)
+                        fail("matrix direct access requires whole ColMajor mat4 member");
+                      r.matrixStride = md.matrixStride.at(m);
+                    }''',1)])
+          # Genuine direct uniform ABI. Existing fragment/compute arguments stay
+          # byte-identical; matrix source layouts are validated rather than assumed.
+          uniform='''      if (model_ == spv::ExecutionModelVertex && directBindings()) {
+                  const SType& block = type(pt.elem);
+                  const MemberDecorations& md = memberDecor_[pt.elem];
+                  if (decor_[pt.elem].bufferBlock || binding(var).buffer != 0 || block.op != spv::OpTypeStruct ||
+                      (block.members.size() != 1 && block.members.size() != 2) ||
+                      type(block.members[0]).op != spv::OpTypeMatrix ||
+                      llvmType(block.members[0]) != m_.arrayTy(v4f32_,4) || md.offset.at(0) != 0 ||
+                      !md.columnMajor.at(0) || md.matrixStride.at(0) != 16)
+                    fail("unsupported native vertex uniform layout");
+                  bool depth = block.members.size() == 2;
+                  if (depth && (llvmType(block.members[1]) != f32_ || md.offset.at(1) != 64))
+                    fail("unsupported native vertex depth offset");
+                  // Metal natural layout: float4x4 64 bytes aligned16; optional
+                  // float depth at64 rounds the struct size up to80. Flutter's
+                  // reflected host object may contain additional tail padding.
+                  std::vector<Metadata*> fields = {I(0), I(64), I(0), S("float4x4"), S("mvp")};
+                  if (depth) fields.insert(fields.end(), {I(64), I(4), I(0), S("float"), S("depth")});
+                  unsigned bytes = depth ? 80 : 64;
+                  argOfInput_[var] = int(addArg(m_.ptrTy(i8_,2),
+                    {S("air.buffer"), S("air.buffer_size"), I(bytes), S("air.location_index"), I(0), I(1), S("air.read"),
+                     S("air.address_space"), I(2), S("air.struct_type_info"), m_.mdNode(std::move(fields)),
+                     S("air.arg_type_size"), I(bytes), S("air.arg_type_align_size"), I(16),
+                     S("air.arg_type_name"), S("FrameInfo"), S("air.arg_name"), S("frame_info")}));
+                  break;
+                }
+          '''
+          amend('src/spirv2air/translate.cpp',[('      // BufferBlock is the SPIR-V 1.0 spelling of a StorageBuffer block;',uniform+'      // BufferBlock is the SPIR-V 1.0 spelling of a StorageBuffer block;',1)])
+          mat4='''      if (in.op == spv::OpMatrixTimesVector && model_ == spv::ExecutionModelVertex && directBindings() &&
+                    op(2)->type == m_.arrayTy(v4f32_,4)) {
+                  if (op(3)->type != v4f32_ || rt() != v4f32_) fail("native mat4 vector multiply shape");
+                  Value* result = nullptr;
+                  for (unsigned col = 0; col < 4; ++col) {
+                    Value* cv = b_->extractValue(op(2), {col});
+                    Value* scale = b_->extractElement(op(3), cint(col));
+                    Value* term = b_->binop(FMul, cv, splat(scale,4));
+                    result = result ? b_->binop(FAdd, result, term) : term;
+                  }
+                  set(result); break;
+                }
+          '''
+          amend('src/spirv2air/translate.cpp',[('        Type* v3 = m_.vecTy(f32_, 3);\n        Type* m3 = m_.arrayTy(v3, 3);\n        Value* lhs = op(2);',mat4+'      Type* v3 = m_.vecTy(f32_, 3);\n      Type* m3 = m_.arrayTy(v3, 3);\n      Value* lhs = op(2);',1)])
+          amend('src/spirv2air/spirv2air.h',[('spirv2air 1.1.0 + lab-mat3-port.1','spirv2air 1.1.0 + lab-ios18-clip-port.1',1)])
+          # This opt-in only supports the exact float2 location0 interface
+          # of the four original pass-through vertices and two paired fragments.
+          # Upstream docs/air.md reports iOS18/macOS vertex/fragment IR equivalence;
+          # Apple MSL explicitly links user(name) by name and type.
+          amend('src/spirv2air/spirv2air.h',[('  bool directBindings = false;','  bool directBindings = false;\n  bool nativeVaryingNames = false;',1)])
+          amend('tools/spirv2air_cli.cpp',[('      else if (flag == "--direct-bindings") opts.directBindings = true;','      else if (flag == "--direct-bindings") opts.directBindings = true;\n      else if (flag == "--native-varying-names") opts.nativeVaryingNames = true;',1)])
+          amend('src/spirv2air/translate.cpp',[
+              ('  std::vector<mtlb::VertexAttribute> nativeVertexAttributes_;','  std::vector<mtlb::VertexAttribute> nativeVertexAttributes_;\n  std::map<uint32_t,std::string> originalNames_;',1),
+              ('      case spv::OpEntryPoint: {','''      case spv::OpName: {
+                  if (options_.nativeVaryingNames) {
+                    if (in.wc < 3 || !std::memchr(in.w+2,0,(in.wc-2)*4)) fail("invalid OpName");
+                    originalNames_[in.operand(0)] = reinterpret_cast<const char*>(in.w+2);
+                  }
+                  break;
+                }
+                case spv::OpEntryPoint: {''',1),
+              ('  // Classify the module-scope variables.','''  if (options_.nativeVaryingNames && (!directBindings() || tese()))
+                fail("native varying names require direct vertex/fragment binding");
+              // Classify the module-scope variables.''',1),
+              ('    std::string name = "texcoord" + std::to_string(location);','''    if (options_.nativeVaryingNames &&
+                    (location != 0 || t != m_.vecTy(f32_,2) || inputs.size()!=1 || d.flat ||
+                     d.centroid || d.noperspective || d.sample || pulled_.count(var) ||
+                     !originalNames_.count(var) || originalNames_.at(var).empty()))
+                  fail("unsupported native varying fragment input");
+                std::string name = options_.nativeVaryingNames ? originalNames_.at(var) : "texcoord" + std::to_string(location);
+                std::string semantic = options_.nativeVaryingNames ? "locn"+std::to_string(location) : name;''',1),
+              ('S("air.fragment_input"), S("user(" + name + ")")','S("air.fragment_input"), S("user(" + semantic + ")")',2),
+              ('      addOutput(var, -1, t,\n                {S("air.vertex_output"), S("user(texcoord" + n + ")"), S("air.arg_type_name"),\n                 S(varyingTypeName(type(varType_[var]).elem)), S("air.arg_name"), S("texcoord" + n)},','''      if (directBindings() && (!options_.nativeVaryingNames || location != 0 ||
+                      t != m_.vecTy(f32_,2) || outputs.size()!=1 || !stored_[var] ||
+                      !originalNames_.count(var) || originalNames_.at(var).empty()))
+                    fail("unsupported native vertex varying output");
+                  std::string semantic = options_.nativeVaryingNames ? "locn"+n : "texcoord"+n;
+                  std::string argName = options_.nativeVaryingNames ? originalNames_.at(var) : "texcoord"+n;
+                  addOutput(var, -1, t,
+                    {S("air.vertex_output"), S("user(" + semantic + ")"), S("air.arg_type_name"),
+                     S(varyingTypeName(type(varType_[var]).elem)), S("air.arg_name"), S(argName)},''',1),
+              ('nativeVertexAttributes_.size() != 1 || !outputs.empty())','nativeVertexAttributes_.size() != 1 || (!outputs.empty() && !options_.nativeVaryingNames))',1)])
+          amend('src/spirv2air/spirv2air.h',[('spirv2air 1.1.0 + lab-ios18-clip-port.1','spirv2air 1.1.0 + lab-ios18-varying-port.1',1)])
+          PY
+          git diff --check
+          git diff | tee "$out/host-entrypoint-port.patch"
+          echo "START_COMPILER $(date -u +%FT%TZ)"
+          timeout --kill-after=10s 2m g++ -O1 -std=c++17 -Isrc -Isrc/airbc -Isrc/spirv2air -I"$work/headers/include" src/metallib/metallib.cpp src/airbc/airbc.cpp src/spirv2air/{translate,mem2reg,scalarize,cse,instsimplify,simplifycfg,jumpthread,cleanup,branchfold}.cpp tools/spirv2air_cli.cpp -lcrypto -o "$work/spirv2air_cli" &
+          pid=$!
+          while kill -0 "$pid" 2>/dev/null; do echo "HOST_COMPILER_HEARTBEAT $(date -u +%FT%TZ)"; ps -eo pid,etime,%cpu,rss,comm | grep -E 'g\+\+|cc1plus|timeout' || true; sleep 10; done
+          wait "$pid"
+          "$work/spirv2air_cli" --version
+          cp "$work/spirv2air_cli" "$out/spirv2air_cli"
+          sha256sum "$out/spirv2air_cli" > "$out/compiler.sha256"
+      - name: Verify single-position varying family and exact two blur stage contracts
+        run: |
+          set -euo pipefail
+          python3 - "$GITHUB_WORKSPACE/lab-output/spirv2air-ios18-varying" "$RUNNER_TEMP" <<'PY'
+          import pathlib,re,subprocess,hashlib,json,struct,sys,os,shutil
+          out,tmp=map(pathlib.Path,sys.argv[1:]);new=out/'spirv2air_cli';old=tmp/'converter'/'spirv2air_cli';dis=os.environ['AIR_LLVM_DIS']
+          raw=tmp/'shaders';position=tmp/'position';rs=json.loads((raw/'summary.json').read_text())['results'];prior={r['shader']:r for r in rs};posrows={r['shader']:r for r in json.loads((position/'summary.json').read_text())['results']}
+          sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          def run(args,log):
+              q=subprocess.run([str(x) for x in args],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=45);log.write_text(q.stdout);return q
+          def inspect(path,name,stage):
+              b=path.read_bytes();assert b[:4]==b'MTLB'
+              assert struct.unpack_from('<H',b,4)[0]==1 and b[10:12]==b'\0\x82' and struct.unpack_from('<HH',b,12)==(18,0)
+              total,fo,fs,po,ps,qo,qs,bo,bs=struct.unpack_from('<9Q',b,16)
+              assert total==len(b) and fo==88 and bo+bs==len(b)
+              def tags(data):
+                  i=0;r={}
+                  while i<len(data):
+                      k=data[i:i+4].decode();i+=4
+                      if k=='ENDT':break
+                      n=struct.unpack_from('<H',data,i)[0];i+=2;r[k]=data[i:i+n];i+=n
+                  return r
+              ft=tags(b[fo+8:po]);assert ft['TYPE']==bytes([stage]) and ft['HASH']==hashlib.sha256(b[bo:bo+bs]).digest() and struct.unpack('<4H',ft['VERS'])==(2,7,3,1)
+              pt=tags(b[po+4:po+ps])
+              if stage==0:
+                  assert pt['VATT']==b'\x01\x00position\x00\x00\x80' and pt['VATY']==b'\x01\x00\x04'
+              air=out/(name+'.air');air.write_bytes(b[bo:bo+bs]);ll=out/(name+'.ll')
+              q=run([dis,air,'-o',ll],out/(name+'.dis.log'));assert q.returncode==0,q.stdout
+              ir=ll.read_text();assert 'target triple = "air64_v27-apple-ios18.0.0"' in ir
+              return {'entry':ft['NAME'].rstrip(b'\0').decode(),'metallib_sha256':sha(path),'air_sha256':sha(air),'stage':stage},ir
+          def body_of(ir,entry):
+              m=re.search(r'(?ms)^define\s+(.+?)\s+@'+re.escape(entry)+r'\(([^\n]+)\)[^\n]*\{\n(.*?)^\}',ir);assert m,ir
+              return m.groups()
+          # Reference contract: Flutter pipeline mappings pin the same
+          # RrectLikeBlurVertexShader with both fragment shaders.
+          source='https://raw.githubusercontent.com/flutter/flutter/95122026668d749d712dbdb069255e7385e5029f/engine/src/flutter/impeller/entity/contents/pipelines.h'
+          q=run(['curl','-fsSL','--max-time','30',source],out/'flutter-pipelines-source.txt');assert q.returncode==0,q.stdout
+          assert 'RrectLikeBlurVertexShader, RrectBlurFragmentShader' in q.stdout and 'RrectLikeBlurVertexShader, RsuperellipseBlurFragmentShader' in q.stdout
+          records=[]
+          for name in ['rrect_like_blur.vert','circle.vert','filter_position.vert','runtime_effect.vert']:
+              r=prior[name];p=posrows[name];v=position/(name+'.position.spv');assert sha(v)==p['variant_sha256'] and sha(raw/(name+'.spv'))==r['spirv_sha256']
+              assert sha(raw/(name+'.json'))==r['reflection_sha256'] and sha(raw/(name+'.metal'))==r['msl_sha256']
+              j=json.loads((raw/(name+'.json')).read_text());msl=(raw/(name+'.metal')).read_text()
+              assert len(j['stage_inputs'])==len(j['stage_outputs'])==1 and j['stage_inputs'][0]['name']=='position'
+              for port in (j['stage_inputs'][0],j['stage_outputs'][0]):
+                  assert port['location']==0 and port['type']['bit_width']==32 and port['type']['vec_size']==2
+              assert '[[user(locn0)]]' in msl and '[[attribute(0)]]' in msl
+              buf=j['buffers'][0];assert buf['ext_res_0']==0 and len(buf['type']['members'])==1 and buf['type']['members'][0]['byte_length']==64 and buf['type']['members'][0]['offset']==0
+              assert p['proof']['other_builtin_members_unused'] and p['proof']['component_accesses']==0
+              q=run(['spirv-val',v],out/(name+'.variant.val.log'));assert q.returncode==0,q.stdout;shutil.copyfile(v,out/v.name)
+              args=['--platform','ios','--min-os','18','--entry-point',r['entry'],'--direct-bindings']+r['bindings']
+              q=run([old,v,out/(name+'.old.metallib')]+args,out/(name+'.old.log'));assert q.returncode!=0
+              dest=out/(name+'.metallib');q=run([new,v,dest]+args+['--native-varying-names'],out/(name+'.new.log'));assert q.returncode==0,q.stdout
+              info,ir=inspect(dest,name,0);assert info['entry']==r['entry']
+              md=[l for l in ir.splitlines() if '!"air.vertex_output"' in l]
+              assert len(md)==1 and '!"user(locn0)"' in md[0] and '!"float2"' in md[0] and '!"'+j['stage_outputs'][0]['name']+'"' in md[0]
+              assert '!"air.vertex_input", !"air.location_index", i32 0, i32 1' in ir and '!"air.position"' in ir and '!"air.buffer", !"air.buffer_size", i32 64' in ir and '!"air.struct_type_info"' in ir
+              dup=out/(name+'.repeat.metallib');q=run([new,v,dup]+args+['--native-varying-names'],out/(name+'.repeat.log'));assert q.returncode==0 and sha(dup)==sha(dest);dup.unlink()
+              # Replay exact generated iPhoneOS AIR body on CPU: independent
+              # passthrough coordinates + column-major MVP reference.
+              ret,params,body=body_of(ir,r['entry']);assert '<2 x float>' in params and 'addrspace(2)' in params and 'call ' not in body and not re.search(r'@[^ (]+',body),body
+              types='\n'.join(l for l in ir.splitlines() if re.match(r'^%[^ ]+ = type ',l));assert '<2 x float>, <4 x float>' in types or '<2 x float>, <4 x float>' in ret
+              host=out/(name+'.host.ll');entry=r['entry']
+              host.write_text('target triple = "x86_64-pc-linux-gnu"\n'+types+'\ndefine '+ret+' @'+entry+'('+params+') {\n'+body+'}\n'+
+                  'define void @probe(ptr %in, ptr %buf, ptr %out) {\n %v = load <2 x float>, ptr %in, align 4\n %m = addrspacecast ptr %buf to ptr addrspace(2)\n %r = call '+ret+' @'+entry+'(<2 x float> %v, ptr addrspace(2) %m)\n %a = extractvalue '+ret+' %r, 0\n %b = extractvalue '+ret+' %r, 1\n store <2 x float> %a, ptr %out, align 4\n %o = getelementptr float, ptr %out, i64 2\n store <4 x float> %b, ptr %o, align 4\n ret void\n}\n')
+              harness=out/(name+'.host.c');harness.write_text(r'''#include <math.h>
+          #include <stdio.h>
+          #include <string.h>
+          extern void probe(const float *,const float *,float *);
+          int main(void) {
+            double worst=0;
+            for(int k=0;k<64;k++){
+              _Alignas(16) float m[16],before[16],p[2]={k*.25f-7,(k%11)*.5f-2},o[7]={0,0,0,0,0,0,12345};
+              for(int i=0;i<16;i++)m[i]=((i*13+k*7)%23-11)*.125f;
+              memcpy(before,m,sizeof(m));probe(p,m,o);
+              if(memcmp(before,m,sizeof(m))||o[6]!=12345||o[0]!=p[0]||o[1]!=p[1])return 2;
+              for(int j=0;j<4;j++){double expected=(double)m[j]*p[0]+(double)m[4+j]*p[1]+m[12+j];double e=fabs(o[j+2]-expected);if(e>worst)worst=e;if(!isfinite(o[j+2])||e>1e-5*fmax(1.0,fabs(expected)))return 3;}
+            }
+            printf("VARYING_CPU 64 cases, 384 scalar outputs, 64 guards, max_error=%.9g\n",worst);return 0;
+          }
+          ''')
+              q=run(['clang','-Wno-override-module','-O0','-c',host,'-o',out/(name+'.host.o')],out/(name+'.host-compile.log'));assert q.returncode==0,q.stdout
+              q=run(['clang',harness,out/(name+'.host.o'),'-lm','-o',out/(name+'.host')],out/(name+'.host-link.log'));assert q.returncode==0,q.stdout
+              q=run([out/(name+'.host')],out/(name+'.host-run.log'));assert q.returncode==0,q.stdout
+              info.update(shader=name,original_sha256=r['spirv_sha256'],variant_sha256=sha(v),reflected_varying_name=j['stage_outputs'][0]['name'],stage_semantic='user(locn0)',stage_type='float2',deterministic=True,cpu_validation=q.stdout.strip(),cpu_body_sha256=hashlib.sha256(body.encode()).hexdigest(),physical_gpu_verified=False)
+              records.append(info);print('NATIVE_VERTEX_RESULT',json.dumps(info),flush=True)
+          # Existing fragments needed to pair with RrectLikeBlurVertexShader:
+          # only explicit user semantic/name metadata changes; compare exact
+          # emitted LLVM function bodies against previous converter output.
+          paired=[]
+          old_digest={'rrect_blur.frag':'9fd3be5ad3525fc0b462b5c9c0d10216f5d31ddd978375ab19dd7c01ce478f8b','rsuperellipse_blur.frag':'6ae27b437eae417feffe9bacc9708f1b3df6d174b12fdb57ccd7a7e042aa845a'}
+          for name in old_digest:
+              r=prior[name];src=raw/(name+'.normalized.spv');assert sha(src)==r['normalized_sha256']
+              j=json.loads((raw/(name+'.json')).read_text());msl=(raw/(name+'.metal')).read_text()
+              assert sha(raw/(name+'.json'))==r['reflection_sha256'] and sha(raw/(name+'.metal'))==r['msl_sha256']
+              assert len(j['stage_inputs'])==1 and j['stage_inputs'][0]['name']=='v_position' and j['stage_inputs'][0]['location']==0 and j['stage_inputs'][0]['type']['vec_size']==2 and '[[user(locn0)]]' in msl
+              args=['--platform','ios','--min-os','18','--entry-point',r['entry'],'--direct-bindings']+r['bindings']
+              oldlib=out/(name+'.old.metallib');q=run([old,src,oldlib]+args,out/(name+'.old.log'));assert q.returncode==0,q.stdout
+              assert sha(oldlib)==old_digest[name]
+              _,oldir=inspect(oldlib,name+'.old',1)
+              dest=out/(name+'.metallib');q=run([new,src,dest]+args+['--native-varying-names'],out/(name+'.new.log'));assert q.returncode==0,q.stdout
+              info,ir=inspect(dest,name,1);assert info['entry']==r['entry']
+              oldmd=[l for l in oldir.splitlines() if '!"air.fragment_input"' in l];newmd=[l for l in ir.splitlines() if '!"air.fragment_input"' in l]
+              assert len(oldmd)==len(newmd)==1 and '!"user(texcoord0)"' in oldmd[0] and '!"user(locn0)"' in newmd[0] and '!"float2"' in newmd[0] and '!"v_position"' in newmd[0]
+              assert '!"air.center"' in newmd[0] and '!"air.perspective"' in newmd[0]
+              assert body_of(oldir,r['entry'])==body_of(ir,r['entry']),'fragment arithmetic changed'
+              oldbuf=[l for l in oldir.splitlines() if '!"air.buffer"' in l];newbuf=[l for l in ir.splitlines() if '!"air.buffer"' in l];assert oldbuf==newbuf
+              info.update(shader=name,old_sha256=sha(oldlib),normalized_spirv_sha256=sha(src),same_body_and_buffer_metadata=True,stage_semantic='user(locn0)',stage_type='float2',original_reflected_name='v_position',physical_gpu_verified=False)
+              paired.append(info);print('PAIR_CONTRACT_RESULT',json.dumps(info),flush=True)
+          assert all(x['stage_semantic']==records[0]['stage_semantic'] and x['stage_type']==records[0]['stage_type'] for x in paired)
+          # Scope negative: valid variant with original Location0 output changed
+          # to Location1; must not be accepted by narrow native contract.
+          v=position/'rrect_like_blur.vert.position.spv';ws=list(struct.unpack('<'+'I'*(v.stat().st_size//4),v.read_bytes()))
+          i=5;outs=set()
+          while i<len(ws):
+              n=ws[i]>>16;op=ws[i]&65535
+              if op==59 and n>=4 and ws[i+3]==3:outs.add(ws[i+2])
+              i+=n
+          changes=[];i=5
+          while i<len(ws):
+              n=ws[i]>>16;op=ws[i]&65535
+              if op==71 and n==4 and ws[i+1] in outs and ws[i+2]==30 and ws[i+3]==0:ws[i+3]=1;changes.append(i+3)
+              i+=n
+          assert len(changes)==1
+          negative=out/'varying-location1-negative.spv';negative.write_bytes(struct.pack('<'+'I'*len(ws),*ws))
+          q=run(['spirv-val',negative],out/'negative.val.log');assert q.returncode==0,q.stdout
+          q=run([new,negative,out/'negative.metallib','--platform','ios','--min-os','18','--direct-bindings','--native-varying-names','--buffer','0:0:0'],out/'negative.log');assert q.returncode!=0 and 'unsupported native vertex varying output' in q.stdout,q.stdout
+          # Preserve two prior important no-varying iOS candidates with flag off.
+          old_clip=json.loads((tmp/'converter'/'summary.json').read_text())['results']
+          for r in old_clip:
+              name=r['shader'];src=position/(name+'.position.spv');dest=out/(name+'.control.metallib')
+              q=run([new,src,dest,'--platform','ios','--min-os','18','--entry-point',r['entry'],'--direct-bindings','--buffer','0:0:0'],out/(name+'.control.log'));assert q.returncode==0 and sha(dest)==r['metallib_sha256']
+              print('UNCHANGED_IOS_CONTROL',name,sha(dest),flush=True)
+          summary={'results':records,'paired_fragments_reemitted':paired,'original_ios18_structural_candidates_added':len(records),'new_fragment_candidate_count':0,'pairs_with_matching_reflected_stage_contract':2,'gpu_pipeline_link_verified':False,'physical_gpu_verified':False,'original_ios15_embeds_added':0,'negative_location1_rejected':True,'notes':'Source-backed opt-in semantic; no independently compiled modern iPhoneOS binary with user(locn0) and no device GPU verification.'}
+          (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print('SUMMARY',json.dumps({k:v for k,v in summary.items() if k not in ('results','paired_fragments_reemitted')}),flush=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: linux-spirv2air-ios18-varying
+          path: lab-output/spirv2air-ios18-varying
+          retention-days: 90
+          if-no-files-found: error
