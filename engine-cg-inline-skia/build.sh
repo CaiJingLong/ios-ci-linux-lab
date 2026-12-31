@@ -75,4 +75,4 @@ python3 "$helper/adapt-engine-device-headers.py" "$sdk" "$out/public-headers.pat
 cmp "$out/public-headers.patch" "$work/old/public-headers.patch"
 python3 "$helper/adapt-skia-device-headers.py" "$sdk" "$out/skia-public-headers.patch"
 cmp "$out/skia-public-headers.patch" "$work/old/skia-public-headers.patch"
-python3 "$root/engine-cg-inline-overlay/skia.py" "$work" "$src/out/ios_release" "$clang/bin" "$sdk" "$out"
+PYTHONPATH="$root/engine-cg-inline-overlay" python3 "$root/engine-cg-inline-skia/skia.py" "$work" "$src/out/ios_release" "$clang/bin" "$sdk" "$out"
