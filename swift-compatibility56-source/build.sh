@@ -12,6 +12,18 @@ rm "$w/toolchain-proof.zip"
 unset GH_TOKEN GITHUB_TOKEN
 curl -fLsS --retry 2 --max-time 60 https://raw.githubusercontent.com/apple-oss-distributions/Libc/71bbe350ab79eef58113991d817ccc6165061a64/include/unistd.h -o "$o/public-Apple-Libc-unistd.h"
 test "$(git hash-object "$o/public-Apple-Libc-unistd.h")" = c5b71680b8824d8bfc6dc9f6b14aebcc1d9c9693
+p=42d026df5b07825070f60134b980a1ec2552dfee
+while read -r path name blob; do
+ curl -fLsS --retry 2 --max-time 60 "https://raw.githubusercontent.com/apple-oss-distributions/libpthread/$p/$path" -o "$o/$name"
+ test "$(git hash-object "$o/$name")" = "$blob"
+done <<'HEADERS'
+include/pthread/pthread.h public-apple-pthread.h 5cc8ada7844753fbc53cb9a1b367f902acb0b676
+include/pthread/pthread_impl.h public-apple-pthread_impl.h 35d32d30216b423282d98aa481c0b54f8e5d9d0d
+include/sys/_pthread/_pthread_types.h public-apple-pthread_types.h 123c31a583181e3014ade7bdb7ad9b9fe91fba81
+include/sys/_pthread/_pthread_rwlock_t.h public-apple-pthread_rwlock_t.h 0c61c8964e3aa19c179242f4a26d897310b8b241
+HEADERS
+curl -fLsS --retry 2 --max-time 60 https://raw.githubusercontent.com/CaiJingLong/ios-ci-linux-lab/91b69f91fb93e1cc790208fe3d2e1d3c08aa192a/scripts/adapt-engine-device-headers.py -o "$w/prior-adapter.py"
+test "$(git hash-object "$w/prior-adapter.py")" = a6fc52d069dfdaa24a88057636627f08b488744a
 fetch() {
   local dest="$1" url="$2" pin="$3"; shift 3
   git init -q "$dest"; git -C "$dest" remote add origin "$url"
@@ -20,7 +32,7 @@ fetch() {
   timeout 3m git -C "$dest" checkout --detach FETCH_HEAD
   test "$(git -C "$dest" rev-parse HEAD)" = "$pin"
 }
-fetch "$w/swift" https://github.com/swiftlang/swift.git 51bb1b87378c36f0b1dc9cfbb5491d6bb4af3ac2 include stdlib/toolchain stdlib/public/SwiftShims lib/Threading &
+fetch "$w/swift" https://github.com/swiftlang/swift.git 51bb1b87378c36f0b1dc9cfbb5491d6bb4af3ac2 include stdlib/include stdlib/toolchain stdlib/public/SwiftShims lib/Threading &
 p1=$!
 fetch "$w/llvm" https://github.com/swiftlang/llvm-project.git fb5f84d903a3b4e7aea15cd5666598a46f56c833 libcxx/include libcxx/cmake libcxx/vendor libcxxabi/include llvm/include cmake/Modules &
 p2=$!

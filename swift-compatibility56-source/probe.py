@@ -31,8 +31,50 @@ assert (sdk/"usr/include/pthread.h").is_file()
 (o/"configuration.cmake.txt").write_text(config.read_text())
 (o/"public-libcxx-config.txt").write_text((gen/"__config_site").read_text())
 (o/"swift-cmake-config.txt").write_text((gen/"swift/Runtime/CMakeConfig.h").read_text())
+
+# Exact historical compatibility-header dedup; preserve single original layout.
+prev=(w/"prior-adapter.py").read_text()
+old="typedef union { char __mbstate8[128]; long long _mbstateL; } __mbstate_t;\ntypedef __mbstate_t mbstate_t;"
+assert "return s.replace(old,'#include <sys/_types/_mbstate_t.h>')" in prev
+wchar=sdk/"usr/include/wchar.h"; text=wchar.read_text()
+assert text.count(old)==1
+wchar.write_text(text.replace(old,"#include <sys/_types/_mbstate_t.h>"))
+(o/"wchar-after.h").write_text(wchar.read_text())
+# Public, pinned libpthread's opaque types and declared operations, not a local implementation.
+# Use exact LP64 definitions and retain otherwise unchanged public compatibility declarations.
+pt=(o/"public-apple-pthread_types.h").read_text()
+ph=(o/"public-apple-pthread.h").read_text()
+pi=(o/"public-apple-pthread_impl.h").read_text()
+lp64=pt.split("#if defined(__LP64__)",1)[1].split("#else",1)[0]
+extract=[]
+for name in ("RWLOCK","RWLOCKATTR"):
+    extract.append(re.search(r"^#define __PTHREAD_"+name+r"_SIZE__\s+\d+",lp64,re.M).group())
+for suffix in ("rwlock_t","rwlockattr_t"):
+    extract.append(re.search(r"struct _opaque_pthread_"+suffix+r"\s*\{.*?\};",pt,re.S).group())
+    extract.append(re.search(r"typedef struct _opaque_pthread_"+suffix+r" __darwin_pthread_"+suffix+r";",pt).group())
+    extract.append("typedef __darwin_pthread_"+suffix+" pthread_"+suffix+";")
+extract.append(re.search(r"^#define _PTHREAD_RWLOCK_SIG_init\s+\S+",pi,re.M).group())
+extract.append(re.search(r"^#define PTHREAD_RWLOCK_INITIALIZER\s+.*$",ph,re.M).group())
+declarations=re.findall(r"^int pthread_rwlock(?:attr)?_[a-z_]+\([^;]*?;",ph,re.M|re.S)
+assert len(declarations)>=7 and all(";" in x for x in declarations)
+extract+=['#ifdef __cplusplus','extern "C" {','#endif',*declarations,'#ifdef __cplusplus','}','#endif']
+patch="\n#ifndef SWIFT56_PUBLIC_PTHREAD_RWLOCK_PROFILE\n#define SWIFT56_PUBLIC_PTHREAD_RWLOCK_PROFILE\n"+"\n".join(extract)+"\n#endif\n"
+pthread=sdk/"usr/include/pthread.h"; old_pt=pthread.read_text()
+assert "pthread_rwlock_t" not in old_pt and "PTHREAD_RWLOCK_INITIALIZER" not in old_pt
+pthread.write_text(old_pt+patch)
+(o/"public-rwlock-declarations-only.h").write_text(patch)
+# Real ABI check: expected LP64 type sizes derive from exact upstream opaque struct lengths + long signature.
+abi=w/"public-pthread-abi-check.cpp"
+abi.write_text('#include <pthread.h>\nstatic_assert(sizeof(pthread_rwlock_t)==200);\nstatic_assert(alignof(pthread_rwlock_t)==8);\nstatic_assert(sizeof(pthread_rwlockattr_t)==24);\nstatic_assert(sizeof(pthread_mutex_t)==64);\nstatic_assert(sizeof(pthread_cond_t)==48);\nstatic_assert(alignof(pthread_mutex_t)==8);\nstatic_assert(alignof(pthread_cond_t)==8);\n')
+assert blob(swift/"stdlib/CMakeLists.txt")=="4b44f5eb6e919896845146c692eea2204fa97c1a"
+assert blob(swift/"stdlib/include/llvm/Support/Compiler.h")=="86534d2b4ff4257a23f9f8089a8c819f9c43f439"
+assert blob(swift/"stdlib/include/llvm/ADT/StringRef.h")=="f94e7b4ea0083acfc2a29d50aa26220d3ef9b3c4"
+
 clang=w/"toolchain/usr/bin/clang++"; resource=run([clang,"-print-resource-dir"],check=True).stdout.strip()
-flags=["-target","arm64-apple-ios15.0","-std=c++17","-O2","-DNDEBUG","-fvisibility=hidden","-fvisibility-inlines-hidden","-DSWIFT_COMPATIBILITY56","-DSWIFT_COMPATIBILITY_LIBRARY=1","-DSWIFT_THREADING_IS_COMPATIBILITY_LIBRARY","-D__STDC_WANT_LIB_EXT1__=1","-ferror-limit=4","-fno-color-diagnostics","-nostdinc","-nostdinc++","-D_POSIX_THREADS=200112L","-DHAVE_PTHREAD_H=1","-isystem",str(gen),"-isystem",str(llvm/"libcxx/include"),"-isystem",str(llvm/"libcxxabi/include"),"-isystem",str(pathlib.Path(resource)/"include"),"-isystem",str(sdk/"usr/include"),"-I",str(swift/"include"),"-I",str(base/"include"),"-I",str(base),"-I",str(swift/"stdlib"),"-I",str(swift/"stdlib/public/SwiftShims"),"-I",str(llvm/"llvm/include")]
+flags=["-target","arm64-apple-ios15.0","-std=c++17","-O2","-DNDEBUG","-fvisibility=hidden","-fvisibility-inlines-hidden","-DSWIFT_COMPATIBILITY56","-DSWIFT_COMPATIBILITY_LIBRARY=1","-DSWIFT_THREADING_IS_COMPATIBILITY_LIBRARY","-D__STDC_WANT_LIB_EXT1__=1","-ferror-limit=4","-fno-color-diagnostics","-nostdinc","-nostdinc++","-D_POSIX_THREADS=200112L","-DHAVE_PTHREAD_H=1","-isystem",str(gen),"-isystem",str(llvm/"libcxx/include"),"-isystem",str(llvm/"libcxxabi/include"),"-isystem",str(pathlib.Path(resource)/"include"),"-isystem",str(sdk/"usr/include"),"-I",str(swift/"include"),"-I",str(base/"include"),"-I",str(base),"-I",str(swift/"stdlib"),"-I",str(swift/"stdlib/public/SwiftShims"),"-DLLVM_DISABLE_ABI_BREAKING_CHECKS_ENFORCING=1","-I",str(swift/"stdlib/include")]
+abi_result=run([clang,*flags,"-fsyntax-only",abi],timeout=60)
+(o/"public-pthread-abi-check.log").write_text(abi_result.stdout)
+print("PUBLIC_PTHREAD_ABI_CHECK",abi_result.returncode,abi_result.stdout,flush=True)
 (o/"profile.json").write_text(json.dumps({"target":"arm64-apple-ios15.0","upstream_default_compat_min":"7.0","profile":"candidate consumer-specific public declarations; not full Xcode toolchain","flags":flags,"swift_source":"51bb1b87378c36f0b1dc9cfbb5491d6bb4af3ac2","llvm_release_source":"fb5f84d903a3b4e7aea15cd5666598a46f56c833","libcxx_apple_cache_sha256":sha(llvm/"libcxx/cmake/caches/Apple.cmake"),"targets":[{"path":str(p.relative_to(swift)),"blob":blob(p),"sha256":sha(p)} for p in sources+thread]},indent=2))
 objects=o/"native"; objects.mkdir()
 def try_one(p):
@@ -52,7 +94,7 @@ def try_one(p):
     print(json.dumps(result),flush=True);return result
 with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: results=list(pool.map(try_one,sources+thread))
 summary={"attempted":len(results),"passed":sum(r["exit"]==0 for r in results),"results":results,"genuine_full_archive":False}
-if summary["passed"]==15 and not any(r.get("native_sha256")=="ce1b09138d710fbb43d53960bca9c7322f6d2f4a2c6b464ab9c241e3daa7fa1c" and r["path"] in [str(p.relative_to(swift)) for p in sources if p.name!="AsyncLet.cpp"] for r in results):
+if abi_result.returncode==0 and summary["passed"]==15 and not any(r.get("native_sha256")=="ce1b09138d710fbb43d53960bca9c7322f6d2f4a2c6b464ab9c241e3daa7fa1c" and r["path"] in [str(p.relative_to(swift)) for p in sources if p.name!="AsyncLet.cpp"] for r in results):
     # Even all compiled only becomes a verified source closure if target members
     # and hook tables/actual runtime imports can be independently examined.
     ar=w/"toolchain/usr/bin/llvm-ar"
