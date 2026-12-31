@@ -78,7 +78,27 @@ def execute(name,argv,p):
    result["actual_module_pcm_files"]=[str(x.relative_to(w)) for x in (w/"module-cache").rglob("*.pcm")]
    result["actual_flutter_module_import_remark"]=any("module 'Flutter'" in x and ("importing" in x or "building" in x) for x in r.stderr.splitlines())
  print("UMBRELLA_RESULT",json.dumps(result),flush=True);return result
-original=execute("historical-or-independent",cmd,dest)
+# Keep the exact prior native textual import proof. The modular compatibility
+# split header must use one canonical existing UserNotifications declaration.
+prior=zipfile.ZipFile(w/"prior.zip"); previous=json.loads(prior.read("summary.json"))
+original=previous["historical"]; oldbytes=prior.read("historical-or-independent.original-output.o")
+assert original["exit"]==0 and sha(oldbytes)==original["native"]["sha256"]=="2866173666317f3f2d799a9cde6a0e0b7a7546b4f5020e32906474198b11d458"
+(o/"historical-or-independent.reused-native.o").write_bytes(oldbytes)
+assert verify_native(o/"historical-or-independent.reused-native.o")==original["native"]
+original["reused_exact_prior_artifact"]=18334209126
+un=fw/"UserNotifications.framework/Headers"
+umbrella=un/"UserNotifications.h";split=un/"UNUserNotificationCenter.h"
+b=umbrella.read_bytes();s=b.decode();old=split.read_text()
+(o/"existing-UserNotifications-umbrella.h").write_bytes(b)
+(o/"existing-UserNotifications-umbrella-sha.txt").write_text(sha(b)+"\n")
+assert "UNUserNotificationCenter.h" not in s, "umbrella already references split header"
+assert re.search(r"@protocol\s+UNUserNotificationCenterDelegate\b[^;]*?@end",s,re.S), "existing umbrella lacks actual protocol"
+assert "UNNotificationPresentationOptions" in s
+assert all(x in s for x in ["willPresentNotification:","didReceiveNotificationResponse:","openSettingsForNotification:"]), "existing umbrella lacks one or more exact prior delegate methods"
+new="#pragma once\n#import <UserNotifications/UserNotifications.h>\n"
+split.write_text(new)
+(o/"public-split-header-forward.patch").write_text("".join(difflib.unified_diff(old.splitlines(True),new.splitlines(True),fromfile="prior-duplicate-declarations",tofile="existing-actual-umbrella-forward")))
+
 # Explicit module-enabled variant separately, not the original command unless
 # upstream already enabled it. No final binary or linked consumer produced.
 moddest=build/"umbrella-module-enabled.o"

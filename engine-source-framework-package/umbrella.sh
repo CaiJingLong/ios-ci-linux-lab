@@ -12,6 +12,7 @@ fetch_art() {
 fetch_art 18335261027 52977216181 5077d775c4eb3ca6766b4112e82963185044b5ef3a9f50507d6c5a184a5802dc package
 fetch_art 18293510875 52876076194 739c15b5bf5c12c8428685854015b9c40f8865ff07f67fa30471bf702ecc024e historical
 fetch_art 18246390530 52762726541 bb47077837484a53893ef0d39ad2352e0aa02d3514e9f4ee0127a2ffded5dc75 link-graph
+fetch_art 18334209126 52978864439 c584df468e2a9f33c70abb2b2ba8109641a491fede2a108b52a973cf5d65c498 prior
 unset GH_TOKEN GITHUB_TOKEN
 clang="$w/source/engine/src/flutter/buildtools/linux-x64/clang";mkdir -p "$clang"
 curl -fLsS --retry 2 --max-time 600 "https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-amd64/+/git_revision:07d67299a15ce03b053736e2d31a668ee0576987" -o "$w/clang.zip" &
