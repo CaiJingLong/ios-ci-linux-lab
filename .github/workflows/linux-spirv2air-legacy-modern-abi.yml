@@ -1,0 +1,104 @@
+name: Inspect exact Modern and Framebuffer native ABI (Linux)
+on:
+  push:
+    branches: [engine-metal-legacy-modern-abi]
+    paths: ['.github/workflows/linux-spirv2air-legacy-modern-abi.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Restore verified original inputs and existing converter (no rebuild)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p lab-output/spirv2air-legacy-modern-abi
+          while read -r name id sha; do
+            timeout 90s gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$name.zip"
+            echo "$sha  $RUNNER_TEMP/$name.zip" | sha256sum -c
+            unzip -q "$RUNNER_TEMP/$name.zip" -d "$RUNNER_TEMP/$name"
+            echo "$name $id $sha" >> lab-output/spirv2air-legacy-modern-abi/inputs.txt
+          done <<'PINS'
+          shaders 18292081518 3c67986e74ad28bb05a8c4fc194d11aee3508b7775987d81d4552d73f74ac24b
+          converter 18323211452 23eb35071fc55a5d919ab84ceb0c1cbe51c2cd490b6c2a0875a71a6d8422a1ef
+          reference 18325100961 ff942a50782b3b64a15da15ff32ca11eb94f83d6efc35c0c42a07ee3009cb3ae
+          PINS
+          chmod u+x "$RUNNER_TEMP/converter/spirv2air_cli"
+          "$RUNNER_TEMP/converter/spirv2air_cli" --version
+          sha256sum "$RUNNER_TEMP/converter/spirv2air_cli"
+      - name: Restore tools only if missing (bounded)
+        run: |
+          set -euo pipefail
+          if ! command -v spirv-val; then
+            if ! timeout 75s sudo apt-get install -y --no-install-recommends spirv-tools; then
+              timeout 90s sudo apt-get update -qq
+              timeout 75s sudo apt-get install -y --no-install-recommends spirv-tools
+            fi
+          fi
+          for x in llvm-dis-20 llvm-dis-19 llvm-dis-18 llvm-dis; do if command -v "$x"; then echo "AIR_LLVM_DIS=$(command -v "$x")" >> "$GITHUB_ENV"; exit 0; fi; done
+          exit 1
+      - name: Verify legacy reference metadata schema without retaining any original code
+        run: |
+          python3 - <<'PY'
+          import hashlib,io,json,pathlib,re,struct,subprocess,zipfile,os
+          out=pathlib.Path('lab-output/spirv2air-legacy-modern-abi')
+          tmp=pathlib.Path(os.environ['RUNNER_TEMP']);audit=json.loads((tmp/'reference'/'original-flutter-embedded-metal-profile.json').read_text())
+          data=subprocess.check_output(['curl','-fLsS','--max-time','90','--max-filesize','250000000',audit['official_archive_url']])
+          assert hashlib.sha256(data).hexdigest()==audit['official_archive_sha256']=='5abf16a0a11c722414637b7e0bf448c4bb81cbe648f041786b99a4eec9ce1bed'
+          member='Flutter.xcframework/ios-arm64/Flutter.framework/Flutter';b=zipfile.ZipFile(io.BytesIO(data)).read(member);assert hashlib.sha256(b).hexdigest()==audit['records'][member]['binary_sha256']
+          originals=audit['records'][member]['valid_containers'][1:];assert len(originals)==2
+          result={};inv=[]
+          for original in originals:
+              start=original['binary_offset'];lib=b[start:start+original['bytes']]
+              assert hashlib.sha256(lib).hexdigest()==original['sha256']
+              assert original['file_version']==[2,2] and original['os_marker']=='0x0' and original['os_version']==[0,0]
+              bo,bs=struct.unpack_from('<2Q',lib,72)
+              po=struct.unpack_from('<Q',lib,40)[0]
+              inv.extend([{'entry':x['name'],'stage':x['type'],'profile':x['version_air_msl'],'group_sha256':original['sha256']} for x in original['functions']])
+              for f in original['functions']:
+                  off=f['offsets_public_private_air'][2];air=lib[bo+off:bo+off+f['size_hint']]
+                  assert hashlib.sha256(air).hexdigest()==f['air_sha256']
+                  magic,v,boff,n,cpu=struct.unpack_from('<5I',air);assert magic==0x0b17c0de
+                  temp=tmp/'original-reference-only.bc';temp.write_bytes(air[boff:boff+n])
+                  ir=subprocess.check_output([os.environ['AIR_LLVM_DIS'],str(temp),'-o','-'],text=True);temp.unlink()
+                  nodes={int(m.group(1)):m.group(2) for m in re.finditer(r'^!(\d+) = (!\{.*\})$',ir,re.M)}
+                  def refs(key):
+                      m=re.search(r'^!'+re.escape(key)+r' = !\{(.*)\}$',ir,re.M)
+                      return [nodes[int(x)] for x in re.findall(r'!(\d+)',m.group(1))] if m else []
+                  flags=[];excluded=[]
+                  for v in refs('llvm.module.flags'):
+                      match=re.fullmatch(r'!\{i32 (\d+), !"([^"]+)", i32 (\d+)\}',v)
+                      if match and (match.group(2).startswith('air.') or match.group(2)=='wchar_size'):
+                          flags.append([int(match.group(1)),match.group(2),int(match.group(3))])
+                      else:excluded.append(v)
+                  opts=[]
+                  for v in refs('air.compile_options'):
+                      m=re.fullmatch(r'!\{!"(air\.compile\.[A-Za-z0-9_]+)"\}',v);assert m,v;opts.append(m.group(1))
+                  assert 'target triple = "air64-apple-ios11.0.0"' in ir
+                  stage=[]
+                  for v in nodes.values():
+                      if any('!"air.'+x+'"' in v for x in ('vertex_input','vertex_output','position','buffer','render_target','fragment_input','texture','sampler')):
+                          for _ in range(5):
+                              v=re.sub(r'(?<=[, ])!(\d+)(?=[,}])',lambda m:nodes[int(m.group(1))],v)
+                          stage.append(v)
+                  pub=po+f['offsets_public_private_air'][0];pb=struct.unpack_from('<I',lib,pub)[0];cur=pub+4;pt={}
+                  while cur<pub+4+pb:
+                      k=lib[cur:cur+4].decode();cur+=4
+                      if k=='ENDT':break
+                      n=struct.unpack_from('<H',lib,cur)[0];cur+=2;pt[k]=lib[cur:cur+n].hex();cur+=n
+                  result[f['name']]={'public_attribute_tags':{k:v for k,v in pt.items() if k in ('VATT','VATY')},'public_function_constant_tags':{k:v for k,v in pt.items() if k=='CNST'},'function_constant_globals':[l for l in ir.splitlines() if l.startswith('@') and ('MTL_FC' in l or 'air.fc_initializer' in l)],'function_constant_metadata':refs('air.function_constants'),'function_constant_intrinsics':[l for l in ir.splitlines() if l.startswith('declare ') and ('function_constant' in l or 'fc_' in l)],'integer_air_module_flags':flags,'excluded_compiler_sdk_or_other_flags':excluded,'compile_options':opts,'stage_binding_metadata':stage,'original_air_sha256':f['air_sha256'],'intrinsic_declarations':[x for x in ir.splitlines() if x.startswith('declare ')], 'intrinsics':sorted(set(re.findall(r'^declare\s+[^\n]*?@([\w.]+)\(',ir,re.M))),'sample_calls':[x.strip() for x in ir.splitlines() if 'call ' in x and '@air.sample_texture_2d.' in x], 'half_casts':re.findall(r'\b(?:fptrunc|fpext)\b[^\n]*',ir)}
+          assert len(inv)==7 and set(result)=={x['entry'] for x in inv}
+          (out/'group-inventory.json').write_text(json.dumps(inv,indent=2)+'\n')
+          (out/'modern-framebuffer-reference-details.json').write_text(json.dumps(result,indent=2)+'\n')
+          print('GROUP_REFERENCE_DETAILS',json.dumps(result),flush=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: linux-spirv2air-legacy-modern-abi
+          path: lab-output/spirv2air-legacy-modern-abi
+          retention-days: 90
