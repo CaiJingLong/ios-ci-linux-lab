@@ -1,0 +1,188 @@
+name: Exact ordered canonical index plus original FlutterView
+on:
+  push:
+    branches: [engine-index-canonical-3024-flutter-view]
+    paths: ['.github/workflows/engine-index-canonical-3024-flutter-view.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  index:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Prepare exact pinned LLVM readers, no codegen
+        run: |
+          mkdir -p "$RUNNER_TEMP/global-index-llvm"
+          curl -fLsS --retry 2 --max-time 600 "https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-amd64/+/git_revision:07d67299a15ce03b053736e2d31a668ee0576987" -o "$RUNNER_TEMP/global-index-clang.zip"
+          echo "6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3  $RUNNER_TEMP/global-index-clang.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/global-index-clang.zip" -d "$RUNNER_TEMP/global-index-llvm"
+          "$RUNNER_TEMP/global-index-llvm/bin/clang" --version
+          "$RUNNER_TEMP/global-index-llvm/bin/llvm-nm" --version
+      - name: Reuse prior exact index and verify unchanged FlutterView
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p lab-output/global-symbol-index "$RUNNER_TEMP/original-link-graph"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18324424554" > lab-output/global-symbol-index/prior-index-metadata.json
+          python3 - <<'PY'
+          import json
+          p=json.load(open("lab-output/global-symbol-index/prior-index-metadata.json"))
+          assert p["id"]==18324424554 and p["expired"] is False
+          assert p["digest"]=="sha256:8274532e83aaabadf7262cd7c76625b88c2cbddfba9bcdf81f9603d0c7863b1a"
+          assert p["workflow_run"]["head_sha"]=="b9656d2ec4cb4a4d3c68b52c8dddd4bf7f2523c7"
+          assert p["workflow_run"]["id"]==52954703794
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18324424554/zip" > "$RUNNER_TEMP/old-index.zip"
+          echo '8274532e83aaabadf7262cd7c76625b88c2cbddfba9bcdf81f9603d0c7863b1a  '"$RUNNER_TEMP/old-index.zip" | sha256sum -c
+          unzip -p "$RUNNER_TEMP/old-index.zip" symbol-provider-index.sqlite > lab-output/global-symbol-index/symbol-provider-index.sqlite
+          unzip -p "$RUNNER_TEMP/old-index.zip" summary.json > lab-output/global-symbol-index/prior-summary.json
+          unzip -p "$RUNNER_TEMP/old-index.zip" verified-increment-input-manifest.json > lab-output/global-symbol-index/prior-verified-increment-input-manifest.json
+          unzip -p "$RUNNER_TEMP/old-index.zip" expected-inactive-unscaledcycleclock-proof.json > lab-output/global-symbol-index/expected-inactive-unscaledcycleclock-proof.json
+          unzip -p "$RUNNER_TEMP/old-index.zip" original-stacktrace-fallback-proof.json > lab-output/global-symbol-index/original-stacktrace-fallback-proof.json
+          unzip -q "$RUNNER_TEMP/old-index.zip" 'link-required-map.json' 'link-graph-coverage-summary.json' 'original-link-archives.json' 'real-solink-filelist.json' 'original-graph-summary.json' -d "$RUNNER_TEMP/original-link-graph"
+          python3 - <<'PY'
+          import pathlib,json
+          folder=pathlib.Path("engine-index-public-increment-3020")
+          def substitute(text,old,new,n=1):
+              assert text.count(old)==n,(old,text.count(old))
+              return text.replace(old,new)
+          p=folder/"increment-index.py";s=p.read_text()
+          s=substitute(s,"len(prior)==3018","len(prior)==3023")
+          s=substitute(s,"either==3018+len(expected)","either==3023+len(expected)")
+          s=substitute(s,"fetchone()[0]==123","fetchone()[0]==126")
+          s=substitute(s,"123+len(rows)","126+len(rows)",2)
+          s=substitute(s,'{"id":18294568454,"sha256":"ec07a04fe8f209a7caf493f5020698f0e6cff0d40f173c0f680eb028f675abe1"}','{"id":18324424554,"sha256":"8274532e83aaabadf7262cd7c76625b88c2cbddfba9bcdf81f9603d0c7863b1a"}')
+          s=substitute(s,'"libdart_builtin.file_macos.o":["_copyfile"],','"libdart_builtin.file_macos.o":["_copyfile"],"libdart_builtin.thread_macos.o":["_pthread_attr_destroy","_pthread_attr_init","_pthread_attr_setdetachstate","_pthread_attr_setstacksize","_pthread_create","_pthread_setname_np"],')
+          s=substitute(s,'        elif label.get("format")=="metal-direct":',r'''        elif label.get("format")=="view-direct":
+                      assert aid==18324558532 and t=="obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterView.o"
+                      assert manifest["schema"]=="original-flutter-view-exact-source-v1" and manifest["engine"]=="95122026668d749d712dbdb069255e7385e5029f"
+                      assert manifest["requested"]==manifest["canonical_candidates"]==manifest["native_verified"]==manifest["historical_driver_path_rebase_only"]==1
+                      assert r["status"]=="verified-exact-source-native" and r["source_change"]=="none"
+                      assert r["source_sha256"]==r["upstream_source_sha256"] and r["upstream_source_git_blob"]=="af49675c6b2341715c3dd81930c9a61d814bd5d9"
+                      assert r["compile_exit"]==r["lower_exit"]==0 and r["exact_canonical_driver_replay"] is True
+                      assert r["mach_o"]=={"cpu":"ARM64","filetype":"MH_OBJECT","platform":2,"minimum":"15.0.0"}
+                      proof=json.loads(z.read("per-target/"+t.removesuffix(".o")+"/driver-proof.json"))
+                      assert proof["path_rebase_only"] is True and proof["historical"]==r["historical_command"] and proof["rebased"]==r["command"]
+                      original=db.execute("SELECT source,command_json FROM targets WHERE target=?",(t,)).fetchone()
+                      assert original and original[0]==r["source"] and json.loads(original[1])==proof["historical"]
+                      old,new=proof["historical"],proof["rebased"]
+                      oldroot=old[0].split("/source/engine/src/")[0];newroot=new[0].split("/source/engine/src/")[0]
+                      assert [x.replace(newroot,oldroot) for x in new]==old
+                      cc=proof["cc1"];assert cc[cc.index("-triple")+1]=="arm64-apple-ios15.0.0" and "-fobjc-arc" in cc
+                      layer=z.read("CAMetalLayer.public-compatible.h")
+                      assert hashlib.sha1(("blob "+str(len(layer))+"\0").encode()+layer).hexdigest()=="fa0b35686c9b51dd4f0dc7f3a01c6727b3913d82"
+                      assert b'#import <QuartzCore/CAMetalLayer.h>' in z.read("UIKit.after-CAMetalLayer.h")
+                  elif label.get("format")=="metal-direct":''')
+          s=substitute(s,'        if aid==18294648757:', r'''        if aid==18323886131:
+                      assert t=="obj/flutter/third_party/dart/runtime/bin/libdart_builtin.thread_macos.o"
+                      assert r["source"]=="runtime/bin/thread_macos.cc"
+                      assert r["source_sha256"]=="e6f14ca16dd2106acff9445db8c3c41e752fe3e4635be546705c74c22cef8752"
+                      assert r["exit"]==0 
+                      summary=json.loads(z.read("summary.json"))
+                      assert summary["native_targets_verified"]==1 and summary["native_defined_symbol_count"]==2 and summary["successful_targets"]==[t]
+                      actual=macho(z.read(np))[-1]
+                      required={"_pthread_attr_destroy","_pthread_attr_init","_pthread_attr_setdetachstate","_pthread_attr_setstacksize","_pthread_create","_pthread_setname_np"}
+                      imports={v[0] for v in actual if v[1]=="undefined"}
+                      defs={v[0] for v in actual if v[1]=="defined"}
+                      assert len(defs)==2 and required<=imports
+                      assert not any("thread_self_trap" in v or "mach_reply_port" in v or "voucher" in v or "purgable" in v for v in imports)
+                      assert not any(v in ("-DPRIVATE","-DKERNEL") or v.startswith(("-DPRIVATE=","-DKERNEL=")) for v in proof["current_cc1"])
+                      assert "PRIVATE" not in proof["current_cc1"] and "KERNEL" not in proof["current_cc1"]
+                      assert z.read("public-abi-proofs/thread_macos.log").strip()==b""
+                      print("VERIFIED_ACTUAL_ORIGINAL_DART_THREAD_ABI",t,sorted(required),sorted(defs),flush=True)
+                  if aid==18323794482:
+                      expected_source={"graphics.FlutterDarwinContextMetalImpeller.o":("350ab38654575d369e064d72d22711ef15cecad8","FlutterDarwinContextMetalImpeller.mm"),"embedder_as_internal_library.embedder_surface_metal_impeller.o":("87244db0d2da5941da1f3df169ab72d895d653fd","embedder_surface_metal_impeller.mm")}
+                      blob,source_name=expected_source[pathlib.Path(t).name]
+                      assert r["upstream_source_git_blob"]==blob and r["source"].endswith(source_name)
+                      assert manifest["expected"]==manifest["verified"]==manifest["actual_cc1_equal_count"]==manifest["source_compiled_count"]==2
+                      header_proof=json.loads(z.read("exact-shader-declaration-header-proof.json"))
+                      assert header_proof["engine_pin"]=="95122026668d749d712dbdb069255e7385e5029f" and header_proof["generator_git_blob"]=="53e1dfc56a73e0b990189325f08a09e4783f4fd9"
+                      assert header_proof["generator_original_header_ast_block_only"] is True and header_proof["historical_current_GN_action_arguments_equal"] is True
+                      assert header_proof["shader_data_generated"] is False and header_proof["shader_payloads_present"] is False
+                      assert header_proof["data_and_length_types"]=="extern C const unsigned char[] / unsigned long"
+                      headers={"entity_shaders":"1a9506636862c02bd27d69ab9a817b7493e023f6e8cf49a98414583cf8f54dae","framebuffer_blend_shaders":"a66eb6bc8d4ec7b8ec9a6f4e1e31a55166a7c293564e5f6a62549d9df02fb5d1","modern_shaders":"f3a5ebc5e244def4fa3d58767efa64a0cdc0bae3b6a944eca63b61e2e52cc444"}
+                      assert set(header_proof["headers"])==set(headers)
+                      for n,v in headers.items():
+                          rec=header_proof["headers"][n]
+                          assert rec=={"symbol_name":n,"output_header":"gen/flutter/impeller/entity/mtl/"+n+".h","output_source":"gen/flutter/impeller/entity/mtl/"+n+".cc","original_source_blob":"shaders/"+n.removesuffix("_shaders")+".metallib","header_sha256":v,"header_only":True,"shader_payload_present":False}
+                          hdr=z.read("exact-declaration-only-headers/"+n+".h")
+                          assert sha(hdr)==v
+                          expected_header=('#pragma once\n#ifdef __cplusplus\nextern "C" {\n#endif\n\nextern const unsigned char impeller_'+n+'_data[];\nextern const unsigned long impeller_'+n+'_length;\n\n#ifdef __cplusplus\n}\n#endif\n').encode()
+                          assert hdr==expected_header
+                          assert not any(x.endswith(rec["output_source"]) or x.endswith(rec["original_source_blob"]) for x in z.namelist())
+                      import ast as proof_ast,textwrap
+                      block=proof_ast.parse(textwrap.dedent(z.read("exact-header-writer-block.txt").decode())).body
+                      assert len(block)==1 and isinstance(block[0],proof_ast.With)
+                      assert {x.id for x in proof_ast.walk(block[0]) if isinstance(x,proof_ast.Name) and isinstance(x.ctx,proof_ast.Load)}=={"open","output_header","output","args"}
+                      assert {(x.value.id,x.attr) for x in proof_ast.walk(block[0]) if isinstance(x,proof_ast.Attribute) and isinstance(x.value,proof_ast.Name)}=={("output","write"),("args","symbol_name")}
+                      imports_proof=json.loads(z.read("shader-consumer-unresolved-imports.json"))
+                      assert imports_proof["verified"]==2 and imports_proof["shader_payloads_defined"] is False and imports_proof["full_link"] is False
+                      current=next(v for v in imports_proof["results"] if v["target"]==t)
+                      assert current["native_sha256"]==h
+                      required={"_impeller_"+a+"_shaders_"+b for a in ("entity","framebuffer_blend","modern") for b in ("data","length")}
+                      actual=macho(z.read(np))[-1]
+                      imports={v[0] for v in actual if v[1]=="undefined"};defs={v[0] for v in actual if v[1]=="defined"}
+                      assert required<=imports and not required&defs and current["actual_undefined_shader_data_symbols"]==sorted(required) and not current["shader_symbol_definitions"]
+                      assert any("ContextMTL" in v and "Create" in v for v in imports)
+                      if t.endswith("FlutterDarwinContextMetalImpeller.o"):
+                          assert "_OBJC_CLASS_$_FlutterDarwinContextMetalImpeller" in defs and "_CVMetalTextureCacheCreate" in imports
+                      else:
+                          assert any("EmbedderSurfaceMetalImpeller" in v for v in defs)
+                      print("VERIFIED_EXACT_SHADER_DECLARATION_ONLY_ORIGINAL",t,sorted(required),flush=True)
+                  if aid==18324558532:
+                      actual=macho(z.read(np))[-1]
+                      imports={v[0] for v in actual if v[1]=="undefined"};defs={v[0] for v in actual if v[1]=="defined"}
+                      viewdefs={"_OBJC_CLASS_$_FlutterView","_OBJC_METACLASS_$_FlutterView","_OBJC_CLASS_$_FlutterAutoResizeLayoutConstraint","_OBJC_METACLASS_$_FlutterAutoResizeLayoutConstraint"}
+                      assert viewdefs<=defs and "_CGImageCreate" in imports
+                      for selector in [b"setIntrinsicContentSize:\0",b"resetIntrinsicContentSize\0",b"drawLayer:inContext:\0",b"willMoveToWindow:\0"]:assert selector in z.read(np)
+                      print("VERIFIED_EXACT_ORIGINAL_FLUTTER_VIEW",t,sorted(viewdefs),flush=True)
+                  if aid==18294648757:''')
+          p.write_text(s)
+          p=folder/"join-ordered-graph.py";s=p.read_text()
+          s=substitute(s,'["any_exact_retained"]==3018','["any_exact_retained"]==3023',2)
+          s=substitute(s,'len(missing)==59-len(expected)','len(missing)==54-len(expected)')
+          s=substitute(s,'len(was_missing)==59','len(was_missing)==54')
+          s=substitute(s,'"link_graph_reused_from_sha_verified_index_artifact":18294568454','"link_graph_reused_from_sha_verified_index_artifact":18324424554')
+          s=substitute(s,'assert r["native_sha256"]==[h] and r["scope"]=="device-object",','assert r["native_sha256"]==[h] and r["active_native_sha256"]==[h] and r["scope"]=="device-object",')
+          p.write_text(s)
+          
+          PY
+          cat > engine-index-public-increment-3020/increment-input-manifest.json <<'JSON'
+          [
+            {
+              "id": 18324558532,
+              "name": "engine-flutter-view-exact-native",
+              "sha": "855e7923ceb5fa08cf59088fee008042ec082a35e860f125dbf42ec03d2b4f95",
+              "expected_run": 52954730265,
+              "expected_head": "0c79a30dcc1530b19490dd9a491d1b40f52d097f",
+              "expected_conclusion": "success",
+              "manifest": "manifest.json",
+              "format": "view-direct",
+              "expected_native": {
+                "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterView.o": "866e3859a65d13ecdb60bdb011f300c68fb2f26f27b142df198ae8f3b7c17ebe"
+              },
+              "expected_new": 1,
+              "policy": "candidate",
+              "role": "exact original FlutterView native object, includes actual AutoResizeLayoutConstraint class identity, no Swift generated header substitution"
+            }
+          ]
+          JSON
+          git diff -- engine-index-public-increment-3020/ > lab-output/global-symbol-index/index-3024-delta.patch
+          python3 -u engine-index-public-increment-3020/increment-index.py engine-index-public-increment-3020/increment-input-manifest.json "$RUNNER_TEMP/global-index-llvm/bin" lab-output/global-symbol-index "$RUNNER_TEMP/global-index-tmp"
+      - name: Independently reconcile original ordered graph with exact 3024 count
+        run: |
+          python3 -u engine-index-public-increment-3020/join-ordered-graph.py lab-output/global-symbol-index "$RUNNER_TEMP/original-link-graph"
+          cp "$RUNNER_TEMP/original-link-graph/original-graph-summary.json" "$RUNNER_TEMP/original-link-graph/real-solink-filelist.json" "$RUNNER_TEMP/original-link-graph/original-link-archives.json" lab-output/global-symbol-index/
+          cp engine-global-symbol-index/query-symbol-providers.py engine-global-symbol-index/README.md engine-global-symbol-index/example-symbols.txt engine-index-public-increment-3020/increment-input-manifest.json lab-output/global-symbol-index/
+          python3 engine-global-symbol-index/query-symbol-providers.py lab-output/global-symbol-index/symbol-provider-index.sqlite engine-global-symbol-index/example-symbols.txt > lab-output/global-symbol-index/example-provider-query.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: canonical-ordered-3024-flutter-view-increment
+          path: lab-output/global-symbol-index
+          retention-days: 90
+          if-no-files-found: error
