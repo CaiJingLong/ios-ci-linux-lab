@@ -63,6 +63,13 @@ for order,(t,ix,a,j) in enumerate(expanded):
     for h,c in candidates.items():
         c["payload_occurrence_artifact_ids"].update(i for i, in db.execute("SELECT DISTINCT artifact_id FROM occurrences WHERE sha256=?",(h,)))
         for key in ("mapping_methods","mapping_artifact_ids","payload_occurrence_artifact_ids"):c[key]=sorted(c[key])
+    if t not in inactive_proof:
+        prior_cands={p["sha256"]:p for p in g["candidates"]}
+        for h,c in candidates.items():
+            if c["disposition"]=="verified-native-inactive-exact-source" and h in prior_cands:
+                # Prior target's proven status is not transferred from an identical byte payload of a different target.
+                c["disposition"]=prior_cands[h]["disposition"]
+                print("SHARED_INACTIVE_NATIVE_BYTES_PRIOR_TARGET_STATUS_PRESERVED",t,h,c["disposition"],flush=True)
     native=[h for h,c in candidates.items() if c["status"]=="verified-native"]
     ir=[h for h,c in candidates.items() if c["status"]=="verified-ir-not-native"]
     active_native=[h for h in native if candidates[h]["disposition"] in active]
