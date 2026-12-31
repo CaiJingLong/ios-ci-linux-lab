@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root="$GITHUB_WORKSPACE"
-work="$RUNNER_TEMP/engine-darwin-ios-scene-delegate-original"
-out="$root/lab-output/engine-darwin-ios-scene-delegate-original"
+work="$RUNNER_TEMP/engine-darwin-ios-scene-delegate-public-profile"
+out="$root/lab-output/engine-darwin-ios-scene-delegate-public-profile"
 mkdir -p "$work" "$out"
 exec > >(tee "$out/probe.log") 2>&1
 rev=95122026668d749d712dbdb069255e7385e5029f
@@ -25,6 +25,18 @@ unzip -p "$work/prior-keyscene.zip" manifest.json > "$out/prior-keyscene-manifes
 gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18293391949/zip" > "$work/prior-sharedapp.zip"
 echo "a71ecd2cf5abc9351c634b49f2dbed588989bdf5cbe884c9bab7de1f5d46c8f8  $work/prior-sharedapp.zip" | sha256sum -c
 unzip -p "$work/prior-sharedapp.zip" manifest.json > "$out/prior-sharedapp-manifest.json"
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18293664355/zip" > "$work/current-index.zip"
+echo "dedc0c865ac731aa47cceee70ace70dead46f49e81451f5b29d9b406d1591191  $work/current-index.zip" | sha256sum -c
+unzip -p "$work/current-index.zip" link-required-map.json > "$work/current-link-required-map.json"
+python3 - "$work/current-link-required-map.json" <<'PY'
+import json,sys
+r=json.load(open(sys.argv[1]));assert len(r)==3077 and sum(bool(x['candidates']) for x in r)==3013
+t=[x for x in r if x['target']=='obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterSceneDelegate.o']
+assert len(t)==1 and t[0]['scope']=='device-object' and not t[0]['candidates']
+PY
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18293522807/zip" > "$work/prior-scene-failure.zip"
+echo "8dc00bd55c466d743f931c5ad9cccaeac85278573c157ecba2a3e2556d159048  $work/prior-scene-failure.zip" | sha256sum -c
+unzip -p "$work/prior-scene-failure.zip" manifest.json > "$out/prior-scene-failure-manifest.json"
 echo "PHASE fetch exact Engine source headers and TUs, no GN rebuild"
 checkout="$work/source"
 git init -q "$checkout"
@@ -122,6 +134,42 @@ CFString.h 9aaa942f2609bdb061fb3096f9d6531716a057be
 CFDictionary.h b5c6194bd7ce6eea8774e6574413b46f998c9094
 CFArray.h 96d98febdb012fd46a4975784125b7699fcf7eb5
 HEADERS
+# Repeat only independently verified plugin umbrella forwarding profile; no new Apple declarations.
+echo "PHASE public UserNotifications header forwarding from verified plugin profile"
+evidence="$out/plugin-umbrella-profile"
+mkdir -p "$evidence"
+pin=ced7687fdec15dbe4743c6373695b432edd7a003
+while read -r path dest blob; do
+  curl -fsSL --retry 2 --max-time 90 "https://raw.githubusercontent.com/CaiJingLong/ios-ci-linux-flutter-plugin-check/$pin/$path" -o "$evidence/$dest"
+  test "$(git hash-object "$evidence/$dest")" = "$blob"
+  echo "$pin $path $blob" >> "$evidence/adapter-pins.txt"
+done <<'HEADERS'
+compat/flutter-umbrella/UserNotifications/UNUserNotificationCenter.h UNUserNotificationCenter.h 17a7a9a2414a3f8fa802c7649769813a66da94eb
+compat/flutter-umbrella/prelude.h prelude.h 1f4cc2351c304d2ebfbf41317e732a9169534389
+compat/flutter-umbrella/sys/cdefs.h cdefs.h 4eb947fdc91021b5983665fb03de1ef3140ed3d2
+HEADERS
+isimrev=a9d8a1b82ef570e925c3d950706c8e8447f59a91
+while read -r path localfile dest blob; do
+  curl -fsSL --retry 2 --max-time 90 "https://raw.githubusercontent.com/kolabs-dev/isim/$isimrev/$path" -o "$evidence/$dest"
+  test "$(git hash-object "$evidence/$dest")" = "$blob"
+  test "$(git hash-object "$sdk/$localfile")" = "$blob"
+  echo "$isimrev $path $blob" >> "$evidence/original-source-pins.txt"
+done <<'HEADERS'
+isim/sdk-src/Frameworks/UserNotifications/UserNotifications.h System/Library/Frameworks/UserNotifications.framework/Headers/UserNotifications.h UserNotifications.original.h f11b1609bf5292eec5d1098acf4ca18ec1edf524
+isim/sdk-src/Frameworks/CoreVideo/CVPixelBuffer.h System/Library/Frameworks/CoreVideo.framework/Headers/CVPixelBuffer.h CVPixelBuffer.original.h a54877f1bfa387fb0deb7db9af4e73b2fa1b6fa7
+isim/sdk-src/usr/include/_isim_cdefs.h usr/include/_isim_cdefs.h _isim_cdefs.original.h 31a9b7c9c9d8d94364502c2eeec08961a5e1cc0c
+HEADERS
+curl -fsSL --retry 2 --max-time 90 "https://raw.githubusercontent.com/kolabs-dev/isim/$isimrev/LICENSE" -o "$evidence/isim-LICENSE"
+test "$(git hash-object "$evidence/isim-LICENSE")" = d645695673349e3947e8e5ae42332d0ac3164cd7
+test ! -e "$sdk/System/Library/Frameworks/UserNotifications.framework/Headers/UNUserNotificationCenter.h"
+cp "$evidence/UNUserNotificationCenter.h" "$sdk/System/Library/Frameworks/UserNotifications.framework/Headers/UNUserNotificationCenter.h"
+if ! test -e "$sdk/usr/include/sys/cdefs.h"; then cp "$evidence/cdefs.h" "$sdk/usr/include/sys/cdefs.h"; fi
+# Preserve exact historical compiler argv. Include the byte-identical tested prelude from the existing UIKit umbrella instead.
+uikit="$sdk/System/Library/Frameworks/UIKit.framework/Headers"
+cp "$uikit/UIKit.h" "$evidence/UIKit.before.h"
+cp "$evidence/prelude.h" "$uikit/LabFlutterPublicUmbrellaPrelude.h"
+printf '\n#import "LabFlutterPublicUmbrellaPrelude.h"\n' >> "$uikit/UIKit.h"
+cp "$uikit/UIKit.h" "$evidence/UIKit.after.h"
 # Retain the real public-compatible headers used for ABI review, not an Apple SDK.
 find "$sdk" -name 'CoreFoundation.h' -o -name 'CFBase.h' -o -name 'CFData.h' -o -name 'CFString.h' -o -name 'CFNumber.h' -o -name 'CFDictionary.h' -o -name 'CFArray.h' -o -name 'CFPropertyList.h' -o -name 'NSDateFormatter.h' -o -name 'NSLocale.h' -o -name 'NSData.h' -o -name 'NSProcessInfo.h' | sort > "$out/compat-header-paths.txt"
 mkdir -p "$out/compat-header-evidence"
@@ -137,4 +185,24 @@ curl -fLsS --retry 2 --max-time 600 "https://chrome-infra-packages.appspot.com/d
 echo "6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3  $work/clang.zip" | sha256sum -c
 unzip -q "$work/clang.zip" -d "$clang_dir"
 "$clang_dir/bin/clang" --version | tee "$out/clang-version.txt"
+# The exact public underlying delegate signatures and option ABI were previously tested in plugin lane.
+# Re-check these against the relocated profile using pinned engine Clang.
+cat > "$evidence/usernotifications-abi.mm" <<'CPP'
+#import <UIKit/UIKit.h>
+#import <UserNotifications/UNUserNotificationCenter.h>
+#include <type_traits>
+static_assert(sizeof(UNNotificationPresentationOptions)==8);
+static_assert(UNNotificationPresentationOptionBadge==1 && UNNotificationPresentationOptionSound==2 &&
+              UNNotificationPresentationOptionAlert==4 && UNNotificationPresentationOptionList==8 &&
+              UNNotificationPresentationOptionBanner==16);
+static void check(id<UNUserNotificationCenterDelegate> delegate, UNUserNotificationCenter* center,
+                  UNNotification* notification, UNNotificationResponse* response) {
+  [delegate userNotificationCenter:center willPresentNotification:notification
+          withCompletionHandler:^(UNNotificationPresentationOptions options) {}];
+  [delegate userNotificationCenter:center didReceiveNotificationResponse:response withCompletionHandler:^{}];
+  [delegate userNotificationCenter:center openSettingsForNotification:notification];
+}
+CPP
+"$clang_dir/bin/clang++" -target arm64-apple-ios15.0 -isysroot "$sdk" -fobjc-arc -std=c++20 -nostdinc++ -I"$src/flutter/third_party/libcxx/include" -I"$src/flutter/third_party/libcxxabi/include" -I"$src/flutter/build/secondary/flutter/third_party/libcxx/config" -Werror -fsyntax-only "$evidence/usernotifications-abi.mm" > "$evidence/abi-check.log" 2>&1 || { cat "$evidence/abi-check.log"; exit 1; }
+echo "PUBLIC_USERNOTIFICATIONS_OPTION_SELECTOR_ABI_VERIFIED"
 python3 -u "$root/engine-darwin-common-public/compile.py" "$src/out/ios_release" "$clang_dir/bin" "$out" "$work" 
