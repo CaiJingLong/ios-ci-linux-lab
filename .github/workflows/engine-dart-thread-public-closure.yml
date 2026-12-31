@@ -1,0 +1,125 @@
+name: Exact Dart thread public header closure
+on:
+  push:
+    branches: [engine-dart-thread-public-closure-20261231]
+    paths: ['.github/workflows/engine-dart-thread-public-closure.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  dart-thread-exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Reuse previous historical command and latest canonical inventory
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18207972764/zip" > "$RUNNER_TEMP/plan.zip"
+          echo 'a68df66c3484d93b52749047bace7bb0c7ab61748c41b0118ac4f85732df5374  '"$RUNNER_TEMP/plan.zip" | sha256sum -c
+          mkdir "$RUNNER_TEMP/plan"
+          unzip -p "$RUNNER_TEMP/plan.zip" ninja-commands.txt > "$RUNNER_TEMP/plan/ninja-commands.txt"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18295300536/zip" > "$RUNNER_TEMP/global-index.zip"
+          echo '2913fa5480d02d408b36bed86c0d89fadd0857a37c0e85907af957e1accb782f  '"$RUNNER_TEMP/global-index.zip" | sha256sum -c
+          mkdir "$RUNNER_TEMP/global-index"
+          unzip -p "$RUNNER_TEMP/global-index.zip" symbol-provider-index.sqlite > "$RUNNER_TEMP/global-index/symbol-provider-index.sqlite"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18211566186/zip" > "$RUNNER_TEMP/dart-old.zip"
+          echo '375dbeaf87ba198f5995189c3441b584fbaf02a8992b650fe879eccde6402668  '"$RUNNER_TEMP/dart-old.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/dart-old.zip" -d "$RUNNER_TEMP/dart-old"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18294498641/zip" > "$RUNNER_TEMP/prior-failure.zip"
+          echo 'ea095e245a2e323618a64debc65471a9472d83b3da2db884dab820ab027ca72f  '"$RUNNER_TEMP/prior-failure.zip" | sha256sum -c
+      - name: Repair two public dependency edges and iPhoneOS inode ABI; remove private SPI preflight
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          base=pathlib.Path('engine-dart-public-thread1')
+          bs=base/'build.sh';s=bs.read_text()
+          extra="""xnu e7776783b89a353188416a9a346c6cdb4928faad osfmk/mach/vm_purgable.h 80ea756d9d63c4e1800c4f7da94b2d35ea413061 mach/vm_purgable.h
+          xnu e7776783b89a353188416a9a346c6cdb4928faad osfmk/mach/mach_voucher_types.h 65f9ac777612341c4411a4c4120e039bf6976347 mach/mach_voucher_types.h
+          xnu e7776783b89a353188416a9a346c6cdb4928faad osfmk/mach/mach_types.h 1bd7bac196022ae95f328198546de364c033de06 public-mach_types.h
+          xnu e7776783b89a353188416a9a346c6cdb4928faad bsd/sys/cdefs.h 84d5aecf9a5e7651c52c44928df1f9c145776bc7 public-cdefs.h
+          """
+          assert s.count("\nPUBLIC\n")==1
+          bs.write_text(s.replace("\nPUBLIC\n","\n"+extra+"PUBLIC\n"))
+          p=base/'public-thread.py';s=p.read_text()
+          needle='(out/"thread-public-header-manifest.json").write_text'
+          idx=s.index(needle)
+          insert=r'''# Repair compatibility header closure using exact original source, not guessed declarations.
+          public_cdefs=(evidence/"public-cdefs.h").read_text()
+          assert re.search(r'#ifdef PLATFORM_iPhoneOS\s*/\* Platform: iPhoneOS \*/\s*#define __DARWIN_ONLY_64_BIT_INO_T\s+1',public_cdefs)
+          assert re.search(r'#\s+if __DARWIN_ONLY_64_BIT_INO_T\s*#\s+define __DARWIN_64_BIT_INO_T 1',public_cdefs)
+          assert re.search(r'#if __DARWIN_64_BIT_INO_T\s*typedef __darwin_ino64_t __darwin_ino_t;', (evidence/"sys/_types.h").read_text())
+          cdefs=usr/"sys/cdefs.h"
+          before=sha(cdefs);cdefs.write_text(cdefs.read_text()+"""
+          /* iPhoneOS public XNU product configuration: 64-bit inode ABI. */
+          #if defined(__ENVIRONMENT_IPHONE_OS_VERSION_MIN_REQUIRED__) && !defined(KERNEL)
+          #ifndef __DARWIN_64_BIT_INO_T
+          #define __DARWIN_64_BIT_INO_T 1
+          #endif
+          #endif
+          """)
+          installed.append({"header":"sys/cdefs.h","policy":"iPhoneOS ABI rule verified from exact public XNU cdefs.h; compatibility only","before_sha256":before,"actual_sha256":sha(cdefs),"public_source_sha256":sha(evidence/"public-cdefs.h")})
+          pub_mach=(evidence/"public-mach_types.h").read_text()
+          for n in ("mach/vm_purgable.h","mach/mach_voucher_types.h"):
+              directive="#include <"+n+">";assert directive in pub_mach
+              dest=usr/n;raw=evidence/n
+              before=sha(dest) if dest.exists() else None
+              dest.parent.mkdir(parents=True,exist_ok=True)
+              dest.write_bytes(raw.read_bytes());assert sha(dest)==sha(raw)
+              installed.append({"header":n,"policy":"intact exact public XNU dependency","before_sha256":before,"actual_sha256":sha(dest),"public_source_sha256":sha(raw)})
+          mach_types=usr/"mach/mach_types.h"
+          before=sha(mach_types)
+          m=mach_types.read_text()
+          for n in ("mach/vm_purgable.h","mach/mach_voucher_types.h"):
+              directive="#include <"+n+">"
+              if directive not in m:m+="\n"+directive+"\n"
+          mach_types.write_text(m)
+          installed.append({"header":"mach/mach_types.h","policy":"replay two missing include edges from exact public XNU mach_types.h; compatibility only","before_sha256":before,"actual_sha256":sha(mach_types),"public_source_sha256":sha(evidence/"public-mach_types.h")})
+          # thread_self_trap/mach_reply_port appeared behind PRIVATE in the XNU source.
+          # The actual Dart TU does not use Mach traps; never broaden visibility.
+          assert re.search(r'(?s)#ifdef\s+PRIVATE.*?thread_self_trap\(void\).*?#endif\s*/\*\s*PRIVATE',old)
+          '''
+          s=s[:idx]+insert+s[idx:]
+          oldproof='''using MachTrap = mach_port_name_t (*)(void);
+          static_assert(__is_same(decltype(&mach_reply_port),MachTrap));
+          static_assert(__is_same(decltype(&thread_self_trap),MachTrap));'''
+          newproof='''#if defined(PRIVATE) || defined(KERNEL)
+          #error private or kernel API must not be enabled
+          #endif
+          static_assert(__DARWIN_64_BIT_INO_T==1);
+          static_assert(sizeof(vm_purgable_t)==4);
+          static_assert(sizeof(mach_voucher_attr_key_t)==4);
+          static_assert(sizeof(mach_voucher_attr_raw_recipe_t)==8);
+          static_assert(sizeof(mach_voucher_attr_raw_recipe_array_t)==8);'''
+          assert oldproof in s
+          s=s.replace(oldproof,newproof)
+          p.write_text(s)
+          p=base/'package.py';s=p.read_text()
+          needle='args,source=commands[t]\n'
+          assert s.count(needle)==1
+          s=s.replace(needle,needle+'    assert digest(source)=="e6f14ca16dd2106acff9445db8c3c41e752fe3e4635be546705c74c22cef8752", "original Dart source changed"\n')
+          needle='assert expected<=actual,(t,expected-actual,actual)'
+          assert s.count(needle)==1
+          s=s.replace(needle,needle+'\n    assert not any("thread_self_trap" in v or "mach_reply_port" in v or "voucher" in v or "purgable" in v for v in actual),actual')
+          p.write_text(s)
+          
+          PY
+          git diff -- engine-dart-public-thread1/ > "$RUNNER_TEMP/thread-public-closure.patch"
+          bash -n engine-dart-public-thread1/build.sh
+          python3 -m py_compile engine-dart-public-thread1/public-thread.py engine-dart-public-thread1/package.py
+          bash engine-dart-public-thread1/build.sh
+      - name: Retain the exact experiment patch
+        if: always()
+        run: |
+          mkdir -p lab-output/engine-dart-public-thread1
+          cp "$RUNNER_TEMP/thread-public-closure.patch" lab-output/engine-dart-public-thread1/thread-public-closure.patch
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: dart-thread-public-closure-exact
+          path: lab-output/engine-dart-public-thread1/
+          retention-days: 90
