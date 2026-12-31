@@ -1,4 +1,4 @@
-name: Build unsigned iPhone v3 full source groups and actual subset fixtures on Linux
+name: Build final unsigned iPhone v3 with exact public Metal constant introspection on Linux
 on:
   push:
     branches: [engine-metal-device-full-group-verifier-v3]
@@ -33,16 +33,16 @@ jobs:
           entity 18331126069 52967854476 2db0c48be8b24412b59d30c05b4e28938f72996e9971b6726731460f00c60a14
           modern 18329339364 52964832475 578637936d554c08c9cdc718687145445481f36cc1f23159db8f18dd90133009
           framebuffer 18329193235 52965618362 a7a983e262d388f0f547b5caeb1003cda6544ad3bb732e1bc3513896142de708
-          native 18331152954 52968341352 79bf75823bb67c979c4aa167a07b1d96729536ec83310cc0e7a1b0e9a74752d9
+          native 18331201674 52968798915 c88665c1bd99114e7c2d30f79c393b64dd9e8a45328aea7be017f03c0bb6b419
           PINS
           (cd "$RUNNER_TEMP/prior" && sha256sum -c SHA256SUMS)
           cp "$RUNNER_TEMP/prior/Runner.m" "$out/prior-Runner.m"
           python3 device-air-render-verifier-v2/validate-device-profile.py --self-test | tee "$out/signing-validation-tests.txt"
-          test "$(git hash-object device-air-render-verifier-v3/Runner.m)" = 2e16d792902ab5f152566df0f20ce4388919d893
-          test "$(git hash-object device-air-render-verifier-v3/V3Fixtures.inc)" = 796577dbb4244b990bcec3e34c0b394abbfca884
+          test "$(git hash-object device-air-render-verifier-v3/Runner.m)" = 2ddce9d79ac608f93bff22194d54ca1253465a20
+          test "$(git hash-object device-air-render-verifier-v3/V3Fixtures.inc)" = b476fc9801062d3e69fb594f7e278225d53f4efd
           test "$(git hash-object device-air-render-verifier-v3/V3GradientFramebuffer.inc)" = 4bdb7b86c44c43dce3b26fe1377012ec13cab1f4
           test "$(git hash-object device-air-render-verifier-v3/fixture-reference-tests.py)" = d533342d2aa08473b364a9017aa2bf266c496d64
-          echo "b5d90fc720b29499ee52a037ce5341e801cb28b9d3b0e6295234c56d90002b99  $RUNNER_TEMP/native/Runner.o" | sha256sum -c
+          echo "bc5e4b28c8ba01ba76f613f38e6aeb9479daf4d56b8fd004bdb3f36b4b2bc1e4  $RUNNER_TEMP/native/Runner.o" | sha256sum -c
           cp "$RUNNER_TEMP/native/"{reference-tests.txt,macho-headers.txt,undefined-imports.txt} "$out/"
       - name: Check preinstalled LLVM host tools, no Apple SDK
         run: |
@@ -140,7 +140,7 @@ jobs:
 
           Independent results:
           * Original v2 compute (actual 64 and 288 values, eight guards) and independent original MSL, iOS18 modern offline and legacy 10-entry Clip/Solid render controls. A same-byte individual diagnostic if legacy combined fails remains separate.
-          * All three full source-group libraries: actual loading via newLibraryWithData, exact 57/5/2 function names and stage type. Full library load or inventory failure never falls back to older partial payloads.
+          * All three full source-group libraries: actual loading via newLibraryWithData, exact 57/5/2 function names and stage type. For entries with optional constants, the unspecialized object is used **only** to query functionConstantsDictionary and validate exact names/types/indices/required; the stage type is read only from an independently empty-default-specialized function. Full library failure never falls back to older partial payloads. An unrelated entry inventory failure remains FAIL but does not suppress selected-pair fixtures if the actual full library loaded.
           * Glyph: exact original stage pair from full Entity and four fresh specialization pipelines (empty defaults, explicit alpha1, explicit red0, fresh alpha1) each with complementary 2x2 RGBA8 source texture R64/A192 versus R192/A64, monochrome uniforms, exact 16x16 pixels and 32 guards.
           * Modern linear gradient: exact stock Entity gradient vertex + Modern SSBO fragment, real 513 runtime ColorPoint stride32 array buffer1, complementary color arrays, predicted index beyond256, exact 8x8 ordered dithering, central RGB tolerance ±1 UNorm, exact exterior and alpha, guards and input checks. Four other Modern entries metadata only.
           * Framebuffer: actual single-sample native color0 fetch, red texture source, blend default/explicit Screen0, Multiply10, fresh Screen0, each with prior render target clear green/blue/white. Exact pixels and guards, actual completion. No claim of original four-sample Vulkan subpass/MSAA behavior, all blend modes, derivative/decal-outside behavior, or complete shader execution.
@@ -154,7 +154,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: device-air-render-verifier-full-groups-v3-unsigned
+          name: device-air-render-verifier-full-groups-v3-final-unsigned
           path: lab-output/device-air-render-verifier-v3
           retention-days: 30
           if-no-files-found: error
