@@ -121,6 +121,22 @@ for n in ("recvmsg","sendmsg"):
     # actual imports and compiled caller ABI verified below.
     if not re.search(r"(?m)^\s*ssize_t\s+"+n+r"\(",socktext):
         decls+="#include <sys/cdefs.h>\n#if !defined(__ENVIRONMENT_IPHONE_OS_VERSION_MIN_REQUIRED__) || defined(__arm64e__) || (defined(__DARWIN_NON_CANCELABLE) && __DARWIN_NON_CANCELABLE)\n#error This exact normalized public declaration is for ordinary iPhoneOS ARM64 cancellation ABI only.\n#endif\n__BEGIN_DECLS\n"+m[0].replace(" __DARWIN_ALIAS_C("+n+")","")+"\n__END_DECLS\n"
+# Repair the actual C++ ABI mismatch measured by the strict actual link.
+oldfcntl=read(extra,"old/fcntl.h")
+def public_c_decl(text,n):
+    matches=re.findall(r"(?m)^int[ \t]+"+n+r"\([^\n]*\) __DARWIN_ALIAS_C\("+n+r"\);$",text)
+    assert len(matches)==1,(n,matches)
+    pos=text.index(matches[0]);assert text.rfind("__BEGIN_DECLS",0,pos)>text.rfind("__END_DECLS",0,pos)
+    return matches[0]
+def repair_open_fcntl(old):
+    for n in ("open","fcntl"):
+        before=public_c_decl(oldfcntl,n);after=public_c_decl(fcntl_public,n)
+        assert before==after,(n,before,after)
+        normalized=re.sub(r"^int[ \t]+","int ",after.replace(" __DARWIN_ALIAS_C("+n+")",""))
+        assert old.count(normalized)==1,(n,normalized)
+        old=old.replace(normalized,"#include <sys/cdefs.h>\n#if !defined(__ENVIRONMENT_IPHONE_OS_VERSION_MIN_REQUIRED__) || defined(__arm64e__) || (defined(__DARWIN_NON_CANCELABLE) && __DARWIN_NON_CANCELABLE)\n#error Exact ordinary iPhoneOS ARM64 cancellation ABI only.\n#endif\n__BEGIN_DECLS\n"+normalized+"\n__END_DECLS",1)
+    return old
+change("fcntl.h",repair_open_fcntl)
 append("sys/socket.h",decls)
 append("netinet/in.h",guarded_macros(read(modern,"bsd/netinet6/in6.h"),["IPV6_MULTICAST_HOPS","IPV6_MULTICAST_LOOP"]))
 (out/"public-next-file-socket-profile.patch").write_text("".join(diff))

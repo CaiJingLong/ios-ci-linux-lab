@@ -29,13 +29,23 @@ import sqlite3
 db=next((pathlib.Path(os.environ["RUNNER_TEMP"])/"global-index").rglob("symbol-provider-index.sqlite"))
 conn=sqlite3.connect(db.as_uri()+"?mode=ro",uri=True);conn.row_factory=sqlite3.Row
 grows={}
+old_root=pathlib.Path(os.environ["RUNNER_TEMP"])/"cabi-old"
+old_hashes={
+"libdart_builtin.file_macos.o":("d669ce27a2da3dc93df6f1a1e247a1ca4efa3b5dbd4298c3a7807ccd955470cb","09a10633d88baac792d55b7f98c28d76d148b80a9ea8f1037524a3d0ab957fcf"),
+"libdart_builtin.fdutils_macos.o":("14f207045fc8939ac46751623407bf2570735cfbd2f2df1a9a20211f6154a3e1","fdf86cafb7d010fb91877cfe49fae8910af6c26cca0fa3050dae08c7caa7ec8d")}
+def old_payload(kind,name):
+    paths=list(old_root.rglob(kind+"/"+name))
+    assert len(paths)==1,(kind,name,paths)
+    return paths[0]
 for t in targets:
     row=conn.execute("SELECT target,source,status FROM targets WHERE target=?",(t,)).fetchone();assert row is not None
     mappings=[dict(m) for m in conn.execute("SELECT mappings.*,objects.kind,objects.platform,objects.minos,objects.triple,objects.status AS object_status FROM mappings JOIN objects USING(sha256) WHERE target=?",(t,))]
     retained=[m for m in mappings if "ios-arm64" in m["kind"] or (m["platform"]==2 and m["minos"]==0xf0000)]
-    assert not retained,(t,retained)
+    name=pathlib.Path(t).name
+    assert {m["sha256"] for m in retained}==set(old_hashes[name]),(t,retained)
+    assert tuple(digest(old_payload(k,name)) for k in ("native","original"))==old_hashes[name]
     grows[t]={"target_row":dict(row),"mappings":mappings}
-(out/"global-missing-target-verification.json").write_text(json.dumps(grows,indent=2)+"\n")
+(out/"global-exact-overlay-target-verification.json").write_text(json.dumps(grows,indent=2)+"\n")
 assert set(targets)<={t for t in (out/"all-generated-group-device-targets.txt").read_text().splitlines()}
 base_rows={r["target"]:r for r in rows if r["target"] in targets}
 assert all(r["source"].startswith("../../flutter/third_party/dart/runtime/bin/") for r in base_rows.values())
@@ -179,7 +189,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
         (out/"native-object-manifest.json").write_text(json.dumps(records,indent=2)+"\n")
 assert len(records)==len(targets)
 success=[r for r in records if "native_sha256" in r]
-summary={"group":"dart-two-public-file-ioctl-ABI","expected":2,"driver_preflight_passed":len(commands),"source_compiled":len(commands),"native_targets_verified":len(success),"successful_targets":[r["target"] for r in success],"blocked":[{k:r.get(k) for k in ("target","source","exit","phase","error")} for r in records if "native_sha256" not in r]}
+summary={"group":"dart-exact-open-fcntl-C-ABI-overlay","expected":2,"driver_preflight_passed":len(commands),"source_compiled":len(commands),"native_targets_verified":len(success),"successful_targets":[r["target"] for r in success],"blocked":[{k:r.get(k) for k in ("target","source","exit","phase","error")} for r in records if "native_sha256" not in r]}
 if success:
     members=[out/"native"/pathlib.Path(r["target"]).name for r in success]
     archive=out/"libDartCommonEmbedderIOPartialNative.a"
@@ -194,3 +204,29 @@ if success:
 (out/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
 print("DART_IO_MISSING_RESULT",json.dumps(summary),flush=True)
 assert len(success)==len(targets),"Actual missing source targets blocked; partial artifacts and diagnostics preserved"
+
+# True original source recompiles; independently compare exact old and new imports.
+def symbols(path,option):
+    raw=subprocess.check_output([str(nm),option,"--format=posix",str(path)],text=True)
+    return {line.split()[0] for line in raw.splitlines() if line.split()}
+assert len(success)==2
+overlay=[]
+for r in success:
+    name=pathlib.Path(r["target"]).name
+    old=old_payload("native",name);new=out/"native"/name
+    before=symbols(old,"--undefined-only");after=symbols(new,"--undefined-only")
+    wrong={"__Z5fcntliiz":"_fcntl"}
+    if "file_macos" in name:wrong["__Z4openPKciz"]="_open"
+    assert wrong.keys()<=before,(name,wrong,before)
+    assert after==(before-wrong.keys())|set(wrong.values()),(name,sorted(before-after),sorted(after-before))
+    before_defined=symbols(old,"--defined-only");after_defined=symbols(new,"--defined-only")
+    assert before_defined==after_defined,(name,sorted(before_defined-after_defined),sorted(after_defined-before_defined))
+    overlay.append(dict(target=r["target"],source_sha256=r["source_sha256"],old_native_sha256=digest(old),old_original_sha256=old_hashes[name][1],new_native_sha256=digest(new),new_original_sha256=r["original_sha256"],removed_imports=sorted(before-after),added_imports=sorted(after-before),defined_symbols_unchanged=len(before_defined),old_undefined=sorted(before),new_undefined=sorted(after)))
+proof=out/"public-abi-proofs"/"open-fcntl-cabi.cpp"
+proof.write_text("#include <fcntl.h>\nusing Open=int(*)(const char*,int,...);\nusing Fcntl=int(*)(int,int,...);\nstatic_assert(__is_same(decltype(&open),Open) && __is_same(decltype(&fcntl),Fcntl));\nint abi_call(const char* p,int fd){return open(p,0)+fcntl(fd,0,0);}\n")
+fixture=proof.with_suffix(".o")
+subprocess.run([str(tools/"clang++"),"-target","arm64-apple-ios15.0","-isysroot",str(sdk),"-nostdinc++","-Werror","-std=c++20","-c",str(proof),"-o",str(fixture)],check=True)
+verify(fixture)
+assert symbols(fixture,"--undefined-only")=={"_open","_fcntl"}
+(out/"cabi-open-fcntl-overlay-manifest.json").write_text(json.dumps(dict(profile="same original source, actual same device CC1; ordinary XNU declaration-only C ABI",fixture_imports=sorted(symbols(fixture,"--undefined-only")),records=overlay),indent=2)+"\n")
+print("DART_EXACT_OPEN_FCNTL_CABI_OVERLAY_VERIFIED",json.dumps(overlay),flush=True)

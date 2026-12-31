@@ -201,6 +201,7 @@ apple-oss-distributions/xnu f6217f891ac0bb64f3d375211650a4c1ff8ca1ea bsd/sys/ioc
 apple-oss-distributions/xnu f6217f891ac0bb64f3d375211650a4c1ff8ca1ea bsd/sys/filio.h 27257d82cc4656f0aa88dc4a41258110aac44b00 new/filio.h
 apple-oss-distributions/xnu e7776783b89a353188416a9a346c6cdb4928faad bsd/sys/socket.h 39fb2f9916d6a01f1c6df63e70a7fe1b7578d7f3 old/socket.h
 apple-oss-distributions/xnu e7776783b89a353188416a9a346c6cdb4928faad bsd/sys/_types/_iovec_t.h f89c7306f2000b99c9ba7427003cae75b71ea87f old/iovec.h
+apple-oss-distributions/xnu e7776783b89a353188416a9a346c6cdb4928faad bsd/sys/fcntl.h 67c657679f328103751e19e95932f3d5b6b26db2 old/fcntl.h
 apple-oss-distributions/xnu e7776783b89a353188416a9a346c6cdb4928faad bsd/sys/cdefs.h 84d5aecf9a5e7651c52c44928df1f9c145776bc7 old/cdefs.h
 apple-oss-distributions/xnu e7776783b89a353188416a9a346c6cdb4928faad bsd/arm/_param.h a11527191954f37c7721ed75e05eae1bfd74ec27 old/arm-param.h
 apple-oss-distributions/xnu e7776783b89a353188416a9a346c6cdb4928faad bsd/arm/_types.h 44575038a90992ab4960f58baf8d497dd3ae3263 old/arm-types.h
