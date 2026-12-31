@@ -57,7 +57,7 @@ jobs:
           s=substitute(s,"123+len(rows)","125+len(rows)",2)
           s=substitute(s,'{"id":18294568454,"sha256":"ec07a04fe8f209a7caf493f5020698f0e6cff0d40f173c0f680eb028f675abe1"}','{"id":18324770207,"sha256":"8a3f6b9cce12a750b210054990af3624bf76f8fb2d2358af594aa3e6d7cb5593"}')
           s=substitute(s,'"libdart_builtin.file_macos.o":["_copyfile"],','"libdart_builtin.file_macos.o":["_copyfile"],"libdart_builtin.thread_macos.o":["_pthread_attr_destroy","_pthread_attr_init","_pthread_attr_setdetachstate","_pthread_attr_setstacksize","_pthread_create","_pthread_setname_np"],')
-          s=substitute(s,'        if aid==18294648757:', '''        if aid==18323886131:
+          s=substitute(s,'        if aid==18294648757:', r'''        if aid==18323886131:
                       assert t=="obj/flutter/third_party/dart/runtime/bin/libdart_builtin.thread_macos.o"
                       assert r["source"]=="runtime/bin/thread_macos.cc"
                       assert r["source_sha256"]=="e6f14ca16dd2106acff9445db8c3c41e752fe3e4635be546705c74c22cef8752"
