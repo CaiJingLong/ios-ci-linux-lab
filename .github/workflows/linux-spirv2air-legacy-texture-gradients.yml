@@ -27,7 +27,6 @@ jobs:
           converter 18323211452 23eb35071fc55a5d919ab84ceb0c1cbe51c2cd490b6c2a0875a71a6d8422a1ef
           position 18323220263 978b928fe857a0f2bbf6604a37969965c81fe0958acddb207fe959b156f4670d
           geom 18328956281 82626a25037e38d17ee398498287d465b2dc115023921c5bedd2c509f72c7d81
-
           PINS
           chmod u+x "$RUNNER_TEMP/converter/spirv2air_cli"
           "$RUNNER_TEMP/converter/spirv2air_cli" --version
