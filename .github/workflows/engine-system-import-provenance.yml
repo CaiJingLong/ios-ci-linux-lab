@@ -1,0 +1,164 @@
+name: Engine public system import provenance
+on:
+  push:
+    branches: [engine-system-import-provenance-20261231]
+    paths: ['.github/workflows/engine-system-import-provenance.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Validate exact prior artifacts and public source ABI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,os,re,struct,subprocess,urllib.request,zipfile,io,pathlib
+          out=pathlib.Path('evidence');out.mkdir()
+          def get(url, token=False):
+              req=urllib.request.Request(url,headers={'User-Agent':'engine-public-provenance','Accept':'application/vnd.github+json',**({'Authorization':'Bearer '+os.environ['GH_TOKEN']} if token else {})})
+              return urllib.request.urlopen(req,timeout=60).read()
+          def archive(id,expected):
+              # curl strips Authorization on cross-host redirects by default.
+              data=subprocess.check_output(['curl','--fail','--silent','--show-error','--location','--max-time','120','-H','Authorization: Bearer '+os.environ['GH_TOKEN'],'https://api.github.com/repos/CaiJingLong/ios-ci-linux-lab/actions/artifacts/'+str(id)+'/zip'])
+              assert hashlib.sha256(data).hexdigest()==expected,(id,hashlib.sha256(data).hexdigest())
+              return zipfile.ZipFile(io.BytesIO(data))
+          four={'_isdigit_l','_isxdigit_l','_tolower','_toupper'}
+          three={'_sigaddset','_sigemptyset','_sigfillset'}
+          foundation={'_NSInternalInconsistencyException','_OBJC_CLASS_$_NSException'}
+          prior=archive(18292077932,'384738229d8b10b8c883b14c068d7dc22fca752c1ec4e09dc2cc919d7f6cb5ff')
+          def read_named(zip,name):
+              paths=[p for p in zip.namelist() if p.split('/')[-1]==name]
+              assert len(paths)==1,paths
+              return json.loads(zip.read(paths[0]))
+          p=read_named(prior,'public-source-provider-evidence.json')
+          m=read_named(prior,'mode-and-source.result.json')
+          n=read_named(prior,'mode-only.result.json')
+          assert set(p['source_backed_symbols'])==four and p['umbrella']=='/usr/lib/libSystem.B.dylib' and not p['current_iphoneos_binary_observed']
+          assert m['exit']==0 and not m['undefined'] and not m['full_engine'] and not m['real_sdk'] and set(n['undefined'])==four
+          assert all(m['actual_bound_import_contract'][s]==p['umbrella'] for s in four)
+          strict=archive(18320869461,'38cf4f53c857407d73739ee058c27d94e15f9b894760857219a62e6b67750587')
+          expected=four|three|foundation|{'_OBJC_CLASS_$_FlutterPluginSceneLifeCycleDelegate','__Z4openPKciz','__Z5fcntliiz'}
+          observations={}
+          for path in strict.namelist():
+              if path.endswith(('.log','.txt','.json')):
+                  txt=strict.read(path).decode(errors='replace')
+                  found=set(re.findall(r'undefined symbol:\s*([^\r\n ]+)',txt))
+                  if found==expected: observations[path]=sorted(found)
+          assert observations,strict.namelist()
+          print('Exact unresolved set found in:',list(observations))
+          libc='71bbe350ab79eef58113991d817ccc6165061a64'
+          xnu='f6217f891ac0bb64f3d375211650a4c1ff8ca1ea'
+          system='c23b51183e46e613375dc7639fb4bf11fbf59ba8'
+          checks=[
+          ('Libc',libc,'gen/sigsetops.c','af556a9631c231953376233a33f36ab32bf1273c'),
+          ('Libc',libc,'include/signal.h','6f00b8e04750a8548e5f158a60c5c84b787d3bb6'),
+          ('Libc',libc,'Libc.xcodeproj/project.pbxproj','605df4949bd5e140617480f55ef35f22ad09de0f'),
+          ('Libc',libc,'xcodescripts/libc.xcconfig','0e8cff8c957b035b585a965a05a998b8daa5525a'),
+          ('Libc',libc,'xcodescripts/build_linklists.sh','59bf260ccde2064b7d455bdd761065e538e7b7f2'),
+          ('Libc',libc,'xcodescripts/alias.list','c162edc4ef355614a234c96a6a1e006b834e67ec'),
+          ('Libsystem',system,'requiredlibs','9737e70ff2b55f5b73968970fb605e8c8242ffad'),
+          ('Libsystem',system,'xcodescripts/linker_arguments.sh','ceb43cf07346241c598230dd78834cdd3269bd94'),
+          ('Libsystem',system,'Libsystem.xcconfig','83d9afdf466770d679f186b037f01199a8f136da'),
+          ('Libsystem',system,'Libsystem.xcodeproj/project.pbxproj','da0d43940a056afabeba6fbb27379f75f8ab5026'),
+          ('xnu',xnu,'bsd/arm/_types.h','51cc23c7cf756e56652cdcf3c0149e22329f10dd'),
+          ('xnu',xnu,'bsd/sys/_types.h','5aa02f270135bca45af4d073df9ca7279091ef6e'),
+          ('xnu',xnu,'bsd/sys/_types/_sigset_t.h','51844dddbb0ed1c217d6a8878ac435c7790744e7'),
+          ('xnu',xnu,'bsd/sys/signal.h','9ecad9af653c7167650ce23a5066f2041d41e69c'),
+          ('xnu',xnu,'bsd/sys/errno.h','f800d91182694b915aa76f949b03ea0a6e44eaf0')]
+          sources={};proof={}
+          for repo,revision,path,blob in checks:
+              url=f'https://raw.githubusercontent.com/apple-oss-distributions/{repo}/{revision}/{path}'
+              data=get(url)
+              assert hashlib.sha1(('blob '+str(len(data))+'\0').encode()+data).hexdigest()==blob,(path,blob)
+              sources[repo+'/'+path]=data.decode()
+              proof[repo+'/'+path]={'url':url,'git_blob':blob,'sha256':hashlib.sha256(data).hexdigest()}
+          def check(key,pattern):
+              result=re.search(pattern,sources[key],re.M|re.S)
+              assert result,(key,pattern)
+              proof[key].setdefault('verified_patterns',[]).append(pattern)
+              return result.group(0)
+          for s in sorted(three):
+              name=s[1:]
+              check('Libc/gen/sigsetops.c',r'#undef[ \t]+'+name+r'\b')
+              check('Libc/gen/sigsetops.c',r'\bint\s+'+name+r'\s*\([^)]*\)\s*\{')
+              assert not re.search(r'\b'+name+r'\b',sources['Libc/xcodescripts/alias.list'])
+          check('Libc/Libc.xcodeproj/project.pbxproj',r'C9C2A94C138DFFD900287F00 /\* Base \*/ = \{[^}]*?C9C2A949138DFFD900287F00 /\* Sources \*/')
+          check('Libc/Libc.xcodeproj/project.pbxproj',r'C9C2A949138DFFD900287F00 /\* Sources \*/ = \{[^}]*?sigsetops.c in Sources')
+          for pattern in [r'SUPPORTED_PLATFORMS[ \t]*=[^\n]*\biphoneos\b',r'GCC_SYMBOLS_PRIVATE_EXTERN\s*=\s*NO',r'BUILD_ARCHIVES[ \t]*=[^\n]*\bBase\b',r'LIBSYSTEM_C_LDFLAGS[ \t]*=[^\n]*-all_load[^\n]*-unexported_symbols_list']:
+              check('Libc/xcodescripts/libc.xcconfig',pattern)
+          assert all('sigsetops.c' not in line for line in sources['Libc/xcodescripts/libc.xcconfig'].splitlines() if line.startswith(('BASE_EXCLUDED_SOURCE_FILE_NAMES_iphoneos','BASE_EXCLUDED_SOURCE_FILE_NAMES_arm64')))
+          check('Libc/xcodescripts/build_linklists.sh',r'awk \'/\\\$VARIANT/ \{ print \$NF \}\' >> "\$UNEXPORT_LIST"')
+          check('Libsystem/requiredlibs',r'^\s*system_c\s*$')
+          check('Libsystem/xcodescripts/linker_arguments.sh',r'cat \$\{FROMUSRLIBSYSTEM\} \| while read lib; do\s*echo "-Wl,-reexport-l\$\{lib\}"')
+          check('Libsystem/Libsystem.xcconfig',r'SUPPORTED_PLATFORMS[ \t]*=[^\n]*\biphoneos\b')
+          check('Libsystem/Libsystem.xcconfig',r'INSTALL_PATH[ \t]*=[^\n]*/usr/lib')
+          check('Libsystem/Libsystem.xcodeproj/project.pbxproj',r'libSystem.B.dylib')
+          types=[
+          check('xnu/bsd/arm/_types.h',r'typedef[ \t]+unsigned[ \t]+int[ \t]+__uint32_t;'),
+          check('xnu/bsd/sys/_types.h',r'typedef[ \t]+__uint32_t[ \t]+__darwin_sigset_t;'),
+          check('xnu/bsd/sys/_types/_sigset_t.h',r'typedef[ \t]+__darwin_sigset_t[ \t]+sigset_t;')]
+          decls=[check('Libc/include/signal.h',r'int[ \t]+'+name+r'\s*\(\s*sigset_t\s*\*\s*'+extra+r'\);') for name,extra in [('sigaddset',r',\s*int\s*'),('sigemptyset',''),('sigfillset','')]]
+          fixture='\n'.join(types+decls)+'''
+          _Static_assert(sizeof(sigset_t)==4, "actual Darwin public sigset_t size");
+          int (* volatile lab_add)(sigset_t *, int)=sigaddset;
+          int (* volatile lab_empty)(sigset_t *)=sigemptyset;
+          int (* volatile lab_fill)(sigset_t *)=sigfillset;
+          '''
+          def run(c):
+              return subprocess.run(c,check=True,capture_output=True,text=True).stdout
+          pathlib.Path('signal-probe.c').write_text(fixture)
+          cmd=['clang','--target=arm64-apple-ios15.0','-ffreestanding','-fno-builtin','-Werror','-c','signal-probe.c','-o','signal-probe.o']
+          run(cmd)
+          b=pathlib.Path('signal-probe.o').read_bytes()
+          magic,cpu,sub,typ,ncmd,sz,flags,res=struct.unpack_from('<8I',b)
+          assert (magic,cpu,typ)==(0xfeedfacf,0x100000c,1)
+          pos=32;symtab=None;platform=[]
+          for _ in range(ncmd):
+              c,n=struct.unpack_from('<2I',b,pos)
+              if c==0x32:platform.append(struct.unpack_from('<3I',b,pos+8))
+              if c==2:symtab=struct.unpack_from('<4I',b,pos+8)
+              pos+=n
+          assert [(x[0],x[1]) for x in platform]==[(2,0xf0000)],platform
+          assert symtab
+          symoff,ns,stroff,sz=symtab
+          imports=[];defs=[]
+          for i in range(ns):
+              ix,typ,sect,desc,val=struct.unpack_from('<IBBHQ',b,symoff+i*16)
+              name=b[stroff+ix:b.index(b'\0',stroff+ix,stroff+sz)].decode()
+              if typ&1 and not typ&0xe0:
+                  if typ&0xe==0 and sect==0: imports.append(name)
+                  else: defs.append(name)
+          assert set(imports)==three and not set(defs)&three,(imports,defs)
+          pathlib.Path('negative.c').write_text(fixture.replace('sizeof(sigset_t)==4','sizeof(sigset_t)==8'))
+          neg=subprocess.run(['clang','--target=arm64-apple-ios15.0','-ffreestanding','-fno-builtin','-Werror','-c','negative.c','-o','negative.o'],capture_output=True,text=True)
+          assert neg.returncode and 'static assertion failed' in neg.stderr
+          docs={}
+          for file,id_,decl in [('nsexception','c:objc(cs)NSException','@interface NSException : NSObject'),('nsexceptionname/internalinconsistencyexception','c:@NSInternalInconsistencyException','extern NSExceptionName const NSInternalInconsistencyException;')]:
+              url='https://developer.apple.com/tutorials/data/documentation/foundation/'+file+'.json'
+              data=get(url);doc=json.loads(data);md=doc['metadata']
+              assert md['externalID']==id_ and any(x['name']=='Foundation' for x in md['modules'])
+              assert any(x['name']=='iOS' and x['introducedAt']=='2.0' for x in md['platforms'])
+              # Optional whitespace is rendered with declaration tokens.
+              patches=[patch for override in doc['variantOverrides'] for patch in override['patch'] if patch.get('path')=='/primaryContentSections/0']
+              tokens=[]
+              for patch in patches:
+                  for d in patch.get('value',{}).get('declarations',[]):
+                      tokens.append(''.join(t['text'] for t in d['tokens']))
+              assert any(''.join(d.split())==''.join(decl.split()) for d in tokens),tokens
+              docs[id_]={'url':url,'sha256':hashlib.sha256(data).hexdigest(),'objective_c_declaration':decl,'platform':'iOS 2.0','module':'Foundation','binary_provider_verified':False}
+          report={'strict_actual_artifact':18320869461,'exact_strict_logs':observations,
+           'prior_ctype_artifact':18292077932,'prior_ctype_source_backed':sorted(four),'prior_ctype_actual_bound_contract':{s:m['actual_bound_import_contract'][s] for s in sorted(four)},
+           'signal_public_source_chain':proof,'source_backed_libSystem_symbols':sorted(four|three),'signal_declaration_only_probe':{'command':cmd,'clang':run(['clang','--version']), 'object_sha256':hashlib.sha256(b).hexdigest(),'platform':platform,'imports':sorted(imports),'defined_symbols':sorted(defs),'wrong_size_negative_rejected':True},'foundation_public_docs_only':docs,'current_device_binary_providers_verified':False,'apple_sdk_used':False,'full_engine_linked':False,'device_runtime_verified':False}
+          (out/'system-import-provenance.json').write_text(json.dumps(report,indent=2)+'\n')
+          print('SYSTEM_IMPORT_PROVENANCE',json.dumps({k:report[k] for k in ['source_backed_libSystem_symbols','signal_declaration_only_probe','foundation_public_docs_only','full_engine_linked','current_device_binary_providers_verified']}))
+          
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: engine-system-import-provenance
+          path: evidence/
+          retention-days: 90
