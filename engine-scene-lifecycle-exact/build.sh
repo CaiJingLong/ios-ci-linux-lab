@@ -125,6 +125,13 @@ while read -r p; do
   dest="$out/compat-header-evidence/${p#"$sdk/"}"
   mkdir -p "$(dirname "$dest")"; cp "$p" "$dest"
 done < "$out/compat-header-paths.txt"
+# This protocol header is an independently authored subset of publicly documented
+# types, with no implementation. Exact Flutter sources remain unchanged.
+notifications="$sdk/System/Library/Frameworks/UserNotifications.framework/Headers"
+mkdir -p "$notifications"
+test ! -e "$notifications/UNUserNotificationCenter.h"
+cp "$root/engine-scene-lifecycle-exact/UNUserNotificationCenter.h" "$notifications/"
+cp "$notifications/UNUserNotificationCenter.h" "$out/"
 echo "PHASE exact pinned Flutter Clang driver"
 clang_rev=07d67299a15ce03b053736e2d31a668ee0576987
 clang_dir="$src/flutter/buildtools/linux-x64/clang"
