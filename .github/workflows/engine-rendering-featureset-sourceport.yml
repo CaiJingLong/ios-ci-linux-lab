@@ -1,0 +1,156 @@
+name: Real rendering API selection public Metal feature set declaration
+on:
+  push:
+    branches: [engine-rendering-featureset-sourceport-20261231]
+    paths: ['.github/workflows/engine-rendering-featureset-sourceport.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  rendering:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      FRONTIER_GROUP: rendering
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Reuse exact header and public enum proof, check same-pin original call
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p lab-output/engine-ios-platform-frontier-rendering
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18326999909/zip" > "$RUNNER_TEMP/renderer-canonical.zip"
+          echo '7e43dc3f73bfd90b9af668ec802232647af06d3fa457a36fa25719de98edb799  '"$RUNNER_TEMP/renderer-canonical.zip" | sha256sum -c
+          unzip -p "$RUNNER_TEMP/renderer-canonical.zip" symbol-provider-index.sqlite > "$RUNNER_TEMP/renderer-canonical.sqlite"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18329522533/zip" > "$RUNNER_TEMP/feature-shape.zip"
+          echo '99e3907ca98bca8f06e63e3fde366b55818bfb0b77b74aa5655d2cbe086bd123  '"$RUNNER_TEMP/feature-shape.zip" | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18328422320/zip" > "$RUNNER_TEMP/feature-value.zip"
+          echo '823cf53e5b2b1b5384af627b0ab17de4baaa7af6bc4a7aebd0ebfd763f9fbcd9  '"$RUNNER_TEMP/feature-value.zip" | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18326153316/zip" > "$RUNNER_TEMP/official-disassembly.zip"
+          echo 'fb638e8eefdccf485fec4f83285ea91ce1e262f2ec12d64d54d252c82e8fa912  '"$RUNNER_TEMP/official-disassembly.zip" | sha256sum -c
+          python3 - "$RUNNER_TEMP" lab-output/engine-ios-platform-frontier-rendering <<'PY'
+          import json,pathlib,zipfile,re,sys
+          work,out=map(pathlib.Path,sys.argv[1:])
+          z=zipfile.ZipFile(work/"official-disassembly.zip")
+          targets=[n for n in z.namelist() if n.endswith("log-severity-call-0.txt")]
+          assert len(targets)==1,targets
+          lines=z.read(targets[0]).decode(errors="replace").splitlines()
+          matches=[]
+          for i,l in enumerate(lines):
+           if "supportsFeatureSet:" not in l or not re.search(r"\bbl\b",l):continue
+           before=lines[max(0,i-12):i]
+           imms=[k for k in before if re.search(r"\bmov\s+[wx]2,\s*#(?:0x)?5\b",k)]
+           matches.append({"line":l,"context":before,"immediate_five":bool(imms)})
+          (out/"same-pin-real-renderer-call.json").write_text(json.dumps({"source_engine":"95122026668d749d712dbdb069255e7385e5029f","artifact":18326153316,"source_binary_sha256":"7edde2cb037cba41063dbcb0713b7c092b06d9e4c75341ac16c8d2e728e31619","observed_calls":matches,"same_pin_immediate_five_observed":any(x["immediate_five"] for x in matches),"no_apple_sdk_read":True},indent=2)+"\n")
+          print("SAME_PIN_RENDERER_PUBLIC_CALL",json.dumps(matches),flush=True)
+          if matches:assert any(x["immediate_five"] for x in matches),"same-pin call exists but exact immediate 5 not independently proven"
+          PY
+      - name: Compile genuine rendering selector using exact public enum declaration and existing real protocol
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PATCH_PY'
+          from pathlib import Path
+          p=Path("engine-ios-platform-frontier/compile.py");s=p.read_text()
+          marker='assert len(rows)==len(selection)'
+          assert s.count(marker)==1
+          s=s.replace(marker,marker+r'''
+          import sqlite3
+          db=sqlite3.connect(pathlib.Path(os.environ["RUNNER_TEMP"])/"renderer-canonical.sqlite")
+          assert db.execute("PRAGMA integrity_check").fetchone()[0]=="ok"
+          for row in rows:
+           r=db.execute("SELECT source,command_json FROM targets WHERE target=?",(row["target"],)).fetchone()
+           assert r and r[0]==row["source"] and json.loads(r[1])==json.loads(row["target_record"][3])
+           assert db.execute("SELECT COUNT(*) FROM mappings JOIN objects USING(sha256) WHERE target=? AND status IN ('verified-native','verified-ir-not-native')",(row["target"],)).fetchone()[0]==0
+          db.close()
+          ''')
+          s=s.replace('"canonical_missing_index_artifact":18327445632','"canonical_missing_index_artifact":18326999909')
+          needle='  m["required_real_definitions"]=required'
+          assert s.count(needle)==1
+          s=s.replace(needle,needle+r'''
+            assert "_MTLCreateSystemDefaultDevice" in m["observed_undefined"] and "_OBJC_CLASS_$_FlutterMetalLayer" in m["observed_undefined"]
+            assert b"supportsFeatureSet:\0" in native.read_bytes()
+            disasm=subprocess.check_output([str(tools/"llvm-objdump"),"--macho","--disassemble",str(native)],text=True)
+            (d/"actual-renderer-disassembly.txt").write_text(disasm)
+            assert re.search(r"\bmov\s+[wx]2,\s*#(?:0x)?5\b",disasm),disasm[-4000:]
+            m["actual_native_feature_argument_5"]=True
+          ''')
+          s=s.replace('ios-platform-integration-frontier-v1','actual-rendering-metal-featureset-port-v1')
+          p.write_text(s)
+          p=Path("engine-ios-platform-frontier/build.sh");s=p.read_text()
+          begin=s.index('if [ "$FRONTIER_GROUP" = rendering ]; then')
+          end=s.index('echo "PHASE exact current iOS integration implementation group',begin)
+          s=s[:begin]+r'''# Exact source-pinned public enum and protocol method declaration-only.
+          python3 - "$sdk" "$out" "$work" <<'DOCSET'
+          import difflib,hashlib,json,pathlib,re,sys,zipfile,os,tarfile,urllib.request,urllib.parse
+          sdk,out,work=map(pathlib.Path,sys.argv[1:])
+          tmp=pathlib.Path(os.environ["RUNNER_TEMP"])
+          shape=json.loads(zipfile.ZipFile(tmp/"feature-shape.zip").read("header-context.json"))
+          rows=[r for r in shape["headers"] if r["path"].endswith("/MTLDevice.h")];assert len(rows)==1
+          base=rows[0]
+          assert base["git_blob"]=="090949abe281b895905066d73963771f1e70bf33" and base["sha256"]=="65bff345328c05f2c32ea41ef5a7e74c202f5b11f4e601b95cbc947781f72bbc"
+          with tarfile.open(work/"isim.tar.gz","r:gz") as tf:raw=tf.extractfile(base["path"]).read()
+          assert hashlib.sha256(raw).hexdigest()==base["sha256"] and b"MTLFeatureSet" not in raw and b"supportsFeatureSet" not in raw
+          val=zipfile.ZipFile(tmp/"feature-value.zip")
+          src=val.read("metal-rs-device.rs")
+          assert hashlib.sha1(("blob "+str(len(src))+"\0").encode()+src).hexdigest()=="7873f4b3117a2c92c9e141363e5e5dd9aed06368"
+          assert re.search(rb"(?s)#\[repr\(usize\)\].{0,300}pub enum MTLFeatureSet\s*\{[^}]*\biOS_GPUFamily1_v3\s*=\s*5,",src)
+          doc=val.read("apple-metal-feature-public.md").decode()
+          assert ("iOS_GPUFamily1_v3" in doc or "MTLFeatureSet_iOS_GPUFamily1_v3" in doc) and ("iOS 10" in doc or "iOS: 10" in doc or "iOS: 10.0" in doc)
+          records={"source_pin":"e47bc888d3837f85ea8b01c9e66ccf73236293b9","source_blob":"7873f4b3117a2c92c9e141363e5e5dd9aed06368","source_type":"repr(usize)","name":"MTLFeatureSet_iOS_GPUFamily1_v3","value":5,"no_implementation":True,"actual_base_public_header":base}
+          root="https://developer.apple.com/tutorials/data/documentation/metal/"
+          def read(name,paths,eid):
+           for path in paths:
+            url=root+urllib.parse.quote(path,safe="/.")+".json"
+            try:
+             data=urllib.request.urlopen(url,timeout=25).read();d=json.loads(data)
+             if d.get("metadata",{}).get("externalID")==eid:break
+            except (ValueError,OSError):pass
+           else:raise AssertionError((name,paths,eid))
+           tokens=set()
+           def walk(v):
+            if isinstance(v,dict):
+             if isinstance(v.get("tokens"),list):
+              try:t="".join(x["text"] for x in v["tokens"])
+              except (KeyError,TypeError):t=""
+              if t:tokens.add(t.strip())
+             for x in v.values():walk(x)
+            elif isinstance(v,list):
+             for x in v:walk(x)
+           walk(d);records[name]={"url":url,"sha256":hashlib.sha256(data).hexdigest(),"externalID":eid,"declarations":sorted(tokens)}
+           return tokens
+          ts=read("public_enum_type",["mtlfeatureset"],"c:@E@MTLFeatureSet")
+          assert any("MTLFeatureSet" in x and "NSUInteger" in x for x in ts),ts
+          ts=read("public_protocol_method",["mtldevice/supportsfeatureset(_:)","mtldevice/supportsfeatureset:"],"c:objc(pl)MTLDevice(im)supportsFeatureSet:")
+          actual=[x for x in ts if x.endswith(";") and re.search(r"-\s*\(BOOL\)\s*supportsFeatureSet:\s*\(MTLFeatureSet\)",x)]
+          assert len(actual)==1,ts
+          records["public_protocol_method"]["selected"]=actual[0]
+          p=sdk/"System/Library/Frameworks/Metal.framework/Headers/MTLDevice.h"
+          before=p.read_text()
+          assert "MTLFeatureSet" not in before and "supportsFeatureSet" not in before
+          anchor="@protocol MTLDevice <NSObject>"
+          assert before.count(anchor)==1 and b"typedef NS_ENUM(NSUInteger, MTLReadWriteTextureTier)" in raw
+          decl="typedef NS_ENUM(NSUInteger, MTLFeatureSet) {\n    MTLFeatureSet_iOS_GPUFamily1_v3 = 5,\n};\n"
+          after=before.replace(anchor,decl+anchor+"\n"+actual[0])
+          p.write_text(after)
+          (out/"metal-feature-enum.patch").write_text("".join(difflib.unified_diff(before.splitlines(True),after.splitlines(True),"public-compatibility-original","source-backed-enum-and-method")))
+          records["single_case_public_declaration"]=decl
+          records["same_pin_original_call"]=json.loads((out/"same-pin-real-renderer-call.json").read_text())
+          (out/"metal-feature-evidence.json").write_text(json.dumps(records,indent=2)+"\n")
+          print("VERIFIED_PUBLIC_METAL_ENUM_AND_PROTOCOL_METHOD",actual[0],"constant=5",flush=True)
+          DOCSET
+
+          '''+s[end:]
+          p.write_text(s)
+          PATCH_PY
+          git diff -- engine-ios-platform-frontier/ > lab-output/engine-ios-platform-frontier-rendering/rendering-known-public-profile.patch
+          python3 -m py_compile engine-ios-platform-frontier/compile.py
+          bash engine-ios-platform-frontier/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: genuine-rendering-metal-featureset-sourceport
+          path: lab-output/engine-ios-platform-frontier-rendering
+          retention-days: 90
