@@ -75,6 +75,77 @@ cmp "$out/public-headers.patch" "$RUNNER_TEMP/dart-old/public-headers.patch"
 test "$(git -C "$root" hash-object scripts/adapt-dart-device-headers.py)" = 652727d64113f32cf0f316db0235c3c8b6bb7a43
 python3 "$root/scripts/adapt-dart-device-headers.py" "$sdk" "$out/dart-public-headers.patch"
 cmp "$out/dart-public-headers.patch" "$RUNNER_TEMP/dart-old/dart-public-headers.patch"
+# Exact public Apple OSS Security source header bodies, not proprietary SDK.
+evidence="$out/public-security-evidence"; mkdir -p "$evidence"
+while read -r pin file blob dest; do
+  curl -fLsS --retry 2 --max-time 120 "https://raw.githubusercontent.com/apple-oss-distributions/Security/$pin/$file" -o "$evidence/$dest"
+  test "$(git hash-object "$evidence/$dest")" = "$blob"
+  sha256sum "$evidence/$dest"
+done <<'PUBLIC'
+efe2b07be0b32e50642a36bf5db3e23b256d4786 OSX/libsecurity_ssl/lib/SecureTransport.h f884dee9e1cfe79255ad06290044e1e84f1ae08d SecureTransport.h
+efe2b07be0b32e50642a36bf5db3e23b256d4786 OSX/libsecurity_ssl/lib/CipherSuite.h 8d352897cf29dbc6bee757e6ec7c3495c55c8e02 CipherSuite.h
+efe2b07be0b32e50642a36bf5db3e23b256d4786 trust/SecTrust.h 3783409e8c628acdbd851b0793709b0b83ddecae SecTrust.h
+efe2b07be0b32e50642a36bf5db3e23b256d4786 trust/SecCertificate.h d3c1971167f3e62a08285cc9bd9da2da1f101abe SecCertificate.h
+efe2b07be0b32e50642a36bf5db3e23b256d4786 trust/SecPolicy.h 04b25e74a9934e7d6adc8dec1dd86f7a86c161ba SecPolicy.h
+efe2b07be0b32e50642a36bf5db3e23b256d4786 base/SecBase.h f8808db602f7478f288b1544cec308a4981ec4e8 SecBase.h
+db15acbe6a7f257a859ad9a3bb86097bfe0679d9 OSX/libsecurity_ssl/lib/SecureTransport.h 7dbf0d4cce5811cb3e14120db39647263190ade1 current-SecureTransport.h
+db15acbe6a7f257a859ad9a3bb86097bfe0679d9 trust/headers/SecTrust.h 70c966b5d1b48712954af39742787720f48e1d27 current-SecTrust.h
+db15acbe6a7f257a859ad9a3bb86097bfe0679d9 trust/headers/SecPolicy.h 98f9cbc59638a8abe9b18b8f653809e71a12c347 current-SecPolicy.h
+db15acbe6a7f257a859ad9a3bb86097bfe0679d9 trust/headers/SecCertificate.h 9f9a2d088a3208abc5ee6b87364d240ca16e3aeb current-SecCertificate.h
+PUBLIC
+curl -fLsS --retry 2 --max-time 120 "https://raw.githubusercontent.com/swiftlang/swift-corelibs-foundation/a8b50edda6d730571f491f5889bace2c6d4fece4/Sources/CoreFoundation/include/CFAvailability.h" -o "$evidence/CFAvailability-public.h"
+test "$(git hash-object "$evidence/CFAvailability-public.h")" = c74e8cbe23064b285ac4062ff572f79e22350a5d
+sha256sum "$evidence/CFAvailability-public.h"
+# Public APSL CarbonHeaders source supplies the exact legacy DEPRECATED_ATTRIBUTE
+# dependency of SecBase.h. It is not a modern iOS Availability.h replacement.
+curl -fLsS --retry 2 --max-time 120 https://raw.githubusercontent.com/apple-oss-distributions/CarbonHeaders/214a9ae7ab3c0c78ddb50328ca226e6313c4c782/AvailabilityMacros.h -o "$evidence/AvailabilityMacros.h"
+test "$(git hash-object "$evidence/AvailabilityMacros.h")" = 9f045d8bf5d517d48954e3c3b2b065507e8ea5de
+sha256sum "$evidence/AvailabilityMacros.h"
+# Pin public Apple AvailabilityVersions sources and use its generator directly.
+avsrc="$work/public-availability-source"
+avgen="$work/public-availability-generated"
+mkdir -p "$avsrc/templates" "$avgen/os"
+while read -r path blob; do
+  curl -fLsS --retry 2 --max-time 120 "https://raw.githubusercontent.com/apple-oss-distributions/AvailabilityVersions/149b1777f3e8c2133042d8e188f72e3adf6a7110/$path" -o "$avsrc/$path"
+  test "$(git hash-object "$avsrc/$path")" = "$blob"
+done <<'AVSRC'
+availability 1abd7116f72a0be9cb867d5c2a53661d2205a725
+availability.dsl 385b9b453170fd68294044b133010e4143a5598b
+templates/Availability.h 39624e1bfc2e00e1ed979713a52afe42c14b9a63
+templates/AvailabilityInternal.h d95c8486474eee843e3903a35791de5c89612b5f
+templates/AvailabilityInternalLegacy.h 9e91f2ddc97cdbc0b664ab5d5028c6e3799c546e
+templates/AvailabilityMacros.h 37fed18a4a2c5a86b0ea1e4991b8325be034064b
+templates/AvailabilityVersions.h aa657d1990b21abddcefac9e8fc3df4fe01c7940
+templates/os_availability.h b3fc5017223b941f05512318dc5db33db3086723
+AVSRC
+python3 "$avsrc/availability" --preprocess "$avsrc/availability" "$avgen/availability"
+# The previous green portable-originals run generated these exact two public headers.
+cp "$RUNNER_TEMP/availability-prior/AvailabilityMacros.h" "$RUNNER_TEMP/availability-prior/AvailabilityVersions.h" "$avgen/"
+for n in Availability.h AvailabilityInternal.h AvailabilityInternalLegacy.h; do
+  python3 "$avgen/availability" --preprocess "$avsrc/templates/$n" "$avgen/$n"
+done
+python3 "$avgen/availability" --preprocess "$avsrc/templates/os_availability.h" "$avgen/os/availability.h"
+curl -fLsS --retry 2 --max-time 120 https://raw.githubusercontent.com/swiftlang/swift-corelibs-foundation/a8b50edda6d730571f491f5889bace2c6d4fece4/Sources/CoreFoundation/include/CFBase.h -o "$evidence/CFBase-public.h"
+test "$(git hash-object "$evidence/CFBase-public.h")" = 24010055d060478e9abf10c7a540d6f555018b28
+curl -fLsS --retry 2 --max-time 120 https://raw.githubusercontent.com/apple-oss-distributions/CarbonHeaders/214a9ae7ab3c0c78ddb50328ca226e6313c4c782/MacTypes.h -o "$evidence/MacTypes-public.h"
+test "$(git hash-object "$evidence/MacTypes-public.h")" = 4c308f0c401763035caac959f2960c654047eaa1
+python3 "$root/engine-dart-public-security1/public-security.py" "$sdk" "$evidence" "$out"
+python3 "$root/engine-dart-public-security1/availability-closure.py" "$sdk" "$evidence" "$avgen" "$out"
+# Bounded header-only (host Clang) preflight before GN/dependency materialization.
+# The original compiler/CC1 and ABI checks are repeated by package.py later.
+echo PHASE public-security-header-only-preflight
+proof="$out/public-abi-proofs"
+cxx="$(command -v clang++ )"
+common=(-target arm64-apple-ios15.0 -isysroot "$sdk" -nostdinc++ -std=c++20 -fsyntax-only)
+"$cxx" "${common[@]}" -Werror "$proof/security_context_macos.cpp" 2>&1 | tee "$proof/early-positive.log"
+if "$cxx" "${common[@]}" -Werror=deprecated-declarations "$proof/security-deprecation-negative.cpp" > "$proof/early-deprecation-negative.log" 2>&1; then echo UNEXPECTED_ACCEPTANCE_DEPRECATED; exit 1; fi
+grep -F 'public_security_deprecation_fixture' "$proof/early-deprecation-negative.log"
+grep -F 'deprecated-declarations' "$proof/early-deprecation-negative.log"
+if "$cxx" "${common[@]}" -Werror=unguarded-availability "$proof/security-availability-negative.cpp" > "$proof/early-availability-negative.log" 2>&1; then echo UNEXPECTED_ACCEPTANCE_UNGUARDED; exit 1; fi
+grep -F 'public_security_future_fixture' "$proof/early-availability-negative.log"
+grep -F 'unguarded-availability' "$proof/early-availability-negative.log"
+echo PUBLIC_SECURITY_EARLY_GATE_PASS
+
 args="target_os=\"ios\" target_cpu=\"arm64\" dart_target_arch=\"arm64\" is_debug=false flutter_runtime_mode=\"release\" use_ios_simulator=false ios_use_simulator=false buildtools_path=\"//flutter/buildtools\" enable_unittests=false is_clang=true use_rbe=false ios_sdk_path=\"$sdk\" engine_version=\"$rev\" content_hash=\"$hash\" skia_version=\"$skia\" dart_version=\"$dart\" shell_enable_metal=true skia_use_metal=true shell_enable_gl=false skia_use_gl=false slimpeller=true skia_enable_ganesh=false skia_enable_graphite=false skia_gl_standard=\"gles\""
 cd "$src"
 probe() {
@@ -167,33 +238,6 @@ for i in $(seq 1 35); do
     cp flutter/build/secondary/flutter/third_party/libcxx/config/__config_site "$out/libcxx.__config_site"
     grep -F '#define _LIBCPP_ABI_NAMESPACE __fl' "$out/libcxx.__config_site"
     ninja -C out/ios_release -t targets all | awk -F ': ' '$1 ~ /^obj\/flutter\/third_party\/dart\/runtime\/bin\// && $1 ~ /\/(common_embedder_dart_io|libdart_builtin)\.[^/]+\.o$/ {print $1}' | sort -u > "$out/all-generated-group-device-targets.txt"
-    # Exact public Apple OSS Security source header bodies, not proprietary SDK.
-    evidence="$out/public-security-evidence"; mkdir -p "$evidence"
-    while read -r pin file blob dest; do
-      curl -fLsS --retry 2 --max-time 120 "https://raw.githubusercontent.com/apple-oss-distributions/Security/$pin/$file" -o "$evidence/$dest"
-      test "$(git hash-object "$evidence/$dest")" = "$blob"
-      sha256sum "$evidence/$dest"
-    done <<'PUBLIC'
-efe2b07be0b32e50642a36bf5db3e23b256d4786 OSX/libsecurity_ssl/lib/SecureTransport.h f884dee9e1cfe79255ad06290044e1e84f1ae08d SecureTransport.h
-efe2b07be0b32e50642a36bf5db3e23b256d4786 OSX/libsecurity_ssl/lib/CipherSuite.h 8d352897cf29dbc6bee757e6ec7c3495c55c8e02 CipherSuite.h
-efe2b07be0b32e50642a36bf5db3e23b256d4786 trust/SecTrust.h 3783409e8c628acdbd851b0793709b0b83ddecae SecTrust.h
-efe2b07be0b32e50642a36bf5db3e23b256d4786 trust/SecCertificate.h d3c1971167f3e62a08285cc9bd9da2da1f101abe SecCertificate.h
-efe2b07be0b32e50642a36bf5db3e23b256d4786 trust/SecPolicy.h 04b25e74a9934e7d6adc8dec1dd86f7a86c161ba SecPolicy.h
-efe2b07be0b32e50642a36bf5db3e23b256d4786 base/SecBase.h f8808db602f7478f288b1544cec308a4981ec4e8 SecBase.h
-db15acbe6a7f257a859ad9a3bb86097bfe0679d9 OSX/libsecurity_ssl/lib/SecureTransport.h 7dbf0d4cce5811cb3e14120db39647263190ade1 current-SecureTransport.h
-db15acbe6a7f257a859ad9a3bb86097bfe0679d9 trust/headers/SecTrust.h 70c966b5d1b48712954af39742787720f48e1d27 current-SecTrust.h
-db15acbe6a7f257a859ad9a3bb86097bfe0679d9 trust/headers/SecPolicy.h 98f9cbc59638a8abe9b18b8f653809e71a12c347 current-SecPolicy.h
-db15acbe6a7f257a859ad9a3bb86097bfe0679d9 trust/headers/SecCertificate.h 9f9a2d088a3208abc5ee6b87364d240ca16e3aeb current-SecCertificate.h
-PUBLIC
-    curl -fLsS --retry 2 --max-time 120 "https://raw.githubusercontent.com/swiftlang/swift-corelibs-foundation/a8b50edda6d730571f491f5889bace2c6d4fece4/Sources/CoreFoundation/include/CFAvailability.h" -o "$evidence/CFAvailability-public.h"
-    test "$(git hash-object "$evidence/CFAvailability-public.h")" = c74e8cbe23064b285ac4062ff572f79e22350a5d
-    sha256sum "$evidence/CFAvailability-public.h"
-    # Public APSL CarbonHeaders source supplies the exact legacy DEPRECATED_ATTRIBUTE
-    # dependency of SecBase.h. It is not a modern iOS Availability.h replacement.
-    curl -fLsS --retry 2 --max-time 120 https://raw.githubusercontent.com/apple-oss-distributions/CarbonHeaders/214a9ae7ab3c0c78ddb50328ca226e6313c4c782/AvailabilityMacros.h -o "$evidence/AvailabilityMacros.h"
-    test "$(git hash-object "$evidence/AvailabilityMacros.h")" = 9f045d8bf5d517d48954e3c3b2b065507e8ea5de
-    sha256sum "$evidence/AvailabilityMacros.h"
-    python3 "$root/engine-dart-public-security1/public-security.py" "$sdk" "$evidence" "$out"
     # Exact original Dart TUs stay unchanged; no other production source is compiled.
     python3 "$root/engine-dart-public-security1/package.py" "$src/out/ios_release" "$clang_dir/bin" "$out" "$RUNNER_TEMP/coverage" "$group" "$root" "$sdk"
     exit 0

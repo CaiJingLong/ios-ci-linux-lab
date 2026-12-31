@@ -134,6 +134,11 @@ for t in targets:
         (out/"public-abi-proofs/security-deprecation-negative.log").write_text(q.stdout+q.stderr)
         assert q.returncode!=0 and "public_security_deprecation_fixture" in q.stderr and "deprecated-declarations" in q.stderr,(q.returncode,q.stderr)
         print("PUBLIC_SECURITY_DEPRECATION_NEGATIVE_PASS",flush=True)
+        availability_negative=out/"public-abi-proofs/security-availability-negative.cpp"
+        q=subprocess.run([str(tools/"clang++"),"-target","arm64-apple-ios15.0","-isysroot",str(sdk),"-nostdinc++","-Werror=unguarded-availability","-std=c++20","-fsyntax-only",str(availability_negative)],capture_output=True,text=True)
+        (out/"public-abi-proofs/security-availability-negative.log").write_text(q.stdout+q.stderr)
+        assert q.returncode!=0 and "public_security_future_fixture" in q.stderr and "unguarded-availability" in q.stderr,(q.returncode,q.stderr)
+        print("PUBLIC_SECURITY_AVAILABILITY_NEGATIVE_PASS",flush=True)
         commands[t]=(args,source)
         print("PUBLIC_SECURITY_ABI_PROOF",short,"PASS",flush=True)
     except Exception:

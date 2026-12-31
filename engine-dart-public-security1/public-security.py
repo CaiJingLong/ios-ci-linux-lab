@@ -74,11 +74,6 @@ sc=src("SecCertificate.h")
 # Check the actual 10.7 uses are all in the final Mac-only declaration region.
 mac=sc[sc.rindex("#if SEC_OS_OSX"):sc.rindex("#endif /* SEC_OS_OSX */")]
 assert sc.count("DEPRECATED_IN_MAC_OS_X_VERSION_10_7_AND_LATER")==mac.count("DEPRECATED_IN_MAC_OS_X_VERSION_10_7_AND_LATER")>0
-target_availability=sdk/"usr/include/AvailabilityMacros.h"
-assert not target_availability.exists()
-target_availability.write_bytes(availability.read_bytes())
-assert sha(target_availability)==sha(availability)
-(out/"public-carbon-availability-manifest.json").write_text(json.dumps({"source_commit":"214a9ae7ab3c0c78ddb50328ca226e6313c4c782","source_blob":"9f045d8bf5d517d48954e3c3b2b065507e8ea5de","sha256":sha(availability),"scope":"legacy deprecation attribute for iPhone Security source; Mac-only 10.7 declarations excluded"},indent=2)+"\n")
 proof=out/"public-abi-proofs";proof.mkdir(exist_ok=True)
 (proof/"security_context_macos.cpp").write_text(r"""#include <Security/SecureTransport.h>
 #include <Security/Security.h>
