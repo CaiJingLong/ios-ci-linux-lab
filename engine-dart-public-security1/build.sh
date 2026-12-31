@@ -185,6 +185,9 @@ db15acbe6a7f257a859ad9a3bb86097bfe0679d9 trust/headers/SecTrust.h 70c966b5d1b487
 db15acbe6a7f257a859ad9a3bb86097bfe0679d9 trust/headers/SecPolicy.h 98f9cbc59638a8abe9b18b8f653809e71a12c347 current-SecPolicy.h
 db15acbe6a7f257a859ad9a3bb86097bfe0679d9 trust/headers/SecCertificate.h 9f9a2d088a3208abc5ee6b87364d240ca16e3aeb current-SecCertificate.h
 PUBLIC
+    curl -fLsS --retry 2 --max-time 120 "https://raw.githubusercontent.com/swiftlang/swift-corelibs-foundation/a8b50edda6d730571f491f5889bace2c6d4fece4/Sources/CoreFoundation/include/CFAvailability.h" -o "$evidence/CFAvailability-public.h"
+    test "$(git hash-object "$evidence/CFAvailability-public.h")" = c74e8cbe23064b285ac4062ff572f79e22350a5d
+    sha256sum "$evidence/CFAvailability-public.h"
     python3 "$root/engine-dart-public-security1/public-security.py" "$sdk" "$evidence" "$out"
     # Exact original Dart TUs stay unchanged; no other production source is compiled.
     python3 "$root/engine-dart-public-security1/package.py" "$src/out/ios_release" "$clang_dir/bin" "$out" "$RUNNER_TEMP/coverage" "$group" "$root" "$sdk"
