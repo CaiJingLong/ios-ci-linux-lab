@@ -1,0 +1,38 @@
+name: UIPress Swift source port and current keyboard consumer
+on:
+  push:
+    branches: [engine-vsync-objc-sourceport-20261231]
+    paths:
+      - 'swift-uipress-sourceport/**'
+      - 'swift-uipress-consumer/**'
+      - '.github/workflows/engine-uipress-sourceport.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native-source-port:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - run: bash swift-uipress-sourceport/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: uipress-native-source-port
+          path: lab-output/swift-uipress-sourceport
+          retention-days: 90
+  actual-current-consumer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - run: bash swift-uipress-consumer/build.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: uipress-actual-current-consumer
+          path: lab-output/swift-uipress-consumer
+          retention-days: 90
