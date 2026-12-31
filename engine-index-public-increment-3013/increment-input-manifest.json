@@ -1,0 +1,66 @@
+[
+  {
+    "id": 18292894912,
+    "name": "dart-platform",
+    "sha": "f81f9c4f2720175bdee67b1ee0e0dc2f1b8c414f4e236e160c78b39dca336786",
+    "expected_run": 52876993509,
+    "expected_head": "756e08fb4d0ed3dcdd5966da665d7ae0b9cae5e8",
+    "expected_conclusion": "success",
+    "manifest": "native-object-manifest.json",
+    "format": "dart-direct",
+    "expected_native": {
+      "obj/flutter/third_party/dart/runtime/bin/common_embedder_dart_io.platform_macos.o": "646ce0b933e8be5648aca8f3770504ac478bb34916c75f520c4ca40b31588c1c"
+    },
+    "expected_new": 1,
+    "policy": "candidate",
+    "role": "increment exact original retained iPhoneOS target"
+  },
+  {
+    "id": 18293391949,
+    "name": "ios-shared-application",
+    "sha": "a71ecd2cf5abc9351c634b49f2dbed588989bdf5cbe884c9bab7de1f5d46c8f8",
+    "expected_run": 52877467972,
+    "expected_head": "27908ae7637f92212f60f6d60e1f03948e63fdda",
+    "expected_conclusion": "success",
+    "manifest": "manifest.json",
+    "format": "generic",
+    "expected_native": {
+      "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterSharedApplication.o": "003cff6130cf531b0be929f292e754595dd0bed3fb47256f8903bfd7aa60befe"
+    },
+    "expected_new": 1,
+    "policy": "candidate",
+    "role": "increment exact original retained iPhoneOS target"
+  },
+  {
+    "id": 18294565498,
+    "name": "absl-original-disabled-unwind-proof",
+    "sha": "6e665ae5ad3f8dd177a9ff1596190955de110ba51cf512d4680dd780c432c85d",
+    "expected_run": 52878330232,
+    "expected_head": "707ad5b2a535cfe8e1a741ccb170dcabdc761e89",
+    "expected_conclusion": "success",
+    "manifest": "retained-stacktrace-manifest.json",
+    "format": "stacktrace-proof",
+    "expected_native": {},
+    "expected_new": 0,
+    "policy": "mapping-only",
+    "role": "exact original source/IR/runtime limitation evidence only"
+  },
+  {
+    "id": 18292159758,
+    "name": "absl-two",
+    "sha": "837f233e77835d1bb73a9590e0a517b28035fdc26c48fb128a65c372382858af",
+    "expected_run": 52877305137,
+    "expected_head": "63c3e65cb5f05b7a0c5c677091759b12f4e1b6ff",
+    "expected_conclusion": "failure",
+    "manifest": "manifest.json",
+    "format": "generic",
+    "expected_native": {
+      "obj/third_party/abseil-cpp/absl/debugging/internal/debugging_internal.address_is_readable.o": "482d18f5633a25d13612a8607b6b7d8b36bfd8f2c10e921267b2f0c94cc0fdb0",
+      "obj/third_party/abseil-cpp/absl/debugging/symbolize.symbolize.o": "23d17f192b4478ef62cc0d63cc4f0f81f083858f74f8ef8e6353b5e16402e16e",
+      "obj/third_party/abseil-cpp/absl/debugging/stacktrace.stacktrace.o": "ab55ea008114899c886534e9ee6023e182544138c2bc599249718ae5c6f772a4"
+    },
+    "expected_new": 3,
+    "policy": "candidate",
+    "role": "increment exact original retained iPhoneOS target"
+  }
+]
