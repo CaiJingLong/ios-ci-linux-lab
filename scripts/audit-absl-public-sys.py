@@ -56,25 +56,27 @@ if not re.search(r"\bint\s+pthread_threadid_np\(",beforepth):
 else:add=""
 (out/"public-pthread-threadid.patch").write_text("".join(difflib.unified_diff(beforepth.splitlines(True),(beforepth+add).splitlines(True),"a/pthread.h","b/pthread.h")))
 
+# Pure C avoids Clang's unrelated default C++ standard-library include
+# resolution. The original GN C++ commands and include roots stay untouched.
 fixtures={"sysctl":r'''#include <sys/types.h>
 #include <sys/sysctl.h>
 #include <stdint.h>
 #include <arm/cpu_capabilities_public.h>
-static_assert(sizeof(u_int)==4 && __is_same(u_int,unsigned int));
-static_assert(sizeof(size_t)==8);
-static_assert(CTL_HW==6 && HW_CPU_FREQ==15);
-static_assert(CAP_BIT_CRC32==51 && CAP_BIT_FEAT_PMULL==11);
-extern "C" int lab_public_sysctl(int *m,void *p,size_t *n) { return sysctl(m,2,p,n,nullptr,0); }
-extern "C" int lab_public_sysctlbyname(const char *m,void *p,size_t *n) { return sysctlbyname(m,p,n,nullptr,0); }
+_Static_assert(sizeof(u_int)==4 && __builtin_types_compatible_p(u_int,unsigned int),"Darwin sysctl u_int");
+_Static_assert(sizeof(size_t)==8,"Darwin LP64 size_t");
+_Static_assert(CTL_HW==6 && HW_CPU_FREQ==15,"public XNU selector constants");
+_Static_assert(CAP_BIT_CRC32==51 && CAP_BIT_FEAT_PMULL==11,"public ARM capabilities bit ABI");
+int lab_public_sysctl(int *m,void *p,size_t *n) { return sysctl(m,2,p,n,(void*)0,0); }
+int lab_public_sysctlbyname(const char *m,void *p,size_t *n) { return sysctlbyname(m,p,n,(void*)0,0); }
 ''',"pthread":r'''#include <stdint.h>
 #include <pthread.h>
-static_assert(sizeof(uint64_t)==8 && __is_same(uint64_t,unsigned long long));
-extern "C" int lab_public_pthread_threadid(uint64_t *p) { return pthread_threadid_np(nullptr,p); }
+_Static_assert(sizeof(uint64_t)==8 && __builtin_types_compatible_p(uint64_t,unsigned long long),"Darwin uint64_t width and type");
+int lab_public_pthread_threadid(uint64_t *p) { return pthread_threadid_np((pthread_t)0,p); }
 '''}
 patterns={"sysctl":[r"call(?:\s+\w+)*\s+i32\s+@sysctl\(ptr\b[^,]*,\s*i32\b[^,]*,\s*ptr\b[^,]*,\s*ptr\b[^,]*,\s*ptr\b[^,]*,\s*i64\b[^)]*\)",r"call(?:\s+\w+)*\s+i32\s+@sysctlbyname\(ptr\b[^,]*,\s*ptr\b[^,]*,\s*ptr\b[^,]*,\s*ptr\b[^,]*,\s*i64\b[^)]*\)"],"pthread":[r"call(?:\s+\w+)*\s+i32\s+@pthread_threadid_np\(ptr\b[^,]*,\s*ptr\b[^)]*\)"]}
-base=[str(clang),"-target","arm64-apple-ios15.0","-isysroot",str(sdk),"-isystem",str(sdk/"usr/include"),"-std=c++17","-Werror=unguarded-availability","-Werror=return-type"]
+base=[str(clang),"-target","arm64-apple-ios15.0","-isysroot",str(sdk),"-isystem",str(sdk/"usr/include"),"-x","c","-std=gnu11","-Werror=unguarded-availability","-Werror=return-type","-Werror=incompatible-pointer-types"]
 for name,src in fixtures.items():
-    p=out/("abi-"+name+".cc");p.write_text(src)
+    p=out/("abi-"+name+".c");p.write_text(src)
     q=subprocess.run(base+["-fsyntax-only",str(p)],capture_output=True,text=True,timeout=40)
     rc=q.returncode;log=q.stdout+q.stderr
     if not rc:
