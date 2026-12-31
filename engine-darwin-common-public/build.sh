@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root="$GITHUB_WORKSPACE"
-work="$RUNNER_TEMP/engine-darwin-common-public-compile"
-out="$root/lab-output/engine-darwin-common-public-compile"
+work="$RUNNER_TEMP/engine-darwin-common-public-cf-retry"
+out="$root/lab-output/engine-darwin-common-public-cf-retry"
 mkdir -p "$work" "$out"
 exec > >(tee "$out/probe.log") 2>&1
 rev=95122026668d749d712dbdb069255e7385e5029f
@@ -98,6 +98,18 @@ CFString.h 9aaa942f2609bdb061fb3096f9d6531716a057be
 CFDictionary.h b5c6194bd7ce6eea8774e6574413b46f998c9094
 CFArray.h 96d98febdb012fd46a4975784125b7699fcf7eb5
 HEADERS
+curl -fsSL --retry 2 --max-time 60 https://raw.githubusercontent.com/apple-oss-distributions/objc4/fb265098298302243cd7eeaa1f63f0ba7786dd9a/runtime/objc.h -o "$out/public-cf-source/objc.h"
+test "$(git hash-object "$out/public-cf-source/objc.h")" = bed8b9d8bc4c23326e613ec64f3d572e03695052
+printf '%s %s %s\n' 'fb265098298302243cd7eeaa1f63f0ba7786dd9a' objc.h 'bed8b9d8bc4c23326e613ec64f3d572e03695052' >> "$out/public-cf-source/pins.txt"
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18291427035/zip" > "$work/baseline.zip"
+echo "2eb7b903cd9ab0ee9f4a9a55cf2c53d96f5f7719b2627aef6b67235a2bb9c5cd  $work/baseline.zip" | sha256sum -c
+unzip -p "$work/baseline.zip" manifest.json > "$out/baseline-manifest.json"
+python3 - "$out/baseline-manifest.json" <<'PY'
+import json,sys
+m=json.load(open(sys.argv[1]));assert m['requested']==5 and m['native_verified']==3
+assert {x['target'].split('/')[-1] for x in m['objects'] if x['status']!='verified-native'}=={'framework_common.FlutterStandardCodecHelper.o','availability_version_check.availability_version_check.o'}
+PY
+python3 "$root/engine-darwin-common-public/patch-public-cf.py" "$sdk" "$out" "$work/baseline.zip"
 # Retain the real public-compatible headers used for ABI review, not an Apple SDK.
 find "$sdk" -name 'CoreFoundation.h' -o -name 'CFBase.h' -o -name 'CFData.h' -o -name 'CFString.h' -o -name 'CFNumber.h' -o -name 'CFDictionary.h' -o -name 'CFArray.h' -o -name 'CFPropertyList.h' -o -name 'NSDateFormatter.h' -o -name 'NSLocale.h' -o -name 'NSData.h' -o -name 'NSProcessInfo.h' | sort > "$out/compat-header-paths.txt"
 mkdir -p "$out/compat-header-evidence"
