@@ -1,0 +1,177 @@
+name: FlutterMetalLayer real IOSurface public declaration source port
+on:
+  push:
+    branches: [engine-flutter-metal-layer-iosurface-20261231]
+    paths: ['.github/workflows/engine-flutter-metal-layer-iosurface.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  metal-layer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      FRONTIER_GROUP: metal
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify exact canonical index and only original missing Metal layer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18326999909/zip" > "$RUNNER_TEMP/canonical.zip"
+          echo '7e43dc3f73bfd90b9af668ec802232647af06d3fa457a36fa25719de98edb799  '"$RUNNER_TEMP/canonical.zip" | sha256sum -c
+          unzip -p "$RUNNER_TEMP/canonical.zip" symbol-provider-index.sqlite > "$RUNNER_TEMP/canonical.sqlite"
+      - name: Probe only actual FlutterMetalLayer with public declaration-only IOSurface API
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PATCH_PY'
+          from pathlib import Path
+          p=Path("engine-ios-platform-frontier/compile.py");s=p.read_text()
+          s=s.replace('selection=groups[group]','selection={"flutter_framework_source.FlutterMetalLayer.o":"5f7a665230413e1de74ac1232f9e8689047e916f"}')
+          marker='assert len(rows)==len(selection)'
+          assert s.count(marker)==1
+          s=s.replace(marker,marker+r'''
+          import sqlite3
+          db=sqlite3.connect(pathlib.Path(os.environ["RUNNER_TEMP"])/"canonical.sqlite")
+          assert db.execute("PRAGMA integrity_check").fetchone()[0]=="ok"
+          for row in rows:
+           r=db.execute("SELECT source,command_json FROM targets WHERE target=?",(row["target"],)).fetchone()
+           assert r and r[0]==row["source"] and json.loads(r[1])==json.loads(row["target_record"][3])
+           assert db.execute("SELECT COUNT(*) FROM mappings JOIN objects USING(sha256) WHERE target=? AND status IN ('verified-native','verified-ir-not-native')",(row["target"],)).fetchone()[0]==0
+          db.close()
+          ''')
+          s=s.replace('"canonical_missing_index_artifact":18327445632','"canonical_missing_index_artifact":18326999909')
+          s=s.replace('  m["required_real_definitions"]=required',r'''  m["required_real_definitions"]=required
+            required_imports={"_IOSurfaceCreate","_IOSurfaceAlignProperty","_IOSurfaceSetValue","_kIOSurfaceWidth","_kIOSurfaceHeight","_kIOSurfacePixelFormat","_kIOSurfaceBytesPerElement","_kIOSurfaceBytesPerRow","_kIOSurfaceAllocSize","_kIOSurfaceColorSpace","_OBJC_CLASS_$_FlutterLogger"}
+            assert required_imports<=set(m["observed_undefined"]),required_imports-set(m["observed_undefined"])
+            contents=native.read_bytes()
+            for selector in [b"isInUse\0",b"newTextureWithDescriptor:iosurface:plane:\0",b"createIOSurface\0",b"tryNextTexture\0"]:assert selector in contents,selector
+          ''')
+          s=s.replace('ios-platform-integration-frontier-v1','actual-flutter-metal-layer-iosurface-sourceport-v1')
+          p.write_text(s)
+          p=Path("engine-ios-platform-frontier/build.sh");s=p.read_text()
+          mark='echo "PHASE exact current iOS integration implementation group $FRONTIER_GROUP"'
+          assert s.count(mark)==1
+          s=s.replace(mark,r'''# The only missing IOSurface Objective-C functionality is a public declaration.
+          # Get exact documented signatures, don't reconstruct an SDK header or implement anything.
+          python3 - "$sdk" "$out" <<'DOCSET'
+          import hashlib,json,pathlib,re,sys,urllib.request,urllib.parse
+          sdk,out=map(pathlib.Path,sys.argv[1:])
+          root="https://developer.apple.com/tutorials/data"
+          records={}
+          def docget(paths,accept):
+           for path in paths:
+            if path.startswith("/documentation/"):url=root+urllib.parse.quote(path,safe="/.")+".json"
+            else:url=root+"/documentation/"+urllib.parse.quote(path,safe="/.")+".json"
+            try:
+             data=urllib.request.urlopen(url,timeout=20).read();doc=json.loads(data)
+             if accept(doc):return url,data,doc
+            except (OSError,ValueError):pass
+           raise AssertionError(("public exact entity unavailable",paths))
+          def tokens(v):
+           found=set()
+           def walk(x):
+            if isinstance(x,dict):
+             if isinstance(x.get("tokens"),list):
+              try:t="".join(y["text"] for y in x["tokens"])
+              except (KeyError,TypeError):t=""
+              if t:found.add(t.strip())
+             for y in x.values():walk(y)
+            elif isinstance(x,list):
+             for y in x:walk(y)
+           walk(v)
+           return found
+          def record(name,triplet):
+           url,data,doc=triplet
+           ts=tokens(doc)
+           records[name]={"url":url,"doc_sha256":hashlib.sha256(data).hexdigest(),"external_id":doc.get("metadata",{}).get("externalID"),"declarations":sorted(ts)}
+           return ts,doc
+          def entity(doc,id):return doc.get("metadata",{}).get("externalID")==id
+          ts,klass=record("class",docget(["iosurface/iosurface"],lambda d:entity(d,"c:objc(cs)IOSurface")))
+          decls=[x for x in ts if re.match(r"@interface\s+IOSurface\s*:\s*NSObject\b",x)]
+          assert decls,ts
+          refs=klass.get("references",{})
+          usepaths=[x.get("url") for x in refs.values() if isinstance(x,dict) and isinstance(x.get("url"),str) and (x.get("title","").lower() in ("inuse","isinuse") or x["url"].lower().endswith(("/inuse","/isinuse")))]
+          paths=list(dict.fromkeys(usepaths+["iosurface/iosurface/isinuse","iosurface/iosurface/inuse"]))
+          ts,prop=record("inUse",docget(paths,lambda d:bool(re.fullmatch(r"c:objc\(cs\)IOSurface\((?:py|im)\)(?:inUse|isInUse)",d.get("metadata",{}).get("externalID","")))))
+          declarations=[x for x in ts if x.startswith("@property") and x.endswith(";") and "BOOL" in x and "isInUse" in x]
+          assert len(declarations)==1,(prop.get("metadata"),ts)
+          property_decl=declarations[0]
+          assert "readonly" in property_decl and "isInUse" in property_decl
+          records["inUse"]["selected"]=property_decl
+          sf=sdk/"System/Library/Frameworks/IOSurface.framework/Headers"
+          sf.mkdir(parents=True,exist_ok=True)
+          obj=sf/"IOSurfaceObjC.h"
+          assert not obj.exists(),obj
+          # Prefer original public-compatible C header. If absent, exact C function
+          # and global declarations below still use a known preexisting nominal IOSurfaceRef.
+          c_header=sf/"IOSurface.h"
+          include="#import <IOSurface/IOSurface.h>\n" if c_header.exists() else ""
+          docs=[]
+          for name,swift,kw in [
+           ("IOSurfaceAlignProperty","iosurfacealignproperty(_:_)",("size_t","CFStringRef")),
+           ("IOSurfaceCreate","iosurfacecreate(_:)",("IOSurfaceRef","CFDictionaryRef")),
+           ("IOSurfaceSetValue","iosurfacesetvalue(_:_:_:)",("void","IOSurfaceRef","CFStringRef","CFTypeRef")),
+          ]:
+           ts,d=record(name,docget(["iosurface/"+swift,"iosurface/"+name.lower()],lambda d:entity(d,"c:@F@"+name)))
+           cand=[x for x in ts if x.endswith(";") and name+"(" in x and all(k in x for k in kw) and "{" not in x]
+           if not cand:cand=[x for x in ts if x.endswith(";") and re.search(r"\b"+name+r"\s*\(",x) and all(k in x for k in kw) and "{" not in x]
+           assert len(cand)==1,(name,ts)
+           records[name]["selected"]=cand[0];docs.append(cand[0])
+          for key in ("kIOSurfaceWidth","kIOSurfaceHeight","kIOSurfacePixelFormat","kIOSurfaceBytesPerElement","kIOSurfaceBytesPerRow","kIOSurfaceAllocSize","kIOSurfaceColorSpace"):
+           ts,d=record(key,docget(["iosurface/"+key.lower()],lambda d:entity(d,"c:@"+key)))
+           cand=[x for x in ts if x.endswith(";") and key in x and "extern" in x and "CFStringRef" in x and "{" not in x]
+           assert len(cand)==1,(key,ts)
+           records[key]["selected"]=cand[0];docs.append(cand[0])
+          # Public class + C reference interoperation documented; require an existing
+          # actual open-source compatibility typedef (do not guess pointer/opaque tag).
+          typ_paths=[]
+          for p in sdk.rglob("*.h"):
+           content=p.read_text(errors="replace")
+           if re.search(r"typedef[^;]+\bIOSurfaceRef\s*;",content):
+            for m in re.finditer(r"typedef[^;]+\bIOSurfaceRef\s*;",content):
+             typ_paths.append((p,m.group(0)))
+          if not typ_paths:
+           raise AssertionError("No existing exact public-compatible IOSurfaceRef typedef; refusing to reconstruct nominal type")
+          records["existing_typedefs"]=[{"path":str(p.relative_to(sdk)),"declaration":t,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()} for p,t in typ_paths]
+          # Header supplying the existing nominal type from already imported Metal/CoreGraphics
+          # can be referenced explicitly if C umbrella is absent.
+          if not include:
+           for p,t in typ_paths:
+            if "Frameworks" in p.parts and "/Headers/" in str(p):
+             framework=p.parent.parent.name.removesuffix(".framework")
+             include="#import <"+framework+"/"+p.name+">\n";break
+           assert include
+          # Actual Metal selector public declaration; no fake device methods.
+          ts,metal=record("MetalDeviceTexture",docget(["metal/mtldevice/maketexture(descriptor:iosurface:plane:)","metal/mtldevice/newtexturewithdescriptor:iosurface:plane:"],lambda d:"newTextureWithDescriptor:iosurface:plane:" in d.get("metadata",{}).get("externalID","")))
+          mdecl=[x for x in ts if x.endswith(";") and all(k in x for k in ("newTextureWithDescriptor:","iosurface:","plane:","IOSurfaceRef","MTLTextureDescriptor","NSUInteger"))]
+          assert len(mdecl)==1,(metal.get("metadata"),ts)
+          records["MetalDeviceTexture"]["selected"]=mdecl[0]
+          # Avoid duplicate declarations; add only missing functions/keys from DocC.
+          existing="\n".join(p.read_text(errors="replace") for p in sf.glob("*.h"))
+          additions=[]
+          for d in docs:
+           n=next(k for k,v in records.items() if isinstance(v,dict) and v.get("selected")==d)
+           if not re.search(r"\b"+re.escape(n)+r"\b",existing):additions.append(d)
+          result="#pragma once\n#import <Foundation/Foundation.h>\n#import <CoreFoundation/CoreFoundation.h>\n"+include+"\n#ifdef __OBJC__\n@interface IOSurface : NSObject\n"+property_decl+"\n@end\n#endif\n#ifdef __cplusplus\nextern \"C\" {\n#endif\n"+"\n".join(additions)+"\n#ifdef __cplusplus\n}\n#endif\n"
+          # C linkage wrappers and declarations only; no implementation, private layout or values.
+          obj.write_text(result)
+          (out/"IOSurfaceObjC.public-declarations.h").write_text(result)
+          (out/"iosurface-public-docc-proof.json").write_text(json.dumps(records,indent=2)+"\n")
+          print("VERIFIED_PUBLIC_IOSURFACE_DECLARATIONS",property_decl,"C declarations added",len(additions),"existing type",records["existing_typedefs"],flush=True)
+          DOCSET
+          '''+mark);p.write_text(s)
+          PATCH_PY
+          mkdir -p lab-output/engine-ios-platform-frontier-metal
+          git diff -- engine-ios-platform-frontier/ > lab-output/engine-ios-platform-frontier-metal/metal-layer-public-api-probe.patch
+          python3 -m py_compile engine-ios-platform-frontier/compile.py
+          bash engine-ios-platform-frontier/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: actual-flutter-metal-layer-iosurface-sourceport
+          path: lab-output/engine-ios-platform-frontier-metal
+          retention-days: 90
