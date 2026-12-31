@@ -1,0 +1,308 @@
+name: Guarded original vertex Position interface lowering (Linux; macOS comparison, iOS gate)
+on:
+  push:
+    branches: [engine-metal-pomdog-position]
+    paths: ['.github/workflows/linux-pomdog-position-gate.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Restore exact original Impeller shader input archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p lab-output/pomdog-position
+          timeout 90s gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18292081518/zip" > "$RUNNER_TEMP/shaders.zip"
+          echo "3c67986e74ad28bb05a8c4fc194d11aee3508b7775987d81d4552d73f74ac24b  $RUNNER_TEMP/shaders.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/shaders.zip" -d "$RUNNER_TEMP/shaders"
+          timeout 90s gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18320464914/zip" > "$RUNNER_TEMP/ios-converter.zip"
+          echo "8eb837a55b2b5b930afc847eec114f927e02d488bfb854f2cb864fa847d81801  $RUNNER_TEMP/ios-converter.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/ios-converter.zip" -d "$RUNNER_TEMP/ios-converter"
+          chmod u+x "$RUNNER_TEMP/ios-converter/spirv2air_cli"
+          "$RUNNER_TEMP/ios-converter/spirv2air_cli" --version
+      - name: Restore open-source tools
+        run: |
+          set -euo pipefail
+          if ! command -v spirv-val; then
+            timeout 90s sudo apt-get update -qq
+            timeout 3m sudo apt-get install -y --no-install-recommends spirv-tools
+          fi
+          for x in llvm-dis-20 llvm-dis-19 llvm-dis-18 llvm-dis; do if command -v "$x"; then echo "AIR_LLVM_DIS=$(command -v "$x")" >> "$GITHUB_ENV"; exit 0; fi; done
+          exit 1
+      - name: Build unmodified MIT converter from pinned source, no Apple tools
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/pomdog-position"
+          exec > >(tee "$out/build.log") 2>&1
+          mkdir "$RUNNER_TEMP/pomdog"
+          git init -q "$RUNNER_TEMP/pomdog"
+          git -C "$RUNNER_TEMP/pomdog" remote add origin https://github.com/mogemimi/pomdog.git
+          timeout 2m git -C "$RUNNER_TEMP/pomdog" fetch --depth 1 --filter=blob:none origin 5d80be33b722354b4781fa17b49d97f6c9e723a4
+          git -C "$RUNNER_TEMP/pomdog" sparse-checkout set tools/cmd/spirv-to-metallib tools/pkg/metallib tools/pkg/spirv tools/pkg/spvparse
+          git -C "$RUNNER_TEMP/pomdog" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/pomdog" rev-parse HEAD)" = 5d80be33b722354b4781fa17b49d97f6c9e723a4
+          git -C "$RUNNER_TEMP/pomdog" rev-parse HEAD > "$out/upstream-revision.txt"
+          export GOTOOLCHAIN=local GOWORK=off GOPROXY=off GOSUMDB=off
+          go version
+          go -C "$RUNNER_TEMP/pomdog/tools/cmd/spirv-to-metallib" build -trimpath -o "$RUNNER_TEMP/pomdog-cli" .
+          sha256sum "$RUNNER_TEMP/pomdog-cli" | tee "$out/compiler-sha.txt"
+      - name: Validate exact Position-only lowering and compare native converter targets
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib, os, subprocess, re, json, hashlib, struct, shutil
+          p=pathlib.Path; temp=p(os.environ['RUNNER_TEMP']); out=p('lab-output/pomdog-position'); srcdir=temp/'shaders'; cli=temp/'pomdog-cli'
+          def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+          def run(args, log):
+              q=subprocess.run([str(x) for x in args],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=45)
+              log.write_text(q.stdout);return q
+          def tags(d):
+              off=0; out={}
+              while off<len(d):
+                  k=d[off:off+4].decode();off+=4
+                  if k=='ENDT':break
+                  n=struct.unpack_from('<H',d,off)[0];off+=2;assert k not in out;out[k]=d[off:off+n];off+=n
+              return out
+          def inspect(lib,name):
+              d=lib.read_bytes();assert d[:4]==b'MTLB' and d[11]==0x81 and struct.unpack_from('<H',d,12)[0]==13
+              assert struct.unpack_from('<Q',d,16)[0]==len(d)
+              f,fl,pub,pl,priv,prl,bc,bl=struct.unpack_from('<8Q',d,24)
+              assert f==88 and bc+bl==len(d); assert struct.unpack_from('<I',d,f)[0]==1
+              ft=tags(d[f+8:pub]);assert ft['TYPE']==b'\0';assert ft['HASH']==hashlib.sha256(d[bc:bc+bl]).digest()
+              pt=tags(d[pub+4:pub+pl]); attr=pt.get('VATT',b'\0\0'); aty=pt.get('VATY',b'\0\0')
+              n=struct.unpack_from('<H',attr)[0];assert struct.unpack_from('<H',aty)[0]==n and len(aty)==n+2
+              attrs=[];i=2
+              for j in range(n):
+                  end=attr.index(0,i);a=attr[i:end].decode();slot=struct.unpack_from('<H',attr,end+1)[0];assert slot&0x8000;attrs.append({'name':a,'slot':slot&0x7fff,'type':aty[2+j]});i=end+3
+              assert i==len(attr)
+              magic,v,bo,bs,cpu=struct.unpack_from('<5I',d,bc);assert magic==0x0b17c0de and bo==20 and bo+bs<=bl
+              bit=out/(name+'.bc'); bit.write_bytes(d[bc+bo:bc+bo+bs])
+              air=out/(name+'.ll');q=run([os.environ['AIR_LLVM_DIS'],bit,'-o',air],out/(name+'.llvm-dis.log'));assert q.returncode==0,q.stdout
+              ir=air.read_text();assert 'target triple = "air64_v25-apple-macosx13.0.0"' in ir and '!air.vertex =' in ir
+              def slots(kind):
+                  return sorted(int(x) for l in ir.splitlines() if '!"air.'+kind+'"' in l for x in re.findall(r'!"air.location_index", i32 (\d+), i32 1',l))
+              assert slots('vertex_input')==sorted(a['slot'] for a in attrs)
+              return {'entry':ft['NAME'].rstrip(b'\0').decode(),'attributes':attrs,'air_attribute_slots':slots('vertex_input'),'air_buffer_slots':slots('buffer'),'metallib_sha256':sha(lib),'air_sha256':sha(bit),'profile':'macOS13 AIR2.5 only'}
+          # Decode and rewrite only the Position interface. All other binary instructions
+          # are byte-for-byte retained; no reassembly, no compiler optimization.
+          def decode(data):
+              assert len(data)%4==0
+              ws=list(struct.unpack('<'+'I'*(len(data)//4),data));assert ws[0]==0x07230203
+              h=ws[:5];ops=[];i=5
+              while i<len(ws):
+                  n=ws[i]>>16;op=ws[i]&65535;assert n>0 and i+n<=len(ws)
+                  ops.append((op,ws[i+1:i+n]));i+=n
+              assert i==len(ws);return h,ops
+          def encode(h,ops):
+              ws=list(h)
+              for op,a in ops:ws.extend([((len(a)+1)<<16)|op]+a)
+              return struct.pack('<'+'I'*len(ws),*ws)
+          def string_words(s):
+              b=s.encode()+b'\0';b+=b'\0'*((-len(b))%4)
+              return list(struct.unpack('<'+'I'*(len(b)//4),b))
+          def string_end(words,start):
+              for i in range(start,len(words)):
+                  if 0 in struct.pack('<I',words[i]):return i+1
+              raise AssertionError("unterminated entry point string")
+          def original_text_ids(asm,which):
+              pattern=re.compile(r'(?<![A-Za-z0-9_])%'+str(which)+r'(?![0-9])')
+              return [line.strip() for line in asm.splitlines() if re.match(r'^\s*(?:%\d+\s*=\s*)?Op\w+\b',line) and pattern.search(line)]
+          def adapt(data,asm,entry):
+              h,ops=decode(data)
+              structs={a[0]:a[1:] for op,a in ops if op==30}
+              ptrs={a[0]:(a[1],a[2]) for op,a in ops if op==32}
+              floats={a[0]:a[1] for op,a in ops if op==22}
+              vecs={a[0]:(a[1],a[2]) for op,a in ops if op==23}
+              ints={a[0]:a[1] for op,a in ops if op==21}
+              constants={a[1]:a[2] for op,a in ops if op==43 and len(a)==3 and ints.get(a[0])==32}
+              decorations={}
+              for op,a in ops:
+                  if op==72 and len(a)==4 and a[2]==11:decorations.setdefault(a[0],{})[a[1]]=a[3]
+              blocks=[sid for sid,ds in decorations.items() if ds=={0:0,1:1,2:3,3:4} and any(op==71 and a==[sid,2] for op,a in ops)]
+              assert len(blocks)==1,blocks
+              sid=blocks[0];members=structs[sid];assert len(members)==4
+              pos=members[0];assert pos in vecs and vecs[pos][1]==4 and floats[vecs[pos][0]]==32
+              scalar=vecs[pos][0]
+              roots=[(i,a) for i,(op,a) in enumerate(ops) if op==59 and ptrs.get(a[0])==(3,sid)]
+              assert len(roots)==1;root_i,root_a=roots[0];assert len(root_a)==3 and root_a[2]==3
+              root=root_a[1];ep=[(i,a) for i,(op,a) in enumerate(ops) if op==15]
+              assert len(ep)==1;ep_i,ep_a=ep[0];assert ep_a[0]==0
+              eend=string_end(ep_a,2);assert root in ep_a[eend:] and ep_a[eend:].count(root)==1
+              ep_name=b''.join(struct.pack('<I',x) for x in ep_a[2:eend]).split(b'\0')[0].decode();assert ep_name=='main'
+              whole={};components={};position_ptr=None
+              for i,(op,a) in enumerate(ops):
+                  if op==65 and len(a)>=4 and a[2]==root:
+                      assert constants.get(a[3])==0,('non-Position block member',a)
+                      if len(a)==4:
+                          assert ptrs[a[0]]==(3,pos)
+                          if position_ptr is not None:assert position_ptr==a[0]
+                          position_ptr=a[0];whole[a[1]]=i
+                      else:
+                          assert len(a)==5 and constants.get(a[4],99) in range(4) and ptrs[a[0]]==(3,scalar),('component access',a)
+                          components[a[1]]=i
+              assert position_ptr is not None and whole
+              # Independent disassembly ID-use proof: no other instruction may
+              # read the aggregate pointer; no non-Position member is ever used.
+              root_lines=original_text_ids(asm,root)
+              root_allowed=[l for l in root_lines if re.match(r'^(?:OpName\s+%'+str(root)+r'\b|OpEntryPoint\s+Vertex\b|%'+str(root)+r'\s*=\s*OpVariable\b|%\d+\s*=\s*OpAccessChain\s+%\d+\s+%'+str(root)+r'\b)',l)]
+              assert len(root_lines)==len(root_allowed)==2+len(whole)+len(components)+sum(op==5 and a[0]==root for op,a in ops),(root_lines,root_allowed)
+              for chain in whole:
+                  lines=original_text_ids(asm,chain)
+                  allowed=[l for l in lines if re.match(r'^(?:%'+str(chain)+r'\s*=\s*OpAccessChain\b|OpStore\s+%'+str(chain)+r'\b|%\d+\s*=\s*OpLoad\s+%\d+\s+%'+str(chain)+r'\b)',l)]
+                  assert len(lines)==len(allowed) and len(lines)>=2,(chain,lines,allowed)
+              # All untouched input instructions retain original words, including
+              # original arithmetic, original uniform layout, other stage I/O,
+              # original constants, and all source and debug instructions.
+              result=[];edits=[];store_proof=[];inserted=False
+              for i,(op,a) in enumerate(ops):
+                  b=list(a)
+                  if not inserted and op in (19,20,21,22,23,24,25,26,27,28,29,30,31,32,33):
+                      result.append((71,[root,11,0]));edits.append({'insert_before':i,'decoration':[root,11,0]});inserted=True
+                  if i==ep_i:b=a[:2]+string_words(entry)+a[eend:]
+                  elif i==root_i:b=[position_ptr,root,3]
+                  elif i in whole.values():
+                      edits.append({'removed':i,'instruction':[op,a],'replacement_root':root});continue
+                  elif i in components.values():b=a[:3]+a[4:]
+                  elif op==62 and a[0] in whole:
+                      b=[root]+a[1:];store_proof.append({'instruction':i,'old_pointer':a[0],'new_pointer':root,'value_id':a[1],'unchanged_operands':a[1:]})
+                  elif op==61 and len(a)>=3 and a[2] in whole:
+                      b=a[:2]+[root]+a[3:];store_proof.append({'instruction':i,'old_pointer':a[2],'new_pointer':root,'result_id':a[1],'unchanged_operands':a[:2]+a[3:]})
+                  if b!=a:edits.append({'changed':i,'opcode':op,'old':a,'new':b})
+                  result.append((op,b))
+              assert inserted and store_proof
+              # Independent binary round trip confirms no hidden assembler edits.
+              outdata=encode(h,result);rh,rops=decode(outdata);assert rh==h and rops==result
+              allowed_opcodes={15,59,65,61,62};assert all(e.get('opcode',65) in allowed_opcodes for e in edits)
+              assert len(result)==len(ops)+1-len(whole)
+              return outdata,{'root':root,'old_struct':sid,'position_vector_type':pos,'position_pointer_type':position_ptr,'original_entry':ep_name,'new_entry':entry,'other_builtin_members_unused':True,'whole_accesses':len(whole),'component_accesses':len(components),'original_instruction_count':len(ops),'variant_instruction_count':len(result),'edits':edits,'preserved_load_store_dataflow':store_proof,'root_uses_from_disassembly':root_lines}
+          prior=json.loads((srcdir/'summary.json').read_text());rows=prior['results']
+          targets=[r for r in rows if r['stage']==0 and 'member decoration 5' in r.get('diagnostic','')]
+          assert len(targets)==16
+          half={'porter_duff_blend.vert','shadow_vertices.vert'};expected14={r['shader'] for r in targets}-half;assert len(expected14)==14
+          ios_cli=temp/'ios-converter'/'spirv2air_cli'
+          results=[];mac_count=0;mac_success=0;ios_count=0;guard_negative=False
+          for row in targets:
+              name=row['shader'];spv=srcdir/(name+'.spv');ref=srcdir/(name+'.json');msl=srcdir/(name+'.metal')
+              for file,h in [(spv,row['spirv_sha256']),(ref,row['reflection_sha256']),(msl,row['msl_sha256'])]:
+                  assert sha(file)==h
+              q=run(['spirv-val',spv],out/(name+'.original.val.log'));assert q.returncode==0,q.stdout
+              origasm=out/(name+'.original.raw.spvasm')
+              q=run(['spirv-dis','--raw-id','--no-header',spv,'-o',origasm],out/(name+'.original.dis.log'));assert q.returncode==0,q.stdout
+              baseline=out/(name+'.original.metallib');q=run([cli,'-i',spv,'-o',baseline],out/(name+'.original.translate.log'));assert q.returncode!=0 and not baseline.exists(),q.stdout
+              r={'shader':name,'original_sha256':sha(spv),'original_exit':q.returncode,'original_diagnostic':q.stdout,'original_msl_sha256':sha(msl),'original_reflection_sha256':sha(ref),'original_ios15_replacement':False}
+              transformed,proof=adapt(spv.read_bytes(),origasm.read_text(),row['entry'])
+              variant=out/(name+'.position.spv');variant.write_bytes(transformed);r['variant_sha256']=sha(variant);r['proof']=proof
+              q=run(['spirv-val',variant],out/(name+'.variant.val.log'));assert q.returncode==0,q.stdout
+              r['spirv_val_original_and_variant']=True
+              variantasm=out/(name+'.variant.raw.spvasm')
+              q=run(['spirv-dis','--raw-id','--no-header',variant,'-o',variantasm],out/(name+'.variant.dis.log'));assert q.returncode==0
+              # Mutate the original first index to the constant 1; guard must
+              # reject any non-Position member even before validation.
+              if name=='clip.vert':
+                  assert proof['component_accesses']==2
+                  h,ops=decode(spv.read_bytes());one=next(a[1] for op,a in ops if op==43 and len(a)==3 and a[2]==1 and any(t==21 and x[0]==a[0] and x[1]==32 for t,x in ops))
+                  for op,a in ops:
+                      if op==65 and len(a)>=4 and a[2]==proof['root']:a[3]=one;break
+                  try:adapt(encode(h,ops),origasm.read_text(),row['entry'])
+                  except AssertionError as e:
+                      assert 'non-Position block member' in str(e);guard_negative=True
+                  else:raise AssertionError('non-Position negative unexpectedly accepted')
+              else:assert proof['component_accesses']==0
+              # Unmodified Pomdog macOS profile, expected to reject half inputs.
+              lib=out/(name+'.macos13.metallib');q=run([cli,'-i',variant,'-o',lib],out/(name+'.macos13.translate.log'))
+              r['macos_exit']=q.returncode;r['macos_diagnostic']=q.stdout[-1500:]
+              if name in half:
+                  assert q.returncode!=0 and 'unsupported capability 4436' in q.stdout and not lib.exists()
+                  r['half_negative_control']=True
+              elif q.returncode==0:
+                  mac_success+=1;actual=inspect(lib,name);r.update(actual)
+                  j=json.loads(ref.read_text());expected_attrs=sorted((a['location'],a['type']['bit_width'],a['type']['vec_size']) for a in j['stage_inputs'])
+                  expected_types={1:3,2:4,3:5,4:6}
+                  msl_attrs=sorted(int(x) for x in re.findall(r'\[\[attribute\((\d+)\)\]\]',msl.read_text()))
+                  ir=(out/(name+'.ll')).read_text()
+                  air_out=sorted(int(x) for l in ir.splitlines() if '!"air.vertex_output"' in l for x in re.findall(r'!"user\(locn(\d+)\)"',l))
+                  expected_out=sorted(a['location'] for a in j['stage_outputs'])
+                  msl_out=sorted(int(x) for x in re.findall(r'\[\[user\(locn(\d+)\)\]\]',msl.read_text()))
+                  r['reflection_and_container_slots_match']=msl_attrs==actual['air_attribute_slots']==sorted(a[0] for a in expected_attrs) and actual['air_buffer_slots']==row['msl_slots']['buffer'] and all(bits==32 and any(x['slot']==loc and x['type']==expected_types.get(vec) for x in actual['attributes']) for loc,bits,vec in expected_attrs) and air_out==expected_out==msl_out and '!"air.position"' in ir
+                  r['entry_match']=actual['entry']==row['entry'];r['vertex_output_locations']=air_out
+                  dup=out/(name+'.repeat.metallib');repeat=run([cli,'-i',variant,'-o',dup],out/(name+'.replay.log'));assert repeat.returncode==0 and sha(dup)==sha(lib);dup.unlink()
+                  r['deterministic']=True;mac_count+=int(r['reflection_and_container_slots_match'] and r['entry_match'])
+              # Actual current iOS18 converter, not retargeted Pomdog bytes.
+              ioslib=out/(name+'.ios18.metallib')
+              q=run([ios_cli,variant,ioslib,'--platform','ios','--min-os','18','--entry-point',row['entry'],'--direct-bindings']+row['bindings'],out/(name+'.ios18.translate.log'))
+              r['ios18_exit']=q.returncode;r['ios18_diagnostic']=q.stdout[-1500:]
+              # This lane does not implement native iOS vertex ABI and never
+              # credits an output merely because the CLI returned zero.
+              if q.returncode==0:r['ios18_output_pending_full_attribute_and_gpu_gate']=True
+              results.append(r)
+              print('POSITION_RESULT',json.dumps({k:v for k,v in r.items() if k!='proof'}),flush=True)
+          assert guard_negative
+          assert len(results)==16 and all(r['proof']['other_builtin_members_unused'] for r in results)
+          # CPU replay of actual transformed solid_fill vertex AIR, not a
+          # handwritten stand-in. Validate the same column-major data flow.
+          solid=next(r for r in results if r['shader']=='solid_fill.vert')
+          assert solid['macos_exit']==0 and solid['reflection_and_container_slots_match'] and solid['entry_match']
+          ir=(out/'solid_fill.vert.ll').read_text()
+          entry=solid['entry']
+          fmatch=re.search(r'(?ms)^define\s+(.+?)\s+@'+re.escape(entry)+r'\(([^\n]+)\)[^\n]*\{\n(.*?)^\}',ir)
+          assert fmatch,ir
+          rettype,params,body=fmatch.groups();assert '<4 x float>' in rettype and '<2 x float>' in params and 'addrspace(2)' in params
+          assert re.findall(r'@([^\s(]+)',body)==['air.dot.v4f32']*4,body
+          typedefs='\n'.join(l for l in ir.splitlines() if re.match(r'^%[^ ]+ = type ',l))
+          host=out/'solid-fill-host.ll'
+          dot_shim='''define float @air.dot.v4f32(<4 x float> %a, <4 x float> %b) {
+            %m = fmul <4 x float> %a, %b
+            %x0 = extractelement <4 x float> %m, i32 0
+            %x1 = extractelement <4 x float> %m, i32 1
+            %x2 = extractelement <4 x float> %m, i32 2
+            %x3 = extractelement <4 x float> %m, i32 3
+            %s0 = fadd float %x0, %x1
+            %s1 = fadd float %x2, %x3
+            %r = fadd float %s0, %s1
+            ret float %r
+          }
+          '''
+          host.write_text('target triple = "x86_64-pc-linux-gnu"\n'+typedefs+'\n'+dot_shim+'\n'+'define '+rettype+' @'+entry+'('+params+') {\n'+body+'}\n'+
+              'define void @probe(ptr %in, ptr %buf, ptr %out) {\n %v = load <2 x float>, ptr %in, align 4\n %m = addrspacecast ptr %buf to ptr addrspace(2)\n %r = call '+rettype+' @'+entry+'(<2 x float> %v, ptr addrspace(2) %m)\n %a = extractvalue '+rettype+' %r, 0\n store <4 x float> %a, ptr %out, align 4\n ret void\n}\n')
+          solid['host_body_sha256']=hashlib.sha256(body.encode()).hexdigest()
+          harness=out/'solid-fill-host.c';harness.write_text(r'''#include <math.h>
+          #include <stdio.h>
+          #include <string.h>
+          extern void probe(const float *, const float *,float *);
+          int main(void) {
+            double worst=0.0;
+            for(int k=0;k<64;k++) {
+              _Alignas(16) float matrix[16],before[16],pos[2]={k*0.25f-7, (k%11)*0.5f-2};
+              float result[5]={0,0,0,0,12345};
+              for(int i=0;i<16;i++) matrix[i]=((i*13+k*7)%23-11)*0.125f;
+              memcpy(before,matrix,sizeof(matrix));
+              probe(pos,matrix,result);
+              if(memcmp(before,matrix,sizeof(matrix)) || result[4]!=12345) return 2;
+              for(int j=0;j<4;j++){
+                double expected=(double)matrix[j]*pos[0]+(double)matrix[4+j]*pos[1]+matrix[12+j];
+                double err=fabs(expected-result[j]); if(err>worst)worst=err;
+                if(!isfinite(result[j])||err>1e-5*fmax(1.0,fabs(expected))) return 3;
+              }
+            }
+            printf("ORIGINAL_SOLID_FILL_CPU 64 cases, 256 scalar outputs, 64 guard checks, max_error=%.9g\n",worst);return 0;
+          }
+          ''')
+          q=run(['clang','-Wno-override-module','-O0','-c',host,'-o',out/'solid-fill-host.o'],out/'solid-fill.host-compile.log');assert q.returncode==0,q.stdout
+          q=run(['clang',harness,out/'solid-fill-host.o','-lm','-o',out/'solid-fill-host'],out/'solid-fill.host-link.log');assert q.returncode==0,q.stdout
+          q=run([out/'solid-fill-host'],out/'solid-fill.host-run.log');assert q.returncode==0,q.stdout
+          solid['cpu_matrix_attribute']=q.stdout.strip();print('CPU_CONTROL',q.stdout,flush=True)
+          summary={'upstream':'mogemimi/pomdog@5d80be33b722354b4781fa17b49d97f6c9e723a4','results':results,'original_and_variant_spirv_valid':16,'non_position_negative_rejected':guard_negative,'macos13_vertex_translated':mac_success,'macos13_vertex_candidates_matching_original_entry_and_reflection':mac_count,'original_ios18_candidates_added':ios_count,'original_ios15_embeds_added':0,'physical_gpu_verified':False}
+          (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print('SUMMARY',json.dumps({k:v for k,v in summary.items() if k!='results'}),flush=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: linux-pomdog-position-gate
+          path: lab-output/pomdog-position
+          retention-days: 90
+          if-no-files-found: error
