@@ -1,0 +1,52 @@
+name: Dart Darwin three target artifact-only integration
+on:
+  push:
+    branches: [engine-dart-darwin-three-port-artifacts1]
+    paths:
+      - 'engine-dart-darwin-three-port-artifacts1/**'
+      - '.github/workflows/engine-dart-darwin-three-port-artifacts1.yml'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  compact-artifact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify immutable upstream artifacts and canonical index
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          p="$RUNNER_TEMP/dart-three"
+          out="$GITHUB_WORKSPACE/lab-output/dart-three"
+          mkdir -p "$p" "$out"
+          while read -r label id sha run head; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" > "$out/$label-artifact-metadata.json"
+            jq -e --arg sha "sha256:$sha" --argjson id "$id" --argjson run "$run" --arg head "$head" '.id==$id and .digest==$sha and .expired==false and .workflow_run.id==$run and .workflow_run.head_sha==$head' "$out/$label-artifact-metadata.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$p/$label.zip"
+            echo "$sha  $p/$label.zip" | sha256sum -c
+          done <<'INPUTS'
+          process 18322584728 a7dcee7622db507c1c60a59d28dfbdf017ccb7fca0fea2cf618b097f52c1d9d3 52950027285 764d18838459dd65d16651ccb6a76dd3d5828f5d
+          security 18322632819 c67f7fab3dd865fb08d31f216310d91ae9514c8297f73c62fd015f4271dfbb25 52948448188 1412374bb7279b950e5b9351baa99a92e0c157db
+          thread 18323886131 14363613daa387471863901b36bfc3b29346b641143a04e73c91c2d3dd819401 52949787596 85cd3916b39d8c0a8ef2021a465370b7509764a1
+          index 18324770207 8a3f6b9cce12a750b210054990af3624bf76f8fb2d2358af594aa3e6d7cb5593 52950733544 38600afd4a9830c600ceab6bda12ead6a92fc542
+          INPUTS
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18290682046/zip" > "$p/release.zip"
+          echo "eb84fb0878c4e34cdcae263d30619b37f1b5e0fa9a384a4bcc8af3078396ae21  $p/release.zip" | sha256sum -c
+          timeout --kill-after=15s 3m sudo apt-get update -qq
+          timeout --kill-after=15s 3m sudo apt-get install -y --no-install-recommends llvm-20 lld-20
+      - name: Reconcile actual native and raw artifacts, build compact archive and strict diagnostic
+        run: |
+          python3 -m py_compile engine-dart-darwin-three-port-artifacts1/integrate.py
+          python3 -u engine-dart-darwin-three-port-artifacts1/integrate.py "$RUNNER_TEMP/dart-three" lab-output/dart-three /usr/lib/llvm-20/bin
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: dart-darwin-three-targets-source-ports-and-exact-thread
+          path: lab-output/dart-three
+          retention-days: 90
+          if-no-files-found: error
