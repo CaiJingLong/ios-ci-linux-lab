@@ -139,12 +139,25 @@ jobs:
           fmatch=re.search(r'(?ms)^define\s+(.+?)\s+@matrix_attribute_control\(([^\n]+)\)[^\n]*\{\n(.*?)^\}',ir)
           assert fmatch,ir
           rettype,params,body=fmatch.groups();assert '<4 x float>' in rettype and '<2 x float>' in params and 'addrspace(2)' in params
-          assert 'call ' not in body and not re.search(r'@[^\s(]+',body),body
+          assert re.findall(r'@([^\s(]+)',body)==['air.dot.v4f32']*4,body
+          # The only AIR-specific call is a mathematical dot product. Supply an explicit CPU oracle for that intrinsic; the shader body stays unchanged.
           # Preserve exact body but remove the AIR-specific metadata and target.
           # Any named LLVM types required by GEPs are copied.
           typedefs='\n'.join(l for l in ir.splitlines() if re.match(r'^%[^ ]+ = type ',l))
           host=out/'fixture-host.ll'
-          host.write_text('target triple = "x86_64-pc-linux-gnu"\n'+typedefs+'\n'+'define '+rettype+' @matrix_attribute_control('+params+') {\n'+body+'}\n'+
+          dot_shim='''define float @air.dot.v4f32(<4 x float> %a, <4 x float> %b) {
+            %m = fmul <4 x float> %a, %b
+            %x0 = extractelement <4 x float> %m, i32 0
+            %x1 = extractelement <4 x float> %m, i32 1
+            %x2 = extractelement <4 x float> %m, i32 2
+            %x3 = extractelement <4 x float> %m, i32 3
+            %s0 = fadd float %x0, %x1
+            %s1 = fadd float %x2, %x3
+            %r = fadd float %s0, %s1
+            ret float %r
+          }
+          '''
+          host.write_text('target triple = "x86_64-pc-linux-gnu"\n'+typedefs+'\n'+dot_shim+'\n'+'define '+rettype+' @matrix_attribute_control('+params+') {\n'+body+'}\n'+
               'define void @probe(ptr %in, ptr %buf, ptr %out) {\n %v = load <2 x float>, ptr %in, align 4\n %m = addrspacecast ptr %buf to ptr addrspace(2)\n %r = call '+rettype+' @matrix_attribute_control(<2 x float> %v, ptr addrspace(2) %m)\n %a = extractvalue '+rettype+' %r, 0\n store <4 x float> %a, ptr %out, align 4\n ret void\n}\n')
           control['host_body_sha256']=hashlib.sha256(body.encode()).hexdigest()
           harness=out/'fixture-host.c';harness.write_text(r'''#include <math.h>
