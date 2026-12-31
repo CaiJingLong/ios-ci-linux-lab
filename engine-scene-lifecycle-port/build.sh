@@ -68,8 +68,9 @@ fetch_public_dep() {
   git -C "$p" sparse-checkout init --cone
   git -C "$p" sparse-checkout set $paths
   timeout 3m git -C "$p" checkout --detach FETCH_HEAD
-  test "$(git -C "$p" rev-parse HEAD)" = "$sha"
-  echo "$name $sha" > "$work/pin-$name.txt"
+  test "$(git -C "$p" rev-parse FETCH_HEAD)" = "$sha"
+  test "$(git -C "$p" rev-parse HEAD)" = "$(git -C "$p" rev-parse "$sha^{commit}")"
+  echo "$name $sha $(git -C "$p" cat-file -t "$sha") $(git -C "$p" rev-parse HEAD)" > "$work/pin-$name.txt"
 }
 fetch_public_dep googletest e9907112b47255d50b4d343e7e2160bce8dc85d1 https://chromium.googlesource.com/external/github.com/google/googletest 'googletest/include googlemock/include' &
 p1=$!
