@@ -35,7 +35,7 @@ jobs:
           INPUTS
       - name: Batch only the two original missing consumers, never generate or embed shader bytes
         run: |
-          python3 - <<'PY'
+          python3 - <<'PATCH_PY'
           from pathlib import Path
           p=Path("engine-metal-cpp-darwin-graphics/build.sh");s=p.read_text()
           start=s.index('    python3 - "$out" "$RUNNER_TEMP/flutter-runtime-inventory/coverage-targets.csv"')
@@ -207,7 +207,7 @@ jobs:
           ''')
           p.write_text(s)
           
-          PY
+          PATCH_PY
           git diff -- engine-metal-cpp-darwin-graphics engine-metal-cpp-shell-probe > lab-output/engine-metal-cpp-shell-probe/consumer-compile-profile.patch
           bash -n engine-metal-cpp-darwin-graphics/build.sh
           python3 -m py_compile engine-metal-cpp-shell-probe/compile-batch.py
