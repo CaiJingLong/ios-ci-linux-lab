@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root="$GITHUB_WORKSPACE"
-work="$RUNNER_TEMP/engine-darwin-ios-scene-delegate-original"
-out="$root/lab-output/engine-darwin-ios-scene-delegate-original"
+work="$RUNNER_TEMP/engine-darwin-ios-profiler-public-mach"
+out="$root/lab-output/engine-darwin-ios-profiler-public-mach"
 mkdir -p "$work" "$out"
 exec > >(tee "$out/probe.log") 2>&1
 rev=95122026668d749d712dbdb069255e7385e5029f
@@ -25,13 +25,25 @@ unzip -p "$work/prior-keyscene.zip" manifest.json > "$out/prior-keyscene-manifes
 gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18293391949/zip" > "$work/prior-sharedapp.zip"
 echo "a71ecd2cf5abc9351c634b49f2dbed588989bdf5cbe884c9bab7de1f5d46c8f8  $work/prior-sharedapp.zip" | sha256sum -c
 unzip -p "$work/prior-sharedapp.zip" manifest.json > "$out/prior-sharedapp-manifest.json"
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18293664355/zip" > "$work/current-index.zip"
+echo "dedc0c865ac731aa47cceee70ace70dead46f49e81451f5b29d9b406d1591191  $work/current-index.zip" | sha256sum -c
+unzip -p "$work/current-index.zip" link-required-map.json > "$work/current-link-required-map.json"
+python3 - "$work/current-link-required-map.json" <<'PY'
+import json,sys
+r=json.load(open(sys.argv[1]));assert len(r)==3077 and sum(bool(x['candidates']) for x in r)==3013
+t=[x for x in r if x['target']=='obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.profiler_metrics_ios.o']
+assert len(t)==1 and t[0]['scope']=='device-object' and not t[0]['candidates']
+PY
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18294263178/zip" > "$work/prior-scene.zip"
+echo "275889eb9358bb8edc337b3afef45cc11e6c553af2fd251756e66ca2c3ecc9b4  $work/prior-scene.zip" | sha256sum -c
+unzip -p "$work/prior-scene.zip" manifest.json > "$out/prior-scene-manifest.json"
 echo "PHASE fetch exact Engine source headers and TUs, no GN rebuild"
 checkout="$work/source"
 git init -q "$checkout"
 git -C "$checkout" remote add origin https://github.com/flutter/flutter.git
 timeout 4m git -C "$checkout" -c protocol.version=2 fetch --filter=blob:none --depth 1 origin "$rev"
 git -C "$checkout" sparse-checkout init --cone
-git -C "$checkout" sparse-checkout set engine/src/flutter/fml engine/src/flutter/common engine/src/flutter/lib/ui/window engine/src/flutter/lib/ui/plugins engine/src/flutter/shell/common engine/src/flutter/shell/platform/darwin/common engine/src/flutter/shell/platform/darwin/ios engine/src/flutter/build/secondary/flutter/third_party/libcxx/config
+git -C "$checkout" sparse-checkout set engine/src/flutter/fml engine/src/flutter/common engine/src/flutter/lib/ui/window engine/src/flutter/lib/ui/plugins engine/src/flutter/shell/common engine/src/flutter/shell/profiling engine/src/flutter/shell/platform/darwin/common engine/src/flutter/shell/platform/darwin/ios engine/src/flutter/build/secondary/flutter/third_party/libcxx/config
 timeout 3m git -C "$checkout" checkout --detach FETCH_HEAD
 test "$(git -C "$checkout" rev-parse HEAD)" = "$rev"
 echo "$rev" > "$out/engine-source-revision.txt"
@@ -122,6 +134,43 @@ CFString.h 9aaa942f2609bdb061fb3096f9d6531716a057be
 CFDictionary.h b5c6194bd7ce6eea8774e6574413b46f998c9094
 CFArray.h 96d98febdb012fd46a4975784125b7699fcf7eb5
 HEADERS
+# Verify actual installed Apache-licensed Mach headers against immutable source;
+# independently verify XNU public ABI declarations without importing SDK or kernel implementation.
+ev="$out/mach-public-abi-evidence"
+mkdir -p "$ev/isim" "$ev/xnu"
+isimrev=a9d8a1b82ef570e925c3d950706c8e8447f59a91
+while read -r name blob; do
+  curl -fsSL --retry 2 --max-time 90 "https://raw.githubusercontent.com/kolabs-dev/isim/$isimrev/isim/sdk-src/usr/include/mach/$name" -o "$ev/isim/$name"
+  test "$(git hash-object "$ev/isim/$name")" = "$blob"
+  test "$(git hash-object "$sdk/usr/include/mach/$name")" = "$blob"
+  echo "$isimrev $name $blob" >> "$ev/isim-pins.txt"
+done <<'HEADERS'
+mach.h bee4a1e37cb3a00fe909df4f247a97113b8e15b7
+mach_types.h 0d885626f20a17811f88ab5f6bfde419ccda855e
+mach_init.h 59dbf729a0ea2c7bcfe6fc257934930238804c33
+task_info.h c3a898bd01f3624eda049a408c0476d3969980b7
+thread_info.h 4327106500233f9cd407a7ea94ed1676479fb594
+task.h 3b38f121d3b35e82686a757564d6c21ee6b958d1
+thread_act.h 01fb51f8febe9e5dca2bbe11cd1669311dd18376
+vm_map.h 010c428cda704cfcc6b645c7275d286a6d529cdd
+message.h 3801dac1f5ce3b308a70e692a1b5d4b7b18099df
+HEADERS
+curl -fsSL --retry 2 --max-time 90 "https://raw.githubusercontent.com/kolabs-dev/isim/$isimrev/LICENSE" -o "$ev/isim-LICENSE"
+test "$(git hash-object "$ev/isim-LICENSE")" = d645695673349e3947e8e5ae42332d0ac3164cd7
+xnurev=f6217f891ac0bb64f3d375211650a4c1ff8ca1ea
+while read -r name blob; do
+  curl -fsSL --retry 2 --max-time 90 "https://raw.githubusercontent.com/apple-oss-distributions/xnu/$xnurev/osfmk/mach/$name" -o "$ev/xnu/$name"
+  test "$(git hash-object "$ev/xnu/$name")" = "$blob"
+  echo "$xnurev $name $blob" >> "$ev/xnu-pins.txt"
+done <<'HEADERS'
+task_info.h 995d6c5adc3fe5128962255273a010a97f4ce46e
+thread_info.h 4d717462ac7dc77fa55fd6cfedb1fa37108251ea
+message.h 21a4b631acfcb6b476baba75bb37016267ea969b
+task.defs f34498020de97ccc9e47179c1f34fd19bcddbe64
+thread_act.defs fea4d9fea48c311588d2dbf6b433dcfd7beef5b8
+vm_map.defs ac18869a615719556a96dc3eae0dd76de961bf67
+HEADERS
+python3 "$root/engine-darwin-common-public/audit-public-mach.py" "$ev"
 # Retain the real public-compatible headers used for ABI review, not an Apple SDK.
 find "$sdk" -name 'CoreFoundation.h' -o -name 'CFBase.h' -o -name 'CFData.h' -o -name 'CFString.h' -o -name 'CFNumber.h' -o -name 'CFDictionary.h' -o -name 'CFArray.h' -o -name 'CFPropertyList.h' -o -name 'NSDateFormatter.h' -o -name 'NSLocale.h' -o -name 'NSData.h' -o -name 'NSProcessInfo.h' | sort > "$out/compat-header-paths.txt"
 mkdir -p "$out/compat-header-evidence"
@@ -137,4 +186,6 @@ curl -fLsS --retry 2 --max-time 600 "https://chrome-infra-packages.appspot.com/d
 echo "6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3  $work/clang.zip" | sha256sum -c
 unzip -q "$work/clang.zip" -d "$clang_dir"
 "$clang_dir/bin/clang" --version | tee "$out/clang-version.txt"
+"$clang_dir/bin/clang++" -target arm64-apple-ios15.0 -isysroot "$sdk" -fobjc-arc -std=c++20 -nostdinc++ -I"$src/flutter/third_party/libcxx/include" -I"$src/flutter/third_party/libcxxabi/include" -I"$src/flutter/build/secondary/flutter/third_party/libcxx/config" -Werror -fsyntax-only "$ev/public-mach-abi.mm" > "$ev/public-mach-abi.log" 2>&1 || { cat "$ev/public-mach-abi.log"; exit 1; }
+echo "MACH_PUBLIC_ABI_TARGET_COMPILE_VERIFIED"
 python3 -u "$root/engine-darwin-common-public/compile.py" "$src/out/ios_release" "$clang_dir/bin" "$out" "$work" 
