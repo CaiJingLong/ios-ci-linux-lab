@@ -91,7 +91,7 @@ for repo,pin,path,blob,need in pins:
  source_proof.append({"url":url,"git_blob":blob,"checks":need})
 p=data["Libc.xcodeproj/project.pbxproj"]
 def body(id):
- m=re.search(r"(?m)^\s*"+id+r" /\*.*?\*/ = \{(.*?)^\s*\};",p,re.S|re.M)
+ m=re.search(r"(?m)^\t\t"+id+r" /\*[^\n]*?\*/ = \{(.*?)^\t\t\};",p,re.S|re.M)
  assert m,id
  return m.group(1)
 assert "C9C2A949138DFFD900287F00" in body("C9C2A94C138DFFD900287F00")
