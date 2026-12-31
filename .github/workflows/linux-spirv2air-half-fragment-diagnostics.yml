@@ -1,0 +1,105 @@
+name: Isolate AIR half-bitcode emitter diagnostics (Linux)
+on:
+  push:
+    branches: [engine-metal-legacy-half-fragment-diagnostics]
+    paths: ['.github/workflows/linux-spirv2air-half-fragment-diagnostics.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Restore exact failed output and built converter
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p lab-output/half-diagnostics
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18327940290/zip" > "$RUNNER_TEMP/failed.zip"
+          echo "5cce8f06498dd442479a450a2cc5b45f877da19a3a14317dda672d841814f419  $RUNNER_TEMP/failed.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/failed.zip" -d "$RUNNER_TEMP/failed"
+          chmod u+x "$RUNNER_TEMP/failed/spirv2air_cli"
+          command -v spirv-as || sudo apt-get install -y --no-install-recommends spirv-tools
+          command -v llvm-dis-18
+          command -v llvm-bcanalyzer-18
+      - name: Decompose actual generated half bitcode and independent minimal controls
+        run: |
+          python3 - <<'PY'
+          import pathlib,os,subprocess,json,struct,re
+          out=pathlib.Path('lab-output/half-diagnostics');tmp=pathlib.Path(os.environ['RUNNER_TEMP'])/'failed';cli=tmp/'spirv2air_cli'
+          def run(args,log):
+              q=subprocess.run([str(x) for x in args],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=30);log.write_text(q.stdout);return q
+          def dissect(name,air):
+              bc=out/(name+'.bc')
+              b=air.read_bytes();magic,v,off,n,cpu=struct.unpack_from('<5I',b);assert magic==0x0b17c0de
+              bc.write_bytes(b[off:off+n])
+              q=run(['llvm-bcanalyzer-18','-dump',bc],out/(name+'.bcanalyzer.log'))
+              print('BITCODE_ANALYZER',name,q.returncode,flush=True)
+              q=run(['llvm-dis-18',bc,'-o',out/(name+'.ll')],out/(name+'.dis.log'))
+              return {'name':name,'llvm_dis_exit':q.returncode,'diagnostic':q.stdout}
+          records=[dissect('actual-shadow-failed',tmp/'shadow_vertices.frag.legacy.air')]
+          common='''OpCapability Shader
+          OpCapability Float16
+          OpCapability UniformAndStorageBuffer16BitAccess
+          OpCapability StorageInputOutput16
+          OpExtension "SPV_KHR_16bit_storage"
+          %ext = OpExtInstImport "GLSL.std.450"
+          OpMemoryModel Logical GLSL450
+          OpEntryPoint Fragment %main "main" %v_gaussian %frag_color
+          OpExecutionMode %main OriginUpperLeft
+          OpName %v_gaussian "v_gaussian"
+          OpName %frag_color "frag_color"
+          OpName %FragInfo "FragInfo"
+          OpName %frag_info "frag_info"
+          OpMemberName %FragInfo 0 "shadow_color"
+          OpDecorate %v_gaussian Location 0
+          OpDecorate %frag_color Location 0
+          OpDecorate %FragInfo Block
+          OpMemberDecorate %FragInfo 0 Offset 0
+          OpDecorate %frag_info DescriptorSet 0
+          OpDecorate %frag_info Binding 64
+          %void = OpTypeVoid
+          %fn = OpTypeFunction %void
+          %half = OpTypeFloat 16
+          %v4half = OpTypeVector %half 4
+          %uint = OpTypeInt 32 0
+          %zero = OpConstant %uint 0
+          %one = OpConstant %half 1
+          %five = OpConstant %half 0.5
+          %FragInfo = OpTypeStruct %v4half
+          %pU = OpTypePointer Uniform %FragInfo
+          %pUH = OpTypePointer Uniform %v4half
+          %frag_info = OpVariable %pU Uniform
+          %pI = OpTypePointer Input %half
+          %v_gaussian = OpVariable %pI Input
+          %pO = OpTypePointer Output %v4half
+          %frag_color = OpVariable %pO Output
+          %main = OpFunction %void None %fn
+          %start = OpLabel
+          %ptr = OpAccessChain %pUH %frag_info %zero
+          %c = OpLoad %v4half %ptr
+          %g = OpLoad %half %v_gaussian
+          '''
+          bodies={'load-only':'OpStore %frag_color %c','constant-multiply':'%r = OpVectorTimesScalar %v4half %c %five\nOpStore %frag_color %r',
+            'scalar-half-math':'%t = OpFAdd %half %g %five\n%r = OpVectorTimesScalar %v4half %c %t\nOpStore %frag_color %r',
+            'scalar-half-div':'%t = OpFDiv %half %one %g\n%r = OpVectorTimesScalar %v4half %c %t\nOpStore %frag_color %r',
+            'half-intrinsics':'%t = OpExtInst %half %ext FAbs %g\n%u = OpExtInst %half %ext FSign %t\n%r = OpVectorTimesScalar %v4half %c %u\nOpStore %frag_color %r'}
+          for name,body in bodies.items():
+              asm=out/(name+'.spvasm');asm.write_text(common+'\n'+body+'\nOpReturn\nOpFunctionEnd\n')
+              spv=out/(name+'.spv');q=run(['spirv-as','--target-env','spv1.0',asm,'-o',spv],out/(name+'.as.log'));assert q.returncode==0,q.stdout
+              q=run(['spirv-val',spv],out/(name+'.val.log'));assert q.returncode==0,q.stdout
+              lib=out/(name+'.metallib')
+              q=run([cli,spv,lib,'--platform','ios','--min-os','11','--entry-point','imp_shadow_vertices_fragment_main','--direct-bindings','--legacy-ios11-msl12','--native-varying-names','--buffer','0:64:0'],out/(name+'.translate.log'))
+              if q.returncode!=0:records.append({'name':name,'translate_exit':q.returncode,'diagnostic':q.stdout});continue
+              b=lib.read_bytes();bo,bs=struct.unpack_from('<2Q',b,72);air=out/(name+'.air');air.write_bytes(b[bo:bo+bs])
+              records.append(dissect(name,air))
+          (out/'summary.json').write_text(json.dumps(records,indent=2)+'\n');print('DIAGNOSTIC_RESULTS',json.dumps(records),flush=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: half-emitter-diagnostic-only
+          path: lab-output/half-diagnostics
+          retention-days: 30
