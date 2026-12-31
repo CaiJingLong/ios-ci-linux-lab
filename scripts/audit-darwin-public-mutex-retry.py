@@ -117,7 +117,7 @@ checks["mutex"]=checks["thread"]+r'''
 _Static_assert(sizeof(struct sched_param)==8, "Darwin sched param");
 _Static_assert(_Alignof(struct sched_param)==4, "Darwin sched align");
 _Static_assert(__builtin_offsetof(struct sched_param,sched_priority)==0, "Darwin sched priority");
-static int (*const schedf)(pthread_t,int*,struct sched_param*)=pthread_getschedparam;
+static int (*const schedf)(pthread_t, int * _Nullable __restrict, struct sched_param * _Nullable __restrict)=pthread_getschedparam;
 '''
 
 for name,src in checks.items():
