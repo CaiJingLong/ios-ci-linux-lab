@@ -2,7 +2,9 @@ name: Canonical 3020 delta exact readback
 on:
   push:
     branches: [engine-retention-new-canonical3020]
-    paths: [.github/workflows/engine-canonical3020-retention-readback.yml]
+    paths:
+      - .github/workflows/engine-canonical3020-retention-readback.yml
+      - engine-global-symbol-index/readback-canonical3020-delta.py
 permissions:
   actions: read
   contents: read
