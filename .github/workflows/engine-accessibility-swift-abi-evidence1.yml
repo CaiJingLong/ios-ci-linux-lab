@@ -1,0 +1,56 @@
+name: Exact existing Swift Accessibility import and call-site metadata
+on:
+  push:
+    branches: [engine-accessibility-swift-abi-evidence1]
+    paths: ['.github/workflows/engine-accessibility-swift-abi-evidence1.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  observe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Inspect only retained exact official metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          w="$RUNNER_TEMP/swift-abi"; out=lab-output/swift-abi-metadata
+          mkdir -p "$w" "$out"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18290682046/zip" > "$w/imports.zip"
+          echo "eb84fb0878c4e34cdcae263d30619b37f1b5e0fa9a384a4bcc8af3078396ae21  $w/imports.zip" | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18326153316/zip" > "$w/disasm.zip"
+          echo "fb638e8eefdccf485fec4f83285ea91ce1e262f2ec12d64d54d252c82e8fa912  $w/disasm.zip" | sha256sum -c
+          python3 - "$w" "$out" <<'PY'
+          import sys, pathlib, json, zipfile,re,collections
+          w,out=map(pathlib.Path,sys.argv[1:])
+          j=json.loads(zipfile.ZipFile(w/"imports.zip").read("public-import-contract.json"))
+          names=set("""_$sSiN _$sSis23CustomStringConvertiblesWP _$ss23CustomStringConvertibleP11descriptionSSvgTj _swift_bridgeObjectRetain _$sBOWV _$sSS23_bridgeToObjectiveCImplyXlyF __swift_stdlib_reportUnimplementedInitializer _swift_bridgeObjectRelease _swift_getObjectType _swift_unknownObjectRelease""".split())
+          records={}
+          for p,r in j["records"].items():
+           observations={s:o for s,o in r["observed_imports"].items() if s in names or "AccessibilitySettings" in s or ("Accessibility" in s and any(q in s.lower() for q in ("animated","nonblinking","indicator"))) or any(q in s for q in ("AXAnimatedImages","AXPrefersNonBlinkingTextInsertionIndicator"))}
+           records[p]=observations
+          (out/"official-swift-imports.json").write_text(json.dumps(records,indent=2)+"\n")
+          print("EXACT_OFFICIAL_SWIFT_IMPORTS",json.dumps(records),flush=True)
+          z=zipfile.ZipFile(w/"disasm.zip")
+          p="log-severity-call-0.txt";assert p in z.namelist(),z.namelist()
+          dis=z.read(p).decode(errors="replace").splitlines()
+          needles={s for o in records.values() for s in o if ("Accessibility" in s and any(q in s.lower() for q in ("animated","nonblinking","indicator"))) or "AXAnimatedImages" in s or "AXPrefersNonBlinkingTextInsertionIndicator" in s}
+          hits=[]
+          for i,l in enumerate(dis):
+           match=[s for s in needles if s in l or s.lstrip("_") in l]
+           if match:
+            hits.append({"line":i+1,"symbols":match,"excerpt":"\n".join(dis[max(0,i-10):min(len(dis),i+12)])})
+          (out/"official-swift-accessibility-disassembly-excerpts.json").write_text(json.dumps(hits,indent=2)+"\n")
+          print("OFFICIAL_SWIFT_DISASM_HITS",len(hits),"needles",sorted(needles),flush=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exact-official-swift-accessibility-abi-metadata
+          path: lab-output/swift-abi-metadata
+          retention-days: 90
