@@ -4,7 +4,7 @@ import concurrent.futures,hashlib,json,os,pathlib,shlex,shutil,struct,subprocess
 build,tools,out,work=map(lambda p:pathlib.Path(p).resolve(),sys.argv[1:5])
 rows=json.loads((out/"darwin-common-exact-missing.json").read_text())
 assert len(rows)==48
-selection={"flutter_framework_source.FlutterTextureRegistryRelay.o":"2fc57c97124073409e5fb95d9d3ad9cec13a4511","flutter_framework_source.UIViewController+FlutterScreenAndSceneIfLoaded.o":"14e9199fa06735e8d92da6d04cf804b631852637"}
+selection={"flutter_framework_source.FlutterTextureRegistryRelay.o":"2fc57c97124073409e5fb95d9d3ad9cec13a4511"}
 rows=[r for r in rows if pathlib.Path(r["target"]).name in selection]
 assert len(rows)==len(selection)
 def sha(p):return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
@@ -32,7 +32,7 @@ def execute(r):
  assert (build/cmd[cmd.index("-isysroot")+1]).resolve()==work/"isim-0.36.0-linux-x86_64/sdk"
  assert "-flto" in cmd and "-nostdinc++" in cmd and "-fobjc-arc" in cmd
  d=out/"per-target"/t.removesuffix(".o");d.mkdir(parents=True,exist_ok=True)
- m={"target":t,"source":source,"historical_command":old,"command":cmd,"exact_canonical_driver_replay":False,"historical_GN_audit_artifact":18293510875,"canonical_missing_index_artifact":18295300536,"engine_source_commit":"95122026668d749d712dbdb069255e7385e5029f","compiler_sha256":sha(tools/"clang"),"status":"failed","profile":"original body with exactly one import adaptation to already tested real Logger; historical GN arguments path-only relocation; no original canonical credit"}
+ m={"target":t,"source":source,"historical_command":old,"command":cmd,"exact_canonical_driver_replay":False,"historical_GN_audit_artifact":18293510875,"canonical_missing_index_artifact":18295300536,"engine_source_commit":"95122026668d749d712dbdb069255e7385e5029f","compiler_sha256":sha(tools/"clang"),"status":"failed","profile":"original body with exactly one import adaptation to already tested real Logger; existing public compatibility CoreMedia→CoreVideo umbrella import; historical GN arguments path-only relocation; no original canonical credit"}
  def save():(d/"manifest.json").write_text(json.dumps(m,indent=2)+"\n")
  save()
  try:

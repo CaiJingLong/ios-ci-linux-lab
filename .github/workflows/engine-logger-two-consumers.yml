@@ -1,4 +1,4 @@
-name: Exact two Logger consumers source-port native verification
+name: Verify only remaining TextureRegistry Logger consumer with existing CoreVideo type
 on:
   push:
     branches: [engine-logger-two-consumers]
@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - name: Compile exactly two actual consumers with proven Logger import adaptation
+      - name: Compile only remaining TextureRegistry consumer with existing CoreVideo import
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -24,7 +24,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: exact-two-logger-consumer-port-profile-native
+          name: exact-texture-registry-logger-consumer-native
           path: lab-output/engine-logger-two-consumers
           retention-days: 90
           if-no-files-found: error

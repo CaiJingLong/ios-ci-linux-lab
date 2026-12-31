@@ -59,6 +59,28 @@ for name,v in [('TARGET_OS_SIMULATOR',0),('TARGET_IPHONE_SIMULATOR',0),('TARGET_
 p.write_text(s)
 PY
 cp "$sdk/usr/include/TargetConditionals.h" "$out/TargetConditionals.device.h"
+# The actual first run measured an absent transitive CVPixelBufferRef in
+# CoreMedia's compatibility umbrella; reuse the pinned existing CoreVideo
+# header, not a local type declaration or implementation.
+cm="$sdk/System/Library/Frameworks/CoreMedia.framework/Headers/CoreMedia.h"
+cv="$sdk/System/Library/Frameworks/CoreVideo.framework/Headers/CoreVideo.h"
+test -s "$cm" && test -s "$cv"
+grep -R -n 'CVPixelBufferRef' "$sdk/System/Library/Frameworks/CoreVideo.framework/Headers" > "$out/corevideo-existing-public-type-evidence.txt"
+cp "$cm" "$out/CoreMedia.original.h"
+cp "$cv" "$out/CoreVideo.original.h"
+printf '\n#import <CoreVideo/CoreVideo.h>\n' >> "$cm"
+cp "$cm" "$out/CoreMedia.compat-profile.h"
+diff -u "$out/CoreMedia.original.h" "$out/CoreMedia.compat-profile.h" > "$out/coremedia-existing-corevideo-import.patch" || test "$?" = 1
+# Preserve the already successful UIViewController category evidence; never rebuild it.
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18322893893/zip" > "$work/previous-two.zip"
+echo "75a68ab2cd998b270104425376963da13a1b969fd9ef2040a69ed189ff20aa92  $work/previous-two.zip" | sha256sum -c
+unzip -p "$work/previous-two.zip" manifest.json > "$out/previous-two-manifest.json"
+python3 - "$out/previous-two-manifest.json" <<'PY'
+import json,sys
+m=json.load(open(sys.argv[1]));assert m["native_verified"]==1
+r=next(r for r in m["objects"] if "UIViewController+" in r["target"])
+assert r["status"]=="verified-logger-consumer-port-profile-native" and r["native_sha256"]=="c1b7c6710330411fd6decf544372466a655ff22442bb0bc1c42482187038da56"
+PY
 echo "PHASE exact pinned Flutter Clang driver"
 clang_rev=07d67299a15ce03b053736e2d31a668ee0576987
 clang_dir="$src/flutter/buildtools/linux-x64/clang"
