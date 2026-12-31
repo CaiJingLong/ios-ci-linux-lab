@@ -1,0 +1,37 @@
+name: Exact compiler runtime artifact-only validation
+on:
+  push:
+    branches: [engine-compiler-rt-ios-availability-readback]
+    paths:
+      - 'engine-compiler-rt-ios-availability-readback/**'
+      - '.github/workflows/engine-compiler-rt-ios-availability-readback.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify original successful compile bytes, no source rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out=lab-output/compiler-rt-availability
+          mkdir -p "$out"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18326111020/zip" > "$RUNNER_TEMP/prior.zip"
+          echo "f4930d0351c2e6682a7761db3dab56ea4736d48084f31512de22ceec08c67a3c  $RUNNER_TEMP/prior.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/prior.zip" -d "$out"
+          timeout --kill-after=15s 3m sudo apt-get update -qq
+          timeout --kill-after=15s 3m sudo apt-get install -y --no-install-recommends llvm-20
+          python3 engine-compiler-rt-ios-availability-readback/verify.py "$out" /usr/lib/llvm-20/bin
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: compiler-rt-ios-availability-exact-supplementary-verified
+          path: lab-output/compiler-rt-availability
+          retention-days: 90
