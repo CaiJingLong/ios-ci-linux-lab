@@ -5,6 +5,7 @@ build,tools,out,work=map(lambda p:pathlib.Path(p).resolve(),sys.argv[1:5]);group
 rows=json.loads((out/"darwin-common-exact-missing.json").read_text())
 assert len(rows)==48
 groups={
+"rendering":{"flutter_framework_source.rendering_api_selection.o":"1417099d26c3fc4ecc328736f0b0ef46faa958e8"},
 "platform":{
 "flutter_framework_source.ios_surface.o":"37e9cf6b41f40be75c927fab7f08dc3e7f3fdbda",
 "flutter_framework_source.ios_context.o":"7ae306c6d8269321f8dcc9f052c726a2c83a1606",
@@ -90,7 +91,10 @@ def execute(r):
    changes=[(common,'#import "flutter/shell/platform/darwin/common/framework/Headers/FlutterMacros.h"')]
   elif "rendering_api_selection" in t:
    assert not re.search(r"FlutterLogger|FlutterDisplayLinkManager|FlutterTracing|FlutterTraceScope",p.read_text())
-   changes=[(common,"// unused common Swift umbrella omitted in explicit port profile")]
+   old_eagl="#include <QuartzCore/CAEAGLLayer.h>"
+   assert p.read_text().count(old_eagl)==1
+   assert not re.search(r"\bCAEAGLLayer\b",p.read_text().replace(old_eagl,"")), "real source reference cannot be removed"
+   changes=[(common,"// unused common Swift umbrella omitted in explicit port profile"),(old_eagl,"// unused legacy CAEAGLLayer header omitted; no source references")]
   if changes:
    m["source_import_adaptation"]=adapt(p,got,changes,d)
    m["source_change"]="explicit import-only known bridge/unused umbrella adaptation; original implementation bodies unchanged"
@@ -105,6 +109,23 @@ def execute(r):
   (d/"driver-proof.json").write_text(json.dumps({"historical":old,"rebased":cmd,"cc1":cc1[0],"path_rebase_only":True},indent=2)+"\n")
   m["target_triple"]="arm64-apple-ios15.0.0";m["historical_driver_arguments_path_rebase_only"]=True
   dest=build/t;dest.parent.mkdir(parents=True,exist_ok=True)
+  if group=="rendering":
+   # Inspect only preprocessed lines mapped to the exact original TU; imported
+   # public compatibility headers may mention unrelated types.
+   pre=subprocess.run(cmd+["-E","-o","-"],cwd=build,text=True,capture_output=True,timeout=120)
+   assert pre.returncode==0,pre.stderr[-5000:]
+   source_lines=[];current=False
+   for line in pre.stdout.splitlines():
+    mline=re.match(r'^#\s+\d+\s+"([^"]+)"',line)
+    if mline:
+     current=mline.group(1).endswith("/rendering_api_selection.mm");continue
+    if current:source_lines.append(line)
+   prebody="\n".join(source_lines)
+   assert "GetCoreAnimationLayerClass" in prebody and "FlutterMetalLayer" in prebody and "CAMetalLayer" in prebody
+   assert not re.search(r"\bCAEAGLLayer\b",prebody)
+   (d/"preprocessed-actual-tu.txt").write_text(prebody+"\n")
+   m["preprocessed_actual_tu_no_legacy_CAEAGLLayer_reference"]=True
+   m["preprocessed_original_tu_sha256"]=sha(d/"preprocessed-actual-tu.txt")
   result=subprocess.run(cmd,cwd=build,text=True,capture_output=True,timeout=180)
   (d/"compile.log").write_text(result.stdout+result.stderr)
   m["compile_exit"]=result.returncode;save()
