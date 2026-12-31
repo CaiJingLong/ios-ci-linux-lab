@@ -1,0 +1,37 @@
+name: Actual retained geometry references and official inline instructions
+on:
+  push:
+    branches: [engine-cg-inline-evidence-20261231]
+    paths:
+      - 'engine-cg-inline-evidence/**'
+      - '.github/workflows/engine-cg-inline-evidence.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Read verified retained strict diagnostic artifact and actual source mapping
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p lab-output/cg-inline-evidence
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18328110220/zip" > "$RUNNER_TEMP/strict.zip"
+          echo "7153bd61f5e2bf99088b09511f9cc7e45fdfb9f70413ac3dad727e6d0c74d06f  $RUNNER_TEMP/strict.zip" | sha256sum -c
+          python3 engine-cg-inline-evidence/inventory.py "$RUNNER_TEMP/strict.zip" lab-output/cg-inline-evidence
+      - name: Observe same-pin original Flutter native methods and font advance code
+        run: |
+          timeout --kill-after=15s 3m sudo apt-get update -qq
+          timeout --kill-after=15s 3m sudo apt-get install -y --no-install-recommends llvm-20
+          python3 engine-cg-inline-evidence/inspect.py "$RUNNER_TEMP" lab-output/cg-inline-evidence /usr/lib/llvm-20/bin
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: strict-geometry-owners-official-inline-instruction-evidence
+          path: lab-output/cg-inline-evidence
+          retention-days: 90
