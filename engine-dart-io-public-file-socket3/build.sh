@@ -204,6 +204,8 @@ apple-oss-distributions/xnu e7776783b89a353188416a9a346c6cdb4928faad bsd/sys/_ty
 apple-oss-distributions/xnu e7776783b89a353188416a9a346c6cdb4928faad bsd/sys/cdefs.h 84d5aecf9a5e7651c52c44928df1f9c145776bc7 old/cdefs.h
 apple-oss-distributions/xnu e7776783b89a353188416a9a346c6cdb4928faad bsd/arm/_param.h a11527191954f37c7721ed75e05eae1bfd74ec27 old/arm-param.h
 apple-oss-distributions/xnu e7776783b89a353188416a9a346c6cdb4928faad bsd/arm/_types.h 44575038a90992ab4960f58baf8d497dd3ae3263 old/arm-types.h
+apple-oss-distributions/xnu f6217f891ac0bb64f3d375211650a4c1ff8ca1ea bsd/sys/fcntl.h 0fceed9045da36a4295fd318715b8bd06212164a new/fcntl.h
+apple-oss-distributions/Libc dbde50970329ace8793fca2b63d708d280c33d88 include/utime.h 106e494940b9ad03d9749cfab0fa09d6d2f9e322 utime-1507.h
 PUBLIC_NEXT
     python3 "$root/engine-dart-io-public-file-socket3/public-next.py" "$sdk" "$evidence" "$extra" "$out"
     # Exact original Dart TUs stay unchanged; no other production source is compiled.
