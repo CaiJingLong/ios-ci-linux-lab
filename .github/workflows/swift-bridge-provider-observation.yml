@@ -1,0 +1,21 @@
+name: Independent public iPhoneOS Swift runtime import observations
+on:
+  push:
+    branches: [engine-swift-bridge-provider-observation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Inspect bounded official public release IPA import tables only
+        run: python3 swift-bridge-provider-observation/inspect.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: swift-bridge-independent-public-provider-observation
+          path: lab-output/swift-bridge-provider-observation/
+          retention-days: 30
