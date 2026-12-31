@@ -1,0 +1,243 @@
+name: Exact shader typed FConvert source-port (Linux iOS18 structural proof)
+on:
+  push:
+    branches: [engine-metal-fconvert-next]
+    paths: ['.github/workflows/linux-spirv2air-fconvert-next.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Restore verified original inputs and existing converter (no rebuild)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p lab-output/spirv2air-fconvert
+          while read -r name id sha; do
+            timeout 90s gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$name.zip"
+            echo "$sha  $RUNNER_TEMP/$name.zip" | sha256sum -c
+            unzip -q "$RUNNER_TEMP/$name.zip" -d "$RUNNER_TEMP/$name"
+            echo "$name $id $sha" >> lab-output/spirv2air-fconvert/inputs.txt
+          done <<'PINS'
+          shaders 18292081518 3c67986e74ad28bb05a8c4fc194d11aee3508b7775987d81d4552d73f74ac24b
+          converter 18290279615 b90512bc36e29515c05f9850f2ccfd1f4e60b356838d3d38a7867e9a361e133b
+          PINS
+          chmod u+x "$RUNNER_TEMP/converter/spirv2air_cli"
+          "$RUNNER_TEMP/converter/spirv2air_cli" --version
+          sha256sum "$RUNNER_TEMP/converter/spirv2air_cli"
+      - name: Restore tools only if missing (bounded)
+        run: |
+          set -euo pipefail
+          if ! command -v spirv-val; then
+            timeout 90s sudo apt-get update -qq
+            timeout 3m sudo apt-get install -y --no-install-recommends spirv-tools
+          fi
+          for x in llvm-dis-20 llvm-dis-19 llvm-dis-18 llvm-dis; do if command -v "$x"; then echo "AIR_LLVM_DIS=$(command -v "$x")" >> "$GITHUB_ENV"; exit 0; fi; done
+          exit 1
+      - name: Build pinned converter with real narrow OpFConvert support
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/spirv2air-fconvert"
+          exec > >(tee "$out/build.log") 2>&1
+          work="$RUNNER_TEMP/spirv2air-candidate"
+          mkdir -p "$work"
+          fetch_pin() {
+            git init -q "$1"
+            git -C "$1" remote add origin "$2"
+            timeout 2m git -C "$1" fetch --depth 1 origin "$3"
+            git -C "$1" checkout --detach FETCH_HEAD
+            test "$(git -C "$1" rev-parse HEAD)" = "$3"
+          }
+          fetch_pin "$work/converter" https://github.com/xenios-jp/spirv2air.git b8075d8e5ed43f5f0f4c2554629226daffb13370
+          fetch_pin "$work/headers" https://github.com/KhronosGroup/SPIRV-Headers.git ce4f29cd5a7b810166292fcf2bb0f7fb9918c60e
+          cd "$work/converter"
+          git rev-parse HEAD | tee "$out/converter-revision.txt"
+          cp LICENSE "$out/converter-LICENSE.txt"
+          cp "$work/headers/LICENSE" "$out/spirv-headers-LICENSE.txt"
+          python3 - <<'PY'
+          import pathlib
+          def amend(path, pairs):
+              p=pathlib.Path(path);data=p.read_text()
+              for old,new,count in pairs:
+                  assert data.count(old)==count,(path,old,data.count(old));data=data.replace(old,new)
+              p.write_text(data)
+          amend('src/metallib/metallib.cpp', [('#include <CommonCrypto/CommonDigest.h>','#include <openssl/sha.h>',1),('CC_SHA256(out + l.bitcode_off + bc_rel, static_cast<CC_LONG>(f.bitcode_size), c.p);','SHA256(out + l.bitcode_off + bc_rel, f.bitcode_size, c.p);',1)])
+          amend('src/spirv2air/spirv2air.h',[('spirv2air 1.1.0','spirv2air 1.1.0 + lab-name-port.1',1),('struct Options {','struct Options {\n  std::string entryPoint = "main";',1)])
+          amend('src/spirv2air/translate.cpp',[('m_.addFunction("main",','m_.addFunction(options_.entryPoint,',2),('fn.name = "main";','fn.name = options_.entryPoint;',1),('m_.sourceFileName = "main";','m_.sourceFileName = options_.entryPoint;',1)])
+          amend('tools/spirv2air_cli.cpp',[('if (flag == "--no-jump-thread") opts.jumpThread = false;','if (flag == "--entry-point" && i + 1 < argc) opts.entryPoint = argv[++i];\n      else if (flag == "--no-jump-thread") opts.jumpThread = false;',1)])
+          # Real typed conversion only: no removal of Float16 or related operations.
+          # The converter's existing validator rejects unsupported decorations/controls.
+          cast_case='''    case spv::OpFConvert: {
+                Type* from = op(2)->type;
+                Type* to = rt();
+                const bool fv = from->kind == Type::Vector;
+                const bool tv = to->kind == Type::Vector;
+                if (fv != tv || (fv && from->n != to->n)) fail("FConvert shape mismatch");
+                Type* fs = fv ? from->elem : from;
+                Type* ts = tv ? to->elem : to;
+                if (fs == f32_ && ts == f16_) cast(FPTrunc);
+                else if (fs == f16_ && ts == f32_) cast(FPExt);
+                else fail("unsupported FConvert width pair");
+                break;
+              }
+          '''
+          amend('src/spirv2air/translate.cpp',[('    case spv::OpQuantizeToF16:',cast_case+'    case spv::OpQuantizeToF16:',1)])
+          amend('src/spirv2air/spirv2air.h',[('spirv2air 1.1.0 + lab-name-port.1','spirv2air 1.1.0 + lab-fconvert-port.1',1)])
+          PY
+          git diff --check
+          git diff | tee "$out/host-entrypoint-port.patch"
+          echo "START_COMPILER $(date -u +%FT%TZ)"
+          timeout --kill-after=10s 2m g++ -O1 -std=c++17 -Isrc -Isrc/airbc -Isrc/spirv2air -I"$work/headers/include" src/metallib/metallib.cpp src/airbc/airbc.cpp src/spirv2air/{translate,mem2reg,scalarize,cse,instsimplify,simplifycfg,jumpthread,cleanup,branchfold}.cpp tools/spirv2air_cli.cpp -lcrypto -o "$work/spirv2air_cli" &
+          pid=$!
+          while kill -0 "$pid" 2>/dev/null; do echo "HOST_COMPILER_HEARTBEAT $(date -u +%FT%TZ)"; ps -eo pid,etime,%cpu,rss,comm | grep -E 'g\+\+|cc1plus|timeout' || true; sleep 10; done
+          wait "$pid"
+          "$work/spirv2air_cli" --version
+          cp "$work/spirv2air_cli" "$out/spirv2air_cli"
+          sha256sum "$out/spirv2air_cli" > "$out/compiler.sha256"
+      - name: Verify old compiler negative and new real scalar and vector conversions
+        run: |
+          set -euo pipefail
+          python3 - "$GITHUB_WORKSPACE/lab-output/spirv2air-fconvert" "$RUNNER_TEMP" <<'PY'
+          import pathlib, re, subprocess, hashlib, json, struct, sys, shutil, os
+          out,tmp=map(pathlib.Path,sys.argv[1:]); out=out.resolve(); new=out/'spirv2air_cli'; cli=tmp/'converter/spirv2air_cli'; llvm_dis=os.environ['AIR_LLVM_DIS']
+          prior=tmp/'shaders'; old=json.loads((prior/'summary.json').read_text()); assert old['verified_container_count']==9 and old['inputs']==67
+          oldrows={x['shader']:x for x in old['results']}
+          sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          assert sha(cli)=='39641e59cf574879564ec2e382ce54fa69fffe62004f18b8c01066ede798dbc1'
+          def run(args,log):
+              p=subprocess.run([str(a) for a in args],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=30)
+              log.write_text(p.stdout);return p
+          def inspect(path,name,stage,ver):
+              b=path.read_bytes();assert b[:4]==b'MTLB'
+              major,minor=struct.unpack_from('<HH',b,6); platform=struct.unpack_from('<H',b,4)[0]; ftype,os=b[10:12]; omin=struct.unpack_from('<HH',b,12)
+              total,fo,fs,po,ps,qo,qs,bo,bs=struct.unpack_from('<9Q',b,16)
+              assert (platform,ftype,os,omin,total,fo)==(1,0,0x82,(ver,0),len(b),88),(platform,ftype,os,omin,total,fo)
+              assert fo+4+fs+4==po and po+ps==qo and qo+qs==bo and bo+bs==len(b)
+              assert struct.unpack_from('<I',b,fo)[0]==1
+              pos=fo+4;size=struct.unpack_from('<I',b,pos)[0];end=pos+size;pos+=4;tags={}
+              while b[pos:pos+4]!=b'ENDT':
+                  tag=b[pos:pos+4].decode();n=struct.unpack_from('<H',b,pos+4)[0];pos+=6;tags[tag]=b[pos:pos+n];pos+=n;assert pos<=end
+              assert pos+4==end
+              assert len(tags['TYPE'])==1 and tags['TYPE'][0]==stage
+              assert struct.unpack('<Q',tags['MDSZ'])[0]==bs and struct.unpack('<3Q',tags['OFFT'])==(0,0,0)
+              air=b[bo:bo+bs]
+              assert tags['HASH']==hashlib.sha256(air).digest(),name
+              assert air[:4] in [bytes.fromhex('4243c0de'),bytes.fromhex('dec0170b')],air[:4].hex()
+              airfile=out/(name+'.air');airfile.write_bytes(air)
+              ll=out/(name+'.air.ll'); dis=run([llvm_dis,airfile,'-o',ll],out/(name+'.llvm-dis.log'))
+              ir=ll.read_text() if dis.returncode==0 else ''
+              return {'metallib_sha256':sha(path),'air_sha256':sha(airfile),'bytes':len(b),'platform':platform,'os_marker':hex(os),'min_ios':omin[0],'file_version':[major,minor],'function':tags['NAME'].rstrip(b'\0').decode(),'stage':stage,'air_language_version':list(struct.unpack('<4H',tags['VERS'])),'llvm_dis_exit':dis.returncode,'air_ir_triple':next((l for l in ir.splitlines() if l.startswith('target triple')),None)}
+          fixture=out/'fconvert-controlled.spvasm'
+          fixture.write_text("""OpCapability Shader
+          OpCapability Float16
+          OpMemoryModel Logical GLSL450
+          OpEntryPoint GLCompute %main "main"
+          OpExecutionMode %main LocalSize 1 1 1
+          OpDecorate %arr ArrayStride 8
+          OpMemberDecorate %data 0 Offset 0
+          OpDecorate %data Block
+          OpDecorate %buf DescriptorSet 0
+          OpDecorate %buf Binding 0
+          %void = OpTypeVoid
+          %func = OpTypeFunction %void
+          %uint = OpTypeInt 32 0
+          %float = OpTypeFloat 32
+          %half = OpTypeFloat 16
+          %v2float = OpTypeVector %float 2
+          %v2half = OpTypeVector %half 2
+          %arr = OpTypeRuntimeArray %v2float
+          %data = OpTypeStruct %arr
+          %p_data = OpTypePointer StorageBuffer %data
+          %p_v2 = OpTypePointer StorageBuffer %v2float
+          %buf = OpVariable %p_data StorageBuffer
+          %zero = OpConstant %uint 0
+          %one = OpConstant %uint 1
+          %two = OpConstant %uint 2
+          %main = OpFunction %void None %func
+          %label = OpLabel
+          %src = OpAccessChain %p_v2 %buf %zero %zero
+          %v = OpLoad %v2float %src
+          %narrow_v = OpFConvert %v2half %v
+          %widen_v = OpFConvert %v2float %narrow_v
+          %x = OpCompositeExtract %float %v 0
+          %narrow_s = OpFConvert %half %x
+          %widen_s = OpFConvert %float %narrow_s
+          %y = OpCompositeExtract %float %v 1
+          %scalar_v = OpCompositeConstruct %v2float %widen_s %y
+          %dest1 = OpAccessChain %p_v2 %buf %zero %one
+          %dest2 = OpAccessChain %p_v2 %buf %zero %two
+          OpStore %dest1 %widen_v
+          OpStore %dest2 %scalar_v
+          OpReturn
+          OpFunctionEnd
+          """)
+          spv=out/'fconvert-controlled.spv'
+          q=run(['spirv-as','--target-env','vulkan1.1',fixture,'-o',spv],out/'fixture.as.log');assert q.returncode==0,q.stdout
+          q=run(['spirv-val','--target-env','vulkan1.1',spv],out/'fixture.val.log');assert q.returncode==0,q.stdout
+          common=[spv,out/'fixture.old.metallib','--platform','ios','--min-os','18','--buffer','0:0:0']
+          q=run([cli]+common,out/'fixture.old.log');assert q.returncode!=0 and 'opcode 115' in q.stdout,q.stdout
+          common[1]=out/'fixture.new.metallib'
+          q=run([new]+common,out/'fixture.new.log');assert q.returncode==0,q.stdout
+          control=inspect(common[1],'fixture',2,18)
+          ir=(out/'fixture.air.ll').read_text()
+          assert control['llvm_dis_exit']==0 and 'fptrunc' in ir and 'fpext' in ir,ir
+          control['typed_conversion_ir']=[l.strip() for l in ir.splitlines() if 'fptrunc' in l or 'fpext' in l]
+          print('TYPED_CONTROL',json.dumps(control),flush=True)
+          records=[]
+          cases=['rrect_blur.frag','rsuperellipse_blur.frag','compute_3d_test.comp','solid_fill.vert','prefix_sum_test.comp']
+          for name in cases:
+              row=oldrows[name];is_target=name in cases[:2]; r={'shader':name,'role':'target' if is_target else 'positive_control' if name==cases[2] else 'negative_control','entry':row['entry']};records.append(r)
+              src=prior/(name+'.spv'); ref=prior/(name+'.json'); msl=prior/(name+'.metal')
+              for p,h in [(src,row['spirv_sha256']),(ref,row['reflection_sha256']),(msl,row['msl_sha256'])]:
+                  assert sha(p)==h;shutil.copyfile(p,out/p.name)
+              assert json.loads(ref.read_text())['entrypoint']==row['entry']
+              assert row['reflection_msl_slots_match'] and not row['msl_slots']['texture'] and not row['msl_slots']['sampler']
+              r['original_sha256']=sha(src)
+              if is_target:
+                  # Use only the previously independently verified one-word origin
+                  # Workaround; no new SPIR-V edits or precision changes.
+                  actual=prior/(name+'.normalized.spv');assert sha(actual)==row['normalized_sha256']
+                  d=src.read_bytes();a=actual.read_bytes(); words=list(struct.unpack('<'+'I'*(len(d)//4),d)); w2=list(struct.unpack('<'+'I'*(len(a)//4),a));diff=[i for i,(x,y) in enumerate(zip(words,w2)) if x!=y]
+                  assert len(words)==len(w2) and diff==[row['normalized_word_offset']] and words[diff[0]]==8 and w2[diff[0]]==7
+                  asm=out/(name+'.spvasm');q=run(['spirv-dis',actual,'-o',asm],out/(name+'.dis.log'));assert q.returncode==0
+                  txt=asm.read_text()
+                  assert 'OpFConvert' in txt and not re.search(r'FPRoundingMode|RoundingModeRTE|RoundingModeRTZ|DenormPreserve|DenormFlushToZero|FragCoord|PointCoord|OpDPdx|OpDPdy|OpFwidth|OpImage\w*|OpGroupNonUniform\w*|OpFunctionCall|OpInterpolate\w*',txt)
+                  src=actual; shutil.copyfile(src,out/src.name)
+                  r['fconvert_lines']=[l.strip() for l in txt.splitlines() if 'OpFConvert' in l]
+              r['used_sha256']=sha(src)
+              q=run(['spirv-val',src],out/(name+'.val.log'));assert q.returncode==0,q.stdout
+              stage=row['stage']; expected=row['entry']; base=[src,out/(name+'.baseline.metallib'),'--platform','ios','--min-os','18','--entry-point',expected]+row['bindings']
+              if stage==1:base+=['--direct-bindings']
+              q=run([cli]+base,out/(name+'.baseline.log'));r['baseline_exit']=q.returncode;r['baseline_diagnostic']=q.stdout[-1000:]
+              base[1]=out/(name+'.candidate.metallib')
+              q=run([new]+base,out/(name+'.candidate.log'));r['candidate_exit']=q.returncode;r['candidate_diagnostic']=q.stdout[-1000:]
+              if is_target:
+                  assert r['baseline_exit']!=0 and 'opcode 115' in r['baseline_diagnostic']
+              elif r['role']=='negative_control':
+                  assert r['baseline_exit']!=0 and r['candidate_exit']!=0 and r['baseline_diagnostic']==r['candidate_diagnostic'],r
+              else:
+                  assert r['baseline_exit']==r['candidate_exit']==0 and sha(base[1])==sha(out/(name+'.baseline.metallib'))==row['metallib_sha256'],r
+              if q.returncode==0:
+                  r.update(inspect(base[1],name,stage,18));assert r['function']==expected and r['llvm_dis_exit']==0 and r['air_ir_triple']=='target triple = "air64_v27-apple-ios18.0.0"'
+                  ir=(out/(name+'.air.ll')).read_text()
+                  assert re.search(r'\bdefine\b[^\n]*@'+re.escape(expected)+r'\(',ir)
+                  md=[l for l in ir.splitlines() if '!"air.buffer"' in l];slots=sorted(int(x) for l in md for x in re.findall(r'!"air.location_index", i32 (\d+), i32 1',l))
+                  assert slots==row['msl_slots']['buffer'];r['actual_air_buffer_slots']=slots
+                  r['cast_ir']=[l.strip() for l in ir.splitlines() if 'fptrunc' in l or 'fpext' in l]
+                  dup=out/(name+'.replay.metallib'); original=base[1];base[1]=dup;t=run([new]+base,out/(name+'.replay.log'));assert t.returncode==0 and sha(dup)==sha(original);dup.unlink();r['deterministic']=True
+                  r['structural_candidate']=is_target and bool(r['cast_ir'])
+              print('FCONVERT_RESULT',json.dumps(r),flush=True)
+          summary={'converter_base':'b8075d8e5ed43f5f0f4c2554629226daffb13370','fixture':control,'records':records,'structural_candidate_count':sum(r.get('structural_candidate',False) for r in records),'physical_gpu_verified':False,'ios15_original_embeds':0}
+          (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print('SUMMARY',json.dumps({k:v for k,v in summary.items() if k not in ('records','fixture')}),flush=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: linux-spirv2air-fconvert
+          path: lab-output/spirv2air-fconvert
+          retention-days: 90
+          if-no-files-found: error
