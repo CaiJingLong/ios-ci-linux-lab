@@ -1,0 +1,57 @@
+name: Read exact observed Swift Accessibility call sequences
+on:
+  push:
+    branches: [engine-accessibility-swift-abi-evidence1]
+    paths: ['.github/workflows/engine-accessibility-swift-abi-readback.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  observe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Read existing exact small metadata and current public docs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          w="$RUNNER_TEMP/swift-abi"; out=lab-output/swift-abi-readback
+          mkdir -p "$w" "$out"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18334385136/zip" > "$w/metadata.zip"
+          echo "83f3e630c6200aca8024ba2302561281cfccb714ead8b1e23d4cf5327533fac6  $w/metadata.zip" | sha256sum -c
+          python3 - "$w" "$out" <<'PY'
+          import sys,pathlib,zipfile,json,urllib.request,hashlib
+          w,out=map(pathlib.Path,sys.argv[1:])
+          z=zipfile.ZipFile(w/"metadata.zip")
+          hits=json.loads(z.read("official-swift-accessibility-disassembly-excerpts.json"))
+          for h in hits: print("OFFICIAL_CALLSITE",h["line"],h["symbols"],"\n"+h["excerpt"],flush=True)
+          docs={}
+          for name,path in [
+           ("animatedImagesEnabled","accessibility/accessibilitysettings/animatedimagesenabled"),
+           ("prefersNonBlinkingTextInsertionIndicator","accessibility/accessibilitysettings/prefersnonblinkingtextinsertionindicator"),
+           ("animatedImagesEnabledDidChangeNotification","accessibility/accessibilitysettings/animatedimagesenableddidchangenotification"),
+           ("AccessibilitySettings","accessibility/accessibilitysettings"),
+           ("NSNotificationName","foundation/nsnotification/name-swift.struct")]:
+           url="https://developer.apple.com/tutorials/data/documentation/"+path+".json"
+           b=urllib.request.urlopen(url,timeout=25).read();j=json.loads(b);m=j["metadata"]
+           decls=set()
+           def walk(x):
+            if isinstance(x,dict):
+             if isinstance(x.get("tokens"),list):
+              try: decls.add("".join(y["text"] for y in x["tokens"]))
+              except (KeyError,TypeError):pass
+             for y in x.values():walk(y)
+            elif isinstance(x,list):
+             for y in x:walk(y)
+           walk(j)
+           rec={"url":url,"sha256":hashlib.sha256(b).hexdigest(),"externalID":m.get("externalID"),"platforms":m.get("platforms"),"declarations":[s for s in sorted(decls) if name in s or ("NSNotificationName" in s and "typedef" in s)]}
+           docs[name]=rec;print("PUBLIC_DOC",name,json.dumps(rec),flush=True)
+          (out/"swift-availability-docs.json").write_text(json.dumps(docs,indent=2)+"\n")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exact-swift-accessibility-public-declarations
+          path: lab-output/swift-abi-readback
+          retention-days: 90
