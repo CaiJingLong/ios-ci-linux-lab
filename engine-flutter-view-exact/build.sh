@@ -235,5 +235,14 @@ assert s.count(old)==1
 p.write_text(s.replace(old,new))
 PY
 cp "$nsprocess" "$out/NSProcessInfo.after-viewcontroller.h"
+# The pinned open-source isim archive already ships the genuine CAMetalLayer
+# declaration. Its UIKit umbrella omits that transitive QuartzCore import.
+# Restore the existing public compatibility header only, not a fake object.
+metal_layer="$sdk/System/Library/Frameworks/QuartzCore.framework/Headers/CAMetalLayer.h"
+test -s "$metal_layer"
+test "$(git hash-object "$metal_layer")" = fa0b35686c9b51dd4f0dc7f3a01c6727b3913d82
+cp "$metal_layer" "$out/CAMetalLayer.public-compatible.h"
+printf '\n#import <QuartzCore/CAMetalLayer.h>\n' >> "$uikit"
+cp "$uikit" "$out/UIKit.after-CAMetalLayer.h"
 echo "PHASE actual complete exact original FlutterView target, no Swift bridge modifications"
 python3 -u "$root/engine-flutter-view-exact/compile.py" "$src/out/ios_release" "$clang_dir/bin" "$out" "$work"
