@@ -1,4 +1,4 @@
-name: Resume actual source-built Swift target module native consumer without rebuild
+name: Resume actual source-built Swift target module optimized native consumer without rebuild
 on:
   push:
     branches: [engine-swift-public-stdlib-ios-source]
