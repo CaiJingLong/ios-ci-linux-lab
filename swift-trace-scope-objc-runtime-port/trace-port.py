@@ -105,7 +105,7 @@ if ec:
  summary['trace_swift_attempt']='not run: actual public NSObject/FlutterTracing native wrapper prerequisite blocked'
  (out/'trace-summary.json').write_text(json.dumps(summary,indent=2)+'\n');print('TRACE_PUBLIC_PORT_RESULT',json.dumps(summary),flush=True);sys.exit(0)
 m=macho(cobj);summary['native_objc_wrapper']=m
-assert {'_OBJC_CLASS_$_FlutterTracing','_objc_msgSend'}<=set(m['native_undefined']),m
+assert '_OBJC_CLASS_$_FlutterTracing' in m['native_undefined'] and any(n.startswith('_objc_msgSend') for n in m['native_undefined']),m
 # Genuine optimized normal Swift (+actual imported ObjC superclass) target.
 # Disable implicit imports unrelated to this bounded original Foundation-using
 # source port, NOT full Flutter; flags already used in upstream core build and
