@@ -1,0 +1,7 @@
+# Experimental VSyncClient Objective-C source port
+
+Not an original Swift object or a complete Flutter.framework. This is an independent implementation experiment, not a generated header or a system SDK. The production code uses actual public iOS APIs and keeps system/Flutter runtime imports unresolved in the relocatable device object.
+
+Original Flutter 3.50.3 engine: 95122026668d749d712dbdb069255e7385e5029f. Current complete VSyncClient.swift is the behavioral specification; pre-Swift Flutter 3.32.8 engine ef0cd000916d64fa0c5d09cc809fa7ad244a5767 contained the Objective-C VSyncClient in vsync_waiter_ios.mm and supplies the historical native API precedent. The current class adds weak relay, retained task runner, marshalled invalidation, stable zero timestamps and current refresh-rate fallback. Both sources and exact current call sites/real upstream FML and tracing headers are verified by Git blob ID before compilation. No changes to upstream Flutter or existing canonical count. Flutter BSD license preserved.
+
+Validation lanes: actual native ARM64 iPhoneOS15 relocatable object, real public isim compatibility headers, host C timing policy tests and actual compatibility runtime CADisplayLink callback tests with a clearly separate test-only FML task runner/trace recorder. A generated header comparison may be independently run with public Swift compiler and isim's Swift overlay if available. None of these proves a real iPhone display or full FML integration. No proprietary SDK, dummy Apple declarations or fake system implementations are used.
