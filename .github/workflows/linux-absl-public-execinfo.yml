@@ -1,0 +1,58 @@
+name: Original Abseil Darwin debugging public execinfo
+on:
+  push:
+    branches: [engine-absl-public-execinfo-final]
+    paths:
+      - '.github/workflows/linux-absl-public-execinfo.yml'
+      - 'scripts/linux-absl-public-execinfo.sh'
+      - 'scripts/compile-absl-public-execinfo.py'
+      - 'scripts/audit-absl-public-execinfo.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  absl:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Checkout exact previously successful UI replay helpers
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: CaiJingLong/ios-ci-linux-lab
+          ref: 98ccfece9d06b75f619f23cfbcf11b68d81422fa
+          path: pinned-helpers
+          persist-credentials: false
+      - name: Retrieve exact historical GN plan and global missing target index
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          while read -r label id run head sha; do
+            p="$RUNNER_TEMP/$label"
+            mkdir -p "$p"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" > "$p.metadata.json"
+            jq -e --arg sha "sha256:$sha" --arg head "$head" --argjson id "$id" --argjson run "$run" '.id==$id and .digest==$sha and .expired==false and .workflow_run.id==$run and .workflow_run.head_sha==$head' "$p.metadata.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$p.zip"
+            echo "$sha  $p.zip" | sha256sum -c
+            unzip -q "$p.zip" -d "$p"
+          done <<'INPUTS'
+          absl-global-index 18291879376 52876440939 4aba5b03ab73d19e571f1b72c30f4d69e6cf71f0 298346bab67ab7706e9f1dd971a59854052c1bcf817d911c454ebf579da5b0fd
+          absl-historical-plan 18207972764 52670065509 ae482c16bf035b528b4a708220dc75f964a1a97a a68df66c3484d93b52749047bace7bb0c7ab61748c41b0118ac4f85732df5374
+          absl-prior20 18242369437 52756585972 c93c4b7df9a09355ed33de884d6b2f125d2a9a40 2a36605c0928f609b9dbf543fe7cca16e5233298db2dcdc631f4bca3cfcd4219
+          absl-inactive4 18293462458 52876509850 65aeb8adc44a24dbc9820f8a9c72317ed01b01ae fe8b965cde31b2c4fe92e9d075117d0ef2f3abbefbd0b28fac6bf44c0250f535
+          public-import-contract 18290682046 52871154124 7cc77ae351c2cd3ab0f9504da70042bbd9e41801 eb84fb0878c4e34cdcae263d30619b37f1b5e0fa9a384a4bcc8af3078396ae21
+          INPUTS
+          test -s "$RUNNER_TEMP/absl-global-index/baseline-missing-valid-payload.csv"
+          test -s "$RUNNER_TEMP/absl-historical-plan/ninja-commands.txt"
+      - name: Verify three exact original Darwin debugging target files
+        run: bash scripts/linux-absl-public-execinfo.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: original-absl-public-execinfo-active-ubuntu-24.04
+          path: lab-output/engine-absl-public-execinfo-final
+          retention-days: 90
