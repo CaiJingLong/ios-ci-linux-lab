@@ -5,7 +5,6 @@ build,tools,out,work=map(lambda p:pathlib.Path(p).resolve(),sys.argv[1:5])
 rows=json.loads((out/"darwin-common-exact-missing.json").read_text())
 assert len(rows)==11
 selection={
-"framework_common.FlutterStandardCodecHelper.o":"1eb536d905724768bf022f5aadcb760b37b7e205",
 "availability_version_check.availability_version_check.o":"1564bec4335f0e93421633c52f518a1bb1ab04fc"}
 rows=[r for r in rows if pathlib.Path(r["target"]).name in selection]
 assert len(rows)==len(selection)
