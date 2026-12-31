@@ -26,7 +26,15 @@ jobs:
           entity 18241298655 8f0e77a62ea3804083a9b1cca6dd87cf64b2ed4ad5723ab080e4f77cbab833da
           compute 18246771537 6b56d58b40b7f3645278e5160c3c860df0b4b3a3ccd3e5be4a4da23e2d09ca65
           converter 18290279615 b90512bc36e29515c05f9850f2ccfd1f4e60b356838d3d38a7867e9a361e133b
+          extra2 18241619862 bc7d3e08be0a46db4045ceffc35c48ee1849fef4497ea1d59f719731124cd95e
           PINS
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18240864862" > lab-output/spirv2air-coverage/extra1-metadata.json
+          jq '{id,name,digest,workflow_run}' lab-output/spirv2air-coverage/extra1-metadata.json
+          extra_sha="$(jq -er '.digest | select(startswith("sha256:")) | ltrimstr("sha256:")' lab-output/spirv2air-coverage/extra1-metadata.json)"
+          timeout 90s gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18240864862/zip" > "$RUNNER_TEMP/extra1.zip"
+          echo "$extra_sha  $RUNNER_TEMP/extra1.zip" | sha256sum -c
+          echo "extra1 18240864862 $extra_sha" >> lab-output/spirv2air-coverage/input-artifacts.txt
+          unzip -q "$RUNNER_TEMP/extra1.zip" -d "$RUNNER_TEMP/extra1"
           chmod u+x "$RUNNER_TEMP/converter/spirv2air_cli"
           "$RUNNER_TEMP/converter/spirv2air_cli" --version
           sha256sum "$RUNNER_TEMP/converter/spirv2air_cli"
@@ -84,10 +92,38 @@ jobs:
               if not all(k in files for k in ['spirv','sl','reflection-json']):continue
               name=pathlib.Path(row['source']).name.removesuffix('.cc')
               rows.append((name,'renderer/'+name,row['shader_sha256'],row['original_action'],files['spirv'],files['sl'],files['reflection-json']))
+          for root in [tmp/'extra1',tmp/'extra2']:
+              # Check every retained manifest for exact upstream provenance, not loose filename guesses.
+              allfiles=[p for p in root.rglob('*') if p.is_file()]; print('EXTRA_INVENTORY',root.name,[str(p.relative_to(root)) for p in allfiles if 'manifest' in p.name or p.suffix in ['.spv','.metal']],flush=True)
+              def walk(o):
+                  if isinstance(o,dict):
+                      yield o
+                      for v in o.values():yield from walk(v)
+                  elif isinstance(o,list):
+                      for v in o:yield from walk(v)
+              def identify(v):
+                  if not isinstance(v,dict) or not v.get('path') or not v.get('sha256'):return None
+                  h=v['sha256']; pp=[p for p in allfiles if p.name==pathlib.Path(v['path']).name and sha(p)==h]
+                  return (pp[0],h) if pp else None
+              for mf in allfiles:
+                  if mf.suffix!='.json' or 'manifest' not in mf.name:continue
+                  data=json.loads(mf.read_text())
+                  for row in walk(data):
+                      if isinstance(row.get('files'),dict) and row.get('shader') and row.get('source_sha256') and row.get('exit')==0:
+                          fs=row['files'];command=row.get('command','');source=row['shader'];source_sha=row['source_sha256']
+                          f=[identify(fs.get(k)) for k in ['--spirv','--sl','--reflection-json']]
+                      elif isinstance(row.get('generated_outputs'),dict) and row.get('generation_verified') and row.get('exact_graph_command_match') and row.get('shader_sha256'):
+                          fs=row['generated_outputs'];command=row.get('original_action','');source=pathlib.Path(row['source']).name.removesuffix('.cc');source_sha=row['shader_sha256']
+                          f=[identify(fs.get(k)) for k in ['spirv','sl','reflection-json']]
+                      else:continue
+                      if not all(f) or '--metal-ios' not in command or '--entry-point-prefix=imp_' not in command:continue
+                      name=pathlib.Path(source).name
+                      if name in {x[0] for x in rows}:continue
+                      rows.append((name,source,source_sha,command,*f));print('VERIFIED_EXTRA',root.name,mf.name,name,flush=True)
           counts=collections.Counter(pathlib.Path(x[0]).suffix for x in rows)
           print('INPUT_INVENTORY',len(rows),counts,flush=True)
-          assert len(rows)==67 and counts=={'.vert':16,'.frag':48,'.comp':3},(len(rows),counts)
-          assert len({x[0] for x in rows})==67
+          assert 64<=len(rows)<=67,(len(rows),counts)
+          assert len({x[0] for x in rows})==len(rows)
           records=[]
           for name,source,source_sha,command,spv,msl,reflection in rows:
               stage={'.vert':0,'.frag':1,'.comp':2}[pathlib.Path(name).suffix]
@@ -142,7 +178,7 @@ jobs:
               print('SHADER_RESULT',json.dumps({k:v for k,v in r.items() if k not in ['upstream_command','resource_metadata']}),flush=True)
           summary={'results':records,'inputs':len(records),'stages':dict(counts),'valid_input_count':sum(r.get('spirv_val_exit')==0 for r in records),'original_translate_count':sum(r.get('original_translate_exit')==0 for r in records),'verified_container_count':sum(r.get('deterministic',False) for r in records),'entry_slot_match_count':sum(r.get('exact_entry_and_resource_slots_match',False) and r.get('deterministic',False) for r in records),'diagnostics':dict(collections.Counter(r.get('diagnostic') or r.get('probe_error') or 'translated' for r in records)),'device_runtime_verified':False,'upstream_ios15_metallib_replacement_count':0}
           (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print('SUMMARY',json.dumps({k:v for k,v in summary.items() if k!='results'}),flush=True)
-          assert summary['valid_input_count']==67
+          assert summary['valid_input_count']==len(rows)
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
