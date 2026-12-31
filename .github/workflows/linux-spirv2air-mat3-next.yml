@@ -1,0 +1,397 @@
+name: Exact shader mat3 SSA arithmetic source-port (Linux iOS18 structural proof)
+on:
+  push:
+    branches: [engine-metal-mat3-next]
+    paths: ['.github/workflows/linux-spirv2air-mat3-next.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Restore verified original inputs and existing converter (no rebuild)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p lab-output/spirv2air-mat3
+          while read -r name id sha; do
+            timeout 90s gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$name.zip"
+            echo "$sha  $RUNNER_TEMP/$name.zip" | sha256sum -c
+            unzip -q "$RUNNER_TEMP/$name.zip" -d "$RUNNER_TEMP/$name"
+            echo "$name $id $sha" >> lab-output/spirv2air-mat3/inputs.txt
+          done <<'PINS'
+          shaders 18292081518 3c67986e74ad28bb05a8c4fc194d11aee3508b7775987d81d4552d73f74ac24b
+          converter 18320489089 a4ae23dd9fefc7e0f4362ce56e23d46a1a0fc3d9f9728822ac90c9932feaf642
+          PINS
+          chmod u+x "$RUNNER_TEMP/converter/spirv2air_cli"
+          "$RUNNER_TEMP/converter/spirv2air_cli" --version
+          sha256sum "$RUNNER_TEMP/converter/spirv2air_cli"
+      - name: Restore tools only if missing (bounded)
+        run: |
+          set -euo pipefail
+          if ! command -v spirv-val; then
+            timeout 90s sudo apt-get update -qq
+            timeout 3m sudo apt-get install -y --no-install-recommends spirv-tools
+          fi
+          for x in llvm-dis-20 llvm-dis-19 llvm-dis-18 llvm-dis; do if command -v "$x"; then echo "AIR_LLVM_DIS=$(command -v "$x")" >> "$GITHUB_ENV"; exit 0; fi; done
+          exit 1
+      - name: Build pinned converter with real bounded mat3 SSA support
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/spirv2air-mat3"
+          exec > >(tee "$out/build.log") 2>&1
+          work="$RUNNER_TEMP/spirv2air-candidate"
+          mkdir -p "$work"
+          fetch_pin() {
+            git init -q "$1"
+            git -C "$1" remote add origin "$2"
+            timeout 2m git -C "$1" fetch --depth 1 origin "$3"
+            git -C "$1" checkout --detach FETCH_HEAD
+            test "$(git -C "$1" rev-parse HEAD)" = "$3"
+          }
+          fetch_pin "$work/converter" https://github.com/xenios-jp/spirv2air.git b8075d8e5ed43f5f0f4c2554629226daffb13370
+          fetch_pin "$work/headers" https://github.com/KhronosGroup/SPIRV-Headers.git ce4f29cd5a7b810166292fcf2bb0f7fb9918c60e
+          cd "$work/converter"
+          git rev-parse HEAD | tee "$out/converter-revision.txt"
+          cp LICENSE "$out/converter-LICENSE.txt"
+          cp "$work/headers/LICENSE" "$out/spirv-headers-LICENSE.txt"
+          python3 - <<'PY'
+          import pathlib
+          def amend(path, pairs):
+              p=pathlib.Path(path);data=p.read_text()
+              for old,new,count in pairs:
+                  assert data.count(old)==count,(path,old,data.count(old));data=data.replace(old,new)
+              p.write_text(data)
+          amend('src/metallib/metallib.cpp', [('#include <CommonCrypto/CommonDigest.h>','#include <openssl/sha.h>',1),('CC_SHA256(out + l.bitcode_off + bc_rel, static_cast<CC_LONG>(f.bitcode_size), c.p);','SHA256(out + l.bitcode_off + bc_rel, f.bitcode_size, c.p);',1)])
+          amend('src/spirv2air/spirv2air.h',[('spirv2air 1.1.0','spirv2air 1.1.0 + lab-name-port.1',1),('struct Options {','struct Options {\n  std::string entryPoint = "main";',1)])
+          amend('src/spirv2air/translate.cpp',[('m_.addFunction("main",','m_.addFunction(options_.entryPoint,',2),('fn.name = "main";','fn.name = options_.entryPoint;',1),('m_.sourceFileName = "main";','m_.sourceFileName = options_.entryPoint;',1)])
+          amend('tools/spirv2air_cli.cpp',[('if (flag == "--no-jump-thread") opts.jumpThread = false;','if (flag == "--entry-point" && i + 1 < argc) opts.entryPoint = argv[++i];\n      else if (flag == "--no-jump-thread") opts.jumpThread = false;',1)])
+          # Real typed conversion only: no removal of Float16 or related operations.
+          # The converter's existing validator rejects unsupported decorations/controls.
+          cast_case='''    case spv::OpFConvert: {
+                Type* from = op(2)->type;
+                Type* to = rt();
+                const bool fv = from->kind == Type::Vector;
+                const bool tv = to->kind == Type::Vector;
+                if (fv != tv || (fv && from->n != to->n)) fail("FConvert shape mismatch");
+                Type* fs = fv ? from->elem : from;
+                Type* ts = tv ? to->elem : to;
+                if (fs == f32_ && ts == f16_) cast(FPTrunc);
+                else if (fs == f16_ && ts == f32_) cast(FPExt);
+                else fail("unsupported FConvert width pair");
+                break;
+              }
+          '''
+          amend('src/spirv2air/translate.cpp',[('    case spv::OpQuantizeToF16:',cast_case+'    case spv::OpQuantizeToF16:',1)])
+          amend('src/spirv2air/spirv2air.h',[('spirv2air 1.1.0 + lab-name-port.1','spirv2air 1.1.0 + lab-fconvert-port.1',1)])
+          # Only float32 3x3 SSA matrices. Buffer matrix layout decorations remain
+          # unsupported (we do not ignore them) and the existing validator rejects those.
+          amend('src/spirv2air/translate.cpp',[
+              ('      case spv::OpTypeVector: case spv::OpTypeArray:', '      case spv::OpTypeMatrix:\n      case spv::OpTypeVector: case spv::OpTypeArray:',1),
+              ('    case spv::OpTypeArray:\n      t.elem = in.operand(1);','''    case spv::OpTypeMatrix:
+                  t.elem = in.operand(1);
+                  t.count = in.operand(2);
+                  if (t.count != 3 || llvmType(t.elem) != m_.vecTy(f32_, 3))
+                    fail("only SSA float32 mat3 is supported");
+                  t.llvm = m_.arrayTy(llvmType(t.elem), t.count);
+                  break;
+                case spv::OpTypeArray:
+                  t.elem = in.operand(1);''',1)])
+          matrix_ops='''    case spv::OpMatrixTimesVector:
+                case spv::OpMatrixTimesMatrix: {
+                  Type* v3 = m_.vecTy(f32_, 3);
+                  Type* m3 = m_.arrayTy(v3, 3);
+                  Value* lhs = op(2);
+                  Value* rhs = op(3);
+                  if (lhs->type != m3) fail("mat3 multiply lhs type");
+                  auto mulvec = [&](Value* v) -> Value* {
+                    if (v->type != v3) fail("mat3 multiply vector type");
+                    Value* result = nullptr;
+                    for (unsigned col = 0; col < 3; ++col) {
+                      Value* cv = b_->extractValue(lhs, {col});
+                      Value* scale = b_->extractElement(v, cint(col));
+                      Value* term = b_->binop(FMul, cv, splat(scale, 3));
+                      result = result ? b_->binop(FAdd, result, term) : term;
+                    }
+                    return result;
+                  };
+                  if (in.op == spv::OpMatrixTimesVector) {
+                    if (rt() != v3) fail("mat3 vector result type");
+                    set(mulvec(rhs));
+                  } else {
+                    if (rhs->type != m3 || rt() != m3) fail("mat3 multiply matrix type");
+                    Value* result = m_.constUndef(m3);
+                    for (unsigned col = 0; col < 3; ++col)
+                      result = b_->insertValue(result, mulvec(b_->extractValue(rhs, {col})), {col});
+                    set(result);
+                  }
+                  break;
+                }
+          '''
+          amend('src/spirv2air/translate.cpp',[('    case spv::OpVectorTimesScalar:',matrix_ops+'    case spv::OpVectorTimesScalar:',1)])
+          matrix_inverse='''    case GLSLstd450MatrixInverse: {
+                  Type* v3 = m_.vecTy(f32_, 3);
+                  Type* m3 = m_.arrayTy(v3, 3);
+                  Value* m = a(0);
+                  if (m->type != m3 || llvmType(in.operand(0)) != m3)
+                    fail("only SSA float32 mat3 inverse is supported");
+                  // SPIR-V matrices are column-major logical values. Rows of the
+                  // adjugate are c1 x c2, c2 x c0, c0 x c1, in that order.
+                  auto elem = [&](Value* v, unsigned i) { return b_->extractElement(v, cint(i)); };
+                  auto cross = [&](Value* x, Value* y) -> Value* {
+                    Value* r = m_.constUndef(v3);
+                    for (unsigned i = 0; i < 3; ++i) {
+                      unsigned j = (i + 1) % 3, k = (i + 2) % 3;
+                      Value* v = b_->binop(FSub, b_->binop(FMul, elem(x,j), elem(y,k)),
+                                                 b_->binop(FMul, elem(x,k), elem(y,j)));
+                      r = b_->insertElement(r, v, cint(i));
+                    }
+                    return r;
+                  };
+                  Value* c0 = b_->extractValue(m, {0});
+                  Value* c1 = b_->extractValue(m, {1});
+                  Value* c2 = b_->extractValue(m, {2});
+                  Value* rows[] = {cross(c1,c2), cross(c2,c0), cross(c0,c1)};
+                  Value* det = nullptr;
+                  for (unsigned i = 0; i < 3; ++i) {
+                    Value* term = b_->binop(FMul, elem(c0,i), elem(rows[0],i));
+                    det = det ? b_->binop(FAdd, det, term) : term;
+                  }
+                  Value* result = m_.constUndef(m3);
+                  for (unsigned col = 0; col < 3; ++col) {
+                    Value* v = m_.constUndef(v3);
+                    for (unsigned row = 0; row < 3; ++row)
+                      v = b_->insertElement(v, elem(rows[row],col), cint(row));
+                    // MatrixInverse is undefined for singular matrices; leave genuine division,
+                    // do not silently substitute identity or clamp the determinant.
+                    v = b_->binop(FDiv, v, splat(det, 3));
+                    result = b_->insertValue(result, v, {col});
+                  }
+                  return result;
+                }
+          '''
+          anchor='    case GLSLstd450Length:\n    case GLSLstd450Distance:\n    case GLSLstd450Cross:'
+          amend('src/spirv2air/translate.cpp',[(anchor,matrix_inverse+anchor,1)])
+          amend('src/spirv2air/spirv2air.h',[('spirv2air 1.1.0 + lab-fconvert-port.1','spirv2air 1.1.0 + lab-mat3-port.1',1)])
+          PY
+          git diff --check
+          git diff | tee "$out/host-entrypoint-port.patch"
+          echo "START_COMPILER $(date -u +%FT%TZ)"
+          timeout --kill-after=10s 2m g++ -O1 -std=c++17 -Isrc -Isrc/airbc -Isrc/spirv2air -I"$work/headers/include" src/metallib/metallib.cpp src/airbc/airbc.cpp src/spirv2air/{translate,mem2reg,scalarize,cse,instsimplify,simplifycfg,jumpthread,cleanup,branchfold}.cpp tools/spirv2air_cli.cpp -lcrypto -o "$work/spirv2air_cli" &
+          pid=$!
+          while kill -0 "$pid" 2>/dev/null; do echo "HOST_COMPILER_HEARTBEAT $(date -u +%FT%TZ)"; ps -eo pid,etime,%cpu,rss,comm | grep -E 'g\+\+|cc1plus|timeout' || true; sleep 10; done
+          wait "$pid"
+          "$work/spirv2air_cli" --version
+          cp "$work/spirv2air_cli" "$out/spirv2air_cli"
+          sha256sum "$out/spirv2air_cli" > "$out/compiler.sha256"
+      - name: Validate real matrix arithmetic and original shader ABI structure
+        run: |
+          set -euo pipefail
+          command -v clang
+          python3 - "$GITHUB_WORKSPACE/lab-output/spirv2air-mat3" "$RUNNER_TEMP" <<'PY'
+          import pathlib, re, subprocess, hashlib, json, struct, sys, shutil, os
+          out,tmp=map(pathlib.Path,sys.argv[1:]); out=out.resolve(); new=out/'spirv2air_cli'; cli=tmp/'converter/spirv2air_cli'; llvm_dis=os.environ['AIR_LLVM_DIS']
+          prior=tmp/'shaders'; old=json.loads((prior/'summary.json').read_text()); assert old['verified_container_count']==9 and old['inputs']==67
+          oldrows={x['shader']:x for x in old['results']}
+          sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          assert sha(cli)=='0d5b0d278a1cb0f6f994b6f3f80de260fcb3501749f748e8df59ce4843a6beac'
+          def run(args,log):
+              p=subprocess.run([str(a) for a in args],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=45)
+              log.write_text(p.stdout);return p
+          def inspect(path,name,stage,ver):
+              b=path.read_bytes();assert b[:4]==b'MTLB'
+              major,minor=struct.unpack_from('<HH',b,6); platform=struct.unpack_from('<H',b,4)[0]; ftype,os=b[10:12]; omin=struct.unpack_from('<HH',b,12)
+              total,fo,fs,po,ps,qo,qs,bo,bs=struct.unpack_from('<9Q',b,16)
+              assert (platform,ftype,os,omin,total,fo)==(1,0,0x82,(ver,0),len(b),88),(platform,ftype,os,omin,total,fo)
+              assert fo+4+fs+4==po and po+ps==qo and qo+qs==bo and bo+bs==len(b)
+              assert struct.unpack_from('<I',b,fo)[0]==1
+              pos=fo+4;size=struct.unpack_from('<I',b,pos)[0];end=pos+size;pos+=4;tags={}
+              while b[pos:pos+4]!=b'ENDT':
+                  tag=b[pos:pos+4].decode();n=struct.unpack_from('<H',b,pos+4)[0];pos+=6;tags[tag]=b[pos:pos+n];pos+=n;assert pos<=end
+              assert pos+4==end
+              assert len(tags['TYPE'])==1 and tags['TYPE'][0]==stage
+              assert struct.unpack('<Q',tags['MDSZ'])[0]==bs and struct.unpack('<3Q',tags['OFFT'])==(0,0,0)
+              air=b[bo:bo+bs]
+              assert tags['HASH']==hashlib.sha256(air).digest(),name
+              assert air[:4] in [bytes.fromhex('4243c0de'),bytes.fromhex('dec0170b')],air[:4].hex()
+              airfile=out/(name+'.air');airfile.write_bytes(air)
+              ll=out/(name+'.air.ll'); dis=run([llvm_dis,airfile,'-o',ll],out/(name+'.llvm-dis.log'))
+              ir=ll.read_text() if dis.returncode==0 else ''
+              return {'metallib_sha256':sha(path),'air_sha256':sha(airfile),'bytes':len(b),'platform':platform,'os_marker':hex(os),'min_ios':omin[0],'file_version':[major,minor],'function':tags['NAME'].rstrip(b'\0').decode(),'stage':stage,'air_language_version':list(struct.unpack('<4H',tags['VERS'])),'llvm_dis_exit':dis.returncode,'air_ir_triple':next((l for l in ir.splitlines() if l.startswith('target triple')),None)}
+          fixture=out/'mat3-controlled.spvasm'
+          fixture.write_text("""OpCapability Shader
+          OpExtInstImport "GLSL.std.450"
+          OpMemoryModel Logical GLSL450
+          OpEntryPoint GLCompute %main "main"
+          OpExecutionMode %main LocalSize 1 1 1
+          OpDecorate %arr ArrayStride 16
+          OpMemberDecorate %data 0 Offset 0
+          OpDecorate %data Block
+          OpDecorate %buf DescriptorSet 0
+          OpDecorate %buf Binding 0
+          %void = OpTypeVoid
+          %func = OpTypeFunction %void
+          %uint = OpTypeInt 32 0
+          %float = OpTypeFloat 32
+          %v3 = OpTypeVector %float 3
+          %mat3 = OpTypeMatrix %v3 3
+          %arr = OpTypeRuntimeArray %v3
+          %data = OpTypeStruct %arr
+          %p_data = OpTypePointer StorageBuffer %data
+          %p_v3 = OpTypePointer StorageBuffer %v3
+          %buf = OpVariable %p_data StorageBuffer
+          %i0 = OpConstant %uint 0
+          %i1 = OpConstant %uint 1
+          %i2 = OpConstant %uint 2
+          %i3 = OpConstant %uint 3
+          %i4 = OpConstant %uint 4
+          %i5 = OpConstant %uint 5
+          %i6 = OpConstant %uint 6
+          %i7 = OpConstant %uint 7
+          %main = OpFunction %void None %func
+          %entry = OpLabel
+          %p0 = OpAccessChain %p_v3 %buf %i0 %i0
+          %p1 = OpAccessChain %p_v3 %buf %i0 %i1
+          %p2 = OpAccessChain %p_v3 %buf %i0 %i2
+          %p3 = OpAccessChain %p_v3 %buf %i0 %i3
+          %p4 = OpAccessChain %p_v3 %buf %i0 %i4
+          %p5 = OpAccessChain %p_v3 %buf %i0 %i5
+          %p6 = OpAccessChain %p_v3 %buf %i0 %i6
+          %p7 = OpAccessChain %p_v3 %buf %i0 %i7
+          %a0 = OpLoad %v3 %p0
+          %a1 = OpLoad %v3 %p1
+          %a2 = OpLoad %v3 %p2
+          %b0 = OpLoad %v3 %p3
+          %b1 = OpLoad %v3 %p4
+          %b2 = OpLoad %v3 %p5
+          %v = OpLoad %v3 %p6
+          %a = OpCompositeConstruct %mat3 %a0 %a1 %a2
+          %b = OpCompositeConstruct %mat3 %b0 %b1 %b2
+          %inv = OpExtInst %mat3 %glsl MatrixInverse %a
+          %product = OpMatrixTimesMatrix %mat3 %inv %b
+          %result = OpMatrixTimesVector %v3 %product %v
+          OpStore %p7 %result
+          OpReturn
+          OpFunctionEnd
+          """.replace('OpExtInstImport "GLSL.std.450"','%glsl = OpExtInstImport "GLSL.std.450"'))
+          spv=out/'mat3-controlled.spv'
+          q=run(['spirv-as','--target-env','vulkan1.1',fixture,'-o',spv],out/'fixture.as.log');assert q.returncode==0,q.stdout
+          q=run(['spirv-val','--target-env','vulkan1.1',spv],out/'fixture.val.log');assert q.returncode==0,q.stdout
+          common=[spv,out/'fixture.old.metallib','--platform','ios','--min-os','18','--buffer','0:0:0']
+          q=run([cli]+common,out/'fixture.old.log');assert q.returncode!=0 and 'not a type' in q.stdout,q.stdout
+          common[1]=out/'fixture.new.metallib';q=run([new]+common,out/'fixture.new.log');assert q.returncode==0,q.stdout
+          control=inspect(common[1],'fixture',2,18)
+          ir=(out/'fixture.air.ll').read_text(); assert control['llvm_dis_exit']==0 and all(x in ir for x in ['fmul','fsub','fdiv','fadd'])
+          match=re.search(r'(?ms)^define void @main\(ptr addrspace\(1\) %0\) #[0-9]+ \{\n(.*?)^\}',ir)
+          assert match and 'call ' not in match.group(1) and 'atomic' not in match.group(1),ir
+          body=match.group(1)
+          # CPU arithmetic check only: same emitted function body, without AIR target
+          # metadata; no GPU/runtime claim. Preserve the exact instructions and memory
+          # addresses including addrspace(1); x86 sees the single explicit test buffer.
+          host=out/'fixture-host.ll';host.write_text('target triple = "x86_64-pc-linux-gnu"\n'+'define void @probe(ptr addrspace(1) %0) {\n'+body+'}\n')
+          assert host.read_text().endswith(body+'}\n')
+          control['host_replay_body_sha256']=hashlib.sha256(body.encode()).hexdigest()
+          harness=out/'fixture-host.c'
+          harness.write_text(r'''#include <math.h>
+          #include <stdio.h>
+          #include <stdlib.h>
+          #include <string.h>
+          extern void probe(float *p);
+          int main(void) {
+            double worst=0.0;
+            for (int k=0;k<64;k++) {
+              float in[8][4], before[7][4];
+              for(int i=0;i<8;i++) for(int j=0;j<4;j++) in[i][j]=12345.0f;
+              for(int c=0;c<3;c++) for(int r=0;r<3;r++) {
+                in[c][r]=(c==r? 9.0f+k%5 : 0.0f)+(float)(((k*7+c*5+r*3+2)%9)-4)*0.25f;
+                in[c+3][r]=(float)(((k*11+c*7+r*5+1)%13)-6)*0.5f;
+              }
+              for(int r=0;r<3;r++) in[6][r]=(float)(((k*3+r*5)%11)-5)*0.75f;
+              memcpy(before,in,sizeof(before));
+              /* Independent double precision Gaussian elimination with pivoting:
+                 solve A x = B v. Input values are matrix columns, not rows. */
+              double work[3][4];
+              for(int r=0;r<3;r++) {
+                for(int c=0;c<3;c++) work[r][c]=in[c][r];
+                work[r][3]=0; for(int c=0;c<3;c++) work[r][3]+=(double)in[c+3][r]*in[6][c];
+              }
+              for(int c=0;c<3;c++) {
+                int pivot=c; for(int r=c+1;r<3;r++) if(fabs(work[r][c])>fabs(work[pivot][c])) pivot=r;
+                if(fabs(work[pivot][c])<1e-9) return 2;
+                for(int j=c;j<4;j++) { double x=work[c][j];work[c][j]=work[pivot][j];work[pivot][j]=x; }
+                for(int r=c+1;r<3;r++) {double f=work[r][c]/work[c][c];for(int j=c;j<4;j++) work[r][j]-=f*work[c][j];}
+              }
+              double expected[3];
+              for(int r=2;r>=0;r--) {double v=work[r][3];for(int c=r+1;c<3;c++) v-=work[r][c]*expected[c];expected[r]=v/work[r][r];}
+              probe(&in[0][0]);
+              if(memcmp(before,in,sizeof(before)) || in[7][3]!=12345.0f) {fprintf(stderr,"buffer guard changed at %d\n",k);return 3;}
+              for(int r=0;r<3;r++) {
+                double err=fabs(in[7][r]-expected[r]);if(err>worst)worst=err;
+                if(!isfinite(in[7][r]) || err>1e-5*fmax(1.0,fabs(expected[r]))) {fprintf(stderr,"case %d row %d got %g expected %g\n",k,r,in[7][r],expected[r]);return 4;}
+              }
+            }
+            printf("CPU_MATRIX_CONTROL 64 cases, 192 scalar results, 64 input/guard checks, max_error=%.12g\n",worst);
+            return 0;
+          }
+          ''')
+          q=run(['clang','-Wno-override-module','-O0','-c',host,'-o',out/'fixture-host.o'],out/'fixture.host-ir.log');assert q.returncode==0,q.stdout
+          q=run(['clang','-O0',harness,out/'fixture-host.o','-lm','-o',out/'fixture-host'],out/'fixture.host-link.log');assert q.returncode==0,q.stdout
+          q=run([out/'fixture-host'],out/'fixture.host-run.log');assert q.returncode==0 and 'CPU_MATRIX_CONTROL 64 cases' in q.stdout,q.stdout
+          control['cpu_arithmetic_validation']=q.stdout.strip()
+          print('MATRIX_CONTROL',json.dumps(control),flush=True)
+          cases=['conical_gradient_uniform_fill_conical.frag','conical_gradient_uniform_fill_strip.frag','conical_gradient_uniform_fill_radial.frag','rrect_blur.frag','solid_fill.vert','prefix_sum_test.comp']
+          records=[]
+          for name in cases:
+              row=oldrows[name];target=name in cases[:2];positive=name in cases[2:4];r={'shader':name,'role':'target' if target else 'positive_control' if positive else 'negative_control','entry':row['entry']};records.append(r)
+              src=prior/(name+'.spv');ref=prior/(name+'.json');msl=prior/(name+'.metal')
+              for p,h in [(src,row['spirv_sha256']),(ref,row['reflection_sha256']),(msl,row['msl_sha256'])]:
+                  assert sha(p)==h;shutil.copyfile(p,out/p.name)
+              assert json.loads(ref.read_text())['entrypoint']==row['entry']
+              assert row['reflection_msl_slots_match'] and not row['msl_slots']['texture'] and not row['msl_slots']['sampler']
+              r['original_sha256']=sha(src)
+              if row.get('normalized_sha256'):
+                  actual=prior/(name+'.normalized.spv');assert sha(actual)==row['normalized_sha256']
+                  d=src.read_bytes();a=actual.read_bytes();words=list(struct.unpack('<'+'I'*(len(d)//4),d));w2=list(struct.unpack('<'+'I'*(len(a)//4),a));diff=[i for i,(x,y) in enumerate(zip(words,w2)) if x!=y]
+                  assert len(words)==len(w2) and diff==[row['normalized_word_offset']] and words[diff[0]]==8 and w2[diff[0]]==7
+                  src=actual;shutil.copyfile(src,out/src.name)
+              r['used_sha256']=sha(src)
+              asm=out/(name+'.spvasm');q=run(['spirv-dis',src,'-o',asm],out/(name+'.dis.log'));assert q.returncode==0
+              txt=asm.read_text()
+              if target:
+                  assert len(re.findall(r'OpTypeMatrix\s+%v3float\s+3',txt))==1 and all(s in txt for s in ['MatrixInverse','OpMatrixTimesMatrix','OpMatrixTimesVector'])
+                  assert not re.search(r'ColMajor|RowMajor|MatrixStride|FragCoord|PointCoord|OpDPdx|OpDPdy|OpFwidth|OpImage\w*|OpGroupNonUniform\w*|OpFunctionCall|OpInterpolate\w*',txt)
+                  r['matrix_ops']=[l.strip() for l in txt.splitlines() if 'Matrix' in l and ('OpTypeMatrix' in l or 'MatrixInverse' in l or 'OpMatrixTimes' in l)]
+              q=run(['spirv-val',src],out/(name+'.val.log'));assert q.returncode==0,q.stdout
+              stage=row['stage'];expected=row['entry'];base=[src,out/(name+'.baseline.metallib'),'--platform','ios','--min-os','18','--entry-point',expected]+row['bindings']
+              if stage==1:base+=['--direct-bindings']
+              q=run([cli]+base,out/(name+'.baseline.log'));r['baseline_exit']=q.returncode;r['baseline_diagnostic']=q.stdout[-1000:]
+              base[1]=out/(name+'.candidate.metallib')
+              q=run([new]+base,out/(name+'.candidate.log'));r['candidate_exit']=q.returncode;r['candidate_diagnostic']=q.stdout[-1000:]
+              if target:
+                  assert r['baseline_exit']!=0 and 'not a type: %37' in r['baseline_diagnostic'],r
+              elif positive:
+                  h=row.get('metallib_sha256') if name==cases[2] else '9fd3be5ad3525fc0b462b5c9c0d10216f5d31ddd978375ab19dd7c01ce478f8b'
+                  assert r['baseline_exit']==r['candidate_exit']==0 and sha(base[1])==sha(out/(name+'.baseline.metallib'))==h,r
+              else:
+                  assert r['baseline_exit']!=0 and r['candidate_exit']!=0 and r['baseline_diagnostic']==r['candidate_diagnostic'],r
+              if q.returncode==0:
+                  r.update(inspect(base[1],name,stage,18));assert r['function']==expected and r['llvm_dis_exit']==0 and r['air_ir_triple']=='target triple = "air64_v27-apple-ios18.0.0"'
+                  ir=(out/(name+'.air.ll')).read_text(); assert re.search(r'\bdefine\b[^\n]*@'+re.escape(expected)+r'\(',ir)
+                  md=[l for l in ir.splitlines() if '!"air.buffer"' in l];slots=sorted(int(x) for l in md for x in re.findall(r'!"air.location_index", i32 (\d+), i32 1',l))
+                  assert slots==row['msl_slots']['buffer'];r['actual_air_buffer_slots']=slots
+                  dup=out/(name+'.replay.metallib');original=base[1];base[1]=dup;t=run([new]+base,out/(name+'.replay.log'));assert t.returncode==0 and sha(dup)==sha(original);dup.unlink();r['deterministic']=True
+                  r['structural_candidate']=target
+              print('MATRIX_RESULT',json.dumps(r),flush=True)
+          summary={'converter_base':'b8075d8e5ed43f5f0f4c2554629226daffb13370','fixture':control,'records':records,'structural_candidate_count':sum(r.get('structural_candidate',False) for r in records),'physical_gpu_verified':False,'ios15_original_embeds':0}
+          (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print('SUMMARY',json.dumps({k:v for k,v in summary.items() if k not in ('records','fixture')}),flush=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: linux-spirv2air-mat3
+          path: lab-output/spirv2air-mat3
+          retention-days: 90
+          if-no-files-found: error
