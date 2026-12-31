@@ -1,0 +1,92 @@
+[
+  {
+    "id": 18293620719,
+    "name": "ios-shell-four",
+    "sha": "5bebc53b23040c43b9b37efd0396bbb0c6fa6b9af360fd4633e7bd631e28a2a8",
+    "expected_run": 52876249423,
+    "expected_head": "91b69f91fb93e1cc790208fe3d2e1d3c08aa192a",
+    "expected_conclusion": "success",
+    "manifest": "manifest.json",
+    "format": "generic",
+    "expected_native": {
+      "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterRestorationPlugin.o": "1c658faf813b11c7fb373fe074b92ad7d6a6dfabd044e1b95893619cfadbd5eb",
+      "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.platform_message_response_darwin.o": "00023504208ce836df957f95c690e8957e0790af8d19c2d07c61fe54f07913ee",
+      "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_engine_bindings.FlutterFMLTaskRunner.o": "5876613021a07f3dd31ae01103a60f6d89065578808ec1a05890ebe97b6d6086",
+      "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_engine_bindings.FlutterFMLTaskRunners.o": "3238c93761a5b845633d353976293d223999a7db87213956027564a888c50e35"
+    },
+    "expected_new": 4,
+    "policy": "candidate",
+    "role": "increment original exact iPhoneOS native source payload"
+  },
+  {
+    "id": 18293635368,
+    "name": "ios-shell-three",
+    "sha": "2d1fcf8d98efd6e832d56d3ed6c15ba489205f753b60f37240072de140d95aa8",
+    "expected_run": 52876567400,
+    "expected_head": "02dc295f9391481059d68abf927ecd40085d2bf7",
+    "expected_conclusion": "success",
+    "manifest": "manifest.json",
+    "format": "generic",
+    "expected_native": {
+      "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterUndoManagerPlugin.o": "fbe682b1f99b8b441c5ef6d19bbd6f7bb2a6fe3ef9bbcd916359db983d9bbe35",
+      "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterCallbackCache.o": "d80fe028ede2078da89cae87202c4da6941e5c12a004eb5ea4982c1243d21beb",
+      "obj/flutter/shell/platform/darwin/ios/flutter_framework_source.platform_message_handler_ios.o": "85e2bda1155516fa1d140fa6f347473163d8db538cedc59ccc73c34397781013"
+    },
+    "expected_new": 3,
+    "policy": "candidate",
+    "role": "increment original exact iPhoneOS native source payload"
+  },
+  {
+    "id": 18293462458,
+    "name": "absl-inactive-four",
+    "sha": "fe8b965cde31b2c4fe92e9d075117d0ef2f3abbefbd0b28fac6bf44c0250f535",
+    "expected_run": 52876509850,
+    "expected_head": "65aeb8adc44a24dbc9820f8a9c72317ed01b01ae",
+    "expected_conclusion": "success",
+    "manifest": "manifest.json",
+    "format": "inactive-native",
+    "expected_native": {
+      "obj/third_party/abseil-cpp/absl/debugging/internal/debugging_internal.elf_mem_image.o": "c88e2fbed0ff14fc61e301f48a804de32288a14f07be77d4ce9d5b57b70cce5c",
+      "obj/third_party/abseil-cpp/absl/debugging/internal/debugging_internal.vdso_support.o": "22dca196df4aa2c2175c252c29aad634c38d0165974463f3af4b1e33cd445580",
+      "obj/third_party/abseil-cpp/absl/synchronization/internal/synchronization.futex_waiter.o": "a1567d6e5a31d174972c2d082fd80bd15441811d91efe19218123b463a700e76",
+      "obj/third_party/abseil-cpp/absl/synchronization/internal/synchronization.win32_waiter.o": "d5a42dc5739f01fba502cb92ed428a7786ac25b3eb0de43051bf4e85a3ffa005"
+    },
+    "expected_new": 4,
+    "policy": "candidate",
+    "role": "increment original exact iPhoneOS native source payload"
+  },
+  {
+    "id": 18292807459,
+    "name": "metal-embedder-two",
+    "sha": "72215b2dc217adadde4db78d54b95920ff53feed356eb864982c620b426562dc",
+    "expected_run": 52876424253,
+    "expected_head": "191d78804f6b81dc11c68bff73582e798f5d6cc4",
+    "expected_conclusion": "success",
+    "manifest": "metal-cpp-shell-native-manifest.json",
+    "format": "metal-direct",
+    "expected_native": {
+      "obj/flutter/shell/platform/embedder/embedder_as_internal_library.platform_view_embedder.o": "29d34a9259d1ea8b27775769d814ae0ab3b84705472a054f93d24d347b3da258",
+      "obj/flutter/shell/platform/embedder/embedder_as_internal_library.embedder.o": "720129cebe26b1576d457c85d1099bd87ef71f34f5c2c52713519c953517b168"
+    },
+    "expected_new": 2,
+    "policy": "candidate",
+    "role": "increment original exact iPhoneOS native source payload"
+  },
+  {
+    "id": 18292827997,
+    "name": "ios-shell-two",
+    "sha": "84066553b8d95740a2df5791a9f5c13f5acab3aeafa6199c625ed86dc87bf86c",
+    "expected_run": 52876938097,
+    "expected_head": "7c047a343fb6581e72658dde9bb1f0778a275cac",
+    "expected_conclusion": "failure",
+    "manifest": "manifest.json",
+    "format": "generic",
+    "expected_native": {
+      "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.KeyCodeMap.g.o": "37e894e78470eb370142cdf4bccb713721df9b1ec46b157e8d7ecde2ddd60fb7",
+      "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterSpellCheckPlugin.o": "f0a23e7aa0f9acbccc5dd39056d4be4da6288f9eaf6fdf51ef87146590ee4323"
+    },
+    "expected_new": 2,
+    "policy": "candidate",
+    "role": "increment original exact iPhoneOS native source payload"
+  }
+]
