@@ -61,12 +61,29 @@ jobs:
           print("RETAINED_STACKTRACE_NATIVE_DEFINED", (d/"defined.txt").read_text(),flush=True)
           print("RETAINED_STACKTRACE_NATIVE_UNDEFINED", (d/"undefined.txt").read_text(),flush=True)
           orig=retain/m["original_path"];native=retain/m["native_path"]
-          subprocess.run(["clang/bin/llvm-dis",str(orig),"-o",str(out/"stacktrace-original.ll")],check=True)
+          subprocess.run(["clang/bin/clang","-target","arm64-apple-ios15.0","-Werror=override-module","-S","-emit-llvm","-x","ir",str(orig),"-o",str(out/"stacktrace-original.ll")],check=True)
           ir=(out/"stacktrace-original.ll").read_text()
           assert 'target triple = "arm64-apple-ios15.0.0"' in ir
           for f in re.findall(r"(?m)^define [^\n]+\{[\s\S]*?^\}",ir):
               if any(x in f.splitlines()[0] for x in ("GetStackTrace","GetStackFrames","Unwind")):print("RETAINED_ORIGINAL_IR_BODY",f[:8000],flush=True)
           print("RETAINED_IR_BACKTRACE_LINES",[x for x in ir.splitlines() if "backtrace" in x.lower()][:30],flush=True)
+          # Static variable is TU-local, initialized true and never written or
+          # passed by address by any source in the selected implementation.
+          exact_cc=(d/"stacktrace.cc").read_text()
+          assert source.count("disable_stacktraces")==2 and "disable_stacktraces" not in exact_cc
+          assert "static std::atomic<bool> disable_stacktraces(true)" in source
+          assert "if (recursive || disable_stacktraces.load(std::memory_order_relaxed))" in source
+          assert "bool StackTraceWorksForTest() {\n  return false;\n}" in source
+          assert not re.search(r"(?m)^.*\b(?:call|invoke|declare)\b.*@backtrace\(",ir)
+          default=[f for f in re.findall(r"(?m)^define [^\n]+\{[\s\S]*?^\}",ir) if "DefaultStackUnwinder" in f.splitlines()[0]]
+          assert len(default)==1 and re.search(r"\bret i32 0\b",default[0]),default
+          print("ORIGINAL_STACKTRACE_FALLBACK_PROOF","static disable_stacktraces=true, no writes, original default unwinder returns 0, no emitted backtrace import",flush=True)
+          (out/"retained-stacktrace-manifest.json").write_text(json.dumps(m,indent=2)+"\n")
+          (out/"stacktrace-exact-helper.inc").write_text(source)
+          (out/"stacktrace-exact-config.h").write_text(cfg)
+          (out/"stacktrace-exact-source.cc").write_text(exact_cc)
+          (out/"stacktrace-exact-macros.txt").write_bytes((d/"device-macros.txt").read_bytes())
+
           subprocess.run(["clang/bin/llvm-objdump","--macho","--disassemble",str(native)],stdout=(out/"stacktrace-native-disassembly.txt").open("w"),check=True)
           print("RETAINED_NATIVE_DISASSEMBLY",(out/"stacktrace-native-disassembly.txt").read_text()[:10000],flush=True)
           paths=["absl/base/config.h","absl/synchronization/internal/sem_waiter.cc","absl/synchronization/internal/sem_waiter.h","absl/base/internal/sysinfo.cc","absl/base/internal/cpu_detect.cc"]
@@ -82,7 +99,7 @@ jobs:
                   print("EXACT_CPU_DETECT_SOURCE",b[:18000],flush=True)
               else:
                   print("EXACT_SEM_WAITER_SOURCE_POLARITY",p,[(i+1,l) for i,l in enumerate(b.splitlines()) if re.search(r"ABSL_.*SEM|#include|sem_",l)],flush=True)
-          summary={"target":target,"retained_artifact":18292159758,"retained_original_sha256":m["original_sha256"],"retained_native_sha256":m["native_sha256"],"source_pin":"ff6e8ce3e932c16cebd1611c8fc42c45080a0e55","source_byte_verified":[p for p,_ in files],"original_cc1_equal":True,"macros":select,"ir_sha256":sha(out/"stacktrace-original.ll"),"native_disassembly_sha256":sha(out/"stacktrace-native-disassembly.txt"),"no_compile":True}
+          summary={"target":target,"retained_artifact":18292159758,"retained_original_sha256":m["original_sha256"],"retained_native_sha256":m["native_sha256"],"source_pin":"ff6e8ce3e932c16cebd1611c8fc42c45080a0e55","source_byte_verified":[p for p,_ in files],"original_cc1_equal":True,"macros":select,"ir_sha256":sha(out/"stacktrace-original.ll"),"native_disassembly_sha256":sha(out/"stacktrace-native-disassembly.txt"),"no_compile":True,"actual_original_default_unwinder_returns_zero":True,"actual_original_backtrace_import_absent":True,"source_intentionally_disabled_default_generic_unwinder":True,"ordinary_original_identity":True,"active_provider":True,"not_functional_unwind_runtime_claim":True}
           (out/"source-ir-audit.json").write_text(json.dumps(summary,indent=2)+"\n")
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
