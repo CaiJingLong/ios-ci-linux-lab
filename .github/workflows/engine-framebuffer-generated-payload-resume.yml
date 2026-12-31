@@ -1,0 +1,40 @@
+name: Read back and lower existing verified Framebuffer raw compile without source rebuild (escaped-byte decoder)
+on:
+  push:
+    branches: [engine-framebuffer-generated-payload-object]
+    paths: ['.github/workflows/engine-framebuffer-generated-payload-resume.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  resume:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Exact prior actual raw compiler output, no source recompile
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/framebuffer-generated-payload-resumed"
+          mkdir -p "$out" "$RUNNER_TEMP/framebuffer-resume-clang"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18329698134" > "$RUNNER_TEMP/framebuffer-resume-meta.json"
+          jq -e '.id==18329698134 and .expired==false and .workflow_run.id==52966511069 and .digest=="sha256:44fb3fbd62103bccb35c2271b28779f4540bd7b2c8add3f7e2f701a44aa4a3e0"' "$RUNNER_TEMP/framebuffer-resume-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18329698134/zip" > "$RUNNER_TEMP/framebuffer-resume.zip"
+          echo "44fb3fbd62103bccb35c2271b28779f4540bd7b2c8add3f7e2f701a44aa4a3e0  $RUNNER_TEMP/framebuffer-resume.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/framebuffer-resume.zip" -d "$out"
+          cp "$RUNNER_TEMP/framebuffer-resume-meta.json" "$out/"
+          unset GH_TOKEN GITHUB_TOKEN
+          curl -fLsS --retry 2 --max-time 600 'https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-amd64/+/git_revision:07d67299a15ce03b053736e2d31a668ee0576987' -o "$RUNNER_TEMP/framebuffer-resume-clang.zip"
+          echo "6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3  $RUNNER_TEMP/framebuffer-resume-clang.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/framebuffer-resume-clang.zip" -d "$RUNNER_TEMP/framebuffer-resume-clang"
+          python3 engine-framebuffer-generated-payload-object/finish.py "$RUNNER_TEMP/framebuffer-resume-clang/bin" "$out"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: verified-framebuffer-generated-payload-profile-resumed
+          path: lab-output/framebuffer-generated-payload-resumed
+          retention-days: 90
