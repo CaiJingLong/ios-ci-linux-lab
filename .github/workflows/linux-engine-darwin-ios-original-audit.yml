@@ -1,0 +1,46 @@
+name: Exact missing original iOS source identities only
+on:
+  push:
+    branches: [engine-darwin-ios-original-audit]
+    paths: ['.github/workflows/linux-engine-darwin-ios-original-audit.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Verify canonical index and extract original commands
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          mkdir -p lab-output/ios-audit
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18292078965/zip" > "$RUNNER_TEMP/current-index.zip"
+          echo "4390ab9eacde1d34e74555bc875142a7fe3f33d634d71afe83ce5e0e93c21ec2  $RUNNER_TEMP/current-index.zip" | sha256sum -c
+          unzip -p "$RUNNER_TEMP/current-index.zip" symbol-provider-index.sqlite > "$RUNNER_TEMP/index.sqlite"
+          unzip -p "$RUNNER_TEMP/current-index.zip" link-required-map.json > "$RUNNER_TEMP/link-map.json"
+          python3 - "$RUNNER_TEMP/link-map.json" "$RUNNER_TEMP/index.sqlite" <<'PY'
+          import json,sqlite3,sys,pathlib,collections
+          db=sqlite3.connect(sys.argv[2])
+          rows=json.load(open(sys.argv[1]))
+          assert len(rows)==3077 and sum(bool(x['candidates']) for x in rows)==2978
+          sel=[r for r in rows if not r['candidates'] and r['scope']=='device-object' and r['target'].startswith('obj/flutter/shell/platform/darwin/ios/')]
+          assert len(sel)==49,len(sel)
+          records=[]
+          for r in sel:
+            t=r['target'];record=db.execute('SELECT target,source,status,command_json FROM targets WHERE target=?',(t,)).fetchone()
+            assert record and record[1]==r['source'] and record[3]
+            entry={k:r[k] for k in ('target','source','rule','original_inputs')}
+            entry['target_record']=record
+            records.append(entry)
+            print('EXACT_IOS_MISSING',t,r['source'],r['rule'],flush=True)
+          pathlib.Path('lab-output/ios-audit/manifest.json').write_text(json.dumps(records,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exact-darwin-ios-missing-inventory
+          path: lab-output/ios-audit
+          retention-days: 90
