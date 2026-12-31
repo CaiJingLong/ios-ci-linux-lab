@@ -1,0 +1,151 @@
+name: Exact ordered canonical index plus original Semantics Accessibility
+on:
+  push:
+    branches: [engine-index-canonical-3032-semantics]
+    paths: ['.github/workflows/engine-index-canonical-3032-semantics.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  index:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Prepare exact pinned LLVM readers, no codegen
+        run: |
+          mkdir -p "$RUNNER_TEMP/global-index-llvm"
+          curl -fLsS --retry 2 --max-time 600 "https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-amd64/+/git_revision:07d67299a15ce03b053736e2d31a668ee0576987" -o "$RUNNER_TEMP/global-index-clang.zip"
+          echo "6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3  $RUNNER_TEMP/global-index-clang.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/global-index-clang.zip" -d "$RUNNER_TEMP/global-index-llvm"
+          "$RUNNER_TEMP/global-index-llvm/bin/clang" --version
+          "$RUNNER_TEMP/global-index-llvm/bin/llvm-nm" --version
+      - name: Reuse prior exact index and verify unchanged Semantics Accessibility
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p lab-output/global-symbol-index "$RUNNER_TEMP/original-link-graph"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18327445632" > lab-output/global-symbol-index/prior-index-metadata.json
+          python3 - <<'PY'
+          import json
+          p=json.load(open("lab-output/global-symbol-index/prior-index-metadata.json"))
+          assert p["id"]==18327445632 and p["expired"] is False
+          assert p["digest"]=="sha256:7e6b6fdc30f41a070829091c567dd605e161b4373817a696518c2866e433bfdb"
+          assert p["workflow_run"]["head_sha"]=="d33563c00f13cf3cc68b83152ea662f99fdb5423"
+          assert p["workflow_run"]["id"]==52957878184
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18327445632/zip" > "$RUNNER_TEMP/old-index.zip"
+          echo '7e6b6fdc30f41a070829091c567dd605e161b4373817a696518c2866e433bfdb  '"$RUNNER_TEMP/old-index.zip" | sha256sum -c
+          unzip -p "$RUNNER_TEMP/old-index.zip" symbol-provider-index.sqlite > lab-output/global-symbol-index/symbol-provider-index.sqlite
+          unzip -p "$RUNNER_TEMP/old-index.zip" summary.json > lab-output/global-symbol-index/prior-summary.json
+          unzip -p "$RUNNER_TEMP/old-index.zip" verified-increment-input-manifest.json > lab-output/global-symbol-index/prior-verified-increment-input-manifest.json
+          unzip -p "$RUNNER_TEMP/old-index.zip" expected-inactive-unscaledcycleclock-proof.json > lab-output/global-symbol-index/expected-inactive-unscaledcycleclock-proof.json
+          unzip -p "$RUNNER_TEMP/old-index.zip" original-stacktrace-fallback-proof.json > lab-output/global-symbol-index/original-stacktrace-fallback-proof.json
+          unzip -q "$RUNNER_TEMP/old-index.zip" 'link-required-map.json' 'link-graph-coverage-summary.json' 'original-link-archives.json' 'real-solink-filelist.json' 'original-graph-summary.json' -d "$RUNNER_TEMP/original-link-graph"
+          python3 - <<'PY'
+          import pathlib,json
+          folder=pathlib.Path("engine-index-public-increment-3020")
+          def substitute(text,old,new,n=1):
+              assert text.count(old)==n,(old,text.count(old))
+              return text.replace(old,new)
+          p=folder/"increment-index.py";s=p.read_text()
+          s=substitute(s,"len(prior)==3018","len(prior)==3029")
+          s=substitute(s,"either==3018+len(expected)","either==3029+len(expected)")
+          s=substitute(s,"fetchone()[0]==123","fetchone()[0]==130")
+          s=substitute(s,"123+len(rows)","130+len(rows)",2)
+          s=substitute(s,'{"id":18294568454,"sha256":"ec07a04fe8f209a7caf493f5020698f0e6cff0d40f173c0f680eb028f675abe1"}','{"id":18327445632,"sha256":"7e6b6fdc30f41a070829091c567dd605e161b4373817a696518c2866e433bfdb"}')
+          s=substitute(s,'"libdart_builtin.file_macos.o":["_copyfile"],','"libdart_builtin.file_macos.o":["_copyfile"],"libdart_builtin.thread_macos.o":["_pthread_attr_destroy","_pthread_attr_init","_pthread_attr_setdetachstate","_pthread_attr_setstacksize","_pthread_create","_pthread_setname_np"],')
+          s=substitute(s,'        elif label.get("format")=="metal-direct":',r'''        elif label.get("format")=="semantics-direct":
+                      known={"FlutterSemanticsScrollView":("7e748109fa60c038387664e039d429e4ef912803","FlutterSemanticsScrollView.mm"),"SemanticsObject":("906ce2a2f5520414df0f9a39df3b8a86f9eeb19f","SemanticsObject.mm"),"SemanticsObject+UIFocusSystem":("b5984fedf94bf83db629d3852db68b72b278d951","SemanticsObject+UIFocusSystem.mm")}
+                      cls=pathlib.Path(t).stem.split(".")[-1];blob,name=known[cls]
+                      assert aid==18327970890 and r["source"].endswith(name)
+                      assert manifest["schema"]=="original-semantics-accessibility-providers-v1" and manifest["engine"]=="95122026668d749d712dbdb069255e7385e5029f"
+                      assert manifest["requested"]==manifest["canonical_candidates"]==manifest["native_verified"]==manifest["historical_driver_path_rebase_only"]==3
+                      assert r["status"]=="verified-exact-source-native" and r["source_change"]=="none"
+                      import urllib.request
+                      path="engine/src/flutter/shell/platform/darwin/ios/framework/Source/"+name
+                      source=urllib.request.urlopen("https://raw.githubusercontent.com/flutter/flutter/95122026668d749d712dbdb069255e7385e5029f/"+path,timeout=30).read()
+                      assert hashlib.sha1(("blob "+str(len(source))+"\0").encode()+source).hexdigest()==r["upstream_source_git_blob"]==blob
+                      assert sha(source)==r["source_sha256"]==r["upstream_source_sha256"]
+                      assert r["compile_exit"]==r["lower_exit"]==0 and r["exact_canonical_driver_replay"] is True
+                      assert r["mach_o"]=={"cpu":"ARM64","filetype":"MH_OBJECT","platform":2,"minimum":"15.0.0"}
+                      proof=json.loads(z.read("per-target/"+t.removesuffix(".o")+"/driver-proof.json"))
+                      assert proof["path_rebase_only"] is True and proof["historical"]==r["historical_command"] and proof["rebased"]==r["command"]
+                      canonical_row=db.execute("SELECT source,command_json FROM targets WHERE target=?",(t,)).fetchone()
+                      assert canonical_row and canonical_row[0]==r["source"] and json.loads(canonical_row[1])==proof["historical"]
+                      old,new=proof["historical"],proof["rebased"]
+                      oldroot=old[0].split("/source/engine/src/")[0];newroot=new[0].split("/source/engine/src/")[0]
+                      assert [x.replace(newroot,oldroot) for x in new]==old
+                      cc=proof["cc1"];assert cc[cc.index("-triple")+1]=="arm64-apple-ios15.0.0" and "-fobjc-arc" in cc
+                      layer=z.read("CAMetalLayer.public-compatible.h")
+                      assert hashlib.sha1(("blob "+str(len(layer))+"\0").encode()+layer).hexdigest()=="fa0b35686c9b51dd4f0dc7f3a01c6727b3913d82"
+                  elif label.get("format")=="metal-direct":''')
+          s=substitute(s,'        if aid==18294648757:',r'''        if aid==18327970890:
+                      obj=z.read(np);actual=macho(obj)[-1]
+                      imports={v[0] for v in actual if v[1]=="undefined"};defs={v[0] for v in actual if v[1]=="defined"}
+                      assert imports==set(r["observed_undefined"])
+                      cls=pathlib.Path(t).stem.split(".")[-1]
+                      if cls=="FlutterSemanticsScrollView":
+                          assert {"_OBJC_CLASS_$_FlutterSemanticsScrollView","_OBJC_METACLASS_$_FlutterSemanticsScrollView"}<=defs
+                          assert "_OBJC_CLASS_$_UIScrollView" in imports
+                          for selector in [b"initWithSemanticsObject:\0",b"accessibilityActivate\0",b"accessibilityScroll:\0",b"accessibilityElementAtIndex:\0",b"scrollViewDidEndDecelerating:\0"]:assert selector in obj
+                      elif cls=="SemanticsObject":
+                          assert {"_OBJC_CLASS_$_SemanticsObject","_OBJC_METACLASS_$_SemanticsObject","_OBJC_CLASS_$_SemanticsObjectContainer","_OBJC_METACLASS_$_SemanticsObjectContainer","_OBJC_CLASS_$_FlutterScrollableSemanticsObject","_OBJC_CLASS_$_FlutterSwitchSemanticsObject","_OBJC_CLASS_$_FlutterPlatformViewSemanticsContainer","_OBJC_CLASS_$_FlutterCustomAccessibilityAction"}<=defs
+                          assert "_OBJC_CLASS_$_FlutterSemanticsScrollView" in imports
+                          for selector in [b"initWithSemanticsObject:\0",b"accessibilityElementAtIndex:\0",b"accessibilityPerformEscape\0",b"nodeWillCauseLayoutChange:\0",b"accessibilityBridgeDidFinishUpdate\0"]:assert selector in obj
+                      elif cls=="SemanticsObject+UIFocusSystem":
+                          assert "_OBJC_CLASS_$_SemanticsObject" in imports
+                          assert b"UIFocusSystem\0" in obj and b"UIFocusItemScrollableContainer\0" in obj
+                          for selector in [b"focusItemsInRect:\0",b"canBecomeFocused\0",b"preferredFocusEnvironments\0"]:assert selector in obj
+                      else:raise AssertionError(cls)
+                      print("VERIFIED_EXACT_ORIGINAL_SEMANTICS",t,"native imports",len(imports),"defined",len(defs),"raw",original,"native",h,flush=True)
+                  if aid==18294648757:''')
+          p.write_text(s)
+          p=folder/"join-ordered-graph.py";s=p.read_text()
+          s=substitute(s,'["any_exact_retained"]==3018','["any_exact_retained"]==3029',2)
+          s=substitute(s,'len(missing)==59-len(expected)','len(missing)==48-len(expected)')
+          s=substitute(s,'len(was_missing)==59','len(was_missing)==48')
+          s=substitute(s,'"link_graph_reused_from_sha_verified_index_artifact":18294568454','"link_graph_reused_from_sha_verified_index_artifact":18327445632')
+          s=substitute(s,'assert r["native_sha256"]==[h] and r["scope"]=="device-object",','assert r["native_sha256"]==[h] and r["active_native_sha256"]==[h] and r["scope"]=="device-object",')
+          p.write_text(s)
+          
+          PY
+          cat > engine-index-public-increment-3020/increment-input-manifest.json <<'JSON'
+          [
+            {
+              "id": 18327970890,
+              "name": "original-semantics-accessibility-providers",
+              "sha": "0758b59d15f8b7afe5e7102cf730fd30aa4f624d53433af66670e091b2b31e6b",
+              "expected_run": 52958969905,
+              "expected_head": "d1de89bffb66d74063d39183313c9521a94fc9cb",
+              "expected_conclusion": "success",
+              "manifest": "manifest.json",
+              "format": "semantics-direct",
+              "expected_native": {
+                "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterSemanticsScrollView.o": "463ad5c8cc2cf3ad8e6fb78e440242ea4bdbd3a75b6b23c29271c2a0cbe37060",
+                "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.SemanticsObject.o": "2879883d1f233164fdb70704cbf793a56bac6b2347e21afa1e80dbea64fbdad5",
+                "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.SemanticsObject+UIFocusSystem.o": "bde53a05b1255c884fc5d0e6a1f65243c463a937198ba97917352107df2bd6e5"
+              },
+              "expected_new": 3,
+              "policy": "candidate",
+              "role": "exact original semantic scroll, SemanticsObjectContainer and UI focus category accessibility implementations"
+            }
+          ]
+          JSON
+          git diff -- engine-index-public-increment-3020/ > lab-output/global-symbol-index/index-3032-delta.patch
+          python3 -u engine-index-public-increment-3020/increment-index.py engine-index-public-increment-3020/increment-input-manifest.json "$RUNNER_TEMP/global-index-llvm/bin" lab-output/global-symbol-index "$RUNNER_TEMP/global-index-tmp"
+      - name: Independently reconcile original ordered graph with exact 3032 count
+        run: |
+          python3 -u engine-index-public-increment-3020/join-ordered-graph.py lab-output/global-symbol-index "$RUNNER_TEMP/original-link-graph"
+          cp "$RUNNER_TEMP/original-link-graph/original-graph-summary.json" "$RUNNER_TEMP/original-link-graph/real-solink-filelist.json" "$RUNNER_TEMP/original-link-graph/original-link-archives.json" lab-output/global-symbol-index/
+          cp engine-global-symbol-index/query-symbol-providers.py engine-global-symbol-index/README.md engine-global-symbol-index/example-symbols.txt engine-index-public-increment-3020/increment-input-manifest.json lab-output/global-symbol-index/
+          python3 engine-global-symbol-index/query-symbol-providers.py lab-output/global-symbol-index/symbol-provider-index.sqlite engine-global-symbol-index/example-symbols.txt > lab-output/global-symbol-index/example-provider-query.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: canonical-ordered-3032-semantics-increment
+          path: lab-output/global-symbol-index
+          retention-days: 90
+          if-no-files-found: error
