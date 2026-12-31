@@ -1,0 +1,31 @@
+[
+  {
+    "id": 18291465165,
+    "name": "wuffs-two",
+    "sha": "25a2a7fa4a803dac3fcef2120748583d42b9fdd5f241ec24df5b3299e892b838",
+    "expected_new": 2,
+    "role": "incremental original exact verified device source payload",
+    "policy": "candidate",
+    "expected_run": 52870744876,
+    "expected_head": "dff39601bf969e99cbc4eed945dfa20394c6730f",
+    "expected_native": {
+      "obj/flutter/third_party/skia/src/codec/wuffs.SkWuffsCodec.o": "10d06740779114d00e441c83f3a11cd2472735dfd3dd25a459e20f565ea37c87",
+      "obj/flutter/third_party/wuffs/release/c/wuffs.wuffs-v0.3.o": "697cc8eddc803e3c3de954be6609c3b33096756c35f527ab1420bd3b00dd47e4"
+    }
+  },
+  {
+    "id": 18291550286,
+    "name": "darwin3-absl",
+    "sha": "b82c6a000e17db2076c06fd7aa8da37441dedc6890a26526a6888efcf8230692",
+    "expected_new": 3,
+    "role": "incremental original exact verified device source payload, public Darwin declaration profile",
+    "policy": "candidate",
+    "expected_run": 52870590596,
+    "expected_head": "abc311cb19aee1d1802749ce8646cc54ec73995c",
+    "expected_native": {
+      "obj/third_party/abseil-cpp/absl/synchronization/internal/synchronization.pthread_waiter.o": "3c8480daab44444341c4571f45afad558b4bcd99bd892ac18e8b21d0288df9b2",
+      "obj/third_party/abseil-cpp/absl/time/internal/cctz/src/time_zone.time_zone_libc.o": "9e5287cdb60cc1a13ad21df012284df8dca9291d5e968d3086269b7a03d70f03",
+      "obj/third_party/abseil-cpp/absl/time/time.clock.o": "997a5a1730ec1375328e3a9ec303ab8a836e933cb74a7f271ecfaa4595cc10c3"
+    }
+  }
+]
