@@ -1,4 +1,4 @@
-name: Compile-only v3 all native fixtures and host reference checks on Linux (not package)
+name: Compile-only v3 corrected public constant introspection and host checks on Linux (not package)
 on:
   push:
     branches: [engine-metal-device-full-group-verifier-v3]
