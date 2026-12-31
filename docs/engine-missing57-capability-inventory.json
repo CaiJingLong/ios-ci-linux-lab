@@ -1,0 +1,427 @@
+{
+  "schema": 1,
+  "exact_engine": "95122026668d749d712dbdb069255e7385e5029f",
+  "index_artifact": 18295300536,
+  "index_zip_sha256": "2913fa5480d02d408b36bed86c0d89fadd0857a37c0e85907af957e1accb782f",
+  "inventory_scope": "Original ordered link target identities, no exact retained payload in canonical 3020 snapshot. Later profile probes do not automatically become canonical overlays.",
+  "index_total": 3077,
+  "index_retained": 3020,
+  "index_missing": 57,
+  "partial_link_selected": 3017,
+  "partial_link_proof_only_excluded": 3,
+  "strict_replay_run": 52948195700,
+  "strict_replay_artifact": 18322532947,
+  "strict_replay_zip_sha256": "675fcb401ca1f8f07c47546fd190e302b4a976df2e9bf616807886f23dc13ba3",
+  "actual_partial_undefined": "_OBJC_CLASS_$_FlutterPluginSceneLifeCycleDelegate",
+  "source_dependency_checkpoint": "https://github.com/CaiJingLong/ios-ci-linux-lab/blob/f3c363f60eb83a90fae41e2e1956c282eb07dbc0/SWIFT_BRIDGE_PACKAGING_CHECKPOINT.md",
+  "group_counts": {
+    "direct-generated-swift-header-dependency": 19,
+    "remaining-ios-objective-cxx": 18,
+    "original-device-swift": 11,
+    "offline-metal-shader-generated-embed": 4,
+    "dart-darwin-runtime": 3,
+    "darwin-graphics-embedding": 2
+  },
+  "targets": [
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterAppDelegate.o",
+      "source": "../../flutter/shell/platform/darwin/ios/framework/Source/FlutterAppDelegate.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "direct-generated-swift-header-dependency",
+      "detail": "Common + iOS"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterChannelKeyResponder.o",
+      "source": "../../flutter/shell/platform/darwin/ios/framework/Source/FlutterChannelKeyResponder.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "direct-generated-swift-header-dependency",
+      "detail": "iOS"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterDartProject.o",
+      "source": "../../flutter/shell/platform/darwin/ios/framework/Source/FlutterDartProject.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "direct-generated-swift-header-dependency",
+      "detail": "Common"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterDartVMServicePublisher.o",
+      "source": "../../flutter/shell/platform/darwin/ios/framework/Source/FlutterDartVMServicePublisher.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "direct-generated-swift-header-dependency",
+      "detail": "Common"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterEmbedderKeyResponder.o",
+      "source": "../../flutter/shell/platform/darwin/ios/framework/Source/FlutterEmbedderKeyResponder.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "remaining-ios-objective-cxx",
+      "detail": "No direct generated import in prior source audit; transitive dependencies and exact compile blockers not established for all"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterEngine.o",
+      "source": "../../flutter/shell/platform/darwin/ios/framework/Source/FlutterEngine.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "direct-generated-swift-header-dependency",
+      "detail": "Common + iOS"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterEngineGroup.o",
+      "source": "../../flutter/shell/platform/darwin/ios/framework/Source/FlutterEngineGroup.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "remaining-ios-objective-cxx",
+      "detail": "No direct generated import in prior source audit; transitive dependencies and exact compile blockers not established for all"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterHeadlessDartRunner.o",
+      "source": "../../flutter/shell/platform/darwin/ios/framework/Source/FlutterHeadlessDartRunner.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "remaining-ios-objective-cxx",
+      "detail": "No direct generated import in prior source audit; transitive dependencies and exact compile blockers not established for all"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterKeyboardManager.o",
+      "source": "../../flutter/shell/platform/darwin/ios/framework/Source/FlutterKeyboardManager.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "remaining-ios-objective-cxx",
+      "detail": "No direct generated import in prior source audit; transitive dependencies and exact compile blockers not established for all"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterMetalLayer.o",
+      "source": "../../flutter/shell/platform/darwin/ios/framework/Source/FlutterMetalLayer.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "direct-generated-swift-header-dependency",
+      "detail": "Common + iOS"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterOverlayView.o",
+      "source": "../../flutter/shell/platform/darwin/ios/framework/Source/FlutterOverlayView.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "remaining-ios-objective-cxx",
+      "detail": "No direct generated import in prior source audit; transitive dependencies and exact compile blockers not established for all"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterPlatformPlugin.o",
+      "source": "../../flutter/shell/platform/darwin/ios/framework/Source/FlutterPlatformPlugin.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "direct-generated-swift-header-dependency",
+      "detail": "Common"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterPlatformViews.o",
+      "source": "../../flutter/shell/platform/darwin/ios/framework/Source/FlutterPlatformViews.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "remaining-ios-objective-cxx",
+      "detail": "No direct generated import in prior source audit; transitive dependencies and exact compile blockers not established for all"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterPlatformViewsController.o",
+      "source": "../../flutter/shell/platform/darwin/ios/framework/Source/FlutterPlatformViewsController.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "direct-generated-swift-header-dependency",
+      "detail": "Common"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterPluginAppLifeCycleDelegate.o",
+      "source": "../../flutter/shell/platform/darwin/ios/framework/Source/FlutterPluginAppLifeCycleDelegate.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "direct-generated-swift-header-dependency",
+      "detail": "Common"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterSceneLifeCycle.o",
+      "source": "../../flutter/shell/platform/darwin/ios/framework/Source/FlutterSceneLifeCycle.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "remaining-ios-objective-cxx",
+      "detail": "scene delegate implementation; known transitive generated-header dependency through FlutterKeySecondaryResponder.h"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterSemanticsScrollView.o",
+      "source": "../../flutter/shell/platform/darwin/ios/framework/Source/FlutterSemanticsScrollView.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "remaining-ios-objective-cxx",
+      "detail": "No direct generated import in prior source audit; transitive dependencies and exact compile blockers not established for all"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterTextInputPlugin.o",
+      "source": "../../flutter/shell/platform/darwin/ios/framework/Source/FlutterTextInputPlugin.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "direct-generated-swift-header-dependency",
+      "detail": "Common"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterTextureRegistryRelay.o",
+      "source": "../../flutter/shell/platform/darwin/ios/framework/Source/FlutterTextureRegistryRelay.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "direct-generated-swift-header-dependency",
+      "detail": "Common"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterView.o",
+      "source": "../../flutter/shell/platform/darwin/ios/framework/Source/FlutterView.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "remaining-ios-objective-cxx",
+      "detail": "No direct generated import in prior source audit; transitive dependencies and exact compile blockers not established for all"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterViewController.o",
+      "source": "../../flutter/shell/platform/darwin/ios/framework/Source/FlutterViewController.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "direct-generated-swift-header-dependency",
+      "detail": "Common"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.SemanticsObject+UIFocusSystem.o",
+      "source": "../../flutter/shell/platform/darwin/ios/framework/Source/SemanticsObject+UIFocusSystem.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "remaining-ios-objective-cxx",
+      "detail": "No direct generated import in prior source audit; transitive dependencies and exact compile blockers not established for all"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.SemanticsObject.o",
+      "source": "../../flutter/shell/platform/darwin/ios/framework/Source/SemanticsObject.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "remaining-ios-objective-cxx",
+      "detail": "No direct generated import in prior source audit; transitive dependencies and exact compile blockers not established for all"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.TextInputSemanticsObject.o",
+      "source": "../../flutter/shell/platform/darwin/ios/framework/Source/TextInputSemanticsObject.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "remaining-ios-objective-cxx",
+      "detail": "No direct generated import in prior source audit; transitive dependencies and exact compile blockers not established for all"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.UIViewController+FlutterScreenAndSceneIfLoaded.o",
+      "source": "../../flutter/shell/platform/darwin/ios/framework/Source/UIViewController+FlutterScreenAndSceneIfLoaded.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "direct-generated-swift-header-dependency",
+      "detail": "Common"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.accessibility_bridge.o",
+      "source": "../../flutter/shell/platform/darwin/ios/framework/Source/accessibility_bridge.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "remaining-ios-objective-cxx",
+      "detail": "No direct generated import in prior source audit; transitive dependencies and exact compile blockers not established for all"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.overlay_layer_pool.o",
+      "source": "../../flutter/shell/platform/darwin/ios/framework/Source/overlay_layer_pool.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "remaining-ios-objective-cxx",
+      "detail": "No direct generated import in prior source audit; transitive dependencies and exact compile blockers not established for all"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.vsync_waiter_ios.o",
+      "source": "../../flutter/shell/platform/darwin/ios/framework/Source/vsync_waiter_ios.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "direct-generated-swift-header-dependency",
+      "detail": "iOS"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/flutter_framework_source.ios_context.o",
+      "source": "../../flutter/shell/platform/darwin/ios/ios_context.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "direct-generated-swift-header-dependency",
+      "detail": "Common"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/flutter_framework_source.ios_context_metal_impeller.o",
+      "source": "../../flutter/shell/platform/darwin/ios/ios_context_metal_impeller.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "remaining-ios-objective-cxx",
+      "detail": "No direct generated import in prior source audit; transitive dependencies and exact compile blockers not established for all"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/flutter_framework_source.ios_external_texture_metal.o",
+      "source": "../../flutter/shell/platform/darwin/ios/ios_external_texture_metal.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "remaining-ios-objective-cxx",
+      "detail": "No direct generated import in prior source audit; transitive dependencies and exact compile blockers not established for all"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/flutter_framework_source.ios_external_view_embedder.o",
+      "source": "../../flutter/shell/platform/darwin/ios/ios_external_view_embedder.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "remaining-ios-objective-cxx",
+      "detail": "No direct generated import in prior source audit; transitive dependencies and exact compile blockers not established for all"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/flutter_framework_source.ios_surface.o",
+      "source": "../../flutter/shell/platform/darwin/ios/ios_surface.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "direct-generated-swift-header-dependency",
+      "detail": "Common"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/flutter_framework_source.ios_surface_metal_impeller.o",
+      "source": "../../flutter/shell/platform/darwin/ios/ios_surface_metal_impeller.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "remaining-ios-objective-cxx",
+      "detail": "No direct generated import in prior source audit; transitive dependencies and exact compile blockers not established for all"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/flutter_framework_source.platform_view_ios.o",
+      "source": "../../flutter/shell/platform/darwin/ios/platform_view_ios.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "direct-generated-swift-header-dependency",
+      "detail": "Common + iOS"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/flutter_framework_source.rendering_api_selection.o",
+      "source": "../../flutter/shell/platform/darwin/ios/rendering_api_selection.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "direct-generated-swift-header-dependency",
+      "detail": "Common"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/AccessibilityFeatures.o",
+      "source": null,
+      "status": "swift-required-no-exact-retained-object",
+      "group": "original-device-swift",
+      "detail": "ios"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/ConnectionCollection.o",
+      "source": null,
+      "status": "swift-required-no-exact-retained-object",
+      "group": "original-device-swift",
+      "detail": "ios"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/DisplayLinkManager.o",
+      "source": null,
+      "status": "swift-required-no-exact-retained-object",
+      "group": "original-device-swift",
+      "detail": "ios"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/KeyboardInsetManager.o",
+      "source": null,
+      "status": "swift-required-no-exact-retained-object",
+      "group": "original-device-swift",
+      "detail": "ios"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/LaunchEngine.o",
+      "source": null,
+      "status": "swift-required-no-exact-retained-object",
+      "group": "original-device-swift",
+      "detail": "ios"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/SplashScreenManager.o",
+      "source": null,
+      "status": "swift-required-no-exact-retained-object",
+      "group": "original-device-swift",
+      "detail": "ios"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/TranslateViewController.o",
+      "source": null,
+      "status": "swift-required-no-exact-retained-object",
+      "group": "original-device-swift",
+      "detail": "ios"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/UIPressProxy.o",
+      "source": null,
+      "status": "swift-required-no-exact-retained-object",
+      "group": "original-device-swift",
+      "detail": "ios"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/VSyncClient.o",
+      "source": null,
+      "status": "swift-required-no-exact-retained-object",
+      "group": "original-device-swift",
+      "detail": "ios"
+    },
+    {
+      "target": "obj/BUILD_DIR/gen/flutter/impeller/renderer/mtl/embed_mtl_compute_shaders.compute_shaders.o",
+      "source": "gen/flutter/impeller/renderer/mtl/compute_shaders.cc",
+      "status": "missing-exact-retained-payload",
+      "group": "offline-metal-shader-generated-embed",
+      "detail": "original iOS15 device embed"
+    },
+    {
+      "target": "obj/BUILD_DIR/gen/flutter/impeller/entity/mtl/embed_mtl_entity_shaders.entity_shaders.o",
+      "source": "gen/flutter/impeller/entity/mtl/entity_shaders.cc",
+      "status": "missing-exact-retained-payload",
+      "group": "offline-metal-shader-generated-embed",
+      "detail": "original iOS15 device embed"
+    },
+    {
+      "target": "obj/BUILD_DIR/gen/flutter/impeller/entity/mtl/embed_mtl_framebuffer_blend_entity_shaders.framebuffer_blend_shaders.o",
+      "source": "gen/flutter/impeller/entity/mtl/framebuffer_blend_shaders.cc",
+      "status": "missing-exact-retained-payload",
+      "group": "offline-metal-shader-generated-embed",
+      "detail": "original iOS15 device embed"
+    },
+    {
+      "target": "obj/BUILD_DIR/gen/flutter/impeller/entity/mtl/embed_mtl_modern_entity_shaders.modern_shaders.o",
+      "source": "gen/flutter/impeller/entity/mtl/modern_shaders.cc",
+      "status": "missing-exact-retained-payload",
+      "group": "offline-metal-shader-generated-embed",
+      "detail": "original iOS15 device embed"
+    },
+    {
+      "target": "obj/flutter/third_party/dart/runtime/bin/common_embedder_dart_io.process_macos.o",
+      "source": "../../flutter/third_party/dart/runtime/bin/process_macos.cc",
+      "status": "missing-exact-retained-payload",
+      "group": "dart-darwin-runtime",
+      "detail": "process_macos.cc"
+    },
+    {
+      "target": "obj/flutter/third_party/dart/runtime/bin/common_embedder_dart_io.security_context_macos.o",
+      "source": "../../flutter/third_party/dart/runtime/bin/security_context_macos.cc",
+      "status": "missing-exact-retained-payload",
+      "group": "dart-darwin-runtime",
+      "detail": "security_context_macos.cc"
+    },
+    {
+      "target": "obj/flutter/third_party/dart/runtime/bin/libdart_builtin.thread_macos.o",
+      "source": "../../flutter/third_party/dart/runtime/bin/thread_macos.cc",
+      "status": "missing-exact-retained-payload",
+      "group": "dart-darwin-runtime",
+      "detail": "thread_macos.cc"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/common/framework/Source/framework_common.FlutterBinaryMessengerRelay.o",
+      "source": "../../flutter/shell/platform/darwin/common/framework/Source/FlutterBinaryMessengerRelay.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "direct-generated-swift-header-dependency",
+      "detail": "Common"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/common/InternalFlutterSwiftCommon/Logger.o",
+      "source": null,
+      "status": "swift-required-no-exact-retained-object",
+      "group": "original-device-swift",
+      "detail": "common"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/common/InternalFlutterSwiftCommon/Tracing+TraceScope.o",
+      "source": null,
+      "status": "swift-required-no-exact-retained-object",
+      "group": "original-device-swift",
+      "detail": "common"
+    },
+    {
+      "target": "obj/flutter/shell/platform/darwin/graphics/graphics.FlutterDarwinContextMetalImpeller.o",
+      "source": "../../flutter/shell/platform/darwin/graphics/FlutterDarwinContextMetalImpeller.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "darwin-graphics-embedding",
+      "detail": "FlutterDarwinContextMetalImpeller.mm"
+    },
+    {
+      "target": "obj/flutter/shell/platform/embedder/embedder_as_internal_library.embedder_surface_metal_impeller.o",
+      "source": "../../flutter/shell/platform/embedder/embedder_surface_metal_impeller.mm",
+      "status": "missing-exact-retained-payload",
+      "group": "darwin-graphics-embedding",
+      "detail": "embedder_surface_metal_impeller.mm"
+    }
+  ],
+  "conclusion": "One reported undefined name is not the 57 missing objects' complete downstream link closure. New genuine objects can introduce further references. Independent system-provider diagnostic does not establish current binary ABI or runtime; no complete framework has linked."
+}
