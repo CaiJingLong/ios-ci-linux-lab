@@ -1,0 +1,153 @@
+name: Artifact-only coverage of exact Impeller shaders (iOS18 AIR)
+on:
+  push:
+    branches: [engine-spirv2air-offline-probe]
+    paths: ['.github/workflows/linux-spirv2air-coverage.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  classify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Restore verified compiler and exact prior GN shader outputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p lab-output/spirv2air-coverage
+          while read -r name id sha; do
+            timeout 90s gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$name.zip"
+            echo "$sha  $RUNNER_TEMP/$name.zip" | sha256sum -c
+            unzip -q "$RUNNER_TEMP/$name.zip" -d "$RUNNER_TEMP/$name"
+            echo "$name $id $sha" >> lab-output/spirv2air-coverage/input-artifacts.txt
+          done <<'PINS'
+          entity 18241298655 8f0e77a62ea3804083a9b1cca6dd87cf64b2ed4ad5723ab080e4f77cbab833da
+          compute 18246771537 6b56d58b40b7f3645278e5160c3c860df0b4b3a3ccd3e5be4a4da23e2d09ca65
+          converter 18290279615 b90512bc36e29515c05f9850f2ccfd1f4e60b356838d3d38a7867e9a361e133b
+          PINS
+          chmod u+x "$RUNNER_TEMP/converter/spirv2air_cli"
+          "$RUNNER_TEMP/converter/spirv2air_cli" --version
+          sha256sum "$RUNNER_TEMP/converter/spirv2air_cli"
+      - name: Check only diagnostic tools (no compiler rebuild)
+        run: |
+          set -euo pipefail
+          if ! command -v spirv-val; then
+            timeout 90s sudo apt-get update -qq
+            timeout 3m sudo apt-get install -y --no-install-recommends spirv-tools
+          fi
+          for x in llvm-dis-20 llvm-dis-19 llvm-dis-18 llvm-dis; do if command -v "$x"; then echo "AIR_LLVM_DIS=$(command -v "$x")" >> "$GITHUB_ENV"; exit 0; fi; done
+          exit 1
+      - name: Classify all exact inputs; retain errors, reflection mapping and successful AIR
+        run: |
+          set -euo pipefail
+          python3 - "$GITHUB_WORKSPACE/lab-output/spirv2air-coverage" "$RUNNER_TEMP" <<'PY'
+          import pathlib, re, subprocess, hashlib, json, struct, sys, shutil, os, collections
+          out,tmp=map(pathlib.Path,sys.argv[1:]); out=out.resolve(); cli=tmp/'converter/spirv2air_cli'; llvm_dis=os.environ['AIR_LLVM_DIS']
+          sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          def run(args,log):
+              p=subprocess.run([str(a) for a in args],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=25)
+              log.write_text(p.stdout);return p
+          def inspect(path,name,stage,ver):
+              b=path.read_bytes();assert b[:4]==b'MTLB'
+              major,minor=struct.unpack_from('<HH',b,6); platform=struct.unpack_from('<H',b,4)[0]; ftype,os=b[10:12]; omin=struct.unpack_from('<HH',b,12)
+              total,fo,fs,po,ps,qo,qs,bo,bs=struct.unpack_from('<9Q',b,16)
+              assert (platform,ftype,os,omin,total,fo)==(1,0,0x82,(ver,0),len(b),88),(platform,ftype,os,omin,total,fo)
+              assert fo+4+fs+4==po and po+ps==qo and qo+qs==bo and bo+bs==len(b)
+              assert struct.unpack_from('<I',b,fo)[0]==1
+              pos=fo+4;size=struct.unpack_from('<I',b,pos)[0];end=pos+size;pos+=4;tags={}
+              while b[pos:pos+4]!=b'ENDT':
+                  tag=b[pos:pos+4].decode();n=struct.unpack_from('<H',b,pos+4)[0];pos+=6;tags[tag]=b[pos:pos+n];pos+=n;assert pos<=end
+              assert pos+4==end
+              assert len(tags['TYPE'])==1 and tags['TYPE'][0]==stage
+              assert struct.unpack('<Q',tags['MDSZ'])[0]==bs and struct.unpack('<3Q',tags['OFFT'])==(0,0,0)
+              air=b[bo:bo+bs]
+              assert tags['HASH']==hashlib.sha256(air).digest(),name
+              assert air[:4] in [bytes.fromhex('4243c0de'),bytes.fromhex('dec0170b')],air[:4].hex()
+              airfile=out/(name+'.air');airfile.write_bytes(air)
+              ll=out/(name+'.air.ll'); dis=run([llvm_dis,airfile,'-o',ll],out/(name+'.llvm-dis.log'))
+              ir=ll.read_text() if dis.returncode==0 else ''
+              return {'metallib_sha256':sha(path),'air_sha256':sha(airfile),'bytes':len(b),'platform':platform,'os_marker':hex(os),'min_ios':omin[0],'file_version':[major,minor],'function':tags['NAME'].rstrip(b'\0').decode(),'stage':stage,'air_language_version':list(struct.unpack('<4H',tags['VERS'])),'llvm_dis_exit':dis.returncode,'air_ir_triple':next((l for l in ir.splitlines() if l.startswith('target triple')),None)}
+          root=tmp/'entity'; m=json.loads((root/'actual-reflection-manifest.json').read_text())
+          assert m['engine_source_commit']=='95122026668d749d712dbdb069255e7385e5029f' and m['official_linux_impellerc_sha256']=='6e4c6cccd112489dd25c3e2f3f6768ace08b5dc74389aea7d613aa96d50765b7'
+          rows=[]
+          for row in m['actions']:
+              if row['exit']!=0:continue
+              files={k:(root/'actual-impellerc-output'/pathlib.Path(v['path']).name,v['sha256']) for k,v in row['files'].items()}
+              if not all(k in files for k in ['--spirv','--sl','--reflection-json']):continue
+              rows.append((pathlib.Path(row['shader']).name,row['shader'],row['source_sha256'],row['command'],files['--spirv'],files['--sl'],files['--reflection-json']))
+          croot=tmp/'compute'
+          for row in json.loads((croot/'native-object-manifest.json').read_text()):
+              if not row.get('generation_verified') or not row.get('exact_graph_command_match'):continue
+              files={k:(croot/'generated'/v['path'],v['sha256']) for k,v in row.get('generated_outputs',{}).items()}
+              if not all(k in files for k in ['spirv','sl','reflection-json']):continue
+              name=pathlib.Path(row['source']).name.removesuffix('.cc')
+              rows.append((name,'renderer/'+name,row['shader_sha256'],row['original_action'],files['spirv'],files['sl'],files['reflection-json']))
+          counts=collections.Counter(pathlib.Path(x[0]).suffix for x in rows)
+          print('INPUT_INVENTORY',len(rows),counts,flush=True)
+          assert len(rows)==67 and counts=={'.vert':16,'.frag':48,'.comp':3},(len(rows),counts)
+          assert len({x[0] for x in rows})==67
+          records=[]
+          for name,source,source_sha,command,spv,msl,reflection in rows:
+              stage={'.vert':0,'.frag':1,'.comp':2}[pathlib.Path(name).suffix]
+              r={'shader':name,'stage':stage,'upstream_source':source,'source_sha256':source_sha,'upstream_command':command,'original_ios15_replacement':False};records.append(r)
+              try:
+                  assert '--metal-ios' in command and '--entry-point-prefix=imp_' in command
+                  for p,h in [spv,msl,reflection]:assert sha(p)==h,(p,h)
+                  r.update(spirv_sha256=spv[1],msl_sha256=msl[1],reflection_sha256=reflection[1])
+                  for f,suffix in [(spv,'.spv'),(msl,'.metal'),(reflection,'.json')]:shutil.copyfile(f[0],out/(name+suffix))
+                  q=run(['spirv-val',spv[0]],out/(name+'.spirv-val.log'));r['spirv_val_exit']=q.returncode;assert q.returncode==0,q.stdout
+                  asm=out/(name+'.spvasm');q=run(['spirv-dis',spv[0],'-o',asm],out/(name+'.spirv-dis.log'));assert q.returncode==0,q.stdout
+                  txt=asm.read_text();ref=json.loads(reflection[0].read_text());metal=msl[0].read_text();entry=ref['entrypoint']
+                  assert re.search(r'\b'+re.escape(entry)+r'\s*\(',metal)
+                  r['entry']=entry
+                  bindings=[];expected={'buffer':[],'texture':[],'sampler':[]}
+                  for x in ref['buffers']:
+                      slot=x['ext_res_0']; assert 0<=slot<64
+                      expected['buffer'].append(slot);bindings+=['--buffer',f"{x['set']}:{x['binding']}:{slot}"]
+                  for x in ref['sampled_images']:
+                      dtype=x['descriptor_type']
+                      if dtype!='DescriptorType::kSampledSampler':
+                          slot=x['ext_res_0'];assert 0<=slot<128
+                          expected['texture'].append(slot);bindings+=['--texture',f"{x['set']}:{x['binding']}:{slot}"]
+                      if dtype=='DescriptorType::kSampledImage':expected['sampler'].append(x['ext_res_1'])
+                      elif dtype=='DescriptorType::kSampledSampler':expected['sampler'].append(x['ext_res_0'])
+                  msl_slots={k:sorted(set(map(int,re.findall(r'\[\['+k+r'\((\d+)\)\]\]',metal)))) for k in expected}
+                  r['reflection_slots']=expected;r['msl_slots']=msl_slots;r['bindings']=bindings
+                  r['reflection_msl_slots_match']=all(sorted(set(expected[k]))==msl_slots[k] for k in expected)
+                  dest=out/(name+'.metallib')
+                  args=[cli,spv[0],dest,'--platform','ios','--min-os','18','--entry-point',entry]+bindings
+                  if stage==1:args+=['--direct-bindings']
+                  r['unmapped_sampler_slots']=expected['sampler']
+                  # Always classify untouched input first. Only retry alteration already proven on exact solid_fill input.
+                  q=run(args,out/(name+'.translate.log'));r['original_translate_exit']=q.returncode;r['original_diagnostic']=q.stdout[-2000:]
+                  if q.returncode!=0 and name=='solid_fill.frag':
+                      exact=tmp/'converter/solid_fill.frag.normalized.spv'
+                      assert sha(spv[0])=='4b0264cb237c7d360f4b3de585dab7a9bb74e8d192eb058e9db40fe4de63d6fe'
+                      assert sha(exact)=='d2845b1e09c86c148ad1d4b27cac141b2f6680ed471c402eb434a9a811b6716d'
+                      args[1]=exact;r['adaptation']='Previously verified exact coordinate-independent solid_fill OriginLowerLeft -> OriginUpperLeft only';r['normalized_sha256']=sha(exact)
+                      q=run(args,out/(name+'.adapted-translate.log'))
+                  r['translate_exit']=q.returncode;r['diagnostic']=q.stdout[-2000:]
+                  if q.returncode==0:
+                      r.update(inspect(dest,name,stage,18));assert r['function']==entry
+                      assert r['llvm_dis_exit']==0 and r['air_ir_triple']=='target triple = "air64_v27-apple-ios18.0.0"'
+                      ir=(out/(name+'.air.ll')).read_text();assert re.search(r'\bdefine\b[^\n]*@'+re.escape(entry)+r'\(',ir)
+                      md={k:[l for l in ir.splitlines() if f'!"air.{k}"' in l] for k in expected}
+                      actual={k:sorted(int(x) for l in lines for x in re.findall(r'!"air.location_index", i32 (\d+), i32 1',l)) for k,lines in md.items()}
+                      r['air_slots']=actual;r['resource_metadata']=md
+                      r['exact_entry_and_resource_slots_match']=r['reflection_msl_slots_match'] and all(sorted(expected[k])==actual[k] for k in expected)
+                      dup=out/(name+'.replay.metallib');args[2]=dup;rr=run(args,out/(name+'.replay.log'));assert rr.returncode==0 and sha(dup)==sha(dest);dup.unlink();r['deterministic']=True
+              except Exception as e:r['probe_error']=repr(e)
+              print('SHADER_RESULT',json.dumps({k:v for k,v in r.items() if k not in ['upstream_command','resource_metadata']}),flush=True)
+          summary={'results':records,'inputs':len(records),'stages':dict(counts),'valid_input_count':sum(r.get('spirv_val_exit')==0 for r in records),'original_translate_count':sum(r.get('original_translate_exit')==0 for r in records),'verified_container_count':sum(r.get('deterministic',False) for r in records),'entry_slot_match_count':sum(r.get('exact_entry_and_resource_slots_match',False) and r.get('deterministic',False) for r in records),'diagnostics':dict(collections.Counter(r.get('diagnostic') or r.get('probe_error') or 'translated' for r in records)),'device_runtime_verified':False,'upstream_ios15_metallib_replacement_count':0}
+          (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print('SUMMARY',json.dumps({k:v for k,v in summary.items() if k!='results'}),flush=True)
+          assert summary['valid_input_count']==67
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: linux-spirv2air-coverage
+          path: lab-output/spirv2air-coverage
+          retention-days: 30
+          if-no-files-found: error
