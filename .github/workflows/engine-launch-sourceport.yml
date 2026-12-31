@@ -1,0 +1,25 @@
+name: Genuine LaunchEngine source port and original AppDelegate startup consumer
+on:
+  push:
+    branches: [engine-vsync-objc-sourceport-20261231]
+    paths:
+      - 'swift-launch-sourceport/**'
+      - '.github/workflows/engine-launch-sourceport.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  current-startup-consumer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - run: bash swift-launch-sourceport/build.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: launch-source-port-and-appdelegate
+          path: lab-output/swift-launch-sourceport
+          retention-days: 90
