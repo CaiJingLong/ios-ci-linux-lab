@@ -1,0 +1,60 @@
+name: Exact residual link target slot readback no codegen
+on:
+  push:
+    branches: [engine-exact-final-eight-slot-inventory-20261231]
+    paths: ['.github/workflows/engine-exact-final-eight-slot-inventory.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify latest strict manifest against exact ordered canonical graph
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p lab-output/exact-final-eight-slot-inventory
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18332210751/zip" > "$RUNNER_TEMP/strict.zip"
+          echo '348e889b69e06446861b5071b5cc627c828c37c9a4554116cece83d7b0a66e7f  '"$RUNNER_TEMP/strict.zip" | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18328778246/zip" > "$RUNNER_TEMP/canonical.zip"
+          echo '8ac2845f917dc0d3edf4b762629bf144df66e4f6b83a9559d57632d37670da80  '"$RUNNER_TEMP/canonical.zip" | sha256sum -c
+          python3 - "$RUNNER_TEMP" lab-output/exact-final-eight-slot-inventory <<'PY'
+          import sqlite3,pathlib,zipfile,json,sys
+          work,out=map(pathlib.Path,sys.argv[1:]);strict=zipfile.ZipFile(work/"strict.zip");cz=zipfile.ZipFile(work/"canonical.zip")
+          selected=json.loads(strict.read("selected-inputs.json"));batch=json.loads(strict.read("batch-variant-inputs.json"));summary=json.loads(strict.read("summary.json"))
+          assert summary["canonical_original_targets_retained"]==3035 and summary["batched_profile_slots"]==3069 and summary["proof_excluded"]==3
+          original=json.loads(cz.read("link-required-map.json"));assert len(original)==3077
+          (work/"index.sqlite").write_bytes(cz.read("symbol-provider-index.sqlite"));db=sqlite3.connect(work/"index.sqlite");db.row_factory=sqlite3.Row
+          rowmap={r["target"]:r for r in original};assert len(rowmap)==3077
+          initial={r["target"] for r in selected["target_order"] if r["native_sha256"]}
+          assert len(initial)==3017
+          extras=set(batch["previous_profile_variants"])|{r["target"] for r in batch["new_variants"]}
+          assert len(extras)==52 and not(initial&extras)
+          all_selected=initial|extras;assert len(all_selected)==3069 and all_selected<=set(rowmap)
+          excluded={r["target"] for r in selected["excluded"]}
+          assert len(excluded)==3 and not excluded&all_selected
+          absent=set(rowmap)-all_selected
+          genuine=absent-excluded;assert len(absent)==8 and len(genuine)==5
+          report={"strict_run":52968602313,"original_index":3035,"same_pin_source":"95122026668d749d712dbdb069255e7385e5029f","selected_slots":len(all_selected),"actual_unrepresented_count":len(genuine),"proof_only_excluded_count":len(excluded),"unrepresented":[],"proof_only":[]}
+          for t in sorted(absent):
+           record={"ordered_identity":rowmap[t],"classification":"proof-only-retained-but-excluded" if t in excluded else "no-original-or-profile-selected"}
+           ti=db.execute("SELECT * FROM targets WHERE target=?",(t,)).fetchone()
+           if ti:record["canonical_target_record"]=dict(ti)
+           mappings=[dict(r) for r in db.execute("SELECT DISTINCT m.*,o.status object_status,o.kind,d.disposition FROM mappings m JOIN objects o USING(sha256) LEFT JOIN dispositions d USING(sha256) WHERE target=?",(t,))]
+           for m in mappings:
+            m["symbols"]=[dict(r) for r in db.execute("SELECT symbol,direction,binding FROM symbols WHERE sha256=?",(m["sha256"],))]
+            m["locations"]=[dict(r) for r in db.execute("SELECT a.id,a.label,a.zip_sha256,a.run_id,a.head_sha,o.location,o.occurrence_policy FROM occurrences o JOIN artifacts a ON a.id=o.artifact_id WHERE o.sha256=?",(m["sha256"],))]
+           record["retained_mappings"]=mappings
+           report["proof_only" if t in excluded else "unrepresented"].append(record)
+           display={"target":t,"scope":rowmap[t].get("scope"),"source":rowmap[t].get("source"),"status":rowmap[t].get("status"),"classification":record["classification"],"retained_native":rowmap[t].get("native_sha256"),"retained_ir":rowmap[t].get("ir_sha256"),"mapped_hashes":[{"sha":m["sha256"],"object_status":m["object_status"],"disposition":m["disposition"],"symbol_count":len(m["symbols"])} for m in mappings]}
+           print("EXACT_RESIDUAL_SLOT",json.dumps(display),flush=True)
+          (out/"exact-residual-inventory.json").write_text(json.dumps(report,indent=2)+"\n")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exact-final-eight-slot-inventory
+          path: lab-output/exact-final-eight-slot-inventory
+          retention-days: 90
