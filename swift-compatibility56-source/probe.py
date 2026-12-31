@@ -1,4 +1,4 @@
-import concurrent.futures, hashlib, json, pathlib, re, shutil, subprocess, sys
+import concurrent.futures, hashlib, json, pathlib, re, shutil, struct, subprocess, sys
 w,o,sdk=map(pathlib.Path,sys.argv[1:]); swift=w/"swift"; llvm=w/"llvm"
 def run(args,**kw): return subprocess.run([str(x) for x in args],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,**kw)
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -85,10 +85,54 @@ abi_result=run([clang,*flags,"-fsyntax-only",abi],timeout=60)
 (o/"public-pthread-abi-check.log").write_text(abi_result.stdout)
 print("PUBLIC_PTHREAD_ABI_CHECK",abi_result.returncode,abi_result.stdout,flush=True)
 (o/"profile.json").write_text(json.dumps({"target":"arm64-apple-ios15.0","upstream_default_compat_min":"7.0","profile":"candidate consumer-specific public declarations; not full Xcode toolchain","flags":flags,"swift_source":"51bb1b87378c36f0b1dc9cfbb5491d6bb4af3ac2","llvm_release_source":"fb5f84d903a3b4e7aea15cd5666598a46f56c833","libcxx_apple_cache_sha256":sha(llvm/"libcxx/cmake/caches/Apple.cmake"),"targets":[{"path":str(p.relative_to(swift)),"blob":blob(p),"sha256":sha(p)} for p in sources+thread]},indent=2))
+
+# Preserve previous active and intentional empty native evidence by exact profile,
+# exact source hash and exact retained object bytes. Restore missing source only.
+oldprofile=json.loads((w/"prior/profile.json").read_text())
+newprofile=json.loads((o/"profile.json").read_text())
+assert oldprofile==newprofile, "compile profile mismatch; cannot reuse prior native"
+previous=json.loads((w/"prior/summary.json").read_text())
+prior_ok={r["path"]:r for r in previous["results"] if r["exit"]==0}
+assert len(prior_ok)==8
+def native_audit(dst):
+    b=dst.read_bytes()
+    magic,cpu,sub,filetype,ncmds,sizecmd,flags0,res=struct.unpack_from("<IIIIIIII",b)
+    assert magic==0xfeedfacf and cpu==0x0100000c and filetype==1, dst
+    off=32; platform=None; minos=None; syms=None
+    for i in range(ncmds):
+        cmd,sz=struct.unpack_from("<II",b,off)
+        if cmd==0x32: platform,minos=struct.unpack_from("<II",b,off+8)
+        if cmd==0x25: platform=2; minos=struct.unpack_from("<I",b,off+8)[0]
+        if cmd==2: syms=struct.unpack_from("<IIII",b,off+8)
+        off+=sz
+    assert platform==2 and minos==0xf0000, (dst,platform,minos)
+    undefined=[]; defined=[]
+    if syms:
+        so,n,stroff,strsize=syms
+        for i in range(n):
+            strx,t,sect,desc,val=struct.unpack_from("<IBBHQ",b,so+16*i)
+            if t&1 and not t&0xe0:
+                end=b.find(b"\0",stroff+strx,stroff+strsize)
+                name=b[stroff+strx:end].decode(errors="replace")
+                (undefined if t&0xe==0 else defined).append(name)
+    return {"platform":platform,"minos":minos,"undefined":sorted(set(undefined)),"defined":sorted(set(defined))}
+
 objects=o/"native"; objects.mkdir()
 def try_one(p):
     tag=str(p.relative_to(swift)).replace("/","_")
     dst=objects/(tag+".o")
+    path=str(p.relative_to(swift))
+    if path in prior_ok:
+        old=prior_ok[path]; old_object=w/"prior/native"/(tag+".o")
+        assert sha(old_object)==old["native_sha256"]
+        shutil.copyfile(old_object,dst)
+        audit=native_audit(dst)
+        if p.name=="MutexPThread.cpp":
+            must={"_pthread_rwlock_init","_pthread_rwlock_destroy","_pthread_rwlock_rdlock","_pthread_rwlock_wrlock","_pthread_rwlock_unlock"}
+            assert must<=set(audit["undefined"]),audit
+            assert not any("UNIX2003" in x for x in audit["undefined"])
+        result=old|{"reused_verified_previous":True,"native_audit":audit}
+        print("REUSED_NATIVE",json.dumps(result),flush=True);return result
     args=[clang,*flags,"-c",p,"-o",dst]
     r=run(args,timeout=120)
     (o/(tag+".log")).write_text(r.stdout)
@@ -97,12 +141,13 @@ def try_one(p):
     if r.returncode==0:
         assert dst.read_bytes()[:4]==b"\xcf\xfa\xed\xfe",p
         result["native_sha256"]=sha(dst)
+        result["native_audit"]=native_audit(dst)
         if (w/"toolchain/usr/bin/llvm-nm").exists():
             nm=run([w/"toolchain/usr/bin/llvm-nm","-a",dst],check=True)
             (o/(tag+".nm")).write_text(nm.stdout)
     print(json.dumps(result),flush=True);return result
 with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: results=list(pool.map(try_one,sources+thread))
-summary={"attempted":len(results),"passed":sum(r["exit"]==0 for r in results),"results":results,"genuine_full_archive":False}
+summary={"represented":len(results),"compiled_this_run":sum(not r.get("reused_verified_previous") for r in results),"reused":sum(bool(r.get("reused_verified_previous")) for r in results),"passed":sum(r["exit"]==0 for r in results),"results":results,"genuine_full_archive":False}
 if abi_result.returncode==0 and summary["passed"]==15 and not any(r.get("native_sha256")=="ce1b09138d710fbb43d53960bca9c7322f6d2f4a2c6b464ab9c241e3daa7fa1c" and r["path"] in [str(p.relative_to(swift)) for p in sources if p.name!="AsyncLet.cpp"] for r in results):
     # Even all compiled only becomes a verified source closure if target members
     # and hook tables/actual runtime imports can be independently examined.

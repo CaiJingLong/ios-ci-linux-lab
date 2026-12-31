@@ -9,6 +9,11 @@ gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18332821458/zip" > "$w/toolch
 echo "b1f407f1ddf307411cebe73e7483ca5afb124162d6cb4760e122b67ffc6127d6  $w/toolchain-proof.zip" | sha256sum -c
 unzip -p "$w/toolchain-proof.zip" toolchain-sha256.txt > "$o/toolchain-sha256.txt"
 rm "$w/toolchain-proof.zip"
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18334135586" > "$o/previous-group-proof.json"
+jq -e '.id==18334135586 and .workflow_run.id==52974260897 and .digest=="sha256:22f937331c67867fc9372e9e70c92245738d18eae32a1e5f9c4e678d4398d4c9"' "$o/previous-group-proof.json"
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18334135586/zip" > "$w/previous-group.zip"
+echo "22f937331c67867fc9372e9e70c92245738d18eae32a1e5f9c4e678d4398d4c9  $w/previous-group.zip" | sha256sum -c
+mkdir -p "$w/prior"; unzip -q "$w/previous-group.zip" -d "$w/prior"; rm "$w/previous-group.zip"
 unset GH_TOKEN GITHUB_TOKEN
 curl -fLsS --retry 2 --max-time 60 https://raw.githubusercontent.com/apple-oss-distributions/Libc/71bbe350ab79eef58113991d817ccc6165061a64/include/unistd.h -o "$o/public-Apple-Libc-unistd.h"
 test "$(git hash-object "$o/public-Apple-Libc-unistd.h")" = c5b71680b8824d8bfc6dc9f6b14aebcc1d9c9693
@@ -34,7 +39,7 @@ fetch() {
   timeout 3m git -C "$dest" checkout --detach FETCH_HEAD
   test "$(git -C "$dest" rev-parse HEAD)" = "$pin"
 }
-fetch "$w/swift" https://github.com/swiftlang/swift.git 51bb1b87378c36f0b1dc9cfbb5491d6bb4af3ac2 include stdlib/include stdlib/toolchain stdlib/public/SwiftShims lib/Threading &
+fetch "$w/swift" https://github.com/swiftlang/swift.git 51bb1b87378c36f0b1dc9cfbb5491d6bb4af3ac2 include stdlib/include stdlib/toolchain stdlib/public lib/Threading &
 p1=$!
 fetch "$w/llvm" https://github.com/swiftlang/llvm-project.git fb5f84d903a3b4e7aea15cd5666598a46f56c833 libcxx/include libcxx/cmake libcxx/vendor libcxxabi/include llvm/include cmake/Modules &
 p2=$!
