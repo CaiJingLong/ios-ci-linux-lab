@@ -1,0 +1,37 @@
+[
+  {
+    "shard_id": "jan15-essential-01",
+    "artifact_id": 18291675292,
+    "run_id": 52871316985,
+    "producer_head": "8a63b03816942e6bc9f009c0bb6da71a7d1deea1",
+    "zip_sha256": "7591a9972eeed08a950a4703ff6d2433415549f976800c79e04a6b46481c9e05",
+    "zip_bytes": 49005554,
+    "expires_at": "2027-03-31T00:33:12Z",
+    "bundle_sha256": "b2ccf2d6ce5a70286a4c964f6fdf194cfe16d7cdff1e1d866acdec7aeaa63f6e",
+    "bundle_bytes": 48994508,
+    "objects": 656,
+    "native": 592,
+    "ir": 64,
+    "distinct_targets": 656,
+    "raw_bytes": 177969640,
+    "cumulative_charged_zip_bytes": 49005554,
+    "cap": 350000000,
+    "covered_hashes": 818
+  },
+  {
+    "shard_id": "jan15-essential-02",
+    "artifact_id": 18289664815,
+    "run_id": 52871316985,
+    "producer_head": "8a63b03816942e6bc9f009c0bb6da71a7d1deea1",
+    "zip_sha256": "742279f54bde5392d62bcc78da4ce9b589c802e2cdf9ef9d8b43a70dff427fc0",
+    "zip_bytes": 18852083,
+    "expires_at": "2027-03-31T00:33:12Z",
+    "bundle_sha256": "5c4048e3a69bc464a7929a9391d8312f59f2e4cd4b2b0f7dd4a76ee878a52708",
+    "bundle_bytes": 18848703,
+    "objects": 81,
+    "native": 81,
+    "ir": 0,
+    "distinct_targets": 81,
+    "raw_bytes": 87874672
+  }
+]
