@@ -1,0 +1,172 @@
+name: Actual TextInput bounded public API source-port repair
+on:
+  push:
+    branches: [engine-textinput-public-api-port-20261231]
+    paths: ['.github/workflows/engine-textinput-public-api-port.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  text-input:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify current original inventory and existing real source-port evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18325914542/zip" > "$RUNNER_TEMP/textinput-canonical.zip"
+          echo 'e9dde57bfafdbbe8fc0913b78c31179f8e1968fb7ba6324ebb180b81694ea34b  '"$RUNNER_TEMP/textinput-canonical.zip" | sha256sum -c
+          unzip -p "$RUNNER_TEMP/textinput-canonical.zip" symbol-provider-index.sqlite > "$RUNNER_TEMP/textinput-canonical.sqlite"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18321808100/zip" > "$RUNNER_TEMP/prior-uipress.zip"
+          echo 'ef4ff26f79874931cfdef1c86a74940aee3d9ed01288de9b86462c4a9832b239  '"$RUNNER_TEMP/prior-uipress.zip" | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18220471653/zip" > "$RUNNER_TEMP/prior-logger.zip"
+          echo '1fc07e2aa8ca01ece0d56328d9e512eb0c26e16920ee6e3b1d96b6108bc3f3e6  '"$RUNNER_TEMP/prior-logger.zip" | sha256sum -c
+      - name: Compile actual complete current FlutterTextInputPlugin source-port with no implementation changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PATCH_PY'
+          from pathlib import Path
+          p=Path("engine-flutter-view-exact/compile.py");s=p.read_text()
+          s=s.replace('selection={"flutter_framework_source.FlutterView.o":"af49675c6b2341715c3dd81930c9a61d814bd5d9"}','selection={"flutter_framework_source.FlutterTextInputPlugin.o":"6bdf30982476e7ea7276180c8078551b905ef010"}')
+          anchor='assert len(rows)==len(selection)'
+          assert s.count(anchor)==1
+          s=s.replace(anchor,anchor+r'''
+          import sqlite3,difflib
+          db=sqlite3.connect(str(pathlib.Path(os.environ["RUNNER_TEMP"])/"textinput-canonical.sqlite"))
+          assert db.execute("PRAGMA integrity_check").fetchone()[0]=="ok"
+          for row in rows:
+           r=db.execute("SELECT source,command_json FROM targets WHERE target=?",(row["target"],)).fetchone()
+           assert r and r[0]==row["source"] and json.loads(r[1])==json.loads(row["target_record"][3])
+           assert db.execute("SELECT COUNT(*) FROM mappings JOIN objects USING(sha256) WHERE target=? AND status IN ('verified-native','verified-ir-not-native')",(row["target"],)).fetchone()[0]==0
+          db.close()
+          ''')
+          needle='  m.update(source_change="none",source_sha256=sha(p))'
+          s=s.replace(needle,needle+r'''
+            umbrella='#import "flutter/shell/platform/darwin/common/InternalFlutterSwiftCommon/InternalFlutterSwiftCommon.h"'
+            original=p.read_text();replacement='#import "FlutterLogger.h"'
+            assert original.count(umbrella)==1
+            after=original.replace(umbrella,replacement)
+            assert after.replace(replacement,umbrella)==original
+            before_api=after
+            changes={"options:kNilOptions":"options:0","UITextWritingDirectionNatural":"NSWritingDirectionNatural","(UITextWritingDirection)":"(NSWritingDirection)","UI_USER_INTERFACE_IDIOM()":"[UIDevice currentDevice].userInterfaceIdiom"}
+            counts={a:after.count(a) for a in changes}
+            assert counts=={"options:kNilOptions":1,"UITextWritingDirectionNatural":1,"(UITextWritingDirection)":2,"UI_USER_INTERFACE_IDIOM()":1},counts
+            for a,b in changes.items():after=after.replace(a,b)
+            (d/"public-equivalent-api-only.patch").write_text("".join(difflib.unified_diff(before_api.splitlines(True),after.splitlines(True),fromfile="bridge-import-port",tofile="public-api-port")))
+            p.write_text(after)
+            (d/"logger-import-only.patch").write_text("".join(difflib.unified_diff(original.splitlines(True),after.splitlines(True),fromfile="upstream",tofile="explicit-source-port")))
+            contract=p.parent/"FlutterKeySecondaryResponder.h"
+            assert subprocess.check_output(["git","hash-object",str(contract)],text=True).strip()=="bf06b44512c813fd4a4b7bbe66a3cf02cdabe1a5"
+            before=contract.read_text();swi='#import "flutter/shell/platform/darwin/ios/InternalFlutterSwift/InternalFlutterSwift.h"';rep='#import "FlutterUIPressProxy.h"'
+            assert before.count(swi)==1
+            adapted=before.replace(swi,rep);assert adapted.replace(rep,swi)==before
+            contract.write_text(adapted)
+            (d/"secondary-contract-import-only.patch").write_text("".join(difflib.unified_diff(before.splitlines(True),adapted.splitlines(True),fromfile="upstream",tofile="explicit-source-port")))
+            m.update(source_change="explicit proven Logger and UIPress import changes; 5 deprecated public API equivalents; no algorithm changes",port_source_sha256=sha(p),profile="actual source port, no canonical original credit",exact_canonical_driver_replay=False,contract_sha256=sha(contract),diagnostic_only_flags=["-Wno-error=sign-compare"])
+            cmd.append("-Wno-error=sign-compare")
+            m["command"]=cmd
+
+          ''')
+          s=s.replace('  m["compile_exit"]=result.returncode;save()',r'''  m["compile_exit"]=result.returncode
+            import re
+            diagnostics=re.sub(r"\x1b\[[0-9;]*m","",result.stdout+result.stderr)
+            sites=re.findall(r"FlutterTextInputPlugin\.mm:(\d+):\d+: warning: .*?\[-Wsign-compare\]",diagnostics)
+            m["retained_sign_compare_warning_lines"]=sites
+            save()
+            if result.returncode==0:assert set(sites)=={"1295","1718","2203"} and len(sites)==3,sites''')
+          s=s.replace('"path_rebase_only":True','"path_rebase_only":False,"diagnostic_only_flags":["-Wno-error=sign-compare"]')
+          s=s.replace('m["historical_driver_arguments_path_rebase_only"]=True','m["historical_driver_arguments_path_rebase_only"]=False')
+          s=s.replace('"canonical_missing_index_artifact":18292078965','"canonical_missing_index_artifact":18325914542')
+          i=s.index('  assert "_OBJC_CLASS_$_FlutterView"')
+          j=s.index('  m["status"]="verified-exact-source-native"',i)
+          s=s[:i]+r'''  defs={l.split()[0] for l in (d/"defined.txt").read_text().splitlines() if l.split()}
+            assert {"_OBJC_CLASS_$_FlutterTextInputPlugin","_OBJC_METACLASS_$_FlutterTextInputPlugin","_OBJC_CLASS_$_FlutterTextInputView","_OBJC_CLASS_$_FlutterTextPosition","_OBJC_CLASS_$_FlutterTextRange"}<=defs
+            assert "_OBJC_CLASS_$_FlutterLogger" in m["observed_undefined"]
+            assert any("u_hasBinaryProperty" in v for v in m["observed_undefined"])
+            for selector in [b"initWithDelegate:\0",b"handleMethodCall:result:\0",b"showEditMenu:\0",b"reset\0",b"textInputView\0",b"handlePress:\0"]:assert selector in native.read_bytes(),selector
+          '''+s[j:]
+          s=s.replace('verified-exact-source-native','verified-port-profile-native').replace('original-flutter-view-exact-source-v1','actual-textinput-explicit-bridge-sourceport-v1').replace('"canonical_candidates":len(ok)','"canonical_candidates":0,"modified_port_candidates":len(ok)').replace('libFlutterViewExactNative','libFlutterTextInputPortNative').replace('EXACT_ORIGINAL_FLUTTER_VIEW_TARGET','ACTUAL_TEXTINPUT_PORT_TARGET').replace('EXACT_FLUTTER_VIEW_NATIVE','ACTUAL_TEXTINPUT_PORT_NATIVE').replace('exact-source-native','port-profile-native').replace('exact-source-raw','port-profile-raw')
+          p.write_text(s)
+          p=Path("engine-flutter-view-exact/build.sh");s=p.read_text()
+          mark='echo "PHASE actual complete exact original FlutterView target, no Swift bridge modifications"'
+          assert s.count(mark)==1
+          s=s.replace(mark,r'''# Two prior actually compiled and behavior-tested source-port contracts.
+          tudir="$src/flutter/shell/platform/darwin/ios/framework/Source"
+          curl -fLsS --retry 2 --max-time 60 "https://raw.githubusercontent.com/CaiJingLong/ios-ci-linux-lab/050aad7ec824d651765811b060d136661cd24a49/swift-logger-port/FlutterLogger.h" -o "$tudir/FlutterLogger.h"
+          test "$(git hash-object "$tudir/FlutterLogger.h")" = bbc4171cf036bf47cf42d370cd1579de389047aa
+          curl -fLsS --retry 2 --max-time 60 "https://raw.githubusercontent.com/CaiJingLong/ios-ci-linux-lab/64fe9a4d9932702df4ca83ce5ec1618738b21408/swift-uipress-sourceport/FlutterUIPressProxy.h" -o "$tudir/FlutterUIPressProxy.h"
+          test "$(git hash-object "$tudir/FlutterUIPressProxy.h")" = 7c3300fa442d2888cf188ce05b69f81b45c58084
+          cp "$tudir/FlutterLogger.h" "$tudir/FlutterUIPressProxy.h" "$out/"
+          # Verify the exact no-options constant from Apple's public CarbonHeaders.
+          curl -fLsS --retry 2 --max-time 60 "https://raw.githubusercontent.com/apple-oss-distributions/CarbonHeaders/214a9ae7ab3c0c78ddb50328ca226e6313c4c782/MacTypes.h" -o "$work/public-MacTypes.h"
+          test "$(git hash-object "$work/public-MacTypes.h")" = 4c308f0c401763035caac959f2960c654047eaa1
+          grep -E 'kNilOptions[[:space:]]*=[[:space:]]*0' "$work/public-MacTypes.h" > "$out/kNilOptions-public-source.txt"
+          python3 - "$sdk" "$out" <<'DOCSET'
+          import hashlib,json,pathlib,re,sys,urllib.request,urllib.parse
+          sdk,out=map(pathlib.Path,sys.argv[1:])
+          root="https://developer.apple.com/tutorials/data/documentation/uikit/"
+          cases={
+           "capture":(["uiresponder/capturetextfromcamera(_:).json","uiresponder/capturetextfromcamera:.json"],["captureTextFromCamera","void","id"]),
+           "direction":(["uitextinput/uitextwritingdirection.json","uitextwritingdirection.json"],["UITextWritingDirection","NSWritingDirection"]),
+           "idiom":(["ui_user_interface_idiom().json","ui_user_interface_idiom.json"],["UI_USER_INTERFACE_IDIOM","userInterfaceIdiom"]),
+           "device":(["uidevice/userinterfaceidiom.json"],["UIUserInterfaceIdiom","userInterfaceIdiom"]),
+          }
+          records={}
+          for name,(paths,keywords) in cases.items():
+           for path in paths:
+            url=root+urllib.parse.quote(path,safe="/.")
+            try:
+             data=urllib.request.urlopen(url,timeout=25).read();doc=json.loads(data)
+             raw=json.dumps(doc,ensure_ascii=False)
+             if all(k in raw for k in keywords):break
+            except (OSError,ValueError):continue
+           else:raise AssertionError((name,paths))
+           entity=doc.get("metadata",{}).get("externalID","")
+           declarations=set()
+           def walk(v):
+            if isinstance(v,dict):
+             if isinstance(v.get("tokens"),list):
+              try:t="".join(x["text"] for x in v["tokens"])
+              except (KeyError,TypeError):t=""
+              if t:declarations.add(t)
+             for x in v.values():walk(x)
+            elif isinstance(v,list):
+             for x in v:walk(x)
+           walk(doc)
+           records[name]={"url":url,"doc_sha256":hashlib.sha256(data).hexdigest(),"precise_identifier":entity,"declarations":sorted(declarations)}
+           if name=="capture":
+            assert entity=="c:objc(cs)UIResponder(im)captureTextFromCamera:",entity
+            decls=[x for x in declarations if re.search(r"-\s*\(void\)\s*captureTextFromCamera:\s*\([^)]*\bid\b[^)]*\)",x) and x.strip().endswith(";")]
+            assert len(decls)==1,decls
+            decl=decls[0]
+            platforms=doc.get("metadata",{}).get("platforms",[])
+            assert any(x.get("name")=="iOS" and x.get("introducedAt")=="15.0" for x in platforms),platforms
+            path=sdk/"System/Library/Frameworks/UIKit.framework/Headers/UIKit.h"
+            with path.open("a") as f:f.write("\n#ifdef __OBJC__\n@interface UIResponder (FlutterLabPublicCaptureTextDeclaration)\n"+decl.rstrip(";")+" API_AVAILABLE(ios(15.0));\n@end\n#endif\n")
+            records[name]["exact_objc_declaration"]=decl
+            records[name]["ios_introduced"]="15.0"
+           if name=="direction":
+            assert "UITextWritingDirection" in raw and "NSWritingDirection" in raw
+           if name=="idiom":
+            assert "userInterfaceIdiom" in raw
+          records["kNilOptions"]={"commit":"214a9ae7ab3c0c78ddb50328ca226e6313c4c782","blob":"4c308f0c401763035caac959f2960c654047eaa1","value":0}
+          (out/"public-api-proof.json").write_text(json.dumps(records,indent=2)+"\n")
+          print("PUBLIC_TEXTINPUT_API_CONTRACTS_VERIFIED",list(records),flush=True)
+          DOCSET
+          '''+mark);p.write_text(s)
+          PATCH_PY
+          mkdir -p lab-output/engine-flutter-view-exact
+          git diff -- engine-flutter-view-exact/ > lab-output/engine-flutter-view-exact/textinput-probe-selection.patch
+          python3 -m py_compile engine-flutter-view-exact/compile.py
+          bash engine-flutter-view-exact/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: flutter-textinput-public-api-sourceport
+          path: lab-output/engine-flutter-view-exact
+          retention-days: 90
