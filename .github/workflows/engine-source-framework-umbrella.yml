@@ -1,0 +1,25 @@
+name: Actual original public Flutter umbrella device compile from exact package headers
+on:
+  push:
+    branches: [engine-source-framework-umbrella-compile]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Compile original umbrella and explicit module import profile
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine-source-framework-package/umbrella.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: original-public-flutter-umbrella-compile-only
+          path: lab-output/flutter-umbrella/
+          if-no-files-found: error
