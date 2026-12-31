@@ -1,0 +1,115 @@
+[
+  {
+    "id": 18290803589,
+    "name": "absl-inactive-proof",
+    "sha": "d688f0be08d30b9dfcb251386dd2121ed47cfba7015bb621adb084c62bada084",
+    "expected_run": 52872627136,
+    "expected_head": "57483b22282a88d4a0518dcb093fe45c65163707",
+    "expected_conclusion": "failure",
+    "manifest": "expected-inactive-unscaledcycleclock-proof.json",
+    "expected_native": {},
+    "expected_new": 0,
+    "policy": "mapping-only",
+    "role": "exact source/macro audit evidence only"
+  },
+  {
+    "id": 18291570790,
+    "name": "absl-six-plus-inactive",
+    "sha": "b8991e1e7d1ff92d56c928626740b891d91f3404e1cdafec3d49d89e9695137d",
+    "expected_run": 52871618149,
+    "expected_head": "74eeb6103b91903e4b71b2a71a438d01ea189b73",
+    "expected_conclusion": "failure",
+    "manifest": "manifest.json",
+    "expected_native": {
+      "obj/third_party/abseil-cpp/absl/base/internal/base.cycleclock.o": "ddaad272bac2537fb8c7bfb9515695ed582dd3f6d7cd496659830b7ac9367a15",
+      "obj/third_party/abseil-cpp/absl/base/internal/base.spinlock.o": "385ededfaa1abf8fad4d68986b7d016ae7afc12e3b2485222e236468ec9878ce",
+      "obj/third_party/abseil-cpp/absl/base/internal/base.thread_identity.o": "e1b77d02f0fc462c73d27fb148a9f81b5405dda99997c86dd54773d3f49bdf31",
+      "obj/third_party/abseil-cpp/absl/base/internal/spinlock_wait.spinlock_wait.o": "832441aa0479fb70d765ce6fcda03562dc9bf0ea25d3db7f6255b07f2a961edc",
+      "obj/third_party/abseil-cpp/absl/synchronization/internal/synchronization.create_thread_identity.o": "40397915039d4328586c9fc9d15e8d0850cd6c5f8b8c090a30289142a02992c6",
+      "obj/third_party/abseil-cpp/absl/synchronization/internal/synchronization.per_thread_sem.o": "64ed644db17bdd47a650d5c913e72f6ca11230d9e97e32bf094989bda8f9b172",
+      "obj/third_party/abseil-cpp/absl/base/internal/base.unscaledcycleclock.o": "f61d2b817e5631ed4916611a2e22b0dd2991c0238d4ed9590746bb6b15efa019"
+    },
+    "expected_new": 7,
+    "policy": "candidate",
+    "role": "incremental original exact verified device source payload"
+  },
+  {
+    "id": 18291717992,
+    "name": "dart-io-three",
+    "sha": "aa9e828505afa2801b89149f341b4c40965a19e001447d67e172007c8871b9d5",
+    "expected_run": 52872791362,
+    "expected_head": "53d6d28932421efd558df070c739647d071d85f8",
+    "expected_conclusion": "failure",
+    "manifest": "native-object-manifest.json",
+    "expected_native": {
+      "obj/flutter/third_party/dart/runtime/bin/common_embedder_dart_io.eventhandler_macos.o": "ee9f75a47451233a177e3d68faf85b7c3b725b7c1a7a341445f7ff08f37be0c2",
+      "obj/flutter/third_party/dart/runtime/bin/common_embedder_dart_io.socket.o": "d4065015875a413cffb6b07f8e7cc67bff7bec6ac88598ca0ae1a4e20cc4a6c2",
+      "obj/flutter/third_party/dart/runtime/bin/common_embedder_dart_io.socket_base_macos.o": "3f4272a6d40f3b92ab71521ccd36c1806036828d3ca6d89197ecd198c22ab090"
+    },
+    "expected_new": 3,
+    "policy": "candidate",
+    "role": "incremental original exact verified device source payload"
+  },
+  {
+    "id": 18291278063,
+    "name": "dart-io-stdio",
+    "sha": "3f41a620a019b227d7794e53cea79798a3d10bdd9d9f9b47d124d8e0355517",
+    "expected_run": 52873376158,
+    "expected_head": "97059324c027a3bab22e78168383dca911b23bca",
+    "expected_conclusion": "success",
+    "manifest": "native-object-manifest.json",
+    "expected_native": {
+      "obj/flutter/third_party/dart/runtime/bin/common_embedder_dart_io.stdio_macos.o": "2a5d80b6656983be4d31051a94886e0787c733b5c7ab6657613054a2c4f2f353"
+    },
+    "expected_new": 1,
+    "policy": "candidate",
+    "role": "incremental original exact verified device source payload"
+  },
+  {
+    "id": 18291427035,
+    "name": "shell-darwin-three",
+    "sha": "2eb7b903cd9ab0ee9f4a9a55cf2c53d96f5f7719b2627aef6b67235a2bb9c5cd",
+    "expected_run": 52873113448,
+    "expected_head": "d78fa53bbf9c4f1cad6cc71687a2397f3461f751",
+    "expected_conclusion": "failure",
+    "manifest": "manifest.json",
+    "expected_native": {
+      "obj/flutter/shell/platform/darwin/common/framework/Source/framework_common.FlutterHourFormat.o": "d7cb9126dd30254ffbf940ecbabc3438eb418e2222743bba02a09c8503a2ac51",
+      "obj/flutter/shell/platform/darwin/common/common.buffer_conversions.o": "ab82105a7714f58a06115728af3cb814a7c666a1ac53c0f68abac0c8f900a2c3",
+      "obj/flutter/shell/platform/darwin/common/common.command_line.o": "f4d84fe98f809a86e52c5a978d9d0978ea81cb4b7d2121affe25cdde0c817a80"
+    },
+    "expected_new": 3,
+    "policy": "candidate",
+    "role": "incremental original exact verified device source payload"
+  },
+  {
+    "id": 18292280584,
+    "name": "shell-cf-codec",
+    "sha": "74b35718c09385cb3c6d23290c8ce746662dd939b5465cb6f00227fdc60ad85a",
+    "expected_run": 52873573853,
+    "expected_head": "b562c5cea2a0a79920b26bf6e25fb97834359878",
+    "expected_conclusion": "failure",
+    "manifest": "manifest.json",
+    "expected_native": {
+      "obj/flutter/shell/platform/darwin/common/framework/Source/framework_common.FlutterStandardCodecHelper.o": "7ba2c1d9f792990eda23370e073b346b66abb393e477226506646c4a20e3985e"
+    },
+    "expected_new": 1,
+    "policy": "candidate",
+    "role": "incremental original exact verified device source payload"
+  },
+  {
+    "id": 18290449720,
+    "name": "shell-cf-availability",
+    "sha": "1c3e5cd31b617197d209d19af070fbbf3b0921192c31169258b66697004d8043",
+    "expected_run": 52873841385,
+    "expected_head": "943c31916e3c57b0d70edc5e10b5e85de78bebac",
+    "expected_conclusion": "success",
+    "manifest": "manifest.json",
+    "expected_native": {
+      "obj/flutter/shell/platform/darwin/common/availability_version_check.availability_version_check.o": "2883fb9526616f4983c95c31dd3a7c4cb804f4e33b017fe063f78a2b8f7692b8"
+    },
+    "expected_new": 1,
+    "policy": "candidate",
+    "role": "incremental original exact verified device source payload"
+  }
+]
