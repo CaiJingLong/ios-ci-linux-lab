@@ -1,8 +1,8 @@
-name: Exact original Metal shell device targets, public Metal-cpp API evidence
+name: Exact Darwin graphics originals with public CoreVideo API evidence
 on:
   push:
     branches: [engine-metal-cpp-shell-probe]
-    paths: ['.github/workflows/linux-metal-cpp-shell-probe.yml','engine-metal-cpp-shell-probe/**']
+    paths: ['.github/workflows/linux-metal-cpp-shell-probe.yml','engine-metal-cpp-shell-probe/**','engine-metal-cpp-darwin-graphics/**']
 permissions:
   contents: read
   actions: read
@@ -35,9 +35,10 @@ jobs:
           actual-graph 18246390530 bb47077837484a53893ef0d39ad2352e0aa02d3514e9f4ee0127a2ffded5dc75
           recent-shell17 18244868172 5a9fd07a8293640af4f0311be8a8f49d781fb90759b2d19c515804e4aed4bc2e
           recent-embedder18 18246722563 480f06128e24bf7bf0e762ddf3ff8670444a35bdef9219e756e981e3240bb87f
+          latest-canonical 18294285128 05397b5142ebb09777852eccb0ba986f5ead760806ed1051fbbc7d2ad4b69b7b
           INPUTS
       - name: Batch original GN device commands, ABI verification and partial retention
-        run: bash engine-metal-cpp-shell-probe/build.sh
+        run: bash engine-metal-cpp-darwin-graphics/build.sh
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
