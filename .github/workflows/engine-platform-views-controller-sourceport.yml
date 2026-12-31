@@ -1,0 +1,100 @@
+name: Actual platform view composition and explicit unused-umbrella port
+on:
+  push:
+    branches: [engine-platform-views-controller-sourceport-20261231]
+    paths: ['.github/workflows/engine-platform-views-controller-sourceport.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  platform-views:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify latest original-only canonical inventory and actual prior overlay profile
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18326665667/zip" > "$RUNNER_TEMP/platform-canonical.zip"
+          echo '39a38e6faf75ef2c6929a1edd99565821d7410eee3507cd5245d4ad1a840b1f6  '"$RUNNER_TEMP/platform-canonical.zip" | sha256sum -c
+          unzip -p "$RUNNER_TEMP/platform-canonical.zip" symbol-provider-index.sqlite > "$RUNNER_TEMP/platform-canonical.sqlite"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18325956397/zip" > "$RUNNER_TEMP/overlay-producer.zip"
+          echo '7fba6dfaf08887ed116ed35ededf7a7fe035e0480246c905083cc84d4f6cd61a  '"$RUNNER_TEMP/overlay-producer.zip" | sha256sum -c
+      - name: Compile two current platform views sources only without synthesizing generated Swift header
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PATCH_PY'
+          from pathlib import Path
+          p=Path("engine-flutter-view-exact/compile.py");s=p.read_text()
+          s=s.replace('"""Compile one exact original FlutterView TU, no source modification."""','"""Compile actual platform views and explicit unused-umbrella controller source port; no fabricated classes."""')
+          s=s.replace('selection={"flutter_framework_source.FlutterView.o":"af49675c6b2341715c3dd81930c9a61d814bd5d9"}','selection={"flutter_framework_source.FlutterPlatformViews.o":"0f0156f539196283b7e462d58fb295e9d921acc2","flutter_framework_source.FlutterPlatformViewsController.o":"8c6d67f181d4791757273e6d76692990506b05bf"}')
+          anchor='assert len(rows)==len(selection)'
+          assert s.count(anchor)==1
+          s=s.replace(anchor,anchor+'''
+          import sqlite3,difflib
+          db=sqlite3.connect(str(pathlib.Path(os.environ["RUNNER_TEMP"])/"platform-canonical.sqlite"))
+          assert db.execute("PRAGMA integrity_check").fetchone()[0]=="ok"
+          for row in rows:
+           r=db.execute("SELECT source,command_json FROM targets WHERE target=?",(row["target"],)).fetchone()
+           assert r and r[0]==row["source"] and json.loads(r[1])==json.loads(row["target_record"][3])
+           assert db.execute("SELECT COUNT(*) FROM mappings JOIN objects USING(sha256) WHERE target=? AND status IN ('verified-native','verified-ir-not-native')",(row["target"],)).fetchone()[0]==0
+          db.close()
+          ''')
+          s=s.replace('"canonical_missing_index_artifact":18292078965','"canonical_missing_index_artifact":18326665667')
+          needle='  m.update(source_change="none",source_sha256=sha(p))'
+          assert s.count(needle)==1
+          s=s.replace(needle,needle+r'''
+            controller=pathlib.Path(t).name=="flutter_framework_source.FlutterPlatformViewsController.o"
+            if controller:
+             original=p.read_text()
+             umbrella='#import "flutter/shell/platform/darwin/common/InternalFlutterSwiftCommon/InternalFlutterSwiftCommon.h"\n'
+             assert original.count(umbrella)==1
+             after=original.replace(umbrella,"")
+             assert umbrella+after != original # remove in exact position, not prepend
+             # No direct Common Swift declarations are referenced; keep every other source byte.
+             for identifier in ("FlutterLogger","FlutterConnectionCollection","FlutterBinaryMessengerRelay","FlutterTextureRegistryRelay","FlutterLog","InternalFlutterSwiftCommon"):
+              assert identifier not in after,identifier
+             p.write_text(after)
+             (d/"unused-common-swift-umbrella-only.patch").write_text("".join(difflib.unified_diff(original.splitlines(True),after.splitlines(True),fromfile="upstream",tofile="explicit-port")))
+             m.update(exact_canonical_driver_replay=False,source_change="remove only unused direct Common Swift umbrella import; no implementation changed; separate source port",port_source_sha256=sha(p),profile="actual current controller source port, historical path-only driver, unused umbrella import removed; zero original canonical credit")
+            else:
+             assert "InternalFlutterSwift" not in p.read_text()
+          ''')
+          i=s.index('  assert "_OBJC_CLASS_$_FlutterView"')
+          j=s.index('  m["status"]="verified-exact-source-native"',i)
+          s=s[:i]+r'''  cls=pathlib.Path(t).stem.split(".")[-1]
+            defs={l.split()[0] for l in (d/"defined.txt").read_text().splitlines() if l.split()}
+            imports=set(m["observed_undefined"]);contents=native.read_bytes()
+            if controller:
+             assert {"_OBJC_CLASS_$_FlutterPlatformViewsController","_OBJC_METACLASS_$_FlutterPlatformViewsController"}<=defs
+             assert any("OverlayLayerPool" in u and "CreateLayer" in u for u in imports)
+             assert "_OBJC_CLASS_$_CATransaction" in imports
+             for selector in [b"submitFrame:withIosContext:\0",b"registerViewFactory:withId:gestureRecognizersBlockingPolicy:\0",b"prerollCompositeEmbeddedView:withParams:\0",b"onMethodCall:result:\0"]:assert selector in contents,selector
+            else:
+             assert {"_OBJC_CLASS_$_FlutterClippingMaskView","_OBJC_CLASS_$_FlutterClippingMaskViewPool","_OBJC_CLASS_$_FlutterTouchInterceptingView","_OBJC_CLASS_$_PlatformViewFilter"}<=defs
+             assert {"_OBJC_CLASS_$_WKWebView","_CGPathCreateMutable","_CGPathAddLineToPoint","_CGPathCreateCopyByTransformingPath"}<=imports
+             for selector in [b"clipRect:matrix:\0",b"clipPath:matrix:\0",b"getMaskViewWithFrame:\0"]:assert selector in contents,selector
+          '''+s[j:]
+          s=s.replace('m["status"]="verified-exact-source-native"','m["status"]="verified-port-profile-native" if controller else "verified-exact-source-native"')
+          s=s.replace('ok=[r for r in res if r["status"]=="verified-exact-source-native"]','ok=[r for r in res if r["status"] in ("verified-port-profile-native","verified-exact-source-native")]')
+          s=s.replace('original-flutter-view-exact-source-v1','platform-views-controller-and-original-port-profile-v1')
+          s=s.replace('"canonical_candidates":len(ok)','"canonical_candidates":sum(r["status"]=="verified-exact-source-native" for r in ok),"modified_port_candidates":sum(r["status"]=="verified-port-profile-native" for r in ok)')
+          s=s.replace('libFlutterViewExactNative','libFlutterPlatformViewsCandidatesNative')
+          s=s.replace('EXACT_ORIGINAL_FLUTTER_VIEW_TARGET','ACTUAL_PLATFORM_VIEW_COMPOSITION_TARGET').replace('EXACT_FLUTTER_VIEW_NATIVE','ACTUAL_PLATFORM_VIEW_COMPOSITION_NATIVE')
+          p.write_text(s)
+          
+          PATCH_PY
+          mkdir -p lab-output/engine-flutter-view-exact
+          git diff -- engine-flutter-view-exact/compile.py > lab-output/engine-flutter-view-exact/platform-view-probe-selection.patch
+          python3 -m py_compile engine-flutter-view-exact/compile.py
+          bash engine-flutter-view-exact/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: actual-platform-view-composition-candidates
+          path: lab-output/engine-flutter-view-exact
+          retention-days: 90
