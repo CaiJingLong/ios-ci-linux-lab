@@ -1,0 +1,214 @@
+name: Independent Pomdog vertex stage and matrix buffer gate (Linux; macOS profile only)
+on:
+  push:
+    branches: [engine-metal-pomdog-vertex]
+    paths: ['.github/workflows/linux-pomdog-vertex-gate.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Restore exact original Impeller shader input archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p lab-output/pomdog-vertex
+          timeout 90s gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18292081518/zip" > "$RUNNER_TEMP/shaders.zip"
+          echo "3c67986e74ad28bb05a8c4fc194d11aee3508b7775987d81d4552d73f74ac24b  $RUNNER_TEMP/shaders.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/shaders.zip" -d "$RUNNER_TEMP/shaders"
+      - name: Restore open-source tools
+        run: |
+          set -euo pipefail
+          if ! command -v spirv-val; then
+            timeout 90s sudo apt-get update -qq
+            timeout 3m sudo apt-get install -y --no-install-recommends spirv-tools
+          fi
+          for x in llvm-dis-20 llvm-dis-19 llvm-dis-18 llvm-dis; do if command -v "$x"; then echo "AIR_LLVM_DIS=$(command -v "$x")" >> "$GITHUB_ENV"; exit 0; fi; done
+          exit 1
+      - name: Build unmodified MIT converter from pinned source, no Apple tools
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/pomdog-vertex"
+          exec > >(tee "$out/build.log") 2>&1
+          mkdir "$RUNNER_TEMP/pomdog"
+          git init -q "$RUNNER_TEMP/pomdog"
+          git -C "$RUNNER_TEMP/pomdog" remote add origin https://github.com/mogemimi/pomdog.git
+          timeout 2m git -C "$RUNNER_TEMP/pomdog" fetch --depth 1 --filter=blob:none origin 5d80be33b722354b4781fa17b49d97f6c9e723a4
+          git -C "$RUNNER_TEMP/pomdog" sparse-checkout set tools/cmd/spirv-to-metallib tools/pkg/metallib tools/pkg/spirv tools/pkg/spvparse
+          git -C "$RUNNER_TEMP/pomdog" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/pomdog" rev-parse HEAD)" = 5d80be33b722354b4781fa17b49d97f6c9e723a4
+          git -C "$RUNNER_TEMP/pomdog" rev-parse HEAD > "$out/upstream-revision.txt"
+          export GOTOOLCHAIN=local GOWORK=off GOPROXY=off GOSUMDB=off
+          go version
+          go -C "$RUNNER_TEMP/pomdog/tools/cmd/spirv-to-metallib" build -trimpath -o "$RUNNER_TEMP/pomdog-cli" .
+          sha256sum "$RUNNER_TEMP/pomdog-cli" | tee "$out/compiler-sha.txt"
+      - name: Test direct attribute and column-major ABI; audit exact original vertex inputs
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib, os, subprocess, re, json, hashlib, struct, shutil
+          p=pathlib.Path; temp=p(os.environ['RUNNER_TEMP']); out=p('lab-output/pomdog-vertex'); srcdir=temp/'shaders'; cli=temp/'pomdog-cli'
+          def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+          def run(args, log):
+              q=subprocess.run([str(x) for x in args],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=45)
+              log.write_text(q.stdout);return q
+          def tags(d):
+              off=0; out={}
+              while off<len(d):
+                  k=d[off:off+4].decode();off+=4
+                  if k=='ENDT':break
+                  n=struct.unpack_from('<H',d,off)[0];off+=2;assert k not in out;out[k]=d[off:off+n];off+=n
+              return out
+          def inspect(lib,name):
+              d=lib.read_bytes();assert d[:4]==b'MTLB' and d[11]==0x81 and struct.unpack_from('<H',d,12)[0]==13
+              assert struct.unpack_from('<Q',d,16)[0]==len(d)
+              f,fl,pub,pl,priv,prl,bc,bl=struct.unpack_from('<8Q',d,24)
+              assert f==88 and bc+bl==len(d); assert struct.unpack_from('<I',d,f)[0]==1
+              ft=tags(d[f+8:pub]);assert ft['TYPE']==b'\0';assert ft['HASH']==hashlib.sha256(d[bc:bc+bl]).digest()
+              pt=tags(d[pub+4:pub+pl]); attr=pt.get('VATT',b'\0\0'); aty=pt.get('VATY',b'\0\0')
+              n=struct.unpack_from('<H',attr)[0];assert struct.unpack_from('<H',aty)[0]==n and len(aty)==n+2
+              attrs=[];i=2
+              for j in range(n):
+                  end=attr.index(0,i);a=attr[i:end].decode();slot=struct.unpack_from('<H',attr,end+1)[0];assert slot&0x8000;attrs.append({'name':a,'slot':slot&0x7fff,'type':aty[2+j]});i=end+3
+              assert i==len(attr)
+              magic,v,bo,bs,cpu=struct.unpack_from('<5I',d,bc);assert magic==0x0b17c0de and bo==20 and bo+bs<=bl
+              bit=out/(name+'.bc'); bit.write_bytes(d[bc+bo:bc+bo+bs])
+              air=out/(name+'.ll');q=run([os.environ['AIR_LLVM_DIS'],bit,'-o',air],out/(name+'.llvm-dis.log'));assert q.returncode==0,q.stdout
+              ir=air.read_text();assert 'target triple = "air64_v25-apple-macosx13.0.0"' in ir and '!air.vertex =' in ir
+              def slots(kind):
+                  return sorted(int(x) for l in ir.splitlines() if '!"air.'+kind+'"' in l for x in re.findall(r'!"air.location_index", i32 (\d+), i32 1',l))
+              assert slots('vertex_input')==sorted(a['slot'] for a in attrs)
+              return {'entry':ft['NAME'].rstrip(b'\0').decode(),'attributes':attrs,'air_attribute_slots':slots('vertex_input'),'air_buffer_slots':slots('buffer'),'metallib_sha256':sha(lib),'air_sha256':sha(bit),'profile':'macOS13 AIR2.5 only'}
+          # Dynamic control is deliberately distinct from original Flutter inputs. It
+          # uses a real input location and an explicit std140 mat4 column-major buffer.
+          fixture=out/'matrix-attribute-control.spvasm'
+          fixture.write_text(r'''               OpCapability Shader
+                         OpMemoryModel Logical GLSL450
+                         OpEntryPoint Vertex %main "matrix_attribute_control" %position %outpos
+                         OpDecorate %position Location 0
+                         OpDecorate %outpos BuiltIn Position
+                         OpDecorate %Frame Block
+                         OpMemberDecorate %Frame 0 ColMajor
+                         OpMemberDecorate %Frame 0 MatrixStride 16
+                         OpMemberDecorate %Frame 0 Offset 0
+                         OpDecorate %frame DescriptorSet 0
+                         OpDecorate %frame Binding 0
+                  %void = OpTypeVoid
+                    %fn = OpTypeFunction %void
+                     %f = OpTypeFloat 32
+                    %v2 = OpTypeVector %f 2
+                    %v4 = OpTypeVector %f 4
+                    %m4 = OpTypeMatrix %v4 4
+                 %Frame = OpTypeStruct %m4
+                     %i = OpTypeInt 32 1
+                    %i0 = OpConstant %i 0
+                    %f0 = OpConstant %f 0
+                    %f1 = OpConstant %f 1
+                %in_ptr = OpTypePointer Input %v2
+               %out_ptr = OpTypePointer Output %v4
+                 %u_ptr = OpTypePointer Uniform %Frame
+                 %m_ptr = OpTypePointer Uniform %m4
+              %position = OpVariable %in_ptr Input
+                %outpos = OpVariable %out_ptr Output
+                 %frame = OpVariable %u_ptr Uniform
+                  %main = OpFunction %void None %fn
+                  %start = OpLabel
+                     %p = OpLoad %v2 %position
+                     %x = OpCompositeExtract %f %p 0
+                     %y = OpCompositeExtract %f %p 1
+                     %v = OpCompositeConstruct %v4 %x %y %f0 %f1
+                    %mp = OpAccessChain %m_ptr %frame %i0
+                     %m = OpLoad %m4 %mp
+                     %r = OpMatrixTimesVector %v4 %m %v
+                         OpStore %outpos %r
+                         OpReturn
+                         OpFunctionEnd
+          ''')
+          fixture_spv=out/'matrix-attribute-control.spv';q=run(['spirv-as','--target-env','vulkan1.0',fixture,'-o',fixture_spv],out/'fixture.as.log');assert q.returncode==0,q.stdout
+          q=run(['spirv-val','--target-env','vulkan1.0',fixture_spv],out/'fixture.val.log');assert q.returncode==0,q.stdout
+          lib=out/'matrix-attribute-control.metallib';q=run([cli,'-i',fixture_spv,'-o',lib],out/'fixture.translate.log');assert q.returncode==0,q.stdout
+          control=inspect(lib,'matrix-attribute-control');print('CONTROL_METADATA',json.dumps(control),flush=True)
+          assert control['entry']=='matrix_attribute_control' and control['air_attribute_slots']==[0] and control['air_buffer_slots']==[0] and control['attributes'][0]['type']==4
+          ir=(out/'matrix-attribute-control.ll').read_text()
+          # Verify real generated IR body, not just metadata. Invoke it on CPU
+          # with explicit attribute and buffer values; do not claim GPU execution.
+          fmatch=re.search(r'(?ms)^define\s+(.+?)\s+@matrix_attribute_control\(([^\n]+)\)[^\n]*\{\n(.*?)^\}',ir)
+          assert fmatch,ir
+          rettype,params,body=fmatch.groups();assert '<4 x float>' in rettype and '<2 x float>' in params and 'addrspace(2)' in params
+          assert 'call ' not in body and not re.search(r'@[^\s(]+',body),body
+          # Preserve exact body but remove the AIR-specific metadata and target.
+          # Any named LLVM types required by GEPs are copied.
+          typedefs='\n'.join(l for l in ir.splitlines() if re.match(r'^%[^ ]+ = type ',l))
+          host=out/'fixture-host.ll'
+          host.write_text('target triple = "x86_64-pc-linux-gnu"\n'+typedefs+'\n'+'define '+rettype+' @matrix_attribute_control('+params+') {\n'+body+'}\n'+
+              'define void @probe(ptr %in, ptr %buf, ptr %out) {\n %v = load <2 x float>, ptr %in, align 4\n %m = addrspacecast ptr %buf to ptr addrspace(2)\n %r = call '+rettype+' @matrix_attribute_control(<2 x float> %v, ptr addrspace(2) %m)\n %a = extractvalue '+rettype+' %r, 0\n store <4 x float> %a, ptr %out, align 4\n ret void\n}\n')
+          control['host_body_sha256']=hashlib.sha256(body.encode()).hexdigest()
+          harness=out/'fixture-host.c';harness.write_text(r'''#include <math.h>
+          #include <stdio.h>
+          #include <string.h>
+          extern void probe(const float *, const float *,float *);
+          int main(void) {
+            double worst=0.0;
+            for(int k=0;k<64;k++) {
+              _Alignas(16) float matrix[16],before[16],pos[2]={k*0.25f-7, (k%11)*0.5f-2};
+              float result[5]={0,0,0,0,12345};
+              for(int i=0;i<16;i++) matrix[i]=((i*13+k*7)%23-11)*0.125f;
+              memcpy(before,matrix,sizeof(before));
+              probe(pos,matrix,result);
+              if(memcmp(before,matrix,sizeof(matrix)) || result[4]!=12345) return 2;
+              for(int j=0;j<4;j++){
+                double expected=(double)matrix[j]*pos[0]+(double)matrix[4+j]*pos[1]+matrix[12+j];
+                double err=fabs(expected-result[j]); if(err>worst)worst=err;
+                if(!isfinite(result[j])||err>1e-5*fmax(1.0,fabs(expected))) return 3;
+              }
+            }
+            printf("COLUMN_MAJOR_CONTROL 64 cases, 256 scalar outputs, 64 guard checks, max_error=%.9g\n",worst);return 0;
+          }
+          ''')
+          q=run(['clang','-Wno-override-module','-O0','-c',host,'-o',out/'fixture-host.o'],out/'fixture.host-compile.log');assert q.returncode==0,q.stdout
+          q=run(['clang',harness,out/'fixture-host.o','-lm','-o',out/'fixture-host'],out/'fixture.host-link.log');assert q.returncode==0,q.stdout
+          q=run([out/'fixture-host'],out/'fixture.host-run.log');assert q.returncode==0,q.stdout
+          control['cpu_matrix_attribute']=q.stdout.strip();print('CPU_CONTROL',q.stdout,flush=True)
+          prior=json.loads((srcdir/'summary.json').read_text())
+          rows=prior['results'] if isinstance(prior,dict) and 'results' in prior else prior['records'] if isinstance(prior,dict) and 'records' in prior else prior
+          targets=[r for r in rows if r['stage']==0 and 'member decoration 5' in r.get('diagnostic','')]
+          assert len(targets)==16
+          # A known unsupported 16-bit fragment remains a negative control.
+          negative=next(r for r in rows if r['shader']=='shadow_vertices.frag')
+          diagnostics=[];candidates=0
+          for row in targets+[negative]:
+              name=row['shader'];spv=srcdir/(name+'.spv');ref=srcdir/(name+'.json');msl=srcdir/(name+'.metal')
+              for file,h in [(spv,row['spirv_sha256']),(ref,row['reflection_sha256']),(msl,row['msl_sha256'])]:
+                  assert sha(file)==h
+              q=run(['spirv-val',spv],out/(name+'.val.log'));assert q.returncode==0,q.stdout
+              lib=out/(name+'.metallib');q=run([cli,'-i',spv,'-o',lib],out/(name+'.translate.log'))
+              record={'shader':name,'input_sha256':sha(spv),'exit':q.returncode,'diagnostic':q.stdout[-1500:],'original_entry':row['entry'],'original_ios15_replacement':False}
+              if row==negative:
+                  assert q.returncode!=0 and not lib.exists();record['negative_control']=True
+              elif q.returncode==0:
+                  actual=inspect(lib,name);record.update(actual)
+                  j=json.loads(ref.read_text())
+                  expected_attrs=sorted((a['location'],a['type']['bit_width'],a['type']['vec_size']) for a in j['stage_inputs'])
+                  expected_types={1:3,2:4,3:5,4:6}
+                  expected_buffer=row['msl_slots']['buffer']
+                  msl_attrs=sorted(int(x) for x in re.findall(r'\[\[attribute\((\d+)\)\]\]',msl.read_text()))
+                  record['reflection_and_container_slots_match']=msl_attrs==actual['air_attribute_slots']==sorted(a[0] for a in expected_attrs) and actual['air_buffer_slots']==expected_buffer and all(bits==32 and any(x['slot']==loc and x['type']==expected_types.get(vec) for x in actual['attributes']) for loc,bits,vec in expected_attrs)
+                  record['entry_match']=actual['entry']==row['entry']
+                  dup=out/(name+'.repeat.metallib');repeat=run([cli,'-i',spv,'-o',dup],out/(name+'.replay.log'));assert repeat.returncode==0 and sha(dup)==sha(lib);dup.unlink()
+                  record['deterministic']=True
+                  candidates+=int(record['reflection_and_container_slots_match'] and record['entry_match'])
+              diagnostics.append(record);print('VERTEX_RESULT',json.dumps(record),flush=True)
+          summary={'upstream':'mogemimi/pomdog@5d80be33b722354b4781fa17b49d97f6c9e723a4','control':control,'results':diagnostics,'macos13_vertex_candidates_matching_original_entry':candidates,'original_ios18_candidates_added':0,'original_ios15_embeds_added':0,'physical_gpu_verified':False}
+          (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print('SUMMARY',json.dumps({k:v for k,v in summary.items() if k not in ('results','control')}),flush=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: linux-pomdog-vertex-gate
+          path: lab-output/pomdog-vertex
+          retention-days: 90
+          if-no-files-found: error
