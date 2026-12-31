@@ -1,0 +1,78 @@
+name: Exact same-engine iPhoneOS Profile and Debug import references
+on:
+  push:
+    branches: [engine-public-import-contract]
+    paths:
+      - '.github/workflows/linux-public-other-mode-import-contract.yml'
+      - 'scripts/inventory-other-mode-import-contract.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inventory:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: profile
+            remote: ios-profile
+          - mode: debug
+            remote: ios
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Compare exact ten dead-strip residuals against public different-mode reference
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ matrix.mode }}
+          REMOTE: ${{ matrix.remote }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/mode-import-contract-$MODE"
+          mkdir -p "$out"
+          while read -r label id run head sha; do
+            p="$RUNNER_TEMP/$label";mkdir -p "$p"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" > "$out/$label-metadata.json"
+            jq -e --arg sha "sha256:$sha" --arg head "$head" --argjson id "$id" --argjson run "$run" '.id==$id and .digest==$sha and .expired==false and .workflow_run.id==$run and .workflow_run.head_sha==$head' "$out/$label-metadata.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$p.zip"
+            echo "$sha $p.zip" | sha256sum -c
+            unzip -q "$p.zip" -d "$p"
+          done <<'INPUTS'
+          release 18290682046 52871154124 7cc77ae351c2cd3ab0f9504da70042bbd9e41801 eb84fb0878c4e34cdcae263d30619b37f1b5e0fa9a384a4bcc8af3078396ae21
+          deadstrip 18290288939 52872199791 c9ba55ea3aa28b2091b19af1e87950e777a2861c f7e79727fc7a70cef22edd3b17779de62873ceda0d36ca7195d95ba153ecf92e
+          INPUTS
+          base="$RUNNER_TEMP/deadstrip/dead-strip-with-observed-interface.undefined.txt"
+          test -s "$base"
+          test "$(wc -l < "$base")" = 10
+          jq -e '.results[1].undefined_count==10 and .results[1].exit==1 and .results[1].loaded_members==391' "$RUNNER_TEMP/deadstrip/dead-strip-comparison.json"
+          cp "$RUNNER_TEMP/deadstrip/dead-strip-with-observed-interface.log" "$out/exact-deadstrip-unresolved-callpaths.log"
+          grep -A4 -E 'undefined symbol: (_isdigit_l|_isxdigit_l|_tolower|_toupper)' "$out/exact-deadstrip-unresolved-callpaths.log" || true
+          engine="$(cat "$RUNNER_TEMP/release/release-engine.version")"
+          test "$engine" = 95122026668d749d712dbdb069255e7385e5029f
+          case "$MODE:$REMOTE" in profile:ios-profile|debug:ios) ;; *) exit 2 ;; esac
+          url="https://storage.googleapis.com/flutter_infra_release/flutter/$engine/$REMOTE/artifacts.zip"
+          printf 'engine=%s\nruntime_mode=%s\nurl=%s\n' "$engine" "$MODE" "$url" > "$out/public-mode-provenance.txt"
+          curl -fLsS --retry 2 --max-time 420 --max-filesize 1073741824 -D "$out/public-mode-http-headers.txt" "$url" -o "$RUNNER_TEMP/reference-$MODE.zip"
+          python3 scripts/inventory-other-mode-import-contract.py "$RUNNER_TEMP/reference-$MODE.zip" "$base" "$out" "$MODE" "$RUNNER_TEMP/release/public-import-contract.json"
+          member="$(jq -r '.default_variant' "$out/public-import-contract.json")"
+          unzip -p "$RUNNER_TEMP/reference-$MODE.zip" "$member" > "$RUNNER_TEMP/reference-iphoneos-Flutter"
+          if command -v llvm-objdump-20 >/dev/null; then obj=llvm-objdump-20; nm=llvm-nm-20
+          elif command -v llvm-objdump >/dev/null && command -v llvm-nm >/dev/null; then obj=llvm-objdump; nm=llvm-nm
+          else
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends llvm-20
+            obj=llvm-objdump-20; nm=llvm-nm-20
+          fi
+          "$obj" --macho --dylibs-used "$RUNNER_TEMP/reference-iphoneos-Flutter" > "$out/llvm-dylibs-used.txt"
+          "$nm" -m --undefined-only "$RUNNER_TEMP/reference-iphoneos-Flutter" > "$out/llvm-nm-undefined.txt"
+          rm -f "$RUNNER_TEMP/reference-$MODE.zip" "$RUNNER_TEMP/reference-iphoneos-Flutter"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: public-different-mode-import-contract-${{ matrix.mode }}
+          path: lab-output/mode-import-contract-${{ matrix.mode }}
+          retention-days: 90
