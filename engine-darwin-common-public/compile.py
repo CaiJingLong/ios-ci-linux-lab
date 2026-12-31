@@ -6,10 +6,7 @@ rows=json.loads((out/"darwin-common-exact-missing.json").read_text())
 assert len(rows)==11
 selection={
 "framework_common.FlutterStandardCodecHelper.o":"1eb536d905724768bf022f5aadcb760b37b7e205",
-"availability_version_check.availability_version_check.o":"1564bec4335f0e93421633c52f518a1bb1ab04fc",
-"framework_common.FlutterHourFormat.o":"a3b80cf07362fc438c7cb10b862b922b9ed16303",
-"common.buffer_conversions.o":"6a44c2ca56c6dc9173fc92200cbc4bde0a660037",
-"common.command_line.o":"47c8ef2b8ede188fc910f2c0434ae0970be9578b"}
+"availability_version_check.availability_version_check.o":"1564bec4335f0e93421633c52f518a1bb1ab04fc"}
 rows=[r for r in rows if pathlib.Path(r["target"]).name in selection]
 assert len(rows)==len(selection)
 def sha(p):return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
@@ -37,7 +34,7 @@ def execute(r):
  assert (build/cmd[cmd.index("-isysroot")+1]).resolve()==work/"isim-0.36.0-linux-x86_64/sdk"
  assert "-flto" in cmd and "-nostdinc++" in cmd
  d=out/"per-target"/t.removesuffix(".o");d.mkdir(parents=True,exist_ok=True)
- m={"target":t,"source":source,"historical_command":old,"command":cmd,"exact_canonical_driver_replay":True,"historical_GN_audit_artifact":18291413196,"canonical_missing_index_artifact":18290392658,"engine_source_commit":"95122026668d749d712dbdb069255e7385e5029f","compiler_sha256":sha(tools/"clang"),"status":"failed","profile":"exact historical driver argument replay, root path rebasing only; previous public compatibility headers; no Apple SDK or link"}
+ m={"target":t,"source":source,"historical_command":old,"command":cmd,"exact_canonical_driver_replay":True,"historical_GN_audit_artifact":18291413196,"canonical_missing_index_artifact":18290392658,"engine_source_commit":"95122026668d749d712dbdb069255e7385e5029f","compiler_sha256":sha(tools/"clang"),"status":"failed","profile":"exact historical driver argument replay, root path rebasing only; public CF source declarations supplement (pinned blobs), previous public compatibility headers; no Apple SDK or link"}
  def save():(d/"manifest.json").write_text(json.dumps(m,indent=2)+"\n")
  save()
  try:
