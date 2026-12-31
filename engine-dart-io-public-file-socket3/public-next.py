@@ -44,7 +44,27 @@ def ioctl_linkage(old):
     new,n=re.subn(pattern,"#include <sys/cdefs.h>\n"+srcdecl,old)
     assert n==1,n
     return new
+# XNU's actual fcntl.h has no ioctl declaration. The compatibility copy
+# incorrectly repeats one, with different linkage according to the compiler.
+# Remove only that duplicate; real system declaration remains in sys/ioctl.h.
+fcntl_public=read(extra,"new/fcntl.h")
+assert not re.search(r"\bioctl\s*\(",fcntl_public)
+def fcntl_port(old):
+    new,n=re.subn(r"(?m)^int[ \t]+ioctl\(int, unsigned long, \.\.\.\);\n","/* ioctl is declared by sys/ioctl.h (see public XNU fcntl.h). */\n",old)
+    assert n==1,n
+    return new
+change("fcntl.h",fcntl_port)
 change("sys/ioctl.h",ioctl_linkage)
+# Preserve complete public 2022 BSD utime.h declaration and license.
+# Compatibility sysroot has no internal Darwin typedef include; use public
+# time.h for the exact existing time_t, independently prove LP64 below.
+utime=read(extra,"utime-1507.h")
+assert "<_types.h>" in utime and "<sys/_types/_time_t.h>" in utime
+utime=utime.replace("#include <_types.h>\n#include <sys/_types/_time_t.h>","#include <time.h>")
+def add_utime(old):
+    assert not old
+    return utime
+change("utime.h",add_utime)
 filio=read(extra,"new/filio.h")
 append("sys/ioctl.h","#ifdef FIONREAD\n#undef FIONREAD\n#endif\n"+macro(filio,"FIONREAD"))
 # The older public XNU 8020 release has the same layouts without pointer
@@ -101,7 +121,7 @@ append("netinet/in.h",guarded_macros(read(modern,"bsd/netinet6/in6.h"),["IPV6_MU
 (out/"public-next-file-socket-profile.patch").write_text("".join(diff))
 proofs={
 "fdutils_macos":'#include <fcntl.h>\n#include <sys/ioctl.h>\n#include <termios.h>\nstatic_assert(FIONREAD==0x4004667fu);\nusing Ioctl=int(*)(int,unsigned long,...);\nstatic_assert(__is_same(decltype(&ioctl),Ioctl));\n',
-"file_macos":'#include <copyfile.h>\n#include <sys/stat.h>\n#include <stddef.h>\nstatic_assert(sizeof(copyfile_flags_t)==4 && COPYFILE_ALL==15);\nusing Copy=int(*)(const char*,const char*,copyfile_state_t,copyfile_flags_t);\nstatic_assert(__is_same(decltype(&copyfile),Copy));\nstatic_assert(sizeof(struct stat)==144 && offsetof(struct stat,st_mode)==4);\n',
+"file_macos":'#include <copyfile.h>\n#include <utime.h>\n#include <sys/stat.h>\n#include <stddef.h>\nstatic_assert(sizeof(copyfile_flags_t)==4 && COPYFILE_ALL==15 && sizeof(time_t)==8 && sizeof(struct utimbuf)==16);\nusing Copy=int(*)(const char*,const char*,copyfile_state_t,copyfile_flags_t);\nstatic_assert(__is_same(decltype(&copyfile),Copy));\nstatic_assert(sizeof(struct stat)==144 && offsetof(struct stat,st_mode)==4);\n',
 "socket_base_posix":'#include <sys/socket.h>\n#include <netinet/in.h>\n#include <stddef.h>\nstatic_assert(sizeof(socklen_t)==4 && sizeof(struct iovec)==16 && offsetof(struct iovec,iov_len)==8);\nstatic_assert(sizeof(struct msghdr)==48 && offsetof(struct msghdr,msg_name)==0 && offsetof(struct msghdr,msg_namelen)==8 && offsetof(struct msghdr,msg_iov)==16 && offsetof(struct msghdr,msg_iovlen)==24 && offsetof(struct msghdr,msg_control)==32 && offsetof(struct msghdr,msg_controllen)==40 && offsetof(struct msghdr,msg_flags)==44);\nstatic_assert(sizeof(struct cmsghdr)==12 && offsetof(struct cmsghdr,cmsg_level)==4 && offsetof(struct cmsghdr,cmsg_type)==8 && CMSG_SPACE(1)==16 && CMSG_LEN(1)==13 && SCM_RIGHTS==1 && IPV6_MULTICAST_HOPS==10 && IPV6_MULTICAST_LOOP==11);\nusing Recv=ssize_t(*)(int,struct msghdr*,int);\nusing Send=ssize_t(*)(int,const struct msghdr*,int);\nstatic_assert(__is_same(decltype(&recvmsg),Recv) && __is_same(decltype(&sendmsg),Send));\n'
 }
 for k,v in proofs.items():(out/"public-abi-proofs"/(k+".cpp")).write_text(v)
