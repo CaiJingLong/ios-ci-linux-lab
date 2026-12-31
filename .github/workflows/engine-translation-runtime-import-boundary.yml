@@ -1,0 +1,43 @@
+name: Exact existing Flutter device import metadata for Translation and Swift provider boundary
+on:
+  push:
+    branches: [engine-translation-runtime-import-boundary]
+    paths: ['.github/workflows/engine-translation-runtime-import-boundary.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  metadata-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Restore digest-pinned import metadata and native port reports only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out=lab-output/translation-runtime-import-boundary
+          mkdir -p "$out"
+          while read -r name id run sha; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" > "$out/$name-artifact.json"
+            jq -e --argjson id "$id" --argjson run "$run" --arg digest "sha256:$sha" '.id==$id and .expired==false and .workflow_run.id==$run and .digest==$digest' "$out/$name-artifact.json" >/dev/null
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$name.zip"
+            echo "$sha  $RUNNER_TEMP/$name.zip" | sha256sum -c
+            unzip -q "$RUNNER_TEMP/$name.zip" -d "$RUNNER_TEMP/$name"
+          done <<'PINS'
+          meta 18290682046 52871154124 eb84fb0878c4e34cdcae263d30619b37f1b5e0fa9a384a4bcc8af3078396ae21
+          trace 18333022149 52972868880 72479cf1c3fcf922aaff424c8bade8fb9c16478f6ff7962c860637133c685e80
+          consumer 18333021039 52971659176 588f4b4186f5ddd88c90a774eca865443276edd558641d7c4ed800220c41e541
+          PINS
+          unset GH_TOKEN GITHUB_TOKEN
+          python3 translation-runtime-import-boundary/inspect.py "$RUNNER_TEMP/meta" "$RUNNER_TEMP/trace" "$RUNNER_TEMP/consumer" "$out"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exact-translation-swiftui-runtime-import-metadata
+          path: lab-output/translation-runtime-import-boundary
+          retention-days: 90
+          if-no-files-found: error
