@@ -1,0 +1,28 @@
+name: Exact selected Skia glyph geometry local inline overlay
+on:
+  push:
+    branches: [engine-cg-inline-evidence-20261231]
+    paths:
+      - 'engine-cg-inline-skia/**'
+      - '.github/workflows/engine-cg-inline-skia.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  skia:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Single actual Skia source TU and same prior control bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine-cg-inline-skia/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: actual-geometry-inline-skia
+          path: lab-output/cg-inline-skia
+          retention-days: 90
