@@ -1,0 +1,24 @@
+name: Verify short retention exact restore
+on:
+  push:
+    branches: [engine-retention-short-20261231]
+    paths:
+      - .github/workflows/engine-short-retention-readback.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - run: python3 engine-global-symbol-index/readback-short-exact-inputs.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: verified-short-retention-readback
+          path: short-readback/
+          retention-days: 90
+          if-no-files-found: error
