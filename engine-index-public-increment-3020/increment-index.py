@@ -315,6 +315,14 @@ def verify_producer_manifest(z,label):
         np=r.get("native_path","native/"+payload_name)
         op=r.get("original_path","original/"+payload_name)
         assert sha(z.read(np))==h and sha(z.read(op))==original,(aid,t,np,op)
+        if aid==18294648757:
+            required={"_sysctlbyname"} if t.endswith("cpu_detect.cpu_detect.o") else {"_sysctl","_pthread_threadid_np"}
+            assert r["active_provider"] is True and r["expected_inactive"] is False and r["ordinary_original_identity"] is True
+            assert set(r["required_real_c_imports"])==required
+            actual={v[0] for v in macho(z.read(np))[-1] if v[1]=="undefined"}
+            assert required<=actual and required<=set(r["observed_undefined_C_imports"]),(t,actual,required)
+            assert not any(v.startswith("__Z") and any(n in v for n in ("sysctl","pthread_threadid_np")) for v in actual)
+            print("VERIFIED_ACTUAL_ABSL_FINAL_C_IMPORTS",t,sorted(required),flush=True)
         verified.append({"target":t,"native_sha256":h,"original_sha256":original,"native_path":np,"original_path":op,"source_sha256":r["source_sha256"],"inactive":t==inactive_target or label.get("format")=="inactive-native" or t=="obj/flutter/shell/platform/darwin/graphics/graphics.FlutterDarwinContextMetalSkia.o","producer_manifest":label["manifest"]})
     (out/f"verified-producer-objects-{aid}.json").write_text(json.dumps(verified,indent=2)+"\n")
     print("VERIFIED_PER_OBJECT_PRODUCER_MANIFEST",aid,len(verified),flush=True)
