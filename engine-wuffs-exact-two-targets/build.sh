@@ -5,7 +5,7 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 group=wuffs-two-targets
 work="${RUNNER_TEMP:?}/engine-wuffs-exact-two-targets"
-out="$root/lab-output/engine-parallel-skia-noncore-batch"
+out="$root/lab-output/engine-wuffs-exact-two-targets"
 mkdir -p "$work" "$out"
 helper="$work/pinned-helper"
 helper_rev=8d9332dd849456ececc4b8ab550db859e9383554
