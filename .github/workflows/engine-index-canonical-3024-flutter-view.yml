@@ -67,8 +67,8 @@ jobs:
                       assert r["mach_o"]=={"cpu":"ARM64","filetype":"MH_OBJECT","platform":2,"minimum":"15.0.0"}
                       proof=json.loads(z.read("per-target/"+t.removesuffix(".o")+"/driver-proof.json"))
                       assert proof["path_rebase_only"] is True and proof["historical"]==r["historical_command"] and proof["rebased"]==r["command"]
-                      original=db.execute("SELECT source,command_json FROM targets WHERE target=?",(t,)).fetchone()
-                      assert original and original[0]==r["source"] and json.loads(original[1])==proof["historical"]
+                      canonical_row=db.execute("SELECT source,command_json FROM targets WHERE target=?",(t,)).fetchone()
+                      assert canonical_row and canonical_row[0]==r["source"] and json.loads(canonical_row[1])==proof["historical"]
                       old,new=proof["historical"],proof["rebased"]
                       oldroot=old[0].split("/source/engine/src/")[0];newroot=new[0].split("/source/engine/src/")[0]
                       assert [x.replace(newroot,oldroot) for x in new]==old
