@@ -1,0 +1,47 @@
+name: Exact LLVM availability compiler runtime native iPhoneOS object
+on:
+  push:
+    branches: [engine-compiler-rt-ios-availability-native1]
+    paths:
+      - 'engine-compiler-rt-ios-availability-native1/**'
+      - '.github/workflows/engine-compiler-rt-ios-availability-native1.yml'
+permissions:
+  contents: read
+jobs:
+  compiler-runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Compile exact pinned public LLVM implementation, no SDK or substitute runtime
+        run: |
+          set -euo pipefail
+          w="$RUNNER_TEMP/compiler-rt-availability"
+          out="$GITHUB_WORKSPACE/lab-output/compiler-rt-availability"
+          mkdir -p "$w" "$out/evidence"
+          timeout --kill-after=15s 3m sudo apt-get update -qq
+          timeout --kill-after=15s 3m sudo apt-get install -y --no-install-recommends clang-20 llvm-20 lld-20
+          curl -fLsS --retry 2 --max-time 120 https://github.com/kolabs-dev/isim/releases/download/v0.36.0/isim-0.36.0-linux-x86_64.tar.gz -o "$w/isim.tar.gz"
+          echo "d8c53a24daa9eddbad0bc8e51efe93d3854c9f2d868f3d7f452102aa34746520  $w/isim.tar.gz" | sha256sum -c
+          tar -xzf "$w/isim.tar.gz" -C "$w" --wildcards '*/sdk/usr/include/*' '*/sdk/System/Library/Frameworks/*/Headers/*'
+          sdk="$w/isim-0.36.0-linux-x86_64/sdk"
+          while read -r owner repo pin path blob name; do
+            curl -fLsS --retry 2 --max-time 120 "https://raw.githubusercontent.com/$owner/$repo/$pin/$path" -o "$out/evidence/$name"
+            test "$(git hash-object "$out/evidence/$name")" = "$blob"
+          done <<'PUBLIC'
+          llvm llvm-project 07d67299a15ce03b053736e2d31a668ee0576987 compiler-rt/lib/builtins/os_version_check.c b10f23a81a9c6fa918dd7c2a08c7398686099765 os_version_check.c
+          llvm llvm-project 07d67299a15ce03b053736e2d31a668ee0576987 compiler-rt/lib/builtins/CMakeLists.txt 12a3b068b337367e55ce46934d761e78ad03fdb5 builtins-CMakeLists.txt
+          llvm llvm-project 07d67299a15ce03b053736e2d31a668ee0576987 clang/lib/CodeGen/CGObjC.cpp b9cbf593fb1c4b3ad129ebe4cf591d9627fe7a46 CGObjC.cpp
+          apple-oss-distributions libdispatch 2361ffb78a76f7ee488cd052eb0bc5c767118bf9 dispatch/once.h bad03f125ac340046e1ca53cdda7356f633bcf49 dispatch-once.h
+          apple-oss-distributions libdispatch 2361ffb78a76f7ee488cd052eb0bc5c767118bf9 dispatch/base.h ba4d9f1bee4e6191c547f8d42eedb5b0991872f8 dispatch-base.h
+          PUBLIC
+          python3 engine-compiler-rt-ios-availability-native1/verify.py "$sdk" "$out" /usr/lib/llvm-20/bin
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: compiler-rt-ios-availability-exact-supplementary
+          path: lab-output/compiler-rt-availability
+          retention-days: 90
+          if-no-files-found: error
