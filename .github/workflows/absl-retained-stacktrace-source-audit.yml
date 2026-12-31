@@ -76,7 +76,15 @@ jobs:
           assert "bool StackTraceWorksForTest() {\n  return false;\n}" in source
           assert not re.search(r"(?m)^.*\b(?:call|invoke|declare)\b.*@backtrace\(",ir)
           default=[f for f in re.findall(r"(?m)^define [^\n]+\{[\s\S]*?^\}",ir) if "DefaultStackUnwinder" in f.splitlines()[0]]
-          assert len(default)==1 and re.search(r"\bret i32 0\b",default[0]),default
+          assert len(default)==1,default
+          impls=[f for f in re.findall(r"(?m)^define [^\n]+\{[\s\S]*?^\}",ir) if "_ZL10UnwindImpl" in f.splitlines()[0]]
+          assert len(impls)==4
+          implnames={re.search(r"@(_ZL10UnwindImpl[^(]+)\(",f.splitlines()[0]).group(1) for f in impls}
+          assert all(re.search(r"\bret i32 0\b",f) and all(l.strip().startswith(("#dbg_value","ret i32 0","}")) or not l.strip() for l in f.splitlines()[1:]) for f in impls)
+          assert set(re.findall(r"@(_ZL10UnwindImpl\w+)",default[0]))==implnames
+          result=re.search(r"(%\d+) = tail call noundef i32 %\d+\(",default[0]).group(1)
+          assert re.search(r"\bret i32 "+re.escape(result)+r"\b",default[0])
+
           print("ORIGINAL_STACKTRACE_FALLBACK_PROOF","static disable_stacktraces=true, no writes, original default unwinder returns 0, no emitted backtrace import",flush=True)
           (out/"retained-stacktrace-manifest.json").write_text(json.dumps(m,indent=2)+"\n")
           (out/"stacktrace-exact-helper.inc").write_text(source)
