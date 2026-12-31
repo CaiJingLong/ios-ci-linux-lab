@@ -1,0 +1,162 @@
+name: FlutterMetalLayer real IOSurface public declaration source port
+on:
+  push:
+    branches: [engine-flutter-metal-layer-arc-20261231]
+    paths: ['.github/workflows/engine-flutter-metal-layer-arc.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  metal-layer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      FRONTIER_GROUP: metal
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify exact canonical index and only original missing Metal layer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18326999909/zip" > "$RUNNER_TEMP/canonical.zip"
+          echo '7e43dc3f73bfd90b9af668ec802232647af06d3fa457a36fa25719de98edb799  '"$RUNNER_TEMP/canonical.zip" | sha256sum -c
+          unzip -p "$RUNNER_TEMP/canonical.zip" symbol-provider-index.sqlite > "$RUNNER_TEMP/canonical.sqlite"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18328399942/zip" > "$RUNNER_TEMP/prior-iosurface-docs.zip"
+          echo '91c4c80adac0ab90fd67b19779a115425a87868909e978dd8480af7535868565  '"$RUNNER_TEMP/prior-iosurface-docs.zip" | sha256sum -c
+      - name: Probe only actual FlutterMetalLayer with public declaration-only IOSurface API
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PATCH_PY'
+          from pathlib import Path
+          p=Path("engine-ios-platform-frontier/compile.py");s=p.read_text()
+          s=s.replace('selection=groups[group]','selection={"flutter_framework_source.FlutterMetalLayer.o":"5f7a665230413e1de74ac1232f9e8689047e916f"}')
+          marker='assert len(rows)==len(selection)'
+          assert s.count(marker)==1
+          s=s.replace(marker,marker+r'''
+          import sqlite3
+          db=sqlite3.connect(pathlib.Path(os.environ["RUNNER_TEMP"])/"canonical.sqlite")
+          assert db.execute("PRAGMA integrity_check").fetchone()[0]=="ok"
+          for row in rows:
+           r=db.execute("SELECT source,command_json FROM targets WHERE target=?",(row["target"],)).fetchone()
+           assert r and r[0]==row["source"] and json.loads(r[1])==json.loads(row["target_record"][3])
+           assert db.execute("SELECT COUNT(*) FROM mappings JOIN objects USING(sha256) WHERE target=? AND status IN ('verified-native','verified-ir-not-native')",(row["target"],)).fetchone()[0]==0
+          db.close()
+          ''')
+          s=s.replace('"canonical_missing_index_artifact":18327445632','"canonical_missing_index_artifact":18326999909')
+          s=s.replace('  m["required_real_definitions"]=required',r'''  m["required_real_definitions"]=required
+            required_imports={"_IOSurfaceCreate","_IOSurfaceAlignProperty","_IOSurfaceSetValue","_kIOSurfaceWidth","_kIOSurfaceHeight","_kIOSurfacePixelFormat","_kIOSurfaceBytesPerElement","_kIOSurfaceBytesPerRow","_kIOSurfaceAllocSize","_kIOSurfaceColorSpace","_OBJC_CLASS_$_FlutterLogger"}
+            assert required_imports<=set(m["observed_undefined"]),required_imports-set(m["observed_undefined"])
+            contents=native.read_bytes()
+            for selector in [b"isInUse\0",b"newTextureWithDescriptor:iosurface:plane:\0",b"createIOSurface\0",b"tryNextTexture\0"]:assert selector in contents,selector
+          ''')
+          needle='  if changes:\n'
+          assert s.count(needle)==1
+          s=s.replace(needle,r'''  if "FlutterMetalLayer" in t:
+             assert p.read_text().count("IOSurfaceCreate((CFDictionaryRef)options)")==1
+             assert p.read_text().count("return (__bridge_transfer IOSurface*)res;")==1
+             changes.append(("IOSurfaceCreate((CFDictionaryRef)options)","IOSurfaceCreate((__bridge CFDictionaryRef)options)"))
+            if changes:
+          ''')
+          s=s.replace('explicit import-only known bridge/unused umbrella adaptation; original implementation bodies unchanged','explicit tested bridge imports and explicit nontransferring CF dictionary cast for nonconsumed IOSurfaceCreate input; owned result bridge_transfer unchanged')
+          s=s.replace('ios-platform-integration-frontier-v1','actual-flutter-metal-layer-arc-sourceport-v1')
+          p.write_text(s)
+          p=Path("engine-ios-platform-frontier/build.sh");s=p.read_text()
+          mark='echo "PHASE exact current iOS integration implementation group $FRONTIER_GROUP"'
+          assert s.count(mark)==1
+          s=s.replace(mark,r'''# The only missing IOSurface Objective-C functionality is a public declaration.
+          # Get exact documented signatures, don't reconstruct an SDK header or implement anything.
+          python3 - "$sdk" "$out" <<'DOCSET'
+          import hashlib,json,pathlib,re,sys,urllib.request,urllib.parse
+          sdk,out=map(pathlib.Path,sys.argv[1:])
+          root="https://developer.apple.com/tutorials/data"
+          records={}
+          def docget(paths,accept):
+           for path in paths:
+            if path.startswith("/documentation/"):url=root+urllib.parse.quote(path,safe="/.")+".json"
+            else:url=root+"/documentation/"+urllib.parse.quote(path,safe="/.")+".json"
+            try:
+             data=urllib.request.urlopen(url,timeout=20).read();doc=json.loads(data)
+             if accept(doc):return url,data,doc
+             print("PUBLIC_DOC_PATH_NONMATCH",url,doc.get("metadata",{}).get("externalID"),flush=True)
+            except (OSError,ValueError):pass
+           raise AssertionError(("public exact entity unavailable",paths))
+          def tokens(v):
+           found=set()
+           def walk(x):
+            if isinstance(x,dict):
+             if isinstance(x.get("tokens"),list):
+              try:t="".join(y["text"] for y in x["tokens"])
+              except (KeyError,TypeError):t=""
+              if t:found.add(t.strip())
+             for y in x.values():walk(y)
+            elif isinstance(x,list):
+             for y in x:walk(y)
+           walk(v)
+           return found
+          def record(name,triplet):
+           url,data,doc=triplet
+           ts=tokens(doc)
+           records[name]={"url":url,"doc_sha256":hashlib.sha256(data).hexdigest(),"external_id":doc.get("metadata",{}).get("externalID"),"declarations":sorted(ts)}
+           (out/"iosurface-public-docc-partial-proof.json").write_text(json.dumps(records,indent=2)+"\n")
+           print("PUBLIC_DOC_ENTITY",name,records[name]["external_id"],flush=True)
+           return ts,doc
+          def entity(doc,id):return doc.get("metadata",{}).get("externalID")==id
+          # Reuse exact prior successful public type/selector/constant declarations.
+          import os,zipfile,difflib
+          prior=zipfile.ZipFile(pathlib.Path(os.environ["RUNNER_TEMP"])/"prior-iosurface-docs.zip")
+          records.update(json.loads(prior.read("iosurface-public-docc-proof.json")))
+          assert records["class"]["external_id"]=="c:objc(cs)IOSurface"
+          assert records["inUse"]["selected"]=="@property (readonly, getter=isInUse) BOOL inUse;"
+          for n,eid in [("IOSurfaceAlignProperty","c:@F@IOSurfaceAlignProperty"),("IOSurfaceCreate","c:@F@IOSurfaceCreate"),("IOSurfaceSetValue","c:@F@IOSurfaceSetValue"),("MetalDeviceTexture","c:objc(pl)MTLDevice(im)newTextureWithDescriptor:iosurface:plane:")]:
+           assert records[n]["external_id"]==eid and re.fullmatch("[0-9a-f]{64}",records[n]["doc_sha256"])
+          nom=records["public_opaque_typedef"];assert nom["source_git_blob"]=="501c363886126d9c209e254c5f378c6a80aee4c9" and nom["declaration"]=="typedef struct __IOSurface* IOSurfaceRef;" and nom["license"]=="Apache-2.0" and nom["opaque_no_layout"] is True
+          sf=sdk/"System/Library/Frameworks/IOSurface.framework/Headers";sf.mkdir(parents=True,exist_ok=True)
+          hdr=sf/"FlutterLabPublicIOSurfaceRef.h";assert not hdr.exists();hdr.write_bytes(prior.read("FlutterLabPublicIOSurfaceRef.h"))
+          obj=sf/"IOSurfaceObjC.h";assert not obj.exists()
+          decl=prior.read("IOSurfaceObjC.public-declarations.h").decode()
+          assert "IOSurfaceRef IOSurfaceCreate(CFDictionaryRef properties);" in decl and "IOSurfaceRefIOSurfaceCreate" not in decl
+          obj.write_text(decl);(out/"IOSurfaceObjC.public-declarations.h").write_text(decl);(out/"FlutterLabPublicIOSurfaceRef.h").write_bytes(hdr.read_bytes())
+          mdecl=records["MetalDeviceTexture"]["selected"]
+          metalheaders=sdk/"System/Library/Frameworks/Metal.framework/Headers"
+          candidates=[(h,h.read_text(errors="replace")) for h in metalheaders.glob("*.h") if re.search(r"(?m)^@protocol\s+MTLDevice\b[^;\n]*(?:\n|$)",h.read_text(errors="replace"))]
+          assert len(candidates)==1
+          h,body=candidates[0]
+          if "newTextureWithDescriptor:" in body and "iosurface:" in body:assert "IOSurfaceRef" in body
+          else:
+           match=re.search(r"(?m)^@protocol\s+MTLDevice\b[^;\n]*(?:\n|$)",body)
+           end=body.find("@end",match.end());assert end!=-1
+           patched="#import <IOSurface/FlutterLabPublicIOSurfaceRef.h>\n"+body[:end]+mdecl+"\n"+body[end:]
+           patch="".join(difflib.unified_diff(body.splitlines(True),patched.splitlines(True),fromfile=h.name+".before",tofile=h.name+".after"))
+           assert patch==prior.read("Metal-device-public-iosurface-method.patch").decode()
+           h.write_text(patched);(out/"Metal-device-public-iosurface-method.patch").write_text(patch)
+          # Exact prior public CoreVideo FourCC values, verified registry archive checksum.
+          fourcc=records["public_fourcc_values"];vals=fourcc["values"]
+          assert fourcc["crate"]=="core-video 0.6.1" and re.fullmatch("[0-9a-f]{64}",fourcc["archive_sha256"])
+          assert vals["kCVPixelFormatType_64RGBAHalf"]["fourcc"]=="RGhA" and vals["kCVPixelFormatType_64RGBAHalf"]["uint32"]==1380411457
+          assert vals["kCVPixelFormatType_40ARGBLEWideGamut"]["fourcc"]=="w40a" and vals["kCVPixelFormatType_40ARGBLEWideGamut"]["uint32"]==1999908961
+          cv=sdk/"System/Library/Frameworks/CoreVideo.framework/Headers/CVPixelBuffer.h";before=cv.read_text()
+          assert all(n not in before for n in vals)
+          add="\n#ifndef FLUTTER_LAB_PUBLIC_CV_FORMATS\n#define FLUTTER_LAB_PUBLIC_CV_FORMATS\n// Exact public FourCC identifiers observed in source-pinned open-source bindings.\nenum {\n"
+          add+="".join("  "+n+" = 0x%08x,\n" % v["uint32"] for n,v in vals.items())+"};\n#endif\n"
+          patch="".join(difflib.unified_diff(before.splitlines(True),(before+add).splitlines(True),fromfile="prior-public-compatible",tofile="two-public-format-constants"))
+          assert patch==prior.read("CoreVideo-public-two-formats.patch").decode()
+          cv.write_text(before+add);(out/"CoreVideo-public-two-formats.patch").write_text(patch)
+          records["arc_ownership"]={"source_change":"Replace original C-style cast of nonconsumed dictionary input by explicit __bridge; no retain or release; return (__bridge_transfer IOSurface*)res unchanged.","authority":"https://clang.llvm.org/docs/AutomaticReferenceCounting.html#bridged-casts","source_port_only":True,"no_fake_audit_attribute":True}
+          (out/"iosurface-public-docc-proof.json").write_text(json.dumps(records,indent=2)+"\n")
+          print("VERIFIED_PUBLIC_IOSURFACE_ARC_OWNERSHIP_PROFILE",json.dumps(records["arc_ownership"]),flush=True)
+          DOCSET
+          '''+mark);p.write_text(s)
+          PATCH_PY
+          mkdir -p lab-output/engine-ios-platform-frontier-metal
+          git diff -- engine-ios-platform-frontier/ > lab-output/engine-ios-platform-frontier-metal/metal-layer-public-api-probe.patch
+          python3 -m py_compile engine-ios-platform-frontier/compile.py
+          bash engine-ios-platform-frontier/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: actual-flutter-metal-layer-arc-sourceport
+          path: lab-output/engine-ios-platform-frontier-metal
+          retention-days: 90
