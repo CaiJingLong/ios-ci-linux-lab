@@ -12,6 +12,8 @@ rm "$w/toolchain-proof.zip"
 unset GH_TOKEN GITHUB_TOKEN
 curl -fLsS --retry 2 --max-time 60 https://raw.githubusercontent.com/apple-oss-distributions/Libc/71bbe350ab79eef58113991d817ccc6165061a64/include/unistd.h -o "$o/public-Apple-Libc-unistd.h"
 test "$(git hash-object "$o/public-Apple-Libc-unistd.h")" = c5b71680b8824d8bfc6dc9f6b14aebcc1d9c9693
+curl -fLsS --retry 2 --max-time 60 https://raw.githubusercontent.com/apple-oss-distributions/xnu/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/sys/cdefs.h -o "$o/public-xnu-cdefs.h"
+test "$(git hash-object "$o/public-xnu-cdefs.h")" = 8b810050fab1aaf227de97edcfd0e55f6ae3fc2b
 p=42d026df5b07825070f60134b980a1ec2552dfee
 while read -r path name blob; do
  curl -fLsS --retry 2 --max-time 60 "https://raw.githubusercontent.com/apple-oss-distributions/libpthread/$p/$path" -o "$o/$name"

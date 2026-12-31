@@ -57,6 +57,15 @@ extract.append(re.search(r"^#define _PTHREAD_RWLOCK_SIG_init\s+\S+",pi,re.M).gro
 extract.append(re.search(r"^#define PTHREAD_RWLOCK_INITIALIZER\s+.*$",ph,re.M).group())
 declarations=re.findall(r"^int pthread_rwlock(?:attr)?_[a-z_]+\([^;]*?;",ph,re.M|re.S)
 assert len(declarations)>=7 and all(";" in x for x in declarations)
+cdefs=(o/"public-xnu-cdefs.h").read_text()
+iphone=cdefs.split("#ifdef XNU_PLATFORM_iPhoneOS",1)[1].split("#endif /* XNU_PLATFORM_iPhoneOS */",1)[0]
+assert re.search(r"^#define __DARWIN_ONLY_UNIX_CONFORMANCE\s+1",iphone,re.M)
+assert re.search(r"#\s*define __DARWIN_SUF_UNIX03\s+/\* nothing \*/",cdefs)
+assert re.search(r'#define __DARWIN_ALIAS\(sym\)\s+__asm\("_" __STRING\(sym\) __DARWIN_SUF_UNIX03\)',cdefs)
+# The exact upstream iPhoneOS branch has an empty UNIX03 suffix. Expand only
+# these actual rwlock declaration aliases to their real unsuffixed Mach-O imports.
+declarations=[re.sub(r"__DARWIN_ALIAS\((pthread_rwlock_[a-z_]+)\)",lambda m:'__asm("_'+m[1]+'")',decl) for decl in declarations]
+assert not any("__DARWIN_ALIAS" in decl for decl in declarations)
 extract+=['#ifdef __cplusplus','extern "C" {','#endif',*declarations,'#ifdef __cplusplus','}','#endif']
 patch="\n#ifndef SWIFT56_PUBLIC_PTHREAD_RWLOCK_PROFILE\n#define SWIFT56_PUBLIC_PTHREAD_RWLOCK_PROFILE\n"+"\n".join(extract)+"\n#endif\n"
 pthread=sdk/"usr/include/pthread.h"; old_pt=pthread.read_text()
