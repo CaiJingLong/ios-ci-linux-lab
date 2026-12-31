@@ -400,7 +400,7 @@ static NSTimeInterval durationValue(id value) {
   id<FlutterKeyboardInsetManagerDelegate> delegate = self.delegate;
   FlutterFMLTaskRunner* taskRunner = delegate.uiTaskRunner;
   if (!delegate || !taskRunner) return;
-  auto vsyncCallback = ^(CFTimeInterval startTime, CFTimeInterval targetTime) {
+  void (^vsyncCallback)(CFTimeInterval,CFTimeInterval) = ^(CFTimeInterval startTime, CFTimeInterval targetTime) {
     CFTimeInterval frameInterval = targetTime - startTime;
     CFTimeInterval projectedTargetTime = targetTime + frameInterval;
     dispatch_async(dispatch_get_main_queue(), ^(void) {
