@@ -1,0 +1,32 @@
+name: Exact canonical Abseil residual inventory only
+on:
+  push:
+    branches: [engine-absl-public-cf-remaining]
+    paths: ['.github/workflows/absl-canonical-residual-inventory.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Read exact current canonical index, no source fetch or codegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18292078965/zip" > index.zip
+          echo "4390ab9eacde1d34e74555bc875142a7fe3f33d634d71afe83ce5e0e93c21ec2  index.zip" | sha256sum -c
+          unzip -p index.zip baseline-missing-valid-payload.csv > rows.csv
+          python3 - <<'PY'
+          import csv,json
+          rows=[r for r in csv.DictReader(open("rows.csv")) if r["target"].startswith("obj/third_party/abseil-cpp/absl/")]
+          assert len(rows)==11
+          print("EXACT_CANONICAL_ABSL_ROWS",json.dumps(rows),flush=True)
+          PY
+          unzip -l index.zip | grep -E 'coverage|baseline|target' | head -30
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18291459299/zip" > mutex.zip
+          echo "0b6560f1b1e83f30667599f99fbde67c72b592949e8be74d81af0c08b6cf4d6a  mutex.zip" | sha256sum -c
+          unzip -p mutex.zip manifest.json > mutex.json
+          jq -c '.objects[]|{target,status,native_sha256}' mutex.json
