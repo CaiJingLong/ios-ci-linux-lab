@@ -1,0 +1,31 @@
+name: Independent iPhoneOS public application import and libc source provider evidence
+on:
+  push:
+    branches: [engine-independent-ios-cg-libc-provider-evidence1]
+    paths:
+      - 'engine-independent-ios-cg-libc-provider-evidence1/**'
+      - '.github/workflows/engine-independent-ios-cg-libc-provider-evidence1.yml'
+permissions:
+  contents: read
+jobs:
+  observe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check pinned official application ZIPs without executing or redistributing binaries
+        run: |
+          set -euo pipefail
+          w="$RUNNER_TEMP/provider-evidence"; out=lab-output/independent-ios-cg-libc-provider-evidence
+          mkdir -p "$w" "$out"
+          curl -fLsS --retry 2 --max-time 150 https://github.com/utmapp/UTM/releases/download/v5.0.9-2/UTM-Remote.ipa -o "$w/utm.zip"
+          curl -fLsS --retry 2 --max-time 90 https://github.com/ish-app/ish/releases/download/builds/494/iSH.ipa -o "$w/ish.zip"
+          python3 engine-independent-ios-cg-libc-provider-evidence1/inspect.py "$w" "$out"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: independent-ios-cg-libc-provider-evidence
+          path: lab-output/independent-ios-cg-libc-provider-evidence
+          retention-days: 90
