@@ -39,8 +39,8 @@ for prefix,hs in ((ios,iosheaders),(common,commonheaders)):
         name=pathlib.PurePosixPath(path).name
         assert name not in header_sources
         header_sources[name]=path;put("Headers/"+name,b)
-        classes.update(x.decode() for x in re.findall(rb"FLUTTER_DARWIN_EXPORT\s+@interface\s+(Flutter\w+)",b))
-        globals_.update(x.decode() for x in re.findall(rb"FLUTTER_DARWIN_EXPORT\s+extern\s+[^;\n]*?\b(Flutter\w+)\s*;",b))
+        classes.update(x.decode() for x in re.findall(rb"FLUTTER_DARWIN_EXPORT\s+(?:(?:FLUTTER_DEPRECATED\([^\n]*\)|API_AVAILABLE\([^\n]*\)|#[^\n]+)\s+)*@interface\s+(Flutter\w+)",b))
+        globals_.update(x.decode() for x in re.findall(rb"FLUTTER_DARWIN_EXPORT\s+(?://[^\n]+\s+)?extern\s+[^;\n]*?\b(Flutter\w+)\s*;",b))
 assert "FlutterEngine" in classes and "FlutterViewController" in classes and "FlutterEngineGroup" in classes
 umbrella=(payload/"Headers/Flutter.h").read_bytes()
 assert all(n.decode() in header_sources for n in re.findall(rb'#import "([^"]+\.h)"',umbrella))
