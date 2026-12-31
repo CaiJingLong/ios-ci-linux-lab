@@ -117,11 +117,117 @@ assert all(sum(h in retained for h in r["ir_sha256"])==1 for r in ir_only)
 manifest_rows={r["sha256"]:r for r in manifest["objects"]}
 assert set(retained)<=set(manifest_rows)
 assert all(manifest_rows[h]["status"]=="verified-ir-not-native" for h in retained)
-dis=TOOLS/"llvm-dis";assert dis.is_file(),"Pinned LLVM package lacks llvm-dis; refuse to overwrite original triple"
-version=subprocess.check_output([str(dis),"--version"],text=True)
+# The exact Fuchsia reader bundle does not ship llvm-dis. Read the original
+# bitstream's MODULE_CODE_TRIPLE/DATALAYOUT/SOURCE_FILENAME and Identification
+# directly before asking pinned clang to serialize metadata. Format constants:
+# llvm/include/llvm/Bitstream/BitCodeEnums.h and llvm/Bitcode/LLVMBitCodes.h
+# at 07d67299a15ce03b053736e2d31a668ee0576987; no recompilation or target guessing.
+import struct
+def raw_bitcode_header(b):
+    if b[:4]==b"\xde\xc0\x17\x0b":
+        off,size=struct.unpack_from("<II",b,8);assert off+size<=len(b);b=b[off:off+size]
+    assert b[:4]==b"BC\xc0\xde"
+    pos=32;tail=len(b)*8;globals_by_block=collections.defaultdict(list);result={}
+    def read(n):
+        nonlocal pos
+        assert 0<=n<=64 and pos+n<=tail
+        if n==0:return 0
+        j=pos//8;k=pos%8
+        val=int.from_bytes(b[j:j+(k+n+7)//8],"little")
+        pos+=n
+        return (val>>k)&((1<<n)-1)
+    def vbr(n):
+        assert 2<=n<=32
+        v=0;shift=0
+        while True:
+            x=read(n);v|=(x&((1<<(n-1))-1))<<shift
+            if not x>>(n-1):return v
+            shift+=n-1;assert shift<=128
+    def align():
+        nonlocal pos
+        pos=(pos+31)&~31;assert pos<=tail
+    def abbrev():
+        ops=[]
+        for _ in range(vbr(5)):
+            if read(1):ops.append(("literal",vbr(8)))
+            else:
+                e=read(3);assert e in (1,2,3,4,5)
+                ops.append((e,vbr(5) if e in (1,2) else 0))
+        assert ops
+        return ops
+    def scalar(op):
+        e,n=op
+        if e=="literal":return n
+        if e==1:return read(n)
+        if e==2:return vbr(n)
+        if e==4:return ord("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._"[read(6)])
+        raise ValueError("unexpected abbreviation scalar")
+    def record(ops):
+        nonlocal pos
+        vals=[];i=0
+        while i<len(ops):
+            e,n=ops[i];i+=1
+            if e==3:
+                assert i==len(ops)-1;cnt=vbr(6);elem=ops[i];i+=1
+                assert cnt<=len(b)*8
+                vals.extend(scalar(elem) for _ in range(cnt))
+            elif e==5:
+                assert i==len(ops);cnt=vbr(6);align();assert pos+cnt*8<=tail
+                vals.extend(b[pos//8:pos//8+cnt]);pos+=cnt*8;align()
+            else:vals.append(scalar((e,n)))
+        return vals[0],vals[1:]
+    def capture(k,vals):
+        assert k not in result,(k,result)
+        result[k]=bytes(vals).decode("utf-8")
+    def block(bid,width,end):
+        nonlocal pos
+        abbreviations=list(globals_by_block.get(bid,[]));setbid=None
+        while pos<end:
+            x=read(width)
+            if x==0:
+                align();assert pos<=end;pos=end;return
+            if x==1:
+                child=vbr(8);child_width=vbr(4);align()
+                words=read(32);lim=pos+words*32
+                assert lim<=end<=tail and 2<=child_width<=32
+                if child in (0,8,13):block(child,child_width,lim)
+                else:pos=lim
+                assert pos==lim
+            elif x==2:
+                op=abbrev()
+                if bid==0:
+                    assert setbid is not None;globals_by_block[setbid].append(op)
+                else:abbreviations.append(op)
+            else:
+                if x==3:
+                    code=vbr(6);cnt=vbr(6);assert cnt<=len(b)*8
+                    vals=[vbr(6) for _ in range(cnt)]
+                else:
+                    assert 0<=x-4<len(abbreviations),(bid,x,len(abbreviations),pos)
+                    code,vals=record(abbreviations[x-4])
+                if bid==0 and code==1:
+                    assert len(vals)==1;setbid=vals[0]
+                elif bid==8:
+                    if code==2:capture("target_triple",vals)
+                    elif code==3:capture("data_layout",vals)
+                    elif code==16:capture("source_filename",vals)
+                    elif code==1:result["module_version"]=vals
+                elif bid==13:
+                    if code==1:capture("identification_producer",vals)
+                    elif code==2:result["identification_epoch"]=vals
+        assert pos==end
+    block(-1,2,tail)
+    assert "target_triple" in result and "data_layout" in result
+    return result
+clang=TOOLS/"clang";assert clang.is_file()
+version=subprocess.check_output([str(clang),"--version"],text=True)
 def decode_ir(h):
     path=retained[h];ll=TMP/f"{h}.ll"
-    subprocess.run([str(dis),str(path),"-o",str(ll)],check=True,timeout=90)
+    raw=raw_bitcode_header(path.read_bytes())
+    assert raw["target_triple"] in ("arm64-apple-ios15.0.0","arm64-apple-ios15.0","aarch64-apple-ios15.0.0"),(h,raw)
+    # Use the raw triple exactly, and prohibit the driver overriding it.
+    # This serializes IR only; the .ll is for original module flags/ident.
+    subprocess.run([str(clang),"-target",raw["target_triple"],"-Werror=override-module","-S","-emit-llvm","-x","ir",str(path),"-o",str(ll)],check=True,timeout=90)
     top={};metadata={};idrefs={};attr=collections.defaultdict(set)
     with ll.open(errors="replace") as f:
         for line in f:
@@ -135,8 +241,7 @@ def decode_ir(h):
                 for k,v in re.findall(r'"(target-cpu|target-features|tune-cpu|frame-pointer|no-trapping-math|no-infs-fp-math|no-nans-fp-math|unsafe-fp-math|stack-protector-buffer-size|denormal-fp-math|no-signed-zeros-fp-math|vscale_range)"="([^"]*)"',line):
                     attr[k].add(v)
     ll.unlink()
-    return {"source_filename":top.get("source_filename"),"target_triple":top.get("target triple"),
-            "data_layout":top.get("target datalayout"),"ident":[metadata[i] for i in idrefs.get("llvm.ident",[])],
+    return {"raw_bitstream":raw,"source_filename":raw.get("source_filename"),"target_triple":raw["target_triple"],"data_layout":raw["data_layout"],"decoded_target_triple":top.get("target triple"),"decoded_data_layout":top.get("target datalayout"),"decoded_matches_raw_data_layout":top.get("target datalayout")==raw["data_layout"],"ident":[metadata[i] for i in idrefs.get("llvm.ident",[])],
             "module_flags":[metadata[i] for i in idrefs.get("llvm.module.flags",[])],
             "selected_function_attributes":{k:sorted(v) for k,v in attr.items()}}
 
@@ -186,6 +291,8 @@ summary={"canonical_index_artifact":INDEX,"canonical_index_sha256":INDEX_SHA,"ca
          "ir_only":len(rows),"decoded_exact_raw_ir":len(rows),
          "ir_target_triple_counts":counts(r["observed_ir"]["target_triple"] for r in rows),
          "ir_datalayout_counts":counts(r["observed_ir"]["data_layout"] for r in rows),
+         "decoded_raw_layout_matches":sum(r["observed_ir"]["decoded_matches_raw_data_layout"] for r in rows),
+         "raw_identification_producer_counts":counts(r["observed_ir"]["raw_bitstream"].get("identification_producer") for r in rows),
          "ir_ident_counts":counts("|".join(r["observed_ir"]["ident"]) for r in rows),
          "ir_module_flag_set_counts":counts("|".join(r["observed_ir"]["module_flags"]) for r in rows),
          "original_lto_flag_counts":counts("|".join(r["original_command_profile"]["explicit_lto"]) for r in rows),
@@ -196,7 +303,7 @@ summary={"canonical_index_artifact":INDEX,"canonical_index_sha256":INDEX_SHA,"ca
          "native_variant_targets":len(variant_rows),"single_explicit_active_native_choice":sum(len(r["active_candidate_sha256"])==1 for r in variant_rows),
          "authoritative_overlay_variant_targets":sum(r["authoritative_overlay"] is not None for r in variant_rows),
          "original_required_archive_census":graph_summary["archive_member_census"],
-         "scope":"Raw original IR disassembled with pinned LLVM without codegen or target override. No full-link or profile-coherence claim. Exact target triple/data-layout/producer evidence is necessary, not sufficient for Apple ABI or matching profile. Native alternatives use original validated index symbol data, not arbitrary winner selection."}
+         "scope":"Raw original bitstream triple/layout first parsed directly, then pinned LLVM serialized module flags with exact original triple and override-module as error, no codegen. No full-link or profile-coherence claim. Exact target triple/data-layout/producer evidence is necessary, not sufficient for Apple ABI or matching profile. Native alternatives use original validated index symbol data, not arbitrary winner selection."}
 write(OUT/"summary.json",summary);write(OUT/"ir-only-exact-profiles.json",rows);write(OUT/"native-variant-evidence.json",variant_rows)
 write(OUT/"skcms-mini-input-candidates.json",skcms)
 print("LTO_PROFILE_AUDIT_SUMMARY",json.dumps(summary),flush=True)
