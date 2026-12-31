@@ -50,7 +50,9 @@ def execute(r):
   result=subprocess.run(cmd,cwd=build,text=True,capture_output=True,timeout=180)
   (d/"compile.log").write_text(result.stdout+result.stderr)
   m["compile_exit"]=result.returncode;save()
-  if result.returncode: raise RuntimeError("compiler exit "+str(result.returncode)+" "+(result.stdout+result.stderr)[-4500:])
+  if result.returncode:
+   print(result.stdout+result.stderr,flush=True)
+   raise RuntimeError("compiler exit "+str(result.returncode)+" "+(result.stdout+result.stderr)[-4500:])
   assert dest.is_file()
   original=out/"exact-source-raw"/t;native=out/"exact-source-native"/t
   original.parent.mkdir(parents=True,exist_ok=True);native.parent.mkdir(parents=True,exist_ok=True)
