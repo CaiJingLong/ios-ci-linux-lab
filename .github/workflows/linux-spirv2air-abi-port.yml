@@ -1,0 +1,173 @@
+name: Exact Impeller entrypoint and bounded iOS18 shader ABI port
+on:
+  push:
+    branches: [engine-spirv2air-offline-probe]
+    paths: ['.github/workflows/linux-spirv2air-abi-port.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Restore only the exact verified prior experiment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p lab-output/spirv2air-abi-port
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18291223536/zip" > "$RUNNER_TEMP/metal-input.zip"
+          echo 'b9c1815a720baa8e34611e0e62ac0e4907f8389a7551ed69c46b5c5bde8f62bf  '"$RUNNER_TEMP/metal-input.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/metal-input.zip" -d "$RUNNER_TEMP/metal-input"
+      - name: Check local toolchain, install only missing SPIR-V validator (bounded)
+        run: |
+          set -euo pipefail
+          test -f /usr/include/openssl/sha.h
+          g++ --version | head -1
+          if ! command -v spirv-val; then
+            timeout 90s sudo apt-get update -qq
+            timeout 3m sudo apt-get install -y --no-install-recommends spirv-tools
+          fi
+          spirv-val --version
+          for x in llvm-dis-20 llvm-dis-19 llvm-dis-18 llvm-dis; do if command -v "$x"; then echo "AIR_LLVM_DIS=$(command -v "$x")" >> "$GITHUB_ENV"; "$x" --version; exit 0; fi; done
+          echo 'No preinstalled LLVM disassembler; do not install full LLVM or claim IR proof'; exit 1
+      - name: Build source-port compiler with exact-name option and host-only SHA256
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/spirv2air-abi-port"
+          exec > >(tee "$out/build.log") 2>&1
+          work="$RUNNER_TEMP/spirv2air-candidate"
+          mkdir -p "$work"
+          fetch_pin() {
+            git init -q "$1"
+            git -C "$1" remote add origin "$2"
+            timeout 2m git -C "$1" fetch --depth 1 origin "$3"
+            git -C "$1" checkout --detach FETCH_HEAD
+            test "$(git -C "$1" rev-parse HEAD)" = "$3"
+          }
+          fetch_pin "$work/converter" https://github.com/xenios-jp/spirv2air.git b8075d8e5ed43f5f0f4c2554629226daffb13370
+          fetch_pin "$work/headers" https://github.com/KhronosGroup/SPIRV-Headers.git ce4f29cd5a7b810166292fcf2bb0f7fb9918c60e
+          cd "$work/converter"
+          git rev-parse HEAD | tee "$out/converter-revision.txt"
+          cp LICENSE "$out/converter-LICENSE.txt"
+          cp "$work/headers/LICENSE" "$out/spirv-headers-LICENSE.txt"
+          python3 - <<'PY'
+          import pathlib
+          def amend(path, pairs):
+              p=pathlib.Path(path);data=p.read_text()
+              for old,new,count in pairs:
+                  assert data.count(old)==count,(path,old,data.count(old));data=data.replace(old,new)
+              p.write_text(data)
+          amend('src/metallib/metallib.cpp', [('#include <CommonCrypto/CommonDigest.h>','#include <openssl/sha.h>',1),('CC_SHA256(out + l.bitcode_off + bc_rel, static_cast<CC_LONG>(f.bitcode_size), c.p);','SHA256(out + l.bitcode_off + bc_rel, f.bitcode_size, c.p);',1)])
+          amend('src/spirv2air/spirv2air.h',[('spirv2air 1.1.0','spirv2air 1.1.0 + lab-name-port.1',1),('struct Options {','struct Options {\n  std::string entryPoint = "main";',1)])
+          amend('src/spirv2air/translate.cpp',[('m_.addFunction("main",','m_.addFunction(options_.entryPoint,',2),('fn.name = "main";','fn.name = options_.entryPoint;',1),('m_.sourceFileName = "main";','m_.sourceFileName = options_.entryPoint;',1)])
+          amend('tools/spirv2air_cli.cpp',[('if (flag == "--no-jump-thread") opts.jumpThread = false;','if (flag == "--entry-point" && i + 1 < argc) opts.entryPoint = argv[++i];\n      else if (flag == "--no-jump-thread") opts.jumpThread = false;',1)])
+          PY
+          git diff --check
+          git diff | tee "$out/host-entrypoint-port.patch"
+          echo "START_COMPILER $(date -u +%FT%TZ)"
+          timeout --kill-after=10s 2m g++ -O1 -std=c++17 -Isrc -Isrc/airbc -Isrc/spirv2air -I"$work/headers/include" src/metallib/metallib.cpp src/airbc/airbc.cpp src/spirv2air/{translate,mem2reg,scalarize,cse,instsimplify,simplifycfg,jumpthread,cleanup,branchfold}.cpp tools/spirv2air_cli.cpp -lcrypto -o "$work/spirv2air_cli" &
+          pid=$!
+          while kill -0 "$pid" 2>/dev/null; do echo "HOST_COMPILER_HEARTBEAT $(date -u +%FT%TZ)"; ps -eo pid,etime,%cpu,rss,comm | grep -E 'g\+\+|cc1plus|timeout' || true; sleep 10; done
+          wait "$pid"
+          "$work/spirv2air_cli" --version
+          cp "$work/spirv2air_cli" "$out/spirv2air_cli"
+          sha256sum "$out/spirv2air_cli" > "$out/compiler.sha256"
+      - name: Validate exact ABI-facing names and buffer slots; normalize only coordinate-independent fragment
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/spirv2air-abi-port"
+          python3 - "$out" "$RUNNER_TEMP" <<'PY'
+          import pathlib, re, subprocess, hashlib, json, struct, sys, shutil, os
+          out,tmp=map(pathlib.Path,sys.argv[1:]); out=out.resolve(); prior=tmp/'metal-input'; cli=out/'spirv2air_cli'; llvm_dis=os.environ['AIR_LLVM_DIS']
+          sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          old=json.loads((prior/'summary.json').read_text());assert old['valid_container_count']==2
+          oldrows={r['shader']:r for r in old['shaders']}
+          def run(args,log):
+              p=subprocess.run([str(a) for a in args],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=60)
+              log.write_text(p.stdout);return p
+          def inspect(path,name,stage,ver):
+              b=path.read_bytes();assert b[:4]==b'MTLB'
+              major,minor=struct.unpack_from('<HH',b,6); platform=struct.unpack_from('<H',b,4)[0]; ftype,os=b[10:12]; omin=struct.unpack_from('<HH',b,12)
+              total,fo,fs,po,ps,qo,qs,bo,bs=struct.unpack_from('<9Q',b,16)
+              assert (platform,ftype,os,omin,total,fo)==(1,0,0x82,(ver,0),len(b),88),(platform,ftype,os,omin,total,fo)
+              assert fo+4+fs+4==po and po+ps==qo and qo+qs==bo and bo+bs==len(b)
+              assert struct.unpack_from('<I',b,fo)[0]==1
+              pos=fo+4;size=struct.unpack_from('<I',b,pos)[0];end=pos+size;pos+=4;tags={}
+              while b[pos:pos+4]!=b'ENDT':
+                  tag=b[pos:pos+4].decode();n=struct.unpack_from('<H',b,pos+4)[0];pos+=6;tags[tag]=b[pos:pos+n];pos+=n;assert pos<=end
+              assert pos+4==end
+              assert len(tags['TYPE'])==1 and tags['TYPE'][0]==stage
+              assert struct.unpack('<Q',tags['MDSZ'])[0]==bs and struct.unpack('<3Q',tags['OFFT'])==(0,0,0)
+              air=b[bo:bo+bs]
+              assert tags['HASH']==hashlib.sha256(air).digest(),name
+              assert air[:4] in [bytes.fromhex('4243c0de'),bytes.fromhex('dec0170b')],air[:4].hex()
+              airfile=out/(name+'.air');airfile.write_bytes(air)
+              ll=out/(name+'.air.ll'); dis=run([llvm_dis,airfile,'-o',ll],out/(name+'.llvm-dis.log'))
+              ir=ll.read_text() if dis.returncode==0 else ''
+              return {'metallib_sha256':sha(path),'air_sha256':sha(airfile),'bytes':len(b),'platform':platform,'os_marker':hex(os),'min_ios':omin[0],'file_version':[major,minor],'function':tags['NAME'].rstrip(b'\0').decode(),'stage':stage,'air_language_version':list(struct.unpack('<4H',tags['VERS'])),'llvm_dis_exit':dis.returncode,'air_ir_triple':next((l for l in ir.splitlines() if l.startswith('target triple')),None)}
+          def normalized_frag(src,dest,asm):
+              text=asm.read_text()
+              assert sha(src)=='4b0264cb237c7d360f4b3de585dab7a9bb74e8d192eb058e9db40fe4de63d6fe'
+              assert len(re.findall(r'\bOpEntryPoint Fragment\b',text))==1 and text.count('OriginLowerLeft')==1
+              # Coordinate origin is immaterial only for this exact constant-color shader. Keep strict allow-list: no coordinate, sampling, derivative or subgroup instructions.
+              assert not re.search(r'FragCoord|PointCoord|OpDPdx|OpDPdy|OpFwidth|OpImage|OpGroupNonUniform|OpFunctionCall',text)
+              source=(prior/'solid_fill.frag.original.glsl'); assert sha(source)=='3bfda8392beb3befacca9bf66b829959e80d8c3fdf28d7add29fa1d4acd83ab9'
+              assert 'frag_color = frag_info.color;' in source.read_text()
+              words=list(struct.unpack('<'+'I'*(src.stat().st_size//4),src.read_bytes()));original=words.copy();at=5;changed=[]
+              while at<len(words):
+                  n,op=words[at]>>16,words[at]&65535;assert n>0 and at+n<=len(words)
+                  if op==16 and n==3 and words[at+2]==8: words[at+2]=7; changed.append(at+2)
+                  at+=n
+              assert at==len(words) and len(changed)==1 and sum(x!=y for x,y in zip(words,original))==1
+              dest.write_bytes(struct.pack('<'+'I'*len(words),*words));return {'word_offset':changed[0],'before':8,'after':7,'description':'OriginLowerLeft -> OriginUpperLeft, exact coordinate-independent constant-color fragment only','original_sha256':sha(src),'normalized_sha256':sha(dest)}
+          records=[]
+          for name,stage,mapping,expected in [('threadgroup_sizing_test.comp',2,'0:1:0','imp_threadgroup_sizing_test_compute_main'),('compute_3d_test.comp',2,'0:0:0','imp_compute_3d_test_compute_main'),('solid_fill.frag',1,'0:64:0','imp_solid_fill_fragment_main')]:
+              r={'shader':name,'expected_entrypoint':expected,'binding':mapping};records.append(r)
+              try:
+                  row=oldrows[name];src=prior/(name+'.spv');msl=prior/(name+'.metal');ref=prior/(name+'.json');asm=prior/(name+'.spvasm')
+                  assert sha(src)==row['spirv_sha256'] and sha(msl)==row['msl_sha256'] and sha(ref)==row['reflection_sha256']
+                  assert json.loads(ref.read_text())['entrypoint']==expected and row['original_msl_entry']==expected
+                  assert row['msl_buffer_indices']==[0] and row['diagnostic_buffer_map']==['--buffer',mapping]
+                  assert re.search(r'\b'+expected+r'\s*\(',msl.read_text())
+                  for f in [src,msl,ref,asm]:shutil.copyfile(f,out/f.name)
+                  r['original_spirv_sha256']=sha(src);r['original_reflection_sha256']=sha(ref)
+                  if stage==1:
+                      dest=out/(name+'.normalized.spv');r['adaptation']=normalized_frag(src,dest,asm);src=dest
+                      validator=run(['spirv-val',src],out/(name+'.normalized-validate.log'));assert validator.returncode==0,validator.stdout
+                      subprocess.run(['spirv-dis',str(src),'-o',str(out/(name+'.normalized.spvasm'))],check=True)
+                  else:
+                      assert row['translate_exit']==0 and row['spirv_val_exit']==0 and row['deterministic']==True
+                  dest=out/(name+'.metallib')
+                  cmd=[cli,src,dest,'--platform','ios','--min-os','18','--buffer',mapping,'--entry-point',expected]
+                  if stage==1:cmd+=['--direct-bindings']
+                  q=run(cmd,out/(name+'.translate.log'));r['translate_exit']=q.returncode;r['diagnostic']=q.stdout[-1800:]
+                  if q.returncode==0:
+                      r.update(inspect(dest,name,stage,18));assert r['function']==expected
+                      assert r['llvm_dis_exit']==0 and r['air_ir_triple']=='target triple = "air64_v27-apple-ios18.0.0"'
+                      ll=(out/(name+'.air.ll')).read_text();assert re.search(r'\bdefine\b[^\n]*@'+expected+r'\(',ll)
+                      assert ('!air.kernel' if stage==2 else '!air.fragment') in ll
+                      buffer_md=[l for l in ll.splitlines() if '!"air.buffer"' in l]
+                      assert len(buffer_md)==1 and re.search(r'!"air.location_index", i32 0, i32 1',buffer_md[0]),buffer_md
+                      assert re.search(r'!"air.address_space", i32 '+('1' if stage==2 else '2'),buffer_md[0]),buffer_md
+                      r['air_buffer_metadata']=buffer_md;r['exact_name_and_slot_match']=True
+                      # Preserve independent generated IR for reviewing actual operations; do not infer a full typed ABI or device execution from a matching slot.
+                      r['air_signature']=[l for l in ll.splitlines() if l.startswith('define ')][:2]
+                      r['air_compute_builtins']=[l for l in ll.splitlines() if 'air.thread_' in l or 'air.threadgroup' in l][:15]
+                      dup=out/(name+'.replay.metallib');cmd[2]=dup;r2=run(cmd,out/(name+'.replay.log'));assert r2.returncode==0 and sha(dup)==sha(dest);dup.unlink();r['deterministic']=True
+              except Exception as e:r['probe_error']=repr(e)
+              print('ABI_PORT_RESULT',json.dumps(r),flush=True)
+          summary={'results':records,'name_slot_verified':sum(r.get('exact_name_and_slot_match',False) and r.get('deterministic',False) for r in records),'device_runtime_verified':False,'upstream_ios15_metallib_replacement_count':0}
+          (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print('SUMMARY',json.dumps({k:v for k,v in summary.items() if k!='results'}),flush=True)
+          assert all(r.get('exact_name_and_slot_match') and r.get('deterministic') for r in records if r['shader'].endswith('.comp'))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: linux-spirv2air-abi-port
+          path: lab-output/spirv2air-abi-port
+          retention-days: 30
+          if-no-files-found: error
