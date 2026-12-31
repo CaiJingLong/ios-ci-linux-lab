@@ -19,7 +19,7 @@ git init -q "$checkout"
 git -C "$checkout" remote add origin https://github.com/flutter/flutter.git
 timeout 4m git -C "$checkout" -c protocol.version=2 fetch --filter=blob:none --depth 1 origin "$rev"
 git -C "$checkout" sparse-checkout init --cone
-git -C "$checkout" sparse-checkout set engine/src/flutter/fml engine/src/flutter/common engine/src/flutter/lib/ui engine/src/flutter/flow engine/src/flutter/display_list engine/src/flutter/impeller engine/src/flutter/shell/common engine/src/flutter/shell/platform/common engine/src/flutter/shell/platform/darwin/common engine/src/flutter/shell/platform/darwin/ios engine/src/flutter/build/secondary/flutter/third_party/libcxx/config
+git -C "$checkout" sparse-checkout set engine/src/flutter/fml engine/src/flutter/common engine/src/flutter/lib/ui engine/src/flutter/flow engine/src/flutter/display_list engine/src/flutter/impeller engine/src/flutter/shell/common engine/src/flutter/shell/platform/common engine/src/flutter/shell/platform/darwin/common engine/src/flutter/shell/platform/darwin/ios engine/src/flutter/third_party/tonic engine/src/flutter/third_party/accessibility engine/src/flutter/build/secondary/flutter/third_party/libcxx/config
 timeout 3m git -C "$checkout" checkout --detach FETCH_HEAD
 test "$(git -C "$checkout" rev-parse HEAD)" = "$rev"
 echo "$rev" > "$out/engine-source-revision.txt"
