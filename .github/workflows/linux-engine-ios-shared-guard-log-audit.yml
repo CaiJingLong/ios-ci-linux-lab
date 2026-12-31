@@ -1,0 +1,19 @@
+name: Shared application guard fixture failure artifact inspection
+on:
+  push:
+    branches: [engine-darwin-ios-shared-application-public-retry]
+    paths: ['.github/workflows/linux-engine-ios-shared-guard-log-audit.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18292558867/zip" > "$RUNNER_TEMP/input.zip"
+          echo "e5224bd49a5fb487b690dad8fd73464b8082bbab00d32dcddba0c3f4355f8969  $RUNNER_TEMP/input.zip" | sha256sum -c
+          unzip -p "$RUNNER_TEMP/input.zip" extension-positive.log
