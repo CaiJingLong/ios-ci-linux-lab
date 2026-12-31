@@ -9,12 +9,14 @@ gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18332821458/zip" > "$w/toolch
 echo "b1f407f1ddf307411cebe73e7483ca5afb124162d6cb4760e122b67ffc6127d6  $w/toolchain-proof.zip" | sha256sum -c
 unzip -p "$w/toolchain-proof.zip" toolchain-sha256.txt > "$o/toolchain-sha256.txt"
 rm "$w/toolchain-proof.zip"
-gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18334135586" > "$o/previous-group-proof.json"
-jq -e '.id==18334135586 and .workflow_run.id==52974260897 and .digest=="sha256:22f937331c67867fc9372e9e70c92245738d18eae32a1e5f9c4e678d4398d4c9"' "$o/previous-group-proof.json"
-gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18334135586/zip" > "$w/previous-group.zip"
-echo "22f937331c67867fc9372e9e70c92245738d18eae32a1e5f9c4e678d4398d4c9  $w/previous-group.zip" | sha256sum -c
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18334365506" > "$o/previous-group-proof.json"
+jq -e '.id==18334365506 and .workflow_run.id==52974569625 and .digest=="sha256:ef64b23946ee563bd2dc9f12bc5fc44a393f2b42cf06591a7ef37630bf2c44ef"' "$o/previous-group-proof.json"
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18334365506/zip" > "$w/previous-group.zip"
+echo "ef64b23946ee563bd2dc9f12bc5fc44a393f2b42cf06591a7ef37630bf2c44ef  $w/previous-group.zip" | sha256sum -c
 mkdir -p "$w/prior"; unzip -q "$w/previous-group.zip" -d "$w/prior"; rm "$w/previous-group.zip"
 unset GH_TOKEN GITHUB_TOKEN
+curl -fLsS --retry 2 --max-time 60 https://raw.githubusercontent.com/apple-oss-distributions/syslog/69d8586e9a599c304e1b702a9c2830e2f78126d5/libsystem_asl.tproj/include/asl.h -o "$o/public-apple-asl.h"
+test "$(git hash-object "$o/public-apple-asl.h")" = 3fb87783ea3b69701aaf551907b6f0f70f4671ef
 curl -fLsS --retry 2 --max-time 60 https://raw.githubusercontent.com/apple-oss-distributions/Libc/71bbe350ab79eef58113991d817ccc6165061a64/include/unistd.h -o "$o/public-Apple-Libc-unistd.h"
 test "$(git hash-object "$o/public-Apple-Libc-unistd.h")" = c5b71680b8824d8bfc6dc9f6b14aebcc1d9c9693
 curl -fLsS --retry 2 --max-time 60 https://raw.githubusercontent.com/apple-oss-distributions/xnu/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/sys/cdefs.h -o "$o/public-xnu-cdefs.h"
@@ -52,6 +54,8 @@ wait "$p1"; wait "$p2"; wait "$p3"; wait "$p4"
 echo "d8c53a24daa9eddbad0bc8e51efe93d3854c9f2d868f3d7f452102aa34746520  $w/isim.tar.gz" | sha256sum -c
 tar -xzf "$w/isim.tar.gz" -C "$w" --wildcards '*/sdk/usr/include/*'; rm "$w/isim.tar.gz"
 sdk="$w/isim-0.36.0-linux-x86_64/sdk"
+test ! -e "$sdk/usr/include/asl.h"
+cp "$o/public-apple-asl.h" "$sdk/usr/include/asl.h"
 # This is an OSS compatibility declaration set only, never passed as a real Apple SDK.
 python3 - "$sdk/usr/include/TargetConditionals.h" <<'PY'
 import pathlib,sys,re

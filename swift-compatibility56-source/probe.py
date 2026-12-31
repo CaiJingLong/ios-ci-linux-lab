@@ -93,17 +93,20 @@ newprofile=json.loads((o/"profile.json").read_text())
 assert oldprofile==newprofile, "compile profile mismatch; cannot reuse prior native"
 previous=json.loads((w/"prior/summary.json").read_text())
 prior_ok={r["path"]:r for r in previous["results"] if r["exit"]==0}
-assert len(prior_ok)==8
+assert len(prior_ok)==14
 def native_audit(dst):
     b=dst.read_bytes()
     magic,cpu,sub,filetype,ncmds,sizecmd,flags0,res=struct.unpack_from("<IIIIIIII",b)
     assert magic==0xfeedfacf and cpu==0x0100000c and filetype==1, dst
-    off=32; platform=None; minos=None; syms=None
+    off=32; platform=None; minos=None; syms=None; sections=[]
     for i in range(ncmds):
         cmd,sz=struct.unpack_from("<II",b,off)
         if cmd==0x32: platform,minos=struct.unpack_from("<II",b,off+8)
         if cmd==0x25: platform=2; minos=struct.unpack_from("<I",b,off+8)[0]
         if cmd==2: syms=struct.unpack_from("<IIII",b,off+8)
+        if cmd==0x19:
+            ns=struct.unpack_from("<I",b,off+64)[0]
+            for j in range(ns): sections.append(b[off+72+80*j:off+88+80*j].split(b"\0",1)[0].decode())
         off+=sz
     assert platform==2 and minos==0xf0000, (dst,platform,minos)
     undefined=[]; defined=[]
@@ -115,7 +118,7 @@ def native_audit(dst):
                 end=b.find(b"\0",stroff+strx,stroff+strsize)
                 name=b[stroff+strx:end].decode(errors="replace")
                 (undefined if t&0xe==0 else defined).append(name)
-    return {"platform":platform,"minos":minos,"undefined":sorted(set(undefined)),"defined":sorted(set(defined))}
+    return {"platform":platform,"minos":minos,"undefined":sorted(set(undefined)),"defined":sorted(set(defined)),"sections":sections}
 
 objects=o/"native"; objects.mkdir()
 def try_one(p):
@@ -156,6 +159,21 @@ if abi_result.returncode==0 and summary["passed"]==15 and not any(r.get("native_
         archive=o/"libswiftCompatibility56-candidate.a"
         run([ar,"rcs",archive,*sorted(objects.glob("*.o"))],check=True)
         summary["archive_sha256"]=sha(archive)
+        members=run([ar,"t",archive],check=True).stdout.splitlines()
+        assert len(members)==15 and set(members)=={p.name for p in objects.glob("*.o")}
+        for member in members:
+            got=subprocess.check_output([str(ar),"p",str(archive),member])
+            assert hashlib.sha256(got).hexdigest()==sha(objects/member)
+        override=next(r for r in results if r["path"].endswith("/Overrides.cpp"))["native_audit"]
+        assert {"__s_async_hook","__swift56_hooks"}<=set(override["sections"])
+        assert {"_Swift56ConcurrencyOverrides","_Swift56RuntimeOverrides","__swift_FORCE_LOAD_$_swiftCompatibility56"}<=set(override["defined"])
+        defined=set().union(*(set(r["native_audit"]["defined"]) for r in results))
+        undefined=set().union(*(set(r["native_audit"]["undefined"]) for r in results))
+        external=sorted(undefined-defined)
+        summary["actual_archive_member_count"]=len(members)
+        summary["real_hook_sections"]=override["sections"]
+        summary["external_unresolved_imports"]=external
+        summary["actual_internal_resolved"]=len(undefined&defined)
         summary["genuine_full_archive_candidate"]=True
 (o/"summary.json").write_text(json.dumps(summary,indent=2))
 print("ACTUAL_COMPATIBILITY56_SOURCE_GROUP",json.dumps(summary),flush=True)
