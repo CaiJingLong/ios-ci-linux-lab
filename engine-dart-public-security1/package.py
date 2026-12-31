@@ -139,6 +139,11 @@ for t in targets:
         (out/"public-abi-proofs/security-availability-negative.log").write_text(q.stdout+q.stderr)
         assert q.returncode!=0 and "public_security_future_fixture" in q.stderr and "unguarded-availability" in q.stderr,(q.returncode,q.stderr)
         print("PUBLIC_SECURITY_AVAILABILITY_NEGATIVE_PASS",flush=True)
+        bad_constant=out/"public-abi-proofs/security-legacy-wrong-value-negative.cpp"
+        q=subprocess.run([str(tools/"clang++"),"-target","arm64-apple-ios15.0","-isysroot",str(sdk),"-nostdinc++","-std=c++20","-fsyntax-only",str(bad_constant)],capture_output=True,text=True)
+        (out/"public-abi-proofs/security-legacy-wrong-value-negative.log").write_text(q.stdout+q.stderr)
+        assert q.returncode!=0 and "previous compatibility value must fail" in q.stderr,(q.returncode,q.stderr)
+        print("PUBLIC_SECURITY_WRONG_VALUE_NEGATIVE_PASS",flush=True)
         commands[t]=(args,source)
         print("PUBLIC_SECURITY_ABI_PROOF",short,"PASS",flush=True)
     except Exception:

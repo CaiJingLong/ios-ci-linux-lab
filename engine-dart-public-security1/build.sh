@@ -131,6 +131,24 @@ curl -fLsS --retry 2 --max-time 120 https://raw.githubusercontent.com/apple-oss-
 test "$(git hash-object "$evidence/MacTypes-public.h")" = 4c308f0c401763035caac959f2960c654047eaa1
 python3 "$root/engine-dart-public-security1/public-security.py" "$sdk" "$evidence" "$out"
 python3 "$root/engine-dart-public-security1/availability-closure.py" "$sdk" "$evidence" "$avgen" "$out"
+# Preserve canonical public Security umbrella and its exact iPhone leaf includes.
+while read -r pin file blob dest; do
+  curl -fLsS --retry 2 --max-time 120 "https://raw.githubusercontent.com/apple-oss-distributions/Security/$pin/$file" -o "$evidence/$dest"
+  test "$(git hash-object "$evidence/$dest")" = "$blob"
+done <<'UMBRELLA'
+efe2b07be0b32e50642a36bf5db3e23b256d4786 base/Security.h 3fd993d43730111d3a132a8b2d1a7ba5f5121ca3 Security.h
+efe2b07be0b32e50642a36bf5db3e23b256d4786 keychain/SecIdentity.h ea002f3e9e16f8643754d6785450743bf51bddc8 SecIdentity.h
+efe2b07be0b32e50642a36bf5db3e23b256d4786 keychain/SecAccessControl.h 3701baf3b1009cace4bfd63f7f1fcecd5b6feff5 SecAccessControl.h
+efe2b07be0b32e50642a36bf5db3e23b256d4786 keychain/SecItem.h 1329fa22303b82d0f820f680cf0c29ed7f6be17c SecItem.h
+efe2b07be0b32e50642a36bf5db3e23b256d4786 keychain/SecKey.h 85467aa661fb463514bb187583f40ced07276302 SecKey.h
+efe2b07be0b32e50642a36bf5db3e23b256d4786 base/SecRandom.h 862d610309a9844438bfd98fcca62b24fd56c192 SecRandom.h
+efe2b07be0b32e50642a36bf5db3e23b256d4786 keychain/SecImportExport.h 7badf0ed79035d7c226f11c4bfd1c192fd6e1496 SecImportExport.h
+efe2b07be0b32e50642a36bf5db3e23b256d4786 keychain/SecSharedCredential.h 822a3f3cbe165a357c72881baffc1c9c82e61329 SecSharedCredential.h
+db15acbe6a7f257a859ad9a3bb86097bfe0679d9 base/SecBase.h 84fd5386f80fb9a2ea240198762353323d410c39 current-SecBase.h
+UMBRELLA
+curl -fLsS --retry 2 --max-time 120 https://raw.githubusercontent.com/dart-lang/sdk/a1c36d80a694895d4174b7229251261d7d524d2d/runtime/bin/security_context_macos.cc -o "$evidence/security_context_macos.cc"
+test "$(git hash-object "$evidence/security_context_macos.cc")" = 6cb3374f9a036ed52702327257cd9be2e653bf27
+python3 "$root/engine-dart-public-security1/canonical-security-umbrella.py" "$sdk" "$evidence" "$out"
 # Bounded header-only (host Clang) preflight before GN/dependency materialization.
 # The original compiler/CC1 and ABI checks are repeated by package.py later.
 echo PHASE public-security-header-only-preflight
@@ -144,6 +162,8 @@ grep -F 'deprecated-declarations' "$proof/early-deprecation-negative.log"
 if "$cxx" "${common[@]}" -Werror=unguarded-availability "$proof/security-availability-negative.cpp" > "$proof/early-availability-negative.log" 2>&1; then echo UNEXPECTED_ACCEPTANCE_UNGUARDED; exit 1; fi
 grep -F 'public_security_future_fixture' "$proof/early-availability-negative.log"
 grep -F 'unguarded-availability' "$proof/early-availability-negative.log"
+if "$cxx" "${common[@]}" "$proof/security-legacy-wrong-value-negative.cpp" > "$proof/early-legacy-wrong-value-negative.log" 2>&1; then echo UNEXPECTED_ACCEPTANCE_OLD_WRONG_VALUE; exit 1; fi
+grep -F 'previous compatibility value must fail' "$proof/early-legacy-wrong-value-negative.log"
 echo PUBLIC_SECURITY_EARLY_GATE_PASS
 
 args="target_os=\"ios\" target_cpu=\"arm64\" dart_target_arch=\"arm64\" is_debug=false flutter_runtime_mode=\"release\" use_ios_simulator=false ios_use_simulator=false buildtools_path=\"//flutter/buildtools\" enable_unittests=false is_clang=true use_rbe=false ios_sdk_path=\"$sdk\" engine_version=\"$rev\" content_hash=\"$hash\" skia_version=\"$skia\" dart_version=\"$dart\" shell_enable_metal=true skia_use_metal=true shell_enable_gl=false skia_use_gl=false slimpeller=true skia_enable_ganesh=false skia_enable_graphite=false skia_gl_standard=\"gles\""
