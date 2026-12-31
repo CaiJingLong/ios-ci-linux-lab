@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root="$GITHUB_WORKSPACE"
-work="$RUNNER_TEMP/engine-darwin-ios-three-keyscene-spell"
-out="$root/lab-output/engine-darwin-ios-three-keyscene-spell"
+work="$RUNNER_TEMP/engine-darwin-ios-shared-application-public-retry"
+out="$root/lab-output/engine-darwin-ios-shared-application-public-retry"
 mkdir -p "$work" "$out"
 exec > >(tee "$out/probe.log") 2>&1
 rev=95122026668d749d712dbdb069255e7385e5029f
@@ -116,6 +116,15 @@ CFString.h 9aaa942f2609bdb061fb3096f9d6531716a057be
 CFDictionary.h b5c6194bd7ce6eea8774e6574413b46f998c9094
 CFArray.h 96d98febdb012fd46a4975784125b7699fcf7eb5
 HEADERS
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18292827997/zip" > "$work/prior-keyscene.zip"
+echo "84066553b8d95740a2df5791a9f5c13f5acab3aeafa6199c625ed86dc87bf86c  $work/prior-keyscene.zip" | sha256sum -c
+unzip -p "$work/prior-keyscene.zip" manifest.json > "$out/prior-keyscene-manifest.json"
+mkdir -p "$out/public-foundation-evidence"
+curl -fLsS --retry 2 --max-time 60 "https://raw.githubusercontent.com/gnustep/libs-base/09bf5dc2c0b648f27c52a601f30033e06feb2b99/Headers/Foundation/NSBundle.h" -o "$out/public-foundation-evidence/NSBundle.h"
+test "$(git hash-object "$out/public-foundation-evidence/NSBundle.h")" = 61b8f47fa66e700f43a2527c76bda5e2e66aa719
+test "$(git hash-object "$avail/templates/Availability.h")" = 39624e1bfc2e00e1ed979713a52afe42c14b9a63
+cp "$avail/templates/Availability.h" "$out/public-foundation-evidence/Availability.h"
+python3 "$root/engine-darwin-common-public/patch-sharedapp-public.py" "$sdk" "$out"
 # Retain the real public-compatible headers used for ABI review, not an Apple SDK.
 find "$sdk" -name 'CoreFoundation.h' -o -name 'CFBase.h' -o -name 'CFData.h' -o -name 'CFString.h' -o -name 'CFNumber.h' -o -name 'CFDictionary.h' -o -name 'CFArray.h' -o -name 'CFPropertyList.h' -o -name 'NSDateFormatter.h' -o -name 'NSLocale.h' -o -name 'NSData.h' -o -name 'NSProcessInfo.h' | sort > "$out/compat-header-paths.txt"
 mkdir -p "$out/compat-header-evidence"
@@ -131,4 +140,17 @@ curl -fLsS --retry 2 --max-time 600 "https://chrome-infra-packages.appspot.com/d
 echo "6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3  $work/clang.zip" | sha256sum -c
 unzip -q "$work/clang.zip" -d "$clang_dir"
 "$clang_dir/bin/clang" --version | tee "$out/clang-version.txt"
+# Verify availability macro actually rejects extension calls; never elide safety annotations.
+fixture="$out/public-foundation-evidence/availability-guard.mm"
+cat > "$fixture" <<'CPP'
+#import <Foundation/Foundation.h>
+@interface LabAvailabilityGuard : NSObject
++ (void)unavailableInAppExtension NS_EXTENSION_UNAVAILABLE_IOS("lab extension guard");
+@end
+void check_extension_guard() { [LabAvailabilityGuard unavailableInAppExtension]; }
+CPP
+"$clang_dir/bin/clang++" -target arm64-apple-ios15.0 -isysroot "$sdk" -fobjc-arc -fsyntax-only -Werror "$fixture" > "$out/extension-positive.log" 2>&1
+if "$clang_dir/bin/clang++" -target arm64-apple-ios15.0 -isysroot "$sdk" -fobjc-arc -fapplication-extension -fsyntax-only -Werror "$fixture" > "$out/extension-negative.log" 2>&1; then echo "extension restriction was not enforced"; exit 1; fi
+grep -F 'lab extension guard' "$out/extension-negative.log"
+echo "EXACT_APP_EXTENSION_AVAILABILITY_GUARD normal=passed extension=expected-rejection"
 python3 -u "$root/engine-darwin-common-public/compile.py" "$src/out/ios_release" "$clang_dir/bin" "$out" "$work" 
