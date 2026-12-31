@@ -1,0 +1,30 @@
+name: Genuine Flutter ConnectionCollection and actual Engine source-port
+on:
+  push:
+    branches: [engine-frontier-engine-connections]
+    paths: ['engine-frontier-engine-connections/**', '.github/workflows/engine-frontier-engine-connections.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  engine-connection:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Real connection provider and actual full current Engine native compile
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash -n engine-frontier-engine-connections/build.sh
+          python3 -m py_compile engine-frontier-engine-connections/compile.py
+          bash engine-frontier-engine-connections/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: genuine-connections-port-plus-actual-engine-consumer
+          path: lab-output/engine-frontier-engine-connections
+          retention-days: 90
+          if-no-files-found: error
