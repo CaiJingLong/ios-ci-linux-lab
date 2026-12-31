@@ -1,0 +1,895 @@
+{
+  "scope": "Original raw IR and native variant audit; tiny genuine strict LTO closure only. No full Engine link/package/runtime or new compile-identity claims.",
+  "canonical_index_id": 18290392658,
+  "canonical_index_sha256": "34cdb08176b4d2466dedf879842764ad5159af1c1a67d25697f49c25246eaef4",
+  "profile_audit": {
+    "run": 52873490685,
+    "artifact": {
+      "id": 18291992687,
+      "zip_sha256": "b81c05e52efcf041de2708fd3541686e3773df870a375694afdd2fd0a7ec3043",
+      "bytes": 71298,
+      "expires": "2027-03-31T00:48:35Z"
+    },
+    "summary": {
+      "canonical_index_artifact": 18290392658,
+      "canonical_index_sha256": "34cdb08176b4d2466dedf879842764ad5159af1c1a67d25697f49c25246eaef4",
+      "canonical_index_producer": {
+        "id": 52871497218,
+        "repository_id": 1516711478,
+        "head_repository_id": 1516711478,
+        "head_branch": "engine-index-wuffs-darwin5",
+        "head_sha": "39ed50dae6cf2de0acf7c32a1f8859ae98698eee"
+      },
+      "retained_artifact": 18291675292,
+      "retained_sha256": "7591a9972eeed08a950a4703ff6d2433415549f976800c79e04a6b46481c9e05",
+      "llvm_reader_version": "Fuchsia clang version 24.0.0git (https://llvm.googlesource.com/llvm-project 07d67299a15ce03b053736e2d31a668ee0576987)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /home/runner/work/_temp/lto-audit-llvm/bin",
+      "llvm_reader_pin": "07d67299a15ce03b053736e2d31a668ee0576987",
+      "original_ordered_link_inputs": 3005,
+      "expanded_link_inputs": 3077,
+      "actual_link_flags": "-Wl,-install_name,@rpath/Flutter.framework/Flutter -arch arm64 -nostdlib++ -Wl,-unexported_symbols_list,../../flutter/third_party/libcxxabi/lib/new-delete.exp -Wl,-dead_strip -flto -fapplication-extension",
+      "actual_system_frameworks": "-framework AudioToolbox -framework CoreMedia -framework CoreVideo -framework IOSurface -framework QuartzCore -framework WebKit -framework UIKit -framework Foundation -framework CoreFoundation -framework ImageIO -framework MobileCoreServices -framework CoreGraphics -framework CoreText -framework Metal -framework MetalPerformanceShaders -framework Security -framework CoreServices",
+      "ir_only": 64,
+      "decoded_exact_raw_ir": 64,
+      "ir_target_triple_counts": {
+        "arm64-apple-ios15.0.0": 64
+      },
+      "ir_datalayout_counts": {
+        "e-m:o-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-n32:64-S128-Fn32": 64
+      },
+      "decoded_raw_layout_matches": 64,
+      "raw_identification_producer_counts": {
+        "LLVM24.0.0git": 64
+      },
+      "ir_ident_counts": {
+        "": 64
+      },
+      "ir_module_flag_set_counts": {
+        "!{i32 7, !\"Dwarf Version\", i32 4}|!{i32 2, !\"Debug Info Version\", i32 3}|!{i32 8, !\"PIC Level\", i32 2}|!{i32 7, !\"frame-pointer\", i32 4}": 63,
+        "!{i32 1, !\"clang.arc.retainAutoreleasedReturnValueMarker\", !\"mov\\09fp, fp\\09\\09// marker for objc_retainAutoreleaseReturnValue\"}|!{i32 1, !\"Objective-C Version\", i32 2}|!{i32 1, !\"Objective-C Image Info Version\", i32 0}|!{i32 1, !\"Objective-C Image Info Section\", !\"__DATA,__objc_imageinfo,regular,no_dead_strip\"}|!{i32 1, !\"Objective-C Garbage Collection\", i8 0}|!{i32 1, !\"Objective-C Class Properties\", i32 64}|!{i32 1, !\"Objective-C Enforce ClassRO Pointer Signing\", i8 0}|!{i32 7, !\"Dwarf Version\", i32 4}|!{i32 2, !\"Debug Info Version\", i32 3}|!{i32 8, !\"PIC Level\", i32 2}|!{i32 7, !\"frame-pointer\", i32 4}": 1
+      },
+      "original_lto_flag_counts": {
+        "-flto": 64
+      },
+      "original_profile_group_count": 3,
+      "original_commands_with_explicit_lto": 64,
+      "producer_command_evidence_targets": 0,
+      "ir_only_archive_targets": 2,
+      "native_variant_targets": 18,
+      "single_explicit_active_native_choice": 18,
+      "authoritative_overlay_variant_targets": 5,
+      "original_required_archive_census": {
+        "obj/flutter/third_party/libjpeg-turbo/libjpeg.a": {
+          "targets": 44,
+          "native": 44,
+          "native_and_ir": 44,
+          "active_native_candidate": 44,
+          "ir": 44,
+          "ir_only": 0,
+          "any_exact_retained": 44,
+          "missing_exact_retained": 0,
+          "multiple_native_byte_variants": 0,
+          "multiple_active_native_byte_variants": 0,
+          "overlay_targets": 0
+        },
+        "obj/flutter/third_party/libjpeg-turbo/libsimd.a": {
+          "targets": 1,
+          "native": 1,
+          "native_and_ir": 1,
+          "active_native_candidate": 1,
+          "ir": 1,
+          "ir_only": 0,
+          "any_exact_retained": 1,
+          "missing_exact_retained": 0,
+          "multiple_native_byte_variants": 0,
+          "multiple_active_native_byte_variants": 0,
+          "overlay_targets": 0
+        },
+        "obj/flutter/third_party/expat/libexpat.a": {
+          "targets": 3,
+          "native": 3,
+          "native_and_ir": 3,
+          "active_native_candidate": 3,
+          "ir": 3,
+          "ir_only": 0,
+          "any_exact_retained": 3,
+          "missing_exact_retained": 0,
+          "multiple_native_byte_variants": 0,
+          "multiple_active_native_byte_variants": 0,
+          "overlay_targets": 0
+        },
+        "obj/flutter/skia/modules/skcms/libskcms.a": {
+          "targets": 2,
+          "native": 0,
+          "native_and_ir": 0,
+          "active_native_candidate": 0,
+          "ir": 2,
+          "ir_only": 2,
+          "any_exact_retained": 2,
+          "missing_exact_retained": 0,
+          "multiple_native_byte_variants": 0,
+          "multiple_active_native_byte_variants": 0,
+          "overlay_targets": 0
+        },
+        "obj/flutter/third_party/freetype2/libfreetype2.a": {
+          "targets": 24,
+          "native": 24,
+          "native_and_ir": 24,
+          "active_native_candidate": 24,
+          "ir": 24,
+          "ir_only": 0,
+          "any_exact_retained": 24,
+          "missing_exact_retained": 0,
+          "multiple_native_byte_variants": 0,
+          "multiple_active_native_byte_variants": 0,
+          "overlay_targets": 0
+        },
+        "obj/flutter/third_party/dart/runtime/libdart_aotruntime.a": {
+          "targets": 4,
+          "native": 4,
+          "native_and_ir": 0,
+          "active_native_candidate": 4,
+          "ir": 0,
+          "ir_only": 0,
+          "any_exact_retained": 4,
+          "missing_exact_retained": 0,
+          "multiple_native_byte_variants": 0,
+          "multiple_active_native_byte_variants": 0,
+          "overlay_targets": 0
+        }
+      },
+      "scope": "Raw original bitstream triple/layout first parsed directly, then pinned LLVM serialized module flags with exact original triple and override-module as error, no codegen. No full-link or profile-coherence claim. Exact target triple/data-layout/producer evidence is necessary, not sufficient for Apple ABI or matching profile. Native alternatives use original validated index symbol data, not arbitrary winner selection."
+    }
+  },
+  "strict_tiny_lto": {
+    "run": 52874101002,
+    "artifact": {
+      "id": 18291996922,
+      "zip_sha256": "e2869cc5c683435225c846eb9f40796df550e8cd271b3a096bd68dab97fd7f4a",
+      "bytes": 10674,
+      "expires": "2027-03-31T00:53:05Z"
+    },
+    "probes": [
+      {
+        "probe": "matrix",
+        "export": "_skcms_Matrix3x3_concat",
+        "exit": 0,
+        "driver_command": [
+          "/home/runner/work/_temp/lto-link-llvm/bin/clang++",
+          "-target",
+          "arm64-apple-ios15.0.0",
+          "-fuse-ld=lld",
+          "-flto",
+          "-nostdlib",
+          "-nostdlib++",
+          "-fapplication-extension",
+          "-dynamiclib",
+          "-Wl,-dead_strip",
+          "-Wl,-install_name,@rpath/libskcms-matrix-probe.dylib",
+          "-Wl,-u,_skcms_Matrix3x3_concat",
+          "-Wl,-exported_symbol,_skcms_Matrix3x3_concat",
+          "-Wl,-why_load",
+          "-Wl,-map,lab-output/skcms-original-lto-probe/matrix.map",
+          "/home/runner/work/_temp/skcms-lto-probe/libskcms.a",
+          "-o",
+          "lab-output/skcms-original-lto-probe/skcms-matrix-lto-probe.dylib"
+        ],
+        "link_log": "_skcms_Matrix3x3_concat forced load of /home/runner/work/_temp/skcms-lto-probe/libskcms.a(libskcms.skcms.o)\n__ZN13skcms_private8baseline11run_programEPKNS_2OpEPPKvlPKcPcimm forced load of /home/runner/work/_temp/skcms-lto-probe/libskcms.a(libskcms.skcms_TransformBaseline.o)\nld64.lld: warning: cannot export hidden symbol skcms_Matrix3x3_concat\n>>> defined in /home/runner/work/_temp/skcms-lto-probe/libskcms.a(libskcms.skcms.o)\n\nld64.lld: warning: cannot export hidden symbol skcms_Matrix3x3_concat\n>>> defined in /home/runner/work/_temp/skcms-lto-probe/libskcms.a(libskcms.skcms.o)\n",
+        "where_original_function": "https://github.com/google/skia/blob/0e5d8d1be81b22f5529a41cf4810dd89b63527ba/modules/skcms/skcms.cc#L2006-L2015",
+        "output": {
+          "arch": "ARM64",
+          "filetype": "MH_DYLIB",
+          "platform": [
+            [
+              2,
+              983040,
+              983040
+            ]
+          ],
+          "loaded_dylibs": [],
+          "sha256": "61f3a4794cd596c9af1d2b06a5218670a2854966fad91f409fbfd4566ddcf16f",
+          "bytes": 33032
+        },
+        "undefined_after_strict_link": [],
+        "exported_defined_symbol_listing": "",
+        "rooted_symbol_in_all_defined": true,
+        "rooted_symbol_in_disassembly": true,
+        "externally_exported": false,
+        "verified_clean_rooted_code": true,
+        "visibility_note": "Original skcms compile uses -fvisibility=hidden. Private rooted code is an LTO test, not a newly exported/public API."
+      },
+      {
+        "probe": "transform",
+        "export": "_skcms_Transform",
+        "exit": 1,
+        "driver_command": [
+          "/home/runner/work/_temp/lto-link-llvm/bin/clang++",
+          "-target",
+          "arm64-apple-ios15.0.0",
+          "-fuse-ld=lld",
+          "-flto",
+          "-nostdlib",
+          "-nostdlib++",
+          "-fapplication-extension",
+          "-dynamiclib",
+          "-Wl,-dead_strip",
+          "-Wl,-install_name,@rpath/libskcms-transform-probe.dylib",
+          "-Wl,-u,_skcms_Transform",
+          "-Wl,-exported_symbol,_skcms_Transform",
+          "-Wl,-why_load",
+          "-Wl,-map,lab-output/skcms-original-lto-probe/transform.map",
+          "/home/runner/work/_temp/skcms-lto-probe/libskcms.a",
+          "-o",
+          "lab-output/skcms-original-lto-probe/skcms-transform-lto-probe.dylib"
+        ],
+        "link_log": "_skcms_Transform forced load of /home/runner/work/_temp/skcms-lto-probe/libskcms.a(libskcms.skcms.o)\n__ZN13skcms_private8baseline11run_programEPKNS_2OpEPPKvlPKcPcimm forced load of /home/runner/work/_temp/skcms-lto-probe/libskcms.a(libskcms.skcms_TransformBaseline.o)\nld64.lld: warning: cannot export hidden symbol skcms_Transform\n>>> defined in /home/runner/work/_temp/skcms-lto-probe/libskcms.a(libskcms.skcms.o)\n\nld64.lld: warning: cannot export hidden symbol skcms_Transform\n>>> defined in /home/runner/work/_temp/skcms-lto-probe/libskcms.a(libskcms.skcms.o)\n\nld64.lld: error: undefined symbol: __stack_chk_fail\n>>> referenced by Transform_inl.h:0 (../../flutter/third_party/skia/modules/skcms/src/Transform_inl.h:0)\n>>>               /tmp/lto.tmp:(symbol skcms_Transform+0x1234)\n>>> referenced by skcms.cc:0 (../../flutter/third_party/skia/modules/skcms/skcms.cc:0)\n>>>               /tmp/lto.tmp:(symbol skcms_Transform::$_2::operator()(skcms_Curve const*, int) const+0xd4)\n>>> referenced by Transform_inl.h:0 (../../flutter/third_party/skia/modules/skcms/src/Transform_inl.h:0)\n>>>               /tmp/lto.tmp:(symbol skcms_private::baseline::clut(unsigned int, unsigned int, unsigned char const*, unsigned char const*, unsigned char const*, float vector[4]*, float vector[4]*, float vector[4]*, float vector[4]*)+0x53c)\n\nld64.lld: error: undefined symbol: memcpy\n>>> referenced by Transform_inl.h:1600 (../../flutter/third_party/skia/modules/skcms/src/Transform_inl.h:1600)\n>>>               /tmp/lto.tmp:(symbol skcms_Transform+0x1228)\n>>> referenced by Transform_inl.h:1598 (../../flutter/third_party/skia/modules/skcms/src/Transform_inl.h:1598)\n>>>               /tmp/lto.tmp:(symbol skcms_Transform+0x11e8)\n>>> referenced by skcms.cc:2866 (../../flutter/third_party/skia/modules/skcms/skcms.cc:2866)\n>>>               /tmp/lto.tmp:(symbol skcms_Transform+0x2a8)\n\nld64.lld: error: undefined symbol: memcmp\n>>> referenced by skcms.cc:3030 (../../flutter/third_party/skia/modules/skcms/skcms.cc:3030)\n>>>               /tmp/lto.tmp:(symbol skcms_Transform+0xbe0)\n>>> referenced by skcms.cc:2987 (../../flutter/third_party/skia/modules/skcms/skcms.cc:2987)\n>>>               /tmp/lto.tmp:(symbol skcms_Transform+0xaac)\n>>> referenced by skcms.cc:2935 (../../flutter/third_party/skia/modules/skcms/skcms.cc:2935)\n>>>               /tmp/lto.tmp:(symbol skcms_Transform+0x848)\n\nld64.lld: error: undefined symbol: __stack_chk_guard\n>>> referenced by skcms.cc:0 (../../flutter/third_party/skia/modules/skcms/skcms.cc:0)\n>>>               /tmp/lto.tmp:(symbol skcms_Transform+0xbc)\n>>> referenced by skcms.cc:0 (../../flutter/third_party/skia/modules/skcms/skcms.cc:0)\n>>>               /tmp/lto.tmp:(symbol skcms_Transform+0xb8)\n>>> referenced by skcms.cc:2747 (../../flutter/third_party/skia/modules/skcms/skcms.cc:2747)\n>>>               /tmp/lto.tmp:(symbol skcms_Transform+0x2c)\n>>> referenced 9 more times\nclang++: error: linker command failed with exit code 1 (use -v to see invocation)\n",
+        "where_original_function": "https://github.com/google/skia/blob/0e5d8d1be81b22f5529a41cf4810dd89b63527ba/modules/skcms/skcms.cc#L2739-L2754",
+        "undefined_after_strict_link": [
+          "__stack_chk_fail",
+          "memcpy",
+          "memcmp",
+          "__stack_chk_guard"
+        ]
+      }
+    ],
+    "original_skcms_candidates": [
+      {
+        "target": "obj/flutter/third_party/skia/modules/skcms/libskcms.skcms.o",
+        "source": "../../flutter/third_party/skia/modules/skcms/skcms.cc",
+        "sha": "b85bd01d146c46b1e94b8f9dfaf5afa759a015066004d7dd2261d9dae67c9b24",
+        "flags": [
+          "-flto"
+        ],
+        "defined": [
+          "_powf_",
+          "_skcms_252_random_bytes",
+          "_skcms_AdaptToXYZD50",
+          "_skcms_ApproximateCurve",
+          "_skcms_ApproximatelyEqualProfiles",
+          "_skcms_AreApproximateInverses",
+          "_skcms_DisableRuntimeCPUDetection",
+          "_skcms_GetCHAD",
+          "_skcms_GetInputChannelCount",
+          "_skcms_GetTagByIndex",
+          "_skcms_GetTagBySignature",
+          "_skcms_GetWTPT",
+          "_skcms_Identity_TransferFunction",
+          "_skcms_MakeUsableAsDestination",
+          "_skcms_MakeUsableAsDestinationWithSingleCurve",
+          "_skcms_Matrix3x3_concat",
+          "_skcms_Matrix3x3_invert",
+          "_skcms_MaxRoundtripError",
+          "_skcms_ParseWithA2BPriority",
+          "_skcms_PrimariesToXYZD50",
+          "_skcms_TRCs_AreApproximateInverse",
+          "_skcms_TransferFunction_eval",
+          "_skcms_TransferFunction_getType",
+          "_skcms_TransferFunction_invert",
+          "_skcms_TransferFunction_isHLG",
+          "_skcms_TransferFunction_isHLGish",
+          "_skcms_TransferFunction_isPQ",
+          "_skcms_TransferFunction_isPQish",
+          "_skcms_TransferFunction_isSRGBish",
+          "_skcms_TransferFunction_makeHLG",
+          "_skcms_TransferFunction_makePQ",
+          "_skcms_TransferFunction_makePQish",
+          "_skcms_TransferFunction_makeScaledHLGish",
+          "_skcms_Transform",
+          "_skcms_XYZD50_profile",
+          "_skcms_sRGB_Inverse_TransferFunction",
+          "_skcms_sRGB_TransferFunction",
+          "_skcms_sRGB_profile"
+        ],
+        "undefined": [
+          "__ZN13skcms_private8baseline11run_programEPKNS_2OpEPPKvlPKcPcimm",
+          "_memcmp"
+        ],
+        "ident": [],
+        "module_flags": [
+          "!{i32 7, !\"Dwarf Version\", i32 4}",
+          "!{i32 2, !\"Debug Info Version\", i32 3}",
+          "!{i32 8, !\"PIC Level\", i32 2}",
+          "!{i32 7, !\"frame-pointer\", i32 4}"
+        ]
+      },
+      {
+        "target": "obj/flutter/third_party/skia/modules/skcms/src/libskcms.skcms_TransformBaseline.o",
+        "source": "../../flutter/third_party/skia/modules/skcms/src/skcms_TransformBaseline.cc",
+        "sha": "8efca9080d824fef6ca1ad0d5dcdd9c6ad7e10b677287c49c1f7ce7ef757379e",
+        "flags": [
+          "-flto"
+        ],
+        "defined": [
+          "__ZN13skcms_private8baseline11run_programEPKNS_2OpEPPKvlPKcPcimm"
+        ],
+        "undefined": [],
+        "ident": [],
+        "module_flags": [
+          "!{i32 7, !\"Dwarf Version\", i32 4}",
+          "!{i32 2, !\"Debug Info Version\", i32 3}",
+          "!{i32 8, !\"PIC Level\", i32 2}",
+          "!{i32 7, !\"frame-pointer\", i32 4}"
+        ]
+      }
+    ],
+    "original_source": "https://github.com/google/skia/blob/0e5d8d1be81b22f5529a41cf4810dd89b63527ba/modules/skcms/skcms.cc"
+  },
+  "native_variant_targets": [
+    {
+      "target": "obj/flutter/third_party/libcxx/src/libcxx.algorithm.o",
+      "active": [
+        "725becc228250a6a362c5c502a48c223cf207e1e4b11999a1d02d410ecdfe0da"
+      ],
+      "overlay": null,
+      "alternatives": [
+        {
+          "sha": "725becc228250a6a362c5c502a48c223cf207e1e4b11999a1d02d410ecdfe0da",
+          "disposition": "canonical-runtime-native",
+          "bytes": 615928,
+          "defined": 105,
+          "undefined": 0,
+          "added_vs_active": [],
+          "missing_vs_active": []
+        },
+        {
+          "sha": "7bea3b9289c5be66e4f093f0f08ba6886fdd4285f3e7b758e43162624a17f687",
+          "disposition": "superseded-runtime-profile",
+          "bytes": 615640,
+          "defined": 105,
+          "undefined": 0,
+          "added_vs_active": [],
+          "missing_vs_active": []
+        }
+      ]
+    },
+    {
+      "target": "obj/flutter/third_party/libcxx/src/libcxx.bind.o",
+      "active": [
+        "f46e5989a70830f257e49ae8c916c30bbaf029beae25f96b3cbf5c69ab566639"
+      ],
+      "overlay": null,
+      "alternatives": [
+        {
+          "sha": "6c3de3298db1924fed8420bb67aa21a51c49be91c14d3d64e0b8d457f0b157e0",
+          "disposition": "superseded-runtime-profile",
+          "bytes": 12928,
+          "defined": 10,
+          "undefined": 0,
+          "added_vs_active": [],
+          "missing_vs_active": []
+        },
+        {
+          "sha": "f46e5989a70830f257e49ae8c916c30bbaf029beae25f96b3cbf5c69ab566639",
+          "disposition": "canonical-runtime-native",
+          "bytes": 13216,
+          "defined": 10,
+          "undefined": 0,
+          "added_vs_active": [],
+          "missing_vs_active": []
+        }
+      ]
+    },
+    {
+      "target": "obj/flutter/third_party/libcxx/src/libcxx.charconv.o",
+      "active": [
+        "b09fa3335583db7358bfd01089a9d4aab30cef347cfcdfff1af295bd64deab4e"
+      ],
+      "overlay": null,
+      "alternatives": [
+        {
+          "sha": "520558118f9b14fd737cc38ce76bfbc27af0ca906b63f61807cbdaab50e47ce6",
+          "disposition": "superseded-runtime-profile",
+          "bytes": 244296,
+          "defined": 62,
+          "undefined": 13,
+          "added_vs_active": [],
+          "missing_vs_active": []
+        },
+        {
+          "sha": "b09fa3335583db7358bfd01089a9d4aab30cef347cfcdfff1af295bd64deab4e",
+          "disposition": "canonical-runtime-native",
+          "bytes": 244584,
+          "defined": 62,
+          "undefined": 13,
+          "added_vs_active": [],
+          "missing_vs_active": []
+        }
+      ]
+    },
+    {
+      "target": "obj/flutter/third_party/libcxx/src/libcxx.error_category.o",
+      "active": [
+        "a5c2441bb9cf67054166f40f233522146d454fa96588fbe35f0398ee121bf36f"
+      ],
+      "overlay": null,
+      "alternatives": [
+        {
+          "sha": "7d6889f1e12d4b3898fc59166be88a1cf1092d67304cbc1918600fd86bb35691",
+          "disposition": "superseded-runtime-profile",
+          "bytes": 57728,
+          "defined": 10,
+          "undefined": 2,
+          "added_vs_active": [],
+          "missing_vs_active": []
+        },
+        {
+          "sha": "a5c2441bb9cf67054166f40f233522146d454fa96588fbe35f0398ee121bf36f",
+          "disposition": "canonical-runtime-native",
+          "bytes": 58016,
+          "defined": 10,
+          "undefined": 2,
+          "added_vs_active": [],
+          "missing_vs_active": []
+        }
+      ]
+    },
+    {
+      "target": "obj/flutter/third_party/libcxx/src/libcxx.functional.o",
+      "active": [
+        "b394e82a986ff68655a42b29002051bab08975dace03ec879682d9f3f0413f4c"
+      ],
+      "overlay": null,
+      "alternatives": [
+        {
+          "sha": "1ad95ea89b4500747193fa7eb3c2faeba7aae442ef7d10ba3fb9e46d91a96041",
+          "disposition": "superseded-runtime-profile",
+          "bytes": 13920,
+          "defined": 6,
+          "undefined": 5,
+          "added_vs_active": [],
+          "missing_vs_active": []
+        },
+        {
+          "sha": "b394e82a986ff68655a42b29002051bab08975dace03ec879682d9f3f0413f4c",
+          "disposition": "canonical-runtime-native",
+          "bytes": 14208,
+          "defined": 6,
+          "undefined": 5,
+          "added_vs_active": [],
+          "missing_vs_active": []
+        }
+      ]
+    },
+    {
+      "target": "obj/flutter/third_party/libcxx/src/libcxx.hash.o",
+      "active": [
+        "7d31f45882f2c5a78d72deca863dbb5cba47fbf64d877a2cc99ff69c54146120"
+      ],
+      "overlay": null,
+      "alternatives": [
+        {
+          "sha": "7d31f45882f2c5a78d72deca863dbb5cba47fbf64d877a2cc99ff69c54146120",
+          "disposition": "canonical-runtime-native",
+          "bytes": 25336,
+          "defined": 2,
+          "undefined": 1,
+          "added_vs_active": [],
+          "missing_vs_active": []
+        },
+        {
+          "sha": "a68255c64fb6a2ac624bfd75c39160a0ebc985e938757608ba6ed7e8ae029154",
+          "disposition": "superseded-runtime-profile",
+          "bytes": 25048,
+          "defined": 2,
+          "undefined": 1,
+          "added_vs_active": [],
+          "missing_vs_active": []
+        }
+      ]
+    },
+    {
+      "target": "obj/flutter/third_party/libcxx/src/libcxx.random.o",
+      "active": [
+        "ea752a7d806d378e8e0bafdd662a2f2026849dc72ee68ed39d56b787b5d6c460"
+      ],
+      "overlay": null,
+      "alternatives": [
+        {
+          "sha": "c9be6521447f569c46b86c575aeb706791d5de6dcbcc8d8c6b3ef8557c0ffb08",
+          "disposition": "superseded-runtime-profile",
+          "bytes": 60936,
+          "defined": 6,
+          "undefined": 1,
+          "added_vs_active": [],
+          "missing_vs_active": []
+        },
+        {
+          "sha": "ea752a7d806d378e8e0bafdd662a2f2026849dc72ee68ed39d56b787b5d6c460",
+          "disposition": "canonical-runtime-native",
+          "bytes": 61216,
+          "defined": 6,
+          "undefined": 1,
+          "added_vs_active": [],
+          "missing_vs_active": []
+        }
+      ]
+    },
+    {
+      "target": "obj/flutter/third_party/libcxx/src/libcxx.random_shuffle.o",
+      "active": [
+        "bde10fcf2857a713320c28b520f1bc37b6f7b9f9a04e79941a54b8298727fce5"
+      ],
+      "overlay": null,
+      "alternatives": [
+        {
+          "sha": "4a2e0db678537cd6a2018fbd415e254c8e202dd8bddcd52016884ba81bb2019d",
+          "disposition": "superseded-runtime-profile",
+          "bytes": 29168,
+          "defined": 10,
+          "undefined": 4,
+          "added_vs_active": [],
+          "missing_vs_active": []
+        },
+        {
+          "sha": "bde10fcf2857a713320c28b520f1bc37b6f7b9f9a04e79941a54b8298727fce5",
+          "disposition": "canonical-runtime-native",
+          "bytes": 29456,
+          "defined": 10,
+          "undefined": 4,
+          "added_vs_active": [],
+          "missing_vs_active": []
+        }
+      ]
+    },
+    {
+      "target": "obj/flutter/third_party/libcxx/src/libcxx.stdexcept.o",
+      "active": [
+        "03a8e4a94af2712dd66b836a740085b9e6e241e266ddb7cc96d10e007953ca3a"
+      ],
+      "overlay": null,
+      "alternatives": [
+        {
+          "sha": "03a8e4a94af2712dd66b836a740085b9e6e241e266ddb7cc96d10e007953ca3a",
+          "disposition": "canonical-runtime-native",
+          "bytes": 70336,
+          "defined": 16,
+          "undefined": 11,
+          "added_vs_active": [],
+          "missing_vs_active": []
+        },
+        {
+          "sha": "6014dca60a66141bcea763eb4ef8a5bd0efcad31d73c02bb16764426a7942648",
+          "disposition": "superseded-runtime-profile",
+          "bytes": 70048,
+          "defined": 16,
+          "undefined": 11,
+          "added_vs_active": [],
+          "missing_vs_active": []
+        }
+      ]
+    },
+    {
+      "target": "obj/flutter/third_party/libcxx/src/libcxx.string.o",
+      "active": [
+        "83466b471f5dab66a2e829de5a70a9e3e6ffe0533b5433a3e197c416030d5b9e"
+      ],
+      "overlay": null,
+      "alternatives": [
+        {
+          "sha": "1f9667b5d5a8db1b4f56c816c0f2d53bd63f2144e93a84acef266b1ac54598b2",
+          "disposition": "superseded-runtime-profile",
+          "bytes": 465712,
+          "defined": 176,
+          "undefined": 31,
+          "added_vs_active": [],
+          "missing_vs_active": []
+        },
+        {
+          "sha": "83466b471f5dab66a2e829de5a70a9e3e6ffe0533b5433a3e197c416030d5b9e",
+          "disposition": "canonical-runtime-native",
+          "bytes": 466000,
+          "defined": 176,
+          "undefined": 31,
+          "added_vs_active": [],
+          "missing_vs_active": []
+        }
+      ]
+    },
+    {
+      "target": "obj/flutter/third_party/libcxx/src/libcxx.system_error.o",
+      "active": [
+        "6b216dc13d6e7b31edfe54cbfcb9602ceb589c689f34fd1707845d39fe1b0f92"
+      ],
+      "overlay": null,
+      "alternatives": [
+        {
+          "sha": "6b216dc13d6e7b31edfe54cbfcb9602ceb589c689f34fd1707845d39fe1b0f92",
+          "disposition": "canonical-runtime-native",
+          "bytes": 105352,
+          "defined": 48,
+          "undefined": 25,
+          "added_vs_active": [],
+          "missing_vs_active": []
+        },
+        {
+          "sha": "af09540bc3569369dccdf45c2f8fdf3ce7c26ce6fd8ce1db1540f50cfc995f3a",
+          "disposition": "superseded-runtime-profile",
+          "bytes": 105064,
+          "defined": 48,
+          "undefined": 25,
+          "added_vs_active": [],
+          "missing_vs_active": []
+        }
+      ]
+    },
+    {
+      "target": "obj/flutter/third_party/libcxx/src/libcxx.vector.o",
+      "active": [
+        "47de0029ed96424e2901d09883ff8b7cc47cb78137952a7b73307d6e6f029ca9"
+      ],
+      "overlay": null,
+      "alternatives": [
+        {
+          "sha": "47de0029ed96424e2901d09883ff8b7cc47cb78137952a7b73307d6e6f029ca9",
+          "disposition": "canonical-runtime-native",
+          "bytes": 13360,
+          "defined": 4,
+          "undefined": 1,
+          "added_vs_active": [],
+          "missing_vs_active": []
+        },
+        {
+          "sha": "932ba59d613a87ff525a25e7021481c226faf423688da731122737f10449aafe",
+          "disposition": "superseded-runtime-profile",
+          "bytes": 13072,
+          "defined": 4,
+          "undefined": 1,
+          "added_vs_active": [],
+          "missing_vs_active": []
+        }
+      ]
+    },
+    {
+      "target": "obj/flutter/fml/platform/posix/fml.file_posix.o",
+      "active": [
+        "87ee52c490c2ca14680560995753257c00fc79f696e0dcad7f03764a6a40636e"
+      ],
+      "overlay": {
+        "native_sha256": "87ee52c490c2ca14680560995753257c00fc79f696e0dcad7f03764a6a40636e",
+        "old_sha256": "54717f3675e99b9590a98fd6974a0545acb2c576fa1ac295131107cead1e069b",
+        "artifact_id": 18242577158
+      },
+      "alternatives": [
+        {
+          "sha": "54717f3675e99b9590a98fd6974a0545acb2c576fa1ac295131107cead1e069b",
+          "disposition": "superseded-ABI-overlay",
+          "bytes": 180400,
+          "defined": 27,
+          "undefined": 45,
+          "added_vs_active": [
+            [
+              "__Z6openatiPKciz",
+              "undefined",
+              "strong-reference",
+              "extern"
+            ]
+          ],
+          "missing_vs_active": [
+            [
+              "_openat",
+              "undefined",
+              "strong-reference",
+              "extern"
+            ]
+          ]
+        },
+        {
+          "sha": "87ee52c490c2ca14680560995753257c00fc79f696e0dcad7f03764a6a40636e",
+          "disposition": "authoritative-ABI-corrected",
+          "bytes": 180376,
+          "defined": 27,
+          "undefined": 45,
+          "added_vs_active": [],
+          "missing_vs_active": []
+        }
+      ]
+    },
+    {
+      "target": "obj/flutter/third_party/icu/source/common/icuuc.putil.o",
+      "active": [
+        "7b9bcc57ef7aef38f6aa56345199b4ae8f064671d8dc7c73ba0dd66d6f45c8b3"
+      ],
+      "overlay": {
+        "native_sha256": "7b9bcc57ef7aef38f6aa56345199b4ae8f064671d8dc7c73ba0dd66d6f45c8b3",
+        "old_sha256": "8c19a27aab55fd79a500a4347f85a2ff05e6b85ad2c3c1284ac869ad3b990614",
+        "artifact_id": 18236554121
+      },
+      "alternatives": [
+        {
+          "sha": "7b9bcc57ef7aef38f6aa56345199b4ae8f064671d8dc7c73ba0dd66d6f45c8b3",
+          "disposition": "authoritative-ABI-corrected",
+          "bytes": 198096,
+          "defined": 42,
+          "undefined": 39,
+          "added_vs_active": [],
+          "missing_vs_active": []
+        },
+        {
+          "sha": "8c19a27aab55fd79a500a4347f85a2ff05e6b85ad2c3c1284ac869ad3b990614",
+          "disposition": "superseded-ABI-overlay",
+          "bytes": 198112,
+          "defined": 42,
+          "undefined": 39,
+          "added_vs_active": [
+            [
+              "__Z12gettimeofdayP7timevalPv",
+              "undefined",
+              "strong-reference",
+              "extern"
+            ]
+          ],
+          "missing_vs_active": [
+            [
+              "_gettimeofday",
+              "undefined",
+              "strong-reference",
+              "extern"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "target": "obj/flutter/third_party/icu/source/common/icuuc.umapfile.o",
+      "active": [
+        "421ea6191d3b5a1f2e83c611062c64c5cc8d4c374597e14c722e2550e6ed3f5f"
+      ],
+      "overlay": {
+        "native_sha256": "421ea6191d3b5a1f2e83c611062c64c5cc8d4c374597e14c722e2550e6ed3f5f",
+        "old_sha256": "a8845b0b143f549bfbbe2fe7ea202f417496858dcb3c811ef0285cc904947193",
+        "artifact_id": 18236554121
+      },
+      "alternatives": [
+        {
+          "sha": "421ea6191d3b5a1f2e83c611062c64c5cc8d4c374597e14c722e2550e6ed3f5f",
+          "disposition": "authoritative-ABI-corrected",
+          "bytes": 16216,
+          "defined": 2,
+          "undefined": 7,
+          "added_vs_active": [],
+          "missing_vs_active": []
+        },
+        {
+          "sha": "a8845b0b143f549bfbbe2fe7ea202f417496858dcb3c811ef0285cc904947193",
+          "disposition": "superseded-ABI-overlay",
+          "bytes": 16240,
+          "defined": 2,
+          "undefined": 7,
+          "added_vs_active": [
+            [
+              "__Z4openPKciz",
+              "undefined",
+              "strong-reference",
+              "extern"
+            ]
+          ],
+          "missing_vs_active": [
+            [
+              "_open",
+              "undefined",
+              "strong-reference",
+              "extern"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "target": "obj/flutter/third_party/tonic/filesystem/filesystem/tonic.file.o",
+      "active": [
+        "cca9184e82013f475506bb72a42c4390b5f0f0a263c30b1fd4c67e36feaf6b1c"
+      ],
+      "overlay": {
+        "native_sha256": "cca9184e82013f475506bb72a42c4390b5f0f0a263c30b1fd4c67e36feaf6b1c",
+        "old_sha256": "41006c8e6d103a986493e2a39ae43f13035f4dee320c37c3451af5f7068c29ac",
+        "artifact_id": 18236554121
+      },
+      "alternatives": [
+        {
+          "sha": "41006c8e6d103a986493e2a39ae43f13035f4dee320c37c3451af5f7068c29ac",
+          "disposition": "superseded-ABI-overlay",
+          "bytes": 65648,
+          "defined": 5,
+          "undefined": 7,
+          "added_vs_active": [
+            [
+              "__Z4openPKciz",
+              "undefined",
+              "strong-reference",
+              "extern"
+            ]
+          ],
+          "missing_vs_active": [
+            [
+              "_open",
+              "undefined",
+              "strong-reference",
+              "extern"
+            ]
+          ]
+        },
+        {
+          "sha": "cca9184e82013f475506bb72a42c4390b5f0f0a263c30b1fd4c67e36feaf6b1c",
+          "disposition": "authoritative-ABI-corrected",
+          "bytes": 65624,
+          "defined": 5,
+          "undefined": 7,
+          "added_vs_active": [],
+          "missing_vs_active": []
+        }
+      ]
+    },
+    {
+      "target": "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.os_macos.o",
+      "active": [
+        "c30ea806ba232f9bf1bd900f83e953cbb3a57c13338cd1569c06a795a6e8d23a"
+      ],
+      "overlay": {
+        "native_sha256": "c30ea806ba232f9bf1bd900f83e953cbb3a57c13338cd1569c06a795a6e8d23a",
+        "old_sha256": "02301d155d24467bda845455ac9955d08523fddb116b5d12f6db85652fed8b34",
+        "artifact_id": 18236554121
+      },
+      "alternatives": [
+        {
+          "sha": "02301d155d24467bda845455ac9955d08523fddb116b5d12f6db85652fed8b34",
+          "disposition": "superseded-ABI-overlay",
+          "bytes": 1321840,
+          "defined": 35,
+          "undefined": 29,
+          "added_vs_active": [
+            [
+              "__Z12gettimeofdayP7timevalPv",
+              "undefined",
+              "strong-reference",
+              "extern"
+            ]
+          ],
+          "missing_vs_active": [
+            [
+              "_gettimeofday",
+              "undefined",
+              "strong-reference",
+              "extern"
+            ]
+          ]
+        },
+        {
+          "sha": "c30ea806ba232f9bf1bd900f83e953cbb3a57c13338cd1569c06a795a6e8d23a",
+          "disposition": "authoritative-ABI-corrected",
+          "bytes": 1321816,
+          "defined": 35,
+          "undefined": 29,
+          "added_vs_active": [],
+          "missing_vs_active": []
+        }
+      ]
+    },
+    {
+      "target": "obj/flutter/third_party/libcxxabi/src/libcxxabi.cxa_demangle.o",
+      "active": [
+        "90f379465196f8079681262936268e2c3229d314d52b3c9c79dd05d79a9420ce"
+      ],
+      "overlay": null,
+      "alternatives": [
+        {
+          "sha": "90f379465196f8079681262936268e2c3229d314d52b3c9c79dd05d79a9420ce",
+          "disposition": "canonical-runtime-native",
+          "bytes": 1029040,
+          "defined": 2,
+          "undefined": 20,
+          "added_vs_active": [],
+          "missing_vs_active": []
+        },
+        {
+          "sha": "ae9ce58656f8aceee254d7925ce16b1eba5ded3d7e09699d99350c305c66bbac",
+          "disposition": "superseded-runtime-profile",
+          "bytes": 1028752,
+          "defined": 2,
+          "undefined": 20,
+          "added_vs_active": [],
+          "missing_vs_active": []
+        }
+      ]
+    }
+  ],
+  "conclusion": "64 raw IR exact original targets share LLVM24.0.0git identification, ARM64 iPhoneOS15 triple, data layout, and full -flto original plan; actual compiler execution command records absent, so no complete profile coherence claim. All 18 prior byte variants have exactly one explicit active selection; 13 canonical runtime variants share symbol tuples with superseded alternatives, five correct real C ABI mangled imports. Matrix private rooted strict LTO emits actual device Mach-O code, zero imports, no system dylibraries. Transform strict LTO loads both exact original members then fails on genuine stack guard and C library functions emitted during LTO: raw IR nm understates final system linkage. No SDK or fake symbol providers or relaxed undefined handling."
+}
