@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root="$GITHUB_WORKSPACE"
-work="$RUNNER_TEMP/engine-darwin-ios-four-portable-originals"
-out="$root/lab-output/engine-darwin-ios-four-portable-originals"
+work="$RUNNER_TEMP/engine-darwin-ios-three-public-originals"
+out="$root/lab-output/engine-darwin-ios-three-public-originals"
 mkdir -p "$work" "$out"
 exec > >(tee "$out/probe.log") 2>&1
 rev=95122026668d749d712dbdb069255e7385e5029f
@@ -13,18 +13,33 @@ jq -e '.id==18293510875 and .expired==false and .workflow_run.id==52876076194 an
 gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18293510875/zip" > "$work/inventory.zip"
 echo "739c15b5bf5c12c8428685854015b9c40f8865ff07f67fa30471bf702ecc024e  $work/inventory.zip" | sha256sum -c
 unzip -p "$work/inventory.zip" manifest.json > "$out/darwin-common-exact-missing.json"
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18293620719/zip" > "$work/prior-four.zip"
+echo "5bebc53b23040c43b9b37efd0396bbb0c6fa6b9af360fd4633e7bd631e28a2a8  $work/prior-four.zip" | sha256sum -c
+unzip -p "$work/prior-four.zip" manifest.json > "$out/prior-four-manifest.json"
 echo "PHASE fetch exact Engine source headers and TUs, no GN rebuild"
 checkout="$work/source"
 git init -q "$checkout"
 git -C "$checkout" remote add origin https://github.com/flutter/flutter.git
 timeout 4m git -C "$checkout" -c protocol.version=2 fetch --filter=blob:none --depth 1 origin "$rev"
 git -C "$checkout" sparse-checkout init --cone
-git -C "$checkout" sparse-checkout set engine/src/flutter/fml engine/src/flutter/common engine/src/flutter/lib/ui/window engine/src/flutter/shell/platform/darwin/common engine/src/flutter/shell/platform/darwin/ios engine/src/flutter/build/secondary/flutter/third_party/libcxx/config
+git -C "$checkout" sparse-checkout set engine/src/flutter/fml engine/src/flutter/common engine/src/flutter/lib/ui/window engine/src/flutter/lib/ui/plugins engine/src/flutter/shell/common engine/src/flutter/shell/platform/darwin/common engine/src/flutter/shell/platform/darwin/ios engine/src/flutter/build/secondary/flutter/third_party/libcxx/config
 timeout 3m git -C "$checkout" checkout --detach FETCH_HEAD
 test "$(git -C "$checkout" rev-parse HEAD)" = "$rev"
 echo "$rev" > "$out/engine-source-revision.txt"
 src="$checkout/engine/src"
 mkdir -p "$src/out/ios_release/gen"
+dartrev=a1c36d80a694895d4174b7229251261d7d524d2d
+dir="$src/flutter/third_party/dart/runtime/include"
+mkdir -p "$dir"
+while read -r header hash; do
+  curl -fLsS --retry 2 --max-time 90 "https://raw.githubusercontent.com/dart-lang/sdk/$dartrev/runtime/include/$header" -o "$dir/$header"
+  test "$(git hash-object "$dir/$header")" = "$hash"
+  printf '%s %s %s\n' "$dartrev" "$header" "$hash" >> "$out/dart-public-header-pins.txt"
+done <<'HEADERS'
+dart_tools_api.h 6fa9d4e7fb0aa37e4cc68a367f1751890e26272f
+dart_api.h c32600494bd17f5945beb889d71def3086c66872
+dart_native_api.h 46161beb2c0b72e8c07ff3e4c9d4b04588d1b767
+HEADERS
 # Exact public checked-in C++ dependency headers from the Flutter DEPS pins.
 for pair in "libcxx bd557f6f764d1e40b62528a13b124ce740624f8f libcxx" "libcxxabi a4dda1589d37a7e4b4f7a81ebad01b1083f2e726 libcxxabi" "llvm_libc 5af39a19a1ad51ce93972cdab206dcd3ff9b6afa libc"; do
   read -r name sha upstream <<< "$pair"
