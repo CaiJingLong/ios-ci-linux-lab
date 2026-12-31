@@ -23,7 +23,9 @@ jobs:
           unzip -p "$RUNNER_TEMP/platform-canonical.zip" symbol-provider-index.sqlite > "$RUNNER_TEMP/platform-canonical.sqlite"
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18325956397/zip" > "$RUNNER_TEMP/overlay-producer.zip"
           echo '7fba6dfaf08887ed116ed35ededf7a7fe035e0480246c905083cc84d4f6cd61a  '"$RUNNER_TEMP/overlay-producer.zip" | sha256sum -c
-      - name: Compile two current platform views sources only without synthesizing generated Swift header
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18326690555/zip" > "$RUNNER_TEMP/prior-composition.zip"
+          echo '65b31a920116e6873b07c9293622668674c48d52091dbefd7acbeb244f0e7982  '"$RUNNER_TEMP/prior-composition.zip" | sha256sum -c
+      - name: Compile only original remaining FlutterPlatformViews, reusing succeeded controller
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -87,6 +89,60 @@ jobs:
           s=s.replace('EXACT_ORIGINAL_FLUTTER_VIEW_TARGET','ACTUAL_PLATFORM_VIEW_COMPOSITION_TARGET').replace('EXACT_FLUTTER_VIEW_NATIVE','ACTUAL_PLATFORM_VIEW_COMPOSITION_NATIVE')
           p.write_text(s)
           
+          p=Path("engine-flutter-view-exact/compile.py")
+          s=p.read_text()
+          old='selection={"flutter_framework_source.FlutterPlatformViews.o":"0f0156f539196283b7e462d58fb295e9d921acc2","flutter_framework_source.FlutterPlatformViewsController.o":"8c6d67f181d4791757273e6d76692990506b05bf"}'
+          assert s.count(old)==1
+          s=s.replace(old,'selection={"flutter_framework_source.FlutterPlatformViews.o":"0f0156f539196283b7e462d58fb295e9d921acc2"}')
+          p.write_text(s)
+          p=Path("engine-flutter-view-exact/build.sh");s=p.read_text()
+          mark='echo "PHASE actual complete exact original FlutterView target, no Swift bridge modifications"'
+          assert s.count(mark)==1
+          s=s.replace(mark,r'''# Measured exact missing public Objective-C method declaration only.
+          python3 - "$sdk" "$out" <<'DOCSET'
+          import hashlib,json,pathlib,re,sys,urllib.request,urllib.parse,difflib
+          sdk,out=map(pathlib.Path,sys.argv[1:])
+          base="https://developer.apple.com/tutorials/data/documentation/foundation/nsmutableset/"
+          urls=[base+urllib.parse.quote("init(capacity:).json",safe=""),base+urllib.parse.quote("initwithcapacity:.json",safe="")]
+          doc=None
+          for url in urls:
+           try:
+            data=urllib.request.urlopen(url,timeout=25).read();value=json.loads(data)
+            if value.get("metadata",{}).get("externalID")=="c:objc(cs)NSMutableSet(im)initWithCapacity:":doc=value;break
+           except (OSError,ValueError):pass
+          assert doc is not None,"exact public NSMutableSet initializer declaration unavailable"
+          found=set()
+          def walk(v):
+           if isinstance(v,dict):
+            if "tokens" in v and isinstance(v["tokens"],list):
+             try:t="".join(x["text"] for x in v["tokens"])
+             except (TypeError,KeyError):t=""
+             if "initWithCapacity:" in t and "NSUInteger" in t and t.strip().startswith("-") and t.strip().endswith(";"):found.add(t.strip())
+            for x in v.values():walk(x)
+           elif isinstance(v,list):
+            for x in v:walk(x)
+          walk(doc)
+          assert len(found)==1,found
+          decl=next(iter(found));assert re.search(r'-\s*\(instancetype\)\s*initWithCapacity:\s*\(NSUInteger\)',decl),decl
+          root=sdk/"System/Library/Frameworks/Foundation.framework/Headers"
+          candidates=[]
+          for path in root.glob("*.h"):
+           before=path.read_text(errors="strict")
+           m=re.search(r"(?ms)^@interface\s+NSMutableSet\b.*?^@end\b",before)
+           if m:candidates.append((path,before,m))
+          assert len(candidates)==1,[str(x[0]) for x in candidates]
+          path,before,m=candidates[0]
+          assert not re.search(r'-\s*\([^)]*\)\s*initWithCapacity:',m.group(0))
+          idx=before.rfind("@end",m.start(),m.end())
+          assert idx>=m.start()
+          after=before[:idx]+decl+"\n"+before[idx:]
+          path.write_text(after)
+          (out/"public-nsmutableset-init-capacity.patch").write_text("".join(difflib.unified_diff(before.splitlines(True),after.splitlines(True),fromfile=str(path.name)+".before",tofile=str(path.name)+".after")))
+          (out/"public-nsmutableset-init-capacity-proof.json").write_text(json.dumps({"url":url,"doc_sha256":hashlib.sha256(data).hexdigest(),"precise_identifier":doc["metadata"]["externalID"],"objective_c_declaration":decl,"compatibility_header":path.name,"no_implementation":True},indent=2)+"\n")
+          print("VERIFIED_PUBLIC_MUTABLE_SET_INITIALIZER",decl,flush=True)
+          DOCSET
+          '''+mark);p.write_text(s)
+          
           PATCH_PY
           mkdir -p lab-output/engine-flutter-view-exact
           git diff -- engine-flutter-view-exact/compile.py > lab-output/engine-flutter-view-exact/platform-view-probe-selection.patch
@@ -95,6 +151,6 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: actual-platform-view-composition-candidates
+          name: original-platform-views-public-init-capacity
           path: lab-output/engine-flutter-view-exact
           retention-days: 90
