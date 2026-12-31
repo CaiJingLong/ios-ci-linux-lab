@@ -1,0 +1,30 @@
+name: Actual DartProject and PlatformPlugin source-port frontier
+on:
+  push:
+    branches: [engine-frontier-dartproject-platform]
+    paths: ['engine-frontier-dartproject-platform/**', '.github/workflows/engine-frontier-dartproject-platform.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  dartproject-platform:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Actual two current source-port TU plus genuine notification definition subset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash -n engine-frontier-dartproject-platform/build.sh
+          python3 -m py_compile engine-frontier-dartproject-platform/compile.py
+          bash engine-frontier-dartproject-platform/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: dartproject-platform-and-actual-notification-definitions
+          path: lab-output/engine-frontier-dartproject-platform
+          retention-days: 90
+          if-no-files-found: error
