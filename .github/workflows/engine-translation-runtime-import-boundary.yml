@@ -1,4 +1,4 @@
-name: Exact existing Flutter device import metadata for Translation and Swift provider boundary
+name: Exact existing Flutter device import metadata for Translation overlay and Swift provider boundary
 on:
   push:
     branches: [engine-translation-runtime-import-boundary]
