@@ -1,0 +1,19 @@
+[
+  {
+    "id": 18294648757,
+    "name": "absl-final-active-two",
+    "sha": "6762ba302f49da39d1b881bb2905fe6d9175a2ab80e8f7f432e20af9d510c1a9",
+    "expected_run": 52880120119,
+    "expected_head": "d4b73a9902d05c49e7f6b5f33d9dab4c4f66973f",
+    "expected_conclusion": "success",
+    "manifest": "manifest.json",
+    "format": "generic",
+    "expected_native": {
+      "obj/third_party/abseil-cpp/absl/base/internal/cpu_detect.cpu_detect.o": "6819e45b0c4870c8749426aa2eab50382a089bd9a46495dae2fe9016a08d71fc",
+      "obj/third_party/abseil-cpp/absl/base/internal/base.sysinfo.o": "f43ce71e95fcfd7f0540204f69c8afc77ab0f710075b7df7cfd1fa91f0ccf7bd"
+    },
+    "expected_new": 2,
+    "policy": "candidate",
+    "role": "final exact active Abseil original source target identities"
+  }
+]
