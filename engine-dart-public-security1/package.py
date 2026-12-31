@@ -3,7 +3,7 @@ build,tools,out,coverage=map(pathlib.Path,sys.argv[1:5]);group=sys.argv[5];root,
 build=build.resolve();tools=tools.resolve();out=out.resolve();src=build.parent.parent/"flutter/third_party/dart"
 clang=tools/"clang";ar=tools/"llvm-ar";nm=tools/"llvm-nm";linker=tools/"ld64.lld"
 def digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()
-assert group=="dart-public-security1"
+assert group=="dart-public-security-direct-leaf-port"
 # Use actual historical complete original device plan, selecting only exact GN object output.
 import os
 plan=pathlib.Path(os.environ["RUNNER_TEMP"])/"plan"/"ninja-commands.txt"
@@ -139,6 +139,12 @@ for t in targets:
         (out/"public-abi-proofs/security-availability-negative.log").write_text(q.stdout+q.stderr)
         assert q.returncode!=0 and "public_security_future_fixture" in q.stderr and "unguarded-availability" in q.stderr,(q.returncode,q.stderr)
         print("PUBLIC_SECURITY_AVAILABILITY_NEGATIVE_PASS",flush=True)
+        modern_negative=out/"public-abi-proofs/security-direct-modern-deprecation-negative.cpp"
+        q=subprocess.run([str(tools/"clang++"),"-target","arm64-apple-ios15.0","-isysroot",str(sdk),"-nostdinc++","-Werror=deprecated-declarations","-std=c++20","-fsyntax-only",str(modern_negative)],capture_output=True,text=True)
+        (out/"public-abi-proofs/security-direct-modern-deprecation-negative.log").write_text(q.stdout+q.stderr)
+        assert q.returncode!=0 and "SecCertificateCopySerialNumber" in q.stderr and "deprecated-declarations" in q.stderr,(q.returncode,q.stderr)
+        print("PUBLIC_SECURITY_DIRECT_MODERN_DEPRECATION_NEGATIVE_PASS",flush=True)
+        assert source.read_bytes()==(out/"security_context_macos.modified.cc").read_bytes()
         commands[t]=(args,source)
         print("PUBLIC_SECURITY_ABI_PROOF",short,"PASS",flush=True)
     except Exception:
@@ -155,7 +161,7 @@ def compile_inner(t):
     r={"target":t,"source":str(source.relative_to(src)),"source_sha256":digest(source),"command":args,"exit":result.returncode}
     if result.returncode:
         print("SMALL_GROUP_BLOCKED",group,t,result.stderr[:1600],flush=True);return r
-    orig=out/"original"/name;orig.parent.mkdir(exist_ok=True);shutil.copyfile(dest,orig)
+    orig=out/"modified-ir-or-original-output"/name;orig.parent.mkdir(exist_ok=True);shutil.copyfile(dest,orig)
     native=out/"native"/name;native.parent.mkdir(exist_ok=True)
     if dest.read_bytes()[:4] in (bytes.fromhex("4243c0de"),bytes.fromhex("dec0170b")):
         ll=out/(name+".temporary.ll")
@@ -172,8 +178,8 @@ def compile_inner(t):
     assert expected<=actual,(t,expected-actual,actual)
     r["required_actual_unresolved_imports"]=sorted(expected)
     print("DART_PUBLIC_REAL_SYSTEM_IMPORTS",t,sorted(expected),flush=True)
-    r.update(original_sha256=digest(orig),native_sha256=digest(native))
-    print("SMALL_GROUP_NATIVE",group,t,r["native_sha256"],flush=True)
+    r.update(modified_ir_or_object_sha256=digest(orig),native_sha256=digest(native),source_modified=True,canonical_eligible=False,source_profile="direct-public-security-leaves")
+    print("MODIFIED_SOURCE_PORT_NATIVE",group,t,r["native_sha256"],flush=True)
     return r
 def compile(t):
     try:return compile_inner(t)
@@ -189,10 +195,10 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
         (out/"native-object-manifest.json").write_text(json.dumps(records,indent=2)+"\n")
 assert len(records)==len(targets)
 success=[r for r in records if "native_sha256" in r]
-summary={"group":"dart-public-security-declaration-ABI","expected":1,"driver_preflight_passed":len(commands),"source_compiled":len(commands),"native_targets_verified":len(success),"successful_targets":[r["target"] for r in success],"blocked":[{k:r.get(k) for k in ("target","source","exit","phase","error")} for r in records if "native_sha256" not in r]}
+summary={"group":"dart-security-direct-leaf-modified-source-port","canonical_eligible":False,"canonical_native_targets_verified":0,"expected":1,"driver_preflight_passed":len(commands),"source_compiled":len(commands),"modified_port_native_targets_verified":len(success),"modified_port_successful_targets":[r["target"] for r in success],"blocked":[{k:r.get(k) for k in ("target","source","exit","phase","error")} for r in records if "native_sha256" not in r]}
 if success:
     members=[out/"native"/pathlib.Path(r["target"]).name for r in success]
-    archive=out/"libDartCommonEmbedderIOPartialNative.a"
+    archive=out/"libDartSecurityDirectLeafSourcePort.a"
     subprocess.run([str(ar),"--format=darwin","rcsD",str(archive),*map(str,members)],check=True)
     assert subprocess.check_output([str(ar),"t",str(archive)],text=True).splitlines()==[p.name for p in members]
     for r,p in zip(success,members):assert hashlib.sha256(subprocess.check_output([str(ar),"p",str(archive),p.name])).hexdigest()==r["native_sha256"]

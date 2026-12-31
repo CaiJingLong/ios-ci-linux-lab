@@ -35,7 +35,7 @@ assert "CF_BRIDGED_TYPE" not in old and "typedef signed int SInt32;" in old and 
 assert "#define CF_ENUM_AVAILABLE" not in old
 # Copy source blocks with upstream conditionals intact. The actual target
 # will select the real Apple availability and Clang iPhone branch.
-new=old.replace("#pragma once","#pragma once\n#include <TargetConditionals.h>\n#include <Availability.h>\n"+bridge+"\n"+availability,1)
+new=old.replace("#pragma once","#pragma once\n#include <TargetConditionals.h>\n#include <Availability.h>\n#include <os/availability.h>\n"+bridge+"\n"+availability,1)
 new=new.replace("typedef signed int SInt32;","typedef signed int SInt32;\n"+type_line[0].strip(),1)
 base.write_text(new)
 (out/"public-cf-availability-bridge.patch").write_text("".join(difflib.unified_diff(old.splitlines(True),new.splitlines(True),fromfile="a/CFBase.h",tofile="b/CFBase.h")))

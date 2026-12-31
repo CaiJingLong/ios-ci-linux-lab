@@ -4,7 +4,7 @@ import pathlib,sys,re,hashlib,json
 sdk,evidence,out=map(pathlib.Path,sys.argv[1:])
 headers=sdk/"System/Library/Frameworks/Security.framework/Headers"
 assert headers.is_dir()
-oldnames=("SecureTransport.h","CipherSuite.h","SecBase.h","SecTrust.h","SecPolicy.h","SecCertificate.h")
+oldnames=("SecBase.h",)
 def src(n):return (evidence/n).read_text()
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 assert "Apple Public Source License" in src("SecureTransport.h") and "Apple Public Source License" in src("current-SecureTransport.h")

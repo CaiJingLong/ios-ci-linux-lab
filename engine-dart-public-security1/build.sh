@@ -3,7 +3,7 @@
 # full engine until the real iPhoneOS framework dylib is compiled and linked.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
-group=dart-public-security1
+group=dart-public-security-direct-leaf-port
 work="${RUNNER_TEMP:?}/engine-dart-public-security1"
 out="$root/lab-output/engine-dart-public-security1"
 mkdir -p "$work" "$out"
@@ -131,6 +131,14 @@ curl -fLsS --retry 2 --max-time 120 https://raw.githubusercontent.com/apple-oss-
 test "$(git hash-object "$evidence/MacTypes-public.h")" = 4c308f0c401763035caac959f2960c654047eaa1
 python3 "$root/engine-dart-public-security1/public-security.py" "$sdk" "$evidence" "$out"
 python3 "$root/engine-dart-public-security1/availability-closure.py" "$sdk" "$evidence" "$avgen" "$out"
+# Narrow source port: use direct current public leaf headers, not broad Security umbrella.
+curl -fLsS --retry 2 --max-time 120 https://raw.githubusercontent.com/apple-oss-distributions/CF/dc54c6bb1c1e5e0b9486c1d26dd5bef110b20bf3/CFDictionary.h -o "$evidence/CFDictionary-public.h"
+test "$(git hash-object "$evidence/CFDictionary-public.h")" = b5c6194bd7ce6eea8774e6574413b46f998c9094
+curl -fLsS --retry 2 --max-time 120 https://raw.githubusercontent.com/apple-oss-distributions/Security/db15acbe6a7f257a859ad9a3bb86097bfe0679d9/base/SecBase.h -o "$evidence/current-SecBase.h"
+test "$(git hash-object "$evidence/current-SecBase.h")" = 84fd5386f80fb9a2ea240198762353323d410c39
+curl -fLsS --retry 2 --max-time 120 https://raw.githubusercontent.com/dart-lang/sdk/a1c36d80a694895d4174b7229251261d7d524d2d/runtime/bin/security_context_macos.cc -o "$evidence/security_context_macos.cc"
+test "$(git hash-object "$evidence/security_context_macos.cc")" = 6cb3374f9a036ed52702327257cd9be2e653bf27
+python3 "$root/engine-dart-public-security1/direct-leaf-port.py" "$sdk" "$evidence" "$out"
 # Bounded header-only (host Clang) preflight before GN/dependency materialization.
 # The original compiler/CC1 and ABI checks are repeated by package.py later.
 echo PHASE public-security-header-only-preflight
@@ -144,7 +152,10 @@ grep -F 'deprecated-declarations' "$proof/early-deprecation-negative.log"
 if "$cxx" "${common[@]}" -Werror=unguarded-availability "$proof/security-availability-negative.cpp" > "$proof/early-availability-negative.log" 2>&1; then echo UNEXPECTED_ACCEPTANCE_UNGUARDED; exit 1; fi
 grep -F 'public_security_future_fixture' "$proof/early-availability-negative.log"
 grep -F 'unguarded-availability' "$proof/early-availability-negative.log"
-echo PUBLIC_SECURITY_EARLY_GATE_PASS
+if "$cxx" "${common[@]}" -Werror=deprecated-declarations "$proof/security-direct-modern-deprecation-negative.cpp" > "$proof/early-modern-deprecation-negative.log" 2>&1; then echo UNEXPECTED_ACCEPTANCE_MODERN_DEPRECATED; exit 1; fi
+grep -F 'SecCertificateCopySerialNumber' "$proof/early-modern-deprecation-negative.log"
+grep -F 'deprecated-declarations' "$proof/early-modern-deprecation-negative.log"
+echo PUBLIC_SECURITY_DIRECT_LEAF_PORT_EARLY_GATE_PASS
 
 args="target_os=\"ios\" target_cpu=\"arm64\" dart_target_arch=\"arm64\" is_debug=false flutter_runtime_mode=\"release\" use_ios_simulator=false ios_use_simulator=false buildtools_path=\"//flutter/buildtools\" enable_unittests=false is_clang=true use_rbe=false ios_sdk_path=\"$sdk\" engine_version=\"$rev\" content_hash=\"$hash\" skia_version=\"$skia\" dart_version=\"$dart\" shell_enable_metal=true skia_use_metal=true shell_enable_gl=false skia_use_gl=false slimpeller=true skia_enable_ganesh=false skia_enable_graphite=false skia_gl_standard=\"gles\""
 cd "$src"
@@ -231,6 +242,13 @@ for i in $(seq 1 35); do
     git -C "$dartdir" diff --name-only > "$out/dart-overlay-changed-files.txt"
     test -z "$(grep '^runtime/bin/' "$out/dart-overlay-changed-files.txt" || true)"
     cp "$RUNNER_TEMP/dart-old/dart-runtime-ios-port.patch" "$out/dart-runtime-ios-port.patch"
+    test "$(git hash-object "$dartdir/runtime/bin/security_context_macos.cc")" = 6cb3374f9a036ed52702327257cd9be2e653bf27
+    git -C "$dartdir" apply --check "$out/dart-security-direct-leaf-port.patch"
+    git -C "$dartdir" apply "$out/dart-security-direct-leaf-port.patch"
+    cmp "$dartdir/runtime/bin/security_context_macos.cc" "$out/security_context_macos.modified.cc"
+    git -C "$dartdir" diff --name-only -- runtime/bin > "$out/modified-port-dart-source-files.txt"
+    grep -x 'runtime/bin/security_context_macos.cc' "$out/modified-port-dart-source-files.txt"
+    test "$(wc -l < "$out/modified-port-dart-source-files.txt")" = 1
     printf 'engine %s\ndart %s\n' "$rev" "$dart" > "$out/source-revision.txt"
     "$work/gn" desc out/ios_release "//flutter/third_party/dart/runtime/bin:common_embedder_dart_io" --script-executable="$(command -v python3)" > "$out/gn-description.txt"
     "$work/gn" desc out/ios_release "//flutter/third_party/dart/runtime/bin:common_embedder_dart_io" deps --all --script-executable="$(command -v python3)" > "$out/gn-dependencies.txt"
