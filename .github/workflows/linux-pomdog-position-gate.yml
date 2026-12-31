@@ -29,8 +29,10 @@ jobs:
         run: |
           set -euo pipefail
           if ! command -v spirv-val; then
-            timeout 90s sudo apt-get update -qq
-            timeout 3m sudo apt-get install -y --no-install-recommends spirv-tools
+            if ! timeout 75s sudo apt-get install -y --no-install-recommends spirv-tools; then
+              timeout 90s sudo apt-get update -qq
+              timeout 75s sudo apt-get install -y --no-install-recommends spirv-tools
+            fi
           fi
           for x in llvm-dis-20 llvm-dis-19 llvm-dis-18 llvm-dis; do if command -v "$x"; then echo "AIR_LLVM_DIS=$(command -v "$x")" >> "$GITHUB_ENV"; exit 0; fi; done
           exit 1
@@ -194,6 +196,7 @@ jobs:
           half={'porter_duff_blend.vert','shadow_vertices.vert'};expected14={r['shader'] for r in targets}-half;assert len(expected14)==14
           ios_cli=temp/'ios-converter'/'spirv2air_cli'
           results=[];mac_count=0;mac_success=0;ios_count=0;guard_negative=False
+          targets.sort(key=lambda r:(r['shader']!='clip.vert',r['shader']!='solid_fill.vert',r['shader']))
           for row in targets:
               name=row['shader'];spv=srcdir/(name+'.spv');ref=srcdir/(name+'.json');msl=srcdir/(name+'.metal')
               for file,h in [(spv,row['spirv_sha256']),(ref,row['reflection_sha256']),(msl,row['msl_sha256'])]:
