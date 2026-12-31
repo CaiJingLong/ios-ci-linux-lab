@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root="$GITHUB_WORKSPACE"
-work="$RUNNER_TEMP/engine-darwin-ios-three-keyscene-spell"
-out="$root/lab-output/engine-darwin-ios-three-keyscene-spell"
+work="$RUNNER_TEMP/engine-darwin-ios-scene-delegate-original"
+out="$root/lab-output/engine-darwin-ios-scene-delegate-original"
 mkdir -p "$work" "$out"
 exec > >(tee "$out/probe.log") 2>&1
 rev=95122026668d749d712dbdb069255e7385e5029f
@@ -19,6 +19,12 @@ unzip -p "$work/prior-four.zip" manifest.json > "$out/prior-four-manifest.json"
 gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18293635368/zip" > "$work/prior-three.zip"
 echo "2d1fcf8d98efd6e832d56d3ed6c15ba489205f753b60f37240072de140d95aa8  $work/prior-three.zip" | sha256sum -c
 unzip -p "$work/prior-three.zip" manifest.json > "$out/prior-three-manifest.json"
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18292827997/zip" > "$work/prior-keyscene.zip"
+echo "84066553b8d95740a2df5791a9f5c13f5acab3aeafa6199c625ed86dc87bf86c  $work/prior-keyscene.zip" | sha256sum -c
+unzip -p "$work/prior-keyscene.zip" manifest.json > "$out/prior-keyscene-manifest.json"
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18293391949/zip" > "$work/prior-sharedapp.zip"
+echo "a71ecd2cf5abc9351c634b49f2dbed588989bdf5cbe884c9bab7de1f5d46c8f8  $work/prior-sharedapp.zip" | sha256sum -c
+unzip -p "$work/prior-sharedapp.zip" manifest.json > "$out/prior-sharedapp-manifest.json"
 echo "PHASE fetch exact Engine source headers and TUs, no GN rebuild"
 checkout="$work/source"
 git init -q "$checkout"
