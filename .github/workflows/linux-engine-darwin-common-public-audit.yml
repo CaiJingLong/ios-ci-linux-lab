@@ -1,0 +1,46 @@
+name: Missing actual Darwin common exact target inventory
+on:
+  push:
+    branches: [engine-darwin-common-public-audit]
+    paths: ['.github/workflows/linux-engine-darwin-common-public-audit.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Verify canonical target map and inspect missing Darwin common/graphics exact sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p lab-output/darwin-common-public-audit
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18290392658/zip" > "$RUNNER_TEMP/index.zip"
+          echo "34cdb08176b4d2466dedf879842764ad5159af1c1a67d25697f49c25246eaef4  $RUNNER_TEMP/index.zip" | sha256sum -c
+          unzip -p "$RUNNER_TEMP/index.zip" link-required-map.json > "$RUNNER_TEMP/link-map.json"
+          unzip -p "$RUNNER_TEMP/index.zip" symbol-provider-index.sqlite > "$RUNNER_TEMP/index.sqlite"
+          python3 - "$RUNNER_TEMP/link-map.json" "$RUNNER_TEMP/index.sqlite" <<'PY'
+          import json,sqlite3,sys
+          from pathlib import Path
+          rows=json.load(open(sys.argv[1]));db=sqlite3.connect(sys.argv[2]);assert db.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
+          candidates=[r for r in rows if not r['candidates'] and r['scope']=='device-object' and '/shell/platform/darwin/common/' in r['target']]
+          print('TARGETS',[(r['target'],r['source']) for r in candidates],flush=True)
+          records=[]
+          for r in candidates:
+            t=r['target']; record=list(db.execute('select target,source,status,command_json from targets where target=?',(t,)))
+            assert len(record)==1
+            rec={'target':t,'source':r['source'],'rule':r['rule'],'original_inputs':r['original_inputs'],'target_record':record[0]}
+            records.append(rec)
+            print('EXACT_DARWIN_COMMON',json.dumps(rec),flush=True)
+          Path('lab-output/darwin-common-public-audit/manifest.json').write_text(json.dumps(records,indent=2)+'\n')
+          print("COMMON_MISSING",len(candidates),flush=True)
+          graphics=[r for r in rows if not r['candidates'] and r['scope']=='device-object' and '/shell/platform/darwin/graphics/' in r['target']]
+          print("GRAPHICS_MISSING",[(x['target'],x['source']) for x in graphics],flush=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: exact-darwin-common-missing-inventory
+          path: lab-output/darwin-common-public-audit
+          retention-days: 90
