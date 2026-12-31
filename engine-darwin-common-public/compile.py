@@ -12,6 +12,7 @@ prior3=json.loads((out/"prior-three-manifest.json").read_text());assert prior3["
 assert not (set(selection) & {pathlib.Path(x["target"]).name for x in prior3["objects"]})
 prior=json.loads((out/"prior-four-manifest.json").read_text());assert prior["native_verified"]==prior["requested"]==4
 assert not (set(selection) & {pathlib.Path(x["target"]).name for x in prior["objects"]})
+prior_scene=json.loads((out/"prior-scene-failure-manifest.json").read_text());assert prior_scene["native_verified"]==0 and prior_scene["requested"]==1 and "UserNotifications/UNUserNotificationCenter.h" in prior_scene["objects"][0]["error"]
 rows=[r for r in rows if pathlib.Path(r["target"]).name in selection]
 assert len(rows)==len(selection)
 def sha(p):return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
@@ -39,7 +40,7 @@ def execute(r):
  assert (build/cmd[cmd.index("-isysroot")+1]).resolve()==work/"isim-0.36.0-linux-x86_64/sdk"
  assert "-flto" in cmd and "-nostdinc++" in cmd and "-fobjc-arc" in cmd
  d=out/"per-target"/t.removesuffix(".o");d.mkdir(parents=True,exist_ok=True)
- m={"target":t,"source":source,"historical_command":old,"command":cmd,"exact_canonical_driver_replay":True,"historical_GN_audit_artifact":18293510875,"canonical_missing_index_artifact":18292078965,"engine_source_commit":"95122026668d749d712dbdb069255e7385e5029f","compiler_sha256":sha(tools/"clang"),"status":"failed","profile":"exact historical driver argument replay, root path rebasing only; previous public compatibility headers; no Apple SDK or link"}
+ m={"target":t,"source":source,"historical_command":old,"command":cmd,"exact_canonical_driver_replay":True,"historical_GN_audit_artifact":18293510875,"canonical_missing_index_artifact":18293664355,"engine_source_commit":"95122026668d749d712dbdb069255e7385e5029f","compiler_sha256":sha(tools/"clang"),"status":"failed","profile":"exact historical driver argument replay, root path rebasing only; existing independently verified flutter-umbrella forwarding profile and original Apache-licensed declarations; no new class declarations; previous public compatibility headers; no Apple SDK or link"}
  def save():(d/"manifest.json").write_text(json.dumps(m,indent=2)+"\n")
  save()
  try:
@@ -84,7 +85,7 @@ def execute(r):
  return m
 with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:res=list(pool.map(execute,rows))
 ok=[r for r in res if r["status"]=="verified-native"]
-summary={"schema":"original-darwin-ios-portable-v1","engine":"95122026668d749d712dbdb069255e7385e5029f","canonical_missing_index_artifact":18292078965,"requested":len(rows),"exact_driver_replay":sum(r.get("exact_canonical_driver_replay",False) for r in res),"native_verified":len(ok),"objects":res}
+summary={"schema":"original-darwin-ios-portable-v1","engine":"95122026668d749d712dbdb069255e7385e5029f","canonical_missing_index_artifact":18293664355,"requested":len(rows),"exact_driver_replay":sum(r.get("exact_canonical_driver_replay",False) for r in res),"native_verified":len(ok),"objects":res}
 if ok:
  archive=out/f"libFlutterDarwinIOSPortableNative{len(ok)}.a"
  members=[out/r["native_path"] for r in ok];assert len({p.name for p in members})==len(members)
