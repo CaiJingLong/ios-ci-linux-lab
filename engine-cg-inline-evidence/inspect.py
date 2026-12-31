@@ -130,7 +130,7 @@ files={f:(out/f).open("w") for _,_,f in ranges}
 # One actual disassembly; keep only method/call evidence windows.
 proc=subprocess.Popen([str(tools/"llvm-objdump"),"--macho","--disassemble","--symbolize-operands",str(p)],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
 for line in proc.stdout:
- m=re.match(r"^\s*([0-9a-fA-F]{6,16}):?\s+",line)
+ m=re.match(r"^\s*([0-9a-fA-F]{4,16}):?\s+",line)
  if not m:continue
  a=int(m.group(1),16)
  for lo,hi,f in ranges:
@@ -140,6 +140,7 @@ assert proc.wait()==0,proc.stderr.read()
 wanted=["_CGAffineTransformMake","_CGSizeApplyAffineTransform","_CGSizeEqualToSize"]
 m=dict(engine="95122026668d749d712dbdb069255e7385e5029f",official_member_sha256=hashlib.sha256(b).hexdigest(),archive_url=url,official_range_bytes=r.bytes,platform=2,requested_nlist=[[q,[(ty,de,va) for x,ty,se,de,va in symbols if x==q]] for q in wanted],methods=methods,font_advance_and_bounds_calls=calls,function_starts_count=len(starts),range_line_counts={f.name:len(f.read_text().splitlines()) for f in out.glob("*.txt")},scope="Public compiled Flutter actual metadata/instructions only, no SDK or runtime claim")
 (out/"official-geometry-manifest.json").write_text(json.dumps(m,indent=2)+"\n")
+assert all(m["range_line_counts"].get(x["file"],0)>0 for x in methods if x.get("file")), m
 print("OFFICIAL_GEOMETRY_METADATA",json.dumps(m),flush=True)
 for f in sorted(files):
  q=out/f
