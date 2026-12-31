@@ -3,7 +3,7 @@ build,tools,out,coverage=map(pathlib.Path,sys.argv[1:5]);group=sys.argv[5];root,
 build=build.resolve();tools=tools.resolve();out=out.resolve();src=build.parent.parent/"flutter/third_party/dart"
 clang=tools/"clang";ar=tools/"llvm-ar";nm=tools/"llvm-nm";linker=tools/"ld64.lld"
 def digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()
-assert group=="dart-io-public-file-socket3"
+assert group=="dart-public-platform-signal1"
 # Use actual historical complete original device plan, selecting only exact GN object output.
 import os
 plan=pathlib.Path(os.environ["RUNNER_TEMP"])/"plan"/"ninja-commands.txt"
