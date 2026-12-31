@@ -188,6 +188,11 @@ PUBLIC
     curl -fLsS --retry 2 --max-time 120 "https://raw.githubusercontent.com/swiftlang/swift-corelibs-foundation/a8b50edda6d730571f491f5889bace2c6d4fece4/Sources/CoreFoundation/include/CFAvailability.h" -o "$evidence/CFAvailability-public.h"
     test "$(git hash-object "$evidence/CFAvailability-public.h")" = c74e8cbe23064b285ac4062ff572f79e22350a5d
     sha256sum "$evidence/CFAvailability-public.h"
+    # Public APSL CarbonHeaders source supplies the exact legacy DEPRECATED_ATTRIBUTE
+    # dependency of SecBase.h. It is not a modern iOS Availability.h replacement.
+    curl -fLsS --retry 2 --max-time 120 https://raw.githubusercontent.com/apple-oss-distributions/CarbonHeaders/214a9ae7ab3c0c78ddb50328ca226e6313c4c782/AvailabilityMacros.h -o "$evidence/AvailabilityMacros.h"
+    test "$(git hash-object "$evidence/AvailabilityMacros.h")" = 9f045d8bf5d517d48954e3c3b2b065507e8ea5de
+    sha256sum "$evidence/AvailabilityMacros.h"
     python3 "$root/engine-dart-public-security1/public-security.py" "$sdk" "$evidence" "$out"
     # Exact original Dart TUs stay unchanged; no other production source is compiled.
     python3 "$root/engine-dart-public-security1/package.py" "$src/out/ios_release" "$clang_dir/bin" "$out" "$RUNNER_TEMP/coverage" "$group" "$root" "$sdk"

@@ -129,6 +129,11 @@ for t in targets:
         p=subprocess.run([str(tools/"clang++"),"-target","arm64-apple-ios15.0","-isysroot",str(sdk),"-nostdinc++","-Werror","-std=c++20","-fsyntax-only",str(proof)],capture_output=True,text=True)
         (out/"public-abi-proofs"/(short+".log")).write_text(p.stdout+p.stderr)
         assert p.returncode==0,(short,p.stderr)
+        negative=out/"public-abi-proofs/security-deprecation-negative.cpp"
+        q=subprocess.run([str(tools/"clang++"),"-target","arm64-apple-ios15.0","-isysroot",str(sdk),"-nostdinc++","-Werror=deprecated-declarations","-std=c++20","-fsyntax-only",str(negative)],capture_output=True,text=True)
+        (out/"public-abi-proofs/security-deprecation-negative.log").write_text(q.stdout+q.stderr)
+        assert q.returncode!=0 and "public_security_deprecation_fixture" in q.stderr and "deprecated-declarations" in q.stderr,(q.returncode,q.stderr)
+        print("PUBLIC_SECURITY_DEPRECATION_NEGATIVE_PASS",flush=True)
         commands[t]=(args,source)
         print("PUBLIC_SECURITY_ABI_PROOF",short,"PASS",flush=True)
     except Exception:

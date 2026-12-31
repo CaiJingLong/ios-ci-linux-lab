@@ -63,10 +63,29 @@ for n in oldnames:
         p.write_bytes(raw.read_bytes());assert sha(p)==sha(raw)
         installed.append({"header":n,"policy":"intact public APSL declaration source","actual_sha256":sha(p),"public_source_sha256":sha(raw)})
 (out/"security-public-header-manifest.json").write_text(json.dumps({"headers":installed,"public_declarations":proof_decls},indent=2)+"\n")
+# The only used legacy availability attribute in the iPhone branch is the
+# deprecation attribute; 10.7 Mac-only declarations in SecCertificate are
+# enclosed by SEC_OS_OSX. Do not substitute Availability.h or patch its iOS macros.
+availability=evidence/"AvailabilityMacros.h"
+assert "Apple Public Source License" in availability.read_text()
+assert re.search(r"(?m)^\s*#define DEPRECATED_ATTRIBUTE __attribute__\(\(deprecated\)\)",availability.read_text())
+assert "#define SEC_DEPRECATED_ATTRIBUTE DEPRECATED_ATTRIBUTE" in src("SecBase.h")
+sc=src("SecCertificate.h")
+# Check the actual 10.7 uses are all in the final Mac-only declaration region.
+mac=sc[sc.rindex("#if SEC_OS_OSX"):sc.rindex("#endif /* SEC_OS_OSX */")]
+assert sc.count("DEPRECATED_IN_MAC_OS_X_VERSION_10_7_AND_LATER")==mac.count("DEPRECATED_IN_MAC_OS_X_VERSION_10_7_AND_LATER")>0
+target_availability=sdk/"usr/include/AvailabilityMacros.h"
+assert not target_availability.exists()
+target_availability.write_bytes(availability.read_bytes())
+assert sha(target_availability)==sha(availability)
+(out/"public-carbon-availability-manifest.json").write_text(json.dumps({"source_commit":"214a9ae7ab3c0c78ddb50328ca226e6313c4c782","source_blob":"9f045d8bf5d517d48954e3c3b2b065507e8ea5de","sha256":sha(availability),"scope":"legacy deprecation attribute for iPhone Security source; Mac-only 10.7 declarations excluded"},indent=2)+"\n")
 proof=out/"public-abi-proofs";proof.mkdir(exist_ok=True)
 (proof/"security_context_macos.cpp").write_text(r"""#include <Security/SecureTransport.h>
 #include <Security/Security.h>
 #include <stdint.h>
+#if !TARGET_OS_IPHONE || TARGET_OS_OSX || !SEC_OS_IPHONE || SEC_OS_OSX
+#error Security_source_wrong_platform
+#endif
 static_assert(sizeof(void*)==8 && sizeof(OSStatus)==4 && sizeof(SecTrustResultType)==4 && sizeof(Boolean)==1);
 static_assert(kSecTrustResultProceed==1 && kSecTrustResultUnspecified==4);
 static_assert(sizeof(SSLCipherSuite)==2 && TLS_AES_128_GCM_SHA256==0x1301);
@@ -84,4 +103,10 @@ static_assert(__is_same(decltype(&SecTrustCreateWithCertificates),CreateTrust));
 static_assert(__is_same(decltype(&SecTrustSetAnchorCertificates),SetAnchors));
 static_assert(__is_same(decltype(&SecTrustSetAnchorCertificatesOnly),SetOnly));
 static_assert(__is_same(decltype(&SecTrustGetTrustResult),GetResult));
+""")
+
+(proof/"security-deprecation-negative.cpp").write_text(r"""#include <Security/SecureTransport.h>
+#include <Security/Security.h>
+SEC_DEPRECATED_ATTRIBUTE void public_security_deprecation_fixture();
+void negative() { public_security_deprecation_fixture(); }
 """)
