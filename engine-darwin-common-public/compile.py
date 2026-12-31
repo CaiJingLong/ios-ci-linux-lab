@@ -5,11 +5,11 @@ build,tools,out,work=map(lambda p:pathlib.Path(p).resolve(),sys.argv[1:5])
 rows=json.loads((out/"darwin-common-exact-missing.json").read_text())
 assert len(rows)==11
 selection={
-"framework_common.FlutterStandardCodecHelper.o":"1eb536d905724768bf022f5aadcb760b37b7e205",
-"availability_version_check.availability_version_check.o":"1564bec4335f0e93421633c52f518a1bb1ab04fc",
-"framework_common.FlutterHourFormat.o":"a3b80cf07362fc438c7cb10b862b922b9ed16303",
-"common.buffer_conversions.o":"6a44c2ca56c6dc9173fc92200cbc4bde0a660037",
-"common.command_line.o":"47c8ef2b8ede188fc910f2c0434ae0970be9578b"}
+"framework_common.FlutterChannels.o":"4d54ec2f2f2364ca1fb8f5765e0f3f53bdc7752c",
+"framework_common.FlutterCodecs.o":"a8653477e2c03868121714bcdb86513c56725171",
+"framework_common.FlutterNSBundleUtils.o":"369e3ce263827996ffc8fbc68e4932fc9576e12f",
+"framework_common.FlutterStandardCodec.o":"fc0fd0ca167073957df2d0a3b5787218ee76cfdf",
+"flutter_engine_bindings.FlutterTracing.o":"a5ef553bc03b178bafef2cf4d75d955192ff3bfb"}
 rows=[r for r in rows if pathlib.Path(r["target"]).name in selection]
 assert len(rows)==len(selection)
 def sha(p):return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
@@ -35,9 +35,9 @@ def execute(r):
  assert cmd[cmd.index("-c")+1]==source and cmd[cmd.index("-o")+1]==t
  assert cmd[cmd.index("-target")+1]=="arm64-apple-ios15.0"
  assert (build/cmd[cmd.index("-isysroot")+1]).resolve()==work/"isim-0.36.0-linux-x86_64/sdk"
- assert "-flto" in cmd and "-nostdinc++" in cmd
+ assert "-flto" in cmd and "-nostdinc++" in cmd and "-fobjc-arc" in cmd
  d=out/"per-target"/t.removesuffix(".o");d.mkdir(parents=True,exist_ok=True)
- m={"target":t,"source":source,"historical_command":old,"command":cmd,"exact_canonical_driver_replay":True,"historical_GN_audit_artifact":18291413196,"canonical_missing_index_artifact":18290392658,"engine_source_commit":"95122026668d749d712dbdb069255e7385e5029f","compiler_sha256":sha(tools/"clang"),"status":"failed","profile":"exact historical driver argument replay, root path rebasing only; previous public compatibility headers; no Apple SDK or link"}
+ m={"target":t,"source":source,"historical_command":old,"command":cmd,"exact_canonical_driver_replay":True,"historical_GN_audit_artifact":18291413196,"canonical_missing_index_artifact":18292078965,"engine_source_commit":"95122026668d749d712dbdb069255e7385e5029f","compiler_sha256":sha(tools/"clang"),"status":"failed","profile":"exact historical driver argument replay, root path rebasing only; previous public compatibility headers; no Apple SDK or link"}
  def save():(d/"manifest.json").write_text(json.dumps(m,indent=2)+"\n")
  save()
  try:
@@ -47,7 +47,7 @@ def execute(r):
   m["source_git_blob"]=got;m["source_sha256"]=sha(p)
   drv=subprocess.run(cmd+["-###"],cwd=build,text=True,capture_output=True,check=True,timeout=30)
   cc1=[shlex.split(l) for l in (drv.stdout+drv.stderr).splitlines() if '"-cc1"' in l]
-  assert len(cc1)==1 and cc1[0][cc1[0].index("-triple")+1]=="arm64-apple-ios15.0.0"
+  assert len(cc1)==1 and cc1[0][cc1[0].index("-triple")+1]=="arm64-apple-ios15.0.0" and "-fobjc-arc" in cc1[0]
   (d/"driver-proof.json").write_text(json.dumps({"historical":old,"rebased":cmd,"cc1":cc1[0],"path_rebase_only":True},indent=2)+"\n")
   m["target_triple"]="arm64-apple-ios15.0.0"
   dest=build/t;dest.parent.mkdir(parents=True,exist_ok=True)
@@ -82,7 +82,7 @@ def execute(r):
  return m
 with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:res=list(pool.map(execute,rows))
 ok=[r for r in res if r["status"]=="verified-native"]
-summary={"schema":"original-darwin-common-public-v1","engine":"95122026668d749d712dbdb069255e7385e5029f","canonical_missing_index_artifact":18290392658,"requested":len(rows),"exact_driver_replay":sum(r.get("exact_canonical_driver_replay",False) for r in res),"native_verified":len(ok),"objects":res}
+summary={"schema":"original-darwin-common-public-v1","engine":"95122026668d749d712dbdb069255e7385e5029f","canonical_missing_index_artifact":18292078965,"requested":len(rows),"exact_driver_replay":sum(r.get("exact_canonical_driver_replay",False) for r in res),"native_verified":len(ok),"objects":res}
 if ok:
  archive=out/f"libFlutterDarwinCommonNative{len(ok)}.a"
  members=[out/r["native_path"] for r in ok];assert len({p.name for p in members})==len(members)
