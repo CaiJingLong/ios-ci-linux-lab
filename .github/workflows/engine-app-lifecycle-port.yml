@@ -1,0 +1,30 @@
+name: Genuine Flutter plugin app lifecycle delegate source-port
+on:
+  push:
+    branches: [engine-app-lifecycle-port]
+    paths: ['engine-app-lifecycle-port/**', '.github/workflows/engine-app-lifecycle-port.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  app-lifecycle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Genuine current lifecycle class using prior verified public compatibility profile
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash -n engine-app-lifecycle-port/build.sh
+          python3 -m py_compile engine-app-lifecycle-port/compile.py
+          bash engine-app-lifecycle-port/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: genuine-app-lifecycle-delegate-port-profile
+          path: lab-output/engine-app-lifecycle-port
+          retention-days: 90
+          if-no-files-found: error
