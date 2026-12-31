@@ -1,0 +1,26 @@
+name: Embedded Swift iPhoneOS18 keyboard policy prototype
+on:
+  push:
+    branches: [engine-embedded-swift-keyboard-policy]
+    paths:
+      - '.github/workflows/linux-engine-embedded-swift-keyboard.yml'
+      - 'engine-embedded-swift-keyboard/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  keyboard-policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify pinned Flutter fixtures and build bounded pure policy
+        run: bash engine-embedded-swift-keyboard/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: embedded-swift-keyboard-policy-results
+          path: lab-output/embedded-swift-keyboard
+          retention-days: 90
