@@ -47,10 +47,20 @@ def execute(r):
   newsrc=oldsrc.replace(umbrella,replacement)
   assert newsrc.replace(replacement,umbrella)==oldsrc
   p.write_text(newsrc)
+  contract=p.parent/"FlutterKeyPrimaryResponder.h"
+  assert subprocess.check_output(["git","hash-object",str(contract)],text=True).strip()=="4714fcfbf5b4af6885549de11fe1a6ecd99fddb7"
+  contract_before=contract.read_text()
+  assert contract_before.count(umbrella)==1
+  contract_after=contract_before.replace(umbrella,replacement)
+  assert contract_after.replace(replacement,umbrella)==contract_before
+  contract.write_text(contract_after)
+  import difflib
+  (d/"port-contract-import-only.patch").write_text("".join(difflib.unified_diff(contract_before.splitlines(True),contract_after.splitlines(True),fromfile="upstream/FlutterKeyPrimaryResponder.h",tofile="port-profile/FlutterKeyPrimaryResponder.h")))
+  m["contract_import_adaptation"]={"original_blob":"4714fcfbf5b4af6885549de11fe1a6ecd99fddb7","modified_sha256":sha(contract)}
   import difflib
   (d/"port-import-only.patch").write_text("".join(difflib.unified_diff(oldsrc.splitlines(True),newsrc.splitlines(True),fromfile="upstream/FlutterChannelKeyResponder.mm",tofile="port-profile/FlutterChannelKeyResponder.mm")))
   (d/"port-profile-FlutterChannelKeyResponder.mm").write_text(newsrc)
-  m.update(port_source_sha256=sha(p),source_change="only replace one generated Swift umbrella import with one explicit Objective-C source-port header",port_headers={"FlutterUIPressProxy.h":sha(p.parent/"FlutterUIPressProxy.h")})
+  m.update(port_source_sha256=sha(p),source_change="only replace one generated Swift umbrella import each in TU and transitively used primary responder header with one explicit Objective-C source-port header",port_headers={"FlutterUIPressProxy.h":sha(p.parent/"FlutterUIPressProxy.h")})
   drv=subprocess.run(cmd+["-###"],cwd=build,text=True,capture_output=True,check=True,timeout=30)
   cc1=[shlex.split(l) for l in (drv.stdout+drv.stderr).splitlines() if '"-cc1"' in l]
   assert len(cc1)==1 and cc1[0][cc1[0].index("-triple")+1]=="arm64-apple-ios15.0.0" and "-fobjc-arc" in cc1[0]
@@ -88,7 +98,7 @@ def execute(r):
   m["status"]="verified-port-profile-native"
  except (AssertionError,RuntimeError,subprocess.CalledProcessError,subprocess.TimeoutExpired,OSError,ValueError,struct.error) as e:m["error"]=str(e)[:10000]
  finally:save()
- print("PORT_PROFILE_CURRENT_VSYNC_CONSUMER_TARGET",t,m["status"],m.get("native_sha256",""),m.get("error","")[:4500],flush=True)
+ print("PORT_PROFILE_CURRENT_KEYBOARD_CONSUMER_TARGET",t,m["status"],m.get("native_sha256",""),m.get("error","")[:4500],flush=True)
  return m
 with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:res=list(pool.map(execute,rows))
 ok=[r for r in res if r["status"]=="verified-port-profile-native"]
