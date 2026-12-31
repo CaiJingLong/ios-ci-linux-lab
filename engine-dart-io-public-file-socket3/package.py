@@ -22,8 +22,8 @@ for line in plan.read_text().splitlines():
         elif a in ("--target","-target") and i+1<len(args):triples.append(args[i+1])
     if not triples or triples[-1]!="arm64-apple-ios15.0":continue
     rows.append({"target":target,"source":args[args.index("-c")+1],"command":args})
-targets=sorted("obj/flutter/third_party/dart/runtime/bin/"+n for n in ("common_embedder_dart_io.socket_base_posix.o","libdart_builtin.file_macos.o","libdart_builtin.fdutils_macos.o"))
-assert len(targets)==3 and set(targets)<={r["target"] for r in rows}
+targets=sorted("obj/flutter/third_party/dart/runtime/bin/"+n for n in ("libdart_builtin.file_macos.o","libdart_builtin.fdutils_macos.o"))
+assert len(targets)==2 and set(targets)<={r["target"] for r in rows}
 print("DART_EXACT_PUBLIC_FILE_SOCKET_RETRY_TARGETS",targets,flush=True)
 import sqlite3
 db=next((pathlib.Path(os.environ["RUNNER_TEMP"])/"global-index").rglob("symbol-provider-index.sqlite"))
@@ -179,7 +179,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
         (out/"native-object-manifest.json").write_text(json.dumps(records,indent=2)+"\n")
 assert len(records)==len(targets)
 success=[r for r in records if "native_sha256" in r]
-summary={"group":"dart-three-public-file-ioctl-socket-ABI","expected":3,"driver_preflight_passed":len(commands),"source_compiled":len(commands),"native_targets_verified":len(success),"successful_targets":[r["target"] for r in success],"blocked":[{k:r.get(k) for k in ("target","source","exit","phase","error")} for r in records if "native_sha256" not in r]}
+summary={"group":"dart-two-public-file-ioctl-ABI","expected":2,"driver_preflight_passed":len(commands),"source_compiled":len(commands),"native_targets_verified":len(success),"successful_targets":[r["target"] for r in success],"blocked":[{k:r.get(k) for k in ("target","source","exit","phase","error")} for r in records if "native_sha256" not in r]}
 if success:
     members=[out/"native"/pathlib.Path(r["target"]).name for r in success]
     archive=out/"libDartCommonEmbedderIOPartialNative.a"
