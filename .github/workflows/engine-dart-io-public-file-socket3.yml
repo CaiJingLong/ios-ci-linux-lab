@@ -1,0 +1,50 @@
+name: Three exact Dart file, ioctl and ancillary socket device targets
+on:
+  push:
+    branches: [engine-dart-io-public-file-socket3]
+    paths:
+      - 'engine-dart-io-public-file-socket3/**'
+      - '.github/workflows/engine-dart-io-public-file-socket3.yml'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  dart-io-public:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify exact historical GN commands and latest missing index
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18207972764/zip" > "$RUNNER_TEMP/plan.zip"
+          echo 'a68df66c3484d93b52749047bace7bb0c7ab61748c41b0118ac4f85732df5374  '"$RUNNER_TEMP/plan.zip" | sha256sum -c
+          mkdir "$RUNNER_TEMP/plan"
+          unzip -p "$RUNNER_TEMP/plan.zip" ninja-commands.txt > "$RUNNER_TEMP/plan/ninja-commands.txt"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18290392658/zip" > "$RUNNER_TEMP/global-index.zip"
+          echo '34cdb08176b4d2466dedf879842764ad5159af1c1a67d25697f49c25246eaef4  '"$RUNNER_TEMP/global-index.zip" | sha256sum -c
+          mkdir "$RUNNER_TEMP/global-index"
+          unzip -p "$RUNNER_TEMP/global-index.zip" symbol-provider-index.sqlite > "$RUNNER_TEMP/global-index/symbol-provider-index.sqlite"
+      - name: Verify exact original Dart AOT header profile artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18211566186/zip" > "$RUNNER_TEMP/dart-old.zip"
+          echo '375dbeaf87ba198f5995189c3441b584fbaf02a8992b650fe879eccde6402668  '"$RUNNER_TEMP/dart-old.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/dart-old.zip" -d "$RUNNER_TEMP/dart-old"
+      - name: Audit exact public file, ioctl and socket ABI; compile only three missing source TUs
+        run: |
+          bash -n engine-dart-io-public-file-socket3/build.sh
+          python3 -m py_compile engine-dart-io-public-file-socket3/public-headers.py engine-dart-io-public-file-socket3/package.py engine-dart-io-public-file-socket3/public-next.py
+          bash engine-dart-io-public-file-socket3/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: dart-public-file-ioctl-socket-three-exact-targets
+          path: lab-output/engine-dart-io-public-file-socket3
+          retention-days: 90
+          if-no-files-found: error
