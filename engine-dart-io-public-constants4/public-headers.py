@@ -52,7 +52,7 @@ proofs={
 "eventhandler_macos":'#include <limits.h>\nstatic_assert(PIPE_BUF==512);\n',
 "socket":'#include <netinet/in.h>\n#include <sys/socket.h>\nstatic_assert(IPV6_MULTICAST_IF==9 && SCM_RIGHTS==1);\n',
 "socket_base_macos":'#include <sys/stat.h>\n#include <sys/types.h>\n#include <netinet/in.h>\n#include <stddef.h>\nstatic_assert(sizeof(u_int)==4 && sizeof(struct stat)==144 && offsetof(struct stat,st_mode)==4 && sizeof(((struct stat*)0)->st_mode)==2);\nstatic_assert(S_IFMT==0170000 && S_IFCHR==0020000 && S_IFIFO==0010000 && S_ISCHR(0020000) && S_ISFIFO(0010000) && !S_ISCHR(0010000) && IPV6_MULTICAST_LOOP==11);\n',
-"stdio_macos":'#include <sys/ioctl.h>\n#include <stddef.h>\nstatic_assert(sizeof(struct winsize)==8 && offsetof(struct winsize,ws_row)==0 && offsetof(struct winsize,ws_col)==2 && offsetof(struct winsize,ws_xpixel)==4 && offsetof(struct winsize,ws_ypixel)==6);\nstatic_assert(TIOCGWINSZ==0x40087468u);\n'
+"stdio_macos":'#include <sys/ioctl.h>\n#include <termios.h>\n#include <stddef.h>\nstatic_assert(sizeof(struct winsize)==8 && offsetof(struct winsize,ws_row)==0 && offsetof(struct winsize,ws_col)==2 && offsetof(struct winsize,ws_xpixel)==4 && offsetof(struct winsize,ws_ypixel)==6);\nstatic_assert(TIOCGWINSZ==0x40087468u);\n'
 }
 proofdir=out/"public-abi-proofs";proofdir.mkdir()
 for k,v in proofs.items(): (proofdir/(k+".cpp")).write_text(v)
