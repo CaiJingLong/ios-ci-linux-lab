@@ -10,6 +10,8 @@ echo "b1f407f1ddf307411cebe73e7483ca5afb124162d6cb4760e122b67ffc6127d6  $w/toolc
 unzip -p "$w/toolchain-proof.zip" toolchain-sha256.txt > "$o/toolchain-sha256.txt"
 rm "$w/toolchain-proof.zip"
 unset GH_TOKEN GITHUB_TOKEN
+curl -fLsS --retry 2 --max-time 60 https://raw.githubusercontent.com/apple-oss-distributions/Libc/71bbe350ab79eef58113991d817ccc6165061a64/include/unistd.h -o "$o/public-Apple-Libc-unistd.h"
+test "$(git hash-object "$o/public-Apple-Libc-unistd.h")" = c5b71680b8824d8bfc6dc9f6b14aebcc1d9c9693
 fetch() {
   local dest="$1" url="$2" pin="$3"; shift 3
   git init -q "$dest"; git -C "$dest" remote add origin "$url"
@@ -20,7 +22,7 @@ fetch() {
 }
 fetch "$w/swift" https://github.com/swiftlang/swift.git 51bb1b87378c36f0b1dc9cfbb5491d6bb4af3ac2 include stdlib/toolchain stdlib/public/SwiftShims lib/Threading &
 p1=$!
-fetch "$w/llvm" https://github.com/swiftlang/llvm-project.git fb5f84d903a3b4e7aea15cd5666598a46f56c833 libcxx/include libcxx/cmake libcxxabi/include llvm/include cmake/Modules &
+fetch "$w/llvm" https://github.com/swiftlang/llvm-project.git fb5f84d903a3b4e7aea15cd5666598a46f56c833 libcxx/include libcxx/cmake libcxx/vendor libcxxabi/include llvm/include cmake/Modules &
 p2=$!
 curl -fLsS --retry 2 --max-time 180 https://github.com/kolabs-dev/isim/releases/download/v0.36.0/isim-0.36.0-linux-x86_64.tar.gz -o "$w/isim.tar.gz" &
 p3=$!

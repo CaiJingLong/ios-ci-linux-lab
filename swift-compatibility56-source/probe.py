@@ -1,4 +1,4 @@
-import concurrent.futures, hashlib, json, pathlib, re, subprocess, sys
+import concurrent.futures, hashlib, json, pathlib, re, shutil, subprocess, sys
 w,o,sdk=map(pathlib.Path,sys.argv[1:]); swift=w/"swift"; llvm=w/"llvm"
 def run(args,**kw): return subprocess.run([str(x) for x in args],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,**kw)
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -24,11 +24,15 @@ with config.open("a") as f:
     for k,v in cfg.items():f.write(f'set({k} "{v}")\n')
     f.write('configure_file("'+str(llvm/"libcxx/include/__config_site.in")+'" "'+str(gen/"__config_site")+'" @ONLY)\n')
 run(["cmake","-P",config],check=True)
+assert blob(llvm/"libcxx/vendor/llvm/default_assertion_handler.in")=="d352405e905b55b1b6df39c1554ad749fdffd6f1"
+shutil.copyfile(llvm/"libcxx/vendor/llvm/default_assertion_handler.in",gen/"__assertion_handler")
+assert re.search(r"^#define\s+_POSIX_THREADS\s+200112L", (o/"public-Apple-Libc-unistd.h").read_text(), re.M)
+assert (sdk/"usr/include/pthread.h").is_file()
 (o/"configuration.cmake.txt").write_text(config.read_text())
 (o/"public-libcxx-config.txt").write_text((gen/"__config_site").read_text())
 (o/"swift-cmake-config.txt").write_text((gen/"swift/Runtime/CMakeConfig.h").read_text())
 clang=w/"toolchain/usr/bin/clang++"; resource=run([clang,"-print-resource-dir"],check=True).stdout.strip()
-flags=["-target","arm64-apple-ios15.0","-std=c++17","-O2","-DNDEBUG","-fvisibility=hidden","-fvisibility-inlines-hidden","-DSWIFT_COMPATIBILITY56","-DSWIFT_COMPATIBILITY_LIBRARY=1","-DSWIFT_THREADING_IS_COMPATIBILITY_LIBRARY","-D__STDC_WANT_LIB_EXT1__=1","-ferror-limit=4","-fno-color-diagnostics","-nostdinc","-nostdinc++","-isystem",str(pathlib.Path(resource)/"include"),"-isystem",str(gen),"-isystem",str(llvm/"libcxx/include"),"-isystem",str(llvm/"libcxxabi/include"),"-isystem",str(sdk/"usr/include"),"-I",str(swift/"include"),"-I",str(base/"include"),"-I",str(base),"-I",str(swift/"stdlib"),"-I",str(swift/"stdlib/public/SwiftShims"),"-I",str(llvm/"llvm/include")]
+flags=["-target","arm64-apple-ios15.0","-std=c++17","-O2","-DNDEBUG","-fvisibility=hidden","-fvisibility-inlines-hidden","-DSWIFT_COMPATIBILITY56","-DSWIFT_COMPATIBILITY_LIBRARY=1","-DSWIFT_THREADING_IS_COMPATIBILITY_LIBRARY","-D__STDC_WANT_LIB_EXT1__=1","-ferror-limit=4","-fno-color-diagnostics","-nostdinc","-nostdinc++","-D_POSIX_THREADS=200112L","-DHAVE_PTHREAD_H=1","-isystem",str(gen),"-isystem",str(llvm/"libcxx/include"),"-isystem",str(llvm/"libcxxabi/include"),"-isystem",str(pathlib.Path(resource)/"include"),"-isystem",str(sdk/"usr/include"),"-I",str(swift/"include"),"-I",str(base/"include"),"-I",str(base),"-I",str(swift/"stdlib"),"-I",str(swift/"stdlib/public/SwiftShims"),"-I",str(llvm/"llvm/include")]
 (o/"profile.json").write_text(json.dumps({"target":"arm64-apple-ios15.0","upstream_default_compat_min":"7.0","profile":"candidate consumer-specific public declarations; not full Xcode toolchain","flags":flags,"swift_source":"51bb1b87378c36f0b1dc9cfbb5491d6bb4af3ac2","llvm_release_source":"fb5f84d903a3b4e7aea15cd5666598a46f56c833","libcxx_apple_cache_sha256":sha(llvm/"libcxx/cmake/caches/Apple.cmake"),"targets":[{"path":str(p.relative_to(swift)),"blob":blob(p),"sha256":sha(p)} for p in sources+thread]},indent=2))
 objects=o/"native"; objects.mkdir()
 def try_one(p):
@@ -48,7 +52,7 @@ def try_one(p):
     print(json.dumps(result),flush=True);return result
 with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: results=list(pool.map(try_one,sources+thread))
 summary={"attempted":len(results),"passed":sum(r["exit"]==0 for r in results),"results":results,"genuine_full_archive":False}
-if summary["passed"]==15:
+if summary["passed"]==15 and not any(r.get("native_sha256")=="ce1b09138d710fbb43d53960bca9c7322f6d2f4a2c6b464ab9c241e3daa7fa1c" and r["path"] in [str(p.relative_to(swift)) for p in sources if p.name!="AsyncLet.cpp"] for r in results):
     # Even all compiled only becomes a verified source closure if target members
     # and hook tables/actual runtime imports can be independently examined.
     ar=w/"toolchain/usr/bin/llvm-ar"
