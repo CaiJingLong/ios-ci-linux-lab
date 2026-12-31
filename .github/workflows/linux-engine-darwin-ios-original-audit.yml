@@ -27,7 +27,11 @@ jobs:
           rows=json.load(open(sys.argv[1]))
           assert len(rows)==3077 and sum(bool(x['candidates']) for x in rows)==2978
           sel=[r for r in rows if not r['candidates'] and r['scope']=='device-object' and r['target'].startswith('obj/flutter/shell/platform/darwin/ios/')]
-          assert len(sel)==49,len(sel)
+          assert len(sel)==48,len(sel)
+          umbrella='obj/flutter/shell/platform/darwin/ios/framework/Source/libcopy_and_verify_framework_module.FlutterUmbrellaImport.o'
+          assert umbrella not in {r['target'] for r in rows}
+          assert db.execute('SELECT COUNT(*) FROM mappings m JOIN objects o USING(sha256) WHERE m.target=? AND o.status IN (?,?)',(umbrella,'verified-native','verified-ir-not-native')).fetchone()[0]==0
+          print('EXACT_IOS_NONLINK_MISSING',umbrella,flush=True)
           records=[]
           for r in sel:
             t=r['target'];record=db.execute('SELECT target,source,status,command_json FROM targets WHERE target=?',(t,)).fetchone()
