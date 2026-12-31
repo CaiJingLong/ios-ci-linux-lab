@@ -1,0 +1,173 @@
+name: Offline SPIR-V to AIR metallib candidate (Linux, nonproduction validation)
+on:
+  push:
+    branches: [engine-spirv2air-offline-probe]
+    paths: ['.github/workflows/linux-spirv2air-offline-probe.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Restore exact prior GN shader inputs (no shader regeneration)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p lab-output/spirv2air-probe
+          while read -r name id sha; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$name.zip"
+            echo "$sha  $RUNNER_TEMP/$name.zip" | sha256sum -c
+            unzip -q "$RUNNER_TEMP/$name.zip" -d "$RUNNER_TEMP/$name"
+            echo "$name $id $sha" >> lab-output/spirv2air-probe/input-artifacts.txt
+          done <<'PINS'
+          entity 18241298655 8f0e77a62ea3804083a9b1cca6dd87cf64b2ed4ad5723ab080e4f77cbab833da
+          compute 18246771537 6b56d58b40b7f3645278e5160c3c860df0b4b3a3ccd3e5be4a4da23e2d09ca65
+          PINS
+      - name: Build BSD-licensed converter using OpenSSL for the host SHA256 only
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/spirv2air-probe"
+          exec > >(tee "$out/build.log") 2>&1
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libssl-dev spirv-tools llvm-20
+          work="$RUNNER_TEMP/spirv2air-candidate"
+          mkdir -p "$work"
+          fetch_pin() {
+            git init -q "$1"
+            git -C "$1" remote add origin "$2"
+            timeout 2m git -C "$1" fetch -q --depth 1 origin "$3"
+            git -C "$1" checkout -q --detach FETCH_HEAD
+            test "$(git -C "$1" rev-parse HEAD)" = "$3"
+          }
+          fetch_pin "$work/converter" https://github.com/xenios-jp/spirv2air.git b8075d8e5ed43f5f0f4c2554629226daffb13370
+          fetch_pin "$work/headers" https://github.com/KhronosGroup/SPIRV-Headers.git ce4f29cd5a7b810166292fcf2bb0f7fb9918c60e
+          cd "$work/converter"
+          git rev-parse HEAD | tee "$out/converter-revision.txt"
+          git -C "$work/headers" rev-parse HEAD | tee "$out/spirv-headers-revision.txt"
+          cp LICENSE "$out/converter-LICENSE.txt"
+          cp "$work/headers/LICENSE" "$out/spirv-headers-LICENSE.txt"
+          git grep -n -e CommonCrypto -e CC_SHA256 -- src tools || true
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('src/metallib/metallib.cpp')
+          data=p.read_text()
+          old='#include <CommonCrypto/CommonDigest.h>'
+          call='CC_SHA256(out + l.bitcode_off + bc_rel, static_cast<CC_LONG>(f.bitcode_size), c.p);'
+          assert data.count(old)==data.count(call)==1
+          p.write_text(data.replace(old, '#include <openssl/sha.h>').replace(call, 'SHA256(out + l.bitcode_off + bc_rel, f.bitcode_size, c.p);'))
+          PY
+          git diff --check
+          git diff | tee "$out/host-hash-port.patch"
+          g++ --version | head -1
+          timeout 8m g++ -O1 -std=c++17 -Isrc -Isrc/airbc -Isrc/spirv2air -I"$work/headers/include" src/metallib/metallib.cpp src/airbc/airbc.cpp src/spirv2air/{translate,mem2reg,scalarize,cse,instsimplify,simplifycfg,jumpthread,cleanup,branchfold}.cpp tools/spirv2air_cli.cpp -lcrypto -o "$work/spirv2air_cli"
+          "$work/spirv2air_cli" --version
+          "$work/spirv2air_cli" --help
+          file "$work/spirv2air_cli"
+          sha256sum "$work/spirv2air_cli" > "$out/compiler.sha256"
+          spirv-as --target-env vulkan1.1 tests/data/compute/ids.spvasm -o "$out/control.spv"
+          spirv-val --target-env vulkan1.1 "$out/control.spv"
+          "$work/spirv2air_cli" "$out/control.spv" "$out/control.metallib" --platform ios --min-os 18 --buffer 0:0:0
+      - name: Translate and inspect original Impeller SPIR-V, without claiming Apple runtime validation
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/spirv2air-probe"
+          python3 - "$out" "$RUNNER_TEMP" <<'PY'
+          import pathlib, re, subprocess, hashlib, json, struct, sys, shutil
+          out,tmp=map(pathlib.Path,sys.argv[1:]); out=out.resolve(); cli=tmp/'spirv2air-candidate/spirv2air_cli'
+          sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          records=[]
+          def run(args,log):
+              p=subprocess.run([str(a) for a in args],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=60)
+              log.write_text(p.stdout);return p
+          def inspect(path,name,stage,ver):
+              b=path.read_bytes();assert b[:4]==b'MTLB'
+              major,minor=struct.unpack_from('<HH',b,6); platform=struct.unpack_from('<H',b,4)[0]; ftype,os=b[10:12]; omin=struct.unpack_from('<HH',b,12)
+              total,fo,fs,po,ps,qo,qs,bo,bs=struct.unpack_from('<9Q',b,16)
+              assert (platform,ftype,os,omin,total,fo)==(1,0,0x82,(ver,0),len(b),88),(platform,ftype,os,omin,total,fo)
+              assert fo+4+fs+4==po and po+ps==qo and qo+qs==bo and bo+bs==len(b)
+              assert struct.unpack_from('<I',b,fo)[0]==1
+              pos=fo+4;size=struct.unpack_from('<I',b,pos)[0];end=pos+size;pos+=4;tags={}
+              while b[pos:pos+4]!=b'ENDT':
+                  tag=b[pos:pos+4].decode();n=struct.unpack_from('<H',b,pos+4)[0];pos+=6;tags[tag]=b[pos:pos+n];pos+=n;assert pos<=end
+              assert pos+4==end
+              assert len(tags['TYPE'])==1 and tags['TYPE'][0]==stage
+              assert struct.unpack('<Q',tags['MDSZ'])[0]==bs and struct.unpack('<3Q',tags['OFFT'])==(0,0,0)
+              air=b[bo:bo+bs]
+              assert tags['HASH']==hashlib.sha256(air).digest(),name
+              assert air[:4] in [bytes.fromhex('4243c0de'),bytes.fromhex('dec0170b')],air[:4].hex()
+              airfile=out/(name+'.air');airfile.write_bytes(air)
+              ll=out/(name+'.air.ll'); dis=run(['llvm-dis-20',airfile,'-o',ll],out/(name+'.llvm-dis.log'))
+              ir=ll.read_text() if dis.returncode==0 else ''
+              return {'metallib_sha256':sha(path),'air_sha256':sha(airfile),'bytes':len(b),'platform':platform,'os_marker':hex(os),'min_ios':omin[0],'file_version':[major,minor],'function':tags['NAME'].rstrip(b'\0').decode(),'stage':stage,'air_language_version':list(struct.unpack('<4H',tags['VERS'])),'llvm_dis_exit':dis.returncode,'air_ir_triple':next((l for l in ir.splitlines() if l.startswith('target triple')),None)}
+          # One control from the converter's own tracked test corpus; no hardware claims.
+          control=inspect(out/'control.metallib','control',2,18)
+          print('CONTROL',json.dumps(control),flush=True)
+          def entity(name):
+              root=tmp/'entity'; m=json.loads((root/'actual-reflection-manifest.json').read_text())
+              assert m['engine_source_commit']=='95122026668d749d712dbdb069255e7385e5029f' and m['official_linux_impellerc_sha256']=='6e4c6cccd112489dd25c3e2f3f6768ace08b5dc74389aea7d613aa96d50765b7'
+              row=next(x for x in m['actions'] if pathlib.Path(x['shader']).name==name)
+              assert row['exit']==0
+              assert '--metal-ios' in row['command'] and '--entry-point-prefix=imp_' in row['command']
+              files={k:(root/'actual-impellerc-output'/pathlib.Path(v['path']).name,v['sha256']) for k,v in row['files'].items()}
+              return '18241298655', row['shader'], row['source_sha256'], row['command'], files['--spirv'],files['--sl'],files['--reflection-json']
+          def compute(name):
+              root=tmp/'compute';m=json.loads((root/'native-object-manifest.json').read_text())
+              row=next(x for x in m if x['source'].endswith(name+'.cc'));assert row['generation_verified'] and row['exact_graph_command_match']
+              files={k:(root/'generated'/v['path'],v['sha256']) for k,v in row['generated_outputs'].items()}
+              assert '--metal-ios' in row['original_action'] and '--entry-point-prefix=imp_' in row['original_action']
+              return '18246771537','renderer/'+name,row['shader_sha256'],row['original_action'],files['spirv'],files['sl'],files['reflection-json']
+          for name,stage,locate in [('solid_fill.frag',1,entity),('solid_fill.vert',0,entity),('threadgroup_sizing_test.comp',2,compute),('compute_3d_test.comp',2,compute),('prefix_sum_test.comp',2,compute)]:
+              r={'shader':name};records.append(r)
+              try:
+                  aid,srcpath,sourcesha,command,spirv,msl,reflection=locate(name)
+                  for p,h in [spirv,msl,reflection]:assert sha(p)==h,(p,h)
+                  source=out/(name+'.original.glsl')
+                  url='https://raw.githubusercontent.com/flutter/flutter/95122026668d749d712dbdb069255e7385e5029f/engine/src/flutter/impeller/'+srcpath
+                  subprocess.run(['curl','-fLsS','--max-time','30',url,'-o',str(source)],check=True)
+                  assert sha(source)==sourcesha,(source,sha(source),sourcesha)
+                  r.update(source_sha256=sourcesha,artifact=aid,spirv_sha256=spirv[1],msl_sha256=msl[1],reflection_sha256=reflection[1],upstream_action=command)
+                  for f,suffix in [(spirv,'.spv'),(msl,'.metal'),(reflection,'.json')]:shutil.copyfile(f[0],out/(name+suffix))
+                  sv=run(['spirv-val',spirv[0]],out/(name+'.spirv-val.log'));r['spirv_val_exit']=sv.returncode;assert sv.returncode==0,sv.stdout
+                  spvtext=out/(name+'.spvasm');subprocess.run(['spirv-dis',str(spirv[0]),'-o',str(spvtext)],check=True)
+                  txt=spvtext.read_text();pairs={};
+                  for x,setnum in re.findall(r'OpDecorate\s+(%\S+)\s+DescriptorSet\s+(\d+)',txt):pairs.setdefault(x,{})['set']=int(setnum)
+                  for x,bind in re.findall(r'OpDecorate\s+(%\S+)\s+Binding\s+(\d+)',txt):pairs.setdefault(x,{})['binding']=int(bind)
+                  r['spirv_descriptor_decorations']=pairs
+                  metaltext=msl[0].read_text();r['msl_buffer_indices']=[int(x) for x in re.findall(r'\[\[buffer\((\d+)\)\]\]',metaltext)]
+                  r['original_msl_entry']=next(iter(re.findall(r'\b(?:vertex|fragment|kernel)\s+\S+\s+(\w+)\s*\(',metaltext)),None)
+                  # The selected targets only have uniform/storage buffers, no textures/samplers. Bind in decoration order for diagnostic purpose; ABI match requires explicit audit.
+                  bindings=[];idx=sorted(set(r['msl_buffer_indices']));entries=sorted((v['set'],v['binding']) for v in pairs.values() if 'set' in v and 'binding' in v)
+                  if len(entries)==len(idx):
+                      for (s,b),i in zip(entries,idx):bindings.extend(['--buffer',f'{s}:{b}:{i}'])
+                  else:
+                      for s,b in entries:bindings.extend(['--buffer',f'{s}:{b}:{b}'])
+                  r['diagnostic_buffer_map']=bindings
+                  dest=out/(name+'.metallib');base=[cli,spirv[0],dest,'--platform','ios','--min-os','18']
+                  if stage==1:base+=['--direct-bindings']
+                  base+=bindings
+                  result=run(base,out/(name+'.translate.log'));r['translate_exit']=result.returncode;r['diagnostic']=result.stdout[-1600:]
+                  if result.returncode==0:
+                      r.update(inspect(dest,name,stage,18))
+                      duplicate=out/(name+'.duplicate.metallib');replay=list(base);replay[2]=duplicate
+                      rr=run(replay,out/(name+'.replay.log'));assert rr.returncode==0 and sha(duplicate)==sha(dest);duplicate.unlink()
+                      r['deterministic']=True;r['exact_entrypoint_match']=r['function']==r['original_msl_entry']
+                      # Original deployment is iOS 15; don't count a newer floor or changed entry name as replacement.
+                      r['original_ios15_replacement']=False
+              except Exception as e:r['probe_error']=repr(e)
+              print('REAL_SHADER_RESULT',json.dumps(r),flush=True)
+          summary={'converter_commit':'b8075d8e5ed43f5f0f4c2554629226daffb13370','host_hash_port':'CommonCrypto SHA256 -> OpenSSL SHA256','control':control,'shaders':records,'valid_container_count':sum('metallib_sha256' in r for r in records),'upstream_gn_metallib_replacement_count':0,'device_runtime_verified':False}
+          (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print('SUMMARY',json.dumps({k:v for k,v in summary.items() if k!='shaders'}),flush=True)
+          assert len([r for r in records if 'spirv_sha256' in r])==5,'missing exact inputs'
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: linux-spirv2air-offline-probe
+          path: lab-output/spirv2air-probe
+          retention-days: 30
+          if-no-files-found: error
