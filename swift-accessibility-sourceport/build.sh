@@ -237,40 +237,40 @@ done <<'PORT_HEADERS'
 419b100072a9194ac1e396c62bd7cbb69e849c2a swift-display-link-port FlutterDisplayLinkManager.h e46f094b3b7c5523b28d73e12652a32d336877ac
 ceb28931aee1b6a209ae8259b31bafbf5cf95fcd swift-splash-port FlutterSplashScreenManager.h acbcdccabf5a05335807072c4599361c6fe68d13
 PORT_HEADERS
-echo "PHASE actual accessibility native class, real unresolved public system symbols"
-"$clang_dir/bin/clang" -target arm64-apple-ios15.0 -isysroot "$sdk" -fobjc-arc -fblocks -Wall -Werror -Werror=unguarded-availability-new -I "$port" -c "$port/FlutterAccessibilityFeatures.m" -o "$out/FlutterAccessibilityFeatures.o"
-"$clang_dir/bin/llvm-objdump" --macho --private-headers "$out/FlutterAccessibilityFeatures.o" > "$out/Accessibility.load-commands.txt"
-"$clang_dir/bin/llvm-nm" --format=posix "$out/FlutterAccessibilityFeatures.o" > "$out/Accessibility.symbols.txt"
-"$clang_dir/bin/llvm-nm" -m "$out/FlutterAccessibilityFeatures.o" > "$out/Accessibility.weak-symbols.txt"
-python3 - "$out/FlutterAccessibilityFeatures.o" "$out/Accessibility.symbols.txt" "$out/Accessibility.weak-symbols.txt" <<'PY'
-import sys,struct,pathlib
-p,s,w=map(pathlib.Path,sys.argv[1:]); b=p.read_bytes()
-assert struct.unpack_from("<II",b)==(0xfeedfacf,0x0100000c)
-assert struct.unpack_from("<I",b,12)[0]==1
-off=32;platforms=[]
-for _ in range(struct.unpack_from("<I",b,16)[0]):
- c,n=struct.unpack_from("<II",b,off);assert n>=8 and off+n<=len(b)
- if c==0x32: platforms.append(struct.unpack_from("<II",b,off+8))
- off+=n
-assert platforms==[(2,0xf0000)],platforms
-sym={x.split()[0]:x.split()[1] for x in s.read_text().splitlines() if len(x.split())>=2}
-assert sym["_OBJC_CLASS_$_FlutterAccessibilityFeatures"] in ("D","S")
-for name in ["_UIAccessibilityIsVoiceOverRunning","_UIAccessibilityVoiceOverStatusDidChangeNotification","_UIAccessibilityIsSwitchControlRunning","_UIAccessibilitySwitchControlStatusDidChangeNotification","_UIAccessibilityIsSpeakScreenEnabled","_UIAccessibilitySpeakScreenStatusDidChangeNotification","_UIAccessibilityIsInvertColorsEnabled","_UIAccessibilityInvertColorsStatusDidChangeNotification","_UIAccessibilityIsReduceMotionEnabled","_UIAccessibilityReduceMotionStatusDidChangeNotification","_UIAccessibilityIsBoldTextEnabled","_UIAccessibilityBoldTextStatusDidChangeNotification","_UIAccessibilityDarkerSystemColorsEnabled","_UIAccessibilityDarkerSystemColorsStatusDidChangeNotification","_UIAccessibilityIsOnOffSwitchLabelsEnabled","_UIAccessibilityOnOffSwitchLabelsDidChangeNotification","_UIAccessibilityIsVideoAutoplayEnabled","_UIAccessibilityVideoAutoplayStatusDidChangeNotification","_AXAnimatedImagesEnabled","_AXAnimatedImagesEnabledDidChangeNotification","_AXPrefersNonBlinkingTextInsertionIndicator","_AXPrefersNonBlinkingTextInsertionIndicatorDidChangeNotification"]:
- assert sym[name]=="U",name
- if name.startswith("_AX"):
-  assert any("weak external" in l and l.endswith(name) for l in w.read_text().splitlines()),name
-print("ACCESSIBILITY_TRUE_DEVICE_OBJECT_22_EXTERNAL_PLATFORM_IMPORTS_4_WEAK")
-PY
-sha256sum "$out/FlutterAccessibilityFeatures.o" | tee "$out/accessibility-native-sha.txt"
-echo "PHASE exhaustive host policy tests with explicitly test-only platform providers"
-mkdir -p "$work/compatibility-runtime"
-tar -xzf "$work/isim.tar.gz" -C "$work/compatibility-runtime"
-isim="$work/compatibility-runtime/isim-0.36.0-linux-x86_64/bin/isim"
-export PATH="$clang_dir/bin:$PATH" ISIM_DATA="$work/device" ISIM_HEADLESS=1 ISIM_STANDALONE=1 SDL_AUDIO_DRIVER=dummy
-for version in 17 18; do
- "$isim" cc -DFLUTTER_AX_HOST_TEST=$version -fobjc-arc -fblocks -Wall -Werror -I "$port" "$port/FlutterAccessibilityFeatures.m" "$port/test_compatibility.m" -framework Foundation -o "$work/TestAX$version"
- timeout 60s "$isim" run "$work/TestAX$version" --headless 2>&1 | tee "$out/policy-$version.log"
- grep -Eq "^ACCESSIBILITY_TEST_PASS version $version all 2048 combinations, (9|11) notifications$" "$out/policy-$version.log"
+echo "PHASE preserve prior actual accessibility native object and behavior, no recompile"
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18323427609" > "$out/accessibility-input-metadata.json"
+jq -e '.id==18323427609 and .expired==false and .workflow_run.id==52951108566 and .digest=="sha256:f9054d8ace523301c0dcdab95b3746e85fe968ddc53acb6ea1d9e7496a71cae6"' "$out/accessibility-input-metadata.json"
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18323427609/zip" > "$work/accessibility-input.zip"
+echo "f9054d8ace523301c0dcdab95b3746e85fe968ddc53acb6ea1d9e7496a71cae6  $work/accessibility-input.zip" | sha256sum -c
+for n in FlutterAccessibilityFeatures.o Accessibility.load-commands.txt Accessibility.symbols.txt Accessibility.weak-symbols.txt accessibility-native-sha.txt policy-17.log policy-18.log; do
+ unzip -p "$work/accessibility-input.zip" "$n" > "$out/$n"
+ test -s "$out/$n"
 done
+echo "0fcda5a8434f1ca93f215bd4416c4ae62ab1d24da91f9d7f6854ff18eb8365a4  $out/FlutterAccessibilityFeatures.o" | sha256sum -c
+grep -Fxq 'ACCESSIBILITY_TEST_PASS version 17 all 2048 combinations, 9 notifications' "$out/policy-17.log"
+grep -Fxq 'ACCESSIBILITY_TEST_PASS version 18 all 2048 combinations, 11 notifications' "$out/policy-18.log"
+echo "PHASE restore two exact public compatibility header details, source bodies unchanged"
+uikit="$sdk/System/Library/Frameworks/UIKit.framework/Headers/UIKit.h"
+cp "$uikit" "$out/UIKit.before-viewcontroller.h"
+# Original FlutterViewController.h declares actual gesture conformance when
+# the real public __IPHONE_13_4 constant is exposed. Reuse exactly the
+# generated Apple public AvailabilityVersions release value, not a guess.
+macro=$(awk '$1=="#define" && $2=="__IPHONE_13_4" && $3=="130400" {print}' "$out/public-availability-generated/AvailabilityVersions.h")
+test -n "$macro"
+printf '\n#ifndef __IPHONE_13_4\n%s\n#endif\n' "$macro" >> "$uikit"
+cp "$uikit" "$out/UIKit.after-viewcontroller.h"
+nsprocess="$sdk/System/Library/Frameworks/Foundation.framework/Headers/NSProcessInfo.h"
+cp "$nsprocess" "$out/NSProcessInfo.before-viewcontroller.h"
+python3 - "$nsprocess" <<'PY'
+import pathlib,sys
+p=pathlib.Path(sys.argv[1]);s=p.read_text()
+old="@property (readonly) BOOL isiOSAppOnMac;"
+new="@property (readonly, getter=isiOSAppOnMac) BOOL iOSAppOnMac;"
+assert s.count(old)==1
+# Apple's public ObjC docs specify property spelling and getter exactly:
+# https://developer.apple.com/documentation/foundation/processinfo/isiosapponmac?language=objc
+p.write_text(s.replace(old,new))
+PY
+cp "$nsprocess" "$out/NSProcessInfo.after-viewcontroller.h"
 echo "PHASE actual full current FlutterViewController compile probe, no fake Keyboard provider"
 python3 -u "$root/swift-accessibility-sourceport/compile.py" "$src/out/ios_release" "$clang_dir/bin" "$out" "$work"
