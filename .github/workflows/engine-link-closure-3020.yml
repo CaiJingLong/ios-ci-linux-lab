@@ -1,0 +1,56 @@
+name: Whole retained Engine 3020 exact symbol closure diagnostic (index only)
+on:
+  push:
+    branches: [engine-link-closure-3020]
+    paths:
+      - 'engine-link-closure-3020/**'
+      - '.github/workflows/engine-link-closure-3020.yml'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  canonical-closure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Load exact canonical index and existing public import metadata only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          p="$RUNNER_TEMP/closure"
+          out="$GITHUB_WORKSPACE/lab-output/closure"
+          mkdir -p "$p/index" "$p/ref" "$out"
+          while read -r label id sha; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" > "$out/$label-artifact-metadata.json"
+            jq -e --arg sha "sha256:$sha" --argjson id "$id" '.id==$id and .digest==$sha and .expired==false' "$out/$label-artifact-metadata.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$p/$label.zip"
+            echo "$sha  $p/$label.zip" | sha256sum -c
+            if [ "$label" = index ]; then
+              jq -e '.workflow_run.id==52880784419 and .workflow_run.head_sha=="bde83e4c33dcdfd26c239a2a9c34faa13909e82c"' "$out/$label-artifact-metadata.json"
+              unzip -q "$p/$label.zip" symbol-provider-index.sqlite link-required-map.json link-graph-coverage-summary.json original-link-archives.json real-solink-filelist.json -d "$p/index"
+            else
+              mkdir -p "$p/ref/$label"
+              unzip -p "$p/$label.zip" public-import-contract.json > "$p/ref/$label/public-import-contract.json"
+              test -s "$p/ref/$label/public-import-contract.json"
+            fi
+          done <<'INPUTS'
+          index 18295300536 2913fa5480d02d408b36bed86c0d89fadd0857a37c0e85907af957e1accb782f
+          release 18290682046 eb84fb0878c4e34cdcae263d30619b37f1b5e0fa9a384a4bcc8af3078396ae21
+          profile 18291132841 037467e67e04cea312f1cb31072c0d36c290dbc2aeac72abb50fa18c38c2a3aa
+          debug 18290673832 899e96b832be8e39e7111f6672d98286a19759920742379a61343510e65808b9
+          INPUTS
+      - name: Reconcile exact ordered slots, report native provider residuals and archive reachability model
+        run: |
+          python3 -m py_compile engine-link-closure-3020/audit.py
+          python3 -u engine-link-closure-3020/audit.py "$RUNNER_TEMP/closure/index" "$RUNNER_TEMP/closure/ref" lab-output/closure
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: whole-retained-3020-index-only-symbol-evidence
+          path: lab-output/closure
+          retention-days: 14
+          if-no-files-found: error
