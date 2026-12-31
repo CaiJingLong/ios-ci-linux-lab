@@ -40,10 +40,16 @@ assert blocks[0]==blocks[1]
 assert all(x in blocks[0] for x in ("CF_ENUM(CFIndex, CFComparisonResult)", "kCFCompareLessThan = -1L","kCFCompareEqualTo = 0","kCFCompareGreaterThan = 1"))
 cfbase=array_dst.with_name("CFBase.h")
 before=cfbase.read_text()
-assert "CFComparatorFunction" not in before and "CFComparisonResult" not in before
-# Append the exact public declaration after all existing type definitions and
-# enum macro setup, without changing the type of any preexisting declaration.
-cfbase.write_text(before+"\n"+blocks[0]+"\n")
+assert "CFComparatorFunction" not in before
+# Existing compatibility enum is already equivalent to the official source.
+enum_start="typedef CF_ENUM(CFIndex, CFComparisonResult)"
+def enum(s):
+    start=s.index(enum_start)
+    result=s[start:s.index("};",start)+2]
+    return re.sub(r"\s+","",result)
+assert enum(before)==enum(blocks[0]),(enum(before),enum(blocks[0]))
+# Preserve existing proven enum; append only the exact missing typedef.
+cfbase.write_text(before+"\n"+end+"\n")
 (out/"public-cf-comparator-source-closure.txt").write_text(blocks[0]+"\n")
 manifest.append({"name":"CFBase.h comparator only","prior_sha256":hashlib.sha256(before.encode()).hexdigest(),"public_block_sha256":hashlib.sha256(blocks[0].encode()).hexdigest(),"apple_source_sha256":digest(evidence/"CFBase-array-public.h"),"swift_source_sha256":digest(evidence/"CFBase-public.h")})
 array_dst.write_bytes(array.read_bytes())
