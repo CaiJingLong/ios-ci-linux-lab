@@ -1,0 +1,20 @@
+name: Read retained Accessibility ABI compiler diagnostic
+on:
+  push:
+    branches: [engine-accessibility-swift-observed-abi-port1]
+    paths: ['.github/workflows/engine-accessibility-swift-observed-abi-readback.yml']
+permissions:
+  actions: read
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Read exact failed gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18333424130/zip" > "$RUNNER_TEMP/diagnostic.zip"
+          echo "0b4b0c1cc27739dfb7422580c9fbc91e607ae42eb93f0983d583d8a09e9d4629  $RUNNER_TEMP/diagnostic.zip" | sha256sum -c
+          unzip -l "$RUNNER_TEMP/diagnostic.zip"
+          for f in unguarded-negative.log guarded-positive.log; do unzip -p "$RUNNER_TEMP/diagnostic.zip" "$f" || true; done
