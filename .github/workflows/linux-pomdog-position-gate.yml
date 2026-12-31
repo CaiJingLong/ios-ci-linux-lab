@@ -146,6 +146,9 @@ jobs:
                           assert len(a)==5 and constants.get(a[4],99) in range(4) and ptrs[a[0]]==(3,scalar),('component access',a)
                           components[a[1]]=i
               assert position_ptr is not None and whole
+              ptr_i=next(i for i,(op,a) in enumerate(ops) if op==32 and a[0]==position_ptr)
+              # The original Output vec4 pointer type is often declared later.
+              # Move that exact declaration forward (its element type already exists).
               # Independent disassembly ID-use proof: no other instruction may
               # read the aggregate pointer; no non-Position member is ever used.
               root_lines=original_text_ids(asm,root)
@@ -163,8 +166,13 @@ jobs:
                   b=list(a)
                   if not inserted and op in (19,20,21,22,23,24,25,26,27,28,29,30,31,32,33):
                       result.append((71,[root,11,0]));edits.append({'insert_before':i,'decoration':[root,11,0]});inserted=True
+                  if i==ptr_i and ptr_i>root_i:
+                      continue
                   if i==ep_i:b=a[:2]+string_words(entry)+a[eend:]
-                  elif i==root_i:b=[position_ptr,root,3]
+                  elif i==root_i:
+                      if ptr_i>root_i:
+                          result.append(ops[ptr_i]);edits.append({'moved_exact_type_declaration':ptr_i,'before':root_i,'instruction':ops[ptr_i]})
+                      b=[position_ptr,root,3]
                   elif i in whole.values():
                       edits.append({'removed':i,'instruction':[op,a],'replacement_root':root});continue
                   elif i in components.values():b=a[:3]+a[4:]
