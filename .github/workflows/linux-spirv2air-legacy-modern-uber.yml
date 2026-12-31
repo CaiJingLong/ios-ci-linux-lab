@@ -1,0 +1,480 @@
+name: Legacy Flutter Modern uber SDF SSBO (Linux)
+on:
+  push:
+    branches: [engine-metal-legacy-modern-uber]
+    paths: ['.github/workflows/linux-spirv2air-legacy-modern-uber.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Restore verified original inputs and existing converter (no rebuild)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p lab-output/spirv2air-legacy-modern-uber
+          while read -r name id sha; do
+            timeout 90s gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$name.zip"
+            echo "$sha  $RUNNER_TEMP/$name.zip" | sha256sum -c
+            unzip -q "$RUNNER_TEMP/$name.zip" -d "$RUNNER_TEMP/$name"
+            echo "$name $id $sha" >> lab-output/spirv2air-legacy-modern-uber/inputs.txt
+          done <<'PINS'
+          shaders 18292081518 3c67986e74ad28bb05a8c4fc194d11aee3508b7775987d81d4552d73f74ac24b
+          converter 18323211452 23eb35071fc55a5d919ab84ceb0c1cbe51c2cd490b6c2a0875a71a6d8422a1ef
+          position 18323220263 978b928fe857a0f2bbf6604a37969965c81fe0958acddb207fe959b156f4670d
+          geom 18329675704 a727b8a6e75e1dc0736cb49c7d0d3fd61838fa3bc7f892fa634be8e027eb5ecb
+          modern 18329287957 b24aca63b0c135e01b720dc53e9c3b5764beb29d15c38c4e54d0b28e8ef003c6
+          measured 18329721441 4a1937a2c2a3bcf05357d9737057126e1de22d23a57bd56998a9e20112abde4c
+          PINS
+          chmod u+x "$RUNNER_TEMP/converter/spirv2air_cli"
+          "$RUNNER_TEMP/converter/spirv2air_cli" --version
+          sha256sum "$RUNNER_TEMP/converter/spirv2air_cli"
+      - name: Restore tools only if missing (bounded)
+        run: |
+          set -euo pipefail
+          if ! command -v spirv-val; then
+            if ! timeout 75s sudo apt-get install -y --no-install-recommends spirv-tools; then
+              timeout 90s sudo apt-get update -qq
+              timeout 75s sudo apt-get install -y --no-install-recommends spirv-tools
+            fi
+          fi
+          for x in llvm-dis-20 llvm-dis-19 llvm-dis-18 llvm-dis; do if command -v "$x"; then echo "AIR_LLVM_DIS=$(command -v "$x")" >> "$GITHUB_ENV"; exit 0; fi; done
+          exit 1
+      - name: Restore actual original Modern group ABI metadata
+        run: |
+          cp "$RUNNER_TEMP/modern/"{modern-framebuffer-reference-details.json,group-inventory.json} lab-output/spirv2air-legacy-modern-uber/
+      - name: Build pinned converter with exact legacy entity profile
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/spirv2air-legacy-modern-uber"
+          exec > >(tee "$out/build.log") 2>&1
+          work="$RUNNER_TEMP/spirv2air-candidate"
+          mkdir -p "$work"
+          fetch_pin() {
+            git init -q "$1"
+            git -C "$1" remote add origin "$2"
+            timeout 2m git -C "$1" fetch --depth 1 origin "$3"
+            git -C "$1" checkout --detach FETCH_HEAD
+            test "$(git -C "$1" rev-parse HEAD)" = "$3"
+          }
+          fetch_pin "$work/converter" https://github.com/xenios-jp/spirv2air.git b8075d8e5ed43f5f0f4c2554629226daffb13370
+          fetch_pin "$work/headers" https://github.com/KhronosGroup/SPIRV-Headers.git ce4f29cd5a7b810166292fcf2bb0f7fb9918c60e
+          cd "$work/converter"
+          git rev-parse HEAD | tee "$out/converter-revision.txt"
+          cp LICENSE "$out/converter-LICENSE.txt"
+          cp "$work/headers/LICENSE" "$out/spirv-headers-LICENSE.txt"
+          git apply "$RUNNER_TEMP/measured/host-entrypoint-port.patch"
+          python3 - <<'PY'
+          import pathlib,json
+          p=pathlib.Path('src/spirv2air/translate.cpp');s=p.read_text()
+          pairs=json.loads("[[\"options_.entryPoint==\\\"imp_sweep_gradient_ssbo_fill_fragment_main\\\");\",\"options_.entryPoint==\\\"imp_sweep_gradient_ssbo_fill_fragment_main\\\" || options_.entryPoint==\\\"imp_uber_sdf_ssbo_fragment_main\\\");\"],[\"  bool legacySSBO() const {\",\"  bool legacyUberSSBO() const {return legacySSBOName() && options_.entryPoint==\\\"imp_uber_sdf_ssbo_fragment_main\\\";}\\n  bool legacySSBO() const {\"],[\"if(legacyFastGradient()||legacySSBO()) {\",\"if(legacyFastGradient()||(legacySSBO()&&!legacyUberSSBO())) {\"],[\"bool lin=legacySSBOLinear();\",\"bool lin=legacySSBOLinear()||legacyUberSSBO();\"],[\"        if(legacySSBOLinear()){\\n          bytes=80;\",\"        if(legacyUberSSBO()){\\n          bytes=144;fields={{0,16,v4f32_,\\\"float4\\\",\\\"color\\\"},{16,16,v4f32_,\\\"float4\\\",\\\"radii\\\"},{32,16,v4f32_,\\\"float4\\\",\\\"gradient_coords\\\"},{48,8,v2,\\\"float2\\\",\\\"center\\\"},{56,8,v2,\\\"float2\\\",\\\"size\\\"},{64,8,v2,\\\"float2\\\",\\\"pixel_size\\\"},{72,8,v2,\\\"float2\\\",\\\"superellipse_degree\\\"},{80,8,v2,\\\"float2\\\",\\\"angle_span\\\"},{88,8,v2,\\\"float2\\\",\\\"circle_center_top\\\"},{96,8,v2,\\\"float2\\\",\\\"circle_center_right\\\"},{104,4,f32_,\\\"float\\\",\\\"type\\\"},{108,4,f32_,\\\"float\\\",\\\"color_source_type\\\"},{112,4,f32_,\\\"float\\\",\\\"aa_pixels\\\"},{116,4,f32_,\\\"float\\\",\\\"stroked\\\"},{120,4,f32_,\\\"float\\\",\\\"stroke_width\\\"},{124,4,f32_,\\\"float\\\",\\\"stroke_join\\\"},{128,4,f32_,\\\"float\\\",\\\"tile_mode\\\"},{132,4,f32_,\\\"float\\\",\\\"inv_gradient_length\\\"},{136,4,f32_,\\\"float\\\",\\\"half_texel\\\"},{140,4,f32_,\\\"float\\\",\\\"colors_length\\\"}};\\n        }else if(legacySSBOLinear()){\\n          bytes=80;\"],[\"if(legacyGeometry()) {\\n        if(legacyFastGradient() || op(2)->type!=m_.vecTy(f32_,2)\",\"if(legacyGeometry()||(legacyUberSSBO()&&op(2)->type==m_.vecTy(f32_,2))) {\\n        if(legacyFastGradient() || op(2)->type!=m_.vecTy(f32_,2)\"],[\"if(legacyGeometry() && a(0)->type==m_.vecTy(f32_,2))return intrinsic(\\\"air.fast_fabs.v2f32\\\"\",\"if((legacyGeometry()||legacyUberSSBO()) && a(0)->type==m_.vecTy(f32_,2))return intrinsic(\\\"air.fast_fabs.v2f32\\\"\"],[\"case GLSLstd450FMax: case GLSLstd450NMax:\\n      if(legacyMorph()\",\"case GLSLstd450FMax: case GLSLstd450NMax:\\n      if(legacyUberSSBO() && a(0)->type==m_.vecTy(f32_,2) && a(1)->type==a(0)->type)return intrinsic(\\\"air.fast_fmax.v2f32\\\",a(0)->type,{a(0),a(1)},AttrClass::Pure);\\n      if(legacyMorph()\"],[\"case GLSLstd450Pow:\\n      if(legacyHalfFragment()\",\"case GLSLstd450Pow:\\n      if(legacyUberSSBO() && a(0)->type==m_.vecTy(f32_,2) && a(1)->type==a(0)->type)return intrinsic(\\\"air.fast_powr.v2f32\\\",a(0)->type,{a(0),a(1)},AttrClass::Pure);\\n      if(legacyHalfFragment()\"],[\"case GLSLstd450FSign:\\n      if(legacyHalfFragment()\",\"case GLSLstd450FSign:\\n      if(legacyUberSSBO() && a(0)->type==f32_)return intrinsic(\\\"air.sign.f32\\\",f32_,{a(0)},AttrClass::Pure);\\n      if(legacyHalfFragment()\"],[\"legacyExternalTexture()?\\\"air.fast_floor.f32\\\":\\\"air.floor.f32\\\"\",\"(legacyExternalTexture()||legacyUberSSBO())?\\\"air.fast_floor.f32\\\":\\\"air.floor.f32\\\"\"],[\"if(legacyUniformGradient()||legacySSBO()) {\\n          if(n!=4\",\"if((legacyUniformGradient()||legacySSBO()) && !(legacyUberSSBO()&&n==1)) {\\n          if(n!=4\"],[\"case spv::OpDot: {\\n      Value *a = op(2), *b = op(3);\",\"case spv::OpDot: {\\n      Value *a = op(2), *b = op(3);\\n      if(legacyUberSSBO() && a->type==b->type && (a->type==m_.vecTy(f32_,2)||a->type==m_.vecTy(f32_,3))){set(intrinsic(\\\"air.dot.v\\\"+std::to_string(a->type->n)+\\\"f32\\\",f32_,{a,b},AttrClass::Pure));break;}\"]]")
+          for old,new in pairs:
+              assert s.count(old)==1,(old,s.count(old));s=s.replace(old,new)
+          p.write_text(s)
+          p=pathlib.Path('src/spirv2air/spirv2air.h')
+          s=p.read_text().replace('lab-legacy-modern-ssbo-port.1','lab-legacy-modern-uber-port.1');p.write_text(s)
+          PY
+          git diff --check
+          git diff | tee "$out/host-entrypoint-port.patch"
+          echo "START_COMPILER $(date -u +%FT%TZ)"
+          timeout --kill-after=10s 2m g++ -O1 -std=c++17 -Isrc -Isrc/airbc -Isrc/spirv2air -I"$work/headers/include" src/metallib/metallib.cpp src/airbc/airbc.cpp src/spirv2air/{translate,mem2reg,scalarize,cse,instsimplify,simplifycfg,jumpthread,cleanup,branchfold}.cpp tools/spirv2air_cli.cpp -lcrypto -o "$work/spirv2air_cli" &
+          pid=$!
+          while kill -0 "$pid" 2>/dev/null; do echo "HOST_COMPILER_HEARTBEAT $(date -u +%FT%TZ)"; ps -eo pid,etime,%cpu,rss,comm | grep -E 'g\+\+|cc1plus|timeout' || true; sleep 10; done
+          wait "$pid"
+          "$work/spirv2air_cli" --version
+          cp "$work/spirv2air_cli" "$out/spirv2air_cli"
+          sha256sum "$out/spirv2air_cli" > "$out/compiler.sha256"
+      - name: Validate genuine Uber SDF native device storage geometry and derivative ABI
+        run: |
+          python3 - "$GITHUB_WORKSPACE/lab-output/spirv2air-legacy-modern-uber" "$RUNNER_TEMP" <<'PY'
+          import pathlib,re,subprocess,hashlib,json,struct,sys,os,shutil
+          out,tmp=map(pathlib.Path,sys.argv[1:]);new=out/'spirv2air_cli';dis=os.environ['AIR_LLVM_DIS']
+          raw=tmp/'shaders';position=tmp/'position';prior=tmp/'geom'
+          rows={r['shader']:r for r in json.loads((raw/'summary.json').read_text())['results']}
+          pos={r['shader']:r for r in json.loads((position/'summary.json').read_text())['results']}
+          ref=json.loads((out/'modern-framebuffer-reference-details.json').read_text())
+          entity=json.loads((prior/'summary.json').read_text())['results'];records=json.loads((tmp/'measured'/'summary.json').read_text())['results'];measured=tmp/'measured'
+          sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          def run(args,log):
+              q=subprocess.run([str(x) for x in args],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=45);log.write_text(q.stdout);return q
+          def tags(data):
+              i=0;r={}
+              while i<len(data):
+                  k=data[i:i+4].decode();i+=4
+                  if k=='ENDT':break
+                  n=struct.unpack_from('<H',data,i)[0];i+=2;r[k]=data[i:i+n];i+=n
+              return r
+          def inspect(lib,name,stage):
+              b=lib.read_bytes();assert b[:4]==b'MTLB' and struct.unpack_from('<3H',b,4)==(1,2,2) and b[10:16]==bytes(6)
+              total,fo,fs,po,ps,qo,qs,bo,bs=struct.unpack_from('<9Q',b,16)
+              assert total==len(b) and fo==88 and fo+4+fs+4==po and po+ps==qo and qo+qs==bo and bo+bs==total
+              ft=tags(b[fo+8:po]);assert ft['TYPE']==bytes([stage]) and ft['HASH']==hashlib.sha256(b[bo:bo+bs]).digest() and struct.unpack('<4H',ft['VERS'])==(2,0,1,2)
+              pt=tags(b[po+4:po+ps]);air=out/(name+'.legacy.air');air.write_bytes(b[bo:bo+bs]);ll=out/(name+'.legacy.ll')
+              q=run([dis,air,'-o',ll],out/(name+'.dis.log'));assert q.returncode==0,q.stdout
+              ir=ll.read_text();assert 'target triple = "air64-apple-ios11.0.0"' in ir
+              return {'entry':ft['NAME'].rstrip(b'\0').decode(),'metallib_sha256':sha(lib),'air_sha256':sha(air),'stage':stage,'file_version':[2,2],'os_marker':0,'os_version':[0,0],'air_msl_version':[2,0,1,2],'public_attribute_tags':{k:v.hex() for k,v in pt.items()}},ir
+          def metadata(ir):
+              nodes={int(m.group(1)):m.group(2) for m in re.finditer(r'^!(\d+) = (!\{.*\})$',ir,re.M)}
+              def refs(key):
+                  m=re.search(r'^!'+re.escape(key)+r' = !\{(.*)\}$',ir,re.M)
+                  return [nodes[int(x)] for x in re.findall(r'!(\d+)',m.group(1))] if m else []
+              stage=[]
+              for v in nodes.values():
+                  if any('!"air.'+x+'"' in v for x in ('vertex_input','vertex_output','position','buffer','render_target','fragment_input','texture','sampler')):
+                      for _ in range(5):v=re.sub(r'(?<=[, ])!(\d+)(?=[,}])',lambda m:nodes[int(m.group(1))],v)
+                      stage.append(v)
+              flags=[]
+              for v in refs('llvm.module.flags'):
+                  m=re.fullmatch(r'!\{i32 (\d+), !"([^"]+)", i32 (\d+)\}',v)
+                  if m and (m.group(2).startswith('air.') or m.group(2)=='wchar_size'):flags.append([int(m.group(1)),m.group(2),int(m.group(3))])
+              opts=[]
+              for v in refs('air.compile_options'):
+                  m=re.fullmatch(r'!\{!"(air\.compile\.[A-Za-z0-9_]+)"\}',v);assert m,v;opts.append(m.group(1))
+              return {'integer_air_module_flags':flags,'compile_options':opts,'stage_binding_metadata':stage,'air_version':refs('air.version'),'air_language_version':refs('air.language_version')}
+          assert len(entity)==45
+          for c in entity:
+              for ext,key in (('.legacy.metallib','metallib_sha256'),('.legacy.air','air_sha256')):assert sha(prior/(c['shader']+ext))==c[key]
+          assert len(records)==4
+          for c in records:
+              for ext,key in (('.legacy.metallib','metallib_sha256'),('.legacy.air','air_sha256')):
+                  src=measured/(c['shader']+ext);assert sha(src)==c[key];shutil.copyfile(src,out/(c['shader']+ext))
+          name='uber_sdf_ssbo.frag';r=rows[name];entry=r['entry'];actual=ref[entry];orig=raw/(name+'.spv')
+          assert sha(orig)==r['spirv_sha256'] and sha(raw/(name+'.metal'))==r['msl_sha256'] and sha(raw/(name+'.json'))==r['reflection_sha256']
+          asm=(raw/(name+'.spvasm')).read_text();msl=(raw/(name+'.metal')).read_text()
+          assert 'OpTypeFloat 16' not in asm and 'OpTypeFloat 32' in asm and 'OpTypeRuntimeArray %ColorPoint' in asm and 'ArrayStride 32' in asm and '%color_data NonWritable' in asm and 'const device ColorData& color_data [[buffer(1)]]' in msl
+          assert 'gl_FragCoord' not in asm
+          q=run(['spirv-val',orig],out/(name+'.original.val.log'));assert q.returncode==0,q.stdout
+          # Original MSL uses scalar derivative magnitude and vector component
+          # magnitudes, so Y sign reversal cannot affect the executed shader.
+          # If needed map origin only, never change derivative operands.
+          ws=list(struct.unpack('<'+'I'*(orig.stat().st_size//4),orig.read_bytes()));i=5;changes=[]
+          while i<len(ws):
+              wc=ws[i]>>16;op=ws[i]&65535
+              if op==16 and wc==3 and ws[i+2]==8:ws[i+2]=7;changes.append(i)
+              i+=wc
+          assert len(changes)<=1
+          v=out/(name+'.metal-origin.spv');v.write_bytes(struct.pack('<'+'I'*len(ws),*ws));q=run(['spirv-val',v],out/(name+'.variant.val.log'));assert q.returncode==0,q.stdout
+          args=['--platform','ios','--min-os','11','--entry-point',entry,'--direct-bindings','--legacy-ios11-msl12','--native-varying-names']+r['bindings']
+          dest=out/(name+'.legacy.metallib');q=run([new,v,dest]+args,out/(name+'.translate.log'));assert q.returncode==0,q.stdout
+          info,ir=inspect(dest,name,1);md=metadata(ir)
+          assert info['entry']==entry and info['public_attribute_tags']==actual['public_function_constant_tags']
+          for key in ('integer_air_module_flags','compile_options','stage_binding_metadata'):assert sorted(md[key])==sorted(actual[key]),(key,md[key],actual[key])
+          assert re.search(r'load (?:<4 x float>|float), ptr addrspace\(1\)',ir) and re.search(r'getelementptr i8, ptr addrspace\(1\)',ir)
+          assert re.search(r'(shl i64 [^,]+, 5|mul i64 [^,]+, 32)',ir),ir
+          assert not re.search(r'store .*ptr addrspace\(1\)',ir)
+          assert all('@air.'+t in ir for t in ('dfdx.f32','dfdy.f32','dfdx.v2f32','dfdy.v2f32','fast_fract.f32','mix.v4f32','mix.f32','fast_powr.v2f32'))
+          assert sha(out/(name+'.legacy.air'))!=actual['original_air_sha256']
+          dup=out/(name+'.repeat.metallib');q=run([new,v,dup]+args,out/(name+'.repeat.log'));assert q.returncode==0 and sha(dup)==sha(dest);dup.unlink()
+          intr=set(re.findall(r'^declare\s+[^\n]*?@([\w.]+)\(',ir,re.M));assert {x for x in intr if x.startswith('air.')}<=set(actual['intrinsics']),(name,intr,actual['intrinsics'])
+          m=re.search(r'(?ms)^define\s+(.+?)\s+@'+re.escape(entry)+r'\(([^\n]*)\)[^\n]*\{\n(.*?)^\}',ir);assert m
+          ret,params,body=m.groups()
+          types='\n'.join(l for l in ir.splitlines() if re.match(r'^%[^ ]+ = type ',l))
+          vectors={'air.dot.v2f32':2,'air.dot.v3f32':3}
+          typed=list(vectors)+['air.mix.v4f32','air.dfdx.v2f32','air.dfdy.v2f32','air.fast_fabs.v2f32','air.fast_fmax.v2f32','air.fast_powr.v2f32']
+          decls='\n'.join(re.sub(r' #\d+$','',l) for l in ir.splitlines() if l.startswith('declare ') and not any('@'+x+'(' in l for x in typed))
+          extra=''
+          for t,n in vectors.items():
+              extra+=f'define float @{t}(<{n} x float> %a,<{n} x float> %b) {{\n %v=fmul <{n} x float> %a,%b\n'
+              for j in range(n):extra+=f' %x{j}=extractelement <{n} x float> %v,i32 {j}\n'
+              extra+=' %s1=fadd float %x0,%x1\n'
+              if n==3:extra+=' %s2=fadd float %s1,%x2\n'
+              extra+=f' ret float %s{n-1}\n}}\n'
+          extra+=r'''
+          define <4 x float> @air.mix.v4f32(<4 x float> %a,<4 x float> %b,<4 x float> %t) {
+           %d=fsub <4 x float> %b,%a
+           %m=fmul <4 x float> %d,%t
+           %r=fadd <4 x float> %a,%m
+           ret <4 x float> %r
+          }
+          declare void @observe_vector(i32,float,float)
+          define <2 x float> @air.dfdx.v2f32(<2 x float> %a) {
+           %x=extractelement <2 x float> %a,i32 0
+           %y=extractelement <2 x float> %a,i32 1
+           call void @observe_vector(i32 0,float %x,float %y)
+           ret <2 x float> <float 0x3FB99999A0000000,float 0x3FA47AE140000000>
+          }
+          define <2 x float> @air.dfdy.v2f32(<2 x float> %a) {
+           %x=extractelement <2 x float> %a,i32 0
+           %y=extractelement <2 x float> %a,i32 1
+           call void @observe_vector(i32 1,float %x,float %y)
+           ret <2 x float> <float 0xBF9EB851E0000000,float 0x3FC99999A0000000>
+          }
+          '''
+          for t,scalar,narg in [('air.fast_fabs.v2f32','air.fast_fabs.f32',1),('air.fast_fmax.v2f32','air.fast_fmax.f32',2),('air.fast_powr.v2f32','air.fast_powr.f32',2)]:
+              extra+=f'define <2 x float> @{t}(<2 x float> %a'+(',<2 x float> %b' if narg==2 else '')+') {\n'
+              for j in range(2):
+                  extra+=f' %a{j}=extractelement <2 x float> %a,i32 {j}\n'
+                  if narg==2:extra+=f' %b{j}=extractelement <2 x float> %b,i32 {j}\n'
+                  extra+=f' %r{j}=call float @{scalar}(float %a{j}'+(f',float %b{j}' if narg==2 else '')+')\n'
+              extra+=' %r=insertelement <2 x float> undef,float %r0,i32 0\n %q=insertelement <2 x float> %r,float %r1,i32 1\n ret <2 x float> %q\n}\n'
+          wrapper=['define void @probe(ptr %uv,ptr %buf,ptr %colors,ptr %out) {',' %m=addrspacecast ptr %buf to ptr addrspace(2)',' %v=load <2 x float>,ptr %uv,align 4',' %c=addrspacecast ptr %colors to ptr addrspace(1)',' %r=call '+ret+' @'+entry+'(<2 x float> %v,ptr addrspace(2) %m,ptr addrspace(1) %c)',' %a=extractvalue '+ret+' %r,0',' store <4 x float> %a,ptr %out,align 4',' ret void','}']
+          host=out/(name+'.host.ll');host.write_text('target triple = "x86_64-pc-linux-gnu"\n'+types+'\n'+decls+'\n'+extra+'\ndefine '+ret+' @'+entry+'('+params+') {\n'+body+'}\n'+'\n'.join(wrapper)+'\n')
+          h=out/(name+'.host.c');h.write_text(r'''
+          #include <stdio.h>
+          #include <stdint.h>
+          #include <stdbool.h>
+          #include <math.h>
+          #include <string.h>
+          #include <sys/mman.h>
+          #include <unistd.h>
+          typedef float F2 __attribute__((ext_vector_type(2)));
+          typedef float F4 __attribute__((ext_vector_type(4)));
+          typedef struct {F4 color;float stop,inv;char pad[8];} ColorPoint;
+          _Static_assert(sizeof(ColorPoint)==32,"ColorPoint layout");
+          extern void probe(const void*,const void*,const void*,void*);
+          float a_clamp(float a,float b,float c) __asm__("air.fast_clamp.f32");float a_clamp(float a,float b,float c){return fminf(fmaxf(a,b),c);}
+          float a_floor(float a) __asm__("air.fast_floor.f32");float a_floor(float a){return floorf(a);}
+          float a_abs(float a) __asm__("air.fast_fabs.f32");float a_abs(float a){return fabsf(a);}
+          float a_sqrt(float a) __asm__("air.fast_sqrt.f32");float a_sqrt(float a){return sqrtf(a);}
+          float a_rsqrt(float a) __asm__("air.fast_rsqrt.f32");float a_rsqrt(float a){return 1.f/sqrtf(a);}
+          float a_atan(float a,float b) __asm__("air.atan2.f32");float a_atan(float a,float b){return atan2f(a,b);}
+          float a_cos(float a) __asm__("air.fast_cos.f32");float a_cos(float a){return cosf(a);}
+          float a_sin(float a) __asm__("air.fast_sin.f32");float a_sin(float a){return sinf(a);}
+          float a_pow(float a,float b) __asm__("air.fast_powr.f32");float a_pow(float a,float b){return powf(a,b);}
+          float a_min(float a,float b) __asm__("air.fast_fmin.f32");float a_min(float a,float b){return fminf(a,b);}
+          float a_max(float a,float b) __asm__("air.fast_fmax.f32");float a_max(float a,float b){return fmaxf(a,b);}
+          float a_sign(float a) __asm__("air.sign.f32");float a_sign(float a){return a>0?1:a<0?-1:0;}
+          float a_mix(float a,float b,float t) __asm__("air.mix.f32");float a_mix(float a,float b,float t){return a+(b-a)*t;}
+          float a_fract(float a) __asm__("air.fast_fract.f32");float a_fract(float a){return fminf(a-floorf(a),0x1.fffffep-1f);}
+          int a_ftoi(float a) __asm__("air.convert.s.i32.f.f32");int a_ftoi(float a){return(int)a;}
+          static int scalar_calls,vector_calls,bad,arc_count,ellipse_count,rs_count,rrect_corner;static float expected_d;static F2 expected_p;
+          float dx(float a) __asm__("air.dfdx.f32");float dx(float a){scalar_calls++;if(fabsf(a-expected_d)>1e-4)bad++;return .12f;}
+          float dy(float a) __asm__("air.dfdy.f32");float dy(float a){scalar_calls++;if(fabsf(a-expected_d)>1e-4)bad++;return -.16f;}
+          void observe_vector(int axis,float x,float y){vector_calls++;if(x!=expected_p.x||y!=expected_p.y)bad++;}
+          static float len(F2 p){return sqrtf(p.x*p.x+p.y*p.y);}
+          static float dot(F2 a,F2 b){return a.x*b.x+a.y*b.y;}
+          static F2 abs2(F2 x){return(F2){fabsf(x.x),fabsf(x.y)};}
+          static float rect(F2 q){return hypotf(fmaxf(q.x,0),fmaxf(q.y,0))+fminf(fmaxf(q.x,q.y),0);}
+          static float tile(float x,int mode){if(mode==0)return fminf(fmaxf(x,0),1);if(mode==1)return fminf(x-floorf(x),0x1.fffffep-1f);if(mode==2){float y=x-1;return fabsf(y-2*floorf(y*.5f)-1);}return x;}
+          static float dist(F2 p,const float*f,int type,float*aa){
+            F2 size={f[14],f[15]},q=abs2(p);
+            *aa=.2f;
+            if(type==0)return len(p)-size.x;
+            if(type==1){F2 z=q-size;*aa=fabsf(z.x)<fabsf(z.y)?f[16]:f[17];return rect(z);}
+            if(type==2){
+              ellipse_count++;F2 o=size*(q-size);float t=o.x<o.y?1.5707963705062866f:0;
+              for(int i=0;i<5;i++){float c=cosf(t),sn=sinf(t);F2 a=size*(F2){c,sn},b=size*(F2){-sn,c},d=q-a;t+=dot(d,b)/(dot(d,a)+dot(b,b));}
+              float d=len(q-size*(F2){cosf(t),sinf(t)});F2 a=q/size;return dot(a,a)>1?d:-d;
+            }
+            if(type==3){
+              float r=f[4+(p.x>0?0:2)+(p.y>0?0:1)];F2 z=q-size+r;
+              float ax=hypotf(.1f,-.03f),ay=hypotf(.04f,.2f);
+              if(z.x>0&&z.y>0){rrect_corner++;F2 n=z/len(z);*aa=len(n*(F2){ax,ay});}else *aa=z.x>z.y?ax:ay;
+              return rect(z)-r;
+            }
+            float shift=size.x-size.y;bool top=(q.y+shift)>q.x;F2 x=top?q+(F2){0,shift}:(F2){q.y,q.x-shift};
+            float degree=f[top?18:19],angle=f[top?20:21],radius=f[top?4:5],scale=top?size.x:size.y;
+            F2 center=top?(F2){f[22],f[23]}:(F2){f[24],f[25]},delta=x-center;
+            float theta=atan2f(delta.y,delta.x)+2.356194496154785f;float part=theta-6.2831854820251465f*floorf(theta/6.2831854820251465f);
+            if(fabsf(part-3.1415927410125732f)<fabsf(angle)){arc_count++;return len(delta)-radius;}
+            rs_count++;F2 y=abs2(x/scale);if(y.y>y.x)y=(F2){y.y,y.x};float exponent=2/degree;
+            float lo=0,hi=.7853981852531433f;
+            for(int i=0;i<6;i++){
+              float m=.5f*(lo+hi),c=cosf(m),s=sinf(m),a=powf(c,exponent),b=powf(s,exponent);
+              bool negative=((y.x-a)*a*s*s-(y.y-b)*b*c*c)<0;
+              if(negative)lo=m;else hi=m;
+            }
+            F2 base={powf(cosf(lo),exponent),powf(sinf(lo),exponent)},end={powf(cosf(hi),exponent),powf(sinf(hi),exponent)};
+            F2 a=y-base,b=end-base;float t=fminf(fmaxf(dot(a,b)/dot(b,b),0),1);
+            float cross=a.x*b.y-a.y*b.x;return len(a-b*t)*(cross<0?-1:cross>0?1:0)*scale;
+          }
+          int main(void){
+            int count=0,types=0,sources=0,strokes=0,joins=0,sm=0,vm=0,sharp=0,maxindex=0,inside=0,outside=0,edge=0,decal=0;double worst=0;
+            size_t page=sysconf(_SC_PAGESIZE);
+            for(int type=0;type<5;type++)for(int stroke=0;stroke<2;stroke++)for(int source=0;source<3;source++)for(int k=0;k<64;k++){
+              _Alignas(16) float f[36]={.35f,.55f,.2f,.8f,.15f,.2f,.1f,.18f,-.3f,0.f,1.f,0.f,0,0,.6f,.45f,.13f,.19f,3.5f,4.2f,.2f,.4f,.31f,.31f,.25f,.27f,0,0,1.3f,0,.12f,0,0,1,0,0};
+              F2 p={(k%8-3.3f)*.21f,((k/8)-3.2f)*.17f};f[26]=type;f[27]=source;f[29]=stroke;f[31]=k%3;f[32]=k%4;f[33]=1.1f;
+              // Force both superellipse and arc subfamilies with exact angle spans.
+              if(k%5==0){f[20]=2.9f;f[21]=2.9f;}
+              int n=(int[]){2,5,257,513,1025}[k%5];f[35]=n;
+              size_t span=((size_t)n*32+page-1)/page*page;char* map=mmap(0,span+2*page,PROT_NONE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);
+              if(map==MAP_FAILED||mprotect(map+page,span,PROT_READ|PROT_WRITE))return 4;
+              ColorPoint*c=(ColorPoint*)(map+page+span-n*32);
+              for(int j=0;j<n;j++){c[j].stop=(float)j/(n-1);c[j].inv=j?1/(c[j].stop-c[j-1].stop):0;for(int z=0;z<4;z++)c[j].color[z]=.15f+((j*3+z*5)%17)*.04f;memset(c[j].pad,0xa7,8);}
+              if(mprotect(map+page,span,PROT_READ))return 5;
+              float aa,d=dist(p,f,type,&aa);
+              if(!isfinite(d)||!isfinite(aa)||aa<=0){munmap(map,span+2*page);continue;}
+              expected_d=d;expected_p=p;scalar_calls=vector_calls=bad=0;
+              F4 expected={f[0],f[1],f[2],f[3]};
+              if(source){
+                float t=source==1?dot(p-(F2){f[8],f[9]},(F2){f[10],f[11]})*f[33]:len(p-(F2){f[8],f[9]})*f[33];
+                expected=(F4){0,0,0,0};if(f[32]==3&&(t<0||t>1))decal++;
+                else{t=tile(t,(int)f[32]);for(int j=1;j<n;j++)if(t>=c[j-1].stop&&t<=c[j].stop){
+                  if(j>maxindex)maxindex=j;float inv=c[j].inv;if(inv>1000){expected=c[j].color;sharp++;}
+                  else{float wt=(t-c[j-1].stop)*inv;expected=c[j-1].color+(c[j].color-c[j-1].color)*wt;}break;}}
+                expected[3]*=f[3];
+              }
+              if(stroke){
+                float w=fmaxf(f[30],aa)*.5f;
+                if(type==1&&f[31]<.5f){d=fmaxf(rect(abs2(p)-(F2){f[14]+w,f[15]+w}),-(d+w));joins|=1;}
+                else if(type==1&&f[31]<1.5f){F2 q=abs2(p)-(F2){f[14]+w,f[15]+w};d=fmaxf(fmaxf(fmaxf(q.x,q.y),(q.x+q.y+w)*.7071067690849304f),-(d+w));joins|=2;}
+                else{d=fabsf(d)-w;if(type==1)joins|=4;}
+              }
+              float aw=aa*f[28],t=fminf(fmaxf((d+aw*.5f)/aw,0),1);
+              float coverage=1-t*t*(3-2*t),luma=expected[0]*.2125999927520752f+expected[1]*.7152000069618225f+expected[2]*.0722000002861023f;
+              if(coverage<1)coverage=(1-sqrtf(1-coverage))+(sqrtf(coverage)-(1-sqrtf(1-coverage)))*luma;
+              if(coverage<1e-6)outside++;else if(coverage>.999999f)inside++;else edge++;
+              expected[3]*=coverage;for(int z=0;z<3;z++)expected[z]*=expected[3];
+              float guard[6]={12345,0,0,0,0,6789},copy[36];memcpy(copy,f,sizeof f);
+              probe(&p,f,c,guard+1);munmap(map,span+2*page);
+              if(bad||scalar_calls!=(type==1||type==3?0:2)||vector_calls!=(type==3?2:0)){fprintf(stderr,"derivative request mismatch shape=%d stroke=%d color=%d k=%d expected_d=%g calls=%d/%d bad=%d\\n",type,stroke,source,k,expected_d,scalar_calls,vector_calls,bad);return 7;}
+              if(memcmp(copy,f,sizeof f)||guard[0]!=12345||guard[5]!=6789)return 6;
+              for(int z=0;z<4;z++){double err=fabsf(guard[z+1]-expected[z]);if(err>worst)worst=err;if(!isfinite(guard[z+1])||err>.002f){fprintf(stderr,"shape=%d stroke=%d color=%d k=%d j=%d exp=%g got=%g err=%g\\n",type,stroke,source,k,z,expected[z],guard[z+1],err);return 8;}}
+              sm+=scalar_calls;vm+=vector_calls;count++;types|=1<<type;sources|=1<<source;strokes|=1<<stroke;
+            }
+            if(count<1800||types!=31||sources!=7||strokes!=3||joins!=7||!inside||!outside||!edge||!arc_count||!rs_count||!ellipse_count||!rrect_corner||!sharp||maxindex<256||!decal)return 9;
+            printf("UBER_SSBO_NATIVE cases=%d values=%d guards=%d shapes=%d color_sources=%d stroke=%d joins=%d derivative_scalar=%d derivative_vector=%d arc=%d superellipse=%d ellipse=%d rounded_corner=%d inside=%d outside=%d edge=%d max_index=%d sharp=%d decal=%d max_error=%g\\n",count,count*4,count*2,types,sources,strokes,joins,sm,vm,arc_count,rs_count,ellipse_count,rrect_corner,inside,outside,edge,maxindex,sharp,decal,worst);
+          }
+          ''')
+          q=run(['clang','-O0',host,h,'-lm','-o',out/(name+'.host')],out/(name+'.host-build.log'));assert q.returncode==0,q.stdout
+          q=run([out/(name+'.host')],out/(name+'.host-run.log'));assert q.returncode==0,q.stdout
+          info.update(shader=name,original_spirv_sha256=r['spirv_sha256'],used_spirv_sha256=sha(v),original_official_air_sha256=actual['original_air_sha256'],deterministic=True,physical_gpu_verified=False,actual_cpu_validation=q.stdout.strip(),exact_original_legacy_stage_and_profile_metadata=True,actual_native_runtime_storage_pointer=True,physical_gpu_derivatives_verified=False)
+          records.append(info);print('UBER_SSBO_NATIVE_RESULT',json.dumps(info),flush=True)
+          summary={'results':records,'modern_individual_structural_candidates':len(records),'entity_preserved':45,'whole_original_modern_library_structural_source_candidate':True,'physical_gpu_verified':False,'device_runtime_verified':False}
+          (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print('SUMMARY',json.dumps({k:v for k,v in summary.items() if k!='results'}),flush=True)
+          assert len(records)==5
+          PY
+      - name: Build genuine partial multi-entry library in original relative order
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/spirv2air-legacy-modern-uber"
+          src="$RUNNER_TEMP/spirv2air-candidate/converter"
+          python3 - "$out" "$RUNNER_TEMP" <<'PY'
+          import json,pathlib,sys,struct
+          out,tmp=map(pathlib.Path,sys.argv[1:]);summary=json.loads((out/'summary.json').read_text());rows=json.loads((tmp/'shaders'/'summary.json').read_text())['results']
+          inv=[x for x in json.loads((out/'group-inventory.json').read_text()) if x['group_sha256']=='2e3ea42c6fb70c309b7d874b5e7d4571b949d42eea68f32a4ae025b036a59b2d'];candidates={r['entry']:r for r in summary['results']};allrows={r['entry']:r for r in rows}
+          assert len(inv)==5 and len(candidates)==5
+          names=[]
+          for r in inv:
+              n=r['entry'];r['shader']=allrows[n]['shader'];r['verified_legacy_individual']=n in candidates
+              r['original_modern_converter_diagnostic']=allrows[n]['diagnostic']
+              if n in candidates:
+                  c=candidates[n];assert c['stage']==r['stage'] and c['air_msl_version']==r['profile']
+                  tags=c['public_attribute_tags'];attrs=[]
+                  if r['stage']==0:
+                      v=bytes.fromhex(tags['VATT']);t=bytes.fromhex(tags['VATY']);nattrs=struct.unpack_from('<H',v)[0];assert struct.unpack_from('<H',t)[0]==nattrs and len(t)==nattrs+2
+                      at=2
+                      for k in range(nattrs):
+                          e=v.index(0,at);label=v[at:e].decode();idx=struct.unpack_from('<H',v,e+1)[0];at=e+3
+                          assert idx&0x8000 and (idx&0x7fff)==k and t[k+2] in (3,4,6) and label.isidentifier()
+                          attrs.append('%s:%d:%d'%(label,k,t[k+2]))
+                      assert at==len(v)
+                  r['public_attribute_tags']=tags
+                  constants=[]
+                  if 'CNST' in tags:
+                      cnst=bytes.fromhex(tags['CNST']);count=struct.unpack_from('<H',cnst)[0];at=2
+                      for k in range(count):
+                          e=cnst.index(0,at);label=cnst[at:e].decode();ty=cnst[e+1];idx=struct.unpack_from('<H',cnst,e+2)[0];req=cnst[e+4];at=e+5
+                          assert ty==3 and req==0;constants.append('%s:%d'%(label,idx))
+                      assert at==len(cnst)
+                  names.append((n,r['stage'],str(out/(c['shader']+'.legacy.air')),','.join(attrs),','.join(constants)))
+          (out/'modern-closure.json').write_text(json.dumps(inv,indent=2)+'\n')
+          (out/'writer-input.tsv').write_text(''.join('%s\t%d\t%s\t%s\t%s\n'%n for n in names))
+          print('PARTIAL_ORDER',[(n,s) for n,s,_,_,_ in names],flush=True)
+          PY
+          cat > "$RUNNER_TEMP/partial-writer.cpp" <<'CPP'
+          #include "metallib.h"
+          #include <fstream>
+          #include <iostream>
+          #include <string>
+          #include <vector>
+          #include <iterator>
+          #include <cassert>
+          struct Input {
+            std::string name, path;
+            int stage;
+            std::vector<uint8_t> air;
+            std::vector<std::string> attr_names;
+            std::vector<unsigned> attr_types;
+            std::vector<mtlb::VertexAttribute> attrs;
+            std::vector<std::string> cnames;
+            std::vector<unsigned> cindices;
+            std::vector<mtlb::FunctionConstant> constants;
+          };
+          int main(int argc,char** argv) {
+            if(argc!=3)return 1;
+            std::ifstream m(argv[1]);std::vector<Input> inputs;std::string line;
+            while(std::getline(m,line)){
+              auto a=line.find('\t'),b=line.find('\t',a+1),c=line.find('\t',b+1);if(a==std::string::npos||b==std::string::npos||c==std::string::npos)return 2;
+              Input i; i.name=line.substr(0,a); i.stage=std::stoi(line.substr(a+1,b-a-1));i.path=line.substr(b+1,c-b-1);auto d=line.find('\t',c+1);if(d==std::string::npos)return 2;std::string attrs=line.substr(c+1,d-c-1),constants=line.substr(d+1);
+              while(!constants.empty()){
+                auto e=constants.find(',');auto item=constants.substr(0,e);auto x=item.find(':');if(x==std::string::npos)return 8;
+                i.cnames.push_back(item.substr(0,x));i.cindices.push_back(std::stoi(item.substr(x+1)));
+                constants=e==std::string::npos?"":constants.substr(e+1);
+              }
+              while(!attrs.empty()) {
+                auto e=attrs.find(',');std::string item=attrs.substr(0,e);auto x=item.find(':'),y=item.find(':',x+1);
+                if(x==std::string::npos||y==std::string::npos||std::stoi(item.substr(x+1,y-x-1))!=int(i.attr_names.size()))return 6;
+                i.attr_names.push_back(item.substr(0,x));i.attr_types.push_back(std::stoi(item.substr(y+1)));
+                attrs=e==std::string::npos?"":attrs.substr(e+1);
+              }
+              if((i.stage==0)!=(!i.attr_names.empty()))return 7;
+              std::ifstream f(i.path,std::ios::binary);i.air.assign(std::istreambuf_iterator<char>(f),{});
+              if(i.air.size()<20||i.air[0]!=0xde||i.air[1]!=0xc0||i.air[2]!=0x17||i.air[3]!=0x0b||i.stage<0||i.stage>1)return 3;
+              inputs.push_back(std::move(i));
+            }
+            if(inputs.size()!=5)return 4;
+            std::vector<mtlb::Function> funcs;
+            for(auto& i:inputs){
+              mtlb::Function f; f.name=i.name;f.type=static_cast<mtlb::FunctionType>(i.stage);
+              f.bitcode=i.air.data();f.bitcode_size=i.air.size();f.air={2,0};f.language={1,2};
+              for(unsigned k=0;k<i.attr_names.size();k++)i.attrs.push_back({i.attr_names[k],uint16_t(k),true,uint8_t(i.attr_types[k])});
+              if(i.stage==0){f.attributes=i.attrs.data();f.num_attributes=i.attrs.size();}
+              for(unsigned k=0;k<i.cnames.size();k++)i.constants.push_back({i.cnames[k],3,uint16_t(i.cindices[k]),0});
+              if(!i.constants.empty()){f.constants=i.constants.data();f.num_constants=i.constants.size();}
+              funcs.push_back(f);
+            }
+            auto target=mtlb::make_legacy_ios11_target();std::vector<uint8_t> buffer(mtlb::library_size(funcs.data(),funcs.size()));
+            if(mtlb::write(buffer.data(),target,funcs.data(),funcs.size())!=buffer.size())return 5;
+            std::ofstream o(argv[2],std::ios::binary);o.write(reinterpret_cast<const char*>(buffer.data()),buffer.size());
+            return !o;
+          }
+          CPP
+          g++ -O1 -std=c++17 -I"$src/src/metallib" "$RUNNER_TEMP/partial-writer.cpp" "$src/src/metallib/metallib.cpp" -lcrypto -o "$RUNNER_TEMP/partial-writer"
+          "$RUNNER_TEMP/partial-writer" "$out/writer-input.tsv" "$out/complete-modern-ssbo-candidate.metallib"
+          "$RUNNER_TEMP/partial-writer" "$out/writer-input.tsv" "$out/partial-repeat.metallib"
+          cmp "$out/complete-modern-ssbo-candidate.metallib" "$out/partial-repeat.metallib"; rm "$out/partial-repeat.metallib"
+          cp "$RUNNER_TEMP/partial-writer.cpp" "$out/"
+          python3 - "$out" <<'PY'
+          import struct,hashlib,pathlib,sys,json
+          out=pathlib.Path(sys.argv[1]);p=out/'complete-modern-ssbo-candidate.metallib';b=p.read_bytes()
+          rows=json.loads((out/'modern-closure.json').read_text());names=[r['entry'] for r in rows if r['verified_legacy_individual']]
+          assert b[:4]==b'MTLB' and struct.unpack_from('<3H',b,4)==(1,2,2) and b[10:16]==bytes(6)
+          total,fo,fs,po,ps,qo,qs,bo,bs=struct.unpack_from('<9Q',b,16)
+          assert total==len(b)==bo+bs and fo+4+fs+4==po and po+ps==qo and qo+qs==bo and struct.unpack_from('<I',b,fo)[0]==len(names) and len(names)==5
+          def tags(s):
+              i=0;r={}
+              while i<len(s):
+                  k=s[i:i+4].decode();i+=4
+                  if k=='ENDT':assert i==len(s);return r
+                  n=struct.unpack_from('<H',s,i)[0];i+=2
+                  assert k not in r;r[k]=s[i:i+n];i+=n
+              raise AssertionError('missing ENDT')
+          prev=(0,0,0);cursor=fo+4;verified=[]
+          for name in names:
+              n=struct.unpack_from('<I',b,cursor)[0];t=tags(b[cursor+4:cursor+n]);cursor+=n
+              assert t['NAME']==name.encode()+b'\0' and struct.unpack('<4H',t['VERS'])==(2,0,1,2)
+              r=next(x for x in rows if x['entry']==name);assert t['TYPE']==bytes([r['stage']])
+              off=struct.unpack('<3Q',t['OFFT']);assert off==prev
+              size=struct.unpack('<Q',t['MDSZ'])[0];air=b[bo+off[2]:bo+off[2]+size]
+              assert air==(out/(r['shader']+'.legacy.air')).read_bytes() and t['HASH']==hashlib.sha256(air).digest()
+              pn=struct.unpack_from('<I',b,po+off[0])[0];pt=tags(b[po+off[0]+4:po+off[0]+4+pn])
+              qn=struct.unpack_from('<I',b,qo+off[1])[0];qt=tags(b[qo+off[1]+4:qo+off[1]+4+qn]);assert not qt
+              assert {k:v.hex() for k,v in pt.items()}==r['public_attribute_tags']
+              prev=(off[0]+4+pn,off[1]+4+qn,off[2]+size);verified.append(name)
+          assert prev==(ps,qs,bs) and cursor+4==po and b[cursor:po]==b'ENDT'
+          # Reject a missing stage as full closure, and verify no unmeasured entries.
+          assert set(verified)==set(names) and len(verified)==len(rows)==5
+          result={'partial_library_entries':len(verified),'required_modern_entries':len(rows),'remaining':len(rows)-len(verified),'sha256':hashlib.sha256(b).hexdigest(),'bytes':len(b),'entries_in_original_relative_order':verified,'all_embedded_air_exact_verified_source_outputs':True,'deterministic':True,'whole_modern_structural_source_candidate':True,'physical_gpu_verified':False}
+          (out/'partial-library-validation.json').write_text(json.dumps(result,indent=2)+'\n');print('PARTIAL_LIBRARY',json.dumps(result),flush=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: linux-spirv2air-legacy-modern-uber
+          path: lab-output/spirv2air-legacy-modern-uber
+          retention-days: 90
