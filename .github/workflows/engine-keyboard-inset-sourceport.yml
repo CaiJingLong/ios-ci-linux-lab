@@ -7,6 +7,7 @@ on:
       - '.github/workflows/engine-keyboard-inset-sourceport.yml'
 permissions:
   contents: read
+  actions: read
 jobs:
   actual-native-port:
     runs-on: ubuntu-24.04
@@ -14,6 +15,8 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
       - run: bash swift-keyboard-inset-sourceport/build.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
