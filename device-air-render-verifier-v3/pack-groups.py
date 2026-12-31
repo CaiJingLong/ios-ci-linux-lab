@@ -60,7 +60,15 @@ for name,directory,member,digest,closure,n in profiles:
   qn=struct.unpack_from('<I',b,qo+offsets[1])[0];qt=tags(b[qo+offsets[1]+4:qo+offsets[1]+4+qn]);assert not qt
   assert {k:v.hex() for k,v in pt.items()}==row['public_attribute_tags']
   prev=(offsets[0]+4+pn,offsets[1]+4+qn,offsets[2]+airsize)
-  result.append(dict(entrypoint=entry,stage=stage+1,library=rel,library_sha256=digest,air_sha256=sha(air),air_bytes=airsize,public_attribute_tags=row['public_attribute_tags']))
+  constants=[]
+  if 'CNST' in pt:
+   v=pt['CNST'];count=struct.unpack_from('<H',v)[0];at=2
+   for _ in range(count):
+    e=v.index(0,at);label=v[at:e].decode();ty=v[e+1];idx=struct.unpack_from('<H',v,e+2)[0];req=v[e+4];at=e+5
+    assert label.isidentifier() and ty==3 and req==0
+    constants.append(dict(name=label,type=ty,index=idx,required=req))
+   assert at==len(v) and len({c['index'] for c in constants})==len(constants)
+  result.append(dict(entrypoint=entry,stage=stage+1,library=rel,library_sha256=digest,air_sha256=sha(air),air_bytes=airsize,public_attribute_tags=row['public_attribute_tags'],constants=constants))
  assert prev==(ps,qs,bs) and cursor+4==po and b[cursor:po]==b'ENDT'
  shutil.copyfile(p,app/rel);assert sha(app/rel)==digest
  (app/(name+'GroupManifest.plist')).write_bytes(plistlib.dumps(result))
