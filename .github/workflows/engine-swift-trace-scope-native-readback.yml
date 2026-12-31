@@ -21,8 +21,8 @@ jobs:
           set -euo pipefail
           out=lab-output/swift-trace-scope-native-readback
           mkdir -p "$out"
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18332991360" > "$out/prior-artifact.json"
-          jq -e '.id==18332991360 and .expired==false and .workflow_run.id==52972360221 and .digest=="sha256:eb914e45f2fd668f9c4270d8ff50ce8a9b7b791033aa4c1e487feb610bd826e8"' "$out/prior-artifact.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18332991360" > "$out/trace-port-artifact-metadata.json"
+          jq -e '.id==18332991360 and .expired==false and .workflow_run.id==52972360221 and .digest=="sha256:eb914e45f2fd668f9c4270d8ff50ce8a9b7b791033aa4c1e487feb610bd826e8"' "$out/trace-port-artifact-metadata.json"
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18332991360/zip" > "$RUNNER_TEMP/trace-port-native.zip"
           echo "eb914e45f2fd668f9c4270d8ff50ce8a9b7b791033aa4c1e487feb610bd826e8  $RUNNER_TEMP/trace-port-native.zip" | sha256sum -c
           unzip -q "$RUNNER_TEMP/trace-port-native.zip" -d "$out"
