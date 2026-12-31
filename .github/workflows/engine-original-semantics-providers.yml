@@ -1,0 +1,77 @@
+name: Original Flutter semantics accessibility providers
+on:
+  push:
+    branches: [engine-original-semantics-providers-20261231]
+    paths: ['.github/workflows/engine-original-semantics-providers.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  semantics-providers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify current original target inventory
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18327445632/zip" > "$RUNNER_TEMP/semantics-canonical.zip"
+          echo '7e6b6fdc30f41a070829091c567dd605e161b4373817a696518c2866e433bfdb  '"$RUNNER_TEMP/semantics-canonical.zip" | sha256sum -c
+          unzip -p "$RUNNER_TEMP/semantics-canonical.zip" symbol-provider-index.sqlite > "$RUNNER_TEMP/semantics-canonical.sqlite"
+      - name: Compile only exact original ScrollView and SemanticsObject with real accessibility category
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PATCH_PY'
+          from pathlib import Path
+          p=Path("engine-flutter-view-exact/compile.py");s=p.read_text()
+          s=s.replace('selection={"flutter_framework_source.FlutterView.o":"af49675c6b2341715c3dd81930c9a61d814bd5d9"}','selection={"flutter_framework_source.FlutterSemanticsScrollView.o":"7e748109fa60c038387664e039d429e4ef912803","flutter_framework_source.SemanticsObject.o":"906ce2a2f5520414df0f9a39df3b8a86f9eeb19f","flutter_framework_source.SemanticsObject+UIFocusSystem.o":"b5984fedf94bf83db629d3852db68b72b278d951"}')
+          anchor='assert len(rows)==len(selection)'
+          assert s.count(anchor)==1
+          s=s.replace(anchor,anchor+r'''
+          import sqlite3
+          db=sqlite3.connect(str(pathlib.Path(os.environ["RUNNER_TEMP"])/"semantics-canonical.sqlite"))
+          assert db.execute("PRAGMA integrity_check").fetchone()[0]=="ok"
+          for row in rows:
+           r=db.execute("SELECT source,command_json FROM targets WHERE target=?",(row["target"],)).fetchone()
+           assert r and r[0]==row["source"] and json.loads(r[1])==json.loads(row["target_record"][3])
+           assert db.execute("SELECT COUNT(*) FROM mappings JOIN objects USING(sha256) WHERE target=? AND status IN ('verified-native','verified-ir-not-native')",(row["target"],)).fetchone()[0]==0
+          db.close()
+          ''')
+          s=s.replace('"canonical_missing_index_artifact":18292078965','"canonical_missing_index_artifact":18327445632')
+          i=s.index('  assert "_OBJC_CLASS_$_FlutterView"')
+          j=s.index('  m["status"]="verified-exact-source-native"',i)
+          s=s[:i]+r'''  defs={l.split()[0] for l in (d/"defined.txt").read_text().splitlines() if l.split()}
+            imports=set(m["observed_undefined"]);contents=native.read_bytes()
+            cls=pathlib.Path(t).stem.split(".")[-1]
+            if cls=="FlutterSemanticsScrollView":
+             assert {"_OBJC_CLASS_$_FlutterSemanticsScrollView","_OBJC_METACLASS_$_FlutterSemanticsScrollView"}<=defs
+             assert "_OBJC_CLASS_$_UIScrollView" in imports
+             for selector in [b"initWithSemanticsObject:\0",b"accessibilityActivate\0",b"accessibilityScroll:\0",b"accessibilityElementAtIndex:\0",b"scrollViewDidEndDecelerating:\0"]:assert selector in contents,selector
+            elif cls=="SemanticsObject":
+             assert {"_OBJC_CLASS_$_SemanticsObject","_OBJC_METACLASS_$_SemanticsObject","_OBJC_CLASS_$_SemanticsObjectContainer","_OBJC_METACLASS_$_SemanticsObjectContainer","_OBJC_CLASS_$_FlutterScrollableSemanticsObject","_OBJC_CLASS_$_FlutterSwitchSemanticsObject","_OBJC_CLASS_$_FlutterPlatformViewSemanticsContainer","_OBJC_CLASS_$_FlutterCustomAccessibilityAction"}<=defs
+             assert "_OBJC_CLASS_$_FlutterSemanticsScrollView" in imports
+             for selector in [b"initWithSemanticsObject:\0",b"accessibilityElementAtIndex:\0",b"accessibilityPerformEscape\0",b"nodeWillCauseLayoutChange:\0",b"accessibilityBridgeDidFinishUpdate\0"]:assert selector in contents,selector
+            elif cls=="SemanticsObject+UIFocusSystem":
+             assert "_OBJC_CLASS_$_SemanticsObject" in imports
+             assert b"UIFocusSystem\0" in contents and b"UIFocusItemScrollableContainer\0" in contents
+             for selector in [b"focusItemsInRect:\0",b"canBecomeFocused\0",b"preferredFocusEnvironments\0"]:assert selector in contents,selector
+            else:raise AssertionError(cls)
+          '''+s[j:]
+          s=s.replace('assert m["defined_count"]>0, "inactive output not a native provider"','assert m["defined_count"]>0 or t.endswith("SemanticsObject+UIFocusSystem.o"), "inactive output not a native provider"')
+          s=s.replace('original-flutter-view-exact-source-v1','original-semantics-accessibility-providers-v1').replace('libFlutterViewExactNative','libFlutterSemanticsExactNative').replace('EXACT_ORIGINAL_FLUTTER_VIEW_TARGET','EXACT_SEMANTICS_PROVIDER_TARGET').replace('EXACT_FLUTTER_VIEW_NATIVE','EXACT_SEMANTICS_PROVIDER_NATIVE')
+          p.write_text(s)
+          PATCH_PY
+          mkdir -p lab-output/engine-flutter-view-exact
+          git diff -- engine-flutter-view-exact/compile.py > lab-output/engine-flutter-view-exact/semantics-probe-selection.patch
+          python3 -m py_compile engine-flutter-view-exact/compile.py
+          bash engine-flutter-view-exact/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: original-semantics-accessibility-providers
+          path: lab-output/engine-flutter-view-exact
+          retention-days: 90
