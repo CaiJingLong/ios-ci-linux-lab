@@ -1,0 +1,124 @@
+name: Embedded Swift iPhoneOS18 strict C ABI link
+on:
+  push:
+    branches: [engine-embedded-swift-c-link]
+    paths:
+      - '.github/workflows/linux-engine-embedded-swift-c-link.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  strict-link:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 8
+    steps:
+      - name: Restore verified device object and build genuine C wrapper
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$PWD/lab-output/swift-c-link"
+          mkdir -p "$out"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18289464838/zip" > "$RUNNER_TEMP/ios18.zip"
+          echo "973e4ffe2bcf1fc38b00c27e8c6324f0d2d2d18023d70fdfb8daefe01f33b9bf  $RUNNER_TEMP/ios18.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/ios18.zip" -d "$RUNNER_TEMP/ios18"
+          swiftobj="$RUNNER_TEMP/ios18/objs/arm64-apple-ios18.0-embedded-Combined.o"
+          echo "5b213e767db8207c02601c2781cf25fc8d15c58f41a459e530aac88cddb9703e  $swiftobj" | sha256sum -c
+          cp "$RUNNER_TEMP/ios18/summary.json" "$out/prior-swift-summary.json"
+          cd "$out"
+          uname -a | tee host.txt
+          clang --version | tee clang-version.txt
+          linker="$(command -v ld64.lld || true)"
+          if [[ -z "$linker" ]]; then
+            for p in /usr/lib/llvm-*/bin/ld64.lld /usr/local/swift/usr/bin/ld64.lld; do
+              if [[ -x "$p" ]]; then linker="$p"; break; fi
+            done
+          fi
+          test -n "$linker"
+          "$linker" --version | tee ld64-version.txt
+          cat > Wrapper.c <<'C'
+          // Genuine C ABI declarations for prior @_cdecl Swift slice entrypoints.
+          extern double flutter_vsync_probe_min(double);
+          extern double flutter_vsync_probe_max(double);
+          extern int flutter_accessibility_probe(int);
+          int flutter_native_probe_inputs(double rate, int mask,
+                                          double *minimum, double *maximum, int *bits) {
+            if (!minimum || !maximum || !bits) return 0;
+            *minimum = flutter_vsync_probe_min(rate);
+            *maximum = flutter_vsync_probe_max(rate);
+            *bits = flutter_accessibility_probe(mask);
+            return 1;
+          }
+          C
+          clang -target arm64-apple-ios18.0 -ffreestanding -fno-builtin -O2 \
+            -fno-stack-protector -c Wrapper.c -o Wrapper.o
+          file Wrapper.o
+          set +e
+          "$linker" -arch arm64 -dylib -platform_version ios 18.0 18.0 \
+            -install_name @rpath/libFlutterEmbeddedProbe.dylib \
+            -dead_strip -exported_symbol _flutter_native_probe_inputs -undefined error \
+            Wrapper.o "$swiftobj" -o libFlutterEmbeddedProbe.dylib > strict-link.log 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > strict-link.exit
+          cat strict-link.log
+          if [[ "$rc" != 0 ]]; then
+            echo "STRICT_LINK_FAILED without fake symbols/system SDK"
+            rm -f libFlutterEmbeddedProbe.dylib
+          fi
+          # Audit exact output metadata, symbol names and imports.
+          python3 - <<'PY'
+          import json,struct,hashlib
+          from pathlib import Path
+          def inspect(p):
+            b=p.read_bytes()
+            _,cpu,subtype,ft,n,sz,flags,_=struct.unpack_from('<8I',b)
+            assert cpu==0x100000c and b[:4]==b'\xcf\xfa\xed\xfe'
+            out=dict(bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),cpu=hex(cpu),filetype=ft,versions=[],undefined=[],definitions=[],sections=[],load_libraries=[],fixups=[])
+            off=32;tables=[]
+            for _ in range(n):
+              cmd,z=struct.unpack_from('<II',b,off);assert z>=8 and off+z<=32+sz
+              if cmd==0x32:out['versions'].append(list(struct.unpack_from('<III',b,off+8)))
+              if cmd==2:tables.append(struct.unpack_from('<IIII',b,off+8))
+              if cmd==0x19:
+                name,vmaddr,vmsize,fileoff,filesize,maxprot,initprot,nsects,sflags=struct.unpack_from('<16sQQQQiiII',b,off+8)
+                for i in range(nsects):
+                  sec,seg,addr,size,offset,align,reloff,nreloc,flags,*res=struct.unpack_from('<16s16sQQIIIIIIII',b,off+72+80*i)
+                  out['sections'].append(dict(name=sec.decode().rstrip('\0'),segment=seg.decode().rstrip('\0'),addr=addr,size=size,offset=offset,nreloc=nreloc))
+              if cmd in (0xc,0x80000018,0x8000001f,0x20,0x80000023):
+                strx=struct.unpack_from('<I',b,off+8)[0];out['load_libraries'].append(b[off+strx:b.index(b'\0',off+strx,off+z)].decode())
+              if cmd in (0x22,0x80000022):
+                numbers=struct.unpack_from('<10I',b,off+8)
+                out['dyld_info_sizes']=list(numbers[1::2]);out['fixups'].append({'cmd':hex(cmd),'rebase_bind_weak_lazy_sizes':list(numbers[1:8:2])})
+              if cmd==0x80000034:out['fixups'].append({'cmd':hex(cmd),'size':struct.unpack_from('<I',b,off+12)[0]})
+              off+=z
+            assert off==32+sz and len(tables)==1
+            symoff,nsyms,stroff,strsize=tables[0]
+            for i in range(nsyms):
+              strx,ntype,nsect,ndesc,nval=struct.unpack_from('<IBBHQ',b,symoff+i*16)
+              if ntype&0xe0 or not ntype&1:continue
+              name=b[stroff+strx:b.index(b'\0',stroff+strx,stroff+strsize)].decode(errors='replace')
+              if ntype&0xe==0:out['undefined'].append(name)
+              elif ntype&0xe in (2,0xe):out['definitions'].append({'name':name,'value':nval})
+            assert any(v[0]==2 and v[1]==0x120000 for v in out['versions']),out
+            return out
+          summary={'wrapper':inspect(Path('Wrapper.o')),'link_exit':int(Path('strict-link.exit').read_text()),'device_execution':False,'note':'Pure C ABI source-slice link; no UIKit, system SDK or complete engine linking.'}
+          refs=set(summary['wrapper']['undefined'])
+          assert refs=={'_flutter_vsync_probe_min','_flutter_vsync_probe_max','_flutter_accessibility_probe'},refs
+          if summary['link_exit']==0:
+            summary['linked']=inspect(Path('libFlutterEmbeddedProbe.dylib'))
+            assert summary['linked']['filetype']==6
+            assert not summary['linked']['undefined'],summary['linked']['undefined']
+            assert not summary['linked']['load_libraries'],summary['linked']['load_libraries']
+            assert any(x['name']=='_flutter_native_probe_inputs' for x in summary['linked']['definitions'])
+          Path('summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+          print('SWIFT_C_ABI_STRICT',json.dumps(summary))
+          PY
+          sha256sum Wrapper.c Wrapper.o > payload-sha256.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: swift-embedded-c-abi-strict
+          path: lab-output/swift-c-link
+          retention-days: 90
