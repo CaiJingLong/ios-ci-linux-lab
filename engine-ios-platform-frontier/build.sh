@@ -345,5 +345,34 @@ for framework in ["UIKit","QuartzCore"]:
  (out/(framework+".CAMetalLayer-import.patch")).write_text("".join(difflib.unified_diff(before.splitlines(True),p.read_text().splitlines(True),fromfile="before",tofile="compat")))
 PY
 
+
+if [ "$FRONTIER_GROUP" = rendering ]; then
+  echo "PHASE exact open source Metal public enum ABI and Apple public constant"
+  curl -fLsS --retry 2 --max-time 60 https://raw.githubusercontent.com/gfx-rs/metal-rs/e47bc888d3837f85ea8b01c9e66ccf73236293b9/src/device.rs -o "$out/metal-rs-device.rs"
+  test "$(git hash-object "$out/metal-rs-device.rs")" = 7873f4b3117a2c92c9e141363e5e5dd9aed06368
+  curl -fLsS --retry 2 --max-time 60 https://developer.apple.com/documentation/metal/mtlfeatureset/ios_gpufamily1_v3.md -o "$out/apple-metal-feature-public.md"
+  python3 - "$sdk" "$out" <<'PY'
+import difflib,json,pathlib,re,sys
+sdk,out=map(pathlib.Path,sys.argv[1:])
+src=(out/"metal-rs-device.rs").read_text()
+doc=(out/"apple-metal-feature-public.md").read_text()
+assert re.search(r"(?s)#\[repr\(usize\)\].{0,300}pub enum MTLFeatureSet\s*\{[^}]*\biOS_GPUFamily1_v3\s*=\s*5,",src)
+assert "iOS_GPUFamily1_v3" in doc or "MTLFeatureSet_iOS_GPUFamily1_v3" in doc
+assert "iOS 10" in doc or "iOS: 10" in doc or "iOS: 10.0" in doc
+p=sdk/"System/Library/Frameworks/Metal.framework/Headers/MTLDevice.h"
+before=p.read_text()
+assert "MTLFeatureSet_iOS_GPUFamily1_v3" not in before
+match=re.search(r"(?s)(typedef\s+NS_ENUM\(\s*NSUInteger\s*,\s*MTLFeatureSet\s*\)\s*\{)(.*?)(\};)",before)
+assert match,"expected existing public compatible MTLFeatureSet enum"
+body=match.group(2)
+# An enum's numeric alias is source-backed. No function, runtime implementation, or SDK.
+replacement=match.group(1)+"\n    MTLFeatureSet_iOS_GPUFamily1_v3 = 5, // public Metal feature set, source-backed"+body+match.group(3)
+after=before[:match.start()]+replacement+before[match.end():]
+p.write_text(after)
+(out/"metal-feature-enum.patch").write_text("".join(difflib.unified_diff(before.splitlines(True),after.splitlines(True),"public-compatibility-original","source-backed-enum")))
+(out/"metal-feature-evidence.json").write_text(json.dumps({"source_pin":"e47bc888d3837f85ea8b01c9e66ccf73236293b9","source_blob":"7873f4b3117a2c92c9e141363e5e5dd9aed06368","source_type":"repr(usize)","doc_url":"https://developer.apple.com/documentation/metal/mtlfeatureset/ios_gpufamily1_v3.md","name":"MTLFeatureSet_iOS_GPUFamily1_v3","value":5,"no_implementation":True},indent=2)+"\n")
+PY
+fi
+
 echo "PHASE exact current iOS integration implementation group $FRONTIER_GROUP"
 python3 -u "$root/engine-ios-platform-frontier/compile.py" "$src/out/ios_release" "$clang_dir/bin" "$out" "$work" "$FRONTIER_GROUP"

@@ -165,6 +165,11 @@ def execute(r):
   elif "rendering_api_selection" in t:
    required=["__ZN7flutter26GetCoreAnimationLayerClassEv"]
    assert "_OBJC_CLASS_$_FlutterMetalLayer" in m["observed_undefined"]
+   assert "_MTLCreateSystemDefaultDevice" in m["observed_undefined"]
+   dis=subprocess.check_output([str(tools/"llvm-objdump"),"--macho","--disassemble",str(native)],text=True,timeout=40)
+   (d/"native-metal-selection-disassembly.txt").write_text(dis)
+   assert re.search(r"\bmov\s+[wx]2,\s*#(?:0x)?5\b",dis), "actual native supportsFeatureSet value not found"
+   m["actual_metal_featureset_constant_arg"]=5
   elif "ios_surface_metal_impeller" in t:
    required=["IOSSurfaceMetalImpeller","CreateGPUSurface","GetCAMetalLayer"]
   elif "ios_context_metal_impeller" in t:
