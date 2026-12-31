@@ -36,7 +36,7 @@ for pair in "libcxx bd557f6f764d1e40b62528a13b124ce740624f8f libcxx" "libcxxabi 
   echo "$name $sha" >> "$out/runtime-source-revisions.txt"
 done
 # Exact public Skia/Dart headers transitively required by current FlutterSceneLifeCycle.
-for pair in "skia 0e5d8d1be81b22f5529a41cf4810dd89b63527ba https://skia.googlesource.com/skia.git include src/base" "dart a1c36d80a694895d4174b7229251261d7d524d2d https://github.com/dart-lang/sdk.git runtime/include"; do
+for pair in "skia 0e5d8d1be81b22f5529a41cf4810dd89b63527ba https://skia.googlesource.com/skia.git include src modules third_party" "dart a1c36d80a694895d4174b7229251261d7d524d2d https://github.com/dart-lang/sdk.git runtime"; do
   read -r name sha url paths <<< "$pair"
   p="$src/flutter/third_party/$name";mkdir -p "$p"
   git -C "$p" init -q
