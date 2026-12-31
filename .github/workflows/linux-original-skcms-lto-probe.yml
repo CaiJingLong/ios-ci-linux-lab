@@ -1,4 +1,4 @@
-name: Strict tiny original skcms LLVM LTO probe on Linux
+name: Strict original skcms LTO and hidden symbol visibility check
 on:
   push:
     branches: [engine-lto-profile-audit-20261231]
