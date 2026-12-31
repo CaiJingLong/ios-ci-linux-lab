@@ -92,9 +92,14 @@ b=umbrella.read_bytes();s=b.decode();old=split.read_text()
 (o/"existing-UserNotifications-umbrella.h").write_bytes(b)
 (o/"existing-UserNotifications-umbrella-sha.txt").write_text(sha(b)+"\n")
 assert "UNUserNotificationCenter.h" not in s, "umbrella already references split header"
-assert re.search(r"@protocol\s+UNUserNotificationCenterDelegate\b[^;]*?@end",s,re.S), "existing umbrella lacks actual protocol"
+protocol=re.search(r"(?ms)^\s*@protocol\s+UNUserNotificationCenterDelegate\b(?![ \t]*;).*?^\s*@end\b",s)
+print("ACTUAL_COMPATIBLE_NOTIFICATION_PROTOCOL",protocol.group(0) if protocol else "NONE",flush=True)
+assert protocol, "existing umbrella lacks actual protocol"
 assert "UNNotificationPresentationOptions" in s
-assert all(x in s for x in ["willPresentNotification:","didReceiveNotificationResponse:","openSettingsForNotification:"]), "existing umbrella lacks one or more exact prior delegate methods"
+assert all(x in protocol.group(0) for x in ["willPresentNotification:","didReceiveNotificationResponse:","openSettingsForNotification:"]), "existing umbrella lacks one or more exact prior delegate methods"
+enum=re.search(r"NS_OPTIONS\s*\(\s*NSUInteger\s*,\s*UNNotificationPresentationOptions\s*\)\s*\{.*?\}",s,re.S)
+print("ACTUAL_COMPATIBLE_NOTIFICATION_ENUM",enum.group(0) if enum else "NONE",flush=True)
+assert enum and all(x in enum.group(0) for x in ["UNNotificationPresentationOptionBadge","UNNotificationPresentationOptionSound","UNNotificationPresentationOptionAlert","UNNotificationPresentationOptionList","UNNotificationPresentationOptionBanner"]), "existing source enum ABI incomplete"
 new="#pragma once\n#import <UserNotifications/UserNotifications.h>\n"
 split.write_text(new)
 (o/"public-split-header-forward.patch").write_text("".join(difflib.unified_diff(old.splitlines(True),new.splitlines(True),fromfile="prior-duplicate-declarations",tofile="existing-actual-umbrella-forward")))
