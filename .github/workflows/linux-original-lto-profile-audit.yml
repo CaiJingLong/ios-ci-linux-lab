@@ -1,4 +1,4 @@
-name: Audit raw original LLVM LTO and native profile variants
+name: Audit raw bitstream and original LLVM LTO profile variants
 on:
   push:
     branches: [engine-lto-profile-audit-20261231]
@@ -20,7 +20,7 @@ jobs:
           curl -fLsS --retry 2 --max-time 600 "https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-amd64/+/git_revision:07d67299a15ce03b053736e2d31a668ee0576987" -o "$RUNNER_TEMP/lto-audit-clang.zip"
           echo "6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3  $RUNNER_TEMP/lto-audit-clang.zip" | sha256sum -c
           unzip -q "$RUNNER_TEMP/lto-audit-clang.zip" -d "$RUNNER_TEMP/lto-audit-llvm"
-          "$RUNNER_TEMP/lto-audit-llvm/bin/llvm-dis" --version
+          "$RUNNER_TEMP/lto-audit-llvm/bin/clang" --version
       - name: Decode original bitcode metadata without lowering and inspect native variant evidence
         env:
           GH_TOKEN: ${{ github.token }}
