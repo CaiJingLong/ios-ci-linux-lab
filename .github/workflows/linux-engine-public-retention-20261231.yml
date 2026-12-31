@@ -1,4 +1,4 @@
-name: Preserve expiring verified public Engine link bytes
+name: Preserve bounded first expiring public Engine link bytes
 on:
   push:
     branches: [engine-retention-public-exact-20261231]
@@ -21,7 +21,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: success()
         with:
-          name: engine-public-retained-link-inputs-20261231
+          name: engine-public-retained-link-inputs-20261231-bounded
           path: lab-output/public-engine-retention/payload
           compression-level: 0
           retention-days: 90
@@ -29,7 +29,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: engine-public-retention-plan-20261231
+          name: engine-public-retention-plan-20261231-bounded
           path: lab-output/public-engine-retention/report
           retention-days: 90
           if-no-files-found: warn
