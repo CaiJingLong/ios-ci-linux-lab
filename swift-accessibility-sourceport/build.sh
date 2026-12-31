@@ -272,5 +272,65 @@ assert s.count(old)==1
 p.write_text(s.replace(old,new))
 PY
 cp "$nsprocess" "$out/NSProcessInfo.after-viewcontroller.h"
-echo "PHASE actual full current FlutterViewController compile probe, no fake Keyboard provider"
+# Public Apple documentation specifies iOS 16.0 class availability. Exact
+# same-pin official normal and extension builds bind this class weakly.
+# Compatibility header previously omitted the source availability attribute.
+orientation="$sdk/System/Library/Frameworks/UIKit.framework/Headers/UIOrientation.h"
+test "$(git hash-object "$orientation")" = fac1ed21206aee6f122aa9043adaf99429d4f802
+cp "$orientation" "$out/UIOrientation.before-ios16.h"
+python3 - "$orientation" <<'PY'
+import pathlib,sys
+p=pathlib.Path(sys.argv[1]);s=p.read_text()
+old="@interface UIWindowSceneGeometryPreferencesIOS : UIWindowSceneGeometryPreferences"
+new="__attribute__((availability(ios,introduced=16.0)))\n"+old
+assert s.count(old)==1 and s.count(new)==0
+p.write_text(s.replace(old,new,1))
+PY
+cp "$orientation" "$out/UIOrientation.after-ios16.h"
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18290682046/zip" > "$work/official-release-imports.zip"
+echo "eb84fb0878c4e34cdcae263d30619b37f1b5e0fa9a384a4bcc8af3078396ae21  $work/official-release-imports.zip" | sha256sum -c
+unzip -p "$work/official-release-imports.zip" public-import-contract.json > "$work/official-release-imports.json"
+python3 - "$work/official-release-imports.json" "$out/ios16-class-provider-evidence.json" <<'PY'
+import sys,pathlib,json
+d=json.loads(pathlib.Path(sys.argv[1]).read_text())
+assert d["engine"]=="95122026668d749d712dbdb069255e7385e5029f" and len(d["records"])==2
+symbol="_OBJC_CLASS_$_UIWindowSceneGeometryPreferencesIOS"
+e={}
+for variant,r in d["records"].items():
+ obs=r["observed_imports"][symbol]
+ assert all(x["weak_reference"] and x["install_name"]=="/System/Library/Frameworks/UIKit.framework/UIKit" for x in obs)
+ assert {x["source"] for x in obs}=={"LC_DYSYMTAB.nlist","LC_DYLD_CHAINED_FIXUPS.import"}
+ e[variant]=obs
+pathlib.Path(sys.argv[2]).write_text(json.dumps({"symbol":symbol,"introduced":"iOS 16.0","public_documentation":"https://developer.apple.com/documentation/uikit/uiwindowscene/geometrypreferences/ios.md","official_artifact":18290682046,"observations":e},indent=2)+"\n")
+PY
+mkdir -p "$out/ios16-class-proof"
+cat > "$out/ios16-class-proof/guarded.m" <<'EOF'
+#import <UIKit/UIKit.h>
+id make_geometry_preferences(void) {
+  if (@available(iOS 16.0, *)) {
+    return [[UIWindowSceneGeometryPreferencesIOS alloc] initWithInterfaceOrientations:UIInterfaceOrientationMaskPortrait];
+  }
+  return nil;
+}
+EOF
+cat > "$out/ios16-class-proof/unguarded.m" <<'EOF'
+#import <UIKit/UIKit.h>
+id make_geometry_preferences(void) {
+  return [[UIWindowSceneGeometryPreferencesIOS alloc] initWithInterfaceOrientations:UIInterfaceOrientationMaskPortrait];
+}
+EOF
+proof="$out/ios16-class-proof"
+for min in 15.0 16.0; do
+  "$clang_dir/bin/clang" -target arm64-apple-ios$min -isysroot "$sdk" -fobjc-arc -fblocks -Werror=unguarded-availability -c "$proof/guarded.m" -o "$proof/guarded-ios$min.o"
+  "$clang_dir/bin/llvm-nm" -m "$proof/guarded-ios$min.o" > "$proof/guarded-ios$min.symbols.txt"
+done
+grep -E 'weak external.*_OBJC_CLASS_[$]_UIWindowSceneGeometryPreferencesIOS' "$proof/guarded-ios15.0.symbols.txt"
+grep -E 'external.*_OBJC_CLASS_[$]_UIWindowSceneGeometryPreferencesIOS' "$proof/guarded-ios16.0.symbols.txt"
+if grep -E 'weak external.*_OBJC_CLASS_[$]_UIWindowSceneGeometryPreferencesIOS' "$proof/guarded-ios16.0.symbols.txt"; then exit 1; fi
+if "$clang_dir/bin/clang" -target arm64-apple-ios15.0 -isysroot "$sdk" -fobjc-arc -fblocks -Werror=unguarded-availability -fsyntax-only "$proof/unguarded.m" > "$proof/unguarded-ios15.log" 2>&1; then echo UNEXPECTED_UNGUARDED_ACCEPTANCE; exit 1; fi
+grep -F 'UIWindowSceneGeometryPreferencesIOS' "$proof/unguarded-ios15.log"
+grep -F 'unguarded-availability' "$proof/unguarded-ios15.log"
+echo IOS16_CLASS_WEAK_MIN15_STRONG_MIN16_NEGATIVE_PASS
+
+echo "PHASE actual full current FlutterViewController compile probe, precise iOS16 availability"
 python3 -u "$root/swift-accessibility-sourceport/compile.py" "$src/out/ios_release" "$clang_dir/bin" "$out" "$work"

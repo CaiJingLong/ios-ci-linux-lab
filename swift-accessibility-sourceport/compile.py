@@ -96,6 +96,26 @@ def execute(r):
    (d/(label+".txt")).write_text(syms);m[label+"_count"]=len(syms.splitlines())
   assert m["defined_count"]>0, "inactive output not a native provider"
   m["observed_undefined"]=[l.split()[0] for l in (d/"undefined.txt").read_text().splitlines() if l.split()]
+  assert m["import_only_adaptations"][0]["after_sha256"]=="5d048c30591e376b82955dd65647d925a93687774f51d906b98ae5f708f77fd0"
+  # Read direct Mach-O nlist flags; not an inferred annotation.
+  blob=native.read_bytes();n,sz=struct.unpack_from("<II",blob,16);off=32;actual=[]
+  for _ in range(n):
+   c,z=struct.unpack_from("<II",blob,off)
+   if c==2:
+    so,ns,st,ss=struct.unpack_from("<IIII",blob,off+8)
+    for j in range(ns):
+     ix,typ,sect,desc,val=struct.unpack_from("<IBBHQ",blob,so+j*16)
+     if typ&0xe0 or not typ&1:continue
+     name=blob[st+ix:blob.index(b"\0",st+ix,st+ss)].decode()
+     if name=="_OBJC_CLASS_$_UIWindowSceneGeometryPreferencesIOS":actual.append((typ,desc,val))
+   off+=z
+  assert len(actual)==1 and actual[0][0]&0xe==0 and actual[0][1]&0x40 and actual[0][2]==0,actual
+  m["ios16_geometry_preferences_class_weak_reference"]=True
+  m["ios16_geometry_preferences_class_actual_nlist"]=actual[0]
+  m["compatibility_header_delta"]="Only documented iOS16 class availability, official same-pin weak provider matches; prior source adaptation bytes unchanged"
+  m["official_weak_provider_artifact"]=18290682046
+  print("VIEWCONTROLLER_REAL_WEAK_CLASS_IMPORT",actual,flush=True)
+
   assert "_OBJC_CLASS_$_FlutterViewController" in (d/"defined.txt").read_text()
   for name in ["FlutterAccessibilityFeatures","FlutterDisplayLinkManager","FlutterSplashScreenManager","FlutterKeyboardInsetManager","FlutterUIPressProxy"]:
    assert "_OBJC_CLASS_$_"+name in m["observed_undefined"],name

@@ -1,0 +1,27 @@
+name: Correct exact ViewController iOS16 class weak import
+on:
+  push:
+    branches: [engine-viewcontroller-ios16-weak-class1]
+    paths:
+      - 'swift-accessibility-sourceport/**'
+      - '.github/workflows/engine-viewcontroller-ios16-weak-class1.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native-accessibility-current-consumer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: bash swift-accessibility-sourceport/build.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: viewcontroller-ios16-weak-class-source-port
+          path: lab-output/swift-accessibility-sourceport
+          retention-days: 90
