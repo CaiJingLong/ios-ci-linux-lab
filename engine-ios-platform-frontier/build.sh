@@ -276,5 +276,74 @@ modern_shaders f3a5ebc5e244def4fa3d58767efa64a0cdc0bae3b6a944eca63b61e2e52cc444
 HEADERS
 unzip -p "$work/metal-declarations.zip" exact-shader-declaration-header-proof.json > "$out/shader-declaration-evidence/proof.json"
 unzip -p "$work/metal-declarations.zip" shader-consumer-unresolved-imports.json > "$out/shader-declaration-evidence/prior-unresolved-imports.json"
+
+echo "PHASE reuse exact previously verified CoreVideo/cache compatibility and CAMetalLayer headers"
+python3 - "$sdk" "$out" <<'PY'
+import pathlib,sys,re,difflib,subprocess
+sdk,out=map(pathlib.Path,sys.argv[1:]); cv=sdk/'System/Library/Frameworks/CoreVideo.framework/Headers'; cm=sdk/'System/Library/Frameworks/CoreMedia.framework/Headers/CoreMedia.h'
+expected={'CVPixelBuffer.h':'a54877f1bfa387fb0deb7db9af4e73b2fa1b6fa7','CVImageBuffer.h':'880c9840fbf652c286813c0113e8f577c9c4c58c','CVBuffer.h':'66018670886758140758b53a8fc84315331b7199'}
+for name,sha in expected.items():
+    p=cv/name; assert p.is_file()
+    assert subprocess.check_output(['git','hash-object',str(p)],text=True).strip()==sha,(name,sha)
+    (out/(name+'.public-isim')).write_bytes(p.read_bytes())
+assert 'typedef CVImageBufferRef CVPixelBufferRef;' in (cv/'CVPixelBuffer.h').read_text()
+assert 'typedef CVBufferRef CVImageBufferRef;' in (cv/'CVImageBuffer.h').read_text()
+assert 'typedef struct CV_BRIDGED_TYPE(id) __CVBuffer *CVBufferRef;' in (cv/'CVBuffer.h').read_text()
+# No duplicate, guessed or competing definition of Apple's opaque cache type.
+cache=cv/'CVMetalTextureCache.h'; assert not cache.exists(),cache
+assert not any(re.search(r'typedef[^;]+\bCVMetalTextureCacheRef\s*;',p.read_text(errors='replace')) for p in cv.glob('*.h'))
+cache_text='''#pragma once
+// Apple CoreVideo public declared function signatures and nominal opaque reference;
+// no implementations or private object layout.
+// https://developer.apple.com/documentation/corevideo/cvmetaltexturecache?language=objc
+#include <CoreVideo/CVImageBuffer.h>
+typedef struct __CVMetalTextureCache * CVMetalTextureCacheRef;
+#ifdef __OBJC__
+#import <Metal/Metal.h>
+typedef CVImageBufferRef CVMetalTextureRef;
+__BEGIN_DECLS
+CV_EXPORT void CVMetalTextureCacheFlush(CVMetalTextureCacheRef textureCache, CVOptionFlags options);
+CV_EXPORT CVReturn CVMetalTextureCacheCreateTextureFromImage(CFAllocatorRef allocator,
+    CVMetalTextureCacheRef textureCache, CVImageBufferRef sourceImage,
+    CFDictionaryRef textureAttributes, MTLPixelFormat pixelFormat, size_t width,
+    size_t height, size_t planeIndex, CVMetalTextureRef* textureOut);
+CV_EXPORT id<MTLTexture> CVMetalTextureGetTexture(CVMetalTextureRef image);
+__END_DECLS
+#endif
+'''
+cache.write_text(cache_text)
+s=cm.read_text();new=s+'\n// Explicit CoreVideo imports for original public FlutterTexture protocol.\n#include <CoreVideo/CVPixelBuffer.h>\n#include <CoreVideo/CVMetalTextureCache.h>\n'
+cm.write_text(new)
+patch=''.join(difflib.unified_diff(s.splitlines(True),new.splitlines(True),'CoreMedia.before.h','CoreMedia.after.h'))+''.join(difflib.unified_diff([],cache_text.splitlines(True),'/dev/null','CVMetalTextureCache.h'))
+(out/'public-corevideo-opaque-import.patch').write_text(patch)
+(out/'public-corevideo-evidence.txt').write_text('Existing source-pinned isim v0.36.0 CVBuffer.h, CVImageBuffer.h, CVPixelBuffer.h. Apple developer public exact nominal typedef docs:\nhttps://developer.apple.com/documentation/CoreVideo/CVPixelBuffer?changes=l_2&language=objc\nhttps://developer.apple.com/documentation/corevideo/cvimagebuffer?language=objc\nhttps://developer.apple.com/documentation/corevideo/cvmetaltexturecache?changes=lat_7_5_6&language=objc\nhttps://developer.apple.com/documentation/corevideo/cvmetaltexture?language=objc\nhttps://developer.apple.com/documentation/corevideo/cvmetaltexturecacheflush%28_%3A_%3A%29?language=objc\nhttps://developer.apple.com/documentation/corevideo/cvmetaltexturecachecreatetexturefromimage%28_%3A_%3A_%3A_%3A_%3A_%3A_%3A_%3A_%3A%29?language=objc\nhttps://developer.apple.com/documentation/corevideo/cvmetaltexturegettexture%28_%3A%29?language=objc\nExisting original Flutter source and imports are unchanged. Only public declarations, no implementation or private layout.\n')
+print('COREVIDEO_PUBLIC_ALIASES_RESTORED',flush=True)
+PY
+unzip -p "$work/metal-declarations.zip" public-corevideo-create-declaration.json > "$out/public-corevideo-create-declaration.json"
+unzip -p "$work/metal-declarations.zip" public-corevideo-create-declaration.patch > "$out/public-corevideo-create-declaration.patch"
+python3 - "$sdk" "$out" <<'PY'
+import difflib,json,pathlib,re,subprocess,sys
+sdk,out=map(pathlib.Path,sys.argv[1:])
+doc=json.loads((out/"public-corevideo-create-declaration.json").read_text());decl=doc["actual_objc_declaration"]
+assert doc["precise_identifier"]=="c:@F@CVMetalTextureCacheCreate" and doc["no_implementation"] is True
+assert decl.endswith(";") and "{" not in decl and decl.count("CVMetalTextureCacheCreate")==1
+cache=sdk/"System/Library/Frameworks/CoreVideo.framework/Headers/CVMetalTextureCache.h"
+before=cache.read_text();assert "CVMetalTextureCacheCreate(" not in before
+anchor="CV_EXPORT void CVMetalTextureCacheFlush";assert before.count(anchor)==1
+after=before.replace(anchor,decl+"\n"+anchor)
+# Exact earlier producer patch content (same before and after) recovered from hash-pinned public metadata.
+old_patch="".join(difflib.unified_diff(before.splitlines(True),after.splitlines(True),fromfile="prior-public-compatibility",tofile="documented-cache-create"))
+assert old_patch==(out/"public-corevideo-create-declaration.patch").read_text()
+cache.write_text(after)
+cam=sdk/"System/Library/Frameworks/QuartzCore.framework/Headers/CAMetalLayer.h"
+assert subprocess.check_output(["git","hash-object",str(cam)],text=True).strip()=="fa0b35686c9b51dd4f0dc7f3a01c6727b3913d82"
+(out/"CAMetalLayer.public.h").write_bytes(cam.read_bytes())
+for framework in ["UIKit","QuartzCore"]:
+ p=sdk/f"System/Library/Frameworks/{framework}.framework/Headers/{framework}.h"
+ before=p.read_text();anchor="#import <QuartzCore/CAMetalLayer.h>"
+ if anchor not in before:p.write_text(before+"\n"+anchor+"\n")
+ (out/(framework+".CAMetalLayer-import.patch")).write_text("".join(difflib.unified_diff(before.splitlines(True),p.read_text().splitlines(True),fromfile="before",tofile="compat")))
+PY
+
 echo "PHASE exact current iOS integration implementation group $FRONTIER_GROUP"
 python3 -u "$root/engine-ios-platform-frontier/compile.py" "$src/out/ios_release" "$clang_dir/bin" "$out" "$work" "$FRONTIER_GROUP"

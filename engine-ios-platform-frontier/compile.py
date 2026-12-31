@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Real current iOS platform integration and Metal source-port implementation groups."""
-import concurrent.futures,hashlib,json,os,pathlib,shlex,shutil,struct,subprocess,sys
+import concurrent.futures,hashlib,json,os,pathlib,re,shlex,shutil,struct,subprocess,sys
 build,tools,out,work=map(lambda p:pathlib.Path(p).resolve(),sys.argv[1:5]);group=sys.argv[5]
 rows=json.loads((out/"darwin-common-exact-missing.json").read_text())
 assert len(rows)==48
