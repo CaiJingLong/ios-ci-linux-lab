@@ -1,0 +1,129 @@
+name: Actual public EngineGroup and HeadlessDartRunner consumers
+on:
+  push:
+    branches: [engine-enginegroup-headless-sourceport-20261231]
+    paths: ['.github/workflows/engine-enginegroup-headless-sourceport.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  enginegroup-headless:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify exact canonical3035 and strict unrepresented slots plus prior real bridge contract evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18328778246/zip" > "$RUNNER_TEMP/semantics-canonical.zip"
+          echo '8ac2845f917dc0d3edf4b762629bf144df66e4f6b83a9559d57632d37670da80  '"$RUNNER_TEMP/semantics-canonical.zip" | sha256sum -c
+          unzip -p "$RUNNER_TEMP/semantics-canonical.zip" symbol-provider-index.sqlite > "$RUNNER_TEMP/semantics-canonical.sqlite"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18331154188/zip" > "$RUNNER_TEMP/final-slots.zip"
+          echo 'a85064513806d9ca285ff73c8b69a9d2ca044199b607106448f34c8fffc06493  '"$RUNNER_TEMP/final-slots.zip" | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18327583139/zip" > "$RUNNER_TEMP/prior-contracts.zip"
+          echo '9a434c90ee1b6296ccfdae0f4a42b0acfecde1c66e5b884e5f4c712762b9ebe4  '"$RUNNER_TEMP/prior-contracts.zip" | sha256sum -c
+          mkdir -p lab-output/engine-flutter-view-exact
+          python3 - "$RUNNER_TEMP" lab-output/engine-flutter-view-exact <<'PY'
+          import json,pathlib,zipfile,sys
+          work,out=map(pathlib.Path,sys.argv[1:])
+          report=json.loads(zipfile.ZipFile(work/"final-slots.zip").read("exact-residual-inventory.json"))
+          assert report["actual_unrepresented_count"]==5 and report["proof_only_excluded_count"]==3
+          names={r["ordered_identity"]["target"].split("/")[-1] for r in report["unrepresented"]}
+          assert {"flutter_framework_source.FlutterEngineGroup.o","flutter_framework_source.FlutterHeadlessDartRunner.o"}<=names
+          prior=zipfile.ZipFile(work/"prior-contracts.zip")
+          manifest=json.loads(prior.read("manifest.json"))
+          assert manifest["native_verified"]==2 and manifest["modified_port_candidates"]==2 and manifest["canonical_candidates"]==0
+          (out/"prior-real-contract-adaptations.json").write_bytes(prior.read("explicit-contract-header-adaptations.json"))
+          PY
+      - name: Compile actual complete current EngineGroup and HeadlessDartRunner unchanged bodies via tested explicit headers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PATCH_PY'
+          from pathlib import Path
+          p=Path("engine-flutter-view-exact/compile.py");s=p.read_text()
+          s=s.replace('selection={"flutter_framework_source.FlutterView.o":"af49675c6b2341715c3dd81930c9a61d814bd5d9"}','selection={"flutter_framework_source.FlutterEngineGroup.o":"3202c195d9db2b933719dd72c2c2ed6182e67e17","flutter_framework_source.FlutterHeadlessDartRunner.o":"f85da98240a17168f35db54d5b6d921c8af10864"}')
+          anchor='assert len(rows)==len(selection)'
+          assert s.count(anchor)==1
+          s=s.replace(anchor,anchor+r'''
+          import sqlite3,difflib
+          db=sqlite3.connect(str(pathlib.Path(os.environ["RUNNER_TEMP"])/"semantics-canonical.sqlite"))
+          assert db.execute("PRAGMA integrity_check").fetchone()[0]=="ok"
+          for row in rows:
+           r=db.execute("SELECT source,command_json FROM targets WHERE target=?",(row["target"],)).fetchone()
+           assert r and r[0]==row["source"] and json.loads(r[1])==json.loads(row["target_record"][3])
+           assert db.execute("SELECT COUNT(*) FROM mappings JOIN objects USING(sha256) WHERE target=? AND status IN ('verified-native','verified-ir-not-native')",(row["target"],)).fetchone()[0]==0
+          db.close()
+          tudir=(build/rows[0]["source"]).resolve().parent
+          umbrella='#import "flutter/shell/platform/darwin/ios/InternalFlutterSwift/InternalFlutterSwift.h"'
+          contracts={
+           "FlutterKeyPrimaryResponder.h":("4714fcfbf5b4af6885549de11fe1a6ecd99fddb7",'#import "FlutterUIPressProxy.h"'),
+           "FlutterKeySecondaryResponder.h":("bf06b44512c813fd4a4b7bbe66a3cf02cdabe1a5",'#import "FlutterUIPressProxy.h"'),
+           "FlutterKeyboardManager.h":("45915452bce7a509ae2006bcf36031b1a573e053",'#import "FlutterUIPressProxy.h"'),
+           "FlutterViewController_Internal.h":("39cfd9bca6456d8a5d2b8052e3843db2081ad126",'#import "FlutterUIPressProxy.h"\n#import "FlutterAccessibilityFeatures.h"\n#import "FlutterDisplayLinkManager.h"\n#import "KeyboardInsetConsumerDeclarations.h"'),
+          }
+          contract_changes={}
+          for name,(blob,replacement) in contracts.items():
+           path=tudir/name
+           assert subprocess.check_output(["git","hash-object",str(path)],text=True).strip()==blob
+           before=path.read_text();assert before.count(umbrella)==1
+           after=before.replace(umbrella,replacement);assert after.replace(replacement,umbrella)==before
+           path.write_text(after)
+           (out/(name+".import-only.patch")).write_text("".join(difflib.unified_diff(before.splitlines(True),after.splitlines(True),fromfile="upstream",tofile="explicit-profile")))
+           contract_changes[name]={"original_blob":blob,"adapted_sha256":hashlib.sha256(path.read_bytes()).hexdigest()}
+          (out/"explicit-contract-header-adaptations.json").write_text(json.dumps(contract_changes,indent=2)+"\n")
+          ''')
+          needle='  m.update(source_change="none",source_sha256=sha(p))'
+          s=s.replace(needle,needle+r'''
+            is_group=pathlib.Path(t).name=="flutter_framework_source.FlutterEngineGroup.o"
+            before=p.read_text()
+            assert "InternalFlutterSwift" not in before
+            for name in ("FlutterAccessibilityFeatures","FlutterDisplayLinkManager","FlutterKeyboardInsetManager","FlutterUIPressProxy"):assert name not in before
+            m.update(source_change="none: original TU bytes unchanged; transitive generated imports replaced by tested explicit bridge contracts only",source_sha256=sha(p),port_source_sha256=sha(p),profile="actual source-port profile; zero original canonical credit",exact_canonical_driver_replay=False,contract_header_adaptations=contract_changes)
+            assert m["source_sha256"]==m["upstream_source_sha256"]
+          ''')
+          s=s.replace('"canonical_missing_index_artifact":18292078965','"canonical_missing_index_artifact":18328778246')
+          i=s.index('  assert "_OBJC_CLASS_$_FlutterView"')
+          j=s.index('  m["status"]="verified-exact-source-native"',i)
+          s=s[:i]+r'''  defs={l.split()[0] for l in (d/"defined.txt").read_text().splitlines() if l.split()}
+            imports=set(m["observed_undefined"]);contents=native.read_bytes()
+            if is_group:
+             assert {"_OBJC_CLASS_$_FlutterEngineGroup","_OBJC_METACLASS_$_FlutterEngineGroup","_OBJC_CLASS_$_FlutterEngineGroupOptions","_OBJC_METACLASS_$_FlutterEngineGroupOptions"}<=defs
+             assert {"_OBJC_CLASS_$_FlutterEngine","_OBJC_CLASS_$_NSPointerArray"}<=imports
+             for selector in [b"makeEngineWithOptions:\0",b"makeEngineWithEntrypoint:libraryURI:initialRoute:\0",b"spawnWithEntrypoint:libraryURI:initialRoute:entrypointArgs:\0",b"weakObjectsPointerArray\0",b"compact\0",b"addPointer:\0",b"runWithEntrypoint:libraryURI:initialRoute:entrypointArgs:\0"]:assert selector in contents,selector
+            else:
+             assert {"_OBJC_CLASS_$_FlutterHeadlessDartRunner","_OBJC_METACLASS_$_FlutterHeadlessDartRunner"}<=defs
+             assert {"_OBJC_CLASS_$_FlutterEngine","_OBJC_METACLASS_$_FlutterEngine"}<=imports
+             for selector in [b"initWithName:project:\0",b"initWithName:project:allowHeadlessExecution:\0",b"initWithName:project:allowHeadlessExecution:restorationEnabled:\0"]:assert selector in contents,selector
+          '''+s[j:]
+          s=s.replace('verified-exact-source-native','verified-port-profile-native').replace('original-flutter-view-exact-source-v1','actual-enginegroup-headless-sourceport-v1').replace('"canonical_candidates":len(ok)','"canonical_candidates":0,"modified_port_candidates":len(ok)').replace('libFlutterViewExactNative','libFlutterEngineGroupHeadlessPortNative').replace('EXACT_ORIGINAL_FLUTTER_VIEW_TARGET','ACTUAL_ENGINEGROUP_HEADLESS_PROVIDER_TARGET').replace('EXACT_FLUTTER_VIEW_NATIVE','ACTUAL_ENGINEGROUP_HEADLESS_PROVIDER_NATIVE').replace('exact-source-native','port-profile-native').replace('exact-source-raw','port-profile-raw')
+          p.write_text(s)
+          p=Path("engine-flutter-view-exact/build.sh");s=p.read_text()
+          mark='echo "PHASE actual complete exact original FlutterView target, no Swift bridge modifications"'
+          assert s.count(mark)==1
+          s=s.replace(mark,r'''# Exact existing source-port contract headers from already verified consumers.
+          tudir="$src/flutter/shell/platform/darwin/ios/framework/Source"
+          while read -r head folder name blob; do
+            curl -fLsS --retry 2 --max-time 60 "https://raw.githubusercontent.com/CaiJingLong/ios-ci-linux-lab/$head/$folder/$name" -o "$tudir/$name"
+            test "$(git hash-object "$tudir/$name")" = "$blob"
+            cp "$tudir/$name" "$out/"
+          done <<'LIST'
+          64fe9a4d9932702df4ca83ce5ec1618738b21408 swift-uipress-sourceport FlutterUIPressProxy.h 7c3300fa442d2888cf188ce05b69f81b45c58084
+          b5ba9823b9119b3abd25f4f439d1ccbf6587d545 swift-accessibility-sourceport FlutterAccessibilityFeatures.h 0910f1d96731f76b0f8c2b133d3eb81045975866
+          419b100072a9194ac1e396c62bd7cbb69e849c2a swift-display-link-port FlutterDisplayLinkManager.h e46f094b3b7c5523b28d73e12652a32d336877ac
+          b5ba9823b9119b3abd25f4f439d1ccbf6587d545 swift-accessibility-sourceport KeyboardInsetConsumerDeclarations.h 17fbaf9da663c9857c65425188ecdd64ee2c57d1
+          LIST
+          '''+mark);p.write_text(s)
+          PATCH_PY
+          git diff -- engine-flutter-view-exact/ > lab-output/engine-flutter-view-exact/enginegroup-headless-probe.patch
+          python3 -m py_compile engine-flutter-view-exact/compile.py
+          bash engine-flutter-view-exact/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: actual-enginegroup-headless-sourceport
+          path: lab-output/engine-flutter-view-exact
+          retention-days: 90
