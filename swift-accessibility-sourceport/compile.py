@@ -65,6 +65,20 @@ def execute(r):
   # only, no fake implementation or generated umbrella.
   changes.append(adapt(p.parent/"FlutterViewController_Internal.h","39cfd9bca6456d8a5d2b8052e3843db2081ad126",[(umbrella,'#import "FlutterUIPressProxy.h"\n#import "FlutterAccessibilityFeatures.h"\n#import "FlutterDisplayLinkManager.h"\n#import "FlutterSplashScreenManager.h"\n#import "KeyboardInsetConsumerDeclarations.h"')]))
   m["import_only_adaptations"]=changes
+  # Exact source port of one local comparison, using official native
+  # fcmp/fccmp behavior, not a synthesized CoreGraphics implementation.
+  before_body=p.read_text()
+  assert sha(p)=="5d048c30591e376b82955dd65647d925a93687774f51d906b98ae5f708f77fd0"
+  oldpoint="CGPointEqualToPoint(oldLocation, _mouseState.location)"
+  newpoint="(oldLocation.x == _mouseState.location.x && oldLocation.y == _mouseState.location.y)"
+  assert before_body.count(oldpoint)==1 and "CGPoint oldLocation = _mouseState.location;" in before_body
+  after_body=before_body.replace(oldpoint,newpoint,1)
+  assert after_body.replace(newpoint,oldpoint,1)==before_body
+  p.write_text(after_body)
+  (d/"FlutterViewController.point-only.patch").write_text("".join(difflib.unified_diff(before_body.splitlines(True),after_body.splitlines(True),fromfile="prior-port/FlutterViewController.mm",tofile="point-port/FlutterViewController.mm")))
+  m["body_only_adaptation"]={"before_sha256":"5d048c30591e376b82955dd65647d925a93687774f51d906b98ae5f708f77fd0","after_sha256":sha(p),"exact_semantic_basis":"official ARM64 fcmp/fccmp x/y comparison, NaN unequal, signed zero equal","official_binary_evidence":"official-point-log-instruction-proof.json"}
+  m["source_change"]="Prior exact import-only adaptations plus one source-local x/y comparison matching actual same-pin binary; compatibility header corrects weak class and severity-specific log ABI. No other source body changes."
+
   (d/"port-profile-FlutterViewController.mm").write_text(p.read_text())
   drv=subprocess.run(cmd+["-###"],cwd=build,text=True,capture_output=True,check=True,timeout=30)
   cc1=[shlex.split(l) for l in (drv.stdout+drv.stderr).splitlines() if '"-cc1"' in l]
@@ -97,6 +111,10 @@ def execute(r):
   assert m["defined_count"]>0, "inactive output not a native provider"
   m["observed_undefined"]=[l.split()[0] for l in (d/"undefined.txt").read_text().splitlines() if l.split()]
   assert m["import_only_adaptations"][0]["after_sha256"]=="5d048c30591e376b82955dd65647d925a93687774f51d906b98ae5f708f77fd0"
+  assert "_CGPointEqualToPoint" not in m["observed_undefined"] and "__os_log_impl" not in m["observed_undefined"]
+  assert "__os_log_error_impl" in m["observed_undefined"] and "_os_log_type_enabled" in m["observed_undefined"]
+  m["point_and_log_provider_repair"]="Exact point comparison local; observed system severity-specific log symbol and guard retained; no fake provider"
+  print("VIEWCONTROLLER_POINT_LOG_REAL_IMPORTS_PASS",flush=True)
   # Read direct Mach-O nlist flags; not an inferred annotation.
   blob=native.read_bytes();n,sz=struct.unpack_from("<II",blob,16);off=32;actual=[]
   for _ in range(n):

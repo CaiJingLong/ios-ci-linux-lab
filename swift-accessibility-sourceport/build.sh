@@ -332,5 +332,75 @@ grep -F 'UIWindowSceneGeometryPreferencesIOS' "$proof/unguarded-ios15.log"
 grep -F 'unguarded-availability' "$proof/unguarded-ios15.log"
 echo IOS16_CLASS_WEAK_MIN15_STRONG_MIN16_NEGATIVE_PASS
 
-echo "PHASE actual full current FlutterViewController compile probe, precise iOS16 availability"
+# Independent same-pin official binary machine-word evidence, only exact
+# verified open-source release member (HTTP Range) and no SDK.
+python3 "$root/engine-viewcontroller-point-log-abi-port1/verify-official.py" "$out"
+logheader="$sdk/usr/include/os/log.h"
+test "$(git hash-object "$logheader")" = 685fc6cfe982a3f68bcd9563a62249652a0722ea
+cp "$logheader" "$out/os-log.before.h"
+python3 - "$logheader" <<'PY'
+import pathlib,sys
+p=pathlib.Path(sys.argv[1]);s=p.read_text()
+decl="void _os_log_impl(void *dso, os_log_t log, os_log_type_t type, const char *format, uint8_t *buf, uint32_t size);"
+error_decl=decl.replace("_os_log_impl","_os_log_error_impl",1)
+old="#define os_log_error(log, format, ...) os_log_with_type(log, OS_LOG_TYPE_ERROR, format, ##__VA_ARGS__)"
+start=s.index("#define os_log_with_type(");end=s.index("#define os_log(log,",start)
+generic=s[start:end].rstrip("\n")
+special=generic.replace("os_log_with_type(log, type, format, ...)","os_log_error(log, format, ...)",1).replace("os_log_type_t _isim_type = (type);","os_log_type_t _isim_type = OS_LOG_TYPE_ERROR;",1).replace("_os_log_impl(","_os_log_error_impl(",1)
+assert s.count(decl)==1 and s.count(old)==1 and s.count(error_decl)==0
+assert "os_log_type_enabled(_isim_log, _isim_type)" in special and "__builtin_os_log_format_buffer_size" in special and "__builtin_os_log_format" in special
+assert "_os_log_error_impl(&__dso_handle, _isim_log, _isim_type, format," in special
+after=s.replace(decl,decl+"\n"+error_decl,1).replace(old,special,1)
+assert after.replace(special,old,1).replace(decl+"\n"+error_decl,decl,1)==s
+p.write_text(after)
+PY
+cp "$logheader" "$out/os-log.after.h"
+mkdir -p "$out/point-log-proof"
+proof="$out/point-log-proof"
+cat > "$proof/log.m" <<'EOF'
+#import <Foundation/Foundation.h>
+#import <os/log.h>
+void test_geometry_log(NSError* error) {
+  os_log_error(OS_LOG_DEFAULT, "Failed to change device orientation: %@", error);
+}
+EOF
+"$clang_dir/bin/clang" -target arm64-apple-ios15.0 -isysroot "$sdk" -fobjc-arc -fblocks -O2 -S -emit-llvm "$proof/log.m" -o "$proof/log.ll"
+"$clang_dir/bin/clang" -target arm64-apple-ios15.0 -isysroot "$sdk" -fobjc-arc -fblocks -O2 -c "$proof/log.m" -o "$proof/log.o"
+"$clang_dir/bin/llvm-nm" -m "$proof/log.o" > "$proof/log-nm.txt"
+python3 - "$proof/log.ll" <<'PY'
+import pathlib,re,sys
+s=pathlib.Path(sys.argv[1]).read_text()
+calls=[l for l in s.splitlines() if "call" in l and "@_os_log_error_impl(" in l]
+assert len(calls)==1,calls
+assert re.search(r"i8 [^,]*\b16,",calls[0]) and re.search(r"i32 [^)]*\b12\)",calls[0]),calls
+guard=[l for l in s.splitlines() if "call" in l and "@os_log_type_enabled(" in l]
+assert len(guard)==1 and re.search(r"i8 [^)]*\b16\)",guard[0]),guard
+assert "@_os_log_impl(" not in s and "Failed to change device orientation: %@" in s
+# Exact packed privacy/object header bytes 0x08400102 from original call:
+# clang may emit a single i32 or two adjacent i16 constants.
+assert ("store i32 138412290" in s or ("store i16 258" in s and "store i16 2112" in s) or ("store i8 2" in s and "store i8 1" in s and "store i8 64" in s and "store i8 8" in s)),s
+print("LOG_SEVERITY_16_BUFFER_12_EXACT_HEADER_GUARD_PASS")
+PY
+grep -F '__os_log_error_impl' "$proof/log-nm.txt"
+if grep -F '__os_log_impl' "$proof/log-nm.txt"; then exit 1; fi
+cat > "$proof/points.cc" <<'EOF'
+#include <cassert>
+#include <limits>
+struct Point { double x,y; };
+bool same(Point oldLocation, Point currentLocation) {
+  return oldLocation.x == currentLocation.x && oldLocation.y == currentLocation.y;
+}
+int main() {
+  double q=std::numeric_limits<double>::quiet_NaN(),inf=std::numeric_limits<double>::infinity();
+  assert(same({1,2},{1,2})); assert(!same({1,2},{2,2})); assert(!same({1,2},{1,3}));
+  assert(same({+0.0,-0.0},{-0.0,+0.0}));
+  assert(!same({q,1},{q,1})); assert(!same({1,q},{1,q})); assert(!same({q,1},{0,1}));
+  assert(same({inf,-inf},{inf,-inf})); assert(!same({inf,1},{-inf,1})); assert(!same({1,inf},{1,-inf}));
+}
+EOF
+g++ -std=c++20 -O2 -fno-fast-math "$proof/points.cc" -o "$work/point-test"
+"$work/point-test"
+echo POINT_EQUALITY_NAN_ZERO_INFINITY_PASS | tee "$proof/point-test.log"
+
+echo "PHASE actual full current FlutterViewController compile probe, point and severity ABI correction"
 python3 -u "$root/swift-accessibility-sourceport/compile.py" "$src/out/ios_release" "$clang_dir/bin" "$out" "$work"
