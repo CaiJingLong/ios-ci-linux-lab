@@ -48,7 +48,7 @@ obj={r["sha256"]:dict(r) for r in db.execute("SELECT * FROM objects")}
 arts={r["id"]:dict(r) for r in db.execute("SELECT * FROM artifacts")}
 lower=fetch(18320513967,"1c7ace9ff8c559be32c0feb041100722d45105e97853998301358b228fbc7990",3854318,52945485386,"8b9cab2aaa776df4bebac2ea2cfb0abe531a0f7b")
 with zipfile.ZipFile(lower) as z:
-    lr=json.loads(z.read("lowering-results.json"));ls=json.loads(z.read("summary.json"));delta=json.loads(z.read("closure-delta.json"))
+    lr=json.loads(z.read("lowering-results.json"));ls=json.loads(z.read("summary.json"));lowering_closure_delta=json.loads(z.read("closure-delta.json"))
     bundle=z.read("lowered-native.tar.gz")
 assert sha(bundle)==ls["native_payload_sha256"]=="4e1c76d699188a652a80b2f4b506a351da99b692de2dbe15e4005ee4c1fb362a"
 assert ls["native_lowering_succeeded"]==64 and ls["actual_old_potential_names_resolved"]==143 and ls["ir_to_native_missing_definition_target_count"]==13
@@ -64,6 +64,15 @@ for r in rows:
     else:missing.append({"target":t,"status":r["status"],"source":r["source"]})
 assert len(native)==3017 and len(rawir)==64 and len(missing)==57 and len(excluded)==3
 original_native={h for t,h in native.items() if t not in rawir}
+
+# Fail closed on exact prior closure schema and count before large retention hydration.
+assert {"resolved","introduced"}<=set(lowering_closure_delta)
+assert all(isinstance(lowering_closure_delta[k],list) and all(isinstance(x,str) for x in lowering_closure_delta[k]) for k in ("resolved","introduced"))
+closure=fetch(18320198957,"140190cd5c5cf8eec3773b585a0d84fdf1bb89293c825e7ed57a4f14171d8bd4",970008,52945070215,"23f6f4e732ddabc7feebf18eeb48508730accb17")
+with zipfile.ZipFile(closure) as z: prior=json.loads(z.read("whole-native-eager-unresolved.json"))
+base_provider_names=({x["symbol"] for x in prior}-set(lowering_closure_delta["resolved"]))|set(lowering_closure_delta["introduced"])
+assert len(base_provider_names)==758
+print("PREHYDRATION_CLOSURE_SCHEMA_OK",len(base_provider_names),flush=True)
 original_want=original_native|set(rawir.values())
 lower_want={native[t] for t in rawir};assert len(lower_want)==64
 blob=ROOT/"objects";blob.mkdir()
@@ -209,7 +218,7 @@ for aid,digest,oldn,oldo,n,o,removed,added in cabi3_specs:
         assert m["control_matches_prior_all_defined_and_undefined_symbols"] and m["native_sha256"]==n and m["original_sha256"]==o
         assert (t not in overlay_ir or overlay_ir[t]==oldo) and (t not in rawir or rawir[t]==oldo)
         for kind in ("raw_symbol_delta","native_symbol_delta"):
-            delta=m[kind];assert set(delta["removed"])==removed and set(delta["added"])==added and delta["defined_symbols_unchanged"]
+            cabi_delta=m[kind];assert set(cabi_delta["removed"])==removed and set(cabi_delta["added"])==added and cabi_delta["defined_symbols_unchanged"]
         save(n,z.read(m["native_path"]),aid,m["native_path"],"native")
         save(o,z.read(m["original_path"]),aid,m["original_path"],"ir")
         native[t]=n;overlay_ir[t]=o;cabi3.append(m)
@@ -470,12 +479,13 @@ write(OUT/"supplemental-compiler-rt-provider.json",{"actual_compiler_rt":cr,"exi
 cg_specs=[
 (18328352721,"0d38b7af9943eeea1a035ed0e4335bad7ae40cda39c01ed24750fa38f51786a1",origbase+"FlutterView.o","97adcfdf16cfb54a0b1b50dad1eabe2727b171fc6ab6be9f84064f38373bf6b9","f2484df3de684b3490d85c2f2e7c96acd7b7fbe493f57a9163dfde7485cbe5ac",{"_CGSizeEqualToSize"}),
 (18328362429,"c24477f7d0b0f0105c9e556a598cfd84b8db9aa77ea9f4d4160b637a7463965c",origbase+"FlutterEngine.o","79013d39f8b7d443936a5bec5f61cab6ec85310552cc1566ce0ef0a75078faba","f0e27fcc361453ffe9e6dc1da74c392661b4ebab9ea69a46f20cb4c49d5afc58",{"_CGSizeEqualToSize"}),
-(18327559234,"3feae8e92f11df5f46227fb1620d6fbe52f686a80c2eefa37475c17fb6c5c8d6",origbase+"FlutterPlatformViews.o","e847ebc0c452eb1972fd75948c0f4fada8ed663125b8a1f0a04ce30245bd0830","df8db7e6299b3fb38c15ffd98f029c3f3a599172744eddaf204eb4ca3fafd28b",{"_CGAffineTransformMake"})]
+(18327559234,"3feae8e92f11df5f46227fb1620d6fbe52f686a80c2eefa37475c17fb6c5c8d6",origbase+"FlutterPlatformViews.o","e847ebc0c452eb1972fd75948c0f4fada8ed663125b8a1f0a04ce30245bd0830","df8db7e6299b3fb38c15ffd98f029c3f3a599172744eddaf204eb4ca3fafd28b",{"_CGAffineTransformMake"}),
+(18329037010,"1f8430c14bf989531a120cf1df9e7733e4f264a8f0be24eddf30bcb95903abd1","obj/flutter/shell/platform/darwin/ios/flutter_framework_source.ios_surface_metal_impeller.o","e238509d6f0d53bcd2ca63fa01e3ca59dcdf4d928b40bed23612a1fe92dbe710","039caac56b0f61545634e6f435870d996c015493f7e78acf1a3562af6c67ee53",{"_CGSizeEqualToSize"})]
 cg_overlays=[]
 def nit(h,flag):
     return {l.split()[0] for l in subprocess.check_output([str(TOOLS/"llvm-nm"),"--extern-only",flag,"--format=posix",str(stored[h])],text=True).splitlines() if l.split()}
 for aid,digest,t,n,o,removed in cg_specs:
-    p=fetch(aid,digest,run=52962133441)
+    p=fetch(aid,digest,run=52962607366 if aid==18329037010 else 52962133441)
     with zipfile.ZipFile(p) as z:
         m=json.loads(z.read("manifest.json"))
         assert m["status"]=="verified-actual-source-local-geometry-overlay" and m["target"]==t and m["source_change_vs_prior"]=="none" and m["historical_driver_unchanged_vs_prior"] and m["canonical_new_target_count"]==0 and m["official_geometry_evidence_artifact"]==18328477285 and m["official_geometry_evidence_zip_sha256"]=="84f48ef7829ff8902a26d68f1b7fe647bb6c556c4fa4ff1b8329748c5c9855f2"
@@ -488,12 +498,37 @@ for aid,digest,t,n,o,removed in cg_specs:
         assert nit(oldn,"--undefined-only")-nit(n,"--undefined-only")==removed and not nit(n,"--undefined-only")-nit(oldn,"--undefined-only")
         assert nit(oldo,"--undefined-only")-nit(o,"--undefined-only")==removed and not nit(o,"--undefined-only")-nit(oldo,"--undefined-only")
         batch_add[t]=n;batch_raw[t]=o;cg_overlays.append(m)
+
+# Genuine selected native-only Skia font consumer correction; preserve its
+# native-only slot in both replay modes (original raw was not selected).
+skia_t="obj/flutter/third_party/skia/src/ports/fontmgr_mac_ct.SkScalerContext_mac_ct.o"
+skia_old="677767a1e717df743fa5f3c00a279bcfc132e478fedd931dbcd2ec01c3d39835"
+skia_rawold="b0c77cbcbf3d23a308257e30c238db956475b7a25a2f68d6023fe8042e9deb16"
+skia_new="e0da50f6006270f47ba62e6f68302a13ff8f6ee4728b19bf6b2bef27e644d84d"
+skia_rawnew="62f6470195a7b6280085fd4bb748e03b35e16ec01691314f816752f586e7f841"
+skia_removed={"_CGAffineTransformMake","_CGSizeApplyAffineTransform"}
+assert native[skia_t]==skia_old and skia_t not in rawir and skia_t not in overlay_ir
+p=fetch(18329485617,"2243348fe6f704c6c095f2ad7c20b2172718865e3353f60809f3f4f7dd19e717",run=52962515685)
+with zipfile.ZipFile(p) as z:
+    m=json.loads(z.read("manifest.json"))
+    assert m["status"]=="verified-actual-source-local-geometry-overlay" and m["target"]==skia_t and m["source_change_vs_prior"]=="none" and m["historical_driver_unchanged_vs_prior"] and m["canonical_new_target_count"]==0
+    assert m["old_native_sha256"]==m["control_native_sha256"]==skia_old and m["old_raw_sha256"]==m["control_raw_sha256"]==skia_rawold
+    assert m["native_sha256"]==skia_new and m["original_sha256"]==skia_rawnew
+    for field in ["native_symbol_delta","raw_symbol_delta"]:
+        d=m[field];assert set(d["removed"])==skia_removed and not d["added"] and d["external_defined_unchanged"] and not d["local_defined_removed"] and not d["local_defined_added"]
+    save(skia_new,z.read("corrected-native/"+skia_t),18329485617,"corrected-native/"+skia_t,"native")
+    save(skia_rawnew,z.read("corrected-raw/"+skia_t),18329485617,"corrected-raw/"+skia_t,"ir")
+    assert nit(skia_old,"--defined-only")==nit(skia_new,"--defined-only")
+    assert nit(skia_old,"--undefined-only")-nit(skia_new,"--undefined-only")==skia_removed and not nit(skia_new,"--undefined-only")-nit(skia_old,"--undefined-only")
+    assert not (skia_removed&nit(skia_rawnew,"--undefined-only"))
+    native[skia_t]=skia_new
+    m["current_replay_selection"]="native_only_both_profiles";cg_overlays.append(m)
 write(OUT/"actual-geometry-control-overlays.json",cg_overlays)
 write(OUT/"batch-variant-inputs.json",{"canonical_index":18326999909,"canonical_original_delta":sorted(orignew),"canonical_missing":3077-latest_canonical,"new_variants":batch_variants,"previous_profile_variants":[scene_t,category_t,texture_t,logger_t],"selected_target_count":len(native)+len(batch_add),"selected_remaining_without_original_or_port":57-len(batch_add)})
 # Expand observed metadata candidate names ONLY from actual compiled object
 # undefined symbol table, not from predicted names or arbitrary SDK exports.
 batch_imports=set()
-for t,h in {**batch_add,**{t:native[t] for t in overlay_ir},"supplemental-compiler-rt":supplemental_h}.items():
+for t,h in {**batch_add,**{t:native[t] for t in overlay_ir},skia_t:skia_new,"supplemental-compiler-rt":supplemental_h}.items():
     raw=subprocess.check_output([str(TOOLS/"llvm-nm"),"--extern-only","--undefined-only","--format=posix",str(stored[h])],text=True)
     batch_imports|={l.split()[0] for l in raw.splitlines() if l.split()}
 write(OUT/"actual-batch-undefined-names.json",sorted(batch_imports))
@@ -527,9 +562,7 @@ def layout(name,use_raw,additional=None,additional_raw=None):
 nroot,nfile=layout("native-batched-source-profile",False,batch_add)
 lroot,lfile=layout("raw-ir-batched-source-profile",True,batch_add,batch_raw)
 # Authoritative public exact metadata only, not any SDK/system binaries.
-closure=fetch(18320198957,"140190cd5c5cf8eec3773b585a0d84fdf1bb89293c825e7ed57a4f14171d8bd4",970008,52945070215,"23f6f4e732ddabc7feebf18eeb48508730accb17")
-with zipfile.ZipFile(closure) as z: prior=json.loads(z.read("whole-native-eager-unresolved.json"))
-want=({x["symbol"] for x in prior}-set(delta["resolved"]))|set(delta["introduced"])
+want=set(base_provider_names)
 assert len(want)==758
 want|={"_open","_fcntl"}|batch_imports
 obs=C.defaultdict(list)
