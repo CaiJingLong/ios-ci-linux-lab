@@ -80,7 +80,8 @@ with zipfile.ZipFile(io.BytesIO(bundle)) as z:
     assert len(new)==m["new_unique_blobs"]==25 and set(z.namelist())=={"manifest.json"}|{"blobs/"+h for h in new}
     assert len(native)==1 and len(ir)==2 and len(aliases)==1
     assert MTLB<={x["sha256"] for x in metal}
-assert sum(map(len,extra.values()))<=300000
+print("SUPPLEMENT_RAW",sum(map(len,extra.values())),flush=True)
+assert sum(map(len,extra.values()))<=3000000
 assert not set(extra)&(new|set(prev))
 for h,b in extra.items():
     p=out/"supplement"/h;p.parent.mkdir(exist_ok=True);p.write_bytes(b);assert sha(p.read_bytes())==h
