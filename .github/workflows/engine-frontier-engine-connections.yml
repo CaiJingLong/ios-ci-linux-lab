@@ -1,4 +1,4 @@
-name: Bounded actual FlutterEngine retry with exact public pthread ABI and measured deprecation diagnostics
+name: FlutterEngine bounded typed pthread proof correction and measured diagnostics
 on:
   push:
     branches: [engine-frontier-engine-connections]
@@ -24,7 +24,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: actual-engine-deprecation-only-retry-profile
+          name: actual-engine-public-pthread-proof-corrected-profile
           path: lab-output/engine-frontier-engine-connections
           retention-days: 90
           if-no-files-found: error

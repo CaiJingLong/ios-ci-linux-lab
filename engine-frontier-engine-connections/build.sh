@@ -348,17 +348,44 @@ for f in usr.rglob("*.h"):
  if matches:candidates.append((f,s,matches))
 assert len(candidates)==1 and len(candidates[0][2])==1,[(str(f),len(ms)) for f,_,ms in candidates]
 f,old,ms=candidates[0];m=ms[0]
-new=old[:m.start()]+body.group(0).replace("__SCHED_PARAM_SIZE__","4")+old[m.end():]
-f.write_text(new)
+# Prior fixture evidence established compatibility sched.h already has exact
+# Darwin layout. Verify exact normalized declaration and leave it intact.
+assert re.sub(r"\s+","",m.group(0))==re.sub(r"\s+","",body.group(0).replace("__SCHED_PARAM_SIZE__","4"))
+new=old
+assert f==usr/"sched.h"
+(out/"sched-param-layout-reuse.txt").write_text(m.group(0)+"\npublic matched size8/align4\n")
 (out/"sched-param-public-layout.patch").write_text("".join(difflib.unified_diff(old.splitlines(True),new.splitlines(True),fromfile="compat/"+str(f.relative_to(usr)),tofile="public-layout/"+str(f.relative_to(usr)))))
 # Declaration-only addition, actual public C linkage, no source implementation.
 p=usr/"pthread.h";assert p.is_file()
 old=p.read_text();assert not any(re.search(r"\b"+n+r"\s*\(",old) for n in ("pthread_getschedparam","pthread_setschedparam","pthread_set_qos_class_self_np"))
-new=old+"\n#include <sys/cdefs.h>\n__BEGIN_DECLS\n"+"\n".join(decls)+"\n__END_DECLS\n";p.write_text(new)
+# The public libpthread header explicitly has a C ABI fallback typedef
+# (enum constants + unsigned int), used only if compatibility has no type.
+# Existing compatibility constant definitions are deliberately not synthesized.
+assert re.search(r"#define __QOS_ENUM\(name, type, \.\.\.\) enum \{ __VA_ARGS__ \}; typedef type name##_t",qostypes)
+qos_defs=[];qos_refs=[]
+for h in sdk.rglob("*.h"):
+ try:s=h.read_text()
+ except UnicodeError:continue
+ if re.search(r"(?m)^\s*typedef[^\n;]*\bqos_class_t\s*;|^\s*}\s*qos_class_t\s*;|__QOS_ENUM\(qos_class,",s):
+    qos_defs.append(h)
+ if "QOS_CLASS_USER_INTERACTIVE" in s:
+    qos_refs.append(str(h.relative_to(sdk)))
+assert len(qos_defs)<=1,[str(h.relative_to(sdk)) for h in qos_defs]
+if qos_defs:
+    assert qos_defs[0].is_relative_to(usr),str(qos_defs[0])
+    qos_type='#include <'+str(qos_defs[0].relative_to(usr))+'>\n'
+    type_profile="existing compatible header retained, explicit include"
+else:
+    qos_type='typedef unsigned int qos_class_t;\n'
+    type_profile="exact public C ABI typedef branch (unsigned int), no implementation"
+(out/"qos-public-type-profile.txt").write_text(type_profile+"\nexisting type headers: "+repr([str(h.relative_to(sdk)) for h in qos_defs])+"\nexisting constant headers: "+repr(qos_refs)+"\n")
+new=old+"\n#include <sys/cdefs.h>\n#include <sched.h>\n"+qos_type+"__BEGIN_DECLS\n"+"\n".join(decls)+"\n__END_DECLS\n";p.write_text(new)
 (out/"pthread-public-declarations.patch").write_text("".join(difflib.unified_diff(old.splitlines(True),new.splitlines(True),fromfile="compat/pthread.h",tofile="public/pthread.h")))
 PY
-cat > "$out/pthread-public-abi-probe.cpp" <<'CPP'
+cat > "$out/pthread-public-abi-probe.mm" <<'CPP'
+#import <UIKit/UIKit.h>
 #include <pthread.h>
+#include <sched.h>
 #include <stddef.h>
 static_assert(sizeof(pthread_t)==8 && __is_pointer(pthread_t));
 static_assert(sizeof(sched_param)==8 && alignof(sched_param)==4 && offsetof(sched_param,sched_priority)==0);
@@ -371,7 +398,7 @@ int actual_pthread_api_calls(pthread_t t, qos_class_t q, int* policy, sched_para
  return pthread_getschedparam(t,policy,p)+pthread_setschedparam(t,*policy,p)+pthread_set_qos_class_self_np(q,0);
 }
 CPP
-"$clang_dir/bin/clang++" -target arm64-apple-ios15.0 -isysroot "$sdk" -nostdinc++ -std=c++20 -fno-stack-protector -Werror -c "$out/pthread-public-abi-probe.cpp" -o "$out/pthread-public-abi-probe.o"
+"$clang_dir/bin/clang++" -target arm64-apple-ios15.0 -isysroot "$sdk" -nostdinc++ -std=c++20 -fno-exceptions -fno-rtti -fno-stack-protector -Werror -c "$out/pthread-public-abi-probe.mm" -o "$out/pthread-public-abi-probe.o"
 "$clang_dir/bin/llvm-nm" --undefined-only --format=posix "$out/pthread-public-abi-probe.o" > "$out/pthread-public-abi-probe.imports"
 python3 - "$out/pthread-public-abi-probe.imports" <<'PY'
 import pathlib,sys
