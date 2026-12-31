@@ -125,7 +125,8 @@ for i in $(seq 1 35); do
     test "$(git -C "$src/flutter/third_party/dart" rev-parse HEAD)" = "$dart"
     git -C "$src/flutter/third_party/dart" rev-parse HEAD > "$out/dart-source-revision.txt"
     git -C "$checkout" diff --exit-code -- engine/src/flutter/shell/gpu engine/src/flutter/shell/platform/common engine/src/flutter/shell/profiling engine/src/flutter/shell/version
-    ninja -C out/ios_release -t targets all | awk -F ': ' '$1 ~ /^obj\/flutter\/shell\/(gpu|platform\/common|profiling|version)\/.*\.o$/ {print $1}' | sort -u > "$out/all-portable-shell-device-targets.txt"
+    git -C "$checkout" diff --exit-code -- engine/src/flutter/shell/platform/embedder/embedder_external_texture_metal.mm engine/src/flutter/shell/platform/embedder/embedder_surface_metal_skia.mm
+    ninja -C out/ios_release -t targets all | awk -F ': ' '$1 ~ /^obj\/flutter\/shell\/(gpu|platform\/(common|embedder)|profiling|version)\/.*\.o$/ {print $1}' | sort -u > "$out/all-portable-shell-device-targets.txt"
     python3 - "$out" "$RUNNER_TEMP/flutter-runtime-inventory/coverage-targets.csv" "$RUNNER_TEMP/current-index" "$RUNNER_TEMP/actual-graph" "$RUNNER_TEMP/recent-shell17" "$RUNNER_TEMP/recent-embedder18" <<'PY'
 import collections,csv,hashlib,json,pathlib,sqlite3,sys
 out,coverage,index,graph,recent,embedder=map(pathlib.Path,sys.argv[1:])
@@ -146,7 +147,7 @@ remaining={t:r for t,r in shell.items() if t not in recovered}
 assert len(remaining)==78
 graph_rows={r["target"]:r for r in json.loads((graph/"ordered-link-object-census.json").read_text())}
 actual=set((out/"all-portable-shell-device-targets.txt").read_text().splitlines())
-names={"gpu_surface_metal.gpu_surface_metal_delegate.o","gpu_surface_metal.gpu_surface_metal_impeller.o","gpu_surface_metal.gpu_surface_metal_skia.o"}
+names={"gpu_surface_metal.gpu_surface_metal_delegate.o","embedder_as_internal_library.embedder_external_texture_metal.o","embedder_as_internal_library.embedder_surface_metal_skia.o"}
 selected=[]
 left=[]
 for t,r in sorted(remaining.items()):
@@ -269,6 +270,20 @@ HEADERS
 METAL_PUBLIC
     curl -fLsS --max-time 45 https://raw.githubusercontent.com/apple/metal-cpp/5fac9ffbf94d6c6a633988d665fc229d8021347f/LICENSE.txt -o "$evidence/LICENSE.txt"
     grep -q 'Apache License' "$evidence/LICENSE.txt"
+    # Measured prior error: SkCFObject.h uses nil in original C++ delegate
+    # after importing CoreFoundation. Apple public objc4 has the exact C++
+    # nullptr spelling; only expose that spelling through this compatibility
+    # umbrella, without changing source, flags, API calls, or implementation.
+    cp "$sdk/System/Library/Frameworks/CoreFoundation.framework/Headers/CoreFoundation.h" "$out/CoreFoundation.before.h"
+    curl -fLsS --max-time 45 https://raw.githubusercontent.com/apple-oss-distributions/objc4/objc4-818.2/runtime/objc.h -o "$out/apple-APSL-objc4-818.2-objc.h"
+    test "$(git hash-object "$out/apple-APSL-objc4-818.2-objc.h")" = 9e22d909ab5a0c8bda41ed3062b36c947d02d659
+    python3 - "$sdk/System/Library/Frameworks/CoreFoundation.framework/Headers/CoreFoundation.h" "$out" <<'PY'
+import pathlib,sys,difflib
+p,out=map(pathlib.Path,sys.argv[1:]);apple=(out/"apple-APSL-objc4-818.2-objc.h").read_text()
+assert '#ifndef nil\n# if __has_feature(cxx_nullptr)\n#   define nil nullptr\n# else\n#   define nil __DARWIN_NULL\n# endif\n#endif' in apple
+s=p.read_text();new=s+'\n// Public objc4-818.2 C++ nullptr spelling; CoreFoundation compatibility only.\n#if defined(__cplusplus) && __has_feature(cxx_nullptr)\n#ifndef nil\n#define nil nullptr\n#endif\n#endif\n'
+p.write_text(new);(out/'public-objc-nil-compatibility.patch').write_text(''.join(difflib.unified_diff(s.splitlines(True),new.splitlines(True),'CoreFoundation.before.h','CoreFoundation.after.h')))
+PY
     rc=0
     python3 -u "$root/engine-metal-cpp-shell-probe/compile-batch.py" "$src/out/ios_release" "$clang_dir/bin" "$out" "$RUNNER_TEMP/flutter-runtime-inventory" || rc=$?
     if [ "$rc" != 0 ]; then echo "BASELINE_METAL_SHELL_BLOCKED: retaining exact diagnostics and verified partial objects"; fi
