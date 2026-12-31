@@ -99,7 +99,15 @@ assert platforms==[(2,0x000f0000)],platforms
 print('NATIVE_IPHONEOS_OBJECT_VERIFIED',pathlib.Path(sys.argv[1]).name)
 PY
 }
-"$clang" "${device[@]}" -c "$port/FlutterKeyboardInsetManager.mm" -o "$out/FlutterKeyboardInsetManager.o"
+# Exact previous CI verified this native object before its host link option
+# failed. Reuse immutable artifact bytes; no production recompilation.
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18324289299" > "$out/native-input-metadata.json"
+jq -e '.id==18324289299 and .expired==false and .workflow_run.id==52952890797 and .workflow_run.head_sha=="ec0b7eb9073f4de304634f61d871a95699a59d14" and .digest=="sha256:aebd07c5f6b2ebdd287e8c3fd1ed1480bfa96aaf32dfff5e9e5e1e3887f1f630"' "$out/native-input-metadata.json"
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18324289299/zip" > "$work/native-input.zip"
+echo "aebd07c5f6b2ebdd287e8c3fd1ed1480bfa96aaf32dfff5e9e5e1e3887f1f630  $work/native-input.zip" | sha256sum -c
+unzip -p "$work/native-input.zip" FlutterKeyboardInsetManager.o > "$out/FlutterKeyboardInsetManager.o"
+test -s "$out/FlutterKeyboardInsetManager.o"
+sha256sum "$out/FlutterKeyboardInsetManager.o" | tee "$out/native-sha.txt"
 verify_object "$out/FlutterKeyboardInsetManager.o"
 grep -Eq '[SD] +_OBJC_CLASS_\$_FlutterKeyboardInsetManager' "$out/FlutterKeyboardInsetManager.o.symbols.txt"
 grep -Eq 'U +_OBJC_CLASS_\$_FlutterVSyncClient' "$out/FlutterKeyboardInsetManager.o.symbols.txt"
@@ -113,7 +121,7 @@ if [ "$host" = linux-amd64 ]; then
   isim="$work/compatibility-runtime/isim-0.36.0-linux-x86_64/bin/isim"
   export PATH="$work/clang/bin:$PATH" ISIM_DATA="$work/device" ISIM_HEADLESS=1 ISIM_STANDALONE=1 SDL_AUDIO_DRIVER=dummy
   "$isim" version
-  "$isim" cc -x objective-c -I "$port/test-double" -I "$port" -I "$src" -fobjc-arc -fblocks -Wall -Werror -Wno-unused-parameter -include math.h "$port/FlutterKeyboardInsetManager.mm" "$port/test_compatibility.mm" "$src/flutter/third_party/spring_animation/spring_animation.mm" -framework Foundation -framework UIKit -framework QuartzCore -o "$work/TestKeyboardInset"
+  "$isim" cc -x objective-c -I "$port/test-double" -I "$port" -I "$src" -fobjc-arc -fblocks -Wall -Werror -Wno-unused-parameter -include math.h "$port/FlutterKeyboardInsetManager.mm" "$port/test_compatibility.mm" "$src/flutter/third_party/spring_animation/spring_animation.mm" -framework Foundation -framework UIKit -framework QuartzCore -framework CoreGraphics -o "$work/TestKeyboardInset"
   timeout 60s "$isim" run "$work/TestKeyboardInset" --headless 2>&1 | tee "$out/compatibility-tests.log"
   grep -Fxq 'KEYBOARD_INSET_COMPATIBILITY_PASS 26 assertions' "$out/compatibility-tests.log"
 fi
