@@ -1,0 +1,122 @@
+name: Exact ordered canonical index plus original Dart thread target
+on:
+  push:
+    branches: [engine-index-canonical-3021-thread]
+    paths: ['.github/workflows/engine-index-canonical-3021-thread.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  index:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Prepare exact pinned LLVM readers, no codegen
+        run: |
+          mkdir -p "$RUNNER_TEMP/global-index-llvm"
+          curl -fLsS --retry 2 --max-time 600 "https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-amd64/+/git_revision:07d67299a15ce03b053736e2d31a668ee0576987" -o "$RUNNER_TEMP/global-index-clang.zip"
+          echo "6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3  $RUNNER_TEMP/global-index-clang.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/global-index-clang.zip" -d "$RUNNER_TEMP/global-index-llvm"
+          "$RUNNER_TEMP/global-index-llvm/bin/clang" --version
+          "$RUNNER_TEMP/global-index-llvm/bin/llvm-nm" --version
+      - name: Reuse prior exact index and restrict increment to one unchanged Dart source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p lab-output/global-symbol-index "$RUNNER_TEMP/original-link-graph"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18295300536" > lab-output/global-symbol-index/prior-index-metadata.json
+          python3 - <<'PY'
+          import json
+          p=json.load(open("lab-output/global-symbol-index/prior-index-metadata.json"))
+          assert p["id"]==18295300536 and p["expired"] is False
+          assert p["digest"]=="sha256:2913fa5480d02d408b36bed86c0d89fadd0857a37c0e85907af957e1accb782f"
+          assert p["workflow_run"]["head_sha"]=="bde83e4c33dcdfd26c239a2a9c34faa13909e82c"
+          assert p["workflow_run"]["id"]==52880784419
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18295300536/zip" > "$RUNNER_TEMP/old-index.zip"
+          echo '2913fa5480d02d408b36bed86c0d89fadd0857a37c0e85907af957e1accb782f  '"$RUNNER_TEMP/old-index.zip" | sha256sum -c
+          unzip -p "$RUNNER_TEMP/old-index.zip" symbol-provider-index.sqlite > lab-output/global-symbol-index/symbol-provider-index.sqlite
+          unzip -p "$RUNNER_TEMP/old-index.zip" summary.json > lab-output/global-symbol-index/prior-summary.json
+          unzip -p "$RUNNER_TEMP/old-index.zip" verified-increment-input-manifest.json > lab-output/global-symbol-index/prior-verified-increment-input-manifest.json
+          unzip -p "$RUNNER_TEMP/old-index.zip" expected-inactive-unscaledcycleclock-proof.json > lab-output/global-symbol-index/expected-inactive-unscaledcycleclock-proof.json
+          unzip -p "$RUNNER_TEMP/old-index.zip" original-stacktrace-fallback-proof.json > lab-output/global-symbol-index/original-stacktrace-fallback-proof.json
+          unzip -q "$RUNNER_TEMP/old-index.zip" 'link-required-map.json' 'link-graph-coverage-summary.json' 'original-link-archives.json' 'real-solink-filelist.json' 'original-graph-summary.json' -d "$RUNNER_TEMP/original-link-graph"
+          python3 - <<'PY'
+          import pathlib,json
+          folder=pathlib.Path("engine-index-public-increment-3020")
+          def substitute(text,old,new,n=1):
+              assert text.count(old)==n,(old,text.count(old))
+              return text.replace(old,new)
+          p=folder/"increment-index.py";s=p.read_text()
+          s=substitute(s,"len(prior)==3018","len(prior)==3020")
+          s=substitute(s,"either==3018+len(expected)","either==3020+len(expected)")
+          s=substitute(s,"fetchone()[0]==123","fetchone()[0]==124")
+          s=substitute(s,"123+len(rows)","124+len(rows)",2)
+          s=substitute(s,'{"id":18294568454,"sha256":"ec07a04fe8f209a7caf493f5020698f0e6cff0d40f173c0f680eb028f675abe1"}','{"id":18295300536,"sha256":"2913fa5480d02d408b36bed86c0d89fadd0857a37c0e85907af957e1accb782f"}')
+          s=substitute(s,'"libdart_builtin.file_macos.o":["_copyfile"],','"libdart_builtin.file_macos.o":["_copyfile"],"libdart_builtin.thread_macos.o":["_pthread_attr_destroy","_pthread_attr_init","_pthread_attr_setdetachstate","_pthread_attr_setstacksize","_pthread_create","_pthread_setname_np"],')
+          s=substitute(s,'        if aid==18294648757:', '''        if aid==18323886131:
+                      assert t=="obj/flutter/third_party/dart/runtime/bin/libdart_builtin.thread_macos.o"
+                      assert r["source"]=="runtime/bin/thread_macos.cc"
+                      assert r["source_sha256"]=="e6f14ca16dd2106acff9445db8c3c41e752fe3e4635be546705c74c22cef8752"
+                      assert r["exit"]==0 
+                      summary=json.loads(z.read("summary.json"))
+                      assert summary["native_targets_verified"]==1 and summary["native_defined_symbol_count"]==2 and summary["successful_targets"]==[t]
+                      actual=macho(z.read(np))[-1]
+                      required={"_pthread_attr_destroy","_pthread_attr_init","_pthread_attr_setdetachstate","_pthread_attr_setstacksize","_pthread_create","_pthread_setname_np"}
+                      imports={v[0] for v in actual if v[1]=="undefined"}
+                      defs={v[0] for v in actual if v[1]=="defined"}
+                      assert len(defs)==2 and required<=imports
+                      assert not any("thread_self_trap" in v or "mach_reply_port" in v or "voucher" in v or "purgable" in v for v in imports)
+                      assert not any(v in ("-DPRIVATE","-DKERNEL") or v.startswith(("-DPRIVATE=","-DKERNEL=")) for v in proof["current_cc1"])
+                      assert "PRIVATE" not in proof["current_cc1"] and "KERNEL" not in proof["current_cc1"]
+                      assert z.read("public-abi-proofs/thread_macos.log").strip()==b""
+                      print("VERIFIED_ACTUAL_ORIGINAL_DART_THREAD_ABI",t,sorted(required),sorted(defs),flush=True)
+                  if aid==18294648757:''')
+          p.write_text(s)
+          p=folder/"join-ordered-graph.py";s=p.read_text()
+          s=substitute(s,'["any_exact_retained"]==3018','["any_exact_retained"]==3020',2)
+          s=substitute(s,'len(missing)==59-len(expected)','len(missing)==57-len(expected)')
+          s=substitute(s,'len(was_missing)==59','len(was_missing)==57')
+          s=substitute(s,'"link_graph_reused_from_sha_verified_index_artifact":18294568454','"link_graph_reused_from_sha_verified_index_artifact":18295300536')
+          s=substitute(s,'assert r["native_sha256"]==[h] and r["scope"]=="device-object",','assert r["native_sha256"]==[h] and r["active_native_sha256"]==[h] and r["scope"]=="device-object",')
+          p.write_text(s)
+          
+          PY
+          cat > engine-index-public-increment-3020/increment-input-manifest.json <<'JSON'
+          [
+            {
+              "id": 18323886131,
+              "name": "dart-thread-public-closure-exact",
+              "sha": "14363613daa387471863901b36bfc3b29346b641143a04e73c91c2d3dd819401",
+              "expected_run": 52949787596,
+              "expected_head": "85cd3916b39d8c0a8ef2021a465370b7509764a1",
+              "expected_conclusion": "success",
+              "manifest": "native-object-manifest.json",
+              "format": "dart-direct",
+              "expected_native": {
+                "obj/flutter/third_party/dart/runtime/bin/libdart_builtin.thread_macos.o": "8cc7f33291b22a4249912ddcbbd20107680e0699fbf66f4fe18f95b51bbf8c43"
+              },
+              "expected_new": 1,
+              "policy": "candidate",
+              "role": "untouched exact original Dart thread source, public pthread ABI, strict native ARM64 iPhoneOS15 proof"
+            }
+          ]
+          JSON
+          git diff -- engine-index-public-increment-3020/ > lab-output/global-symbol-index/index-3021-delta.patch
+          python3 -u engine-index-public-increment-3020/increment-index.py engine-index-public-increment-3020/increment-input-manifest.json "$RUNNER_TEMP/global-index-llvm/bin" lab-output/global-symbol-index "$RUNNER_TEMP/global-index-tmp"
+      - name: Independently reconcile original ordered graph with exact 3021 count
+        run: |
+          python3 -u engine-index-public-increment-3020/join-ordered-graph.py lab-output/global-symbol-index "$RUNNER_TEMP/original-link-graph"
+          cp "$RUNNER_TEMP/original-link-graph/original-graph-summary.json" "$RUNNER_TEMP/original-link-graph/real-solink-filelist.json" "$RUNNER_TEMP/original-link-graph/original-link-archives.json" lab-output/global-symbol-index/
+          cp engine-global-symbol-index/query-symbol-providers.py engine-global-symbol-index/README.md engine-global-symbol-index/example-symbols.txt engine-index-public-increment-3020/increment-input-manifest.json lab-output/global-symbol-index/
+          python3 engine-global-symbol-index/query-symbol-providers.py lab-output/global-symbol-index/symbol-provider-index.sqlite engine-global-symbol-index/example-symbols.txt > lab-output/global-symbol-index/example-provider-query.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: canonical-ordered-3021-thread-increment
+          path: lab-output/global-symbol-index
+          retention-days: 90
+          if-no-files-found: error
