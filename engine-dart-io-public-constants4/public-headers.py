@@ -17,7 +17,14 @@ def macro(path,name):
         if not lines[i].endswith("\\"):break
     return row
 def append(path,text):
-    p=usr/path; old=p.read_text();new=old+"\n/* Public declarations transcribed from XNU f6217f891ac0bb64f3d375211650a4c1ff8ca1ea, original licensed sources in evidence. */\n"+text+"\n"
+    p=usr/path
+    if not p.exists():
+        assert path=="limits.h",path
+        # Clang already provides its resource limits.h; its hosted include-next
+        # picks this supplemental public sysroot definition only for PIPE_BUF.
+        old=""; prefix="#pragma once\n"
+    else: old=p.read_text();prefix=""
+    new=old+prefix+"\n/* Public declarations transcribed from XNU f6217f891ac0bb64f3d375211650a4c1ff8ca1ea, original licensed sources in evidence. */\n"+text+"\n"
     p.write_text(new)
     changes.extend(difflib.unified_diff(old.splitlines(True),new.splitlines(True),fromfile="a/"+path,tofile="b/"+path))
 def macros(path, pairs):
