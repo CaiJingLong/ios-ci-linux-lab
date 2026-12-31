@@ -20,6 +20,20 @@ cf_dst=sdk/"System/Library/Frameworks/CoreFoundation.framework/Headers/CFDiction
 assert not cf_dst.exists()
 cf_dst.write_bytes(cf.read_bytes())
 assert digest(cf_dst)==digest(cf)
+# The previous compatibility CFArray bundles incorrectly typed dictionary
+# callbacks and omits CFArrayApplyFunction. Replace the intact entire public leaf.
+array=evidence/"CFArray-public.h"
+assert "Apple Public Source License" in array.read_text()
+array_dst=cf_dst.with_name("CFArray.h")
+prior_array=array_dst.read_text()
+assert "CFDictionaryKeyCallBacks" in prior_array and "CFDictionaryValueCallBacks" in prior_array
+assert "CFArrayApplyFunction" not in prior_array
+assert "CFArrayApplyFunction" in array.read_text() and "CFDictionaryKeyCallBacks" not in array.read_text()
+(out/"previous-compatibility-CFArray.h").write_text(prior_array)
+array_dst.write_bytes(array.read_bytes())
+assert digest(array_dst)==digest(array)
+manifest.append({"name":"CFArray.h","prior_sha256":digest(out/"previous-compatibility-CFArray.h"),"public_sha256":digest(array)})
+
 # Compare original and current success values to the real MacTypes noErr.
 mac=(evidence/"MacTypes-public.h").read_text()
 old=(evidence/"SecBase.h").read_text()
@@ -49,6 +63,12 @@ for p in proof.glob("*.cpp"):
     assert old_import in s,p
     s=s.replace(old_import,"#include <CoreFoundation/CoreFoundation.h>\n"+new_import)
     if p.name=="security_context_macos.cpp":s=s.replace("#include <stdint.h>","#include <stdint.h>\nstatic_assert(errSecSuccess == 0);\nstatic_assert(errSecInvalidCertificateRef == -67690);",1)
+    # Use the actual modern public availability spelling; it must still reject unguarded iOS 16 on iOS 15.
+    s=s.replace("__OSX_AVAILABLE_STARTING(__MAC_10_3,__IPHONE_16_0)","API_AVAILABLE(ios(16.0))")
+    if p.name=="security_context_macos.cpp":
+        stale="static_assert(sizeof(SSLCipherSuite)==2 && TLS_AES_128_GCM_SHA256==0x1301);"
+        assert s.count(stale)==1
+        s=s.replace(stale,"\n#include <stddef.h>\n#include <CoreFoundation/CFArray.h>\n#include <CoreFoundation/CFDictionary.h>\nstatic_assert(sizeof(CFIndex)==8 && sizeof(CFRange)==16);\nstatic_assert(sizeof(CFArrayCallBacks)==40 && alignof(CFArrayCallBacks)==8);\nstatic_assert(sizeof(CFDictionaryKeyCallBacks)==48 && alignof(CFDictionaryKeyCallBacks)==8);\nstatic_assert(sizeof(CFDictionaryValueCallBacks)==40 && alignof(CFDictionaryValueCallBacks)==8);\nusing RetainCB=const void*(*)(CFAllocatorRef,const void*);\nusing ReleaseCB=void(*)(CFAllocatorRef,const void*);\nusing DescCB=CFStringRef(*)(const void*);\nusing EqualCB=Boolean(*)(const void*,const void*);\nusing HashCB=CFHashCode(*)(const void*);\n#define CHECK_COMMON_CALLBACKS(T) \\\nstatic_assert(__is_same(decltype(T::retain),RetainCB) && offsetof(T,retain)==8); \\\nstatic_assert(__is_same(decltype(T::release),ReleaseCB) && offsetof(T,release)==16); \\\nstatic_assert(__is_same(decltype(T::copyDescription),DescCB) && offsetof(T,copyDescription)==24); \\\nstatic_assert(__is_same(decltype(T::equal),EqualCB) && offsetof(T,equal)==32); \\\nstatic_assert(__is_same(decltype(T::version),CFIndex) && offsetof(T,version)==0);\nCHECK_COMMON_CALLBACKS(CFArrayCallBacks)\nCHECK_COMMON_CALLBACKS(CFDictionaryKeyCallBacks)\nCHECK_COMMON_CALLBACKS(CFDictionaryValueCallBacks)\nstatic_assert(__is_same(decltype(CFDictionaryKeyCallBacks::hash),HashCB) && offsetof(CFDictionaryKeyCallBacks,hash)==40);\nusing ApplyCB=void(*)(const void*,void*);\nstatic_assert(__is_same(CFArrayApplierFunction,ApplyCB));\nstatic_assert(__is_same(decltype(&CFArrayApplyFunction),void(*)(CFArrayRef,CFRange,ApplyCB,void*)));\nstatic_assert(__is_same(decltype(&CFArrayCreateMutable),CFMutableArrayRef(*)(CFAllocatorRef,CFIndex,const CFArrayCallBacks*)));\nstatic_assert(__is_same(decltype(&CFArrayAppendValue),void(*)(CFMutableArrayRef,const void*)));\nstatic_assert(__is_same(decltype(&CFArrayGetCount),CFIndex(*)(CFArrayRef)));\n",1)
     p.write_text(s)
 (proof/"security-direct-modern-deprecation-negative.cpp").write_text("#include <CoreFoundation/CoreFoundation.h>\n"+new_import+"\nvoid deprecated_call(SecCertificateRef c) { SecCertificateCopySerialNumber(c); }\n")
-(out/"public-security-direct-leaf-port-manifest.json").write_text(json.dumps({"canonical_eligible":False,"source_profile":"intentional narrow Dart source-port only","original_source_sha256":digest(evidence/"security_context_macos.cc"),"modified_source_sha256":digest(out/"security_context_macos.modified.cc"),"source_delta":"unused broad Security/SecureTransport includes become 3 intact direct leaf imports; 4 noErr comparisons replaced with source-proven identical errSecSuccess=0; all other bytes identical", "current_security_source_commit":"db15acbe6a7f257a859ad9a3bb86097bfe0679d9","legacy_SecBase_source_commit":"efe2b07be0b32e50642a36bf5db3e23b256d4786","cf_dictionary_source_commit":"dc54c6bb1c1e5e0b9486c1d26dd5bef110b20bf3","cf_dictionary_sha256":digest(cf),"genuine_calls":sorted(expected),"headers":manifest},indent=2)+"\n")
+(out/"public-security-direct-leaf-port-manifest.json").write_text(json.dumps({"canonical_eligible":False,"source_profile":"intentional narrow Dart source-port only","original_source_sha256":digest(evidence/"security_context_macos.cc"),"modified_source_sha256":digest(out/"security_context_macos.modified.cc"),"source_delta":"unused broad Security/SecureTransport includes become 3 intact direct leaf imports; 4 noErr comparisons replaced with source-proven identical errSecSuccess=0; all other bytes identical", "current_security_source_commit":"db15acbe6a7f257a859ad9a3bb86097bfe0679d9","legacy_SecBase_source_commit":"efe2b07be0b32e50642a36bf5db3e23b256d4786","cf_dictionary_source_commit":"dc54c6bb1c1e5e0b9486c1d26dd5bef110b20bf3","cf_dictionary_sha256":digest(cf),"cf_array_sha256":digest(array),"genuine_calls":sorted(expected),"headers":manifest},indent=2)+"\n")
