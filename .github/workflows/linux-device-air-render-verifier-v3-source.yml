@@ -1,0 +1,34 @@
+name: Compile-only native v3 device fixture source on Linux (not package)
+on:
+  push:
+    branches: [engine-metal-device-full-group-verifier-v3]
+    paths:
+      - '.github/workflows/linux-device-air-render-verifier-v3-source.yml'
+permissions:
+  contents: read
+jobs:
+  compile-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Compile actual fixture and inspect undefined ABI imports
+        run: |
+          set -euo pipefail
+          out=lab-output/device-air-render-verifier-v3-source
+          mkdir -p "$out" "$RUNNER_TEMP/clang"
+          curl -fLsS --retry 2 --max-time 300 'https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-amd64/+/git_revision:07d67299a15ce03b053736e2d31a668ee0576987' -o "$RUNNER_TEMP/clang.zip"
+          echo "6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3  $RUNNER_TEMP/clang.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/clang.zip" -d "$RUNNER_TEMP/clang"
+          "$RUNNER_TEMP/clang/bin/clang" -target arm64-apple-ios18.0 -fblocks -fno-objc-arc -fno-stack-protector -Wall -Werror -c device-air-render-verifier-v3/Runner.m -o "$out/Runner.o"
+          "$RUNNER_TEMP/clang/bin/llvm-nm" -u "$out/Runner.o" | tee "$out/undefined-imports.txt"
+          "$RUNNER_TEMP/clang/bin/llvm-objdump" --macho --private-headers "$out/Runner.o" | tee "$out/macho-headers.txt"
+          sha256sum "$out/Runner.o" | tee "$out/SHA256SUMS"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: device-v3-actual-source-compile-only
+          path: lab-output/device-air-render-verifier-v3-source
+          retention-days: 30
