@@ -94,6 +94,21 @@ assert oldprofile==newprofile, "compile profile mismatch; cannot reuse prior nat
 previous=json.loads((w/"prior/summary.json").read_text())
 prior_ok={r["path"]:r for r in previous["results"] if r["exit"]==0}
 assert len(prior_ok)==14
+# The actual original source includes public ASL but no implementation uses it.
+# Preserve its exact API/concurrency logic, record source-port-only one-line change.
+tasklocal=base/"Concurrency/TaskLocal.cpp"
+assert blob(tasklocal)=="ce75279ac717f1ba28997f7c40c7f49531ffcc0e"
+before=tasklocal.read_bytes()
+assert before.count(b"#include <asl.h>\n")==1
+after=before.replace(b"#include <asl.h>\n",b"")
+assert not re.search(rb"\b(?:asl|ASL)[A-Za-z_0-9]*\b",after)
+tasklocal.write_bytes(after)
+diff=run(["git","-C",swift,"diff","--",tasklocal.relative_to(swift)],check=True).stdout
+assert [l for l in diff.splitlines() if l.startswith("-") and not l.startswith("---")]==["-#include <asl.h>"]
+assert not [l for l in diff.splitlines() if l.startswith("+") and not l.startswith("+++")]
+(o/"TaskLocal-unused-asl-sourceport.diff").write_text(diff)
+tasklocal_provenance={"original_source_sha256":hashlib.sha256(before).hexdigest(),"port_source_sha256":hashlib.sha256(after).hexdigest(),"original_git_blob":"ce75279ac717f1ba28997f7c40c7f49531ffcc0e","modified_source_port":True,"original_source_credit":False,"removed_unused_include":"asl.h"}
+(o/"TaskLocal-sourceport.json").write_text(json.dumps(tasklocal_provenance,indent=2))
 def native_audit(dst):
     b=dst.read_bytes()
     magic,cpu,sub,filetype,ncmds,sizecmd,flags0,res=struct.unpack_from("<IIIIIIII",b)
@@ -145,6 +160,9 @@ def try_one(p):
         assert dst.read_bytes()[:4]==b"\xcf\xfa\xed\xfe",p
         result["native_sha256"]=sha(dst)
         result["native_audit"]=native_audit(dst)
+        if p.name=="TaskLocal.cpp":
+            assert not any(re.search(r"\basl_|_asl_",x,re.I) for x in result["native_audit"]["undefined"]+result["native_audit"]["defined"])
+            result.update(tasklocal_provenance)
         if (w/"toolchain/usr/bin/llvm-nm").exists():
             nm=run([w/"toolchain/usr/bin/llvm-nm","-a",dst],check=True)
             (o/(tag+".nm")).write_text(nm.stdout)

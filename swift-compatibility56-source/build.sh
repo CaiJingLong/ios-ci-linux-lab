@@ -9,10 +9,10 @@ gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18332821458/zip" > "$w/toolch
 echo "b1f407f1ddf307411cebe73e7483ca5afb124162d6cb4760e122b67ffc6127d6  $w/toolchain-proof.zip" | sha256sum -c
 unzip -p "$w/toolchain-proof.zip" toolchain-sha256.txt > "$o/toolchain-sha256.txt"
 rm "$w/toolchain-proof.zip"
-gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18334365506" > "$o/previous-group-proof.json"
-jq -e '.id==18334365506 and .workflow_run.id==52974569625 and .digest=="sha256:ef64b23946ee563bd2dc9f12bc5fc44a393f2b42cf06591a7ef37630bf2c44ef"' "$o/previous-group-proof.json"
-gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18334365506/zip" > "$w/previous-group.zip"
-echo "ef64b23946ee563bd2dc9f12bc5fc44a393f2b42cf06591a7ef37630bf2c44ef  $w/previous-group.zip" | sha256sum -c
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18334111015" > "$o/previous-group-proof.json"
+jq -e '.id==18334111015 and .workflow_run.id==52974966173 and .digest=="sha256:0d3b3f181425698be3d2c401926641f042a9cde228c312323a636057a22cf298"' "$o/previous-group-proof.json"
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18334111015/zip" > "$w/previous-group.zip"
+echo "0d3b3f181425698be3d2c401926641f042a9cde228c312323a636057a22cf298  $w/previous-group.zip" | sha256sum -c
 mkdir -p "$w/prior"; unzip -q "$w/previous-group.zip" -d "$w/prior"; rm "$w/previous-group.zip"
 unset GH_TOKEN GITHUB_TOKEN
 curl -fLsS --retry 2 --max-time 60 https://raw.githubusercontent.com/apple-oss-distributions/syslog/69d8586e9a599c304e1b702a9c2830e2f78126d5/libsystem_asl.tproj/include/asl.h -o "$o/public-apple-asl.h"
