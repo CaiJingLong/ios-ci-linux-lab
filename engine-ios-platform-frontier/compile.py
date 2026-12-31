@@ -5,6 +5,7 @@ build,tools,out,work=map(lambda p:pathlib.Path(p).resolve(),sys.argv[1:5]);group
 rows=json.loads((out/"darwin-common-exact-missing.json").read_text())
 assert len(rows)==48
 groups={
+"external":{"flutter_framework_source.ios_external_texture_metal.o":"3414f7fd159c04af1d05db1ccbc57a7338560fc5"},
 "rendering":{"flutter_framework_source.rendering_api_selection.o":"1417099d26c3fc4ecc328736f0b0ef46faa958e8"},
 "platform":{
 "flutter_framework_source.ios_surface.o":"37e9cf6b41f40be75c927fab7f08dc3e7f3fdbda",
@@ -16,7 +17,7 @@ groups={
 "flutter_framework_source.ios_surface_metal_impeller.o":"e4d47641dd82db07f95e4f66429f0509ea77a625",
 "flutter_framework_source.FlutterMetalLayer.o":"5f7a665230413e1de74ac1232f9e8689047e916f"}}
 selection=groups[group]
-original_names={"flutter_framework_source.ios_context_metal_impeller.o","flutter_framework_source.ios_surface_metal_impeller.o"}
+original_names={"flutter_framework_source.ios_context_metal_impeller.o","flutter_framework_source.ios_surface_metal_impeller.o","flutter_framework_source.ios_external_texture_metal.o"}
 rows=[r for r in rows if pathlib.Path(r["target"]).name in selection]
 assert len(rows)==len(selection)
 def sha(p):return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
@@ -170,6 +171,9 @@ def execute(r):
    (d/"native-metal-selection-disassembly.txt").write_text(dis)
    assert re.search(r"\bmov\s+[wx]2,\s*#(?:0x)?5\b",dis), "actual native supportsFeatureSet value not found"
    m["actual_metal_featureset_constant_arg"]=5
+  elif "ios_external_texture_metal" in t:
+   required=["__ZN7flutter23IOSExternalTextureMetalC1EP33FlutterDarwinExternalTextureMetal","IOSExternalTextureMetalD1","IOSExternalTextureMetal5Paint","MarkNewFrameAvailable","OnGrContextCreated","OnTextureUnregistered"]
+   assert "_objc_msgSend" in m["observed_undefined"]
   elif "ios_surface_metal_impeller" in t:
    required=["IOSSurfaceMetalImpeller","CreateGPUSurface","GetCAMetalLayer"]
   elif "ios_context_metal_impeller" in t:
