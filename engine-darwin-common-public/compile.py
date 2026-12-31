@@ -3,13 +3,12 @@
 import concurrent.futures,hashlib,json,os,pathlib,shlex,shutil,struct,subprocess,sys
 build,tools,out,work=map(lambda p:pathlib.Path(p).resolve(),sys.argv[1:5])
 rows=json.loads((out/"darwin-common-exact-missing.json").read_text())
-assert len(rows)==11
+assert len(rows)==48
 selection={
-"framework_common.FlutterChannels.o":"4d54ec2f2f2364ca1fb8f5765e0f3f53bdc7752c",
-"framework_common.FlutterCodecs.o":"a8653477e2c03868121714bcdb86513c56725171",
-"framework_common.FlutterNSBundleUtils.o":"369e3ce263827996ffc8fbc68e4932fc9576e12f",
-"framework_common.FlutterStandardCodec.o":"fc0fd0ca167073957df2d0a3b5787218ee76cfdf",
-"flutter_engine_bindings.FlutterTracing.o":"a5ef553bc03b178bafef2cf4d75d955192ff3bfb"}
+"flutter_engine_bindings.FlutterFMLTaskRunner.o":"1709030891fc60936f6a3be23c5713c05df09add",
+"flutter_engine_bindings.FlutterFMLTaskRunners.o":"6202ef5dabb48e102a0ce6ce16083499a0ab744a",
+"flutter_framework_source.platform_message_response_darwin.o":"e8a719422b04e2568ed527903642991564ba7ae9",
+"flutter_framework_source.FlutterRestorationPlugin.o":"d06cba6c79ae6d5b8d4bd09b782d1f416014a633"}
 rows=[r for r in rows if pathlib.Path(r["target"]).name in selection]
 assert len(rows)==len(selection)
 def sha(p):return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
@@ -37,7 +36,7 @@ def execute(r):
  assert (build/cmd[cmd.index("-isysroot")+1]).resolve()==work/"isim-0.36.0-linux-x86_64/sdk"
  assert "-flto" in cmd and "-nostdinc++" in cmd and "-fobjc-arc" in cmd
  d=out/"per-target"/t.removesuffix(".o");d.mkdir(parents=True,exist_ok=True)
- m={"target":t,"source":source,"historical_command":old,"command":cmd,"exact_canonical_driver_replay":True,"historical_GN_audit_artifact":18291413196,"canonical_missing_index_artifact":18292078965,"engine_source_commit":"95122026668d749d712dbdb069255e7385e5029f","compiler_sha256":sha(tools/"clang"),"status":"failed","profile":"exact historical driver argument replay, root path rebasing only; previous public compatibility headers; no Apple SDK or link"}
+ m={"target":t,"source":source,"historical_command":old,"command":cmd,"exact_canonical_driver_replay":True,"historical_GN_audit_artifact":18293510875,"canonical_missing_index_artifact":18292078965,"engine_source_commit":"95122026668d749d712dbdb069255e7385e5029f","compiler_sha256":sha(tools/"clang"),"status":"failed","profile":"exact historical driver argument replay, root path rebasing only; previous public compatibility headers; no Apple SDK or link"}
  def save():(d/"manifest.json").write_text(json.dumps(m,indent=2)+"\n")
  save()
  try:
@@ -78,18 +77,18 @@ def execute(r):
   m["status"]="verified-native"
  except (AssertionError,RuntimeError,subprocess.CalledProcessError,subprocess.TimeoutExpired,OSError,ValueError,struct.error) as e:m["error"]=str(e)[:10000]
  finally:save()
- print("ORIGINAL_DARWIN_COMMON_TARGET",t,m["status"],m.get("native_sha256",""),m.get("error","")[:4500],flush=True)
+ print("ORIGINAL_DARWIN_IOS_PORTABLE_TARGET",t,m["status"],m.get("native_sha256",""),m.get("error","")[:4500],flush=True)
  return m
 with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:res=list(pool.map(execute,rows))
 ok=[r for r in res if r["status"]=="verified-native"]
-summary={"schema":"original-darwin-common-public-v1","engine":"95122026668d749d712dbdb069255e7385e5029f","canonical_missing_index_artifact":18292078965,"requested":len(rows),"exact_driver_replay":sum(r.get("exact_canonical_driver_replay",False) for r in res),"native_verified":len(ok),"objects":res}
+summary={"schema":"original-darwin-ios-portable-v1","engine":"95122026668d749d712dbdb069255e7385e5029f","canonical_missing_index_artifact":18292078965,"requested":len(rows),"exact_driver_replay":sum(r.get("exact_canonical_driver_replay",False) for r in res),"native_verified":len(ok),"objects":res}
 if ok:
- archive=out/f"libFlutterDarwinCommonNative{len(ok)}.a"
+ archive=out/f"libFlutterDarwinIOSPortableNative{len(ok)}.a"
  members=[out/r["native_path"] for r in ok];assert len({p.name for p in members})==len(members)
  ar=tools/"llvm-ar";subprocess.run([str(ar),"--format=darwin","rcsD",str(archive),*map(str,members)],check=True)
  assert subprocess.check_output([str(ar),"t",str(archive)],text=True).splitlines()==[p.name for p in members]
  for r,p in zip(ok,members):assert hashlib.sha256(subprocess.check_output([str(ar),"p",str(archive),p.name])).hexdigest()==r["native_sha256"]
  summary["archive"]={"name":archive.name,"sha256":sha(archive),"members":[r["target"] for r in ok]}
 (out/"manifest.json").write_text(json.dumps(summary,indent=2)+"\n")
-print("DARWIN_COMMON_EXACT_REPLAY_NATIVE",len(ok),"/",len(rows),"verified",flush=True)
+print("DARWIN_IOS_PORTABLE_EXACT_REPLAY_NATIVE",len(ok),"/",len(rows),"verified",flush=True)
 sys.exit(0 if len(ok)==len(rows) else 1)
