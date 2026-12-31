@@ -1,0 +1,28 @@
+name: Exact iOS original public scene delegate source replay
+on:
+  push:
+    branches: [engine-darwin-ios-scene-delegate-original]
+    paths:
+      - '.github/workflows/linux-engine-darwin-ios-scene-delegate-original.yml'
+      - 'engine-darwin-common-public/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  common:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Replay only exact single canonical GN source commands
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine-darwin-common-public/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exact-darwin-ios-scene-delegate-original-object
+          path: lab-output/engine-darwin-ios-scene-delegate-original
+          retention-days: 90
