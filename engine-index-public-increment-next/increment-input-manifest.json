@@ -1,0 +1,137 @@
+[
+  {
+    "id": 18292930751,
+    "name": "dart-socket-posix",
+    "sha": "2ae85ba66c85887b63088b1e8a596a9cf32c3558f6d8ec8fd6afac7d1bd14fef",
+    "expected_run": 52874338739,
+    "expected_head": "55a4438d53f42834083f90b07813ae5b1b4f2083",
+    "expected_conclusion": "failure",
+    "manifest": "native-object-manifest.json",
+    "format": "dart-direct",
+    "expected_native": {
+      "obj/flutter/third_party/dart/runtime/bin/common_embedder_dart_io.socket_base_posix.o": "0f88b1cf8ada9c7d2b93e347c14293eb8d187530ae9a2efed26f3954fe1e06af"
+    },
+    "expected_new": 1,
+    "policy": "candidate",
+    "role": "incremental exact original verified iPhoneOS native source payload"
+  },
+  {
+    "id": 18292611985,
+    "name": "gpu-two",
+    "sha": "f8ddd2dd890c5c4a56e97fc19ca06a87220843c9e129e9c5bd54484dfefa574e",
+    "expected_run": 52874488389,
+    "expected_head": "3a7a18ab51673c2e7525d1a68be509352bddcb8b",
+    "expected_conclusion": "success",
+    "manifest": "metal-cpp-shell-native-manifest.json",
+    "format": "metal-direct",
+    "expected_native": {
+      "obj/flutter/shell/gpu/gpu_surface_metal.gpu_surface_metal_skia.o": "cb3c5336d429d29d56697e642dd774a7b9d7fd6102fa0b7202e5281da85bdb8d",
+      "obj/flutter/shell/gpu/gpu_surface_metal.gpu_surface_metal_impeller.o": "e3b872cb4322285ddab025be6700590c3df3b8b9a5cbbed03ff63de1ea373a80"
+    },
+    "expected_new": 2,
+    "policy": "candidate",
+    "role": "incremental exact original verified iPhoneOS native source payload"
+  },
+  {
+    "id": 18291459299,
+    "name": "absl-mutex",
+    "sha": "0b6560f1b1e83f30667599f99fbde67c72b592949e8be74d81af0c08b6cf4d6a",
+    "expected_run": 52874662836,
+    "expected_head": "73c8736896b76cb13b0913f95d1eda0334605e95",
+    "expected_conclusion": "success",
+    "manifest": "manifest.json",
+    "format": "generic",
+    "expected_native": {
+      "obj/third_party/abseil-cpp/absl/synchronization/synchronization.mutex.o": "b7f45379cfad720da18c204082297ae01f7a8d0b8fc4541b04112c0163956a13"
+    },
+    "expected_new": 1,
+    "policy": "candidate",
+    "role": "incremental exact original verified iPhoneOS native source payload"
+  },
+  {
+    "id": 18292187753,
+    "name": "shell-three",
+    "sha": "1dff99476700f5c0f69d544228db346f5260ba9c166f7cec8e1a1aed224558a3",
+    "expected_run": 52875326796,
+    "expected_head": "7eeb767f40716a9d6f0ef736dacd0a2ac25c5686",
+    "expected_conclusion": "failure",
+    "manifest": "manifest.json",
+    "format": "generic",
+    "expected_native": {
+      "obj/flutter/shell/platform/darwin/common/framework/Source/framework_common.FlutterChannels.o": "3c0fcd653518422a74b5c4855d01fbd41d9ec95a2d7d8d363ec18ee20fa51960",
+      "obj/flutter/shell/platform/darwin/common/framework/Source/framework_common.FlutterCodecs.o": "d8455e5fb98630ad6d5a84d0e11799fb3e91895d7655a8f7425776308ce789ef",
+      "obj/flutter/shell/platform/darwin/common/framework/Source/flutter_engine_bindings.FlutterTracing.o": "211a0e71bb24d1edb168047f52fddc6d7fa3596e5d2409bb6ceb348cb78417e8"
+    },
+    "expected_new": 3,
+    "policy": "candidate",
+    "role": "incremental exact original verified iPhoneOS native source payload"
+  },
+  {
+    "id": 18293305167,
+    "name": "metal-two",
+    "sha": "9cf0ee330807cd431f40ede806fbf5ac668f8c78d68550fe3c905d03d68568a8",
+    "expected_run": 52875092203,
+    "expected_head": "9f19f1314048c8d649cf12495e8a76e01cbd8f69",
+    "expected_conclusion": "success",
+    "manifest": "metal-cpp-shell-native-manifest.json",
+    "format": "metal-direct",
+    "expected_native": {
+      "obj/flutter/shell/gpu/gpu_surface_metal.gpu_surface_metal_delegate.o": "91bd3c3de7d151ec9d657dcab92d632ad2fc3829f3e496a426e3ea96b14eecf7",
+      "obj/flutter/shell/platform/embedder/embedder_as_internal_library.embedder_surface_metal_skia.o": "8b66796480f1b2d7a13939488786306d64fa7e503f535d0da7cff217db776da2"
+    },
+    "expected_new": 2,
+    "policy": "candidate",
+    "role": "incremental exact original verified iPhoneOS native source payload"
+  },
+  {
+    "id": 18293191678,
+    "name": "shell-final-two",
+    "sha": "c5642d5e3cb0ab8df5ffef45dc3c40890b9bddb2ddc0e42640c0212e1d7ed2f3",
+    "expected_run": 52875664440,
+    "expected_head": "3bfab07b22315ba4b404905faf513d5c5cfd2da5",
+    "expected_conclusion": "success",
+    "manifest": "manifest.json",
+    "format": "generic",
+    "expected_native": {
+      "obj/flutter/shell/platform/darwin/common/framework/Source/framework_common.FlutterNSBundleUtils.o": "c468fea54b2c344462c7954166cb61843edf3d333a5b3c77ca94667579f5d14a",
+      "obj/flutter/shell/platform/darwin/common/framework/Source/framework_common.FlutterStandardCodec.o": "d6ce3a7e079fbe096dd2e0d7b47a66beb736633db796dcfb97f950c7013dc6fa"
+    },
+    "expected_new": 2,
+    "policy": "candidate",
+    "role": "incremental exact original verified iPhoneOS native source payload"
+  },
+  {
+    "id": 18293271802,
+    "name": "dart-final-file-ioctl-two",
+    "sha": "129b65c1ae6beaa681d71090bae30a481fdb56fae2a1460c25c7a38ced84b2a9",
+    "expected_run": 52875533327,
+    "expected_head": "7c9e6924ffef8706c7e92f36f6d4fe3d11f79db6",
+    "expected_conclusion": "success",
+    "manifest": "native-object-manifest.json",
+    "format": "dart-direct",
+    "expected_native": {
+      "obj/flutter/third_party/dart/runtime/bin/libdart_builtin.fdutils_macos.o": "14f207045fc8939ac46751623407bf2570735cfbd2f2df1a9a20211f6154a3e1",
+      "obj/flutter/third_party/dart/runtime/bin/libdart_builtin.file_macos.o": "d669ce27a2da3dc93df6f1a1e247a1ca4efa3b5dbd4298c3a7807ccd955470cb"
+    },
+    "expected_new": 2,
+    "policy": "candidate",
+    "role": "incremental exact original verified iPhoneOS native source payload"
+  },
+  {
+    "id": 18292458053,
+    "name": "embedder-corevideo-two",
+    "sha": "ed427768ea26bd41f332376da46b6e6f3758dd012a5015d0a6af14031df1bb58",
+    "expected_run": 52875825318,
+    "expected_head": "4777e4b16c80308a8ec11d5e1a22e05fc657b767",
+    "expected_conclusion": "success",
+    "manifest": "metal-cpp-shell-native-manifest.json",
+    "format": "metal-direct",
+    "expected_native": {
+      "obj/flutter/shell/platform/embedder/embedder_as_internal_library.embedder_external_texture_metal.o": "74acb1b24390460ad00670c6cefb6152e5e8cfd8ea64c28b8be7d415dbb29ce6",
+      "obj/flutter/shell/platform/embedder/embedder_as_internal_library.embedder_external_texture_resolver.o": "40cad592d7f352815e0b94250219650b883522f43e865f06c6f660c530942acd"
+    },
+    "expected_new": 2,
+    "policy": "candidate",
+    "role": "incremental exact original verified iPhoneOS native source payload"
+  }
+]
