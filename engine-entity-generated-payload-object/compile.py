@@ -61,7 +61,7 @@ graph=read(work/"link-required-map.json")
 wanted=[r for r in graph if isinstance(r.get("source"),str) and r["source"].endswith("gen/flutter/impeller/entity/mtl/entity_shaders.cc")]
 assert len(wanted)==1,wanted
 row=wanted[0];target=row["target"];source=row["source"]
-assert "embed_mtl_entity_blend" in target and target.endswith(".o")
+assert target=="obj/BUILD_DIR/gen/flutter/impeller/entity/mtl/embed_mtl_entity_shaders.entity_shaders.o"
 assert row["scope"]=="device-object" and row["status"]=="missing-exact-retained-payload" and not row["candidates"] and not row["native_sha256"] and not row["ir_sha256"]
 db=sqlite3.connect("file:"+str(work/"canonical.sqlite")+"?mode=ro",uri=True)
 assert db.execute("PRAGMA integrity_check").fetchone()[0]=="ok"
