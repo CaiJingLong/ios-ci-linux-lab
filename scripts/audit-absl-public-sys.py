@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Exact public XNU/sysctl and libpthread declarations, no implementation."""
+import difflib,hashlib,json,pathlib,re,shutil,subprocess,sys
+sdk,clang,out,ref=map(pathlib.Path,sys.argv[1:])
+e=out/"public-sys-evidence"
+old=(e/"sysctl-old.h").read_text();modern=(e/"sysctl-modern.h").read_text();caps=(e/"cpu_capabilities_public.h").read_text();pth=(e/"pthread.h").read_text();armtypes=(e/"arm-types.h").read_text()
+assert re.search(r"#define\s+CTL_HW\s+6\b",old)
+assert re.search(r"#define\s+HW_CPU_FREQ\s+15\b",old)
+assert re.search(r"#define\s+CTL_HW\s+6\b",modern)
+assert re.search(r"#define\s+HW_CPU_FREQ\s+15\b",modern)
+decl1=re.search(r"(?m)^int\s+sysctl\(int \*, u_int, void \*, size_t \*, void \*, size_t\);",old).group()
+decl2=re.search(r"(?m)^int\s+sysctlbyname\(const char \*, void \*, size_t \*, void \*, size_t\);",old).group()
+assert re.search(r"(?m)^int\s+sysctl\(int \*, u_int, void .*size_t \*oldlenp,\s+void .*size_t newlen\);",modern)
+assert re.search(r"(?m)^int\s+sysctlbyname\(const char \*, void .*size_t \*oldlenp,\s+void .*size_t newlen\);",modern)
+assert re.search(r"#define\s+CAP_BIT_FEAT_PMULL\s+11\b",caps)
+assert re.search(r"#define\s+CAP_BIT_FEAT_CRC32\s+51\b",caps)
+assert re.search(r"#define\s+CAP_BIT_CRC32\s+CAP_BIT_FEAT_CRC32\b",caps)
+assert re.search(r"__API_AVAILABLE\(macos\(10.6\), ios\(3.2\)\)\s+int pthread_threadid_np\(pthread_t _Nullable,__uint64_t\* _Nullable\);",pth)
+threaddecl=re.search(r"int pthread_threadid_np\([^;]+;",pth).group()
+uintdecl=re.search(r"typedef\s+unsigned long long\s+__uint64_t;",armtypes).group()
+for r in ref.glob("public-import-contract.json"):
+    v=json.loads(r.read_text())
+    assert v["engine"]=="95122026668d749d712dbdb069255e7385e5029f"
+    observations={}
+    for variant,record in v["records"].items():
+        x={}
+        for name in ("_sysctl","_sysctlbyname","_pthread_threadid_np"):
+            val=record["observed_imports"].get(name,[])
+            if val:assert all(i["install_name"]=="/usr/lib/libSystem.B.dylib" and i["ordinal"]>0 and not i["weak_reference"] for i in val),(name,val)
+            x[name]=val
+        observations[variant]=x
+    (out/"sys-reference-observations.json").write_text(json.dumps({"engine":v["engine"],"archive_sha256":v["archive_sha256"],"observations":observations,"public_API_evidence_independent":True},indent=2)+"\n")
+# Exactly known public declarations and macros from old XNU userland section;
+# the complete XNU sysctl header has unrelated kernel/private dependencies.
+# Do not create implementations or pretend this is an SDK.
+sysctl=sdk/"usr/include/sys/sysctl.h";sysctl.parent.mkdir(parents=True,exist_ok=True)
+before=sysctl.read_text() if sysctl.is_file() else ""
+block="\n/* Public declaration subset of pinned XNU userland sysctl.h; no implementation. */\n#ifndef LAB_PUBLIC_SYSCTL_DECLARATIONS\n#define LAB_PUBLIC_SYSCTL_DECLARATIONS\n#include <sys/types.h>\n#include <stddef.h>\n"
+for name in ("CTL_HW","HW_CPU_FREQ"):
+    line=re.search(r"(?m)^#define\s+"+name+r"\s+\d+.*$",old).group()
+    block+="#ifndef "+name+"\n"+line+"\n#endif\n"
+block+="#ifdef __cplusplus\nextern \"C\" {\n#endif\n"
+if not re.search(r"\bint\s+sysctl\(",before):block+=decl1+"\n"
+if not re.search(r"\bint\s+sysctlbyname\(",before):block+=decl2+"\n"
+block+="#ifdef __cplusplus\n}\n#endif\n#endif\n"
+sysctl.write_text(before+block)
+(out/"public-sysctl-declarations.patch").write_text("".join(difflib.unified_diff(before.splitlines(True),(before+block).splitlines(True),"a/sys/sysctl.h","b/sys/sysctl.h")))
+cap=sdk/"usr/include/arm/cpu_capabilities_public.h";cap.parent.mkdir(parents=True,exist_ok=True)
+if not cap.is_file():shutil.copyfile(e/"cpu_capabilities_public.h",cap)
+else:shutil.copyfile(cap,e/"existing-compatible-cpu-capabilities-public.h")
+pthpath=sdk/"usr/include/pthread.h";assert pthpath.is_file()
+beforepth=pthpath.read_text()
+if not re.search(r"\bint\s+pthread_threadid_np\(",beforepth):
+    add="\n/* Pinned public libpthread iOS3.2 declaration, no implementation. */\n#ifndef LAB_PUBLIC_PTHREAD_THREADID\n#define LAB_PUBLIC_PTHREAD_THREADID\n#include <stdint.h>\n"+uintdecl+"\n#ifdef __cplusplus\nextern \"C\" {\n#endif\n__attribute__((availability(ios,introduced=3.2)))\n"+threaddecl+"\n#ifdef __cplusplus\n}\n#endif\n#endif\n"
+    pthpath.write_text(beforepth+add)
+else:add=""
+(out/"public-pthread-threadid.patch").write_text("".join(difflib.unified_diff(beforepth.splitlines(True),(beforepth+add).splitlines(True),"a/pthread.h","b/pthread.h")))
+
+fixtures={"sysctl":r'''#include <sys/types.h>
+#include <sys/sysctl.h>
+#include <stdint.h>
+#include <arm/cpu_capabilities_public.h>
+static_assert(sizeof(u_int)==4 && __is_same(u_int,unsigned int));
+static_assert(sizeof(size_t)==8);
+static_assert(CTL_HW==6 && HW_CPU_FREQ==15);
+static_assert(CAP_BIT_CRC32==51 && CAP_BIT_FEAT_PMULL==11);
+extern "C" int lab_public_sysctl(int *m,void *p,size_t *n) { return sysctl(m,2,p,n,nullptr,0); }
+extern "C" int lab_public_sysctlbyname(const char *m,void *p,size_t *n) { return sysctlbyname(m,p,n,nullptr,0); }
+''',"pthread":r'''#include <stdint.h>
+#include <pthread.h>
+static_assert(sizeof(uint64_t)==8 && __is_same(uint64_t,unsigned long long));
+extern "C" int lab_public_pthread_threadid(uint64_t *p) { return pthread_threadid_np(nullptr,p); }
+'''}
+patterns={"sysctl":[r"call(?:\s+\w+)*\s+i32\s+@sysctl\(ptr\b[^,]*,\s*i32\b[^,]*,\s*ptr\b[^,]*,\s*ptr\b[^,]*,\s*ptr\b[^,]*,\s*i64\b[^)]*\)",r"call(?:\s+\w+)*\s+i32\s+@sysctlbyname\(ptr\b[^,]*,\s*ptr\b[^,]*,\s*ptr\b[^,]*,\s*ptr\b[^,]*,\s*i64\b[^)]*\)"],"pthread":[r"call(?:\s+\w+)*\s+i32\s+@pthread_threadid_np\(ptr\b[^,]*,\s*ptr\b[^)]*\)"]}
+base=[str(clang),"-target","arm64-apple-ios15.0","-isysroot",str(sdk),"-isystem",str(sdk/"usr/include"),"-std=c++17","-Werror=unguarded-availability","-Werror=return-type"]
+for name,src in fixtures.items():
+    p=out/("abi-"+name+".cc");p.write_text(src)
+    q=subprocess.run(base+["-fsyntax-only",str(p)],capture_output=True,text=True,timeout=40)
+    rc=q.returncode;log=q.stdout+q.stderr
+    if not rc:
+        ir=out/("abi-"+name+".ll")
+        q=subprocess.run(base+["-S","-emit-llvm",str(p),"-o",str(ir)],capture_output=True,text=True,timeout=40)
+        rc=q.returncode;log+=q.stdout+q.stderr
+        if not rc:
+            txt=ir.read_text()
+            if not ('target triple = "arm64-apple-ios15.0.0"' in txt and all(re.search(pattern,txt) for pattern in patterns[name])):
+                rc=1;log+="\nExpected exact external direct-call target ABI absent\n"
+    (out/("abi-"+name+".exit")).write_text(str(rc)+"\n");(out/("abi-"+name+".log")).write_text(log)
+    print("PUBLIC_SYS_ABI_GATE",name,rc,log[-1000:],flush=True)
