@@ -1,0 +1,36 @@
+name: Strict 3034 Engine platform frontier with verified original and modified providers
+on:
+  push:
+    branches: [engine-strict-partial-link-3034-platform-frontier]
+    paths: ['engine-strict-partial-link-3034-platform-frontier/**', '.github/workflows/engine-strict-partial-link-3034-platform-frontier.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  strict-partial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Fetch pinned open source LLVM only, no Darwin SDK
+        run: |
+          mkdir -p "$RUNNER_TEMP/llvm"
+          curl -fLsS --retry 2 --max-time 600 "https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-amd64/+/git_revision:07d67299a15ce03b053736e2d31a668ee0576987" -o "$RUNNER_TEMP/clang.zip"
+          echo "6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3  $RUNNER_TEMP/clang.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/clang.zip" -d "$RUNNER_TEMP/llvm"
+          "$RUNNER_TEMP/llvm/bin/ld64.lld" --version
+      - name: Exact retained object rehydration and two batched native and raw IR link diagnostics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m py_compile engine-strict-partial-link-3034-platform-frontier/strict.py
+          python3 -u engine-strict-partial-link-3034-platform-frontier/strict.py "$RUNNER_TEMP/strict-partial" lab-output/strict-partial "$RUNNER_TEMP/llvm/bin"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: strict-expanded-frontier-and-supplementary-runtime-evidence
+          path: lab-output/strict-partial
+          retention-days: 14
+          if-no-files-found: error
