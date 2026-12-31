@@ -125,7 +125,7 @@ for i in $(seq 1 35); do
     test "$(git -C "$src/flutter/third_party/dart" rev-parse HEAD)" = "$dart"
     git -C "$src/flutter/third_party/dart" rev-parse HEAD > "$out/dart-source-revision.txt"
     git -C "$checkout" diff --exit-code -- engine/src/flutter/shell/gpu engine/src/flutter/shell/platform/common engine/src/flutter/shell/profiling engine/src/flutter/shell/version
-    git -C "$checkout" diff --exit-code -- engine/src/flutter/shell/platform/embedder/embedder_external_texture_metal.mm engine/src/flutter/shell/platform/embedder/embedder_surface_metal_skia.mm
+    git -C "$checkout" diff --exit-code -- engine/src/flutter/shell/platform/embedder/embedder_external_texture_metal.mm engine/src/flutter/shell/platform/embedder/embedder_external_texture_resolver.cc
     ninja -C out/ios_release -t targets all | awk -F ': ' '$1 ~ /^obj\/flutter\/shell\/(gpu|platform\/(common|embedder)|profiling|version)\/.*\.o$/ {print $1}' | sort -u > "$out/all-portable-shell-device-targets.txt"
     python3 - "$out" "$RUNNER_TEMP/flutter-runtime-inventory/coverage-targets.csv" "$RUNNER_TEMP/current-index" "$RUNNER_TEMP/actual-graph" "$RUNNER_TEMP/recent-shell17" "$RUNNER_TEMP/recent-embedder18" <<'PY'
 import collections,csv,hashlib,json,pathlib,sqlite3,sys
@@ -147,7 +147,7 @@ remaining={t:r for t,r in shell.items() if t not in recovered}
 assert len(remaining)==78
 graph_rows={r["target"]:r for r in json.loads((graph/"ordered-link-object-census.json").read_text())}
 actual=set((out/"all-portable-shell-device-targets.txt").read_text().splitlines())
-names={"gpu_surface_metal.gpu_surface_metal_delegate.o","embedder_as_internal_library.embedder_external_texture_metal.o","embedder_as_internal_library.embedder_surface_metal_skia.o"}
+names={"embedder_as_internal_library.embedder_external_texture_metal.o","embedder_as_internal_library.embedder_external_texture_resolver.o"}
 selected=[]
 left=[]
 for t,r in sorted(remaining.items()):
@@ -162,7 +162,7 @@ for t,r in sorted(remaining.items()):
         assert not payload,(t,payload)
         selected.append(t)
     else: continue
-assert len(selected)==3 and {pathlib.Path(t).name for t in selected}==names
+assert len(selected)==2 and {pathlib.Path(t).name for t in selected}==names
 (out/"shell-final-remaining-platform-boundaries.json").write_text(json.dumps(left,indent=2)+"\n")
 (out/"provider-device-targets.txt").write_text("\n".join(selected)+"\n")
 (out/"coverage-evidence.json").write_text(json.dumps([old[t] for t in selected],indent=2)+"\n")
@@ -283,6 +283,32 @@ p,out=map(pathlib.Path,sys.argv[1:]);apple=(out/"apple-APSL-objc4-818.2-objc.h")
 assert '#ifndef nil\n# if __has_feature(cxx_nullptr)\n#   define nil nullptr\n# else\n#   define nil __DARWIN_NULL\n# endif\n#endif' in apple
 s=p.read_text();new=s+'\n// Public objc4-818.2 C++ nullptr spelling; CoreFoundation compatibility only.\n#if defined(__cplusplus) && __has_feature(cxx_nullptr)\n#ifndef nil\n#define nil nullptr\n#endif\n#endif\n'
 p.write_text(new);(out/'public-objc-nil-compatibility.patch').write_text(''.join(difflib.unified_diff(s.splitlines(True),new.splitlines(True),'CoreFoundation.before.h','CoreFoundation.after.h')))
+PY
+    # Existing Apache-2.0 isim CoreVideo aliases are already exact in source;
+    # CoreMedia umbrella omitted the import. Keep all real declarations and add
+    # only documented opaque CVMetalTextureCacheRef nominal pointer, no functions.
+    python3 - "$sdk" "$out" <<'PY'
+import pathlib,sys,re,difflib,subprocess
+sdk,out=map(pathlib.Path,sys.argv[1:]); cv=sdk/'System/Library/Frameworks/CoreVideo.framework/Headers'; cm=sdk/'System/Library/Frameworks/CoreMedia.framework/Headers/CoreMedia.h'
+expected={'CVPixelBuffer.h':'a54877f1bfa387fb0deb7db9af4e73b2fa1b6fa7','CVImageBuffer.h':'880c9840fbf652c286813c0113e8f577c9c4c58c','CVBuffer.h':'66018670886758140758b53a8fc84315331b7199'}
+for name,sha in expected.items():
+    p=cv/name; assert p.is_file()
+    assert subprocess.check_output(['git','hash-object',str(p)],text=True).strip()==sha,(name,sha)
+    (out/(name+'.public-isim')).write_bytes(p.read_bytes())
+assert 'typedef CVImageBufferRef CVPixelBufferRef;' in (cv/'CVPixelBuffer.h').read_text()
+assert 'typedef CVBufferRef CVImageBufferRef;' in (cv/'CVImageBuffer.h').read_text()
+assert 'typedef struct CV_BRIDGED_TYPE(id) __CVBuffer *CVBufferRef;' in (cv/'CVBuffer.h').read_text()
+# No duplicate, guessed or competing definition of Apple's opaque cache type.
+cache=cv/'CVMetalTextureCache.h'; assert not cache.exists(),cache
+assert not any(re.search(r'typedef[^;]+\bCVMetalTextureCacheRef\s*;',p.read_text(errors='replace')) for p in cv.glob('*.h'))
+cache_text='#pragma once\n// Apple CoreVideo documented nominal opaque reference, declaration only.\n// https://developer.apple.com/documentation/corevideo/cvmetaltexturecache?language=objc\ntypedef struct __CVMetalTextureCache * CVMetalTextureCacheRef;\n'
+cache.write_text(cache_text)
+s=cm.read_text();new=s+'\n// Explicit CoreVideo imports for original public FlutterTexture protocol.\n#include <CoreVideo/CVPixelBuffer.h>\n#include <CoreVideo/CVMetalTextureCache.h>\n'
+cm.write_text(new)
+patch=''.join(difflib.unified_diff(s.splitlines(True),new.splitlines(True),'CoreMedia.before.h','CoreMedia.after.h'))+''.join(difflib.unified_diff([],cache_text.splitlines(True),'/dev/null','CVMetalTextureCache.h'))
+(out/'public-corevideo-opaque-import.patch').write_text(patch)
+(out/'public-corevideo-evidence.txt').write_text('Existing source-pinned isim v0.36.0 CVBuffer.h, CVImageBuffer.h, CVPixelBuffer.h. Apple developer public exact nominal typedef docs:\nhttps://developer.apple.com/documentation/CoreVideo/CVPixelBuffer?changes=l_2&language=objc\nhttps://developer.apple.com/documentation/corevideo/cvimagebuffer?language=objc\nhttps://developer.apple.com/documentation/corevideo/cvmetaltexturecache?changes=lat_7_5_6&language=objc\nExisting original Flutter source and imports are unchanged. No implementation or private layout.\n')
+print('COREVIDEO_PUBLIC_ALIASES_RESTORED',flush=True)
 PY
     rc=0
     python3 -u "$root/engine-metal-cpp-shell-probe/compile-batch.py" "$src/out/ios_release" "$clang_dir/bin" "$out" "$RUNNER_TEMP/flutter-runtime-inventory" || rc=$?
