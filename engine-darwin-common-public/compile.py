@@ -5,11 +5,8 @@ build,tools,out,work=map(lambda p:pathlib.Path(p).resolve(),sys.argv[1:5])
 rows=json.loads((out/"darwin-common-exact-missing.json").read_text())
 assert len(rows)==11
 selection={
-"framework_common.FlutterChannels.o":"4d54ec2f2f2364ca1fb8f5765e0f3f53bdc7752c",
-"framework_common.FlutterCodecs.o":"a8653477e2c03868121714bcdb86513c56725171",
 "framework_common.FlutterNSBundleUtils.o":"369e3ce263827996ffc8fbc68e4932fc9576e12f",
-"framework_common.FlutterStandardCodec.o":"fc0fd0ca167073957df2d0a3b5787218ee76cfdf",
-"flutter_engine_bindings.FlutterTracing.o":"a5ef553bc03b178bafef2cf4d75d955192ff3bfb"}
+"framework_common.FlutterStandardCodec.o":"fc0fd0ca167073957df2d0a3b5787218ee76cfdf"}
 rows=[r for r in rows if pathlib.Path(r["target"]).name in selection]
 assert len(rows)==len(selection)
 def sha(p):return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
@@ -37,7 +34,7 @@ def execute(r):
  assert (build/cmd[cmd.index("-isysroot")+1]).resolve()==work/"isim-0.36.0-linux-x86_64/sdk"
  assert "-flto" in cmd and "-nostdinc++" in cmd and "-fobjc-arc" in cmd
  d=out/"per-target"/t.removesuffix(".o");d.mkdir(parents=True,exist_ok=True)
- m={"target":t,"source":source,"historical_command":old,"command":cmd,"exact_canonical_driver_replay":True,"historical_GN_audit_artifact":18291413196,"canonical_missing_index_artifact":18292078965,"engine_source_commit":"95122026668d749d712dbdb069255e7385e5029f","compiler_sha256":sha(tools/"clang"),"status":"failed","profile":"exact historical driver argument replay, root path rebasing only; previous public compatibility headers; no Apple SDK or link"}
+ m={"target":t,"source":source,"historical_command":old,"command":cmd,"exact_canonical_driver_replay":True,"historical_GN_audit_artifact":18291413196,"canonical_missing_index_artifact":18292078965,"engine_source_commit":"95122026668d749d712dbdb069255e7385e5029f","compiler_sha256":sha(tools/"clang"),"status":"failed","profile":"exact historical driver argument replay, root path rebasing only; public CF and Foundation public API declaration supplement; previous public compatibility headers; no Apple SDK or link"}
  def save():(d/"manifest.json").write_text(json.dumps(m,indent=2)+"\n")
  save()
  try:
