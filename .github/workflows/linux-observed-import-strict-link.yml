@@ -1,0 +1,75 @@
+name: Strict partial link with observed public release import contract only
+on:
+  push:
+    branches: [engine-public-import-contract]
+    paths: ['.github/workflows/linux-observed-import-strict-link.yml', 'scripts/link-observed-public-import-contract.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  link:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Download exact existing verified objects and index
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/public-link-replay" lab-output/observed-interface-strict
+          while read -r label id sha; do
+            p="$RUNNER_TEMP/$label"
+            mkdir -p "$p"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$p.zip"
+            echo "$sha  $p.zip" | sha256sum -c
+            unzip -q "$p.zip" -d "$p"
+            echo "$label $id $sha" >> $RUNNER_TEMP/public-link-replay/inputs.txt
+          done <<'INPUTS'
+          runtime 18234163965 c0e9ff76c04f005395c847568ab6f8e37a537a829391c18209ee95f3a10562be
+          tonic 18233163950 da8c802a9b93c0067497994e443d73cf46c9b3c905b69698082b92f227eed388
+          dart 18216086571 a0756086aa402b0ce04f19cbc4f37c9c86e46de8df38b8722166e8e3dfb37bd2
+          active 18230564658 0fad4141e93332ed60fdeee4f303791c114fffc09f3a4617caf2d861616c6974
+          integration 18234829658 801a3fb8243d89896d1a80b9a2a18d991dbd04c17b31d5d797414626207c4a6c
+          corrected 18236554121 4b09a52621d23ff811cee2510819e25193e1c59933d5f0696ffe47faccd2528e
+          fml-prior-link 18238905451 743f12db34c3b8cc87d4e7b905d8d56c9a8e91be42768ca6e8ab2c753830213b
+          fml-transitive 18239310552 d5d78e3a94d6ca055a442a1d0262733e834c96b1688b92951ff2e310bf8fa51a
+          ui 18239685327 641aca3dd61fea4fcdf0cb49f8e793c5160f5b77aa529f6a9d1bfde0f59db591
+          ui251 18240316359 98a8a5ae48ac4f22d56a0c3b140017b0eb25cc2c4699b119568f9ed5a1d4a9ee
+          fml-ui-closure 18239891307 f7d943751c8d7e117b6d6619301851c74ed8b0abf675adaed535609b9d2fd87e
+          task-message 18240375528 28868f3220b9f3b5084e4152eb3bbc453a1c92c1cb0ae0dce4fe09cdf5bf22dc
+          platform-config 18239966774 241c846c1a51ddb44a5bcb190412e4596243d8ebd605add9a6b370db48d7636f
+          fml6 18240955208 3841a3645eb9db6ee5958c140c75efd75ac6422de054bd43e07e369a87427220
+          combined268 18240154381 60fad65d65f53bb32af047ff450c797c7b90e30e8ef53bb5958462be1ba2d261
+          mapping-providers 18240343170 8281eacb61ca3a7438f9ab8826301d20d0762803107e43f96a28b97f98f7e1b0
+          response-focus 18240008694 e2d68ad467f9b6b40089bb10fd16908f752831f6ae2233d49f7d5334add8ac32
+          response275 18239799698 357b29e4a97435f2e1bef60facf777871607db65564ed126e89df1c2a99916fd
+          window8 18241812292 8ed4687c7933edd411a0eb221599beb4689eef827e8cf000a8dbf2da8760d3db
+          openat 18242577158 b9618e4bc5183084d054c86588051345cfbe0e2279e16371b8a0812d1f488be3
+          global-index 18239566647 02ec76e6e4f1758d47000a047a38cfe411bac0af6cb497c7d11ad951d16f7429
+          public-import-contract 18290682046 eb84fb0878c4e34cdcae263d30619b37f1b5e0fa9a384a4bcc8af3078396ae21
+          residual273 18242237334 05cedd397a1c99b818dce847f50085b084172c5d60e8fee95aabb6dd2dcade48
+          INPUTS
+          curl -fLsS --retry 2 --max-time 600 "https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-amd64/+/git_revision:07d67299a15ce03b053736e2d31a668ee0576987" -o "$RUNNER_TEMP/clang.zip"
+          echo "6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3  $RUNNER_TEMP/clang.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/clang.zip" -d "$RUNNER_TEMP/clang"
+      - name: Replay exact 273 strict baseline, test only observed interface subset
+        run: |
+          python3 scripts/link-observed-public-import-contract.py "$RUNNER_TEMP/clang/bin" "$RUNNER_TEMP/public-link-replay" "$RUNNER_TEMP/runtime" "$RUNNER_TEMP/tonic" "$RUNNER_TEMP/dart" "$RUNNER_TEMP/active" "$RUNNER_TEMP/integration" "$RUNNER_TEMP/corrected"
+      - name: Retain only small diagnostic evidence, no reconstructed archives or binary
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p lab-output/observed-interface-strict
+          if test -d "$RUNNER_TEMP/public-link-replay"; then
+            find "$RUNNER_TEMP/public-link-replay" -maxdepth 1 -type f \( -name '*.txt' -o -name '*.json' -o -name '*.log' \) -exec cp '{}' lab-output/observed-interface-strict/ \;
+            test ! -d "$RUNNER_TEMP/public-link-replay/observed-link-only-interfaces" || cp -a "$RUNNER_TEMP/public-link-replay/observed-link-only-interfaces" lab-output/observed-interface-strict/
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: observed-import-contract-strict-link-diagnostic
+          path: lab-output/observed-interface-strict
+          retention-days: 90
