@@ -56,6 +56,36 @@ timeout 3m git -C "$absl" fetch --depth 1 https://chromium.googlesource.com/chro
 git -C "$absl" checkout --detach FETCH_HEAD
 test "$(git -C "$absl" rev-parse HEAD)" = ff6e8ce3e932c16cebd1611c8fc42c45080a0e55
 echo 'abseil-cpp ff6e8ce3e932c16cebd1611c8fc42c45080a0e55' >> "$out/runtime-source-revisions.txt"
+# Batch all known relevant public test/text/serialization header dependencies
+# from the exact Flutter DEPS pin; no broad compilation.
+fetch_public_dep() {
+  local name="$1" sha="$2" remote="$3" paths="$4"
+  local p="$src/flutter/third_party/$name"
+  mkdir -p "$p"
+  git -C "$p" init -q
+  git -C "$p" remote add origin "$remote"
+  timeout 3m git -C "$p" -c protocol.version=2 fetch --depth 1 --filter=blob:none origin "$sha"
+  git -C "$p" sparse-checkout init --cone
+  git -C "$p" sparse-checkout set $paths
+  timeout 3m git -C "$p" checkout --detach FETCH_HEAD
+  test "$(git -C "$p" rev-parse HEAD)" = "$sha"
+  echo "$name $sha" > "$work/pin-$name.txt"
+}
+fetch_public_dep googletest e9907112b47255d50b4d343e7e2160bce8dc85d1 https://chromium.googlesource.com/external/github.com/google/googletest 'googletest/include googlemock/include' &
+p1=$!
+fetch_public_dep rapidjson 47253cab97e9cfe99dbd6b90836fc11589d7d802 https://flutter.googlesource.com/third_party/rapidjson 'include' &
+p2=$!
+fetch_public_dep flatbuffers 067bfdbde9b10c1beb5d6b02d67ae9db8b96f736 https://chromium.googlesource.com/external/github.com/google/flatbuffers 'include' &
+p3=$!
+wait "$p1"; wait "$p2"; wait "$p3"
+fetch_public_dep icu 5aa526207171ecadf31597f0980a7b7ad8872f33 https://chromium.googlesource.com/chromium/deps/icu.git 'source/common source/i18n' &
+p1=$!
+fetch_public_dep harfbuzz 49844c32a7a3f6be371355a1213c952a3f4a44e7 https://flutter.googlesource.com/third_party/harfbuzz 'src' &
+p2=$!
+fetch_public_dep freetype2 db7276fd53cda30c7f0fcd6b11e2e8f43b4b5e82 https://flutter.googlesource.com/third_party/freetype2 'include' &
+p3=$!
+wait "$p1"; wait "$p2"; wait "$p3"
+cat "$work"/pin-*.txt >> "$out/runtime-source-revisions.txt"
 tudir="$src/flutter/shell/platform/darwin/ios/framework/Source"
 test "$(git hash-object "$root/swift-uipress-sourceport/FlutterUIPressProxy.h")" = 7c3300fa442d2888cf188ce05b69f81b45c58084
 cp "$root/swift-uipress-sourceport/FlutterUIPressProxy.h" "$tudir/"
