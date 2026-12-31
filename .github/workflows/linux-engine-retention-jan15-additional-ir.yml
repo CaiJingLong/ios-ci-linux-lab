@@ -1,0 +1,112 @@
+name: Preserve exact jan15-additional-ir Engine object shards
+on:
+  push:
+    branches: [engine-retention-public-exact-20261231]
+    paths: ['.github/workflows/linux-engine-retention-jan15-additional-ir.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  retain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify source checkpoint, already retained bytes and exact shard plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RETENTION_TOTAL_CAP: '570000000'
+        run: python3 -u engine-global-symbol-index/materialize-public-retention-shard.py init "$RUNNER_TEMP/engine-retention" engine-global-symbol-index/retention-verified-essential-all.json
+      - name: Verify complete retained target coverage before further IR preservation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RETENTION_TOTAL_CAP: '570000000'
+        run: python3 -u engine-global-symbol-index/materialize-public-retention-shard.py audit "$RUNNER_TEMP/engine-retention" lab-output/retention-audit-essential
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: engine-essential-retention-coverage-audit
+          path: lab-output/retention-audit-essential
+          retention-days: 90
+          if-no-files-found: error
+      - name: Materialize and verify jan15-additional-ir-01
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RETENTION_TOTAL_CAP: '570000000'
+        run: python3 -u engine-global-symbol-index/materialize-public-retention-shard.py materialize "$RUNNER_TEMP/engine-retention" jan15-additional-ir-01 lab-output/retention/jan15-additional-ir-01
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        id: upload_01
+        with:
+          name: engine-retained-jan15-additional-ir-01
+          path: lab-output/retention/jan15-additional-ir-01
+          compression-level: 0
+          retention-days: 90
+          if-no-files-found: error
+      - name: Independently read back uploaded jan15-additional-ir-01 and check cumulative size
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RETENTION_TOTAL_CAP: '570000000'
+          UPLOADED_ARTIFACT_ID: ${{ steps.upload_01.outputs.artifact-id }}
+          UPLOADED_ARTIFACT_DIGEST: ${{ steps.upload_01.outputs.artifact-digest }}
+        run: python3 -u engine-global-symbol-index/materialize-public-retention-shard.py verify-upload "$RUNNER_TEMP/engine-retention" jan15-additional-ir-01 lab-output/retention/jan15-additional-ir-01
+      - name: Materialize and verify jan15-additional-ir-02
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RETENTION_TOTAL_CAP: '570000000'
+        run: python3 -u engine-global-symbol-index/materialize-public-retention-shard.py materialize "$RUNNER_TEMP/engine-retention" jan15-additional-ir-02 lab-output/retention/jan15-additional-ir-02
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        id: upload_02
+        with:
+          name: engine-retained-jan15-additional-ir-02
+          path: lab-output/retention/jan15-additional-ir-02
+          compression-level: 0
+          retention-days: 90
+          if-no-files-found: error
+      - name: Independently read back uploaded jan15-additional-ir-02 and check cumulative size
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RETENTION_TOTAL_CAP: '570000000'
+          UPLOADED_ARTIFACT_ID: ${{ steps.upload_02.outputs.artifact-id }}
+          UPLOADED_ARTIFACT_DIGEST: ${{ steps.upload_02.outputs.artifact-digest }}
+        run: python3 -u engine-global-symbol-index/materialize-public-retention-shard.py verify-upload "$RUNNER_TEMP/engine-retention" jan15-additional-ir-02 lab-output/retention/jan15-additional-ir-02
+      - name: Materialize and verify jan15-additional-ir-03
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RETENTION_TOTAL_CAP: '570000000'
+        run: python3 -u engine-global-symbol-index/materialize-public-retention-shard.py materialize "$RUNNER_TEMP/engine-retention" jan15-additional-ir-03 lab-output/retention/jan15-additional-ir-03
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        id: upload_03
+        with:
+          name: engine-retained-jan15-additional-ir-03
+          path: lab-output/retention/jan15-additional-ir-03
+          compression-level: 0
+          retention-days: 90
+          if-no-files-found: error
+      - name: Independently read back uploaded jan15-additional-ir-03 and check cumulative size
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RETENTION_TOTAL_CAP: '570000000'
+          UPLOADED_ARTIFACT_ID: ${{ steps.upload_03.outputs.artifact-id }}
+          UPLOADED_ARTIFACT_DIGEST: ${{ steps.upload_03.outputs.artifact-digest }}
+        run: python3 -u engine-global-symbol-index/materialize-public-retention-shard.py verify-upload "$RUNNER_TEMP/engine-retention" jan15-additional-ir-03 lab-output/retention/jan15-additional-ir-03
+      - name: Materialize and verify jan15-additional-ir-04
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RETENTION_TOTAL_CAP: '570000000'
+        run: python3 -u engine-global-symbol-index/materialize-public-retention-shard.py materialize "$RUNNER_TEMP/engine-retention" jan15-additional-ir-04 lab-output/retention/jan15-additional-ir-04
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        id: upload_04
+        with:
+          name: engine-retained-jan15-additional-ir-04
+          path: lab-output/retention/jan15-additional-ir-04
+          compression-level: 0
+          retention-days: 90
+          if-no-files-found: error
+      - name: Independently read back uploaded jan15-additional-ir-04 and check cumulative size
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RETENTION_TOTAL_CAP: '570000000'
+          UPLOADED_ARTIFACT_ID: ${{ steps.upload_04.outputs.artifact-id }}
+          UPLOADED_ARTIFACT_DIGEST: ${{ steps.upload_04.outputs.artifact-digest }}
+        run: python3 -u engine-global-symbol-index/materialize-public-retention-shard.py verify-upload "$RUNNER_TEMP/engine-retention" jan15-additional-ir-04 lab-output/retention/jan15-additional-ir-04
