@@ -1,0 +1,56 @@
+name: Original Abseil platform-gated inactive target proof
+on:
+  push:
+    branches: [engine-absl-original-platform-inactive]
+    paths:
+      - '.github/workflows/linux-absl-original-platform-inactive.yml'
+      - 'scripts/linux-absl-original-platform-inactive.sh'
+      - 'scripts/compile-absl-original-platform-inactive.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  absl:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Checkout exact previously successful UI replay helpers
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: CaiJingLong/ios-ci-linux-lab
+          ref: 98ccfece9d06b75f619f23cfbcf11b68d81422fa
+          path: pinned-helpers
+          persist-credentials: false
+      - name: Retrieve exact historical GN plan and global missing target index
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          while read -r label id run head sha; do
+            p="$RUNNER_TEMP/$label"
+            mkdir -p "$p"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" > "$p.metadata.json"
+            jq -e --arg sha "sha256:$sha" --arg head "$head" --argjson id "$id" --argjson run "$run" '.id==$id and .digest==$sha and .expired==false and .workflow_run.id==$run and .workflow_run.head_sha==$head' "$p.metadata.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$p.zip"
+            echo "$sha  $p.zip" | sha256sum -c
+            unzip -q "$p.zip" -d "$p"
+          done <<'INPUTS'
+          absl-global-index 18292078965 52874517389 608f9e3ab3baef1dbb6c913ee726efb2c99f30d0 4390ab9eacde1d34e74555bc875142a7fe3f33d634d71afe83ce5e0e93c21ec2
+          absl-historical-plan 18207972764 52670065509 ae482c16bf035b528b4a708220dc75f964a1a97a a68df66c3484d93b52749047bace7bb0c7ab61748c41b0118ac4f85732df5374
+          absl-prior20 18242369437 52756585972 c93c4b7df9a09355ed33de884d6b2f125d2a9a40 2a36605c0928f609b9dbf543fe7cca16e5233298db2dcdc631f4bca3cfcd4219
+          absl-mutex 18291459299 52874662836 73c8736896b76cb13b0913f95d1eda0334605e95 0b6560f1b1e83f30667599f99fbde67c72b592949e8be74d81af0c08b6cf4d6a
+          INPUTS
+          test -s "$RUNNER_TEMP/absl-global-index/baseline-missing-valid-payload.csv"
+          test -s "$RUNNER_TEMP/absl-historical-plan/ninja-commands.txt"
+      - name: Verify four exact platform-gated inactive original target files
+        run: bash scripts/linux-absl-original-platform-inactive.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: original-absl-platform-gated-inactive-ubuntu-24.04
+          path: lab-output/engine-absl-original-platform-inactive
+          retention-days: 90
