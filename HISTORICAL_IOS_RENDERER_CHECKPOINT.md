@@ -1,0 +1,22 @@
+# Historical iOS Engine alternative: Swift-free and Skia
+
+2026-12-31 09:20 UTC+8. Read-only source comparison. No build attempted; no current Flutter3.50.3 target counted as complete.
+
+| Framework stable | Exact Engine | Private Swift build in iOS/common | Original iOS renderer |
+|---|---|---|---|
+| 3.35.0 | 1e9a811bf8e70466596bcf0ea3a8b5adb5f17f7f | InternalFlutterSwift source target | Impeller Metal |
+| 3.32.8 | ef0cd000916d64fa0c5d09cc809fa7ad244a5767 | absent in both BUILD.gn | Impeller Metal only |
+| 3.29.3 | cf56914b326edb0ccb123ffdc60f00060bd513fa | absent in both BUILD.gn | Impeller Metal and legacy Skia Metal |
+| 3.27.4 | 82bd5b7209295a5b7ff8cae0df96e7870171e3a5 | absent in both BUILD.gn | no OpenGL |
+| 3.24.5 | a18df97ca57a249df5d8d68cd0820600223ce262 | absent in both BUILD.gn | no OpenGL |
+| 3.22.3 | 235db911ba279722f5e685f38b0ed30fa7e8570a | absent in both BUILD.gn | no OpenGL |
+
+Engine pins read from each official Flutter tag's bin/internal/engine.version. For pre-monorepo revisions the archived upstream repository flutter-team-archive/engine contains sources. 3.32.6,.7,.8 all have no private Swift targets. 3.35.0, 3.38.0, 3.41.0, 3.44.0 have them. The official [3.35 release notes](https://docs.flutter.dev/release/release-notes/release-notes-3.35.0) document introduction by [PR 167530](https://github.com/flutter/flutter/pull/167530). 3.32.8 is the latest checked stable patch in the pre-Swift series.
+
+3.32.8 [tools/gn](https://github.com/flutter/flutter/blob/ef0cd000916d64fa0c5d09cc809fa7ad244a5767/engine/src/flutter/tools/gn#L454-L457) mandates SLIMPELLER on iOS; [ios_context.mm](https://github.com/flutter/flutter/blob/ef0cd000916d64fa0c5d09cc809fa7ad244a5767/engine/src/flutter/shell/platform/darwin/ios/ios_context.mm#L37-L43) rejects the Skia path. The [3.32 release notes](https://docs.flutter.dev/release/release-notes/release-notes-3.32.0) explicitly document removal of Skia interfaces from iOS platform code.
+
+3.29.3 [ios_context.mm](https://github.com/flutter/flutter/blob/cf56914b326edb0ccb123ffdc60f00060bd513fa/engine/src/flutter/shell/platform/darwin/ios/ios_context.mm#L39-L50) still selects IOSContextMetalSkia if not SLIMPELLER, and IOSContextMetalImpeller otherwise. But the [iOS GN source list](https://github.com/flutter/flutter/blob/cf56914b326edb0ccb123ffdc60f00060bd513fa/engine/src/flutter/shell/platform/darwin/ios/BUILD.gn#L131-L152) compiles both backend variants; [tools/gn](https://github.com/flutter/flutter/blob/cf56914b326edb0ccb123ffdc60f00060bd513fa/engine/src/flutter/tools/gn#L595-L598) disables GL and enables Metal. [Impeller args](https://github.com/flutter/flutter/blob/cf56914b326edb0ccb123ffdc60f00060bd513fa/engine/src/flutter/impeller/tools/args.gni#L13-L16) defaults Metal on for iOS. [Metal shader build](https://github.com/flutter/flutter/blob/cf56914b326edb0ccb123ffdc60f00060bd513fa/engine/src/flutter/impeller/tools/shaders_mtl.gni#L48-L69) builds and embeds a real metallib, with [metal_library.py](https://github.com/flutter/flutter/blob/cf56914b326edb0ccb123ffdc60f00060bd513fa/engine/src/flutter/impeller/tools/metal_library.py#L51) invoking xcrun. Runtime Skia opt-out does not remove Impeller from the build graph.
+
+[3.29.3 rendering selection](https://github.com/flutter/flutter/blob/cf56914b326edb0ccb123ffdc60f00060bd513fa/engine/src/flutter/shell/platform/darwin/ios/rendering_api_selection.mm#L31-L55) ignores forced software rendering on actual devices and fails when Metal is unavailable outside simulators. Older 3.22.3, 3.24.5 and 3.27.4 sources likewise explicitly disable OpenGL in their iOS shell GN files. An old version does not simply unlock device software/OpenGL rendering.
+
+**Decision:** keep current 3.50.3 evidence and prioritise it. A separate explicit 3.29.3 Skia-only historical source port is conceivable, but must gate real Impeller deps and shader generation, retain actual Skia Metal and Apple public/system API requirements, regenerate a compatible Dart/Engine snapshot and re-audit full linkage. User iPhone16/iOS27 runtime, deployment compatibility, signing, app-store submission, missing newer Flutter/Swift/renderer functionality are unverified. Only a bounded graph-generation comparison/no-metallib dependency proof would justify a larger old-version pilot. No such proof is claimed here, and no existing 3.50.3 objects should be silently mixed with historical ABI/version.
