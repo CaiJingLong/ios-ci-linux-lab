@@ -1,0 +1,32 @@
+name: Reuse VSync port and genuine native FML providers; strict closure diagnostic
+on:
+  push:
+    branches: [engine-vsync-objc-sourceport-20261231]
+    paths:
+      - '.github/workflows/linux-vsync-artifact-closure.yml'
+      - 'swift-vsync-artifact-closure/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  closure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify retained producer bytes and real linker class-provider closure
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash -n swift-vsync-artifact-closure/build.sh
+          python3 -m py_compile swift-vsync-artifact-closure/audit.py
+          bash swift-vsync-artifact-closure/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: vsync-source-port-native-closure-archive
+          path: lab-output/swift-vsync-artifact-closure
+          retention-days: 90
