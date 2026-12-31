@@ -34,6 +34,8 @@ jobs:
           echo 'ea095e245a2e323618a64debc65471a9472d83b3da2db884dab820ab027ca72f  '"$RUNNER_TEMP/prior-failure.zip" | sha256sum -c
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18323267037/zip" > "$RUNNER_TEMP/prior-one-error.zip"
           echo '164de5eae817bd57b9eadc927a63962bd7d5c93181eca7974e5c30cdee26cd02  '"$RUNNER_TEMP/prior-one-error.zip" | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18322854344/zip" > "$RUNNER_TEMP/prior-actual-source-error.zip"
+          echo 'd9bd6b953b647f283e8428354741b8477b8e14f011fe75fa07967edd1bcc8c6d  '"$RUNNER_TEMP/prior-actual-source-error.zip" | sha256sum -c
       - name: Repair two public dependency edges and iPhoneOS inode ABI; remove private SPI preflight
         run: |
           python3 - <<'PY'
@@ -44,6 +46,7 @@ jobs:
           xnu e7776783b89a353188416a9a346c6cdb4928faad osfmk/mach/mach_voucher_types.h 65f9ac777612341c4411a4c4120e039bf6976347 mach/mach_voucher_types.h
           xnu e7776783b89a353188416a9a346c6cdb4928faad osfmk/mach/mach_types.h 1bd7bac196022ae95f328198546de364c033de06 public-mach_types.h
           xnu e7776783b89a353188416a9a346c6cdb4928faad bsd/sys/cdefs.h 84d5aecf9a5e7651c52c44928df1f9c145776bc7 public-cdefs.h
+          xnu e7776783b89a353188416a9a346c6cdb4928faad bsd/sys/errno.h 502fabcd0cbb57ce09ee4aa501b92c96929bb70e sys/errno.h
           """
           assert s.count("\nPUBLIC\n")==1
           bs.write_text(s.replace("\nPUBLIC\n","\n"+extra+"PUBLIC\n"))
@@ -78,6 +81,11 @@ jobs:
               dest.parent.mkdir(parents=True,exist_ok=True)
               dest.write_bytes(raw.read_bytes());assert sha(dest)==sha(raw)
               installed.append({"header":n,"policy":"intact exact public XNU dependency","before_sha256":before,"actual_sha256":sha(dest),"public_source_sha256":sha(raw)})
+          errno_path=usr/"sys/errno.h"
+          assert not errno_path.exists(),"new observed missing sys/errno.h must actually be absent"
+          errno_path.write_bytes((evidence/"sys/errno.h").read_bytes())
+          assert sha(errno_path)==sha(evidence/"sys/errno.h")
+          installed.append({"header":"sys/errno.h","policy":"intact original XNU public header for actual missing direct include","actual_sha256":sha(errno_path),"public_source_sha256":sha(evidence/"sys/errno.h")})
           mach_types=usr/"mach/mach_types.h"
           before=sha(mach_types)
           m=mach_types.read_text()
@@ -98,6 +106,7 @@ jobs:
           #error private or kernel API must not be enabled
           #endif
           static_assert(__DARWIN_64_BIT_INO_T==1);
+          static_assert(EINVAL==22);
           static_assert(sizeof(vm_purgable_t)==4);
           static_assert(sizeof(mach_voucher_attr_key_t)==4);
           static_assert(sizeof(mach_voucher_attr_value_handle_t)==8);
@@ -105,6 +114,8 @@ jobs:
           static_assert(sizeof(mach_voucher_attr_raw_recipe_array_t)==8);'''
           assert oldproof in s
           s=s.replace(oldproof,newproof)
+          assert s.count("#include <stddef.h>")==1
+          s=s.replace("#include <stddef.h>","#include <sys/errno.h>\n#include <sys/sysctl.h>\n#include <stddef.h>")
           p.write_text(s)
           p=base/'package.py';s=p.read_text()
           needle='args,source=commands[t]\n'
