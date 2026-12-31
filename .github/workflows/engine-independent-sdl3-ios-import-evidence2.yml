@@ -1,0 +1,43 @@
+name: Independent open-source SDL3 iOS native import evidence
+on:
+  push:
+    branches: [engine-independent-sdl3-ios-import-evidence2]
+    paths:
+      - 'engine-independent-sdl3-ios-import-evidence2/**'
+      - '.github/workflows/engine-independent-sdl3-ios-import-evidence2.yml'
+permissions:
+  contents: read
+jobs:
+  observe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify official source and SDK-free open-source release binary
+        run: |
+          set -euo pipefail
+          w="$RUNNER_TEMP/sdl3-evidence"; out=lab-output/sdl3-import-evidence
+          mkdir -p "$w" "$out"
+          timeout --kill-after=15s 3m sudo apt-get update -qq
+          timeout --kill-after=15s 3m sudo apt-get install -y --no-install-recommends p7zip-full llvm-20
+          curl -fLsS --retry 2 --max-time 120 https://github.com/libsdl-org/SDL/releases/download/release-3.4.22/SDL3-3.4.22.dmg -o "$w/SDL3.dmg"
+          echo "9f5e89a9280b25ed82fc74f647d56fc75e5aac10da3e79851db43c9725365231  $w/SDL3.dmg" | sha256sum -c
+          curl -fLsS --retry 2 --max-time 60 https://raw.githubusercontent.com/libsdl-org/SDL/4efb4a0d95e8187a77f2574d197e6843e483c5bf/src/video/uikit/SDL_uikitviewcontroller.m -o "$w/SDL_uikitviewcontroller.m"
+          test "$(git hash-object "$w/SDL_uikitviewcontroller.m")" = e9b48c2e0110d4d8aada968d80ad44935875e21c
+          grep -F CAFrameRateRangeMake "$w/SDL_uikitviewcontroller.m" > "$out/source-call-evidence.txt"
+          7z l "$w/SDL3.dmg" > "$out/dmg-list.txt"
+          7z x -y "-o$w/extracted" "$w/SDL3.dmg" > "$out/dmg-extract.log"
+          if ! find "$w/extracted" -type f -name SDL3 -path '*/ios-arm64/*' | grep -q .; then
+            while IFS= read -r img; do
+              7z x -y "-o$w/inner" "$img" >> "$out/dmg-extract.log"
+            done < <(find "$w/extracted" -type f \( -name '*.hfs' -o -name '*.hfsx' -o -name '*.apfs' \))
+          fi
+          python3 engine-independent-sdl3-ios-import-evidence2/inspect.py "$w" "$out" /usr/lib/llvm-20/bin
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sdl3-official-ios-independent-import-metadata
+          path: lab-output/sdl3-import-evidence
+          retention-days: 90
