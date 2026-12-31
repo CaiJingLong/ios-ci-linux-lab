@@ -73,7 +73,7 @@ jobs:
             (d/"secondary-contract-import-only.patch").write_text("".join(difflib.unified_diff(before.splitlines(True),adapted.splitlines(True),fromfile="upstream",tofile="explicit-source-port")))
             m.update(source_change="explicit proven Logger and UIPress import changes; 5 deprecated public API equivalents; no algorithm changes",port_source_sha256=sha(p),profile="actual source port, no canonical original credit",exact_canonical_driver_replay=False,contract_sha256=sha(contract),diagnostic_only_flags=["-Wno-error=sign-compare"])
             cmd.append("-Wno-error=sign-compare")
-            assert sha(p)=="7a0214260fa4232cb8e477b57c8517a49046ea2ff252c913a20d0cea78e44"
+            assert sha(p)=="7a0214260fa4232cb8e477b57c8517a49046ea2ff252c913a20d0cea71847e44"
             assert original.count("if (@available(iOS 16.0, *)) {\n    _editMenuInteraction = [[UIEditMenuInteraction alloc] initWithDelegate:self];")==1
             assert original.count("items:(NSArray<NSDictionary*>*)items API_AVAILABLE(ios(16.0)) {")==1
             assert original.count("[UIEditMenuConfiguration configurationWithIdentifier:nil sourcePoint:CGPointZero]")==1
