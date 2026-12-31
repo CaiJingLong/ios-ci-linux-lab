@@ -375,10 +375,12 @@ assert len(calls)==1,calls
 assert re.search(r"i8 [^,]*\b16,",calls[0]) and re.search(r"i32 [^)]*\b12\)",calls[0]),calls
 guard=[l for l in s.splitlines() if "call" in l and "@os_log_type_enabled(" in l]
 assert len(guard)==1 and re.search(r"i8 [^)]*\b16\)",guard[0]),guard
+result=re.search(r"(%\d+)\s*=.*@os_log_type_enabled",guard[0]).group(1)
+assert re.search(r"br i1 "+re.escape(result)+r", label ",s),guard
 assert "@_os_log_impl(" not in s and "Failed to change device orientation: %@" in s
 # Exact packed privacy/object header bytes 0x08400102 from original call:
 # clang may emit a single i32 or two adjacent i16 constants.
-assert ("store i32 138412290" in s or ("store i16 258" in s and "store i16 2112" in s) or ("store i8 2" in s and "store i8 1" in s and "store i8 64" in s and "store i8 8" in s)),s
+assert ("store <4 x i8> <i8 2, i8 1, i8 64, i8 8>" in s or "store i32 138412290" in s or ("store i16 258" in s and "store i16 2112" in s) or ("store i8 2" in s and "store i8 1" in s and "store i8 64" in s and "store i8 8" in s)),s
 print("LOG_SEVERITY_16_BUFFER_12_EXACT_HEADER_GUARD_PASS")
 PY
 grep -F '__os_log_error_impl' "$proof/log-nm.txt"
