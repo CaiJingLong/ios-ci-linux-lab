@@ -1,0 +1,29 @@
+name: Real iPhoneOS 18 Embedded Swift source slices
+on:
+  push:
+    branches: [engine-embedded-swift-ios18]
+    paths:
+      - '.github/workflows/linux-engine-embedded-swift-ios18.yml'
+      - 'engine-embedded-swift/ios18.sh'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  ios18-slices:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Restore previous source slices and verify real iPhoneOS 18 compilation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine-embedded-swift/ios18.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: swift-embedded-ios18-slices
+          path: lab-output/embedded-swift-ios18
+          retention-days: 90
