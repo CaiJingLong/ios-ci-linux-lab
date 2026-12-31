@@ -24,7 +24,7 @@ def delta(a,b,label):
  return dict(removed=sorted(au-bu),added=sorted(bu-au),external_defined_count=len(ad),external_defined_unchanged=True,local_defined_removed=sorted(all_a-all_b),local_defined_added=sorted(all_b-all_a))
 nd=delta(out/"control.native.o",native,"native");rd=delta(out/"control.raw.o",raw,"raw")
 dis=subprocess.check_output([str(tools/"llvm-objdump"),"--macho","--disassemble","--symbolize-operands",str(native)],text=True,timeout=90)
-name={"view":"-[FlutterView setIntrinsicContentSize:]","platform":"-[FlutterClippingMaskView affineWithMatrix:]","engine":"-[FlutterEngine updateDisplays]"}[lane]
+name={"view":"-[FlutterView setIntrinsicContentSize:]","platform":"-[FlutterClippingMaskView affineWithMatrix:]","engine":"-[FlutterEngine updateDisplays]","metal":"GetCAMetalLayer"}[lane]
 # Capture actual selected method body (symbols may appear as labels or
 # commented branch targets; first exact full label).
 lines=dis.splitlines();hits=[i for i,l in enumerate(lines) if l.strip().endswith(name+":")]
