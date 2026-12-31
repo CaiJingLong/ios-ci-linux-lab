@@ -1,21 +1,21 @@
 # Linux → ARM64 iPhoneOS Flutter Engine: verified link-input checkpoint
 
-Updated 2026-12-31 08:56 UTC+8. Engine source pin: `95122026668d749d712dbdb069255e7385e5029f` (Flutter 3.50.3). This is an experimental, compile-only/source-port result, **not a working Flutter.framework, an IPA, or a production iOS SDK**.
+Updated 2026-12-31 09:12 UTC+8. Engine source pin: `95122026668d749d712dbdb069255e7385e5029f` (Flutter 3.50.3). This is an experimental, compile-only/source-port result, **not a working Flutter.framework, an IPA, or a production iOS SDK**.
 
 ## Exact target ledger
 
-The latest artifact-only canonical index [run 52874517389](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52874517389) verified 102 input records, adding sixteen exact previously missing identities without compiling or linking. Download [artifact 18292078965](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52874517389/artifacts/18292078965), ZIP SHA-256 `4390ab9eacde1d34e74555bc875142a7fe3f33d634d71afe83ce5e0e93c21ec2` (19,282,695 bytes, expires 2027-03-31). Previous checkpoint: [run 52871497218](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52871497218), artifact 18290392658, SHA-256 `34cdb08176b4d2466dedf879842764ad5159af1c1a67d25697f49c25246eaef4`. Original retained baseline: [run 52767989419](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52767989419), artifact 18248551405.
+The latest artifact-only canonical index [run 52876440939](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52876440939) verified 110 input records, adding fifteen exact previously missing identities without compiling or linking. Download [artifact 18291879376](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52876440939/artifacts/18291879376), ZIP SHA-256 `298346bab67ab7706e9f1dd971a59854052c1bcf817d911c454ebf579da5b0fd` (19,415,730 bytes, expires 2027-03-31). Previous checkpoint: [run 52874517389](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52874517389), artifact 18292078965, SHA-256 `4390ab9eacde1d34e74555bc875142a7fe3f33d634d71afe83ce5e0e93c21ec2`. Original retained baseline run 52767989419 artifact 18248551405.
 
 | Exact object/target identity | Ordinary device compilation plan | Actual framework link inputs |
 |---|---:|---:|
-| Native ARM64 iPhoneOS Mach-O retained | 2,914 | 2,914 |
+| Native ARM64 iPhoneOS Mach-O retained | 2,929 | 2,929 |
 | LLVM IR only retained (not native Mach-O) | 64 | 64 |
-| Missing ordinary source/generated objects | 89 | 88 |
+| Missing ordinary source/generated objects | 74 | 73 |
 | Missing Swift object inputs | — | 11 |
 | Total | 3,067 | 3,077 |
-| Retained | 2,978 (97.10%) | 2,978 (96.78%) |
+| Retained | 2,993 (97.59%) | 2,993 (97.27%) |
 
-These are target identities, not unique object contents, source lines, completed milestones, elapsed build time, or proof of ABI/profile coherence. The global index has 4,838 unique byte payloads (2,820 native, 2,018 IR), including additional/variant objects; do not add these counts to target coverage. Three genuinely generated compute shader reflection targets are named test shaders in the original release graph; they have verified actual native objects. A conservative active-provider filter marks them separately, together with one verified intentionally inactive native `unscaledcycleclock` object (2,910 active native candidates); this does not mean those four original targets failed to compile or do not belong in the actual ordered filelist. Recent additions generally ran on an x86_64 Linux host; earlier isolated stages had both hosts verified. The stored artifacts must be hydrated and individually checked before reuse.
+These are target identities, not unique object contents, source lines, completed milestones, elapsed build time, or proof of ABI/profile coherence. The global index has 4,868 unique byte payloads (2,835 native, 2,033 IR), including additional/variant objects; do not add these counts to target coverage. Three genuinely generated compute shader reflection targets are named test shaders in the original release graph; they have verified actual native objects. A conservative active-provider filter marks them separately, together with one verified intentionally inactive native `unscaledcycleclock` object (2,925 active native candidates); this does not mean those four original targets failed to compile or do not belong in the actual ordered filelist. Recent additions generally ran on an x86_64 Linux host; earlier isolated stages had both hosts verified. The stored artifacts must be hydrated and individually checked before reuse.
 
 ## Actual upstream final link contract
 
@@ -26,16 +26,16 @@ These are target identities, not unique object contents, source lines, completed
 - Original six archive member counts: JPEG 44, SIMD 1, Expat 3, skcms 2, FreeType 24, Dart AOT runtime 4. All 78 have retained payloads; 76 have native objects and two skcms members are IR-only. Stage convenience archives are not substitutes for the actual GN-generated ordered object/archives.
 - Actual solink uses LTO, dead-strip, the upstream unexported-symbol list, `-nostdlib++`, and ordinary Darwin linker inputs `-ldl -lpthread -lobjc`, plus 17 Apple frameworks: AudioToolbox, CoreMedia, CoreVideo, IOSurface, QuartzCore, WebKit, UIKit, Foundation, CoreFoundation, ImageIO, MobileCoreServices, CoreGraphics, CoreText, Metal, MetalPerformanceShaders, Security, CoreServices. These genuine system link providers are not present in the Linux lab's compatibility declarations.
 
-## Remaining exact ordinary compile targets (89)
+## Remaining exact ordinary compile targets (74)
 
 | Group | Count | Boundary / next validation |
 |---|---:|---|
-| Shell/Darwin/Metal | 67 | Darwin common 6, graphics 3, iOS 49, GPU Metal 3, Embedder Metal 6. Includes one separate non-link umbrella module verifier. Full Apple platform API/layout/runtime compatibility is not verified. |
-| Abseil | 11 | Ten exact newly verified targets in this continuation (nine active objects and one source-proven intentionally inactive original object); actual system imports preserved. |
-| Dart | 7 | Four original Darwin IO targets passed; four IO and three builtin targets remain under public-source ABI study. |
+| Shell/Darwin/Metal | 56 | Darwin common 1, graphics 3, iOS 49, GPU Metal 0, Embedder Metal 3. Includes one separate non-link umbrella module verifier. Full Apple platform API/layout/runtime compatibility is not verified. |
+| Abseil | 10 | Eleven exact newly verified targets in this continuation (ten active and one source-proven intentionally inactive original object); actual system imports preserved. |
+| Dart | 4 | Seven previously missing original targets passed; remaining platform, process/spawn, security, and thread/Mach source/ABI boundaries remain under study. |
 | Impeller generated embeds | 4 | All 67 actual MSL shader-source/reflection inputs exist. The original graph requires four genuine iOS15 device metallib/symbol embeds; a separate open-source iOS18 converter experiment below does not fulfill them. Structural MTLB or runtime MSL probes are not interchangeable with these inputs. |
 | Skia/Wuffs | 0 | Both original targets now retained. Earlier source-availability failure was a typo; the exact Flutter DEPS pin is `600cd96cf47788ee3a74b40a6028b035c9fd6a61`. No alternate version was substituted. |
-| **Total** | **89** | 88 are in the link, one is the separate module verifier. |
+| **Total** | **74** | 73 are in the link, one is the separate module verifier. |
 
 Additionally, the original two Swift module actions compile 2 common + 9 iOS production Swift sources, with 11 object outputs plus actual Swift modules/bridge artifacts (20 + 55 total declared outputs). The signed open-source Linux Swift 6.4.3 toolchain does contain an Embedded Swift iOS module, with a minimum iOS 18 rather than the baseline 15. Two original logic slices compiled into real iPhoneOS18 ARM64 objects and linked with a C wrapper, but all eleven complete original source files still require real platform modules and Objective-C interoperation, which Embedded Swift disables. Previous Objective-C ports and the new C/Swift prototype are not replacements for these eleven original objects.
 
@@ -98,3 +98,9 @@ At the 08:35 checkpoint five original identities had been added; the 08:56 check
 - [Actual front-stage retention receipt](https://github.com/CaiJingLong/ios-ci-linux-lab/blob/4840d1b9dafe2be3744afb43ff3216c6c9db74aa/engine-global-symbol-index/retention-final-20261231.json) verified 4,549 distinct native/IR payloads in 567,049,808 bytes of new archives plus four previously long-lived artifacts, covering all prior 2,957 target identities. New bundles retain through March 31; this is preservation, not compile coverage. Subsequent original object artifacts are separately retained.
 
 Six original engine milestones completed; full framework link and real-device runtime remain open. Continue strictly bounded independent Linux paths without redoing verified inputs.
+
+## 09:12 UTC+8 continuation checkpoint
+
+- [Latest canonical index](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52876440939) adds fifteen verified original identities to the preceding 2,978 checkpoint, 110/110 input records and no source rebuild. These include [mutex](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52874662836), [three Dart file/socket/ioctl targets across two runs](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52875533327), [five remaining non-Swift Darwin common originals](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52875664440) and [six Metal GPU/Embedder originals](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52875825318). All actual ARM64 iPhoneOS15 native objects, exact original compiler profiles; original ordered link slots unchanged. The GPU/Embedder inputs for this group expire January 14; the canonical index expires March 31.
+- Subsequent actual iOS Shell seven original device objects were retained separately: [four](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52876249423) artifact 18293620719 SHA-256 `5bebc53b23040c43b9b37efd0396bbb0c6fa6b9af360fd4633e7bd631e28a2a8` and [three](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/52876567400) artifact 18293635368 SHA-256 `2d1fcf8d98efd6e832d56d3ed6c15ba489205f753b60f37240072de140d95aa8`. They are not yet included in this index. Including these verified original objects the latest observed retained target count is **3,000/3,077 (97.50%)**, 77 remaining, pending integration. These seven used existing public-compatible headers and original ARC GN commands, not generated Swift interface substitutes.
+- A later attempt to retain the narrow runtime diagnostic binary repeated the successful strict link twice, but the two output paths yielded differing bytes and the reproducibility gate refused the binary upload. The earlier green diagnostic and evidence artifact remain valid; do not represent it as a downloadable reproducible binary or installed runtime.
