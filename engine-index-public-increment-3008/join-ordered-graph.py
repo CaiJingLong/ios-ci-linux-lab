@@ -47,6 +47,7 @@ assert len(device)==3066 and len(swift)==11
 assert device<=set(targets) and not (swift&set(targets))
 assert len(set(targets)-device)==1
 active={"native-mixed-profile-candidate","canonical-runtime-native","authoritative-ABI-corrected"}
+inactive_proof={"obj/third_party/abseil-cpp/absl/base/internal/base.unscaledcycleclock.o":"f61d2b817e5631ed4916611a2e22b0dd2991c0238d4ed9590746bb6b15efa019","obj/third_party/abseil-cpp/absl/debugging/internal/debugging_internal.elf_mem_image.o":"c88e2fbed0ff14fc61e301f48a804de32288a14f07be77d4ce9d5b57b70cce5c","obj/third_party/abseil-cpp/absl/debugging/internal/debugging_internal.vdso_support.o":"22dca196df4aa2c2175c252c29aad634c38d0165974463f3af4b1e33cd445580","obj/third_party/abseil-cpp/absl/synchronization/internal/synchronization.futex_waiter.o":"a1567d6e5a31d174972c2d082fd80bd15441811d91efe19218123b463a700e76","obj/third_party/abseil-cpp/absl/synchronization/internal/synchronization.win32_waiter.o":"d5a42dc5739f01fba502cb92ed428a7786ac25b3eb0de43051bf4e85a3ffa005"}
 records=[]
 for order,(t,ix,a,j) in enumerate(expanded):
     g=rows[t];target=targets.get(t)
@@ -70,9 +71,14 @@ for order,(t,ix,a,j) in enumerate(expanded):
         assert overlay[0] in native
     if g["scope"]=="swift-device":
         status="swift-required-no-exact-retained-object" if not candidates else "swift-required-exact-candidate"
-    elif any(c["disposition"]=="verified-native-inactive-exact-source" for c in candidates.values()):
-        assert len(native)==1 and native[0] in ["f61d2b817e5631ed4916611a2e22b0dd2991c0238d4ed9590746bb6b15efa019","c88e2fbed0ff14fc61e301f48a804de32288a14f07be77d4ce9d5b57b70cce5c","22dca196df4aa2c2175c252c29aad634c38d0165974463f3af4b1e33cd445580","a1567d6e5a31d174972c2d082fd80bd15441811d91efe19218123b463a700e76","d5a42dc5739f01fba502cb92ed428a7786ac25b3eb0de43051bf4e85a3ffa005"] and not active_native
+    elif t in inactive_proof:
+        assert native==[inactive_proof[t]] and not active_native and candidates[native[0]]["disposition"]=="verified-native-inactive-exact-source",(t,native)
         status="native-inactive-original-exact"
+    elif any(c["disposition"]=="verified-native-inactive-exact-source" for c in candidates.values()):
+        # Same zero-symbol native bytes at another target are not independent source-guard proof.
+        # Preserve exact payload membership but never count this as another proven inactive/provider.
+        status="native-retained-unclassified-shared-inactive-bytes"
+        print("SHARED_INACTIVE_NATIVE_BYTES_NOT_SOURCE_PROOF",t,native,flush=True)
     elif native:status="native-and-ir" if ir else "native-only"
     elif ir:status="ir-only-not-native"
     else:status="missing-exact-retained-payload"
@@ -93,7 +99,7 @@ assert len(was_missing)==84 and was_missing-now_missing==set(expected) and now_m
 for t,h in expected.items():
     r=next(r for r in records if r["target"]==t)
     assert r["native_sha256"]==[h] and r["scope"]=="device-object",(t,r)
-assert summarize(records)["any_exact_retained"]==2993+len(expected) and summarize(records)["inactive_exact_native"]==5
+assert summarize(records)["any_exact_retained"]==2993+len(expected) and summarize(records)["inactive_exact_native"]==5,(summarize(records),[(r["target"],r["status"]) for r in records if "inactive" in r["status"]])
 s={"link_graph_reused_from_sha_verified_index_artifact":18291879376,"link_graph_artifact":18246390530,"link_graph_zip_sha256":"bb47077837484a53893ef0d39ad2352e0aa02d3514e9f4ee0127a2ffded5dc75","ordered_direct_filelist_inputs":len(original),"direct_object_count":sum(a is None for t,ix,a,j in expanded),"archive_count":len(archives),"expanded_link_required":summarize(records),"ordinary_device_link_required":summarize([r for r in records if r["scope"]=="device-object"]),"swift_device_link_required":summarize([r for r in records if r["scope"]=="swift-device"]),"archive_member_census":{a:summarize([r for r in records if r["archive"]==a]) for a in archive_keys},"ordinary_nonlink_target":sorted(set(targets)-device),"missing_by_target_group":dict(collections.Counter(group(r["target"]) for r in missing)),"missing_ordinary_by_target_group":dict(collections.Counter(group(r["target"]) for r in missing if r["scope"]=="device-object")),"system_link_contract":{"libs":filelist["bindings"].get("libs"),"frameworks":filelist["bindings"].get("frameworks"),"ldflags":filelist["bindings"].get("ldflags"),"implicit_module_inputs":filelist["implicit_inputs"],"availability":"not demonstrated; real Apple system runtime absent from retained-object index"},"caveat":"Exact retained target membership only. No original full link attempt or source rebuild. Distinct byte variants and mixed profiles are not ABI compatibility evidence. Swift-to-ObjC prototypes cannot establish exact Swift object/module identity."}
 (out/"link-required-map.json").write_text(json.dumps(records,indent=2)+"\n")
 fields=["order","filelist_order","archive","archive_member_order","target","rule","scope","source","status","native_sha256","active_native_sha256","ir_sha256","multiple_native_byte_variants","multiple_active_native_byte_variants","profile_compatibility"]
