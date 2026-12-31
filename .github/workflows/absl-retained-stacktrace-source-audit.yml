@@ -1,0 +1,93 @@
+name: Retained Abseil stacktrace IR and exact remaining source audit
+on:
+  push:
+    branches: [engine-absl-public-execinfo-final]
+    paths: ['.github/workflows/absl-retained-stacktrace-source-audit.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Read exact prior artifact and pinned source only; no code generation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p retained out pinned
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18292159758/zip" > retained.zip
+          echo "837f233e77835d1bb73a9590e0a517b28035fdc26c48fb128a65c372382858af  retained.zip" | sha256sum -c
+          unzip -q retained.zip -d retained
+          git -C pinned init -q
+          git -C pinned remote add origin https://chromium.googlesource.com/chromium/src/third_party/abseil-cpp
+          git -C pinned -c protocol.version=2 fetch --depth 1 --filter=blob:none origin ff6e8ce3e932c16cebd1611c8fc42c45080a0e55
+          git -C pinned sparse-checkout init --cone
+          git -C pinned sparse-checkout set absl/base absl/debugging absl/synchronization
+          git -C pinned checkout --detach FETCH_HEAD
+          test "$(git -C pinned rev-parse HEAD)" = ff6e8ce3e932c16cebd1611c8fc42c45080a0e55
+          curl -fLsS --retry 2 --max-time 600 "https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-amd64/+/git_revision:07d67299a15ce03b053736e2d31a668ee0576987" -o clang.zip
+          echo "6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3  clang.zip" | sha256sum -c
+          unzip -q clang.zip -d clang
+          python3 - <<'PY'
+          import hashlib,json,pathlib,re,subprocess
+          out=pathlib.Path("out")
+          pin=pathlib.Path("pinned")
+          retain=pathlib.Path("retained")
+          target="obj/third_party/abseil-cpp/absl/debugging/stacktrace.stacktrace.o"
+          d=retain/"per-target"/target.removesuffix(".o")
+          m=json.loads((d/"manifest.json").read_text())
+          assert m["target"]==target and m["compile_exit"]==0 and m["lower_exit"]==0
+          assert m["historical_current_cc1_equal"] and m["target_triple"]=="arm64-apple-ios15.0.0"
+          assert m["native_sha256"]=="ab55ea008114899c886534e9ee6023e182544138c2bc599249718ae5c6f772a4"
+          def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+          for k in ("original","native"):
+              assert sha(retain/m[k+"_path"])==m[k+"_sha256"]
+          files=[("absl/debugging/stacktrace.cc",d/"stacktrace.cc"),("absl/debugging/internal/stacktrace_config.h",d/"stacktrace_config.h")]
+          helper=m["selected_stacktrace_inl"].strip('"')
+          files.append((helper,d/pathlib.Path(helper).name))
+          for p,r in files:
+              assert (pin/p).read_bytes()==r.read_bytes(),p
+              print("EXACT_STACKTRACE_PINNED_SOURCE",p,sha(r),flush=True)
+          assert sha(d/"device-macros.txt")==m["preprocessor_sha256"]
+          macros=dict(re.findall(r"(?m)^#define ([A-Za-z_]\w*)[ \t]*(.*)$",(d/"device-macros.txt").read_text()))
+          select={x:macros.get(x) for x in ("ABSL_HAVE_THREAD_LOCAL","ABSL_STACKTRACE_INL_HEADER","__APPLE__","__aarch64__","__linux__","ABSL_HAVE_FEATURE","TARGET_OS_IPHONE","NDEBUG")}
+          print("RETAINED_STACKTRACE_MACROS",json.dumps(select),flush=True)
+          source=(d/pathlib.Path(helper).name).read_text()
+          print("RETAINED_EXACT_STACKTRACE_HELPER_BEGIN",helper,flush=True);print(source,flush=True);print("RETAINED_EXACT_STACKTRACE_HELPER_END",flush=True)
+          cfg=(d/"stacktrace_config.h").read_text()
+          print("RETAINED_EXACT_STACKTRACE_CONFIG_BEGIN",flush=True);print(cfg,flush=True);print("RETAINED_EXACT_STACKTRACE_CONFIG_END",flush=True)
+          print("RETAINED_STACKTRACE_NATIVE_DEFINED", (d/"defined.txt").read_text(),flush=True)
+          print("RETAINED_STACKTRACE_NATIVE_UNDEFINED", (d/"undefined.txt").read_text(),flush=True)
+          orig=retain/m["original_path"];native=retain/m["native_path"]
+          subprocess.run(["clang/bin/llvm-dis",str(orig),"-o",str(out/"stacktrace-original.ll")],check=True)
+          ir=(out/"stacktrace-original.ll").read_text()
+          assert 'target triple = "arm64-apple-ios15.0.0"' in ir
+          for f in re.findall(r"(?m)^define [^\n]+\{[\s\S]*?^\}",ir):
+              if any(x in f.splitlines()[0] for x in ("GetStackTrace","GetStackFrames","Unwind")):print("RETAINED_ORIGINAL_IR_BODY",f[:8000],flush=True)
+          print("RETAINED_IR_BACKTRACE_LINES",[x for x in ir.splitlines() if "backtrace" in x.lower()][:30],flush=True)
+          subprocess.run(["clang/bin/llvm-objdump","--macho","--disassemble",str(native)],stdout=(out/"stacktrace-native-disassembly.txt").open("w"),check=True)
+          print("RETAINED_NATIVE_DISASSEMBLY",(out/"stacktrace-native-disassembly.txt").read_text()[:10000],flush=True)
+          paths=["absl/base/config.h","absl/synchronization/internal/sem_waiter.cc","absl/synchronization/internal/sem_waiter.h","absl/base/internal/sysinfo.cc","absl/base/internal/cpu_detect.cc"]
+          for p in paths:
+              x=pin/p; assert x.is_file(),p
+              b=x.read_text();(out/pathlib.Path(p).name).write_text(b)
+              print("EXACT_REMAINING_SOURCE_PIN",p,sha(x),flush=True)
+              if p.endswith("config.h"):
+                  i=b.index("// ABSL_HAVE_SEMAPHORE_H");print("EXACT_SEMAPHORE_CONFIG",b[i:i+1200],flush=True)
+              elif p.endswith("sysinfo.cc"):
+                  print("EXACT_SYSINFO_OS_LINES",[(i+1,l) for i,l in enumerate(b.splitlines()) if re.search(r"sysctl|HW_|CTL_|pthread_|__APPLE__|#include",l)],flush=True)
+              elif p.endswith("cpu_detect.cc"):
+                  print("EXACT_CPU_DETECT_SOURCE",b[:18000],flush=True)
+              else:
+                  print("EXACT_SEM_WAITER_SOURCE_POLARITY",p,[(i+1,l) for i,l in enumerate(b.splitlines()) if re.search(r"ABSL_.*SEM|#include|sem_",l)],flush=True)
+          summary={"target":target,"retained_artifact":18292159758,"retained_original_sha256":m["original_sha256"],"retained_native_sha256":m["native_sha256"],"source_pin":"ff6e8ce3e932c16cebd1611c8fc42c45080a0e55","source_byte_verified":[p for p,_ in files],"original_cc1_equal":True,"macros":select,"ir_sha256":sha(out/"stacktrace-original.ll"),"native_disassembly_sha256":sha(out/"stacktrace-native-disassembly.txt"),"no_compile":True}
+          (out/"source-ir-audit.json").write_text(json.dumps(summary,indent=2)+"\n")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: absl-retained-stacktrace-source-ir-audit
+          path: out
+          retention-days: 90
