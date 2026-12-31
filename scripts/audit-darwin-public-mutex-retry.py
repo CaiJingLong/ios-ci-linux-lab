@@ -117,7 +117,7 @@ checks["mutex"]=checks["thread"]+r'''
 _Static_assert(sizeof(struct sched_param)==8, "Darwin sched param");
 _Static_assert(_Alignof(struct sched_param)==4, "Darwin sched align");
 _Static_assert(__builtin_offsetof(struct sched_param,sched_priority)==0, "Darwin sched priority");
-static int (*const schedf)(pthread_t, int * _Nullable __restrict, struct sched_param * _Nullable __restrict)=pthread_getschedparam;
+int lab_public_schedparam(pthread_t thread, int *policy, struct sched_param *param) { return pthread_getschedparam(thread, policy, param); }
 '''
 
 for name,src in checks.items():
@@ -127,3 +127,16 @@ for name,src in checks.items():
     (out/("abi-"+name+".exit")).write_text(str(result.returncode)+"\n")
     (out/("abi-"+name+".log")).write_text(result.stdout+result.stderr)
     print("DARWIN_PUBLIC_ABI_GATE",name,result.returncode,(result.stdout+result.stderr)[-2000:],flush=True)
+
+    if name=="mutex" and result.returncode==0:
+        # Inspect actual typed call lowering after exact source signature and
+        # layout gates. No invented type conversion to attributed function.
+        ir=out/"abi-mutex.ll"
+        irargs=[str(clang),"-target","arm64-apple-ios15.0","-isysroot",str(sdk),"-isystem",str(sdk/"usr/include"),"-S","-emit-llvm","-Werror=incompatible-function-pointer-types",str(p),"-o",str(ir)]
+        irresult=subprocess.run(irargs,text=True,capture_output=True,timeout=40)
+        assert irresult.returncode==0,(irresult.stdout,irresult.stderr)
+        irtxt=ir.read_text()
+        assert 'target triple = "arm64-apple-ios15.0.0"' in irtxt or 'target triple = "arm64-apple-ios15.0"' in irtxt
+        assert re.search(r"call(?:\s+\w+)*\s+i32\s+@pthread_getschedparam\(ptr\b[^,]*,\s*ptr\b[^,]*,\s*ptr\b[^)]*\)",irtxt), "direct call ABI lowering missing"
+        assert re.search(r"declare\s+(?:\w+\s+)*i32\s+@pthread_getschedparam\(ptr\b[^,]*,\s*ptr\b[^,]*,\s*ptr\b[^)]*\)",irtxt)
+        print("DARWIN_SCHED_DIRECT_TYPED_CALL_ABI external symbol pthread_getschedparam, i32 result, three ARM64 pointer parameters",flush=True)
