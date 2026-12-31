@@ -1,0 +1,23 @@
+name: Canonical 3020 delta exact readback
+on:
+  push:
+    branches: [engine-retention-new-canonical3020]
+    paths: [.github/workflows/engine-canonical3020-retention-readback.yml]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - run: python3 engine-global-symbol-index/readback-canonical3020-delta.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: canonical3020-retention-independent-readback
+          path: canonical-delta-readback/
+          retention-days: 90
+          if-no-files-found: error
