@@ -1,0 +1,140 @@
+name: ARM Linux execute exact linked Swift C ABI arithmetic
+on:
+  push:
+    branches: [engine-embedded-swift-c-execute]
+    paths:
+      - '.github/workflows/linux-engine-embedded-swift-c-execute.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  arithmetic:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 6
+    steps:
+      - name: Verify image and execute its fixed pure arithmetic text on AArch64
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$PWD/lab-output/swift-c-execute"
+          mkdir -p "$out"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18291281446/zip" > "$RUNNER_TEMP/prior.zip"
+          echo "f532607f66a6cc9f0e5c1edd38267c730f91da673cd4f1d6b8d78614ebd6de60  $RUNNER_TEMP/prior.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/prior.zip" -d "$RUNNER_TEMP/verified"
+          image="$RUNNER_TEMP/verified/libFlutterEmbeddedProbe.dylib"
+          echo "b093d0d886c83c0d432c46f47ab943961b0318e47c9d01782fd122b031d751e9  $image" | sha256sum -c
+          cd "$out"
+          uname -a | tee host.txt
+          decoder="$(command -v llvm-objdump || true)"
+          if [[ -z "$decoder" ]]; then
+            for p in /usr/lib/llvm-*/bin/llvm-objdump; do
+              if [[ -x "$p" ]]; then decoder="$p"; break; fi
+            done
+          fi
+          test -n "$decoder"
+          "$decoder" --version > decoder.txt
+          "$decoder" -d --no-show-raw-insn "$image" | tee disassembly.txt
+          python3 - "$image" "$RUNNER_TEMP/verified/summary.json" <<'PY'
+          import ctypes as C, hashlib, json, mmap, os, platform, re, struct, sys
+          from pathlib import Path
+          assert platform.machine()=='aarch64'
+          p,prior=map(Path,sys.argv[1:]); b=p.read_bytes(); prior=json.loads(prior.read_text())
+          sha=hashlib.sha256(b).hexdigest()
+          assert sha=='b093d0d886c83c0d432c46f47ab943961b0318e47c9d01782fd122b031d751e9'==prior['linked']['sha256']
+          assert prior['link_exit']==0
+          # Independent metadata extraction; map only the fixed pure machine code from
+          # our own generated C wrapper + exact upstream Swift arithmetic slices.
+          magic,cpu,subtype,ft,n,sz,flags,_=struct.unpack_from('<8I',b)
+          assert (magic,cpu,ft)==(0xfeedfacf,0x100000c,6)
+          off=32;sections=[];versions=[];tables=[]
+          for _ in range(n):
+            cmd,z=struct.unpack_from('<II',b,off);assert z>=8 and off+z<=32+sz
+            if cmd==0x32:versions.append(list(struct.unpack_from('<III',b,off+8)))
+            if cmd==2:tables.append(struct.unpack_from('<IIII',b,off+8))
+            assert cmd not in (0xc,0x80000018,0x8000001f,0x20,0x80000023)
+            assert cmd!=0x80000034, 'no chained fixups allowed'
+            if cmd in (0x22,0x80000022):
+              nums=struct.unpack_from('<10I',b,off+8)
+              assert list(nums[1:8:2])==[0,0,0,0],nums
+            if cmd==0x19:
+              _,vm,vmsize,fo,fs,mp,ip,nsects,sflags=struct.unpack_from('<16sQQQQiiII',b,off+8)
+              for i in range(nsects):
+                sec,seg,addr,size,offset,align,reloff,nreloc,sflags,*res=struct.unpack_from('<16s16sQQIIIIIIII',b,off+72+80*i)
+                sections.append((sec.rstrip(b'\0'),seg.rstrip(b'\0'),addr,size,offset,nreloc))
+            off+=z
+          assert versions==[[2,0x120000,0x120000]]
+          assert len(sections)==1 and sections[0][:2]==(b'__text',b'__TEXT')
+          sec,seg,addr,size,offset,nreloc=sections[0]
+          assert (addr,size,offset,nreloc)==(16384,244,16384,0)
+          assert len(tables)==1
+          so,ns,st,ss=tables[0]
+          syms={}
+          for i in range(ns):
+            strx,ntype,nsect,ndesc,nval=struct.unpack_from('<IBBHQ',b,so+i*16)
+            if ntype&0xe0 or not ntype&1: continue
+            name=b[st+strx:b.index(b'\0',st+strx,st+ss)].decode()
+            assert ntype&0xe!=0,name
+            syms[name]=nval
+          assert syms['_flutter_native_probe_inputs']==addr
+          # Reject text containing external/indirect branch or unsupported PC-relative
+          # data references; each direct branch must stay inside extracted text.
+          txt=Path('disassembly.txt').read_text()
+          inst=[]
+          for l in txt.splitlines():
+            m=re.match(r'^\s*([0-9a-fA-F]+):\s+([a-zA-Z0-9.]+)\s*(.*)$',l)
+            if m:inst.append((int(m[1],16),m[2],m[3]))
+          assert [i[0] for i in inst]==list(range(addr,addr+size,4)),inst
+          branches=[]
+          for loc,op,args in inst:
+            assert op not in ('br','blr','svc','hvc','smc','adr','adrp','eret','brk'),(loc,op,args)
+            assert not (op.startswith('ldr') and '[' not in args),(loc,op,args)
+            if op in ('b','bl','cbz','cbnz','tbz','tbnz') or op.startswith('b.'):
+              t=re.search(r'0x([0-9a-fA-F]+)',args)
+              assert t,(loc,op,args)
+              target=int(t[1],16)
+              assert addr<=target<addr+size and (target-addr)%4==0
+              branches.append([loc,op,target])
+          code=b[offset:offset+size]
+          # W^X: anonymous memory is writable only during copy, then read-execute.
+          mem=mmap.mmap(-1,mmap.PAGESIZE,prot=mmap.PROT_READ|mmap.PROT_WRITE)
+          mem.write(code)
+          ptr=C.addressof(C.c_char.from_buffer(mem))
+          libc=C.CDLL(None,use_errno=True); libc.mprotect.argtypes=(C.c_void_p,C.c_size_t,C.c_int)
+          libc.mprotect.restype=C.c_int
+          assert libc.mprotect(ptr,mmap.PAGESIZE,mmap.PROT_READ|mmap.PROT_EXEC)==0,C.get_errno()
+          fn=C.CFUNCTYPE(C.c_int,C.c_double,C.c_int,C.POINTER(C.c_double),C.POINTER(C.c_double),C.POINTER(C.c_int))(ptr)
+          successful=0
+          def call(rate,mask):
+            global successful
+            mi=(C.c_double*3)(-777.125,-1,777.125)
+            ma=(C.c_double*3)(-888.125,-1,888.125)
+            bits=(C.c_int*3)(-123456,-1,123456)
+            pm=C.cast(C.byref(mi,8),C.POINTER(C.c_double))
+            px=C.cast(C.byref(ma,8),C.POINTER(C.c_double))
+            pb=C.cast(C.byref(bits,4),C.POINTER(C.c_int))
+            assert fn(rate,mask,pm,px,pb)==1
+            hi=max(rate,60.0);lo=max(hi/2.0,60.0)
+            assert tuple(mi)==(-777.125,lo,777.125),tuple(mi)
+            assert tuple(ma)==(-888.125,hi,888.125),tuple(ma)
+            assert tuple(bits)==(-123456,mask & 1041,123456),tuple(bits)
+            successful+=1
+          rates=[-40.0,0.0,30.0,60.0,90.0,120.0,144.0,240.0]
+          for mask in range(2048):call(rates[mask%len(rates)],mask)
+          for rate in rates:
+            for mask in (-1,0,1,0x7fffffff,-2147483648):call(rate,mask)
+          a=C.c_double(42);z=C.c_double(43);k=C.c_int(44)
+          for i,args in enumerate([(None,C.pointer(z),C.pointer(k)),(C.pointer(a),None,C.pointer(k)),(C.pointer(a),C.pointer(z),None)]):
+            assert fn(120.0,2047,*args)==0
+            assert (a.value,z.value,k.value)==(42,43,44)
+          result={'exact_image_sha256':sha,'raw_text_sha256':hashlib.sha256(code).hexdigest(),'platform2_min18':True,'text_size':size,'instruction_count':len(inst),'local_direct_branches':branches,'positive_cases':successful,'scalar_outputs_verified':successful*3,'null_pointer_negative_cases':3,'guard_values_intact':True,'host_execution':'ARM Linux native primitive arithmetic C ABI only','iOS_runtime_verified':False,'original_engine_targets_compiled':0}
+          Path('summary.json').write_text(json.dumps(result,indent=2)+'\n')
+          print('EXACT_SWIFT_C_ABI_ARM_EXECUTION',json.dumps(result))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: swift-embedded-c-abi-arm-execute
+          path: lab-output/swift-c-execute
+          retention-days: 90
