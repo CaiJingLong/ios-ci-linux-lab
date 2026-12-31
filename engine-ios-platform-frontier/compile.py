@@ -112,7 +112,13 @@ def execute(r):
   if group=="rendering":
    # Inspect only preprocessed lines mapped to the exact original TU; imported
    # public compatibility headers may mention unrelated types.
-   pre=subprocess.run(cmd+["-E","-o","-"],cwd=build,text=True,capture_output=True,timeout=120)
+   precmd=list(cmd)
+   assert precmd.count("-c")==1 and precmd.count("-o")==1
+   precmd.remove("-c");precmd[precmd.index("-o")+1]="-"
+   precmd.extend(["-E","-Wno-error=unused-command-line-argument"])
+   m["preprocess_probe_command"]=precmd
+   pre=subprocess.run(precmd,cwd=build,text=True,capture_output=True,timeout=120)
+   (d/"preprocess.log").write_text(pre.stderr)
    assert pre.returncode==0,pre.stderr[-5000:]
    source_lines=[];current=False
    for line in pre.stdout.splitlines():
