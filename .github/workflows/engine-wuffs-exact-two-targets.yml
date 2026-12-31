@@ -1,0 +1,46 @@
+name: Exact Wuffs source pin and two device targets
+on:
+  push:
+    branches: [engine-wuffs-exact-two-targets]
+    paths:
+      - 'engine-wuffs-exact-two-targets/**'
+      - '.github/workflows/engine-wuffs-exact-two-targets.yml'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify complete original full-device command plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18207972764/zip" > "$RUNNER_TEMP/plan.zip"
+          echo 'a68df66c3484d93b52749047bace7bb0c7ab61748c41b0118ac4f85732df5374  '"$RUNNER_TEMP/plan.zip" | sha256sum -c
+          mkdir "$RUNNER_TEMP/plan"
+          unzip -p "$RUNNER_TEMP/plan.zip" ninja-commands.txt > "$RUNNER_TEMP/plan/ninja-commands.txt"
+      - name: Verify historical Skia public header profile artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18215541945/zip" > "$RUNNER_TEMP/skia-old.zip"
+          echo '0f4ae5793840b9c1a6f3904f197039a3a4145fa68ca45781846ea46fdca060bc  '"$RUNNER_TEMP/skia-old.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/skia-old.zip" -d "$RUNNER_TEMP/skia-old"
+      - name: Recover only the two original device targets
+        run: |
+          bash -n engine-wuffs-exact-two-targets/build.sh
+          python3 -m py_compile engine-wuffs-exact-two-targets/package.py
+          bash engine-wuffs-exact-two-targets/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exact-wuffs-two-device-targets
+          path: lab-output/engine-wuffs-exact-two-targets
+          retention-days: 90
+          if-no-files-found: error
