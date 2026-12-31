@@ -1,0 +1,30 @@
+name: Same pin official ViewController point comparison and log ABI evidence
+on:
+  push:
+    branches: [engine-official-viewcontroller-abi-metadata1]
+    paths:
+      - 'engine-official-viewcontroller-abi-metadata1/**'
+      - '.github/workflows/engine-official-viewcontroller-abi-metadata1.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify only required official open-source binary member and inspect actual instructions
+        run: |
+          set -euo pipefail
+          mkdir -p lab-output/viewcontroller-official-abi
+          timeout --kill-after=15s 3m sudo apt-get update -qq
+          timeout --kill-after=15s 3m sudo apt-get install -y --no-install-recommends llvm-20
+          python3 engine-official-viewcontroller-abi-metadata1/inspect.py "$RUNNER_TEMP" lab-output/viewcontroller-official-abi /usr/lib/llvm-20/bin
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: official-flutter-viewcontroller-abi-metadata-only
+          path: lab-output/viewcontroller-official-abi
+          retention-days: 90
