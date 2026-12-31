@@ -1,0 +1,28 @@
+name: Experimental genuine VSyncClient Objective-C source port
+on:
+  push:
+    branches: [engine-vsync-objc-sourceport-20261231]
+    paths:
+      - '.github/workflows/linux-vsync-objc-sourceport.yml'
+      - 'swift-vsync-sourceport/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  device-port:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify original pinned APIs and compile native client and independent consumer
+        run: |
+          bash -n swift-vsync-sourceport/build.sh
+          bash swift-vsync-sourceport/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: flutter-vsync-objc-sourceport
+          path: lab-output/swift-vsync-sourceport
+          retention-days: 90
