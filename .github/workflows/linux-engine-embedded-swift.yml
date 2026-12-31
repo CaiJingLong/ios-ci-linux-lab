@@ -1,0 +1,26 @@
+name: SDK-free Swift Embedded target audit
+on:
+  push:
+    branches: [engine-embedded-swift-probe]
+    paths:
+      - '.github/workflows/linux-engine-embedded-swift.yml'
+      - 'engine-embedded-swift/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  embedded-targets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify public toolchain and actual pinned Swift logic on explicit targets
+        run: bash engine-embedded-swift/probe.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: swift-embedded-target-audit
+          path: lab-output/embedded-swift
+          retention-days: 90
