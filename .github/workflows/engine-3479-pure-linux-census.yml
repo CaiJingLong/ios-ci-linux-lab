@@ -1,0 +1,38 @@
+name: Flutter 3.47.9 pure Linux exact release graph census
+on:
+  push:
+    branches: [engine-3479-pure-linux]
+    paths:
+      - 'engine-3479-pure-linux/**'
+      - '.github/workflows/engine-3479-pure-linux-census.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: engine-3479-census-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  census:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Generate exact older release graph and pin host clang
+        run: bash engine-3479-pure-linux/census.sh
+      - name: Compare graph only against independently retained 3.50.3 census
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl -fLsS --retry 2 --max-time 180 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/CaiJingLong/ios-ci-linux-lab/actions/artifacts/18246390530/zip" -o "$RUNNER_TEMP/3503-graph-census.zip"
+          echo "bb47077837484a53893ef0d39ad2352e0aa02d3514e9f4ee0127a2ffded5dc75  $RUNNER_TEMP/3503-graph-census.zip" | sha256sum -c
+          python3 engine-3479-pure-linux/compare.py "$RUNNER_TEMP/3503-graph-census.zip" lab-output/engine-3479-census
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: engine-3479-pure-linux-gn-census-x64
+          path: lab-output/engine-3479-census
+          if-no-files-found: error
+          retention-days: 90

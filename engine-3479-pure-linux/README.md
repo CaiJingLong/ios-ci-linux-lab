@@ -1,0 +1,9 @@
+# Flutter 3.47.9 full device framework: independent pure Linux track
+
+Version pins: Flutter framework `c197ca5199e9ee5661e865596c9c07294dfab51c`, engine `89c39edfdfae2949f6806e4a315c0c08522238b7`, Dart SDK source `416e33b0ffaef062a60ec966bb8c82ed2b83f128`, Skia `8df24be66531469e576a806749a0202ae26b8d08` from actual Flutter DEPS. These are different from the 3.50.3 source/engine and dependency identities; the same GN revision and toolchain-port patch do not imply object reuse.
+
+The first experiment generates the actual upstream Release iOS ARM64-device GN/Ninja target graph through the preserved Linux host-toolchain adaptation, records the actual ordered solink inputs and archives (independently checked against Ninja query), and runs a minimal C smoke with the exact Linux-host Clang revision from this pin. The comparison against the earlier 3.50.3 census uses only original target labels and graph paths; it is **not** proof of equal source/dependency/compiler identities or compatible object payloads.
+
+The previous patch's exact 13 pre-image hunks are present in the older pin; `git apply --check` is still required before any graph result. No stock Flutter binary as build output, no Apple SDK/Apple compiler on Linux, no fabricated ABI or no-op implementation, no Mac runners, no application signing. A graph or smoke pass is not Flutter.framework or runtime success. The nine production Swift inputs are expected to remain: seven iOS sources (AccessibilityFeatures, ConnectionCollection, DisplayLinkManager, LaunchEngine, SplashScreenManager, UIPressProxy, VSyncClient) and two common (Logger, Tracing+TraceScope), with no TranslateViewController target in this pinned release. Subsequent independent native/Swift source and bridge validation must precede broad rebuilds.
+
+All changes are isolated to this branch and unrelated workflows are not changed. The 3.50.3 track and hybrid Translation-only track remain separate.
