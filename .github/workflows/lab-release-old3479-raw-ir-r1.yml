@@ -1,0 +1,329 @@
+name: Preserve existing old selected raw IR draft r1
+on:
+  push:
+    branches: [lab-release-old3479-raw-ir-r1]
+    paths: [.github/workflows/lab-release-old3479-raw-ir-r1.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'CaiJingLong/ios-ci-linux-lab'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Validate existing owner draft then exact raw source payload shards and publish
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os,pathlib,subprocess,json,hashlib,struct,re,urllib.request,zipfile,io,gzip,tarfile,shutil,collections,concurrent.futures
+          # Minimal LLVM bitstream target-triple reader; no compilation or private SDK needed.
+          # Format facts: LLVM BitCodeFormat.rst and LLVMBitCodes.h at 80743bd43fd5b38fedc503308e7a652e23d3ec93.
+          import struct,re
+          class Reader:
+           def __init__(self,b):self.b=b;self.bit=0;self.end=len(b)*8
+           def bits(self,n):
+            assert 0<=n<=64 and self.bit+n<=self.end,"bitstream bounds"
+            if n==0:return 0
+            p=self.bit//8;k=self.bit%8;self.bit+=n
+            return (int.from_bytes(self.b[p:p+(k+n+7)//8],'little')>>k)&((1<<n)-1)
+           def vbr(self,n):
+            assert 2<=n<=32
+            out=shift=0
+            while True:
+             a=self.bits(n);out|=(a&((1<<(n-1))-1))<<shift
+             if a>>(n-1)==0:return out
+             shift+=n-1;assert shift<64,"bad VBR"
+           def align32(self):self.bit=(self.bit+31)&~31;assert self.bit<=self.end
+           def sub(self):
+            bid=self.vbr(8);width=self.vbr(4);self.align32();words=self.bits(32);end=self.bit+words*32
+            assert 2<=width<=32 and self.bit<end<=self.end,"invalid subblock"
+            return bid,width,end
+           def define(self):
+            n=self.vbr(5);assert 1<=n<=128
+            out=[]
+            for i in range(n):
+             if self.bits(1):out.append((0,self.vbr(8)));continue
+             kind=self.bits(3);assert kind in (1,2,3,4,5)
+             width=self.vbr(5) if kind in (1,2) else None
+             if kind==1:assert 0<=width<=32
+             if kind==2:assert 2<=width<=32
+             out.append((kind,width))
+            return out
+           def val(self,op):
+            kind,num=op
+            if kind==0:return num
+            if kind==1:return self.bits(num)
+            if kind==2:return self.vbr(num)
+            if kind==4:return ord('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._'[self.bits(6)])
+            raise AssertionError("invalid scalar")
+           def record(self,code,abbrevs):
+            if code==3:
+             c=self.vbr(6);n=self.vbr(6);assert n<=2_000_000
+             return c,[self.vbr(6) for _ in range(n)]
+            a=abbrevs[code-4];assert a and a[0][0] not in (3,5)
+            c=self.val(a[0]);values=[];i=1
+            while i<len(a):
+             kind,width=a[i]
+             if kind==3:
+              n=self.vbr(6);assert n<=2_000_000 and i+2==len(a)
+              values.extend(self.val(a[i+1]) for _ in range(n));i+=2
+             elif kind==5:
+              n=self.vbr(6);assert n<=len(self.b) and i+1==len(a)
+              self.align32();start=self.bit//8;self.bit+=8*n;assert self.bit<=self.end
+              values.extend(self.b[start:start+n]);self.align32();i+=1
+             else:values.append(self.val(a[i]));i+=1
+            return c,values
+          def bitcode_triple(blob):
+           if blob[:4]==b'\xde\xc0\x17\x0b':
+            assert len(blob)>=20
+            magic,ver,offset,size,cpu=struct.unpack_from('<5I',blob)
+            assert ver==0 and 20<=offset<=len(blob) and 4<=size<=len(blob)-offset
+            b=blob[offset:offset+size]
+           else:b=blob
+           assert b[:4]==b'BC\xc0\xde',"bitcode magic mismatch"
+           reader=Reader(b[4:]);tables={}
+           def blockinfo(width,end):
+            ab=[];bid=None
+            while reader.bit<end:
+             code=reader.bits(width)
+             if code==0:reader.align32();break
+             if code==1:_,_,e=reader.sub();assert e<=end;reader.bit=e;continue
+             if code==2:
+              assert bid is not None
+              tables.setdefault(bid,[]).append(reader.define());continue
+             c,v=reader.record(code,ab)
+             if c==1:assert len(v)==1;bid=v[0]
+            assert reader.bit<=end;reader.bit=end
+           def module(width,end):
+            ab=list(tables.get(8,[]))
+            while reader.bit<end:
+             code=reader.bits(width)
+             if code==0:break
+             if code==1:
+              bid,w,e=reader.sub();assert e<=end
+              if bid==0:blockinfo(w,e)
+              else:reader.bit=e
+              continue
+             if code==2:ab.append(reader.define());continue
+             c,v=reader.record(code,ab)
+             if c==2:
+              assert 0<len(v)<512 and all(0<=x<128 for x in v)
+              triple=bytes(v).decode('ascii');return triple
+            raise AssertionError('module has no actual target triple')
+           while reader.bit<reader.end:
+            code=reader.bits(2)
+            if code==0:break
+            assert code==1,'unexpected top-level LLVM record'
+            bid,width,end=reader.sub()
+            if bid==0:blockinfo(width,end)
+            elif bid==8:return module(width,end)
+            else:reader.bit=end
+           raise AssertionError('LLVM module block missing')
+          def classify(blob):
+           if blob[:4] in (b'BC\xc0\xde',b'\xde\xc0\x17\x0b'):
+            triple=bitcode_triple(blob);assert re.fullmatch(r'(arm64|aarch64)-apple-ios15(?:\.0){0,2}',triple),f'unexpected old iOS bitcode target {triple}'
+            return {'kind':'llvm-bitcode','triple':triple,'magic':blob[:4].hex()}
+           if blob[:4]==b'\xcf\xfa\xed\xfe':
+            magic,cpu,sub,typ,ncmd,sz,flags,res=struct.unpack_from('<8I',blob)
+            assert cpu==0x100000c and typ==1 and 32+sz<=len(blob)
+            o=32;platform=[]
+            for _ in range(ncmd):
+             cmd,n=struct.unpack_from('<II',blob,o);assert n>=8 and o+n<=32+sz
+             if cmd==0x32:assert n>=24;platform.append(struct.unpack_from('<II',blob,o+8))
+             elif cmd==0x25:assert n>=16;platform.append((2,struct.unpack_from('<I',blob,o+8)[0]))
+             o+=n
+            assert o==32+sz and platform==[(2,0x000f0000)],'non-IR raw Mach-O wrong platform/minimum'
+            return {'kind':'native-mach-o-raw-alternative','triple':None,'magic':blob[:4].hex(),'platform':2,'min_os':'15.0'}
+           raise AssertionError('distinct raw has unknown magic')
+          
+          repo=os.environ['GITHUB_REPOSITORY'];assert repo=='CaiJingLong/ios-ci-linux-lab'
+          tag='lab-engine-v3.47.9-pure-linux-raw-ir-r1';source_branch='engine-3479-native-snapshot-replay';source_sha='bb147286618c240a9131707092fa45257552949c'
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'old3479-raw-release-r1';root.mkdir()
+          assets=root/'assets';assets.mkdir()
+          def sh(*v):return subprocess.check_output(v)
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def hfile(p):
+           h=hashlib.sha256()
+           with p.open('rb') as f:
+            for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+           return h.hexdigest()
+          def check(b,n,h):assert len(b)==n and sha(b)==h;return b
+          def get(u):return urllib.request.urlopen(u,timeout=120).read()
+          def dump(v):return (json.dumps(v,sort_keys=True,indent=2)+'\n').encode()
+          def safe(n):assert n and not n.startswith('/') and '\\' not in n and '..' not in pathlib.PurePosixPath(n).parts
+          def draft_view():
+           return json.loads(sh('gh','release','view',tag,'--repo',repo,'--json','isDraft,isPrerelease,assets,tagName,targetCommitish,url'))
+          def checkdraft(expected):
+           r=draft_view();assert r['isDraft'] and r['isPrerelease'] and r['tagName']==tag and r['targetCommitish'] in (source_branch,source_sha) and {a['name'] for a in r['assets']}==set(expected)
+           return r
+          checkdraft([])
+          ref=json.loads(sh('gh','api',f'repos/{repo}/git/ref/heads/{source_branch}'));assert ref['object']['type']=='commit' and ref['object']['sha']==source_sha
+          print('EXISTING_OWNER_DRAFT_AND_EXACT_SOURCE_PREFLIGHT_PASS',flush=True)
+          # Small existing verified old notice write/readback BEFORE any large producer hydration.
+          notice=assets/'THIRD-PARTY-NOTICES.zip';notice.write_bytes(check(get('https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.47.9-pure-linux-build-cache-r1/THIRD-PARTY-NOTICES.zip'),140462,'ac2e6399fe537a03a9762ae41ed6b7bb17ecd4aa5da7a19f53a050ba9db8c4d4'))
+          with zipfile.ZipFile(notice) as z:
+           assert z.testzip() is None and 'NOTICE-SOURCES.json' in z.namelist()
+           s=z.read('licenses/Flutter-3.47.9-official-engine-aggregate-LICENSE').decode().lower()
+           assert all(x in s for x in ['perfetto','dart','boringssl','libcxx','skia','harfbuzz','freetype','rapidjson','flatbuffers','abseil','zlib','libwebp','wuffs','tonic'])
+          subprocess.run(['gh','release','upload',tag,'--repo',repo,str(notice)],check=True)
+          small=root/'early-notice';small.mkdir()
+          subprocess.run(['gh','release','download',tag,'--repo',repo,'--dir',str(small),'--pattern',notice.name],check=True)
+          assert (small/notice.name).stat().st_size==140462 and hfile(small/notice.name)==hfile(notice)
+          print('EXISTING_DRAFT_SMALL_NOTICE_UPLOAD_READBACK_PASS',flush=True)
+          # Immutable metadata rebuilt from individually verified parts.
+          base='https://raw.githubusercontent.com/CaiJingLong/ios-ci-linux-lab/af0a209086e575ce62801373e467b76b8da49601/'
+          idx=json.loads(check(get(base+'engine-3479-raw-release/plan-index.json'),3192,'ad057102a936ac8c83c0021c039c9598f1f066cfa2fa2abde9bdc85759c3bc95'))
+          def getpart(r):
+           b=check(get(base+r['path']),r['bytes'],r['sha256']);assert hashlib.sha1(('blob '+str(len(b))).encode()+bytes([0])+b).hexdigest()==r['git_blob'];return b
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as e:parts=list(e.map(getpart,idx['parts']))
+          gz=check(b''.join(parts),570267,'9d6d650961a98e2d485f682c3786c16bcd5ee4aa1c8d7e404b257618f69f70b3')
+          j=check(gzip.decompress(gz),3104743,'414eb6c45ed3b978bd117a6c2653d6186ad0aff02cda0b281044b48861f5c740')
+          (assets/'raw-retention-plan.json.gz').write_bytes(gz);plan=json.loads(j)
+          assert plan['engine']=='89c39edfdfae2949f6806e4a315c0c08522238b7' and plan['strict_successful_source_head']==source_sha
+          assert len(plan['selected'])==3070 and len({r['target'] for r in plan['selected']})==3070
+          selected={r['target']:r for r in plan['selected']};raw=[r for r in plan['selected'] if r['raw_decision']=='distinct-physical-raw'];assert len(raw)==len({r['raw_sha256'] for r in raw})==2914 and sum(r['raw_bytes'] for r in raw)==1321035440
+          assert collections.Counter(r['raw_decision'] for r in plan['selected'])=={'distinct-physical-raw':2914,'already-native-cache-identical':125,'native-fallback':31}
+          assert sum(len(s['sources']) for s in plan['shards'])==85 and len({a['artifact_id'] for s in plan['shards'] for a in s['sources']})==85
+          assert sum(a['zip_bytes'] for s in plan['shards'] for a in s['sources'])==665794159
+          assert max(s['expected_payload_bytes'] for s in plan['shards'])<450000000
+          # Independent cross-check against actual previously published final strict native receipt, not stock binary.
+          link=check(get('https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.47.9-pure-linux-build-cache-r1/final-native-overlays-and-link-receipts.zip'),1780075,'4f9bb9e78c9e9fab15d2ac37507ace7cb69c93f5571fdc8343ac138b60ef8c59')
+          with zipfile.ZipFile(io.BytesIO(link)) as z:
+           ad=z.read('receipts/actual-native-admission.json');assert sha(ad)==plan['source_native_admission_sha256'];d=json.loads(ad)
+           assert d['native_payload_admission_verified'] and d['original_rsp_sha256']==plan['original_rsp_sha256'] and d['expanded_order_sha256']==plan['expanded_order_sha256']
+           assert len(d['ordered_native_receipts'])==3070 and d['archive_reconstruction_instructions']==plan['archive_instructions'] and d['alternate_support_receipt']==plan['native_support']
+           ns={r['native_sha256'] for r in d['ordered_native_receipts']}|{r['sha256'] for r in d['alternate_support_receipt']}
+           for r in d['ordered_native_receipts']:
+            x=selected[r['target']];assert r['native_sha256']==x['native_sha256'] and r['native_bytes']==x['native_bytes'] and int(r['candidate_id'].split(':')[0])==x['artifact_id']
+            if x['raw_decision']=='distinct-physical-raw':assert x['raw_sha256'] not in ns
+            if x['raw_decision']=='already-native-cache-identical':assert x['raw_sha256'] in ns
+          print('EXACT_FINAL_NATIVE_SELECTION_CROSSCHECK_PASS',flush=True)
+          class HashReader:
+           def __init__(self,f):self.f=f;self.h=hashlib.sha256();self.n=0
+           def read(self,n=-1):
+            b=self.f.read(n);self.h.update(b);self.n+=len(b);return b
+          def source_get(a,tmp):
+           aid=a['artifact_id'];meta=json.loads(sh('gh','api',f'repos/{repo}/actions/artifacts/{aid}'))
+           assert meta['id']==aid and not meta['expired'] and meta['size_in_bytes']==a['zip_bytes'] and meta['digest']=='sha256:'+a['zip_sha256'] and meta['workflow_run']['repository_id']==1516711478
+           p=tmp/f'{aid}.source.zip'
+           with p.open('wb') as f:subprocess.run(['gh','api',f'repos/{repo}/actions/artifacts/{aid}/zip'],stdout=f,check=True)
+           assert p.stat().st_size==a['zip_bytes'] and hfile(p)==a['zip_sha256']
+           z=zipfile.ZipFile(p);assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+           return p,z,{'artifact_id':aid,'source_zip_bytes':a['zip_bytes'],'source_zip_sha256':a['zip_sha256'],'workflow_run':meta['workflow_run']['id'],'head_sha':meta['workflow_run']['head_sha'],'source_name':meta['name'],'expires_at':meta['expires_at'],'zip_crc_verified':True}
+          def readback_shard(path,records):
+           pr=subprocess.Popen(['zstd','-q','-dc',str(path)],stdout=subprocess.PIPE);rd=HashReader(pr.stdout);count=0
+           with tarfile.open(fileobj=rd,mode='r|') as t:
+            for m in t:
+             a=records[count];count+=1;assert m.isreg() and m.name==a['shard_member'] and m.size==a['raw_bytes']
+             b=t.extractfile(m).read();check(b,a['raw_bytes'],a['raw_sha256']);assert classify(b)==a['actual_classification']
+           while rd.read(1024*1024):pass
+           assert pr.wait()==0 and count==len(records) and rd.n<450000000
+           return {'expanded_tar_bytes':rd.n,'expanded_tar_sha256':rd.h.hexdigest(),'all_members_readback_verified':True}
+          def make_shard(shard):
+           num=shard['shard'];tmp=root/f'tmp-{num:02d}';tmp.mkdir()
+           path=assets/f'raw-shard-{num:02d}.tar.zst';records=[];sources=[]
+           with path.open('wb') as out:
+            compress=subprocess.Popen(['zstd','-q','-6','-T1','-c'],stdin=subprocess.PIPE,stdout=out)
+            try:
+             with tarfile.open(fileobj=compress.stdin,mode='w|',format=tarfile.PAX_FORMAT) as tar:
+              for a in shard['sources']:
+               p,z,source=source_get(a,tmp);rows=[selected[t] for t in a['rows']];assert len(rows)==a['unique_hashes'] and all(r['raw_decision']=='distinct-physical-raw' and r['artifact_id']==a['artifact_id'] for r in rows)
+               expected={r['raw_member']:r for r in rows};assert len(expected)==len(rows)
+               seen=set();source_count=0;source_bytes=0
+               # Explicit SHA-pinned replacement manifests: validate actual prior target/raw/native evidence.
+               for r in rows:
+                if r.get('manifest_sha256'):
+                 m=r['manifest'];b=z.read(m);assert sha(b)==r['manifest_sha256'];v=json.loads(b)
+                 matches=[x for x in v if x.get('target')==r['target']];assert len(matches)==1 and matches[0]['raw_sha256']==r['raw_sha256'] and matches[0]['native_sha256']==r['native_sha256']
+               def commit(r,b,actual_member):
+                nonlocal source_count,source_bytes
+                safe(actual_member);assert r['target'] not in seen;seen.add(r['target'])
+                check(b,r['raw_bytes'],r['raw_sha256']);kind=classify(b)
+                if r.get('raw_kind')=='llvm-bitcode-ios-arm64-min15':assert kind['kind']=='llvm-bitcode'
+                n=('raw-bitcode/' if kind['kind']=='llvm-bitcode' else 'raw-native-alternative/')+r['raw_sha256']+('.bc' if kind['kind']=='llvm-bitcode' else '.o')
+                info=tarfile.TarInfo(n);info.size=len(b);info.mode=0o644;info.mtime=0;info.uid=info.gid=0;tar.addfile(info,io.BytesIO(b))
+                rec={'target':r['target'],'artifact_id':a['artifact_id'],'raw_member_planned':r['raw_member'],'raw_member_actual':actual_member,'raw_bytes':len(b),'raw_sha256':r['raw_sha256'],'native_sha256':r['native_sha256'],'canonical_eligible':r['canonical_eligible'],'actual_selected_profile':r['actual_selected_profile'],'actual_classification':kind,'shard_member':n,'shard':num}
+                records.append(rec);source_count+=1;source_bytes+=len(b)
+               if a['payload_layout']=='zip':
+                names=z.namelist()
+                for r in rows:
+                 n=r['raw_member']
+                 # Artifact-specific prefixes may exist. Only unique exact target suffix in same locked source ZIP is admitted.
+                 candidates=[x for x in names if x==n or x.endswith('/'+n)];assert len(candidates)==1,f'raw target member absent/ambiguous {a["artifact_id"]} {n}'
+                 commit(r,z.read(candidates[0]),candidates[0])
+               elif a['payload_layout']=='tar.zst':
+                container=a['payload_container'];assert container=='verified-payloads.tar.zst'
+                c=tmp/f'{a["artifact_id"]}.tar.zst'
+                with z.open(container) as f,c.open('wb') as g:shutil.copyfileobj(f,g)
+                ch=hfile(c);cn=c.stat().st_size;source['container_sha256']=ch;source['container_bytes']=cn
+                lock=rows[0].get('packed_receipt') or {}
+                for k in ('container_sha256','packed_payload_sha256'):
+                 if lock.get(k):assert lock[k]==ch
+                if lock.get('packed_payload_bytes'):assert lock['packed_payload_bytes']==cn
+                pr=subprocess.Popen(['zstd','-q','-dc',str(c)],stdout=subprocess.PIPE);rd=HashReader(pr.stdout);member_count=0
+                with tarfile.open(fileobj=rd,mode='r|') as t:
+                 for m in t:
+                  safe(m.name);assert m.isfile() or m.isdir();member_count+=int(m.isfile())
+                  if m.isdir():continue
+                  target=expected.get(m.name)
+                  if target is None:
+                   matches=[r for key,r in expected.items() if m.name.endswith('/'+key)]
+                   assert len(matches)<=1;target=matches[0] if matches else None
+                  if target is not None:commit(target,t.extractfile(m).read(),m.name)
+                while rd.read(1024*1024):pass
+                assert pr.wait()==0
+                th=rd.h.hexdigest();source['source_tar_sha256']=th;source['source_tar_bytes']=rd.n;source['source_tar_regular_members']=member_count
+                for k in ('tar_sha256','inner_tar_sha256'):
+                 if lock.get(k):assert lock[k]==th
+                if lock.get('packed_members'):assert lock['packed_members']==member_count
+                c.unlink()
+               else:raise AssertionError('unknown source payload layout')
+               assert seen=={r['target'] for r in rows} and source_count==a['unique_hashes'] and source_bytes==a['raw_bytes']
+               source['raw_selected_count']=source_count;source['raw_selected_bytes']=source_bytes
+               sources.append(source);z.close();p.unlink()
+               print('SOURCE_VERIFIED',num,a['artifact_id'],source_count,source_bytes,flush=True)
+             compress.stdin.close();assert compress.wait()==0
+            except BaseException:
+             compress.kill();compress.wait();raise
+           assert len(records)==shard['expected_payloads'] and sum(r['raw_bytes'] for r in records)==shard['expected_payload_bytes'] and len({r['raw_sha256'] for r in records})==len(records)
+           receipt=readback_shard(path,records)
+           result={'shard':num,'asset':path.name,'compressed_bytes':path.stat().st_size,'compressed_sha256':hfile(path),'raw_payload_count':len(records),'raw_payload_bytes':sum(r['raw_bytes'] for r in records),'actual_kind_counts':dict(collections.Counter(r['actual_classification']['kind'] for r in records)),'actual_triple_counts':dict(collections.Counter(str(r['actual_classification']['triple']) for r in records)),'source_artifacts':sources,'members':records,**receipt}
+           print('SHARD_VERIFIED',num,receipt,result['compressed_bytes'],result['compressed_sha256'],result['actual_kind_counts'],flush=True)
+           return result
+          # Three independent producer-disjoint shards, one standard Linux runner, no code generation.
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as e:results=list(e.map(make_shard,plan['shards']))
+          members=[r for s in results for r in s['members']];assert len(members)==2914 and len({r['raw_sha256'] for r in members})==2914 and sum(r['raw_bytes'] for r in members)==1321035440
+          assert {r['target'] for r in members}=={r['target'] for r in raw} and sum(len(s['source_artifacts']) for s in results)==85
+          assert sum(x['source_zip_bytes'] for s in results for x in s['source_artifacts'])==665794159
+          counts=dict(collections.Counter(r['actual_classification']['kind'] for r in members));triples=dict(collections.Counter(str(r['actual_classification']['triple']) for r in members))
+          receipt={'schema':'old3479-selected-raw-release-actual-readback-v1','engine':plan['engine'],'strict_native_source_head':source_sha,'plan_gzip_sha256':sha(gz),'plan_json_sha256':sha(j),'prior_native_release':plan['existing_native_release'],'prior_dependency_release':plan['existing_dependency_release'],'actual_raw_counts':counts,'actual_triples':triples,'actual_raw_payloads':2914,'actual_raw_payload_bytes':1321035440,'native_equal_alias_slots':125,'native_fallback_slots':31,'native_support_slots':4,'original_ordered_archives':6,'test_only_compute_separate':True,'production_omit_test_only_compute':True,'actual_raw_source_zip_count':85,'actual_raw_source_zip_bytes_once':665794159,'source_artifacts_unchanged':True,'apple_sdk_or_stock_engine_included':False,'mixed_lto_link_verified':False,'full_lto_verified':False,'runtime_verified':False,'shards':results}
+          b=dump(receipt);(assets/'raw-inventory.json.gz').write_bytes(gzip.compress(b,compresslevel=9,mtime=0))
+          summary={'schema':'lab-engine-release-provenance-v3','tag':tag,'target_commit_sha':source_sha,'target_branch':source_branch,'experimental':True,'latest':False,'plan_source_commit':'af0a209086e575ce62801373e467b76b8da49601','raw_inventory_uncompressed_bytes':len(b),'raw_inventory_uncompressed_sha256':sha(b),'actual_raw_kind_counts':counts,'actual_triple_counts':triples,'exact_input_receipts':{'native_source_admission_sha256':plan['source_native_admission_sha256'],'original_rsp_sha256':plan['original_rsp_sha256'],'expanded_order_sha256':plan['expanded_order_sha256']},'complete_original_graph_or_full_LTO_claim':False,'physical_device_runtime_verified':False,'assets':[{ 'name':p.name,'bytes':p.stat().st_size,'sha256':hfile(p)} for p in sorted(assets.iterdir())]}
+          (assets/'PROVENANCE.json').write_bytes(dump(summary))
+          print('FULL_RAW_ADMISSION_PASS',counts,triples,[(s['asset'],s['compressed_bytes'],s['compressed_sha256']) for s in results],flush=True)
+          checkdraft([notice.name])
+          expected={p.name:(p.stat().st_size,hfile(p)) for p in assets.iterdir()}
+          # Partially populated draft is private until every authenticated asset readback matches.
+          subprocess.run(['gh','release','upload',tag,'--repo',repo]+[str(p) for p in sorted(assets.iterdir()) if p.name!=notice.name],check=True)
+          checkdraft(expected)
+          verify=root/'draft-readback';verify.mkdir();subprocess.run(['gh','release','download',tag,'--repo',repo,'--dir',str(verify),'--pattern','*'],check=True)
+          assert {p.name:(p.stat().st_size,hfile(p)) for p in verify.iterdir()}==expected
+          print('DRAFT_ALL_ASSETS_READBACK_PASS',tag,sorted(expected.items()),flush=True)
+          title='Flutter 3.47.9 | Pure Linux raw IR preservation | r1'
+          body=f'Experimental preservation only; exact final selected old native strict profile: 2914 distinct raw members from 85 verified original producer ZIPs, actual classifications {counts}, 125 raw bytes identical to existing native cache (not copied), 31 native-only fallback slots, 4 native Swift support objects and six original archive orders. The native stage and supplemental archives are separate prior releases. Original test-only compute slot is explicitly omitted for production. Download all three raw shards, raw-retention-plan.json.gz, raw-inventory.json.gz, PROVENANCE.json and THIRD-PARTY-NOTICES.zip. This is for a later mixed raw/native LTO diagnostic, not a complete original full-LTO or runtime claim. Source-preserved only; no compilation or Apple SDK/provider bodies.'
+          subprocess.run(['gh','release','edit',tag,'--repo',repo,'--draft=false','--prerelease','--latest=false','--title',title,'--notes',body],check=True)
+          pub=draft_view();assert not pub['isDraft'] and pub['isPrerelease'] and pub['targetCommitish'] in (source_branch,source_sha)
+          ref=json.loads(sh('gh','api',f'repos/{repo}/git/ref/tags/{tag}'))['object']
+          while ref['type']=='tag':ref=json.loads(sh('gh','api',f'repos/{repo}/git/tags/{ref["sha"]}'))['object']
+          assert ref['type']=='commit' and ref['sha']==source_sha
+          for name,(size,digest) in sorted(expected.items()):
+           p=verify/('public-'+name);subprocess.run(['curl','--fail','--silent','--show-error','--location','--retry','5','--retry-all-errors','--output',str(p),f'https://github.com/{repo}/releases/download/{tag}/{name}'],check=True)
+           assert p.stat().st_size==size and hfile(p)==digest
+           print('PUBLIC_READBACK',tag,name,size,digest,flush=True)
+          print('RELEASE_VERIFIED',pub['url'],source_sha,flush=True)
+          
+          PY
