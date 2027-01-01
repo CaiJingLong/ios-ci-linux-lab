@@ -1,7 +1,7 @@
-name: Flutter 3.47.9 native-only GC object and visitor provider proof
+name: Flutter 3.47.9 native-only OffsetsTable VMTag diagnostic metadata provider proof
 on:
   push:
-    branches: [engine-3479-dart-gc-native-only]
+    branches: [engine-3479-dart-metadata-native-only]
     paths:
       - 'engine-3479-dart-vm-root98-128-packed/**'
       - '.github/workflows/engine-3479-dart-vm-root98-128-packed.yml'
@@ -32,7 +32,7 @@ jobs:
           echo "8f16da1093ea470d65e8be47bfd2d41b298411deb65a0cd9246d73d179ff5bc7  $RUNNER_TEMP/older-perfetto-config.zip" | sha256sum -c
           unzip -p "$RUNNER_TEMP/older-perfetto-config.zip" 'retained-generated/gen/flutter/third_party/dart/third_party/perfetto/src/build_config/perfetto_build_flags.h' > "$RUNNER_TEMP/engine-3479-verified-plan/perfetto_build_flags.h"
           unzip -p "$RUNNER_TEMP/older-perfetto-config.zip" perfetto-build-flags.exact.rsp > "$RUNNER_TEMP/engine-3479-verified-plan/perfetto-build-flags.exact.rsp"
-      - name: Compile only exact raw_object and visitor targets; prove regeneration before native-only retention
+      - name: Compile exact raw_object_fields and tags metadata targets; prove regeneration before native-only retention
         run: |
           python3 -m py_compile engine-3479-dart-vm-root98-128-packed/{compile,fetch-deps}.py
           bash engine-3479-dart-vm-root98-128-packed/build.sh
@@ -47,13 +47,13 @@ jobs:
           files=[p for p in out.rglob("*") if p.is_file()]
           total=sum(p.stat().st_size for p in files)
           print("Artifact staging bytes:",total,"files:",len(files))
-          assert total+len(files)*512<=3_850_000
+          assert total+len(files)*512<=2_400_000
           PY
           echo 'safe=true' >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always() && steps.cap.outputs.safe == 'true'
         with:
-          name: engine-3479-dart-gc-native-only-modified-header
+          name: engine-3479-dart-metadata-native-only-modified-header
           path: lab-output/engine-3479-dart-vm-root98-128-packed
           retention-days: 90
           if-no-files-found: error
