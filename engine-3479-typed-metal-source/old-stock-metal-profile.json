@@ -1,0 +1,2571 @@
+{
+  "engine": "89c39edfdfae2949f6806e4a315c0c08522238b7",
+  "official_archive_url": "https://storage.googleapis.com/flutter_infra_release/flutter/89c39edfdfae2949f6806e4a315c0c08522238b7/ios-release/artifacts.zip",
+  "official_archive_sha256": "74ae4aafa7dcef5a96d0a7bddd727fb8c2bf73617d45cb01440c5820952cbf43",
+  "official_archive_bytes": 140946363,
+  "metadata_only": true,
+  "stock_air_retained": false,
+  "Apple_GPU_verified": false,
+  "normal_binary": {
+    "member": "Flutter.xcframework/ios-arm64/Flutter.framework/Flutter",
+    "sha256": "6ea9b99400feb60dd0638c92a4375955d0e02b5ce22be4b4147cc00cf1af6fff"
+  },
+  "extension_safe_binary": {
+    "member": "extension_safe/Flutter.xcframework/ios-arm64/Flutter.framework/Flutter",
+    "sha256": "c5a4fb7b1a5a05532797b40419c0a51b609b7128ccd5292adffec17091a66664",
+    "groups": [
+      {
+        "count": 59,
+        "sha256": "7502a3e4aa9166f7ca739f7b8218dc6d5a32c5ec17fe865889445aabcd82bbe5",
+        "order": [
+          "imp_advanced_blend_vertex_main",
+          "imp_porter_duff_blend_fragment_main",
+          "imp_clip_fragment_main",
+          "imp_advanced_blend_fragment_main",
+          "imp_tiled_texture_fill_external_fragment_main",
+          "imp_solid_fill_vertex_main",
+          "imp_texture_uv_fill_vertex_main",
+          "imp_vertices_uber_1_fragment_main",
+          "imp_shadow_vertices_vertex_main",
+          "imp_fast_gradient_fragment_main",
+          "imp_circle_vertex_main",
+          "imp_complex_rse_fragment_main",
+          "imp_rsuperellipse_blur_fragment_main",
+          "imp_filter_position_vertex_main",
+          "imp_conical_gradient_fill_strip_radial_fragment_main",
+          "imp_shadow_vertices_fragment_main",
+          "imp_texture_downsample_fragment_main",
+          "imp_linear_to_srgb_filter_fragment_main",
+          "imp_circle_fragment_main",
+          "imp_line_vertex_main",
+          "imp_sweep_gradient_uniform_fill_fragment_main",
+          "imp_conical_gradient_uniform_fill_radial_fragment_main",
+          "imp_conical_gradient_fill_radial_fragment_main",
+          "imp_texture_fill_strict_src_fragment_main",
+          "imp_texture_fill_fragment_main",
+          "imp_gaussian_fragment_main",
+          "imp_conical_gradient_fill_strip_fragment_main",
+          "imp_radial_gradient_uniform_fill_fragment_main",
+          "imp_glyph_atlas_vertex_main",
+          "imp_conical_gradient_uniform_fill_conical_fragment_main",
+          "imp_fast_gradient_vertex_main",
+          "imp_line_fragment_main",
+          "imp_uber_sdf_fragment_main",
+          "imp_tiled_texture_fill_fragment_main",
+          "imp_linear_gradient_uniform_fill_fragment_main",
+          "imp_texture_downsample_bounded_fragment_main",
+          "imp_vertices_uber_2_fragment_main",
+          "imp_rrect_blur_fragment_main",
+          "imp_morphology_filter_fragment_main",
+          "imp_sweep_gradient_fill_fragment_main",
+          "imp_glyph_atlas_fragment_main",
+          "imp_runtime_effect_vertex_main",
+          "imp_conical_gradient_uniform_fill_strip_fragment_main",
+          "imp_border_mask_blur_fragment_main",
+          "imp_gradient_fill_vertex_main",
+          "imp_radial_gradient_fill_fragment_main",
+          "imp_solid_fill_fragment_main",
+          "imp_texture_fill_vertex_main",
+          "imp_texture_downsample_gles_fragment_main",
+          "imp_conical_gradient_fill_conical_fragment_main",
+          "imp_yuv_to_rgb_filter_fragment_main",
+          "imp_conical_gradient_uniform_fill_strip_radial_fragment_main",
+          "imp_linear_gradient_fill_fragment_main",
+          "imp_porter_duff_blend_vertex_main",
+          "imp_srgb_to_linear_filter_fragment_main",
+          "imp_filter_position_uv_vertex_main",
+          "imp_clip_vertex_main",
+          "imp_color_matrix_color_filter_fragment_main",
+          "imp_rrect_like_blur_vertex_main"
+        ]
+      },
+      {
+        "count": 4,
+        "sha256": "be0701cc3308c5770bc13bb566e6ba8d6d5f33f0814c5f56bd00c9375861aa0e",
+        "order": [
+          "imp_linear_gradient_ssbo_fill_fragment_main",
+          "imp_conical_gradient_ssbo_fill_fragment_main",
+          "imp_radial_gradient_ssbo_fill_fragment_main",
+          "imp_sweep_gradient_ssbo_fill_fragment_main"
+        ]
+      },
+      {
+        "count": 2,
+        "sha256": "a9aa18357beafccff9a320d08a487b753ceb162b46f871a9985da9a3b78db46b",
+        "order": [
+          "imp_framebuffer_blend_fragment_main",
+          "imp_framebuffer_blend_vertex_main"
+        ]
+      }
+    ]
+  },
+  "groups": [
+    {
+      "count": 59,
+      "sha256": "7502a3e4aa9166f7ca739f7b8218dc6d5a32c5ec17fe865889445aabcd82bbe5",
+      "bytes": 265655,
+      "file_version": [
+        2,
+        2
+      ],
+      "os_marker": 0,
+      "os_version": [
+        0,
+        0
+      ],
+      "functions": [
+        {
+          "name": "imp_advanced_blend_vertex_main",
+          "type": 0,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "e0b10918ae0df977481f230b326ff58e916b6816c21990cce6482cb52dcb4bb5",
+          "public_tags": {
+            "VATT": "030076657274696365730000806473745f746578747572655f636f6f7264730001807372635f746578747572655f636f6f726473000280",
+            "VATY": "0300040404"
+          },
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.position\", !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"gl_Position\"}",
+            "!{!\"air.vertex_output\", !\"user(locn0)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_dst_texture_coords\"}",
+            "!{!\"air.vertex_output\", !\"user(locn1)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_src_texture_coords\"}",
+            "!{i32 0, !\"air.vertex_input\", !\"air.location_index\", i32 0, i32 1, !\"generated(__air_placeholder__)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"vertices\"}",
+            "!{i32 1, !\"air.vertex_input\", !\"air.location_index\", i32 1, i32 1, !\"generated(__air_placeholder__)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"dst_texture_coords\"}",
+            "!{i32 2, !\"air.vertex_input\", !\"air.location_index\", i32 2, i32 1, !\"generated(__air_placeholder__)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"src_texture_coords\"}",
+            "!{i32 3, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}"
+          ],
+          "intrinsics": [],
+          "function_constants": null
+        },
+        {
+          "name": "imp_porter_duff_blend_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "f0026b5e5bffb2d1ac80b2cc448f8a9be545856086f761ad5a0fd6cb3d6d6aa1",
+          "public_tags": {
+            "CNST": "0600737570706f7274735f646563616c5f746d7000030000007372635f636f6566665f746d7000030100007372635f636f6566665f6473745f616c7068615f746d7000030200006473745f636f6566665f746d7000030300006473745f636f6566665f7372635f616c7068615f746d7000030400006473745f636f6566665f7372635f636f6c6f725f746d700003050000"
+          },
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_texture_coords\"}",
+            "!{i32 1, !\"air.fragment_input\", !\"user(locn1)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"half4\", !\"air.arg_name\", !\"v_color\"}",
+            "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 48, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 0, !\"float4\", !\"input_alpha_output_alpha_tmx_tmy\", i32 16, i32 16, i32 0, !\"float4\", !\"source_rect\", i32 32, i32 4, i32 0, !\"float\", !\"use_strict_source_rect\"}, !\"air.arg_type_size\", i32 48, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 3, !\"air.texture\", !\"air.location_index\", i32 0, i32 1, !\"air.sample\", !\"air.arg_type_name\", !\"texture2d<half, sample>\", !\"air.arg_name\", !\"texture_sampler_dst\"}",
+            "!{i32 4, !\"air.sampler\", !\"air.location_index\", i32 0, i32 1, !\"air.arg_type_name\", !\"sampler\", !\"air.arg_name\", !\"texture_sampler_dstSmplr\"}"
+          ],
+          "intrinsics": [
+            "declare i1 @air.is_function_constant_defined(ptr addrspace(2) nocapture) local_unnamed_addr",
+            "declare <4 x float> @air.convert.f.v4f32.f.v4f16(<4 x half>) local_unnamed_addr",
+            "declare <4 x half> @air.convert.f.v4f16.f.v4f32(<4 x float>) local_unnamed_addr",
+            "declare <4 x half> @air.sample_texture_2d.v4f16(ptr addrspace(1) nocapture readonly, ptr addrspace(2) nocapture readonly, <2 x float>, i1, <2 x i32>, i1, float, i32) local_unnamed_addr",
+            "declare <2 x float> @air.mix.v2f32(<2 x float>, <2 x float>, <2 x float>) local_unnamed_addr",
+            "declare float @air.fast_clamp.f32(float, float, float) local_unnamed_addr"
+          ],
+          "function_constants": "!{!{ptr addrspace(2) @_Z18supports_decal_tmp.MTL_FC_INIT_0_f, !\"float\", !\"supports_decal_tmp\", i32 0, i1 false}, !{ptr addrspace(2) @_Z13src_coeff_tmp.MTL_FC_INIT_1_f, !\"float\", !\"src_coeff_tmp\", i32 1, i1 false}, !{ptr addrspace(2) @_Z23src_coeff_dst_alpha_tmp.MTL_FC_INIT_2_f, !\"float\", !\"src_coeff_dst_alpha_tmp\", i32 2, i1 false}, !{ptr addrspace(2) @_Z13dst_coeff_tmp.MTL_FC_INIT_3_f, !\"float\", !\"dst_coeff_tmp\", i32 3, i1 false}, !{ptr addrspace(2) @_Z23dst_coeff_src_alpha_tmp.MTL_FC_INIT_4_f, !\"float\", !\"dst_coeff_src_alpha_tmp\", i32 4, i1 false}, !{ptr addrspace(2) @_Z23dst_coeff_src_color_tmp.MTL_FC_INIT_5_f, !\"float\", !\"dst_coeff_src_color_tmp\", i32 5, i1 false}}"
+        },
+        {
+          "name": "imp_clip_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "02f5f8418668c520f5a74938692644587215aa3836fcb24da1fb68059bb112ef",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [],
+          "intrinsics": [],
+          "function_constants": null
+        },
+        {
+          "name": "imp_advanced_blend_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "a6b6a9527be84d18c5838e9124897f3d99c7e6da521116fc4853cf2821eb4609",
+          "public_tags": {
+            "CNST": "0200626c656e645f747970655f746d700003000000737570706f7274735f646563616c5f746d700003010000"
+          },
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"half4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_dst_texture_coords\"}",
+            "!{i32 1, !\"air.fragment_input\", !\"user(locn1)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_src_texture_coords\"}",
+            "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 24, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 2, i32 0, !\"half\", !\"dst_input_alpha\", i32 2, i32 2, i32 0, !\"half\", !\"src_input_alpha\", i32 4, i32 2, i32 0, !\"half\", !\"color_factor\", i32 8, i32 8, i32 0, !\"half4\", !\"color\", i32 16, i32 4, i32 0, !\"float\", !\"supports_decal_sampler_address_mode\"}, !\"air.arg_type_size\", i32 24, !\"air.arg_type_align_size\", i32 8, !\"air.arg_type_name\", !\"BlendInfo\", !\"air.arg_name\", !\"blend_info\"}",
+            "!{i32 3, !\"air.texture\", !\"air.location_index\", i32 0, i32 1, !\"air.sample\", !\"air.arg_type_name\", !\"texture2d<half, sample>\", !\"air.arg_name\", !\"texture_sampler_dst\"}",
+            "!{i32 4, !\"air.texture\", !\"air.location_index\", i32 1, i32 1, !\"air.sample\", !\"air.arg_type_name\", !\"texture2d<half, sample>\", !\"air.arg_name\", !\"texture_sampler_src\"}",
+            "!{i32 5, !\"air.sampler\", !\"air.location_index\", i32 0, i32 1, !\"air.arg_type_name\", !\"sampler\", !\"air.arg_name\", !\"texture_sampler_dstSmplr\"}",
+            "!{i32 6, !\"air.sampler\", !\"air.location_index\", i32 1, i32 1, !\"air.arg_type_name\", !\"sampler\", !\"air.arg_name\", !\"texture_sampler_srcSmplr\"}"
+          ],
+          "intrinsics": [
+            "declare i1 @air.is_function_constant_defined(ptr addrspace(2) nocapture) local_unnamed_addr",
+            "declare half @air.fmax.f16(half, half) local_unnamed_addr",
+            "declare half @air.fmin.f16(half, half) local_unnamed_addr",
+            "declare <3 x half> @air.fabs.v3f16(<3 x half>) local_unnamed_addr",
+            "declare <3 x half> @air.mix.v3f16(<3 x half>, <3 x half>, <3 x half>) local_unnamed_addr",
+            "declare <3 x half> @air.fmax.v3f16(<3 x half>, <3 x half>) local_unnamed_addr",
+            "declare <3 x half> @air.sign.v3f16(<3 x half>) local_unnamed_addr",
+            "declare <3 x half> @air.sqrt.v3f16(<3 x half>) local_unnamed_addr",
+            "declare <3 x half> @air.fmin.v3f16(<3 x half>, <3 x half>) local_unnamed_addr",
+            "declare i32 @air.convert.s.i32.f.f32(float) local_unnamed_addr",
+            "declare <4 x half> @air.sample_texture_2d.v4f16(ptr addrspace(1) nocapture readonly, ptr addrspace(2) nocapture readonly, <2 x float>, i1, <2 x i32>, i1, float, i32) local_unnamed_addr",
+            "declare i1 @air.any.v2i1(<2 x i1>) local_unnamed_addr"
+          ],
+          "function_constants": "!{!{ptr addrspace(2) @_Z14blend_type_tmp.MTL_FC_INIT_0_f, !\"float\", !\"blend_type_tmp\", i32 0, i1 false}, !{ptr addrspace(2) @_Z18supports_decal_tmp.MTL_FC_INIT_1_f, !\"float\", !\"supports_decal_tmp\", i32 1, i1 false}}"
+        },
+        {
+          "name": "imp_tiled_texture_fill_external_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "15f55f651b833b6e210a62df1a0fe8304c7dd6d0da8c6db1f4f8513f82d9597b",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_texture_coords\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 12, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 4, i32 0, !\"float\", !\"x_tile_mode\", i32 4, i32 4, i32 0, !\"float\", !\"y_tile_mode\", i32 8, i32 4, i32 0, !\"float\", !\"alpha\"}, !\"air.arg_type_size\", i32 12, !\"air.arg_type_align_size\", i32 4, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.texture\", !\"air.location_index\", i32 0, i32 1, !\"air.sample\", !\"air.arg_type_name\", !\"texture2d<float, sample>\", !\"air.arg_name\", !\"SAMPLER_EXTERNAL_OES_texture_sampler\"}",
+            "!{i32 3, !\"air.sampler\", !\"air.location_index\", i32 0, i32 1, !\"air.arg_type_name\", !\"sampler\", !\"air.arg_name\", !\"SAMPLER_EXTERNAL_OES_texture_samplerSmplr\"}"
+          ],
+          "intrinsics": [
+            "declare <4 x float> @air.sample_texture_2d.v4f32(ptr addrspace(1) nocapture readonly, ptr addrspace(2) nocapture readonly, <2 x float>, i1, <2 x i32>, i1, float, i32) local_unnamed_addr",
+            "declare float @air.fast_fabs.f32(float) local_unnamed_addr",
+            "declare float @air.fast_floor.f32(float) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_solid_fill_vertex_main",
+          "type": 0,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "a397b004929813636c83ca0a8258e1f55344da05faf95f13cddfd4a318eee9fe",
+          "public_tags": {
+            "VATT": "0100706f736974696f6e000080",
+            "VATY": "010004"
+          },
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.position\", !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"gl_Position\"}",
+            "!{i32 0, !\"air.vertex_input\", !\"air.location_index\", i32 0, i32 1, !\"generated(__air_placeholder__)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"position\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}"
+          ],
+          "intrinsics": [],
+          "function_constants": null
+        },
+        {
+          "name": "imp_texture_uv_fill_vertex_main",
+          "type": 0,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "df4a5469ddc5cb54a3816290bf324d6bcf1f70fda3db2c767c6d38a22ef43c61",
+          "public_tags": {
+            "VATT": "0100706f736974696f6e000080",
+            "VATY": "010004"
+          },
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.position\", !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"gl_Position\"}",
+            "!{!\"air.vertex_output\", !\"user(locn0)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_texture_coords\"}",
+            "!{i32 0, !\"air.vertex_input\", !\"air.location_index\", i32 0, i32 1, !\"generated(__air_placeholder__)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"position\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 128, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\", i32 64, i32 64, i32 0, !\"float4x4\", !\"uv_transform\"}, !\"air.arg_type_size\", i32 128, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}"
+          ],
+          "intrinsics": [],
+          "function_constants": null
+        },
+        {
+          "name": "imp_vertices_uber_1_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "d4484a9913c020c2dd434745928fcfa221e389715ef79238a949b9276b85fa3d",
+          "public_tags": {
+            "CNST": "0100737570706f7274735f646563616c5f746d700003000000"
+          },
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"half4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_texture_coords\"}",
+            "!{i32 1, !\"air.fragment_input\", !\"user(locn1)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"half4\", !\"air.arg_name\", !\"v_color\"}",
+            "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 12, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 2, i32 0, !\"half\", !\"alpha\", i32 2, i32 2, i32 0, !\"half\", !\"blend_mode\", i32 4, i32 4, i32 0, !\"float\", !\"tmx\", i32 8, i32 4, i32 0, !\"float\", !\"tmy\"}, !\"air.arg_type_size\", i32 12, !\"air.arg_type_align_size\", i32 4, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 3, !\"air.texture\", !\"air.location_index\", i32 0, i32 1, !\"air.sample\", !\"air.arg_type_name\", !\"texture2d<half, sample>\", !\"air.arg_name\", !\"texture_sampler\"}",
+            "!{i32 4, !\"air.sampler\", !\"air.location_index\", i32 0, i32 1, !\"air.arg_type_name\", !\"sampler\", !\"air.arg_name\", !\"texture_samplerSmplr\"}"
+          ],
+          "intrinsics": [
+            "declare i1 @air.is_function_constant_defined(ptr addrspace(2) nocapture) local_unnamed_addr",
+            "declare <3 x half> @air.mix.v3f16(<3 x half>, <3 x half>, <3 x half>) local_unnamed_addr",
+            "declare <3 x half> @air.fmax.v3f16(<3 x half>, <3 x half>) local_unnamed_addr",
+            "declare <3 x half> @air.sign.v3f16(<3 x half>) local_unnamed_addr",
+            "declare <3 x half> @air.fmin.v3f16(<3 x half>, <3 x half>) local_unnamed_addr",
+            "declare i32 @air.convert.s.i32.f.f32(float) local_unnamed_addr",
+            "declare <4 x half> @air.sample_texture_2d.v4f16(ptr addrspace(1) nocapture readonly, ptr addrspace(2) nocapture readonly, <2 x float>, i1, <2 x i32>, i1, float, i32) local_unnamed_addr"
+          ],
+          "function_constants": "!{!{ptr addrspace(2) @_Z18supports_decal_tmp.MTL_FC_INIT_0_f, !\"float\", !\"supports_decal_tmp\", i32 0, i1 false}}"
+        },
+        {
+          "name": "imp_shadow_vertices_vertex_main",
+          "type": 0,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "aedd90f7f3d548f52a84eb7033bdf8ed00c57711088bdaa194d30e3763fcac3f",
+          "public_tags": {
+            "VATT": "0200706f736974696f6e000080676175737369616e000180",
+            "VATY": "02000403"
+          },
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.position\", !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"gl_Position\"}",
+            "!{!\"air.vertex_output\", !\"user(locn0)\", !\"air.arg_type_name\", !\"half\", !\"air.arg_name\", !\"v_gaussian\"}",
+            "!{i32 0, !\"air.vertex_input\", !\"air.location_index\", i32 0, i32 1, !\"generated(__air_placeholder__)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"position\"}",
+            "!{i32 1, !\"air.vertex_input\", !\"air.location_index\", i32 1, i32 1, !\"generated(__air_placeholder__)\", !\"air.arg_type_name\", !\"float\", !\"air.arg_name\", !\"gaussian\"}",
+            "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}"
+          ],
+          "intrinsics": [],
+          "function_constants": null
+        },
+        {
+          "name": "imp_fast_gradient_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "6ee9f5823ed8640957d7b774dca9dd1b15a8c3ed58dd330aed1101b9e3c69410",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"v_color\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 4, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 4, i32 0, !\"float\", !\"alpha\"}, !\"air.arg_type_size\", i32 4, !\"air.arg_type_align_size\", i32 4, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.position\", !\"air.center\", !\"air.no_perspective\", !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"gl_FragCoord\"}"
+          ],
+          "intrinsics": [
+            "declare float @air.convert.f.f32.u.i32(i32) local_unnamed_addr",
+            "declare i32 @air.convert.u.i32.f.f32(float) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_circle_vertex_main",
+          "type": 0,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "94c43a65cde2bc27aae856c8f96892ff8c4b525e12820c86c239235cae5eb2ab",
+          "public_tags": {
+            "VATT": "0100706f736974696f6e000080",
+            "VATY": "010004"
+          },
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.position\", !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"gl_Position\"}",
+            "!{!\"air.vertex_output\", !\"user(locn0)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_position\"}",
+            "!{i32 0, !\"air.vertex_input\", !\"air.location_index\", i32 0, i32 1, !\"generated(__air_placeholder__)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"position\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}"
+          ],
+          "intrinsics": [],
+          "function_constants": null
+        },
+        {
+          "name": "imp_complex_rse_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "563e0135e97fa1965527d99d756619dc224a6ad76e4fdfae9e258884140728b4",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_position\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 336, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 0, !\"float4\", !\"color\", i32 16, i32 8, i32 0, !\"float2\", !\"center\", i32 24, i32 8, i32 0, !\"float2\", !\"size\", i32 32, i32 4, i32 0, !\"float\", !\"stroke_width\", i32 36, i32 4, i32 0, !\"float\", !\"stroked\", i32 48, i32 16, i32 0, !\"float4\", !\"superellipse_degrees_top\", i32 64, i32 16, i32 0, !\"float4\", !\"superellipse_degrees_right\", i32 80, i32 16, i32 0, !\"float4\", !\"superellipse_semi_axes_top\", i32 96, i32 16, i32 0, !\"float4\", !\"superellipse_semi_axes_right\", i32 112, i32 16, i32 0, !\"float4\", !\"angle_spans_top\", i32 128, i32 16, i32 0, !\"float4\", !\"angle_spans_right\", i32 144, i32 16, i32 0, !\"float4\", !\"octant_offsets_c\", i32 160, i32 16, i32 0, !\"float4\", !\"radii_width\", i32 176, i32 16, i32 0, !\"float4\", !\"radii_height\", i32 192, i32 16, i32 0, !\"float4\", !\"circle_centers_top_x\", i32 208, i32 16, i32 0, !\"float4\", !\"circle_centers_top_y\", i32 224, i32 16, i32 0, !\"float4\", !\"circle_centers_right_x\", i32 240, i32 16, i32 0, !\"float4\", !\"circle_centers_right_y\", i32 256, i32 16, i32 0, !\"float4\", !\"superellipse_scales_x\", i32 272, i32 16, i32 0, !\"float4\", !\"superellipse_scales_y\", i32 288, i32 16, i32 0, !\"float4\", !\"quadrant_centers_x\", i32 304, i32 16, i32 0, !\"float4\", !\"quadrant_centers_y\", i32 320, i32 16, i32 0, !\"float4\", !\"quadrant_splits\"}, !\"air.arg_type_size\", i32 336, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}"
+          ],
+          "intrinsics": [
+            "declare float @air.fast_clamp.f32(float, float, float) local_unnamed_addr",
+            "declare float @air.fast_fmax.f32(float, float) local_unnamed_addr",
+            "declare float @air.fast_fabs.f32(float) local_unnamed_addr",
+            "declare float @air.fast_sqrt.f32(float) local_unnamed_addr",
+            "declare float @air.dot.v2f32(<2 x float>, <2 x float>) local_unnamed_addr",
+            "declare float @air.dfdy.f32(float) local_unnamed_addr",
+            "declare float @air.dfdx.f32(float) local_unnamed_addr",
+            "declare float @air.fast_powr.f32(float, float) local_unnamed_addr",
+            "declare float @air.fast_sin.f32(float) local_unnamed_addr",
+            "declare float @air.fast_cos.f32(float) local_unnamed_addr",
+            "declare float @air.fast_rsqrt.f32(float) local_unnamed_addr",
+            "declare <2 x float> @air.fast_powr.v2f32(<2 x float>, <2 x float>) local_unnamed_addr",
+            "declare float @air.sign.f32(float) local_unnamed_addr",
+            "declare <2 x float> @air.fast_fmax.v2f32(<2 x float>, <2 x float>) local_unnamed_addr",
+            "declare <2 x float> @air.fast_fabs.v2f32(<2 x float>) local_unnamed_addr",
+            "declare float @air.fast_floor.f32(float) local_unnamed_addr",
+            "declare float @air.atan2.f32(float, float) local_unnamed_addr",
+            "declare float @air.fast_fmin.f32(float, float) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_rsuperellipse_blur_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "5ee845a5ded9d5517a27cd7aea657096df1e855b4b21cf06607eeb39e5d5b40f",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_position\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 144, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 0, !\"float4\", !\"color\", i32 16, i32 16, i32 0, !\"float4\", !\"center_adjust\", i32 32, i32 16, i32 0, !\"float3\", !\"r1_exponent_exponentInv\", i32 48, i32 16, i32 0, !\"float3\", !\"sInv_minEdge_scale\", i32 64, i32 16, i32 0, !\"float4\", !\"halfAxes_retractionDepth\", i32 80, i32 16, i32 0, !\"float4\", !\"infoTop\", i32 96, i32 16, i32 0, !\"float4\", !\"infoRight\", i32 112, i32 16, i32 0, !\"float4\", !\"polyTop\", i32 128, i32 16, i32 0, !\"float4\", !\"polyRight\"}, !\"air.arg_type_size\", i32 144, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}"
+          ],
+          "intrinsics": [
+            "declare float @air.fast_sqrt.f32(float) local_unnamed_addr",
+            "declare float @air.fast_clamp.f32(float, float, float) local_unnamed_addr",
+            "declare float @air.fast_fabs.f32(float) local_unnamed_addr",
+            "declare float @air.fast_fmin.f32(float, float) local_unnamed_addr",
+            "declare float @air.fast_fmax.f32(float, float) local_unnamed_addr",
+            "declare float @air.fast_powr.f32(float, float) local_unnamed_addr",
+            "declare <2 x float> @air.fast_fmax.v2f32(<2 x float>, <2 x float>) local_unnamed_addr",
+            "declare float @air.dot.v4f32(<4 x float>, <4 x float>) local_unnamed_addr",
+            "declare float @air.fast_tan.f32(float) local_unnamed_addr",
+            "declare float @air.fast_atan.f32(float) local_unnamed_addr",
+            "declare <2 x float> @air.fast_fabs.v2f32(<2 x float>) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_filter_position_vertex_main",
+          "type": 0,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "ba5f8e9a5beca4b0558a302119fe3466d58b7ad3a72bdb86032cd35e7269072e",
+          "public_tags": {
+            "VATT": "0100706f736974696f6e000080",
+            "VATY": "010004"
+          },
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.position\", !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"gl_Position\"}",
+            "!{!\"air.vertex_output\", !\"user(locn0)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_texture_coords\"}",
+            "!{i32 0, !\"air.vertex_input\", !\"air.location_index\", i32 0, i32 1, !\"generated(__air_placeholder__)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"position\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}"
+          ],
+          "intrinsics": [],
+          "function_constants": null
+        },
+        {
+          "name": "imp_conical_gradient_fill_strip_radial_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "e210e67923082b3fe36696449065841771a2fc20b733cb9021f54c55fa137d7d",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}"
+          ],
+          "intrinsics": [],
+          "function_constants": null
+        },
+        {
+          "name": "imp_shadow_vertices_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "d11240326bd5a05d672ac68895ad27cd3757346169ff4fc7d46f7a5792db6a46",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"half4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"half\", !\"air.arg_name\", !\"v_gaussian\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 8, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"half4\", !\"shadow_color\"}, !\"air.arg_type_size\", i32 8, !\"air.arg_type_align_size\", i32 8, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}"
+          ],
+          "intrinsics": [
+            "declare half @air.sign.f16(half) local_unnamed_addr",
+            "declare half @air.fabs.f16(half) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_texture_downsample_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "6f254de74108f62906e5e6eacdfafcdcf16996717c10df3b631cf2969fc30156",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_texture_coords\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 16, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 4, i32 0, !\"float\", !\"edge\", i32 4, i32 4, i32 0, !\"float\", !\"ratio\", i32 8, i32 8, i32 0, !\"float2\", !\"pixel_size\"}, !\"air.arg_type_size\", i32 16, !\"air.arg_type_align_size\", i32 8, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.texture\", !\"air.location_index\", i32 0, i32 1, !\"air.sample\", !\"air.arg_type_name\", !\"texture2d<half, sample>\", !\"air.arg_name\", !\"texture_sampler\"}",
+            "!{i32 3, !\"air.sampler\", !\"air.location_index\", i32 0, i32 1, !\"air.arg_type_name\", !\"sampler\", !\"air.arg_name\", !\"texture_samplerSmplr\"}"
+          ],
+          "intrinsics": [
+            "declare <4 x float> @air.convert.f.v4f32.f.v4f16(<4 x half>) local_unnamed_addr",
+            "declare <4 x half> @air.sample_texture_2d.v4f16(ptr addrspace(1) nocapture readonly, ptr addrspace(2) nocapture readonly, <2 x float>, i1, <2 x i32>, i1, float, i32) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_linear_to_srgb_filter_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "2fefb52e9aefa6ba5a1dc23d795f85dad0e34433cd9274dceaa426836bbe02fa",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"half4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_texture_coords\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 2, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 2, i32 0, !\"half\", !\"input_alpha\"}, !\"air.arg_type_size\", i32 2, !\"air.arg_type_align_size\", i32 2, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.texture\", !\"air.location_index\", i32 0, i32 1, !\"air.sample\", !\"air.arg_type_name\", !\"texture2d<half, sample>\", !\"air.arg_name\", !\"input_texture\"}",
+            "!{i32 3, !\"air.sampler\", !\"air.location_index\", i32 0, i32 1, !\"air.arg_type_name\", !\"sampler\", !\"air.arg_name\", !\"input_textureSmplr\"}"
+          ],
+          "intrinsics": [
+            "declare half @air.powr.f16(half, half) local_unnamed_addr",
+            "declare <4 x half> @air.sample_texture_2d.v4f16(ptr addrspace(1) nocapture readonly, ptr addrspace(2) nocapture readonly, <2 x float>, i1, <2 x i32>, i1, float, i32) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_circle_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "915fa5aefafd62ed7466aea2aa41520b5f48a86bc9d0e0ffedaa7e8aa8f052a7",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_position\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 48, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 0, !\"float4\", !\"color\", i32 16, i32 8, i32 0, !\"float2\", !\"center\", i32 24, i32 4, i32 0, !\"float\", !\"radius\", i32 28, i32 4, i32 0, !\"float\", !\"stroke_width\", i32 32, i32 4, i32 0, !\"float\", !\"aa_pixels\", i32 36, i32 4, i32 0, !\"float\", !\"stroked\"}, !\"air.arg_type_size\", i32 48, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}"
+          ],
+          "intrinsics": [
+            "declare float @air.fast_clamp.f32(float, float, float) local_unnamed_addr",
+            "declare float @air.mix.f32(float, float, float) local_unnamed_addr",
+            "declare float @air.fast_fmax.f32(float, float) local_unnamed_addr",
+            "declare float @air.dot.v2f32(<2 x float>, <2 x float>) local_unnamed_addr",
+            "declare <2 x float> @air.fast_fabs.v2f32(<2 x float>) local_unnamed_addr",
+            "declare float @air.fast_sqrt.f32(float) local_unnamed_addr",
+            "declare <2 x float> @air.dfdy.v2f32(<2 x float>) local_unnamed_addr",
+            "declare <2 x float> @air.dfdx.v2f32(<2 x float>) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_line_vertex_main",
+          "type": 0,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "3403a9cacd04e3df00cf7eb8cf2b095bd06e48931f1692a27bd36f04f3aec7d0",
+          "public_tags": {
+            "VATT": "0500706f736974696f6e0000806530000180653100028065320003806533000480",
+            "VATY": "05000405050505"
+          },
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.position\", !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"gl_Position\"}",
+            "!{!\"air.vertex_output\", !\"user(locn0)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_position\"}",
+            "!{!\"air.vertex_output\", !\"user(locn1)\", !\"air.arg_type_name\", !\"float3\", !\"air.arg_name\", !\"v_e0\"}",
+            "!{!\"air.vertex_output\", !\"user(locn2)\", !\"air.arg_type_name\", !\"float3\", !\"air.arg_name\", !\"v_e1\"}",
+            "!{!\"air.vertex_output\", !\"user(locn3)\", !\"air.arg_type_name\", !\"float3\", !\"air.arg_name\", !\"v_e2\"}",
+            "!{!\"air.vertex_output\", !\"user(locn4)\", !\"air.arg_type_name\", !\"float3\", !\"air.arg_name\", !\"v_e3\"}",
+            "!{i32 0, !\"air.vertex_input\", !\"air.location_index\", i32 0, i32 1, !\"generated(__air_placeholder__)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"position\"}",
+            "!{i32 1, !\"air.vertex_input\", !\"air.location_index\", i32 1, i32 1, !\"generated(__air_placeholder__)\", !\"air.arg_type_name\", !\"float3\", !\"air.arg_name\", !\"e0\"}",
+            "!{i32 2, !\"air.vertex_input\", !\"air.location_index\", i32 2, i32 1, !\"generated(__air_placeholder__)\", !\"air.arg_type_name\", !\"float3\", !\"air.arg_name\", !\"e1\"}",
+            "!{i32 3, !\"air.vertex_input\", !\"air.location_index\", i32 3, i32 1, !\"generated(__air_placeholder__)\", !\"air.arg_type_name\", !\"float3\", !\"air.arg_name\", !\"e2\"}",
+            "!{i32 4, !\"air.vertex_input\", !\"air.location_index\", i32 4, i32 1, !\"generated(__air_placeholder__)\", !\"air.arg_type_name\", !\"float3\", !\"air.arg_name\", !\"e3\"}",
+            "!{i32 5, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}"
+          ],
+          "intrinsics": [],
+          "function_constants": null
+        },
+        {
+          "name": "imp_sweep_gradient_uniform_fill_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "32af08f1e4f87485b33d3930cfd26ebb7119846a8493a1e1bc154217f9ad26dd",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_position\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 48, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"center\", i32 8, i32 4, i32 0, !\"float\", !\"bias0\", i32 12, i32 4, i32 0, !\"float\", !\"scale\", i32 16, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 20, i32 4, i32 0, !\"float\", !\"alpha\", i32 24, i32 4, i32 0, !\"float\", !\"colors_length\", i32 32, i32 16, i32 0, !\"float4\", !\"decal_border_color\"}, !\"air.arg_type_size\", i32 48, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 2048, !\"air.location_index\", i32 1, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 128, !\"float4\", !\"stop_pairs\"}, !\"air.arg_type_size\", i32 2048, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"StopPairsInfo\", !\"air.arg_name\", !\"stop_pairs_info\"}",
+            "!{i32 3, !\"air.buffer\", !\"air.buffer_size\", i32 4096, !\"air.location_index\", i32 2, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 256, !\"float4\", !\"colors\"}, !\"air.arg_type_size\", i32 4096, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"ColorsInfo\", !\"air.arg_name\", !\"colors_info\"}"
+          ],
+          "intrinsics": [
+            "declare <4 x float> @air.mix.v4f32(<4 x float>, <4 x float>, <4 x float>) local_unnamed_addr",
+            "declare float @air.convert.f.f32.s.i32(i32) local_unnamed_addr",
+            "declare float @air.fast_fabs.f32(float) local_unnamed_addr",
+            "declare float @air.fast_floor.f32(float) local_unnamed_addr",
+            "declare float @air.fast_fract.f32(float) local_unnamed_addr",
+            "declare float @air.fast_clamp.f32(float, float, float) local_unnamed_addr",
+            "declare float @air.atan2.f32(float, float) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_conical_gradient_uniform_fill_radial_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "fd912c2f9274a827c631bfa2b52a0092c68ad2157f802040b9033ce1bfcd4219",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_position\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"center\", i32 8, i32 8, i32 0, !\"float2\", !\"focus\", i32 16, i32 4, i32 0, !\"float\", !\"focus_radius\", i32 20, i32 4, i32 0, !\"float\", !\"radius\", i32 24, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 28, i32 4, i32 0, !\"float\", !\"alpha\", i32 32, i32 4, i32 0, !\"float\", !\"colors_length\", i32 48, i32 16, i32 0, !\"float4\", !\"decal_border_color\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 2048, !\"air.location_index\", i32 1, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 128, !\"float4\", !\"stop_pairs\"}, !\"air.arg_type_size\", i32 2048, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"StopPairsInfo\", !\"air.arg_name\", !\"stop_pairs_info\"}",
+            "!{i32 3, !\"air.buffer\", !\"air.buffer_size\", i32 4096, !\"air.location_index\", i32 2, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 256, !\"float4\", !\"colors\"}, !\"air.arg_type_size\", i32 4096, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"ColorsInfo\", !\"air.arg_name\", !\"colors_info\"}"
+          ],
+          "intrinsics": [
+            "declare <4 x float> @air.mix.v4f32(<4 x float>, <4 x float>, <4 x float>) local_unnamed_addr",
+            "declare float @air.convert.f.f32.s.i32(i32) local_unnamed_addr",
+            "declare float @air.fast_fabs.f32(float) local_unnamed_addr",
+            "declare float @air.fast_floor.f32(float) local_unnamed_addr",
+            "declare float @air.fast_fract.f32(float) local_unnamed_addr",
+            "declare float @air.fast_clamp.f32(float, float, float) local_unnamed_addr",
+            "declare float @air.sign.f32(float) local_unnamed_addr",
+            "declare float @air.fast_sqrt.f32(float) local_unnamed_addr",
+            "declare float @air.dot.v2f32(<2 x float>, <2 x float>) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_conical_gradient_fill_radial_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "b779c6ee3f41edf5fd7b31a5149124822252c2fc485d354cffb2143ac13d33fb",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_position\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"center\", i32 8, i32 4, i32 0, !\"float\", !\"radius\", i32 12, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 16, i32 16, i32 0, !\"float4\", !\"decal_border_color\", i32 32, i32 4, i32 0, !\"float\", !\"alpha\", i32 40, i32 8, i32 0, !\"float2\", !\"half_texel\", i32 48, i32 8, i32 0, !\"float2\", !\"focus\", i32 56, i32 4, i32 0, !\"float\", !\"focus_radius\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.texture\", !\"air.location_index\", i32 0, i32 1, !\"air.sample\", !\"air.arg_type_name\", !\"texture2d<float, sample>\", !\"air.arg_name\", !\"texture_sampler\"}",
+            "!{i32 3, !\"air.sampler\", !\"air.location_index\", i32 0, i32 1, !\"air.arg_type_name\", !\"sampler\", !\"air.arg_name\", !\"texture_samplerSmplr\"}"
+          ],
+          "intrinsics": [
+            "declare <4 x float> @air.sample_texture_2d.v4f32(ptr addrspace(1) nocapture readonly, ptr addrspace(2) nocapture readonly, <2 x float>, i1, <2 x i32>, i1, float, i32) local_unnamed_addr",
+            "declare float @air.mix.f32(float, float, float) local_unnamed_addr",
+            "declare float @air.fast_fabs.f32(float) local_unnamed_addr",
+            "declare float @air.fast_floor.f32(float) local_unnamed_addr",
+            "declare float @air.fast_fract.f32(float) local_unnamed_addr",
+            "declare float @air.fast_clamp.f32(float, float, float) local_unnamed_addr",
+            "declare float @air.sign.f32(float) local_unnamed_addr",
+            "declare float @air.fast_sqrt.f32(float) local_unnamed_addr",
+            "declare float @air.dot.v2f32(<2 x float>, <2 x float>) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_texture_fill_strict_src_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "bf0cecfd92238edcc225e27423a941c2c99a6085819034c85ce97167fd27aa3d",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"half4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_texture_coords\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 32, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 0, !\"float4\", !\"source_rect\", i32 16, i32 4, i32 0, !\"float\", !\"alpha\"}, !\"air.arg_type_size\", i32 32, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.texture\", !\"air.location_index\", i32 0, i32 1, !\"air.sample\", !\"air.arg_type_name\", !\"texture2d<half, sample>\", !\"air.arg_name\", !\"texture_sampler\"}",
+            "!{i32 3, !\"air.sampler\", !\"air.location_index\", i32 0, i32 1, !\"air.arg_type_name\", !\"sampler\", !\"air.arg_name\", !\"texture_samplerSmplr\"}"
+          ],
+          "intrinsics": [
+            "declare <4 x half> @air.sample_texture_2d.v4f16(ptr addrspace(1) nocapture readonly, ptr addrspace(2) nocapture readonly, <2 x float>, i1, <2 x i32>, i1, float, i32) local_unnamed_addr",
+            "declare float @air.fast_clamp.f32(float, float, float) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_texture_fill_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "e07e40bc0e7a320df6418df6c714a1b911d524cf381197a9f63a102e0dd7f12c",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"half4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_texture_coords\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 4, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 4, i32 0, !\"float\", !\"alpha\"}, !\"air.arg_type_size\", i32 4, !\"air.arg_type_align_size\", i32 4, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.texture\", !\"air.location_index\", i32 0, i32 1, !\"air.sample\", !\"air.arg_type_name\", !\"texture2d<half, sample>\", !\"air.arg_name\", !\"texture_sampler\"}",
+            "!{i32 3, !\"air.sampler\", !\"air.location_index\", i32 0, i32 1, !\"air.arg_type_name\", !\"sampler\", !\"air.arg_name\", !\"texture_samplerSmplr\"}"
+          ],
+          "intrinsics": [
+            "declare <4 x half> @air.sample_texture_2d.v4f16(ptr addrspace(1) nocapture readonly, ptr addrspace(2) nocapture readonly, <2 x float>, i1, <2 x i32>, i1, float, i32) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_gaussian_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "53f0d6851717d7682df9e45db533903cfac28eeaf3cf7bfef7f29e7da05b2a78",
+          "public_tags": {
+            "CNST": "0100737570706f7274735f646563616c5f746d700003000000"
+          },
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"half4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_texture_coords\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 8, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 4, i32 0, !\"float\", !\"unpremultiply\", i32 4, i32 4, i32 0, !\"float\", !\"sample_count\"}, !\"air.arg_type_size\", i32 8, !\"air.arg_type_align_size\", i32 4, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 800, !\"air.location_index\", i32 1, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 50, !\"float4\", !\"sample_data\"}, !\"air.arg_type_size\", i32 800, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"KernelSamples\", !\"air.arg_name\", !\"kernel_samples\"}",
+            "!{i32 3, !\"air.texture\", !\"air.location_index\", i32 0, i32 1, !\"air.sample\", !\"air.arg_type_name\", !\"texture2d<half, sample>\", !\"air.arg_name\", !\"texture_sampler\"}",
+            "!{i32 4, !\"air.sampler\", !\"air.location_index\", i32 0, i32 1, !\"air.arg_type_name\", !\"sampler\", !\"air.arg_name\", !\"texture_samplerSmplr\"}"
+          ],
+          "intrinsics": [
+            "declare i1 @air.is_function_constant_defined(ptr addrspace(2) nocapture) local_unnamed_addr",
+            "declare <4 x half> @air.sample_texture_2d.v4f16(ptr addrspace(1) nocapture readonly, ptr addrspace(2) nocapture readonly, <2 x float>, i1, <2 x i32>, i1, float, i32) local_unnamed_addr",
+            "declare i1 @air.any.v2i1(<2 x i1>) local_unnamed_addr",
+            "declare i32 @air.convert.s.i32.f.f32(float) local_unnamed_addr"
+          ],
+          "function_constants": "!{!{ptr addrspace(2) @_Z18supports_decal_tmp.MTL_FC_INIT_0_f, !\"float\", !\"supports_decal_tmp\", i32 0, i1 false}}"
+        },
+        {
+          "name": "imp_conical_gradient_fill_strip_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "610f171e1fae279bd46e721453251d68d10b42536c9beaca954607a4e3d0568f",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_position\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"center\", i32 8, i32 4, i32 0, !\"float\", !\"radius\", i32 12, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 16, i32 16, i32 0, !\"float4\", !\"decal_border_color\", i32 32, i32 4, i32 0, !\"float\", !\"alpha\", i32 40, i32 8, i32 0, !\"float2\", !\"half_texel\", i32 48, i32 8, i32 0, !\"float2\", !\"focus\", i32 56, i32 4, i32 0, !\"float\", !\"focus_radius\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.texture\", !\"air.location_index\", i32 0, i32 1, !\"air.sample\", !\"air.arg_type_name\", !\"texture2d<float, sample>\", !\"air.arg_name\", !\"texture_sampler\"}",
+            "!{i32 3, !\"air.sampler\", !\"air.location_index\", i32 0, i32 1, !\"air.arg_type_name\", !\"sampler\", !\"air.arg_name\", !\"texture_samplerSmplr\"}"
+          ],
+          "intrinsics": [
+            "declare <4 x float> @air.sample_texture_2d.v4f32(ptr addrspace(1) nocapture readonly, ptr addrspace(2) nocapture readonly, <2 x float>, i1, <2 x i32>, i1, float, i32) local_unnamed_addr",
+            "declare float @air.mix.f32(float, float, float) local_unnamed_addr",
+            "declare float @air.fast_fabs.f32(float) local_unnamed_addr",
+            "declare float @air.fast_floor.f32(float) local_unnamed_addr",
+            "declare float @air.fast_fract.f32(float) local_unnamed_addr",
+            "declare float @air.fast_clamp.f32(float, float, float) local_unnamed_addr",
+            "declare float @air.fast_sqrt.f32(float) local_unnamed_addr",
+            "declare float @air.dot.v2f32(<2 x float>, <2 x float>) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_radial_gradient_uniform_fill_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "16e1d9c656e61156917ef192914a83f338526c7193ab4a80b573a1879bf511ec",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_position\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 48, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"center\", i32 8, i32 4, i32 0, !\"float\", !\"radius\", i32 12, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 16, i32 4, i32 0, !\"float\", !\"alpha\", i32 20, i32 4, i32 0, !\"float\", !\"colors_length\", i32 32, i32 16, i32 0, !\"float4\", !\"decal_border_color\"}, !\"air.arg_type_size\", i32 48, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 2048, !\"air.location_index\", i32 1, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 128, !\"float4\", !\"stop_pairs\"}, !\"air.arg_type_size\", i32 2048, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"StopPairsInfo\", !\"air.arg_name\", !\"stop_pairs_info\"}",
+            "!{i32 3, !\"air.buffer\", !\"air.buffer_size\", i32 4096, !\"air.location_index\", i32 2, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 256, !\"float4\", !\"colors\"}, !\"air.arg_type_size\", i32 4096, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"ColorsInfo\", !\"air.arg_name\", !\"colors_info\"}"
+          ],
+          "intrinsics": [
+            "declare <4 x float> @air.mix.v4f32(<4 x float>, <4 x float>, <4 x float>) local_unnamed_addr",
+            "declare float @air.convert.f.f32.s.i32(i32) local_unnamed_addr",
+            "declare float @air.fast_fabs.f32(float) local_unnamed_addr",
+            "declare float @air.fast_floor.f32(float) local_unnamed_addr",
+            "declare float @air.fast_fract.f32(float) local_unnamed_addr",
+            "declare float @air.fast_clamp.f32(float, float, float) local_unnamed_addr",
+            "declare float @air.fast_sqrt.f32(float) local_unnamed_addr",
+            "declare float @air.dot.v2f32(<2 x float>, <2 x float>) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_glyph_atlas_vertex_main",
+          "type": 0,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "8ee9795e9bfd5c93ebfa568f293932cf9d19a6d0dd183028285aed31ded8a1d8",
+          "public_tags": {
+            "VATT": "02007576000080706f736974696f6e000180",
+            "VATY": "02000404"
+          },
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.position\", !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"gl_Position\"}",
+            "!{!\"air.vertex_output\", !\"user(locn0)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_uv\"}",
+            "!{i32 0, !\"air.vertex_input\", !\"air.location_index\", i32 0, i32 1, !\"generated(__air_placeholder__)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"uv\"}",
+            "!{i32 1, !\"air.vertex_input\", !\"air.location_index\", i32 1, i32 1, !\"generated(__air_placeholder__)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"position\"}",
+            "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}"
+          ],
+          "intrinsics": [],
+          "function_constants": null
+        },
+        {
+          "name": "imp_conical_gradient_uniform_fill_conical_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "67e369f62b05c15e3f59ebe3ccc77095f82174d248656c37e0f4115295f06617",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_position\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"center\", i32 8, i32 8, i32 0, !\"float2\", !\"focus\", i32 16, i32 4, i32 0, !\"float\", !\"focus_radius\", i32 20, i32 4, i32 0, !\"float\", !\"radius\", i32 24, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 28, i32 4, i32 0, !\"float\", !\"alpha\", i32 32, i32 4, i32 0, !\"float\", !\"colors_length\", i32 48, i32 16, i32 0, !\"float4\", !\"decal_border_color\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 2048, !\"air.location_index\", i32 1, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 128, !\"float4\", !\"stop_pairs\"}, !\"air.arg_type_size\", i32 2048, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"StopPairsInfo\", !\"air.arg_name\", !\"stop_pairs_info\"}",
+            "!{i32 3, !\"air.buffer\", !\"air.buffer_size\", i32 4096, !\"air.location_index\", i32 2, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 256, !\"float4\", !\"colors\"}, !\"air.arg_type_size\", i32 4096, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"ColorsInfo\", !\"air.arg_name\", !\"colors_info\"}"
+          ],
+          "intrinsics": [
+            "declare <4 x float> @air.mix.v4f32(<4 x float>, <4 x float>, <4 x float>) local_unnamed_addr",
+            "declare float @air.convert.f.f32.s.i32(i32) local_unnamed_addr",
+            "declare float @air.fast_fabs.f32(float) local_unnamed_addr",
+            "declare float @air.fast_floor.f32(float) local_unnamed_addr",
+            "declare float @air.fast_fract.f32(float) local_unnamed_addr",
+            "declare float @air.fast_clamp.f32(float, float, float) local_unnamed_addr",
+            "declare float @air.fast_sqrt.f32(float) local_unnamed_addr",
+            "declare float @air.dot.v2f32(<2 x float>, <2 x float>) local_unnamed_addr",
+            "declare float @air.sign.f32(float) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_fast_gradient_vertex_main",
+          "type": 0,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "b893b0232e0e5679ebaab1c7096ffb85a415db1e2881a06d2e20b9d357fb4131",
+          "public_tags": {
+            "VATT": "0200706f736974696f6e000080636f6c6f72000180",
+            "VATY": "02000406"
+          },
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.position\", !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"gl_Position\"}",
+            "!{!\"air.vertex_output\", !\"user(locn0)\", !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"v_color\"}",
+            "!{i32 0, !\"air.vertex_input\", !\"air.location_index\", i32 0, i32 1, !\"generated(__air_placeholder__)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"position\"}",
+            "!{i32 1, !\"air.vertex_input\", !\"air.location_index\", i32 1, i32 1, !\"generated(__air_placeholder__)\", !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"color\"}",
+            "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}"
+          ],
+          "intrinsics": [],
+          "function_constants": null
+        },
+        {
+          "name": "imp_line_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "dd0c8b8b5d7c45b00d5ba4108ae66d7d831d3a9eb939e89bbfaee73d7edb46f9",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_position\"}",
+            "!{i32 1, !\"air.fragment_input\", !\"user(locn1)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float3\", !\"air.arg_name\", !\"v_e0\"}",
+            "!{i32 2, !\"air.fragment_input\", !\"user(locn2)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float3\", !\"air.arg_name\", !\"v_e1\"}",
+            "!{i32 3, !\"air.fragment_input\", !\"user(locn3)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float3\", !\"air.arg_name\", !\"v_e2\"}",
+            "!{i32 4, !\"air.fragment_input\", !\"user(locn4)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float3\", !\"air.arg_name\", !\"v_e3\"}",
+            "!{i32 5, !\"air.buffer\", !\"air.buffer_size\", i32 32, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 0, !\"float4\", !\"color\", i32 16, i32 4, i32 0, !\"float\", !\"cap_type\"}, !\"air.arg_type_size\", i32 32, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 6, !\"air.texture\", !\"air.location_index\", i32 0, i32 1, !\"air.sample\", !\"air.arg_type_name\", !\"texture2d<float, sample>\", !\"air.arg_name\", !\"curve\"}",
+            "!{i32 7, !\"air.sampler\", !\"air.location_index\", i32 0, i32 1, !\"air.arg_type_name\", !\"sampler\", !\"air.arg_name\", !\"curveSmplr\"}"
+          ],
+          "intrinsics": [
+            "declare <4 x float> @air.sample_texture_2d.v4f32(ptr addrspace(1) nocapture readonly, ptr addrspace(2) nocapture readonly, <2 x float>, i1, <2 x i32>, i1, float, i32) local_unnamed_addr",
+            "declare float @air.fast_fmin.f32(float, float) local_unnamed_addr",
+            "declare float @air.fast_clamp.f32(float, float, float) local_unnamed_addr",
+            "declare float @air.fast_sqrt.f32(float) local_unnamed_addr",
+            "declare float @air.dot.v2f32(<2 x float>, <2 x float>) local_unnamed_addr",
+            "declare i1 @air.any.v4i1(<4 x i1>) local_unnamed_addr",
+            "declare float @air.dot.v3f32(<3 x float>, <3 x float>) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_uber_sdf_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "5ada9c7a75057e6e4e377a449b6a053a36fdbef542dda25e335359611dc134c3",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_position\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 128, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 0, !\"float4\", !\"color\", i32 16, i32 8, i32 0, !\"float2\", !\"center\", i32 24, i32 8, i32 0, !\"float2\", !\"size\", i32 32, i32 4, i32 0, !\"float\", !\"stroke_width\", i32 36, i32 4, i32 0, !\"float\", !\"stroke_join\", i32 40, i32 4, i32 0, !\"float\", !\"aa_pixels\", i32 44, i32 4, i32 0, !\"float\", !\"stroked\", i32 48, i32 4, i32 0, !\"float\", !\"type\", i32 56, i32 8, i32 0, !\"float2\", !\"superellipse_degree\", i32 64, i32 8, i32 0, !\"float2\", !\"superellipse_semi_axis\", i32 72, i32 8, i32 0, !\"float2\", !\"angle_span\", i32 80, i32 4, i32 0, !\"float\", !\"octant_offset_c\", i32 88, i32 8, i32 0, !\"float2\", !\"circle_center_top\", i32 96, i32 8, i32 0, !\"float2\", !\"circle_center_right\", i32 104, i32 8, i32 0, !\"float2\", !\"superellipse_scale\", i32 112, i32 16, i32 0, !\"float4\", !\"radii\"}, !\"air.arg_type_size\", i32 128, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}"
+          ],
+          "intrinsics": [
+            "declare float @air.mix.f32(float, float, float) local_unnamed_addr",
+            "declare float @air.dot.v3f32(<3 x float>, <3 x float>) local_unnamed_addr",
+            "declare float @air.fast_sqrt.f32(float) local_unnamed_addr",
+            "declare float @air.fast_clamp.f32(float, float, float) local_unnamed_addr",
+            "declare float @air.fast_fabs.f32(float) local_unnamed_addr",
+            "declare float @air.dot.v2f32(<2 x float>, <2 x float>) local_unnamed_addr",
+            "declare float @air.dfdy.f32(float) local_unnamed_addr",
+            "declare float @air.dfdx.f32(float) local_unnamed_addr",
+            "declare float @air.fast_fmax.f32(float, float) local_unnamed_addr",
+            "declare <2 x float> @air.fast_fabs.v2f32(<2 x float>) local_unnamed_addr",
+            "declare float @air.fast_fmin.f32(float, float) local_unnamed_addr",
+            "declare <2 x float> @air.fast_fmax.v2f32(<2 x float>, <2 x float>) local_unnamed_addr",
+            "declare float @air.fast_powr.f32(float, float) local_unnamed_addr",
+            "declare float @air.fast_sin.f32(float) local_unnamed_addr",
+            "declare float @air.fast_cos.f32(float) local_unnamed_addr",
+            "declare float @air.sign.f32(float) local_unnamed_addr",
+            "declare <2 x float> @air.fast_powr.v2f32(<2 x float>, <2 x float>) local_unnamed_addr",
+            "declare float @air.fast_floor.f32(float) local_unnamed_addr",
+            "declare float @air.atan2.f32(float, float) local_unnamed_addr",
+            "declare float @air.fast_rsqrt.f32(float) local_unnamed_addr",
+            "declare <2 x float> @air.dfdy.v2f32(<2 x float>) local_unnamed_addr",
+            "declare <2 x float> @air.dfdx.v2f32(<2 x float>) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_tiled_texture_fill_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "25ee5d8b76c5d06ef979829915b14cae523d091c5b5c5992239d60e865b7caad",
+          "public_tags": {
+            "CNST": "0100737570706f7274735f646563616c5f746d700003000000"
+          },
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"half4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_texture_coords\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 12, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 4, i32 0, !\"float\", !\"x_tile_mode\", i32 4, i32 4, i32 0, !\"float\", !\"y_tile_mode\", i32 8, i32 4, i32 0, !\"float\", !\"alpha\"}, !\"air.arg_type_size\", i32 12, !\"air.arg_type_align_size\", i32 4, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.texture\", !\"air.location_index\", i32 0, i32 1, !\"air.sample\", !\"air.arg_type_name\", !\"texture2d<half, sample>\", !\"air.arg_name\", !\"texture_sampler\"}",
+            "!{i32 3, !\"air.sampler\", !\"air.location_index\", i32 0, i32 1, !\"air.arg_type_name\", !\"sampler\", !\"air.arg_name\", !\"texture_samplerSmplr\"}"
+          ],
+          "intrinsics": [
+            "declare i1 @air.is_function_constant_defined(ptr addrspace(2) nocapture) local_unnamed_addr",
+            "declare <4 x half> @air.sample_texture_2d.v4f16(ptr addrspace(1) nocapture readonly, ptr addrspace(2) nocapture readonly, <2 x float>, i1, <2 x i32>, i1, float, i32) local_unnamed_addr"
+          ],
+          "function_constants": "!{!{ptr addrspace(2) @_Z18supports_decal_tmp.MTL_FC_INIT_0_f, !\"float\", !\"supports_decal_tmp\", i32 0, i1 false}}"
+        },
+        {
+          "name": "imp_linear_gradient_uniform_fill_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "f7051c884974f852ef808b2adc495a4bde5618cb072dec707c4ca502669cea13",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_position\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 48, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"start_point\", i32 8, i32 8, i32 0, !\"float2\", !\"start_to_end\", i32 16, i32 4, i32 0, !\"float\", !\"alpha\", i32 20, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 24, i32 4, i32 0, !\"float\", !\"colors_length\", i32 28, i32 4, i32 0, !\"float\", !\"inverse_dot_start_to_end\", i32 32, i32 16, i32 0, !\"float4\", !\"decal_border_color\"}, !\"air.arg_type_size\", i32 48, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 2048, !\"air.location_index\", i32 1, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 128, !\"float4\", !\"stop_pairs\"}, !\"air.arg_type_size\", i32 2048, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"StopPairsInfo\", !\"air.arg_name\", !\"stop_pairs_info\"}",
+            "!{i32 3, !\"air.buffer\", !\"air.buffer_size\", i32 4096, !\"air.location_index\", i32 2, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 256, !\"float4\", !\"colors\"}, !\"air.arg_type_size\", i32 4096, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"ColorsInfo\", !\"air.arg_name\", !\"colors_info\"}"
+          ],
+          "intrinsics": [
+            "declare <4 x float> @air.mix.v4f32(<4 x float>, <4 x float>, <4 x float>) local_unnamed_addr",
+            "declare float @air.convert.f.f32.s.i32(i32) local_unnamed_addr",
+            "declare float @air.fast_fabs.f32(float) local_unnamed_addr",
+            "declare float @air.fast_floor.f32(float) local_unnamed_addr",
+            "declare float @air.fast_fract.f32(float) local_unnamed_addr",
+            "declare float @air.fast_clamp.f32(float, float, float) local_unnamed_addr",
+            "declare float @air.dot.v2f32(<2 x float>, <2 x float>) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_texture_downsample_bounded_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "72de83bd6a201ab284b59f432a2e20a470485914ea3d76e01f1204394c4bebb9",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_texture_coords\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 16, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 4, i32 0, !\"float\", !\"edge\", i32 4, i32 4, i32 0, !\"float\", !\"ratio\", i32 8, i32 8, i32 0, !\"float2\", !\"pixel_size\"}, !\"air.arg_type_size\", i32 16, !\"air.arg_type_align_size\", i32 8, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 1, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"quad_line_params\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"BoundInfo\", !\"air.arg_name\", !\"bound_info\"}",
+            "!{i32 3, !\"air.texture\", !\"air.location_index\", i32 0, i32 1, !\"air.sample\", !\"air.arg_type_name\", !\"texture2d<half, sample>\", !\"air.arg_name\", !\"texture_sampler\"}",
+            "!{i32 4, !\"air.sampler\", !\"air.location_index\", i32 0, i32 1, !\"air.arg_type_name\", !\"sampler\", !\"air.arg_name\", !\"texture_samplerSmplr\"}"
+          ],
+          "intrinsics": [
+            "declare <4 x float> @air.convert.f.v4f32.f.v4f16(<4 x half>) local_unnamed_addr",
+            "declare <4 x half> @air.sample_texture_2d.v4f16(ptr addrspace(1) nocapture readonly, ptr addrspace(2) nocapture readonly, <2 x float>, i1, <2 x i32>, i1, float, i32) local_unnamed_addr",
+            "declare i1 @air.any.v4i1(<4 x i1>) local_unnamed_addr",
+            "declare float @air.dot.v4f32(<4 x float>, <4 x float>) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_vertices_uber_2_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "1cd1b15de8179dd6f9fc4a20c00a5c09d9440b6f0cbcd383e19cbf489e53f7ab",
+          "public_tags": {
+            "CNST": "0100737570706f7274735f646563616c5f746d700003000000"
+          },
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"half4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_texture_coords\"}",
+            "!{i32 1, !\"air.fragment_input\", !\"user(locn1)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"half4\", !\"air.arg_name\", !\"v_color\"}",
+            "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 12, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 2, i32 0, !\"half\", !\"alpha\", i32 2, i32 2, i32 0, !\"half\", !\"blend_mode\", i32 4, i32 4, i32 0, !\"float\", !\"tmx\", i32 8, i32 4, i32 0, !\"float\", !\"tmy\"}, !\"air.arg_type_size\", i32 12, !\"air.arg_type_align_size\", i32 4, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 3, !\"air.texture\", !\"air.location_index\", i32 0, i32 1, !\"air.sample\", !\"air.arg_type_name\", !\"texture2d<half, sample>\", !\"air.arg_name\", !\"texture_sampler\"}",
+            "!{i32 4, !\"air.sampler\", !\"air.location_index\", i32 0, i32 1, !\"air.arg_type_name\", !\"sampler\", !\"air.arg_name\", !\"texture_samplerSmplr\"}"
+          ],
+          "intrinsics": [
+            "declare i1 @air.is_function_constant_defined(ptr addrspace(2) nocapture) local_unnamed_addr",
+            "declare half @air.fmax.f16(half, half) local_unnamed_addr",
+            "declare half @air.fmin.f16(half, half) local_unnamed_addr",
+            "declare <3 x half> @air.fabs.v3f16(<3 x half>) local_unnamed_addr",
+            "declare <3 x half> @air.mix.v3f16(<3 x half>, <3 x half>, <3 x half>) local_unnamed_addr",
+            "declare <3 x half> @air.fmax.v3f16(<3 x half>, <3 x half>) local_unnamed_addr",
+            "declare <3 x half> @air.sign.v3f16(<3 x half>) local_unnamed_addr",
+            "declare <3 x half> @air.sqrt.v3f16(<3 x half>) local_unnamed_addr",
+            "declare i32 @air.convert.s.i32.f.f32(float) local_unnamed_addr",
+            "declare <4 x half> @air.sample_texture_2d.v4f16(ptr addrspace(1) nocapture readonly, ptr addrspace(2) nocapture readonly, <2 x float>, i1, <2 x i32>, i1, float, i32) local_unnamed_addr"
+          ],
+          "function_constants": "!{!{ptr addrspace(2) @_Z18supports_decal_tmp.MTL_FC_INIT_0_f, !\"float\", !\"supports_decal_tmp\", i32 0, i1 false}}"
+        },
+        {
+          "name": "imp_rrect_blur_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "e773b244eb526ba90e2a4c90f6f864b9e2f2233f57a45838a71d6eb6981435c4",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_position\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 0, !\"float4\", !\"color\", i32 16, i32 16, i32 0, !\"float4\", !\"center_adjust\", i32 32, i32 16, i32 0, !\"float3\", !\"r1_exponent_exponentInv\", i32 48, i32 16, i32 0, !\"float3\", !\"sInv_minEdge_scale\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}"
+          ],
+          "intrinsics": [
+            "declare float @air.fast_sqrt.f32(float) local_unnamed_addr",
+            "declare float @air.fast_fmin.f32(float, float) local_unnamed_addr",
+            "declare float @air.fast_fmax.f32(float, float) local_unnamed_addr",
+            "declare float @air.fast_powr.f32(float, float) local_unnamed_addr",
+            "declare <2 x float> @air.fast_fmax.v2f32(<2 x float>, <2 x float>) local_unnamed_addr",
+            "declare <2 x float> @air.fast_fabs.v2f32(<2 x float>) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_morphology_filter_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "2c52cf421a979ace2ebf9b6341738ca9a59e906cbdfb1751a57c0cb12d1963d2",
+          "public_tags": {
+            "CNST": "0100737570706f7274735f646563616c5f746d700003000000"
+          },
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"half4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_texture_coords\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 16, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 4, i32 0, !\"half2\", !\"uv_offset\", i32 4, i32 2, i32 0, !\"half\", !\"radius\", i32 8, i32 4, i32 0, !\"float\", !\"morph_type\", i32 12, i32 4, i32 0, !\"float\", !\"supports_decal_sampler_address_mode\"}, !\"air.arg_type_size\", i32 16, !\"air.arg_type_align_size\", i32 4, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.texture\", !\"air.location_index\", i32 0, i32 1, !\"air.sample\", !\"air.arg_type_name\", !\"texture2d<half, sample>\", !\"air.arg_name\", !\"texture_sampler\"}",
+            "!{i32 3, !\"air.sampler\", !\"air.location_index\", i32 0, i32 1, !\"air.arg_type_name\", !\"sampler\", !\"air.arg_name\", !\"texture_samplerSmplr\"}"
+          ],
+          "intrinsics": [
+            "declare i1 @air.is_function_constant_defined(ptr addrspace(2) nocapture) local_unnamed_addr",
+            "declare <4 x half> @air.fmin.v4f16(<4 x half>, <4 x half>) local_unnamed_addr",
+            "declare <4 x half> @air.fmax.v4f16(<4 x half>, <4 x half>) local_unnamed_addr",
+            "declare <4 x half> @air.sample_texture_2d.v4f16(ptr addrspace(1) nocapture readonly, ptr addrspace(2) nocapture readonly, <2 x float>, i1, <2 x i32>, i1, float, i32) local_unnamed_addr",
+            "declare i1 @air.any.v2i1(<2 x i1>) local_unnamed_addr",
+            "declare <2 x float> @air.convert.f.v2f32.f.v2f16(<2 x half>) local_unnamed_addr"
+          ],
+          "function_constants": "!{!{ptr addrspace(2) @_Z18supports_decal_tmp.MTL_FC_INIT_0_f, !\"float\", !\"supports_decal_tmp\", i32 0, i1 false}}"
+        },
+        {
+          "name": "imp_sweep_gradient_fill_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "9a96333520b8b0d9b0989b105700975feb50a46ad3503f8ba2c9d18920ab1a86",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_position\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"center\", i32 8, i32 4, i32 0, !\"float\", !\"bias0\", i32 12, i32 4, i32 0, !\"float\", !\"scale\", i32 16, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 32, i32 16, i32 0, !\"float4\", !\"decal_border_color\", i32 48, i32 4, i32 0, !\"float\", !\"alpha\", i32 56, i32 8, i32 0, !\"float2\", !\"half_texel\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.texture\", !\"air.location_index\", i32 0, i32 1, !\"air.sample\", !\"air.arg_type_name\", !\"texture2d<float, sample>\", !\"air.arg_name\", !\"texture_sampler\"}",
+            "!{i32 3, !\"air.sampler\", !\"air.location_index\", i32 0, i32 1, !\"air.arg_type_name\", !\"sampler\", !\"air.arg_name\", !\"texture_samplerSmplr\"}"
+          ],
+          "intrinsics": [
+            "declare <4 x float> @air.sample_texture_2d.v4f32(ptr addrspace(1) nocapture readonly, ptr addrspace(2) nocapture readonly, <2 x float>, i1, <2 x i32>, i1, float, i32) local_unnamed_addr",
+            "declare float @air.mix.f32(float, float, float) local_unnamed_addr",
+            "declare float @air.fast_fabs.f32(float) local_unnamed_addr",
+            "declare float @air.fast_floor.f32(float) local_unnamed_addr",
+            "declare float @air.fast_fract.f32(float) local_unnamed_addr",
+            "declare float @air.fast_clamp.f32(float, float, float) local_unnamed_addr",
+            "declare float @air.atan2.f32(float, float) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_glyph_atlas_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "00da31a640573a0401d268fd90bd78e6dbecf66e0070c6f8471e5a959d4ebd2f",
+          "public_tags": {
+            "CNST": "01007573655f616c7068615f636f6c6f725f6368616e6e656c5f746d700003000000"
+          },
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"half4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_uv\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 24, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 4, i32 0, !\"float\", !\"is_color_glyph\", i32 4, i32 4, i32 0, !\"float\", !\"use_text_color\", i32 8, i32 8, i32 0, !\"half4\", !\"text_color\", i32 16, i32 4, i32 0, !\"float\", !\"text_contrast\"}, !\"air.arg_type_size\", i32 24, !\"air.arg_type_align_size\", i32 8, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.texture\", !\"air.location_index\", i32 0, i32 1, !\"air.sample\", !\"air.arg_type_name\", !\"texture2d<half, sample>\", !\"air.arg_name\", !\"glyph_atlas_sampler\"}",
+            "!{i32 3, !\"air.sampler\", !\"air.location_index\", i32 0, i32 1, !\"air.arg_type_name\", !\"sampler\", !\"air.arg_name\", !\"glyph_atlas_samplerSmplr\"}"
+          ],
+          "intrinsics": [
+            "declare i1 @air.is_function_constant_defined(ptr addrspace(2) nocapture) local_unnamed_addr",
+            "declare float @air.fast_powr.f32(float, float) local_unnamed_addr",
+            "declare <4 x half> @air.sample_texture_2d.v4f16(ptr addrspace(1) nocapture readonly, ptr addrspace(2) nocapture readonly, <2 x float>, i1, <2 x i32>, i1, float, i32) local_unnamed_addr"
+          ],
+          "function_constants": "!{!{ptr addrspace(2) @_Z27use_alpha_color_channel_tmp.MTL_FC_INIT_0_f, !\"float\", !\"use_alpha_color_channel_tmp\", i32 0, i1 false}}"
+        },
+        {
+          "name": "imp_runtime_effect_vertex_main",
+          "type": 0,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "05293f00ca8596d57d46dbe47e660f9401044a9804b40780de3c7671d6bbc1db",
+          "public_tags": {
+            "VATT": "0100706f736974696f6e000080",
+            "VATY": "010004"
+          },
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.position\", !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"gl_Position\"}",
+            "!{!\"air.vertex_output\", !\"user(locn0)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"_fragCoord\"}",
+            "!{i32 0, !\"air.vertex_input\", !\"air.location_index\", i32 0, i32 1, !\"generated(__air_placeholder__)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"position\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}"
+          ],
+          "intrinsics": [],
+          "function_constants": null
+        },
+        {
+          "name": "imp_conical_gradient_uniform_fill_strip_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "e4e79a2556792b27aa11134cc9bc9cb119e09ce8435d60af63c5e7bca691cfea",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_position\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"center\", i32 8, i32 8, i32 0, !\"float2\", !\"focus\", i32 16, i32 4, i32 0, !\"float\", !\"focus_radius\", i32 20, i32 4, i32 0, !\"float\", !\"radius\", i32 24, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 28, i32 4, i32 0, !\"float\", !\"alpha\", i32 32, i32 4, i32 0, !\"float\", !\"colors_length\", i32 48, i32 16, i32 0, !\"float4\", !\"decal_border_color\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 2048, !\"air.location_index\", i32 1, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 128, !\"float4\", !\"stop_pairs\"}, !\"air.arg_type_size\", i32 2048, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"StopPairsInfo\", !\"air.arg_name\", !\"stop_pairs_info\"}",
+            "!{i32 3, !\"air.buffer\", !\"air.buffer_size\", i32 4096, !\"air.location_index\", i32 2, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 256, !\"float4\", !\"colors\"}, !\"air.arg_type_size\", i32 4096, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"ColorsInfo\", !\"air.arg_name\", !\"colors_info\"}"
+          ],
+          "intrinsics": [
+            "declare <4 x float> @air.mix.v4f32(<4 x float>, <4 x float>, <4 x float>) local_unnamed_addr",
+            "declare float @air.convert.f.f32.s.i32(i32) local_unnamed_addr",
+            "declare float @air.fast_fabs.f32(float) local_unnamed_addr",
+            "declare float @air.fast_floor.f32(float) local_unnamed_addr",
+            "declare float @air.fast_fract.f32(float) local_unnamed_addr",
+            "declare float @air.fast_clamp.f32(float, float, float) local_unnamed_addr",
+            "declare float @air.fast_sqrt.f32(float) local_unnamed_addr",
+            "declare float @air.dot.v2f32(<2 x float>, <2 x float>) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_border_mask_blur_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "8faeb2913ce114d5418a7a58793d885ff19b4d4518d8f4c46493f220d7d3907c",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"half4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_texture_coords\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 12, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 2, i32 0, !\"half\", !\"src_factor\", i32 2, i32 2, i32 0, !\"half\", !\"inner_blur_factor\", i32 4, i32 2, i32 0, !\"half\", !\"outer_blur_factor\", i32 6, i32 2, i32 0, !\"half\", !\"alpha\", i32 8, i32 4, i32 0, !\"half2\", !\"sigma_uv\"}, !\"air.arg_type_size\", i32 12, !\"air.arg_type_align_size\", i32 4, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.texture\", !\"air.location_index\", i32 0, i32 1, !\"air.sample\", !\"air.arg_type_name\", !\"texture2d<half, sample>\", !\"air.arg_name\", !\"texture_sampler\"}",
+            "!{i32 3, !\"air.sampler\", !\"air.location_index\", i32 0, i32 1, !\"air.arg_type_name\", !\"sampler\", !\"air.arg_name\", !\"texture_samplerSmplr\"}"
+          ],
+          "intrinsics": [
+            "declare half @air.convert.f.f16.u.i1(i1) local_unnamed_addr",
+            "declare half @air.fabs.f16(half) local_unnamed_addr",
+            "declare half @air.sign.f16(half) local_unnamed_addr",
+            "declare <2 x half> @air.convert.f.v2f16.f.v2f32(<2 x float>) local_unnamed_addr",
+            "declare <4 x half> @air.sample_texture_2d.v4f16(ptr addrspace(1) nocapture readonly, ptr addrspace(2) nocapture readonly, <2 x float>, i1, <2 x i32>, i1, float, i32) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_gradient_fill_vertex_main",
+          "type": 0,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "b04bdcced54068fac7694b7e90d4bcd9c2cac3ea39065511c2818a12b0fdf9fa",
+          "public_tags": {
+            "VATT": "0100706f736974696f6e000080",
+            "VATY": "010004"
+          },
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.position\", !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"gl_Position\"}",
+            "!{!\"air.vertex_output\", !\"user(locn0)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_position\"}",
+            "!{i32 0, !\"air.vertex_input\", !\"air.location_index\", i32 0, i32 1, !\"generated(__air_placeholder__)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"position\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 128, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\", i32 64, i32 64, i32 0, !\"float4x4\", !\"matrix\"}, !\"air.arg_type_size\", i32 128, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}"
+          ],
+          "intrinsics": [],
+          "function_constants": null
+        },
+        {
+          "name": "imp_radial_gradient_fill_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "4944cbac26a808e25a9064b532736b89d49089d92d1d7cc8661f6fd8788dc648",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_position\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 48, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"center\", i32 8, i32 4, i32 0, !\"float\", !\"radius\", i32 12, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 16, i32 16, i32 0, !\"float4\", !\"decal_border_color\", i32 32, i32 4, i32 0, !\"float\", !\"alpha\", i32 40, i32 8, i32 0, !\"float2\", !\"half_texel\"}, !\"air.arg_type_size\", i32 48, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.texture\", !\"air.location_index\", i32 0, i32 1, !\"air.sample\", !\"air.arg_type_name\", !\"texture2d<float, sample>\", !\"air.arg_name\", !\"texture_sampler\"}",
+            "!{i32 3, !\"air.sampler\", !\"air.location_index\", i32 0, i32 1, !\"air.arg_type_name\", !\"sampler\", !\"air.arg_name\", !\"texture_samplerSmplr\"}"
+          ],
+          "intrinsics": [
+            "declare <4 x float> @air.sample_texture_2d.v4f32(ptr addrspace(1) nocapture readonly, ptr addrspace(2) nocapture readonly, <2 x float>, i1, <2 x i32>, i1, float, i32) local_unnamed_addr",
+            "declare float @air.mix.f32(float, float, float) local_unnamed_addr",
+            "declare float @air.fast_fabs.f32(float) local_unnamed_addr",
+            "declare float @air.fast_floor.f32(float) local_unnamed_addr",
+            "declare float @air.fast_fract.f32(float) local_unnamed_addr",
+            "declare float @air.fast_clamp.f32(float, float, float) local_unnamed_addr",
+            "declare float @air.fast_sqrt.f32(float) local_unnamed_addr",
+            "declare float @air.dot.v2f32(<2 x float>, <2 x float>) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_solid_fill_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "40db4fc7188ad6f830cb89f0cb6d49967fdc2b3896db30bc0d332fda725d1172",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.buffer\", !\"air.buffer_size\", i32 16, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 0, !\"float4\", !\"color\"}, !\"air.arg_type_size\", i32 16, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}"
+          ],
+          "intrinsics": [],
+          "function_constants": null
+        },
+        {
+          "name": "imp_texture_fill_vertex_main",
+          "type": 0,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "91be9f20d3ebe1d4c23503bde14dc70ffcea934c9976ff86558c295b49f079c3",
+          "public_tags": {
+            "VATT": "0200706f736974696f6e000080746578747572655f636f6f726473000180",
+            "VATY": "02000404"
+          },
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.position\", !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"gl_Position\"}",
+            "!{!\"air.vertex_output\", !\"user(locn0)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_texture_coords\"}",
+            "!{i32 0, !\"air.vertex_input\", !\"air.location_index\", i32 0, i32 1, !\"generated(__air_placeholder__)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"position\"}",
+            "!{i32 1, !\"air.vertex_input\", !\"air.location_index\", i32 1, i32 1, !\"generated(__air_placeholder__)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"texture_coords\"}",
+            "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}"
+          ],
+          "intrinsics": [],
+          "function_constants": null
+        },
+        {
+          "name": "imp_texture_downsample_gles_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "dfa91a035abbad88b2a409c911dc76831207b56d7067948317dfb458517c1f4e",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_texture_coords\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 16, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 4, i32 0, !\"float\", !\"edge\", i32 4, i32 4, i32 0, !\"float\", !\"ratio\", i32 8, i32 8, i32 0, !\"float2\", !\"pixel_size\"}, !\"air.arg_type_size\", i32 16, !\"air.arg_type_align_size\", i32 8, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.texture\", !\"air.location_index\", i32 0, i32 1, !\"air.sample\", !\"air.arg_type_name\", !\"texture2d<half, sample>\", !\"air.arg_name\", !\"texture_sampler\"}",
+            "!{i32 3, !\"air.sampler\", !\"air.location_index\", i32 0, i32 1, !\"air.arg_type_name\", !\"sampler\", !\"air.arg_name\", !\"texture_samplerSmplr\"}"
+          ],
+          "intrinsics": [
+            "declare <4 x float> @air.convert.f.v4f32.f.v4f16(<4 x half>) local_unnamed_addr",
+            "declare <4 x half> @air.sample_texture_2d.v4f16(ptr addrspace(1) nocapture readonly, ptr addrspace(2) nocapture readonly, <2 x float>, i1, <2 x i32>, i1, float, i32) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_conical_gradient_fill_conical_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "ec2d1def3e662f1aea19ff30b1d9d2f6d8fc38bada6dd9cd9f31e0ca700296bf",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_position\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"center\", i32 8, i32 4, i32 0, !\"float\", !\"radius\", i32 12, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 16, i32 16, i32 0, !\"float4\", !\"decal_border_color\", i32 32, i32 4, i32 0, !\"float\", !\"alpha\", i32 40, i32 8, i32 0, !\"float2\", !\"half_texel\", i32 48, i32 8, i32 0, !\"float2\", !\"focus\", i32 56, i32 4, i32 0, !\"float\", !\"focus_radius\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.texture\", !\"air.location_index\", i32 0, i32 1, !\"air.sample\", !\"air.arg_type_name\", !\"texture2d<float, sample>\", !\"air.arg_name\", !\"texture_sampler\"}",
+            "!{i32 3, !\"air.sampler\", !\"air.location_index\", i32 0, i32 1, !\"air.arg_type_name\", !\"sampler\", !\"air.arg_name\", !\"texture_samplerSmplr\"}"
+          ],
+          "intrinsics": [
+            "declare <4 x float> @air.sample_texture_2d.v4f32(ptr addrspace(1) nocapture readonly, ptr addrspace(2) nocapture readonly, <2 x float>, i1, <2 x i32>, i1, float, i32) local_unnamed_addr",
+            "declare float @air.mix.f32(float, float, float) local_unnamed_addr",
+            "declare float @air.fast_fabs.f32(float) local_unnamed_addr",
+            "declare float @air.fast_floor.f32(float) local_unnamed_addr",
+            "declare float @air.fast_fract.f32(float) local_unnamed_addr",
+            "declare float @air.fast_clamp.f32(float, float, float) local_unnamed_addr",
+            "declare float @air.fast_sqrt.f32(float) local_unnamed_addr",
+            "declare float @air.dot.v2f32(<2 x float>, <2 x float>) local_unnamed_addr",
+            "declare float @air.sign.f32(float) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_yuv_to_rgb_filter_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "44e3159dd41fe5e9d909666adb9e276b12d8bac47c3f31552703be0405e7ae92",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"half4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_texture_coords\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 80, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"matrix\", i32 64, i32 4, i32 0, !\"float\", !\"yuv_color_space\"}, !\"air.arg_type_size\", i32 80, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.texture\", !\"air.location_index\", i32 0, i32 1, !\"air.sample\", !\"air.arg_type_name\", !\"texture2d<half, sample>\", !\"air.arg_name\", !\"y_texture\"}",
+            "!{i32 3, !\"air.texture\", !\"air.location_index\", i32 1, i32 1, !\"air.sample\", !\"air.arg_type_name\", !\"texture2d<half, sample>\", !\"air.arg_name\", !\"uv_texture\"}",
+            "!{i32 4, !\"air.sampler\", !\"air.location_index\", i32 0, i32 1, !\"air.arg_type_name\", !\"sampler\", !\"air.arg_name\", !\"y_textureSmplr\"}",
+            "!{i32 5, !\"air.sampler\", !\"air.location_index\", i32 1, i32 1, !\"air.arg_type_name\", !\"sampler\", !\"air.arg_name\", !\"uv_textureSmplr\"}"
+          ],
+          "intrinsics": [
+            "declare <4 x half> @air.sample_texture_2d.v4f16(ptr addrspace(1) nocapture readonly, ptr addrspace(2) nocapture readonly, <2 x float>, i1, <2 x i32>, i1, float, i32) local_unnamed_addr",
+            "declare <4 x half> @air.convert.f.v4f16.f.v4f32(<4 x float>) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_conical_gradient_uniform_fill_strip_radial_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "09d25f2d971ac5c947ff554c62983609d009a6d0894a99247324e1d87d76175c",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"center\", i32 8, i32 8, i32 0, !\"float2\", !\"focus\", i32 16, i32 4, i32 0, !\"float\", !\"focus_radius\", i32 20, i32 4, i32 0, !\"float\", !\"radius\", i32 24, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 28, i32 4, i32 0, !\"float\", !\"alpha\", i32 32, i32 4, i32 0, !\"float\", !\"colors_length\", i32 48, i32 16, i32 0, !\"float4\", !\"decal_border_color\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}"
+          ],
+          "intrinsics": [],
+          "function_constants": null
+        },
+        {
+          "name": "imp_linear_gradient_fill_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "6756a62bf0d0a434711a1a37614f03d5d385e4b997c0a341d8f41f248e1e1208",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_position\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"start_point\", i32 8, i32 8, i32 0, !\"float2\", !\"end_point\", i32 16, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 32, i32 16, i32 0, !\"float4\", !\"decal_border_color\", i32 48, i32 4, i32 0, !\"float\", !\"alpha\", i32 56, i32 8, i32 0, !\"float2\", !\"half_texel\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.texture\", !\"air.location_index\", i32 0, i32 1, !\"air.sample\", !\"air.arg_type_name\", !\"texture2d<float, sample>\", !\"air.arg_name\", !\"texture_sampler\"}",
+            "!{i32 3, !\"air.sampler\", !\"air.location_index\", i32 0, i32 1, !\"air.arg_type_name\", !\"sampler\", !\"air.arg_name\", !\"texture_samplerSmplr\"}"
+          ],
+          "intrinsics": [
+            "declare <4 x float> @air.sample_texture_2d.v4f32(ptr addrspace(1) nocapture readonly, ptr addrspace(2) nocapture readonly, <2 x float>, i1, <2 x i32>, i1, float, i32) local_unnamed_addr",
+            "declare float @air.mix.f32(float, float, float) local_unnamed_addr",
+            "declare float @air.fast_fabs.f32(float) local_unnamed_addr",
+            "declare float @air.fast_floor.f32(float) local_unnamed_addr",
+            "declare float @air.fast_fract.f32(float) local_unnamed_addr",
+            "declare float @air.fast_clamp.f32(float, float, float) local_unnamed_addr",
+            "declare float @air.dot.v2f32(<2 x float>, <2 x float>) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_porter_duff_blend_vertex_main",
+          "type": 0,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "a3241af72576ee970c7fdff3a6e21edafc7ba799204fdb77ca7eb745be504c46",
+          "public_tags": {
+            "VATT": "03007665727469636573000080746578747572655f636f6f726473000180636f6c6f72000280",
+            "VATY": "0300040406"
+          },
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.position\", !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"gl_Position\"}",
+            "!{!\"air.vertex_output\", !\"user(locn0)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_texture_coords\"}",
+            "!{!\"air.vertex_output\", !\"user(locn1)\", !\"air.arg_type_name\", !\"half4\", !\"air.arg_name\", !\"v_color\"}",
+            "!{i32 0, !\"air.vertex_input\", !\"air.location_index\", i32 0, i32 1, !\"generated(__air_placeholder__)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"vertices\"}",
+            "!{i32 1, !\"air.vertex_input\", !\"air.location_index\", i32 1, i32 1, !\"generated(__air_placeholder__)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"texture_coords\"}",
+            "!{i32 2, !\"air.vertex_input\", !\"air.location_index\", i32 2, i32 1, !\"generated(__air_placeholder__)\", !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"color\"}",
+            "!{i32 3, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}"
+          ],
+          "intrinsics": [
+            "declare <4 x half> @air.convert.f.v4f16.f.v4f32(<4 x float>) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_srgb_to_linear_filter_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "b00cb8344a9070a33a08044eb9ac0fa2a75a3bf89956f7e463bf4d00674efc57",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"half4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_texture_coords\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 2, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 2, i32 0, !\"half\", !\"input_alpha\"}, !\"air.arg_type_size\", i32 2, !\"air.arg_type_align_size\", i32 2, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.texture\", !\"air.location_index\", i32 0, i32 1, !\"air.sample\", !\"air.arg_type_name\", !\"texture2d<half, sample>\", !\"air.arg_name\", !\"input_texture\"}",
+            "!{i32 3, !\"air.sampler\", !\"air.location_index\", i32 0, i32 1, !\"air.arg_type_name\", !\"sampler\", !\"air.arg_name\", !\"input_textureSmplr\"}"
+          ],
+          "intrinsics": [
+            "declare half @air.powr.f16(half, half) local_unnamed_addr",
+            "declare <4 x half> @air.sample_texture_2d.v4f16(ptr addrspace(1) nocapture readonly, ptr addrspace(2) nocapture readonly, <2 x float>, i1, <2 x i32>, i1, float, i32) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_filter_position_uv_vertex_main",
+          "type": 0,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "1ad4a350fc2ec97a12a5cec0743d5b316dab91f6630e9a14c4c3c200c48fd9b5",
+          "public_tags": {
+            "VATT": "0200706f736974696f6e000080746578747572655f636f6f726473000180",
+            "VATY": "02000404"
+          },
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.position\", !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"gl_Position\"}",
+            "!{!\"air.vertex_output\", !\"user(locn0)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_texture_coords\"}",
+            "!{i32 0, !\"air.vertex_input\", !\"air.location_index\", i32 0, i32 1, !\"generated(__air_placeholder__)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"position\"}",
+            "!{i32 1, !\"air.vertex_input\", !\"air.location_index\", i32 1, i32 1, !\"generated(__air_placeholder__)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"texture_coords\"}",
+            "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}"
+          ],
+          "intrinsics": [],
+          "function_constants": null
+        },
+        {
+          "name": "imp_clip_vertex_main",
+          "type": 0,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "e7279b433e925b37f4138e0e5c618ca8ab402c2e5ff23921f3ecb301dd2cbb6a",
+          "public_tags": {
+            "VATT": "0100706f736974696f6e000080",
+            "VATY": "010004"
+          },
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.position\", !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"gl_Position\"}",
+            "!{i32 0, !\"air.vertex_input\", !\"air.location_index\", i32 0, i32 1, !\"generated(__air_placeholder__)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"position\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 80, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\", i32 64, i32 4, i32 0, !\"float\", !\"depth\"}, !\"air.arg_type_size\", i32 80, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}"
+          ],
+          "intrinsics": [],
+          "function_constants": null
+        },
+        {
+          "name": "imp_color_matrix_color_filter_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "49ab317687d65fade4c3e080fbd5852c94b06d2b02fb816025a287b87372ccb8",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"half4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_texture_coords\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 80, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"color_m\", i32 64, i32 8, i32 0, !\"half4\", !\"color_v\", i32 72, i32 2, i32 0, !\"half\", !\"input_alpha\", i32 74, i32 2, i32 0, !\"half\", !\"output_alpha\"}, !\"air.arg_type_size\", i32 80, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.texture\", !\"air.location_index\", i32 0, i32 1, !\"air.sample\", !\"air.arg_type_name\", !\"texture2d<half, sample>\", !\"air.arg_name\", !\"input_texture\"}",
+            "!{i32 3, !\"air.sampler\", !\"air.location_index\", i32 0, i32 1, !\"air.arg_type_name\", !\"sampler\", !\"air.arg_name\", !\"input_textureSmplr\"}"
+          ],
+          "intrinsics": [
+            "declare <4 x half> @air.clamp.v4f16(<4 x half>, <4 x half>, <4 x half>) local_unnamed_addr",
+            "declare <4 x half> @air.convert.f.v4f16.f.v4f32(<4 x float>) local_unnamed_addr",
+            "declare <4 x half> @air.sample_texture_2d.v4f16(ptr addrspace(1) nocapture readonly, ptr addrspace(2) nocapture readonly, <2 x float>, i1, <2 x i32>, i1, float, i32) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_rrect_like_blur_vertex_main",
+          "type": 0,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "3fb71cb159856095394a53766541880bf3d4e548995cf6562f228e33daf20f82",
+          "public_tags": {
+            "VATT": "0100706f736974696f6e000080",
+            "VATY": "010004"
+          },
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.position\", !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"gl_Position\"}",
+            "!{!\"air.vertex_output\", !\"user(locn0)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_position\"}",
+            "!{i32 0, !\"air.vertex_input\", !\"air.location_index\", i32 0, i32 1, !\"generated(__air_placeholder__)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"position\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}"
+          ],
+          "intrinsics": [],
+          "function_constants": null
+        }
+      ]
+    },
+    {
+      "count": 4,
+      "sha256": "be0701cc3308c5770bc13bb566e6ba8d6d5f33f0814c5f56bd00c9375861aa0e",
+      "bytes": 23045,
+      "file_version": [
+        2,
+        2
+      ],
+      "os_marker": 0,
+      "os_version": [
+        0,
+        0
+      ],
+      "functions": [
+        {
+          "name": "imp_linear_gradient_ssbo_fill_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "b67b39147b845535fa7738fd02a36039e926206bca123ca0fcbeba30722c5ef6",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_position\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 80, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"start_point\", i32 8, i32 8, i32 0, !\"float2\", !\"end_point\", i32 16, i32 4, i32 0, !\"float\", !\"alpha\", i32 20, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 32, i32 16, i32 0, !\"float4\", !\"decal_border_color\", i32 48, i32 4, i32 0, !\"int\", !\"colors_length\", i32 56, i32 8, i32 0, !\"float2\", !\"start_to_end\", i32 64, i32 4, i32 0, !\"float\", !\"inverse_dot_start_to_end\"}, !\"air.arg_type_size\", i32 80, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 32, !\"air.location_index\", i32 1, i32 1, !\"air.read\", !\"air.struct_type_info\", !{!\"air.struct_type_info\", !{i32 0, i32 16, i32 0, !\"float4\", !\"color\", i32 16, i32 4, i32 0, !\"float\", !\"stop\", i32 20, i32 4, i32 0, !\"float\", !\"inverse_delta\", i32 24, i32 1, i32 8, !\"char\", !\"_m0_final_padding\"}, i32 0, i32 32, i32 1, !\"ColorPoint\", !\"colors\"}, !\"air.arg_type_size\", i32 32, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"ColorData\", !\"air.arg_name\", !\"color_data\"}",
+            "!{i32 3, !\"air.position\", !\"air.center\", !\"air.no_perspective\", !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"gl_FragCoord\"}"
+          ],
+          "intrinsics": [
+            "declare float @air.convert.f.f32.u.i32(i32) local_unnamed_addr",
+            "declare i32 @air.convert.u.i32.f.f32(float) local_unnamed_addr",
+            "declare <4 x float> @air.mix.v4f32(<4 x float>, <4 x float>, <4 x float>) local_unnamed_addr",
+            "declare float @air.fast_fabs.f32(float) local_unnamed_addr",
+            "declare float @air.fast_floor.f32(float) local_unnamed_addr",
+            "declare float @air.fast_fract.f32(float) local_unnamed_addr",
+            "declare float @air.fast_clamp.f32(float, float, float) local_unnamed_addr",
+            "declare float @air.dot.v2f32(<2 x float>, <2 x float>) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_conical_gradient_ssbo_fill_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "f0ff60d81694c443278ff30ddfc2de74a88de3ff5a3a07c356de90ed9e494ca5",
+          "public_tags": {
+            "CNST": "01006b696e645f746d700003000000"
+          },
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_position\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"center\", i32 8, i32 4, i32 0, !\"float\", !\"radius\", i32 12, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 16, i32 16, i32 0, !\"float4\", !\"decal_border_color\", i32 32, i32 4, i32 0, !\"float\", !\"alpha\", i32 36, i32 4, i32 0, !\"int\", !\"colors_length\", i32 40, i32 8, i32 0, !\"float2\", !\"focus\", i32 48, i32 4, i32 0, !\"float\", !\"focus_radius\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 32, !\"air.location_index\", i32 1, i32 1, !\"air.read\", !\"air.struct_type_info\", !{!\"air.struct_type_info\", !{i32 0, i32 16, i32 0, !\"float4\", !\"color\", i32 16, i32 4, i32 0, !\"float\", !\"stop\", i32 20, i32 1, i32 12, !\"char\", !\"_m0_final_padding\"}, i32 0, i32 32, i32 1, !\"ColorPoint\", !\"colors\"}, !\"air.arg_type_size\", i32 32, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"ColorData\", !\"air.arg_name\", !\"color_data\"}",
+            "!{i32 3, !\"air.position\", !\"air.center\", !\"air.no_perspective\", !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"gl_FragCoord\"}"
+          ],
+          "intrinsics": [
+            "declare i1 @air.is_function_constant_defined(ptr addrspace(2) nocapture) local_unnamed_addr",
+            "declare float @air.convert.f.f32.u.i32(i32) local_unnamed_addr",
+            "declare i32 @air.convert.u.i32.f.f32(float) local_unnamed_addr",
+            "declare <4 x float> @air.mix.v4f32(<4 x float>, <4 x float>, <4 x float>) local_unnamed_addr",
+            "declare float @air.fast_fabs.f32(float) local_unnamed_addr",
+            "declare float @air.fast_floor.f32(float) local_unnamed_addr",
+            "declare float @air.fast_fract.f32(float) local_unnamed_addr",
+            "declare float @air.fast_clamp.f32(float, float, float) local_unnamed_addr",
+            "declare float @air.fast_sqrt.f32(float) local_unnamed_addr",
+            "declare float @air.dot.v2f32(<2 x float>, <2 x float>) local_unnamed_addr",
+            "declare float @air.sign.f32(float) local_unnamed_addr"
+          ],
+          "function_constants": "!{!{ptr addrspace(2) @_Z8kind_tmp.MTL_FC_INIT_0_f, !\"float\", !\"kind_tmp\", i32 0, i1 false}}"
+        },
+        {
+          "name": "imp_radial_gradient_ssbo_fill_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "c7b3862187b8e6c04e241455f52ad9e5aa0430b0f3b49cc22a89b18a0f518c00",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_position\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 48, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"center\", i32 8, i32 4, i32 0, !\"float\", !\"radius\", i32 12, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 16, i32 16, i32 0, !\"float4\", !\"decal_border_color\", i32 32, i32 4, i32 0, !\"float\", !\"alpha\", i32 36, i32 4, i32 0, !\"int\", !\"colors_length\"}, !\"air.arg_type_size\", i32 48, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 32, !\"air.location_index\", i32 1, i32 1, !\"air.read\", !\"air.struct_type_info\", !{!\"air.struct_type_info\", !{i32 0, i32 16, i32 0, !\"float4\", !\"color\", i32 16, i32 4, i32 0, !\"float\", !\"stop\", i32 20, i32 1, i32 12, !\"char\", !\"_m0_final_padding\"}, i32 0, i32 32, i32 1, !\"ColorPoint\", !\"colors\"}, !\"air.arg_type_size\", i32 32, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"ColorData\", !\"air.arg_name\", !\"color_data\"}",
+            "!{i32 3, !\"air.position\", !\"air.center\", !\"air.no_perspective\", !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"gl_FragCoord\"}"
+          ],
+          "intrinsics": [
+            "declare float @air.convert.f.f32.u.i32(i32) local_unnamed_addr",
+            "declare i32 @air.convert.u.i32.f.f32(float) local_unnamed_addr",
+            "declare <4 x float> @air.mix.v4f32(<4 x float>, <4 x float>, <4 x float>) local_unnamed_addr",
+            "declare float @air.fast_fabs.f32(float) local_unnamed_addr",
+            "declare float @air.fast_floor.f32(float) local_unnamed_addr",
+            "declare float @air.fast_fract.f32(float) local_unnamed_addr",
+            "declare float @air.fast_clamp.f32(float, float, float) local_unnamed_addr",
+            "declare float @air.fast_sqrt.f32(float) local_unnamed_addr",
+            "declare float @air.dot.v2f32(<2 x float>, <2 x float>) local_unnamed_addr"
+          ],
+          "function_constants": null
+        },
+        {
+          "name": "imp_sweep_gradient_ssbo_fill_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "2baea611e668b0920d3eeb353056635f05bfb656535ffb6b1c71a1a253b42352",
+          "public_tags": {},
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_position\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"center\", i32 8, i32 4, i32 0, !\"float\", !\"bias0\", i32 12, i32 4, i32 0, !\"float\", !\"scale\", i32 16, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 32, i32 16, i32 0, !\"float4\", !\"decal_border_color\", i32 48, i32 4, i32 0, !\"float\", !\"alpha\", i32 52, i32 4, i32 0, !\"int\", !\"colors_length\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 32, !\"air.location_index\", i32 1, i32 1, !\"air.read\", !\"air.struct_type_info\", !{!\"air.struct_type_info\", !{i32 0, i32 16, i32 0, !\"float4\", !\"color\", i32 16, i32 4, i32 0, !\"float\", !\"stop\", i32 20, i32 1, i32 12, !\"char\", !\"_m0_final_padding\"}, i32 0, i32 32, i32 1, !\"ColorPoint\", !\"colors\"}, !\"air.arg_type_size\", i32 32, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"ColorData\", !\"air.arg_name\", !\"color_data\"}",
+            "!{i32 3, !\"air.position\", !\"air.center\", !\"air.no_perspective\", !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"gl_FragCoord\"}"
+          ],
+          "intrinsics": [
+            "declare float @air.convert.f.f32.u.i32(i32) local_unnamed_addr",
+            "declare i32 @air.convert.u.i32.f.f32(float) local_unnamed_addr",
+            "declare <4 x float> @air.mix.v4f32(<4 x float>, <4 x float>, <4 x float>) local_unnamed_addr",
+            "declare float @air.fast_fabs.f32(float) local_unnamed_addr",
+            "declare float @air.fast_floor.f32(float) local_unnamed_addr",
+            "declare float @air.fast_fract.f32(float) local_unnamed_addr",
+            "declare float @air.fast_clamp.f32(float, float, float) local_unnamed_addr",
+            "declare float @air.atan2.f32(float, float) local_unnamed_addr"
+          ],
+          "function_constants": null
+        }
+      ]
+    },
+    {
+      "count": 2,
+      "sha256": "a9aa18357beafccff9a320d08a487b753ceb162b46f871a9985da9a3b78db46b",
+      "bytes": 12272,
+      "file_version": [
+        2,
+        2
+      ],
+      "os_marker": 0,
+      "os_version": [
+        0,
+        0
+      ],
+      "functions": [
+        {
+          "name": "imp_framebuffer_blend_fragment_main",
+          "type": 1,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "d4933b90f4a7dad21b4523caed8fcb1035ef545c0b75b103681ea9675a13b4aa",
+          "public_tags": {
+            "CNST": "0200626c656e645f747970655f746d700003000000737570706f7274735f646563616c5f746d700003010000"
+          },
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.render_target\", i32 0, i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"frag_color\"}",
+            "!{i32 0, !\"air.fragment_input\", !\"user(locn0)\", !\"air.center\", !\"air.perspective\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_src_texture_coords\"}",
+            "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 4, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 2, i32 0, !\"half\", !\"src_input_alpha\", i32 2, i32 2, i32 0, !\"half\", !\"dst_input_alpha\"}, !\"air.arg_type_size\", i32 4, !\"air.arg_type_align_size\", i32 2, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+            "!{i32 2, !\"air.render_target\", i32 0, !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"uSub\"}",
+            "!{i32 3, !\"air.texture\", !\"air.location_index\", i32 0, i32 1, !\"air.sample\", !\"air.arg_type_name\", !\"texture2d<float, sample>\", !\"air.arg_name\", !\"texture_sampler_src\"}",
+            "!{i32 4, !\"air.sampler\", !\"air.location_index\", i32 0, i32 1, !\"air.arg_type_name\", !\"sampler\", !\"air.arg_name\", !\"texture_sampler_srcSmplr\"}"
+          ],
+          "intrinsics": [
+            "declare i1 @air.is_function_constant_defined(ptr addrspace(2) nocapture) local_unnamed_addr",
+            "declare <4 x float> @air.convert.f.v4f32.f.v4f16(<4 x half>) local_unnamed_addr",
+            "declare half @air.fmax.f16(half, half) local_unnamed_addr",
+            "declare half @air.fmin.f16(half, half) local_unnamed_addr",
+            "declare <3 x half> @air.fabs.v3f16(<3 x half>) local_unnamed_addr",
+            "declare <3 x half> @air.mix.v3f16(<3 x half>, <3 x half>, <3 x half>) local_unnamed_addr",
+            "declare <3 x half> @air.fmax.v3f16(<3 x half>, <3 x half>) local_unnamed_addr",
+            "declare <3 x half> @air.sign.v3f16(<3 x half>) local_unnamed_addr",
+            "declare <3 x half> @air.sqrt.v3f16(<3 x half>) local_unnamed_addr",
+            "declare <3 x half> @air.fmin.v3f16(<3 x half>, <3 x half>) local_unnamed_addr",
+            "declare i32 @air.convert.s.i32.f.f32(float) local_unnamed_addr",
+            "declare <4 x half> @air.convert.f.v4f16.f.v4f32(<4 x float>) local_unnamed_addr",
+            "declare <4 x float> @air.sample_texture_2d.v4f32(ptr addrspace(1) nocapture readonly, ptr addrspace(2) nocapture readonly, <2 x float>, i1, <2 x i32>, i1, float, i32) local_unnamed_addr",
+            "declare i1 @air.any.v2i1(<2 x i1>) local_unnamed_addr"
+          ],
+          "function_constants": "!{!{ptr addrspace(2) @_Z14blend_type_tmp.MTL_FC_INIT_0_f, !\"float\", !\"blend_type_tmp\", i32 0, i1 false}, !{ptr addrspace(2) @_Z18supports_decal_tmp.MTL_FC_INIT_1_f, !\"float\", !\"supports_decal_tmp\", i32 1, i1 false}}"
+        },
+        {
+          "name": "imp_framebuffer_blend_vertex_main",
+          "type": 0,
+          "version_air_msl": [
+            2,
+            0,
+            1,
+            2
+          ],
+          "air_sha256": "0ccae078cb83e7bdf170ed77fb2fcaab870346e5657c48e7abd18ed4b77f989d",
+          "public_tags": {
+            "VATT": "020076657274696365730000807372635f746578747572655f636f6f726473000180",
+            "VATY": "02000404"
+          },
+          "profile": [
+            "target datalayout = \"e-p:64:64:64-i1:8:8-i8:8:8-i16:16:16-i32:32:32-i64:64:64-f32:32:32-f64:64:64-v16:16:16-v24:32:32-v32:32:32-v48:64:64-v64:64:64-v96:128:128-v128:128:128-v192:256:256-v256:256:256-v512:512:512-v1024:1024:1024-n8:16:32\"",
+            "target triple = \"air64-apple-ios11.0.0\""
+          ],
+          "compiler_flags": [
+            "!{i32 1, !\"wchar_size\", i32 4}",
+            "!{!\"air.compile.denorms_disable\"}",
+            "!{!\"air.compile.fast_math_enable\"}",
+            "!{!\"air.compile.framebuffer_fetch_enable\"}"
+          ],
+          "stage_binding_metadata": [
+            "!{!\"air.position\", !\"air.arg_type_name\", !\"float4\", !\"air.arg_name\", !\"gl_Position\"}",
+            "!{!\"air.vertex_output\", !\"user(locn0)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"v_src_texture_coords\"}",
+            "!{i32 0, !\"air.vertex_input\", !\"air.location_index\", i32 0, i32 1, !\"generated(__air_placeholder__)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"vertices\"}",
+            "!{i32 1, !\"air.vertex_input\", !\"air.location_index\", i32 1, i32 1, !\"generated(__air_placeholder__)\", !\"air.arg_type_name\", !\"float2\", !\"air.arg_name\", !\"src_texture_coords\"}",
+            "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}"
+          ],
+          "intrinsics": [],
+          "function_constants": null
+        }
+      ]
+    }
+  ]
+}
