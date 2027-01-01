@@ -36,17 +36,37 @@ def kind(b):
  return "native"
 def safe(p):
  q=pathlib.PurePosixPath(p);return not q.is_absolute() and ".." not in q.parts and "\0" not in p
-# No update/overwrite of existing releases. Create draft at this exact isolated commit.
-check=subprocess.run(["gh","release","view",TAG,"--repo",REPO],capture_output=True,text=True,timeout=60)
-assert check.returncode!=0 and "release not found" in check.stderr.lower(),check.stderr
-notes="Experimental source-built ARM64 iPhoneOS15 native/LLVM IR cache for Flutter 3.50.3 (95122026668d749d712dbdb069255e7385e5029f). 15 deduplicated cache shards; additional exact canonical target fallback object-only archive. Includes source provenance, ordered graph, exact notices and checksums. This is not Apple SDK, stock Flutter engine, official release, ready-to-run framework, or runtime certification. The current canonical ledger covers 3035/3077 slots; modified source ports and Mac Translation are excluded from this group. No proprietary SDK/header files, signed assets or credentials."
-subprocess.run(["gh","release","create",TAG,"--repo",REPO,"--target","d591279508481bbdaf51a2c3ba249f0b1caa4302","--title","Experimental Flutter 3.50.3 pure-Linux source-built cache r1","--draft","--prerelease","--latest=false","--notes",notes],check=True,timeout=120)
+# Existing owner-created draft only. Read-only admission first; never create/recreate.
+EXPECTED_BRANCH="engine-index-canonical-3035-external-metal"
+EXPECTED_HEAD="d591279508481bbdaf51a2c3ba249f0b1caa4302"
+matches=[r for r in api(f"repos/{REPO}/releases?per_page=100") if r["tag_name"]==TAG and r["draft"]]
+assert len(matches)==1,("exact owner-created draft not accessible",len(matches))
+draft=matches[0];rid=draft["id"]
+assert draft["draft"] and draft["prerelease"] and draft["tag_name"]==TAG and not draft["assets"]
+assert draft["target_commitish"] in (EXPECTED_BRANCH,EXPECTED_HEAD)
+if draft["target_commitish"]==EXPECTED_BRANCH:
+ branch=api(f"repos/{REPO}/branches/{EXPECTED_BRANCH}")
+ assert branch["commit"]["sha"]==EXPECTED_HEAD
+check=api(f"repos/{REPO}/releases/{rid}")
+assert check["id"]==rid and check["draft"] and check["tag_name"]==TAG and not check["assets"]
 release=json.loads(gh("release","view",TAG,"--repo",REPO,"--json","isDraft,isPrerelease,tagName,url"))
 assert release["isDraft"] and release["isPrerelease"] and release["tagName"]==TAG
-matches=[r for r in api(f"repos/{REPO}/releases?per_page=100") if r["tag_name"]==TAG and r["draft"]]
-assert len(matches)==1;rid=matches[0]["id"]
-assert matches[0]["target_commitish"]=="d591279508481bbdaf51a2c3ba249f0b1caa4302"
-jwrite(O/"draft-provenance-admission.json",{"release_id":rid,"tag":TAG,"actual_canonical_producer":"d591279508481bbdaf51a2c3ba249f0b1caa4302","draft":True,"no_payload_downloaded":True})
+jwrite(O/"existing-draft-provenance-admission.json",{"release_id":rid,"tag":TAG,"actual_canonical_producer":EXPECTED_HEAD,"target_commitish":draft["target_commitish"],"draft":True,"initial_asset_count":0,"no_payload_downloaded":True})
+print("EXISTING_OWNER_DRAFT_READ_VERIFIED",rid,flush=True)
+# Prove authorized existing-draft asset-write permission with one already-audited,
+# tiny exact BSD notice, before retrieving any retained cache payloads.
+plan=json.loads((P/"prior-verified-release-plan.json").read_text())
+notice_name="Flutter-engine-BSD-LICENSE.txt"
+notice_expected=next(x for x in plan["assets"] if x["name"]==notice_name)
+notice=A/notice_name
+subprocess.run(["curl","-fLsS","--retry","2","--max-time","60",f"https://raw.githubusercontent.com/flutter/flutter/{ENGINE}/engine/src/flutter/LICENSE","-o",str(notice)],check=True,timeout=90)
+assert notice.stat().st_size==notice_expected["bytes"] and F(notice)==notice_expected["sha256"]
+subprocess.run(["gh","release","upload",TAG,str(notice),"--repo",REPO],check=True,timeout=120)
+dcheck=api(f"repos/{REPO}/releases/{rid}")
+assert dcheck["draft"] and len(dcheck["assets"])==1
+ny=dcheck["assets"][0];assert ny["name"]==notice_name and ny["size"]==notice_expected["bytes"] and ny["digest"]=="sha256:"+notice_expected["sha256"] and ny["state"]=="uploaded"
+jwrite(O/"existing-draft-notice-write-admission.json",{"release_id":rid,"asset_id":ny["id"],"name":notice_name,"sha256":notice_expected["sha256"],"bytes":notice_expected["bytes"],"existing_draft_asset_write_verified":True,"no_cache_payload_downloaded":True})
+print("EXISTING_OWNER_DRAFT_WRITE_VERIFIED",rid,ny["id"],flush=True)
 entries=json.loads((P/"entries.json").read_text());assert len(entries)==15 and sum(x["zip_bytes"] for x in entries)==567049808
 seen={};records=[]
 for s in entries:
@@ -205,7 +225,7 @@ for name,blob in [("LICENSE","d645695673349e3947e8e5ae42332d0ac3164cd7"),("NOTIC
  subprocess.run(["curl","-fLsS","--retry","2","--max-time","60",f"https://raw.githubusercontent.com/kolabs-dev/isim/a9d8a1b82ef570e925c3d950706c8e8447f59a91/{name}","-o",str(p)],check=True,timeout=90)
  b=p.read_bytes();assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==blob
 p=A/"Flutter-engine-BSD-LICENSE.txt"
-subprocess.run(["curl","-fLsS","--retry","2","--max-time","60",f"https://raw.githubusercontent.com/flutter/flutter/{ENGINE}/engine/src/flutter/LICENSE","-o",str(p)],check=True,timeout=90)
+assert p.is_file() and F(p)==notice_expected["sha256"]
 b=p.read_bytes();assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()=="c6823b81eb845db89cee59cbbc7ee0b0b63d86ec"
 # Release only known exact files; no logs, SDK files, source/header/toolchain archives or secrets.
 assets=[{"name":p.name,"bytes":p.stat().st_size,"sha256":F(p)} for p in sorted(A.iterdir())]
@@ -216,6 +236,7 @@ jwrite(O/"verified-release-plan.json",{"tag":TAG,"assets":assets,"total_bytes":s
 prior=json.loads((P/"prior-verified-release-plan.json").read_text())
 assert prior["tag"]==TAG and prior["assets"]==assets and prior["total_bytes"]==sum(x["bytes"] for x in assets),("audited release plan changed",prior,assets)
 for x in assets:
+ if x["name"]==notice_name:continue
  subprocess.run(["gh","release","upload",TAG,str(A/x["name"]),"--repo",REPO],check=True,timeout=300)
  print("DRAFT_ASSET_UPLOADED",x["name"],x["bytes"],flush=True)
 def verify_assets(expected_draft):

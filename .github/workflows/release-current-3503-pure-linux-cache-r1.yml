@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - name: Admit draft at canonical producer, lock all previously audited bytes, verify and publish
+      - name: Read and test existing owner draft before cache retrieval, then exact audited asset publication
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
