@@ -1,0 +1,3 @@
+# Older Flutter display_list 33 exact original target group
+
+Separate from previous Impeller display_list 13. First33 of55 old C++ original display_list targets (effects24, geometry4, image2, utils3), no graph-generated input dependency. Pinned old source and exact older compiler/Skia/other included headers. No cross-version objects, no proprietary SDK, no fake generated content. Use immutable shared pack helper f195f509190f09fc07affea6d035c5784da340b8 (blob d4fae241b302d43d4cd23ac5f73e4ea2cad62a15) to roundtrip validate and preserve new raw/native only in deterministic tar.zst without duplicate physical files.
