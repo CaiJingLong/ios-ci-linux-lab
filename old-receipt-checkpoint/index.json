@@ -2,21 +2,23 @@
   "schema": "old-flutter-engine-compact-receipt-index-v1",
   "engine": "89c39edfdfae2949f6806e4a315c0c08522238b7",
   "base_target_slots": 2729,
-  "new_unique_slots": 317,
-  "unique_total": 3046,
+  "new_unique_slots": 328,
+  "unique_total": 3057,
   "unique_denominator": 3070,
-  "retained_old_counted_zip_bytes": 675827482,
+  "retained_old_counted_zip_bytes": 681501534,
   "additional_replacement_zip_bytes": 986875,
   "selected_profile_receipt_diagnostic": {
-    "original_unresolved": 912,
-    "selected_unresolved": 911,
-    "selected_exact_stock_observed": 728,
-    "selected_unobserved": 183
+    "original_unresolved": 1001,
+    "selected_unresolved": 1000,
+    "selected_exact_stock_observed": 812,
+    "selected_unobserved": 188
   },
   "selected_alternate_swift_and_production_shader": "selected-alternatives.json",
   "selected_swift_alternate_slots": 9,
   "selected_shader_production_alternate_slots": 3,
   "alternate_slots_not_counted_in_unique_total": true,
+  "production_profile_slots": 3069,
+  "compute_test_only_excluded": true,
   "files": [
     {
       "artifact_id": 18412991042,
@@ -187,6 +189,16 @@
       "gzip_bytes": 1746,
       "gzip_sha256": "07998b33890164de9e77e9872fb4569445c8a14dd866957861b8e7cc099d86ac",
       "path": "18413852547.json.gz"
+    },
+    {
+      "artifact_id": 18414895982,
+      "artifact_zip_bytes": 5674052,
+      "artifact_zip_sha256": "69e35c3afc611f31bb9704d5ecf30c9c730c138d4fa67bc81e40735a672dbacb",
+      "manifest": "darwin-last-native-provenance.json",
+      "target_slots": 11,
+      "gzip_bytes": 16915,
+      "gzip_sha256": "f7c44b2d96402f4acb076ead5eba7946d99e203788a3537e180f7fd3107c5e29",
+      "path": "18414895982.json.gz"
     }
   ]
 }
