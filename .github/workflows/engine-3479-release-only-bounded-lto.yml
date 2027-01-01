@@ -1,0 +1,447 @@
+name: Old Engine Release-only native control and bounded mixed LTO
+on:
+  push:
+    branches: [engine-3479-release-only-bounded-lto]
+    paths: [.github/workflows/engine-3479-release-only-bounded-lto.yml]
+permissions:
+  contents: read
+jobs:
+  release-only-link:
+    if: github.repository == 'CaiJingLong/ios-ci-linux-lab'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Reconstruct published actual old Engine and run controlled strict link comparison
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os,sys,pathlib,subprocess,json,hashlib,zipfile,io,gzip,tarfile,shutil,urllib.request,collections,concurrent.futures,struct,re,stat,posixpath,base64,types,time,signal,traceback
+          # Minimal LLVM bitstream target-triple reader; no compilation or private SDK needed.
+          # Format facts: LLVM BitCodeFormat.rst and LLVMBitCodes.h at 80743bd43fd5b38fedc503308e7a652e23d3ec93.
+          import struct,re
+          class Reader:
+           def __init__(self,b):self.b=b;self.bit=0;self.end=len(b)*8
+           def bits(self,n):
+            assert 0<=n<=64 and self.bit+n<=self.end,"bitstream bounds"
+            if n==0:return 0
+            p=self.bit//8;k=self.bit%8;self.bit+=n
+            return (int.from_bytes(self.b[p:p+(k+n+7)//8],'little')>>k)&((1<<n)-1)
+           def vbr(self,n):
+            assert 2<=n<=32
+            out=shift=0
+            while True:
+             a=self.bits(n);out|=(a&((1<<(n-1))-1))<<shift
+             if a>>(n-1)==0:return out
+             shift+=n-1;assert shift<64,"bad VBR"
+           def align32(self):self.bit=(self.bit+31)&~31;assert self.bit<=self.end
+           def sub(self):
+            bid=self.vbr(8);width=self.vbr(4);self.align32();words=self.bits(32);end=self.bit+words*32
+            assert 2<=width<=32 and self.bit<end<=self.end,"invalid subblock"
+            return bid,width,end
+           def define(self):
+            n=self.vbr(5);assert 1<=n<=128
+            out=[]
+            for i in range(n):
+             if self.bits(1):out.append((0,self.vbr(8)));continue
+             kind=self.bits(3);assert kind in (1,2,3,4,5)
+             width=self.vbr(5) if kind in (1,2) else None
+             if kind==1:assert 0<=width<=32
+             if kind==2:assert 2<=width<=32
+             out.append((kind,width))
+            return out
+           def val(self,op):
+            kind,num=op
+            if kind==0:return num
+            if kind==1:return self.bits(num)
+            if kind==2:return self.vbr(num)
+            if kind==4:return ord('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._'[self.bits(6)])
+            raise AssertionError("invalid scalar")
+           def record(self,code,abbrevs):
+            if code==3:
+             c=self.vbr(6);n=self.vbr(6);assert n<=2_000_000
+             return c,[self.vbr(6) for _ in range(n)]
+            a=abbrevs[code-4];assert a and a[0][0] not in (3,5)
+            c=self.val(a[0]);values=[];i=1
+            while i<len(a):
+             kind,width=a[i]
+             if kind==3:
+              n=self.vbr(6);assert n<=2_000_000 and i+2==len(a)
+              values.extend(self.val(a[i+1]) for _ in range(n));i+=2
+             elif kind==5:
+              n=self.vbr(6);assert n<=len(self.b) and i+1==len(a)
+              self.align32();start=self.bit//8;self.bit+=8*n;assert self.bit<=self.end
+              values.extend(self.b[start:start+n]);self.align32();i+=1
+             else:values.append(self.val(a[i]));i+=1
+            return c,values
+          def bitcode_triple(blob):
+           if blob[:4]==b'\xde\xc0\x17\x0b':
+            assert len(blob)>=20
+            magic,ver,offset,size,cpu=struct.unpack_from('<5I',blob)
+            assert ver==0 and 20<=offset<=len(blob) and 4<=size<=len(blob)-offset
+            b=blob[offset:offset+size]
+           else:b=blob
+           assert b[:4]==b'BC\xc0\xde',"bitcode magic mismatch"
+           reader=Reader(b[4:]);tables={}
+           def blockinfo(width,end):
+            ab=[];bid=None
+            while reader.bit<end:
+             code=reader.bits(width)
+             if code==0:reader.align32();break
+             if code==1:_,_,e=reader.sub();assert e<=end;reader.bit=e;continue
+             if code==2:
+              assert bid is not None
+              tables.setdefault(bid,[]).append(reader.define());continue
+             c,v=reader.record(code,ab)
+             if c==1:assert len(v)==1;bid=v[0]
+            assert reader.bit<=end;reader.bit=end
+           def module(width,end):
+            ab=list(tables.get(8,[]))
+            while reader.bit<end:
+             code=reader.bits(width)
+             if code==0:break
+             if code==1:
+              bid,w,e=reader.sub();assert e<=end
+              if bid==0:blockinfo(w,e)
+              else:reader.bit=e
+              continue
+             if code==2:ab.append(reader.define());continue
+             c,v=reader.record(code,ab)
+             if c==2:
+              assert 0<len(v)<512 and all(0<=x<128 for x in v)
+              triple=bytes(v).decode('ascii');return triple
+            raise AssertionError('module has no actual target triple')
+           while reader.bit<reader.end:
+            code=reader.bits(2)
+            if code==0:break
+            assert code==1,'unexpected top-level LLVM record'
+            bid,width,end=reader.sub()
+            if bid==0:blockinfo(width,end)
+            elif bid==8:return module(width,end)
+            else:reader.bit=end
+           raise AssertionError('LLVM module block missing')
+          def classify(blob):
+           if blob[:4] in (b'BC\xc0\xde',b'\xde\xc0\x17\x0b'):
+            triple=bitcode_triple(blob);assert re.fullmatch(r'(arm64|aarch64)-apple-ios15(?:\.0){0,2}',triple),f'unexpected old iOS bitcode target {triple}'
+            return {'kind':'llvm-bitcode','triple':triple,'magic':blob[:4].hex()}
+           if blob[:4]==b'\xcf\xfa\xed\xfe':
+            magic,cpu,sub,typ,ncmd,sz,flags,res=struct.unpack_from('<8I',blob)
+            assert cpu==0x100000c and typ==1 and 32+sz<=len(blob)
+            o=32;platform=[]
+            for _ in range(ncmd):
+             cmd,n=struct.unpack_from('<II',blob,o);assert n>=8 and o+n<=32+sz
+             if cmd==0x32:assert n>=24;platform.append(struct.unpack_from('<II',blob,o+8))
+             elif cmd==0x25:assert n>=16;platform.append((2,struct.unpack_from('<I',blob,o+8)[0]))
+             o+=n
+            assert o==32+sz and platform==[(2,0x000f0000)],'non-IR raw Mach-O wrong platform/minimum'
+            return {'kind':'native-mach-o-raw-alternative','triple':None,'magic':blob[:4].hex(),'platform':2,'min_os':'15.0'}
+           raise AssertionError('distinct raw has unknown magic')
+          
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'old3479-release-only-lto';root.mkdir()
+          out=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'lab-output/old3479-release-only-bounded-lto';out.mkdir(parents=True)
+          repo='CaiJingLong/ios-ci-linux-lab';assert os.environ['GITHUB_REPOSITORY']==repo
+          prefix='https://github.com/'+repo+'/releases/download/'
+          rawtag='lab-engine-v3.47.9-pure-linux-raw-ir-r1';nativetag='lab-engine-v3.47.9-pure-linux-build-cache-r1';deptag='lab-engine-v3.47.9-pure-linux-dependency-libs-r1';validtag='lab-engine-v3.47.9-pure-linux-validation-r1';fwtag='lab-engine-v3.47.9-pure-linux-framework-r1'
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def hfile(p):
+           h=hashlib.sha256();n=0
+           with pathlib.Path(p).open('rb') as f:
+            for b in iter(lambda:f.read(1024*1024),b''):h.update(b);n+=len(b)
+           return h.hexdigest(),n
+          def req(ok,msg):assert ok,msg
+          def check(b,n,h):req(len(b)==n and sha(b)==h,'byte digest mismatch');return b
+          def dump(v):return (json.dumps(v,sort_keys=True,indent=2)+'\n').encode()
+          def report(n,v):(out/n).write_bytes(dump(v))
+          def safe(n):req(n and not n.startswith('/') and '\\' not in n and '..' not in pathlib.PurePosixPath(n).parts,'unsafe relative path')
+          def path_at(base,n):
+           safe(n);p=base/n;req(p.resolve().is_relative_to(base.resolve()),'path escapes');p.parent.mkdir(parents=True,exist_ok=True);return p
+          def getmem():
+           d={}
+           for l in pathlib.Path('/proc/meminfo').read_text().splitlines():
+            k,v,*_=l.split();d[k.strip(':')]=int(v)*1024
+           return {k:d[k] for k in ('MemTotal','MemAvailable')}
+          def fetch(x):
+           label,url,size,digest=x;p=root/label
+           subprocess.run(['curl','-fLsS','--retry','2','--max-time','600',url,'-o',str(p)],check=True)
+           req(hfile(p)==(digest,size),'download exact SHA/size mismatch: '+label)
+           print('EXACT_PUBLIC_INPUT',label,size,digest,flush=True)
+           return label,p
+          source_specs=[
+           ('raw-shard-01.tar.zst',prefix+rawtag+'/raw-shard-01.tar.zst',127657333,'aa85d8a6923a2c9999c28946be6cb7beafd520399a122237b773717d49b8db4c'),
+           ('raw-shard-02.tar.zst',prefix+rawtag+'/raw-shard-02.tar.zst',126357561,'1cc82afb990437668b757fe9d03e6d1626731a06a2d2ea9d9b90ae1f993b193d'),
+           ('raw-shard-03.tar.zst',prefix+rawtag+'/raw-shard-03.tar.zst',122653634,'321dff831d041981ee9ee74b37ebdad95bfcbc3a9644f621a0db67b0a8adcc64'),
+           ('raw-retention-plan.json.gz',prefix+rawtag+'/raw-retention-plan.json.gz',570267,'9d6d650961a98e2d485f682c3786c16bcd5ee4aa1c8d7e404b257618f69f70b3'),
+           ('raw-inventory.json.gz',prefix+rawtag+'/raw-inventory.json.gz',349266,'9dc2614c13aafeb08a411f3d4b6144f9d766375b52bcddb0dfee3a7b2fb6fc23'),
+           ('native-stage.tar.zst',prefix+nativetag+'/old3479-verified-stage.tar.zst',209861294,'1f7b1194d2e787910a4b62a6302c7f7ba2a3b46025d681fc1111c7721e16d126'),
+           ('snapshot-receipt.json',prefix+nativetag+'/snapshot-receipt.json',735984,'6c1216db28daa08de3b975ad238f796554daaaf6e64e66b33966dcc39959a855'),
+           ('native-overlays.zip',prefix+nativetag+'/final-native-overlays-and-link-receipts.zip',1780075,'4f9bb9e78c9e9fab15d2ac37507ace7cb69c93f5571fdc8343ac138b60ef8c59'),
+           ('dependency-libs.zip',prefix+deptag+'/ios-arm64-supplementary-source-built-libraries.zip',23700,'2c73d50c607c50cfd9302fafd7758ea365e72005be74a4029df09f365d237b6b'),
+           ('strict-linux-facts.zip',prefix+validtag+'/strict-linux-facts.zip',32472,'1a47bb2a5109cdf58caf58422d0227f862ce3ebbc6b41e5cf5e6896d8e482ed2'),
+           ('source-input-manifest.json',prefix+fwtag+'/source-input-manifest.json',25460,'39a41969488d87c6a4f778fb1adf327717139cc6a88b108cc8b5c7b97fcb84cd'),
+           ('host-llvm23.zip','https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-amd64/+/git_revision:80743bd43fd5b38fedc503308e7a652e23d3ec93',521383634,'2cb1c9337ce93fc48c245377e786975873b72684870c576109c2cc0830104b09')]
+          class HR:
+           def __init__(self,f):self.f=f;self.n=0;self.h=hashlib.sha256()
+           def read(self,n=-1):
+            b=self.f.read(n);self.n+=len(b);self.h.update(b);return b
+          def stream_tar(path,rows,tarbytes,tarsha,callback):
+           pr=subprocess.Popen(['zstd','-q','-dc',str(path)],stdout=subprocess.PIPE)
+           rd=HR(pr.stdout);count=0
+           with tarfile.open(fileobj=rd,mode='r|') as t:
+            for m in t:
+             r=rows[count];count+=1;safe(m.name);req(m.isfile() and m.name==r['path'] and m.size==r['bytes'],'archive exact member/order mismatch')
+             if callback(m,r,t):pass
+           while rd.read(1024*1024):pass
+           req(pr.wait()==0 and count==len(rows) and (rd.h.hexdigest(),rd.n)==(tarsha,tarbytes),'archive inner tar exact hash/size/count')
+          def store_member(base,name,b,bytes_,digest):
+           check(b,bytes_,digest);p=path_at(base,name);req(not p.exists(),'duplicate stage member');p.write_bytes(b);return p
+          def native_object(b):
+           req(b[:4]==b'\xcf\xfa\xed\xfe','not Mach-O native slot')
+           req(struct.unpack_from('<I',b,4)[0]==0x0100000c and struct.unpack_from('<I',b,12)[0]==1,'not arm64 MH_OBJECT')
+          def pinned_tools(arc):
+           rootdir=root/'llvm';(rootdir/'bin').mkdir(parents=True);receipts={}
+           with zipfile.ZipFile(arc) as z:
+            req(len(z.namelist())==len(set(z.namelist())),'duplicate toolchain entry')
+            def extract(member,seen=()):
+             safe(member);req(member.startswith('bin/') and member not in seen and len(seen)<8,'unsafe host tool alias chain')
+             m=z.getinfo(member);mode=(m.external_attr>>16)&0xffff;p=rootdir/member
+             if stat.S_ISLNK(mode):
+              target=z.read(m).decode('utf-8');safe(target);dest=posixpath.join(posixpath.dirname(member),target)
+              real=extract(dest,seen+(member,))
+              if not p.is_symlink():p.symlink_to(target)
+              req(p.resolve()==real.resolve(),'host tool symlink mismatch');return real
+             req(not m.is_dir() and stat.S_IFMT(mode) in (0,stat.S_IFREG),'host tool not regular')
+             if not p.exists():
+              with z.open(m) as a,p.open('wb') as b:shutil.copyfileobj(a,b)
+              p.chmod(0o755)
+             with z.open(m) as f:
+              h=hashlib.sha256();n=0
+              for b in iter(lambda:f.read(1024*1024),b''):h.update(b);n+=len(b)
+             req(hfile(p)==(h.hexdigest(),n),'host executable bytes mismatch');return p
+            for name in ('clang','ld64.lld','llvm-ar','llvm-ranlib'):
+             real=extract('bin/'+name);a=rootdir/'bin'/name;h,n=hfile(real);req(a.resolve()==real.resolve() and os.access(a,os.X_OK),'host tool alias/permission')
+             receipts[name]={'path':str(a),'real':str(real),'sha256':h,'bytes':n}
+           req(receipts['clang']['sha256']=='a50ded9e62bb90048748f46106e31bf57f3e5262c5ab93134db9d8f082e89c4b','pinned clang binary hash')
+           for name in ('ld64.lld','llvm-ar','llvm-ranlib'):
+            proc=subprocess.run(['ldd',receipts[name]['path']],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+            req('not found' not in proc.stdout,'host tool missing runtime dependency')
+           report('host-toolchain-receipt.json',{'archive_sha256':hfile(arc)[0],'archive_bytes':hfile(arc)[1],'host_only':True,'tools':receipts})
+           return {n:r['path'] for n,r in receipts.items()}
+          def verify_archives(stage,ar,aar,raw=False):
+           result=[]
+           for x in aar:
+            p=stage/x['path'];listing=subprocess.check_output([ar,'t',str(p)]).decode().splitlines()
+            req(listing==x['listing'],'archive member order changed')
+            members=[]
+            for row in x['members']:
+             b=subprocess.check_output([ar,'p',str(p),row['basename']])
+             if raw:
+              v=selected[row['target']];check(b,v['raw_bytes'],v['raw_sha256']);req(classify(b)['kind']=='llvm-bitcode','mixed archive member is not actual bitcode')
+             else:check(b,row['native_bytes'],row['native_sha256']);native_object(b)
+             members.append({'basename':row['basename'],'target':row['target'],'bytes':len(b),'sha256':sha(b)})
+            h,n=hfile(p)
+            if not raw:req((h,n)==(x['archive_sha256'],x['archive_bytes']),'native archive exact byte mismatch')
+            result.append({'path':x['path'],'archive_sha256':h,'archive_bytes':n,'listing':listing,'members':members,'raw_bitcode_members':raw})
+           return result
+          def need_raw(r,archive_members):
+           t=r['target']
+           return r['raw_decision']=='distinct-physical-raw' and t!=test and (t in archive_members or r['artifact_id']==18413861245 or r['receipt_source'] in ('final measured overlay from actual admitted final strict','explicit generated profile') or t.startswith(('obj/flutter/fml/','obj/third_party/abseil-cpp/','obj/flutter/third_party/libcxx/','obj/flutter/third_party/libcxxabi/')) or 'timeline_macos.o' in t)
+          def process_tree_rss(pgid):
+           # Sum own started process group plus descendants; shared pages may be counted twice, conservatively.
+           rows={}
+           for d in pathlib.Path('/proc').iterdir():
+            if not d.name.isdigit():continue
+            try:
+             txt=(d/'stat').read_text();fields=txt[txt.rfind(')')+2:].split();pid=int(d.name);ppid=int(fields[1]);group=int(fields[2]);rss=int((d/'statm').read_text().split()[1])*os.sysconf('SC_PAGE_SIZE')
+             rows[pid]=(ppid,group,rss)
+            except (OSError,ValueError,IndexError):continue
+           ids={pid for pid,(_,g,_) in rows.items() if g==pgid}
+           while True:
+            more={pid for pid,(parent,_,_) in rows.items() if parent in ids}-ids
+            if not more:break
+            ids|=more
+           return sum(rows[p][2] for p in ids)
+          def run_link(label,stage,argv):
+           memory=getmem();req(memory['MemAvailable']>=12_000_000_000,'insufficient actual host memory before controlled link')
+           log=out/(label+'.stdout');err=out/(label+'.stderr');tim=out/(label+'.time.txt')
+           t=time.monotonic();peak=0;guard=None
+           with log.open('wb') as a,err.open('wb') as b:
+            proc=subprocess.Popen(['/usr/bin/time','-v','-o',str(tim)]+argv,cwd=stage,stdout=a,stderr=b,start_new_session=True)
+            while proc.poll() is None:
+             rss=process_tree_rss(proc.pid);peak=max(peak,rss);elapsed=time.monotonic()-t
+             if rss>12_000_000_000 or elapsed>600:
+              guard='rss-12GB' if rss>12_000_000_000 else 'wall-600s'
+              try:os.killpg(proc.pid,signal.SIGTERM)
+              except ProcessLookupError:pass
+              try:proc.wait(timeout=5)
+              except subprocess.TimeoutExpired:
+               try:os.killpg(proc.pid,signal.SIGKILL)
+               except ProcessLookupError:pass
+              break
+             time.sleep(.2)
+            rc=proc.wait()
+           elapsed=time.monotonic()-t;txt=err.read_text(errors='replace');u=sorted(set(re.findall(r'undefined symbol: ([^\r\n]+)',txt)))
+           errors=[line for line in txt.splitlines() if 'error:' in line.lower() and 'undefined symbol:' not in line.lower()]
+           metrics={'exit_code':rc,'elapsed_seconds':round(elapsed,3),'actual_sampled_process_tree_rss_peak_bytes':peak,'controlled_limit':guard,'memory_before':memory,'actual_unique_undefined':u,'actual_other_error_lines':errors,'actual_strict_undefined_error':True,'argv':argv}
+           if tim.exists():
+            matches=re.findall(r'Maximum resident set size \(kbytes\):\s*(\d+)',tim.read_text());metrics['time_v_maximum_rss_kib']=int(matches[-1]) if matches else None
+           report(label+'.link-metrics.json',metrics);print('LINK_RESULT',label,json.dumps({k:v for k,v in metrics.items() if k!='argv'}),flush=True)
+           return metrics
+          # Exact old public candidate inspector source from prior successful native link, no Apple SDK parsing.
+          pmod=types.ModuleType('planner');pmod.sha=sha;sys.modules['planner']=pmod
+          smod=types.ModuleType('strict_native');smod.require=req;smod.file_hash=hfile;sys.modules['strict_native']=smod
+          inspector=types.ModuleType('candidate_inspection');exec(compile("#!/usr/bin/env python3\n\"\"\"Inspect a successful diagnostic native dylib, not a framework/package/runtime proof.\"\"\"\nimport hashlib,mmap,pathlib,struct\nimport planner as p\nimport strict_native as s\n\nPRODUCTION_PAYLOADS={\n \"_impeller_entity_shaders_data\":(231339,\"4ac23e7de2dc4e55df8d636cce015c826baef497b910a87bbc1cc1b42da9b33f\"),\n \"_impeller_modern_shaders_data\":(20105,\"e94fe523376434cc27e5344252f07af2c7fadd6989aa369d8dcbd24a6246b919\"),\n \"_impeller_framebuffer_blend_shaders_data\":(10996,\"245eb3460b96297b5557ac662f88021cfbcf0e1cb370f9963ef2b1bfe1b9631f\")}\nTEST_PAYLOAD={\"_impeller_compute_shaders_data\":(9450,\"6530b062bdca28d26a52e18b6523c790069f764bf24ef2e06cacef8fc39c8d77\")}\nCORE_CLASSES=[\"FlutterEngine\",\"FlutterViewController\",\"FlutterAppDelegate\",\"FlutterDartProject\",\"FlutterMethodChannel\",\n              \"FlutterBasicMessageChannel\",\"FlutterEventChannel\",\"FlutterEngineGroup\"]\ndef require(ok,msg):s.require(ok,msg)\ndef cstr(raw,off,stop):\n    require(0<=off<stop<=len(raw),\"string bounds\");end=raw.find(b\"\\0\",off,stop);require(end>=off,\"unterminated string\")\n    return raw[off:end].decode(\"utf-8\",\"backslashreplace\"),end+1\ndef uleb(raw,off,stop):\n    value=shift=0\n    while True:\n        require(off<stop and shift<70,\"invalid export trie ULEB\")\n        b=raw[off];off+=1;value|=(b&127)<<shift\n        if not b&128:return value,off\n        shift+=7\ndef exports_trie(raw):\n    stack=[(0,\"\",frozenset())];names=set();visited=0\n    while stack:\n        node,prefix,anc=stack.pop();require(0<=node<len(raw) and node not in anc,\"invalid export trie node/cycle\")\n        visited+=1;require(visited<=2_000_000,\"export trie traversal cap\")\n        size,pos=uleb(raw,node,len(raw));end=pos+size;require(end<len(raw),\"terminal exceeds trie\")\n        if size:\n            require(prefix and prefix not in names,\"duplicate/empty exported name\")\n            names.add(prefix)\n        count=raw[end];pos=end+1\n        for _ in range(count):\n            part,pos=cstr(raw,pos,len(raw));child,pos=uleb(raw,pos,len(raw));require(part and child<len(raw),\"invalid export trie edge\")\n            stack.append((child,prefix+part,anc|{node}))\n    return sorted(names)\ndef inspect_dylib(path,label,groups):\n    file=pathlib.Path(path);hh,nn=s.file_hash(file)\n    by_provider={n:key[1] for key,syms in groups.items() for n in syms}\n    with file.open(\"rb\") as f,mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ) as mm:\n        magic,cpu,sub,typ,ncmd,sz,flags,res=struct.unpack_from(\"<8I\",mm)\n        require((magic,cpu,typ)==(0xfeedfacf,0x0100000c,6) and 32+sz<=len(mm),\"candidate not ARM64 MH_DYLIB\")\n        off=32;libraries=[];ids=[];platforms=[];sections=[];segments=[];symtabs=[];exports=[]\n        for _ in range(ncmd):\n            cmd,n=struct.unpack_from(\"<II\",mm,off);require(n>=8 and off+n<=32+sz,\"candidate load command extent\")\n            if cmd in (0xc,0x80000018,0x8000001f,0x80000023,0xd):\n                idx,ts,cv,compat=struct.unpack_from(\"<4I\",mm,off+8);name,_=cstr(mm,off+idx,off+n)\n                if cmd==0xd:ids.append(name)\n                else:libraries.append({\"ordinal\":len(libraries)+1,\"path\":name,\"load_command\":hex(cmd),\"current\":cv,\"compatibility\":compat})\n            if cmd==0x32:platforms.append(struct.unpack_from(\"<3I\",mm,off+8))\n            if cmd==0x2:symtabs.append(struct.unpack_from(\"<4I\",mm,off+8))\n            if cmd==0x80000033:exports.append(struct.unpack_from(\"<II\",mm,off+8))\n            if cmd in (0x22,0x80000022):\n                eo,es=struct.unpack_from(\"<II\",mm,off+40)\n                if es:exports.append((eo,es))\n            if cmd==0x19:\n                seg=bytes(mm[off+8:off+24]).split(b\"\\0\",1)[0].decode(\"ascii\",\"replace\");segments.append(seg)\n                count=struct.unpack_from(\"<I\",mm,off+64)[0];require(72+80*count<=n,\"candidate section table extent\")\n                for i in range(count):\n                    at=off+72+80*i;name=bytes(mm[at:at+16]).split(b\"\\0\",1)[0].decode(\"ascii\",\"replace\")\n                    addr,size,fo=struct.unpack_from(\"<QQI\",mm,at+32)\n                    sections.append({\"segment\":seg,\"section\":name,\"address\":addr,\"size\":size,\"file_offset\":fo})\n            off+=n\n        require(off==32+sz and ids==[\"@rpath/Flutter.framework/Flutter\"] and len(platforms)==1 and platforms[0][:2]==(2,0xf0000),\n                \"candidate actual install ID / iPhoneOS minimum mismatch\")\n        require(len(symtabs)==1 and len(set(exports))==1,\"candidate exact symtab/export trie missing/ambiguous\")\n        so,sc,st,ss=symtabs[0];require(so+16*sc<=len(mm) and st+ss<=len(mm),\"candidate nlist/string bounds\")\n        # Avoid reading whole dylib or large string table into Python.\n        undef=[];payload_symbols={}\n        for i in range(sc):\n            ix,nt,sect,desc,val=struct.unpack_from(\"<IBBHQ\",mm,so+i*16)\n            if nt&0xe0 or ix==0:continue\n            require(ix<ss,\"candidate symbol string offset\")\n            if nt&1 and nt&0xe==0 and val==0:\n                name,_=cstr(mm,st+ix,st+ss)\n                ordinal=(desc>>8)&255\n                undef.append({\"symbol\":name,\"ordinal\":ordinal,\"weak_reference\":bool(desc&0x40),\n                              \"provider\":libraries[ordinal-1][\"path\"] if 1<=ordinal<=len(libraries) else None})\n            elif nt&0xe==0xe and sect:\n                name,_=cstr(mm,st+ix,st+ss)\n                if name in PRODUCTION_PAYLOADS or name in TEST_PAYLOAD or name.endswith(\"_shaders_length\"):\n                    require(1<=sect<=len(sections),\"candidate payload section ordinal\")\n                    sec=sections[sect-1];addr=val-sec[\"address\"]\n                    if 0<=addr<sec[\"size\"] and sec[\"file_offset\"]+addr<len(mm):\n                        payload_symbols[name]=(sec[\"file_offset\"]+addr,sec[\"size\"]-addr)\n        (eo,es)=next(iter(set(exports)));require(0<es<=a_MAX_EXPORT_BYTES and eo+es<=len(mm),\"candidate export trie size out of bounds\")\n        exported=exports_trie(bytes(mm[eo:eo+es]))\n        missing_core=[n for n in CORE_CLASSES if \"_OBJC_CLASS_$_\"+n not in exported]\n        specials=[u for u in undef if u[\"provider\"] is None]\n        mismatches=[u for u in undef if u[\"symbol\"] in by_provider and u[\"provider\"]!=by_provider[u[\"symbol\"]]]\n        payloads={}\n        for n,(size,h) in {**PRODUCTION_PAYLOADS,**TEST_PAYLOAD}.items():\n            target=payload_symbols.get(n)\n            ok=False;method=None\n            if target and target[1]>=size and target[0]+size<=len(mm):\n                ok=p.sha(bytes(mm[target[0]:target[0]+size]))==h\n                if ok:method=\"actual_linked_nlist_section_address\"\n            if not ok:\n                # If symbol table stripped, exact payload bytes are independent\n                # evidence only, not proof of named reference. MTLB container\n                # has an exact measured start; hash candidate range.\n                pos=mm.find(b\"MTLB\")\n                while pos>=0 and pos+size<=len(mm):\n                    if p.sha(bytes(mm[pos:pos+size]))==h:ok=True;method=\"actual_exact_payload_bytes_without_symbol_binding\";break\n                    pos=mm.find(b\"MTLB\",pos+4)\n            length_name=n.removesuffix(\"_data\")+\"_length\";length_loc=payload_symbols.get(length_name)\n            length_match=bool(length_loc and length_loc[1]>=4 and struct.unpack_from(\"<I\",mm,length_loc[0])[0]==size)\n            payloads[n]={\"expected_bytes\":size,\"expected_sha256\":h,\"actual_payload_hash_match\":ok,\"method\":method,\n                         \"linked_length_symbol_matches\":length_match,\"test_only\":n in TEST_PAYLOAD}\n        return {\"native_sha256\":hh,\"native_bytes\":nn,\"cpu\":\"ARM64\",\"filetype\":\"MH_DYLIB\",\"install_name\":ids[0],\n                \"platform\":platforms[0][0],\"minimum\":platforms[0][1],\"diagnostic_sdk_field_not_actual_SDK\":platforms[0][2],\n                \"segments\":segments,\"actual_export_count\":len(exported),\"actual_export_trie_symbols\":exported,\n                \"public_core_class_check_missing\":missing_core,\"actual_loaded_dylibs\":libraries,\"actual_dynamic_imports\":undef,\n                \"actual_dynamic_import_count\":len(undef),\"actual_weak_dynamic_import_count\":sum(x[\"weak_reference\"] for x in undef),\n                \"special_or_unbound_ordinal_imports\":specials,\"dynamic_lookup_import_present\":any(x[\"ordinal\"]==0xfe for x in undef),\n                \"actual_provider_binding_mismatches\":mismatches,\"native_embedded_shader_payload_receipts\":payloads,\n                \"production_all_three_shader_payload_hashes_match\":all(payloads[n][\"actual_payload_hash_match\"] for n in PRODUCTION_PAYLOADS),\n                \"native_candidate_structural_core_ok\":not missing_core and not specials and not mismatches,\n                \"resource_scope\":\"native linked generated shader payloads only; external framework headers/modulemap/ICU/Info.plist assembly separate\",\n                \"framework_created\":False,\"actual_Apple_SDK_used\":False,\"device_runtime_verified\":False}\na_MAX_EXPORT_BYTES=64*1024*1024\n",'candidate_inspection','exec'),inspector.__dict__)
+          def inspect_output(binary,label,groups,required,baseline):
+           m=inspector.inspect_dylib(binary,label,groups)
+           exp=set(m['actual_export_trie_symbols']);missing=sorted(required-exp)
+           m['required_public_export_count']=len(required);m['required_public_exports_missing']=missing
+           prevexp=set(baseline['actual_export_trie_symbols']);m['native_baseline_export_delta']={'added':sorted(exp-prevexp),'removed':sorted(prevexp-exp)}
+           old={(x['symbol'],x['provider'],x['ordinal'],x['weak_reference']) for x in baseline['actual_dynamic_imports']}
+           new={(x['symbol'],x['provider'],x['ordinal'],x['weak_reference']) for x in m['actual_dynamic_imports']}
+           m['native_baseline_import_delta']={'added':[list(x) for x in sorted(new-old,key=str)],'removed':[list(x) for x in sorted(old-new,key=str)]}
+           m['production_shader_exact_named_bytes_and_lengths']=all(v['actual_payload_hash_match'] and v['linked_length_symbol_matches'] and v['method']=='actual_linked_nlist_section_address' for v in m['native_embedded_shader_payload_receipts'].values() if not v['test_only'])
+           report(label+'.candidate-macho.json',m);return m
+          def main():
+           report('preflight.json',{'disk_free_bytes':shutil.disk_usage(root).free,'memory':getmem(),'source_count':len(source_specs),'expected_network_bytes':sum(x[2] for x in source_specs),'release_only_engine_inputs':True,'no_actions_artifact_download':True,'source_recompiled':False,'apple_sdk_used':False})
+           req(shutil.disk_usage(root).free>6_000_000_000,'insufficient disk for release replay')
+           with concurrent.futures.ThreadPoolExecutor(max_workers=4) as e:files=dict(e.map(fetch,source_specs))
+           # Independent exact toolchain input pinned, host executable aliases only.
+           tools=pinned_tools(files['host-llvm23.zip'])
+           # Original known public, source-only unexported symbols list (479B), no source compile.
+           raw=subprocess.check_output(['curl','-fLsS','--retry','2','--max-time','120','https://llvm.googlesource.com/llvm-project/libcxxabi/+/a4dda1589d37a7e4b4f7a81ebad01b1083f2e726/lib/new-delete.exp?format=TEXT'])
+           export=base64.b64decode(b''.join(raw.split()),validate=True);check(export,479,'c91e6574491b8b45f003e85a18f201b4ad3df976b4294fd609295a5df67b1a11')
+           req(hashlib.sha1(b'blob 479'+bytes([0])+export).hexdigest()=='4f97de7e8bb6f4100432b4dd79a084ed75206fd4','public export mask blob mismatch')
+           exp=root/'new-delete.exp';exp.write_bytes(export)
+           plan=json.loads(gzip.decompress(files['raw-retention-plan.json.gz'].read_bytes()));inv=json.loads(gzip.decompress(files['raw-inventory.json.gz'].read_bytes()))
+           req(plan['engine']=='89c39edfdfae2949f6806e4a315c0c08522238b7' and inv['actual_raw_counts']=={'llvm-bitcode':2914} and inv['actual_triples']=={'arm64-apple-ios15.0.0':2914},'raw release mismatch')
+           global selected,test
+           selected={r['target']:r for r in plan['selected']};test=plan['test_only_compute_target'];req(len(selected)==3070 and test in selected,'graph count')
+           production={t:r for t,r in selected.items() if t!=test}
+           a_members={m['target'] for a in plan['archive_instructions'] for m in a['members']};req(len(a_members)==78,'original archive member count')
+           chosen={t:r for t,r in production.items() if need_raw(r,a_members)}
+           req(len(chosen)==317 and sum(r['raw_bytes'] for r in chosen.values())==59929536 and a_members<=set(chosen),'authorized bounded raw selection mismatch')
+           req(len(production)-len(chosen)==2752 and sum(r['native_bytes'] for t,r in production.items() if t not in chosen)==1013125096,'bounded native selection mismatch')
+           report('bounded-mixed-selection.json',{'raw_slots':317,'raw_expanded_bytes':59929536,'native_slots':2752,'native_bytes':1013125096,'production_only':True,'excluded_test_compute':test,'all_78_archive_members_raw':True,'raw_targets':list(chosen),'full_lto_claim':False})
+           # Exact final native receipts and factual provider observations from published checkpoint.
+           with zipfile.ZipFile(files['native-overlays.zip']) as zz:
+            req(zz.testzip() is None,'old overlay zip CRC')
+            adr=zz.read('receipts/actual-native-admission.json');req(sha(adr)==plan['source_native_admission_sha256'],'final native admission mismatch');ad=json.loads(adr)
+            req(ad['native_payload_admission_verified'] and ad['archive_reconstruction_instructions']==plan['archive_instructions'] and ad['alternate_support_receipt']==plan['native_support'],'final source archive/support mismatch')
+            for r in ad['ordered_native_receipts']:req(r['native_sha256']==selected[r['target']]['native_sha256'] and r['native_bytes']==selected[r['target']]['native_bytes'],'final selected native identity mismatch')
+            prod=zz.read('receipts/production-without-compute-test.rsp');check(prod,203727,'5f22872c90e2661edb56b1267c7a44ac83921b8a0f81d060b4d1d24a23a0bf34')
+            orig=zz.read('receipts/original.rsp');check(orig,203819,'c33d511ef1e471349f47078970dd443a3bc2aa70bd50d1e6376642647313957f');req(prod.decode().splitlines()==[x for x in orig.decode().splitlines() if x!=test],'production original filelist delta')
+            rp=out/'production-without-compute-test.rsp';rp.write_bytes(prod)
+            aar=json.loads(zz.read('receipts/archive-receipt.json'));req(aar['archive_count']==6 and aar['all_original_archives_reconstructed'],'original archive receipt missing')
+            req(aar['archive_tool_sha256']==hfile(pathlib.Path(tools['llvm-ar']).resolve())[0] and aar['ranlib_tool_sha256']==hfile(pathlib.Path(tools['llvm-ranlib']).resolve())[0],'exact pinned archive tools mismatch')
+            archives=aar['archives'];archive_map={x['path']:x for x in archives}
+            flat=[]
+            for n in prod.decode().splitlines():safe(n);flat.extend([m['target'] for m in archive_map[n]['members']] if n in archive_map else [n])
+            req(flat==[r['target'] for r in plan['selected'] if r['target']!=test],'expanded original order differs')
+            prov=check(zz.read('receipts/projected-provider-evidence.json'),2548108,'6d4a52b3fe01962edbe3f5522042455e1611266618a897379b52702a6f60fefb');pd=json.loads(prov)
+            req(pd['provider_proof_not_Apple_SDK_or_current_runtime'],'factual projection label missing')
+            groups={};ifaces=[];idir=root/'interfaces';idir.mkdir()
+            def ver(v):return '.'.join(map(str,(v>>16,(v>>8)&255,v&255)))
+            for r in sorted(pd['providers'],key=lambda x:x['ordinal']):
+             ordinal,install,current,compat,cmd=[r[k] for k in ('ordinal','install_name','current','compatibility','load_command')];symbols=r['symbols'];req(symbols and cmd in ('0xc','0x80000018'),'invalid prior factual provider')
+             body='--- !tapi-tbd\ntbd-version: 4\ntargets: [ arm64-ios ]\ninstall-name: '+json.dumps(install)+'\ncurrent-version: '+ver(current)+'\ncompatibility-version: '+ver(compat)+'\nexports:\n  - targets: [ arm64-ios ]\n    symbols: [ '+', '.join(json.dumps(x) for x in sorted(symbols))+' ]\n...\n'
+             req(sha(body.encode())==r['interface_sha256'],'factual interface differs from prior exact source-backed metadata')
+             file=idir/f'observed-{ordinal:02d}.tbd';file.write_text(body)
+             if cmd=='0x80000018':ifaces.append('-weak_library')
+             ifaces.append(str(file.resolve()));groups[(ordinal,install,current,compat,cmd)]=symbols
+            req(len(groups)==18,'factual provider group count')
+            report('provider-projection-receipt.json',{'source_sha256':sha(prov),'groups':[{k:r[k] for k in ('ordinal','install_name','interface_sha256','load_command')} for r in pd['providers']],'no_SDK_or_system_bodies':True,'no_invented_symbols':True})
+            # Immutable baseline snapshot restored, exact old production stage only. Verify all inner member hashes including omitted test and proof, no source recompilation.
+            native=root/'native';native.mkdir();sr=json.loads(files['snapshot-receipt.json'].read_bytes())
+            req(sr['member_count']==3085 and not sr['apple_sdk_used'] and not sr['system_provider_bodies_included'],'snapshot receipt mismatch')
+            support=[]
+            def restore(m,r,t):
+             b=t.extractfile(m).read();check(b,r['bytes'],r['sha256']);kind=r['kind']
+             if kind=='native-slot':
+              native_object(b);target=r['path'].removeprefix('stage/');req(target in selected,'unexpected native snapshot target')
+              if target!=test:store_member(native,target,b,r['bytes'],r['sha256'])
+             elif kind=='original-archive':
+              target=r['path'].removeprefix('stage/');req(target in archive_map and b.startswith(b'!<arch>\n'),'unexpected archive')
+              store_member(native,target,b,r['bytes'],r['sha256'])
+             elif kind=='explicit-support':
+              native_object(b);support.append(store_member(native,r['path'],b,r['bytes'],r['sha256']))
+             else:req(kind=='admission-proof','unexpected snapshot member kind')
+             return True
+            stream_tar(files['native-stage.tar.zst'],sr['members'],sr['inner_tar_bytes'],sr['inner_tar_sha256'],restore)
+            req(len(support)==4 and [x.name for x in support]==[r['identity'].split('::support:',1)[1] for r in ad['alternate_support_receipt']],'native companion order')
+            for r in ad['overlay_receipts']:
+             target=r['target'];p=native/target;req(hfile(p)==(r['old_candidate']['native_sha256'],r['old_candidate']['native_bytes']),'overlay baseline differs')
+             b=check(zz.read('native/'+target),r['new_native_bytes'],r['new_native_sha256']);native_object(b);p.write_bytes(b)
+            for t,r in production.items():req(hfile(native/t)==(r['native_sha256'],r['native_bytes']),'production native stage hash mismatch')
+            report('native-release-restore.json',{'all_3085_snapshot_members_verified':True,'production_native_slots':3069,'overlay_count':7,'support_count':4,'six_original_archives':6,'test_only_compute_not_materialized':True,'physical_native_slot_bytes':sum(r['native_bytes'] for r in production.values())})
+           # Verify exact original six native archives and their 78 actual members. 
+           report('native-archive-receipt.json',verify_archives(native,tools['llvm-ar'],archives))
+           # Real published supplemental compiler-rt object and Swift56 archive (natural search only).
+           deps=root/'deps';deps.mkdir()
+           with zipfile.ZipFile(files['dependency-libs.zip']) as z:
+            req(z.testzip() is None,'dependency zip CRC')
+            crt=store_member(deps,'old-compiler-rt-availability.o',z.read('lib/os_version_check.ios-arm64.o'),4552,'ed7de6759a6870c357e7717a135609d9ac5da3962a47de7c9f3d57f232e4e72d')
+            sw=store_member(deps,'libswiftCompatibility56-candidate.a',z.read('lib/libswiftCompatibility56-candidate.a'),45520,'6cf8f66ae2b611d5a08d4bfd5efdff7b2d30e505cdd0e2437dcd1e9956901b8e')
+            native_object(crt.read_bytes());req(sw.read_bytes().startswith(b'!<arch>\n'),'Swift56 archive format')
+            swproof=json.loads(z.read('receipts/swift-compat56-summary.json'));listing=subprocess.check_output([tools['llvm-ar'],'t',str(sw)]).decode().splitlines()
+            req(swproof['actual_archive_member_count']==len(listing)==15,'genuine Swift56 archive member count')
+           # Compare required public ABI from exact prior source manifest and native candidate facts.
+           req_symbols=set(json.loads(files['source-input-manifest.json'].read_bytes())['required_public_export_symbols']);req(len(req_symbols)==57,'old source public export count')
+           with zipfile.ZipFile(files['strict-linux-facts.zip']) as z:baseline=json.loads(z.read('production-without-compute-test.candidate-macho-metadata.json'))
+           req(baseline['native_sha256']=='cd95f7da464d5a08b16739f5b9ed3ed0d536fce88cd68dd102aa2b05f837b53c' and baseline['native_bytes']==17088168,'native baseline candidate receipt')
+           def command(label,stage):
+            return [tools['ld64.lld'],'--error-limit=0','-dylib','-arch','arm64','-platform_version','ios','15.0','15.0','-install_name','@rpath/Flutter.framework/Flutter','-application_extension','-dead_strip','-unexported_symbols_list',str(exp),'-undefined','error','-filelist',str(rp),'-why_load','-map',str(out/(label+'.map')),'-o',str(out/(label+'.dylib'))]+[str(x) for x in support]+[str(crt),str(sw)]+ifaces
+           # Same-run exact release-only native control prior to LTO (cheap known successful case).
+           label='release-only-native-control';native_metrics=run_link(label,native,command(label,native));nb=out/(label+'.dylib')
+           if native_metrics['controlled_limit'] or native_metrics['exit_code']!=0 or not nb.exists():
+            report('result.json',{'native_control':native_metrics,'bounded_mixed_attempted':False,'source_recompiled':False});raise AssertionError('native control failed; no mixed attempt')
+           nc=inspect_output(nb,label,groups,req_symbols,baseline)
+           req(nc['native_sha256']==baseline['native_sha256'] and nc['native_bytes']==baseline['native_bytes'] and nc['actual_export_trie_symbols']==baseline['actual_export_trie_symbols'] and nc['actual_dynamic_imports']==baseline['actual_dynamic_imports'] and nc['production_shader_exact_named_bytes_and_lengths'] and not nc['required_public_exports_missing'] and nc['native_candidate_structural_core_ok'],'native control actual reproduction mismatch: stop before mixed')
+           print('NATIVE_CONTROL_EXACT_BINARY_ABI_PASS',nc['native_bytes'],nc['native_sha256'],flush=True)
+           # The control is already byte-identical to published baseline, retain measured proof not duplicate image.
+           report('native-control-duplicate-image-not-retained.json',{'bytes':nc['native_bytes'],'sha256':nc['native_sha256'],'published_framework_tag':fwtag,'exact_duplicate_not_retained':True});nb.unlink()
+           # Restore selected actual raw from the three verified release shards, skipping unchosen bytes without copying.
+           mixed=root/'mixed';mixed.mkdir();raw_seen={}
+           for s in inv['shards']:
+            rows=[{'path':x['shard_member'],'bytes':x['raw_bytes'],'sha256':x['raw_sha256'],'target':x['target'],'actual_classification':x['actual_classification']} for x in s['members']]
+            def extract(m,r,t):
+             target=r['target']
+             if target in chosen:
+              b=t.extractfile(m).read();v=chosen[target];req(r['sha256']==v['raw_sha256'] and r['bytes']==v['raw_bytes'],'chosen raw inventory differs')
+              req(classify(b)==r['actual_classification'] and r['actual_classification']['kind']=='llvm-bitcode','chosen actual BC target mismatch')
+              p=store_member(mixed,target,b,v['raw_bytes'],v['raw_sha256']);req(target not in raw_seen,'duplicate BC restore');raw_seen[target]=r
+             return True
+            stream_tar(files[s['asset']],rows,s['expanded_tar_bytes'],s['expanded_tar_sha256'],extract)
+           req(set(raw_seen)==set(chosen),'selected BC missing from published shards')
+           # All other exact native inputs hardlinked (no duplicate native bytes); no stock recovery.
+           for t,r in production.items():
+            if t not in chosen:
+             p=path_at(mixed,t);os.link(native/t,p);req(hfile(p)==(r['native_sha256'],r['native_bytes']),'mixed native fallback changed')
+           # Preserve original ordered archive member basenames, use Darwin archive format for BC.
+           for x in archives:
+            p=path_at(mixed,x['path']);members=[str(mixed/m['target']) for m in x['members']]
+            subprocess.run([tools['llvm-ar'],'--format=darwin','rcD',str(p)]+members,check=True)
+            subprocess.run([tools['llvm-ranlib'],'-D',str(p)],check=True)
+           report('mixed-archive-receipt.json',verify_archives(mixed,tools['llvm-ar'],archives,raw=True))
+           report('mixed-release-restore.json',{'actual_bitcode_slots':len(raw_seen),'actual_bitcode_bytes':sum(r['bytes'] for r in raw_seen.values()),'actual_native_slots':len(production)-len(raw_seen),'actual_native_bytes':sum(r['native_bytes'] for t,r in production.items() if t not in raw_seen),'exact_native_control_verified':True,'test_only_compute_omitted':True})
+           label='release-only-bounded-mixed-lto';mix_metrics=run_link(label,mixed,command(label,mixed));mb=out/(label+'.dylib')
+           summary={'native_control':native_metrics,'native_candidate_bytes':nc['native_bytes'],'native_candidate_sha256':nc['native_sha256'],'bounded_mixed':mix_metrics,'bounded_mixed_attempted':True,'actual_mixed_bitcode_slots':317,'actual_mixed_native_slots':2752,'no_source_recompile':True,'no_ephemeral_actions_artifacts':True,'actual_SDK_used':False,'full_LTO_verified':False,'physical_device_runtime_verified':False,'scope':'Release-only bounded mixed-native/LLVM-bitcode linker diagnostic; existing published native control first; no SDK/runtime claim'}
+           if mix_metrics['controlled_limit'] or mix_metrics['exit_code']!=0 or not mb.exists():
+            report('result.json',summary);raise AssertionError('actual bounded LTO link failed; precise diagnostics retained')
+           mc=inspect_output(mb,label,groups,req_symbols,baseline)
+           summary['mixed_candidate_bytes']=mc['native_bytes'];summary['mixed_candidate_sha256']=mc['native_sha256'];summary['size_delta_bytes']=mc['native_bytes']-nc['native_bytes'];summary['mixed_public_abi_57_of_57']=not mc['required_public_exports_missing'];summary['mixed_exact_3_shader_payloads_and_lengths']=mc['production_shader_exact_named_bytes_and_lengths'];summary['mixed_actual_import_count']=mc['actual_dynamic_import_count'];summary['mixed_actual_exports_count']=mc['actual_export_count'];summary['mixed_actual_weak_import_count']=mc['actual_weak_dynamic_import_count'];summary['mixed_strict_link_exit_zero']=True
+           summary['mixed_structural_validation_pass']=not mc['required_public_exports_missing'] and mc['production_shader_exact_named_bytes_and_lengths'] and mc['native_candidate_structural_core_ok'] and not mc['dynamic_lookup_import_present']
+           report('result.json',summary);print('BOUNDED_MIXED_LTO_RESULT',json.dumps({k:v for k,v in summary.items() if k not in ('native_control','bounded_mixed')}),flush=True)
+           req(summary['mixed_structural_validation_pass'],'bounded candidate structural validation failed')
+          try:main()
+          except BaseException as ex:
+           report('failure.json',{'error':str(ex),'type':type(ex).__name__,'traceback':traceback.format_exc(),'no_source_recompile':True,'no_sdk':True,'device_runtime_verified':False})
+           raise
+          
+          PY
+      - name: Preserve actual diagnostics and distinct candidate only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: old3479-release-only-bounded-mixed-lto-diagnostic
+          path: lab-output/old3479-release-only-bounded-lto
+          retention-days: 90
+          if-no-files-found: error
