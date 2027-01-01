@@ -1,0 +1,223 @@
+name: Correct exact strict-selected AX Swift getter ABI notification selector
+on:
+  push:
+    branches: [engine-3503-accessibility-observed-selector-corrected]
+    paths: ['.github/workflows/engine-3503-accessibility-observed-selector.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Correct one selector in exact selected observed-Swift-getter ABI, using genuine current Swift interface
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          w="$RUNNER_TEMP/ax-swift-abi"; out="$GITHUB_WORKSPACE/lab-output/ax-swift-abi-selector-corrected"; port="$w/port"
+          mkdir -p "$w" "$out" "$port"
+          for spec in '18323427609 f9054d8ace523301c0dcdab95b3746e85fe968ddc53acb6ea1d9e7496a71cae6 prior' '18334385136 83f3e630c6200aca8024ba2302561281cfccb714ead8b1e23d4cf5327533fac6 imports' '18333686259 c93e22949b976b0ca14bf93c6fde5a461faf02d0be85c8d860793e69525c66b4 docs' '18333632746 25a38764362be94e635746eca6b09d9a5994bdeed7f10f749c915b770bf3b847 selected' '18414695858 b3363b2a1d82a3bd2b5c70654e205f68a6ca6609c6de5ead70bc4b4819dbed3d generated'; do
+            read -r id sha n <<< "$spec"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$w/$n.zip"
+            echo "$sha  $w/$n.zip" | sha256sum -c
+          done
+          unset GH_TOKEN GITHUB_TOKEN
+          unzip -p "$w/generated.zip" LabCurrentAX-Swift.h > "$out/LabCurrentAX-Swift.h"
+          echo 'f73104cc2dd6461d94f6f8993d80985a67a5d719b07095e9fb45751870ba73e2  '"$out/LabCurrentAX-Swift.h" | sha256sum -c
+          curl -fLsS --retry 2 --max-time 180 https://github.com/kolabs-dev/isim/releases/download/v0.36.0/isim-0.36.0-linux-x86_64.tar.gz -o "$w/isim.tar.gz"
+          echo "d8c53a24daa9eddbad0bc8e51efe93d3854c9f2d868f3d7f452102aa34746520  $w/isim.tar.gz" | sha256sum -c
+          tar -xzf "$w/isim.tar.gz" -C "$w" --wildcards '*/sdk/usr/include/*' '*/sdk/System/Library/Frameworks/*/Headers/*'
+          sdk="$w/isim-0.36.0-linux-x86_64/sdk"
+          helper="$w/pinned-helper"; mkdir -p "$helper"
+          while read -r name blob; do
+            curl -fLsS --retry 2 --max-time 60 "https://raw.githubusercontent.com/CaiJingLong/ios-ci-linux-lab/91b69f91fb93e1cc790208fe3d2e1d3c08aa192a/scripts/$name" -o "$helper/$name"
+            test "$(git hash-object "$helper/$name")" = "$blob"
+          done <<'LIST'
+          adapt-engine-device-headers.py a6fc52d069dfdaa24a88057636627f08b488744a
+          adapt-metal-device-headers.py e1b178387149ab19771ecf86f1efbc4462592b17
+          LIST
+          unzip -p "$w/prior.zip" TargetConditionals.device.h > "$sdk/usr/include/TargetConditionals.h"
+          python3 "$helper/adapt-engine-device-headers.py" "$sdk" "$out/public-headers.patch"
+          python3 "$helper/adapt-metal-device-headers.py" "$sdk" "$out/metal-public-headers.patch"
+          for name in AvailabilityVersions.h AvailabilityMacros.h; do
+            if ! test -e "$sdk/usr/include/$name"; then unzip -p "$w/prior.zip" "public-availability-generated/$name" > "$sdk/usr/include/$name"; fi
+          done
+          if ! test -f "$sdk/usr/include/libkern/OSByteOrder.h"; then
+            while read -r source dest blob; do
+              if test -e "$sdk/usr/include/$dest"; then continue; fi
+              mkdir -p "$(dirname "$sdk/usr/include/$dest")"
+              curl -fLsS --retry 2 --max-time 60 "https://raw.githubusercontent.com/apple-oss-distributions/xnu/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/$source" -o "$sdk/usr/include/$dest"
+              test "$(git hash-object "$sdk/usr/include/$dest")" = "$blob"
+            done <<'HEADERS'
+          libkern/libkern/OSByteOrder.h libkern/OSByteOrder.h 63d67d449677ef1eb72874ae9400383fbcd7efb8
+          libkern/libkern/_OSByteOrder.h libkern/_OSByteOrder.h 06232695d4c881e43bf1e15ead7da3ae7fe74a00
+          libkern/libkern/arm/OSByteOrder.h libkern/arm/OSByteOrder.h 4a6516a0d51b1d798ea1ae1216932c21e52dee6e
+          libkern/libkern/arm/_OSByteOrder.h libkern/arm/_OSByteOrder.h ad76091822d358124cb5eaffaec30d2826e6ddb5
+          bsd/sys/_types/_os_inline.h sys/_types/_os_inline.h fd68cff47a57f2cfef94db5e7b4653c01b1f5e6e
+          osfmk/arm/arch.h arm/arch.h bfa00910f9c051fe0a0d5665a09f4ec0129b2ad1
+          HEADERS
+          fi
+          python3 - "$w" "$sdk" "$port" "$out" <<'PY'
+          import pathlib,sys,zipfile,hashlib,json,difflib
+          w,sdk,port,out=map(pathlib.Path,sys.argv[1:])
+          prev=zipfile.ZipFile(w/"prior.zip")
+          for p in prev.namelist():
+           if p.startswith("compat-header-evidence/"):
+            dst=sdk/p.removeprefix("compat-header-evidence/");dst.parent.mkdir(parents=True,exist_ok=True);dst.write_bytes(prev.read(p))
+          for p,blob in [("AccessibilityFeatures.swift","de21e82711472d4a568c82cdbfef141b84786774"),("FlutterAccessibilityFeatures.m","50feaa369d907b7931b90a2676ea4f233350aa6b"),("FlutterAccessibilityFeatures.h","0910f1d96731f76b0f8c2b133d3eb81045975866"),("PublicAccessibilityImports.h","e9cf7c641fcdb78833fb66713241f7b5df288fc0")]:
+           b=prev.read(p);assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==blob
+           (port/p).write_bytes(b);(out/("prior-"+p)).write_bytes(b)
+          swift=(port/"AccessibilityFeatures.swift").read_text()
+          assert swift.count("if #available(iOS 18.0, *)")==3
+          assert swift.count("@available(iOS 18.0, *)")==2
+          for snippet in ["return AccessibilitySettings.animatedImagesEnabledDidChangeNotification.rawValue","return AccessibilitySettings.animatedImagesEnabled","return AccessibilitySettings.prefersNonBlinkingTextInsertionIndicator","return AccessibilitySettings.prefersNonBlinkingTextInsertionIndicatorDidChangeNotification.rawValue","return true","return false"]: assert snippet in swift
+          imp=zipfile.ZipFile(w/"imports.zip")
+          official=json.loads(imp.read("official-swift-imports.json"))
+          hits=json.loads(imp.read("official-swift-accessibility-disassembly-excerpts.json"))
+          docs=json.loads(zipfile.ZipFile(w/"docs.zip").read("swift-availability-docs.json"))
+          mapping={
+            "AXAnimatedImagesEnabled":"_$sSo21AccessibilitySettingsV0A0E21animatedImagesEnabledSbvgZ",
+            "AXPrefersNonBlinkingTextInsertionIndicator":"_$sSo21AccessibilitySettingsV0A0E40prefersNonBlinkingTextInsertionIndicatorSbvgZ",
+            "AXAnimatedImagesEnabledDidChangeNotification":"_$sSo21AccessibilitySettingsV0A0E42animatedImagesEnabledDidChangeNotificationSo18NSNotificationNameavgZ"}
+          for variant,obs in official.items():
+           for sym in mapping.values():
+            v=obs[sym]; assert {x["source"] for x in v}=={"LC_DYSYMTAB.nlist","LC_DYLD_CHAINED_FIXUPS.import"}
+            assert all(x["weak_reference"] and x["ordinal"]==20 and x["install_name"]=="/System/Library/Frameworks/Accessibility.framework/Accessibility" for x in v)
+          for name in ["animatedImagesEnabled","prefersNonBlinkingTextInsertionIndicator","animatedImagesEnabledDidChangeNotification"]:
+           assert any(x["name"]=="iOS" and x["introducedAt"]=="18.0" for x in docs[name]["platforms"])
+          assert "typedef NSString * NSNotificationName;" in docs["NSNotificationName"]["declarations"]
+          h="\n".join(x["excerpt"] for x in hits)
+          assert "4718:" in h and "and\tw0, w0, #0x1" in h and "480c:" in h
+          assert "435c:" in h and "mov\tx19, x0" in h and "4364:" in h and "_unconditionallyBridgeFromObjectiveC" in h and "4374:" in h and "_objc_release" in h
+          p=port/"PublicAccessibilityImports.h"; prior=p.read_text(); after=prior
+          for raw,sym in mapping.items():
+           name="FlutterObserved"+raw
+           if raw.endswith("Notification"):
+            old="extern NSNotificationName const "+raw+" AX_NEW_API(17.0);"
+            new="#ifdef FLUTTER_AX_HOST_TEST\n"+old+"\n#define "+name+"() "+raw+"\n#else\nextern NSNotificationName "+name+"(void) __asm(\""+sym+"\") __attribute__((swiftcall, ns_returns_retained)) AX_NEW_API(18.0);\n#endif"
+           else:
+            version="17.0" if raw=="AXAnimatedImagesEnabled" else "18.0"
+            old="extern BOOL "+raw+"(void) AX_NEW_API("+version+");"
+            new="#ifdef FLUTTER_AX_HOST_TEST\n"+old+"\n#define "+name+" "+raw+"\n#else\nextern BOOL "+name+"(void) __asm(\""+sym+"\") __attribute__((swiftcall)) AX_NEW_API(18.0);\n#endif"
+           assert after.count(old)==1;after=after.replace(old,new)
+          p.write_text(after)
+          (out/"PublicAccessibilityImports.h").write_text(after)
+          (out/"declaration-only.patch").write_text("".join(difflib.unified_diff(prior.splitlines(True),after.splitlines(True))))
+          p=port/"FlutterAccessibilityFeatures.m"; prior=p.read_text(); after=prior
+          for raw,sym in mapping.items():
+           old=raw if raw.endswith("Notification") else raw+"()"
+           new="FlutterObserved"+raw+"()"
+           assert after.count(old)==1;after=after.replace(old,new)
+          # All original method bodies and version guards unchanged other than three real calls.
+          back=after
+          for raw,sym in mapping.items():
+           back=back.replace("FlutterObserved"+raw+"()",raw if raw.endswith("Notification") else raw+"()")
+          assert back==prior
+          selected=zipfile.ZipFile(w/"selected.zip")
+          assert after.encode()==selected.read("FlutterAccessibilityFeatures.m")
+          assert (port/"PublicAccessibilityImports.h").read_bytes()==selected.read("PublicAccessibilityImports.h")
+          header=port/"FlutterAccessibilityFeatures.h"; assert header.read_bytes()==selected.read(header.name)
+          before_header=header.read_text();before_body=after
+          old_selector="onOffSwitchLabelsStatusDidChangeNotification";new_selector="onOffSwitchLabelsDidChangeNotification"
+          assert before_header.count(old_selector)==1 and before_body.count(old_selector)==2 and f"var {new_selector}: String" in swift
+          header.write_text(before_header.replace(old_selector,new_selector));after=before_body.replace(old_selector,new_selector)
+          (out/"selected-selector-only.patch").write_text("".join(difflib.unified_diff(before_header.splitlines(True),header.read_text().splitlines(True)))+"".join(difflib.unified_diff(before_body.splitlines(True),after.splitlines(True))))
+          p.write_text(after)
+          (out/"FlutterAccessibilityFeatures.m").write_text(after)
+          (out/"FlutterAccessibilityFeatures.h").write_bytes((port/"FlutterAccessibilityFeatures.h").read_bytes())
+          (out/"source-call-only.patch").write_text("".join(difflib.unified_diff(prior.splitlines(True),after.splitlines(True))))
+          (out/"observed-public-contract.json").write_text(json.dumps({"source_pin":"95122026668d749d712dbdb069255e7385e5029f","source_blob":"de21e82711472d4a568c82cdbfef141b84786774","mapping":mapping,"official_imports":official,"public_declarations":docs,"prior_source_port_artifact":18323427609,"original_ios18_guard_preserved":True,"notification_return_ownership":"actual official getter result x0 is bridged to Swift String then objc_release; retained NSString return, no guessed object or notification string","scope":"modified public API ABI source port, no canonical credit, no device execution"},indent=2)+"\n")
+          PY
+          clang_rev=07d67299a15ce03b053736e2d31a668ee0576987
+          clang_dir="$w/clang"; mkdir -p "$clang_dir"
+          curl -fLsS --retry 2 --max-time 360 "https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-amd64/+/git_revision:$clang_rev" -o "$w/clang.zip"
+          echo "6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3  $w/clang.zip" | sha256sum -c
+          unzip -q "$w/clang.zip" -d "$clang_dir"
+          cc="$clang_dir/bin/clang"
+          "$cc" --version > "$out/clang-version.txt"
+          common=(-target arm64-apple-ios15.0 -isysroot "$sdk" -fobjc-arc -fblocks -Wall -Werror -Werror=unguarded-availability-new -I "$port")
+          echo '#import "PublicAccessibilityImports.h"' > "$w/negative.m"
+          echo 'void bad(void) { (void)FlutterObservedAXAnimatedImagesEnabled(); (void)FlutterObservedAXPrefersNonBlinkingTextInsertionIndicator(); (void)FlutterObservedAXAnimatedImagesEnabledDidChangeNotification(); }' >> "$w/negative.m"
+          if "$cc" "${common[@]}" -fsyntax-only "$w/negative.m" > "$out/unguarded-negative.log" 2>&1; then echo 'unexpected unguarded success'; exit 1; fi
+          cat "$out/unguarded-negative.log"
+          for name in FlutterObservedAXAnimatedImagesEnabled FlutterObservedAXPrefersNonBlinkingTextInsertionIndicator FlutterObservedAXAnimatedImagesEnabledDidChangeNotification; do grep -F "$name" "$out/unguarded-negative.log" >/dev/null; done
+          echo '#import "PublicAccessibilityImports.h"' > "$w/positive.m"
+          echo '_Static_assert(__builtin_types_compatible_p(BOOL,_Bool), "actual iOS ARM64 BOOL is bool");' >> "$w/positive.m"
+          echo 'void good(void) { if (@available(iOS 18.0,*)) { (void)FlutterObservedAXAnimatedImagesEnabled(); (void)FlutterObservedAXPrefersNonBlinkingTextInsertionIndicator(); (void)FlutterObservedAXAnimatedImagesEnabledDidChangeNotification(); } }' >> "$w/positive.m"
+          "$cc" "${common[@]}" -fsyntax-only "$w/positive.m" > "$out/guarded-positive.log" 2>&1 || { cat "$out/guarded-positive.log"; exit 1; }
+          "$cc" "${common[@]}" -c "$port/FlutterAccessibilityFeatures.m" -o "$out/FlutterAccessibilityFeatures.o"
+          "$cc" "${common[@]}" -S -emit-llvm "$port/FlutterAccessibilityFeatures.m" -o "$out/Accessibility.device.ll"
+          "$cc" "${common[@]}" -I "$out" -DAX_HEADER='"LabCurrentAX-Swift.h"' -c engine-3503-observed-ax-selector/verify_ax_header.m -o "$out/ax-generated-header-abi.o"
+          "$cc" "${common[@]}" -DAX_HEADER='"FlutterAccessibilityFeatures.h"' -c engine-3503-observed-ax-selector/verify_ax_header.m -o "$out/ax-port-header-abi.o"
+          cmp "$out/ax-generated-header-abi.o" "$out/ax-port-header-abi.o"
+          echo CURRENT_SELECTED_GENERATED_AND_CORRECTED_ABI_BYTE_IDENTICAL
+          "$clang_dir/bin/llvm-objdump" --macho --private-headers "$out/FlutterAccessibilityFeatures.o" > "$out/Accessibility.load-commands.txt"
+          "$clang_dir/bin/llvm-nm" -m "$out/FlutterAccessibilityFeatures.o" > "$out/Accessibility.weak-symbols.txt"
+          "$clang_dir/bin/llvm-objdump" --macho --disassemble "$out/FlutterAccessibilityFeatures.o" > "$out/Accessibility.disassembly.txt"
+          python3 - "$w" "$out" <<'PY'
+          import sys,pathlib,zipfile,struct,json,hashlib
+          w,out=map(pathlib.Path,sys.argv[1:])
+          def inspect(b):
+           assert struct.unpack_from("<IIII",b)[:2]==(0xfeedfacf,0x100000c) and struct.unpack_from("<I",b,12)[0]==1
+           n,sz=struct.unpack_from("<II",b,16);off=32;version=[];s=None
+           for _ in range(n):
+            c,l=struct.unpack_from("<II",b,off)
+            if c==2:s=struct.unpack_from("<IIII",b,off+8)
+            if c==0x32:version.append(struct.unpack_from("<II",b,off+8))
+            off+=l
+           assert version==[(2,0xf0000)],version
+           so,ns,st,ss=s;ud={};defined=set()
+           for i in range(ns):
+            ix,ty,sect,desc,val=struct.unpack_from("<IBBHQ",b,so+16*i)
+            name=b[st+ix:b.index(b"\0",st+ix,st+ss)].decode()
+            if ty&1:
+             if ty&0xe==0:ud[name]=desc
+             else:defined.add(name)
+           return ud,defined
+          prev=zipfile.ZipFile(w/"prior.zip").read("FlutterAccessibilityFeatures.o")
+          assert hashlib.sha256(prev).hexdigest()=="0fcda5a8434f1ca93f215bd4416c4ae62ab1d24da91f9d7f6854ff18eb8365a4"
+          new=(out/"FlutterAccessibilityFeatures.o").read_bytes();p,pdef=inspect(prev);q,qdef=inspect(new)
+          c=json.loads((out/"observed-public-contract.json").read_text());mapping=c["mapping"]
+          assert all(p["_"+old]&64 and "_"+old not in q and q[sym]&64 and sym not in p for old,sym in mapping.items()),(p,q)
+          removed=set(p)-set(q);added=set(q)-set(p)
+          assert removed=={"_"+x for x in mapping} and set(mapping.values())<=added and added-set(mapping.values())<={"_objc_autoreleaseReturnValue"},(removed,added)
+          assert all(p[x]==q[x] for x in set(p)&set(q)) and pdef==qdef
+          old_selected=zipfile.ZipFile(w/"selected.zip").read("FlutterAccessibilityFeatures.o")
+          assert hashlib.sha256(old_selected).hexdigest()=="a869236833feffc6779efac04209687464dcdab015e4d6b8c7d43cf992a3e3a7"
+          assert b"onOffSwitchLabelsStatusDidChangeNotification\0" in old_selected and b"onOffSwitchLabelsDidChangeNotification\0" not in old_selected
+          assert b"onOffSwitchLabelsDidChangeNotification\0" in new and b"onOffSwitchLabelsStatusDidChangeNotification\0" not in new
+          old_q,old_qdef=inspect(old_selected);assert q==old_q and qdef==old_qdef
+          a=(out/"ax-generated-header-abi.o").read_bytes();b=(out/"ax-port-header-abi.o").read_bytes();assert a==b;inspect(a)
+          ir=(out/"Accessibility.device.ll").read_text()
+          for name in mapping.values():
+           needle=name[1:]
+           lines=[l for l in ir.splitlines() if needle in l]
+           assert any("declare extern_weak swiftcc" in l for l in lines) and any("call swiftcc" in l for l in lines),lines
+           if "Notification" in name:
+            assert any("declare extern_weak swiftcc" in l and " ptr " in l for l in lines),lines
+           else: assert any("declare extern_weak swiftcc" in l and " i1 " in l for l in lines),lines
+          assert "objc_autoreleaseReturnValue" in ir or "objc.autoreleaseReturnValue" in ir
+          c.update(selected_previous_artifact=18333632746,selected_previous_native_sha256=hashlib.sha256(old_selected).hexdigest(),selected_actual_all_defined_and_undefined_strengths_unchanged=True,selector_only_diff=True,generated_current_swift_header_sha256=hashlib.sha256((out/"LabCurrentAX-Swift.h").read_bytes()).hexdigest(),generated_header_actual_consumer_sha256=hashlib.sha256(a).hexdigest(),generated_header_actual_consumer_bytes=len(a),generated_header_consumer_byte_identical=True,native_size=len(new),native_sha256=hashlib.sha256(new).hexdigest(),native_path="FlutterAccessibilityFeatures.o",native_verified=True,old_native_sha256=hashlib.sha256(prev).hexdigest(),native_undefined=q,all_other_undefined_and_defined_symbols_unchanged=True,guarded_positive_unguarded_negative=True,canonical_credit=0)
+          (out/"manifest.json").write_text(json.dumps(c,indent=2)+"\n")
+          print("ACTUAL_ACCESSIBILITY_SWIFT_PUBLIC_ABI_NATIVE",c["native_sha256"],json.dumps({"removed":sorted(removed),"added":sorted(added)}),flush=True)
+          PY
+          mkdir -p "$w/compatibility-runtime"
+          tar -xzf "$w/isim.tar.gz" -C "$w/compatibility-runtime"
+          isim="$w/compatibility-runtime/isim-0.36.0-linux-x86_64/bin/isim"
+          export PATH="$clang_dir/bin:$PATH" ISIM_DATA="$w/device" ISIM_HEADLESS=1 ISIM_STANDALONE=1 SDL_AUDIO_DRIVER=dummy
+          for version in 17 18; do
+            "$isim" cc -DFLUTTER_AX_HOST_TEST=$version -fobjc-arc -fblocks -Wall -Werror -I "$port" "$port/FlutterAccessibilityFeatures.m" engine-3503-observed-ax-selector/test_compatibility.m -framework Foundation -o "$w/TestAX$version"
+            timeout 60s "$isim" run "$w/TestAX$version" --headless 2>&1 | tee "$out/policy-$version.log"
+            grep -Eq "^ACCESSIBILITY_TEST_PASS version $version all 2048 combinations, (9|11) notifications$" "$out/policy-$version.log"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: actual-current-strict-selected-ax-selector-corrected
+          path: lab-output/ax-swift-abi-selector-corrected
+          retention-days: 90
