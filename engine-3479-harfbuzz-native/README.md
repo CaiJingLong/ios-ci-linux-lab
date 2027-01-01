@@ -1,0 +1,3 @@
+# Older original HarfBuzz device object group
+
+All 55 older original exact C++ driver rows, excluding separate Skia shaper. Original graph 18380045030, Flutter DEPS exact HarfBuzz 49844c32a7a3f6be371355a1213c952a3f4a44e7 tag/commit proof, exact FreType/ICU/libcxx pins. No generated deps. Public compatibility headers only; no stock/new binaries or device text runtime claim. Preserve actual raw/native objects by original target. Cap 220MB total uncompressed raw+native (bounded; compressed artifact separately measured).
