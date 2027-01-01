@@ -1,23 +1,19 @@
-# Diagnostic unsigned iPhoneOS Flutter app (3.50.3 hybrid, typed Shader v2)
-This is a research artifact: Flutter.framework was linked on Linux from the corrected source profile, with only the original Translation object compiled on macOS. The native Runner was newly compiled and strictly re-linked on Linux against that exact framework, with byte-for-byte identity pinned to the previous diagnostic Runner; App.framework was source-generated from the exact same Flutter/Dart revision by the earlier two independent Linux runners. The embedded original Dart program is an interactive text/counter and bundled asset test. No stock Flutter.framework or copied prior Runner is used. This version includes the actual newly linked corrected Entity (57), Modern (5), and Framebuffer (2) generated shader groups, with all 81 typed buffer arguments verified from original field layouts.
- 
-**Not production or proven to launch.** The native build and package gates are structural and strict-link checks, not device runtime checks. Apple system ABI, Swift bridge behavior, engine initialization, shader/GPU runtime, code signing and app-store eligibility remain unproven. The prior baseline had real typed-pointer ABI size mismatches; this version contains all three revised source-generated shader MTLBs (exact bytes verified inside the actual linked framework). The correction removes the observed ABI issue, not all possible runtime issues; independent strict translator and CPU probes are bounded evidence, not Apple Metal GPU execution. The executable may exit or show a blank screen. A physical device is required to determine the next blocker. Do not distribute as a release framework.
+# Optional iPhoneOS graphics probe (Flutter 3.50.3 hybrid typed Shader v2)
+
+This diagnostic APP keeps the exact **same** previously delivered v2 engine binary (SHA256 a7695fc2d035c63f936609b28cc5e7f1e072daefa9850bc61f32cb1f8491b90a) and byte-identical native Runner, but compiles a new Dart AOT program from source using Linux and the exact same pinned Flutter/Dart engine snapshot compiler. No stock engine is copied. This is **separate** from the earlier first-test app. Do not replace the first test until its result is recorded.
+
+The new app intentionally tests:
+- **Diagonal 1025-stop gradient** on an irregular convex path (not a simple rectangle). Pinned engine source routes this pattern away from horizontal/vertical fast gradients and toward LinearGradientSSBOFill when the Metal device reports SSBO capability. Expected continuous colors: red → yellow → green → blue → violet. Tap the repaint button to reverse gradient; colors should reverse with no missing areas. The end point is inside the polygon, so high stop indices are visible.
+- **Color Dodge and Screen blends** over an opaque blue-gray background in fixed clipped isolated bounds. Both inner patches should be brighter than the destination. Reference solid swatches beneath use approximate CPU per-channel opaque blend values (#818092 and #A08890). Compare by eye, not strict pixel equality: color management, half precision and device output can differ. The pinned real engine chooses framebuffer blend on supported Metal (Apple2 family), otherwise separate advanced texture blend pipeline; the app cannot prove the runtime path until tested.
+- Visible asset label, tap/repaint, foreground/background.
+
+**Unsigned diagnostic, not App Store or production-ready.** Static source/ABI/strict link evidence is not physical device launch, Apple GPU pipeline, exact color or runtime proof. The hybrid framework still includes Mac-compiled Translation only and other explicit source profiles; no Apple SDK on Linux. If app crashes or goes black, capture actual device console/crash report. Do not claim a path from visual appearance alone.
 
 ## On your Mac
-1. Download the Actions artifact, unzip in a local folder, then `shasum -a 256 -c SHA256SUMS`. Extract `tar -xzf HybridFlutter.app.tar.gz` (preserves executable modes). The unsigned IPA is a convenience archive, not directly installable. The original unsigned checksums change after signing; retain a clean copy.
-2. Use Xcode compatible with your iPhone OS, connect and trust the device, enable Developer Mode. Select/create a development provisioning profile covering your own registered bundle ID and the actual iPhone UDID. Keep the profile and signing certificate on your Mac. `security find-identity -v -p codesigning` lists local identities.
-3. Run `bash sign-device-app.sh ./HybridFlutter.app "/path/development.mobileprovision" "Apple Development: YOUR NAME (TEAMID)" your.registered.bundle.id`. The helper checks the profile, signs both nested frameworks and the app, then verifies signatures.
-4. `xcrun devicectl list devices`, then `xcrun devicectl device install app --device DEVICE_ID ./HybridFlutter.app`. To launch and retain runtime output: `xcrun devicectl device process launch --device DEVICE_ID --console your.registered.bundle.id`.
-5. Test initial frame, displayed asset text, counter increment on tap and return after background/foreground. Report each separately, including OS version and any device crash report/log (redact private information). If launch fails, retain exact error and crash stack. The proof JSON records the exact native files, provider contracts and hashes to enable targeted diagnosis.
+1. Unzip the Actions artifact and run `shasum -a 256 -c SHA256SUMS`. `tar -xzf HybridShaderProbe.app.tar.gz` preserves executable modes. The unsigned IPA is convenience only, not directly installable.
+2. Use a development provisioning profile covering your iPhone UDID and your own registered bundle ID; choose a distinct valid bundle ID if keeping first-test APP installed.
+3. `bash sign-device-app.sh ./HybridShaderProbe.app "/path/development.mobileprovision" "Apple Development: YOUR NAME (TEAMID)" your.registered.probe.bundle.id`.
+4. `xcrun devicectl list devices`; `xcrun devicectl device install app --device DEVICE_ID ./HybridShaderProbe.app`; `xcrun devicectl device process launch --device DEVICE_ID --console your.registered.probe.bundle.id`.
+5. Record native launch, first Flutter frame, gradient colors/reversal, both blend regions, asset, tap, background/foreground separately. After signing, hashes can change normally; preserve original unsigned receipt. Use `codesign --verify --deep --strict --verbose=2 HybridShaderProbe.app` and keep signing materials private.
 
-## Keep v1 and v2 separate for diagnosis
-Use a distinct valid registered development bundle identifier for each signed test if you want both apps on the same phone; otherwise using the same bundle identifier replaces the earlier app. The unsigned framework and app proof JSON preserve exact candidate SHA and shader payload hashes. After signing, bytes can change due to normal code signatures; save signed hashes and metadata separately:
-
-```sh
-shasum -a 256 HybridFlutter.app/Runner HybridFlutter.app/Frameworks/Flutter.framework/Flutter HybridFlutter.app/Frameworks/App.framework/App
-codesign --verify --deep --strict --verbose=2 HybridFlutter.app
-codesign -d --verbose=4 HybridFlutter.app
-for f in HybridFlutter.app/Runner HybridFlutter.app/Frameworks/Flutter.framework/Flutter HybridFlutter.app/Frameworks/App.framework/App; do xcrun vtool -show-build "$f"; done
-```
-
-The app is unsigned and is not a production or App Store-ready build. Never upload your private signing material or provisioning profile to the public repository. If native start succeeds but the Flutter frame does not, capture the actual device console/crash output and report that separately from asset and counter interaction.
+`graphics-source-paths.json` records the exact pinned public source blobs and intended path, while `unsigned-hybrid-device-app-proof.json` describes final engine, native Runner, new Dart AOT and archives. Neither claims physical GPU validation.

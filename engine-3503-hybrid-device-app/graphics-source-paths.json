@@ -1,0 +1,60 @@
+{
+  "engine_revision": "95122026668d749d712dbdb069255e7385e5029f",
+  "source_paths": [
+    {
+      "path": "engine/src/flutter/impeller/display_list/dl_dispatcher.cc",
+      "git_blob": "4d5da7b509fe680ff02c7792369d0f62399cb328",
+      "observation": "SimplifyOrDrawPath only simplifies rect, roundrect, oval, line; irregular hexagon remains DrawPath."
+    },
+    {
+      "path": "engine/src/flutter/impeller/display_list/canvas.cc",
+      "git_blob": "a892800de931e39ac03eb6cd7aa45c774e17f516",
+      "observation": "DrawPath fills FillPathGeometry via AddRenderEntityWithFiltersToCurrentPass; DrawRect can use UberSDF, so path chosen deliberately. Advanced blend above last pipeline mode uses framebuffer fetch if capability, otherwise texture advanced blend."
+    },
+    {
+      "path": "engine/src/flutter/impeller/entity/contents/linear_gradient_contents.cc",
+      "git_blob": "4bffaab12061549a24d4941b461cbba5ed83f1b5",
+      "observation": "CanApplyFastGradient requires horizontal/vertical alignment and coverage. Render picks SSBO on SupportsSSBO after fast path, then fixed uniform if <= bounds, texture otherwise. RenderSSBO uses actual color vector and frag_info.colors_length."
+    },
+    {
+      "path": "engine/src/flutter/impeller/entity/contents/gradient_generator.h",
+      "git_blob": "fa6dab716f94a0b361e3551bf51d34da34afad4b",
+      "observation": "kMaxUniformGradientStops = 256; 1025 chosen intentionally."
+    },
+    {
+      "path": "engine/src/flutter/impeller/entity/contents/gradient_generator.cc",
+      "git_blob": "75b3d71e9ef9f87a36b69310d74d488645f62fa4",
+      "observation": "CreateGradientColors iterates each stop and retains actual color, stop, inverse_delta."
+    },
+    {
+      "path": "engine/src/flutter/impeller/renderer/backend/metal/context_mtl.mm",
+      "git_blob": "29c7379c1d11bbb0dc8eff79ed2284abcb9409ac",
+      "observation": "InferMetalCapabilities sets SupportsSSBO(true); real iOS uses supportsFamily:MTLGPUFamilyApple2 for framebuffer fetch, simulator false."
+    },
+    {
+      "path": "engine/src/flutter/impeller/entity/contents/framebuffer_blend_contents.cc",
+      "git_blob": "a4fdffc5d106f2c6e0fd00b8280562c3f10755e2",
+      "observation": "Render chooses GetFramebufferBlendColorDodgePipeline or GetFramebufferBlendScreenPipeline exactly."
+    },
+    {
+      "path": "engine/src/flutter/impeller/entity/contents/filters/blend_filter_contents.cc",
+      "git_blob": "915674caecc07e9eba8931826dda79032ccfd5de",
+      "observation": "Advanced blend fallback source selects GetBlendColorDodgePipeline for kColorDodge."
+    }
+  ],
+  "intended_metal_path_not_observed_runtime": true,
+  "physical_gpu_runtime_verified": false,
+  "gradient_stop_count": 1025,
+  "gradient_non_rectangular_diagonal": true,
+  "gradient_endpoints_inside_geometry": true,
+  "blend_modes": [
+    "colorDodge",
+    "screen"
+  ],
+  "blend_expected_approx_srgb": {
+    "background": "#406080",
+    "source": "#804020",
+    "colorDodge": "#818092",
+    "screen": "#A08890"
+  }
+}

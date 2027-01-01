@@ -3,7 +3,7 @@
 # No credentials or profiles go to GitHub. This uses ordinary Apple signing.
 set -euo pipefail
 if [ "$#" -ne 4 ]; then
-  echo "Usage: bash sign-device-app.sh /path/HybridFlutter.app /path/development.mobileprovision 'Apple Development: ...' your.registered.bundle.id" >&2
+  echo "Usage: bash sign-device-app.sh /path/HybridShaderProbe.app /path/development.mobileprovision 'Apple Development: ...' your.registered.bundle.id" >&2
   exit 2
 fi
 app="$1"; profile="$2"; identity="$3"; bundle="$4"

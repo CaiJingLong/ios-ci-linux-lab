@@ -1,0 +1,60 @@
+name: Flutter 3.50.3 optional graphics-path diagnostic App
+on:
+  push:
+    branches: [engine-3503-hybrid-graphics-probe]
+    paths:
+      - 'engine-3503-hybrid-device-app/**'
+      - '.github/workflows/engine-3503-hybrid-graphics-probe.yml'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  actual-device-app:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify pinned Flutter iOS AOT compiler attestation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine-3503-hybrid-device-app/build-graphics-aot.sh verify
+      - name: Generate new source Dart AOT and assets on Linux without credentials
+        run: bash engine-3503-hybrid-device-app/build-graphics-aot.sh build
+      - name: Verify existing v2 framework and relink genuine iPhoneOS executable
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine-3503-hybrid-device-app/build.sh
+      - name: Keep genuine unsigned device app only after all gates pass
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: flutter-3503-hybrid-graphics-probe-unsigned-app
+          path: |
+            lab-output/engine-3503-hybrid-device-app/HybridShaderProbe.app.tar.gz
+            lab-output/engine-3503-hybrid-device-app/HybridShaderProbe-unsigned.ipa
+            lab-output/engine-3503-hybrid-device-app/SHA256SUMS
+            lab-output/engine-3503-hybrid-device-app/unsigned-hybrid-device-app-proof.json
+            lab-output/engine-3503-hybrid-device-app/actual-linked-framework-shader-byte-readback.json
+            lab-output/engine-3503-hybrid-device-app/exact-baseline-runner-relink.json
+            lab-output/engine-3503-hybrid-device-app/fresh-source-aot-proof.json
+            lab-output/engine-3503-hybrid-device-app/graphics-source-paths.json
+            lab-output/engine-3503-hybrid-device-app/README-SIGN-AND-TEST.md
+            lab-output/engine-3503-hybrid-device-app/sign-device-app.sh
+            lab-output/engine-3503-hybrid-device-app/LICENSE*
+            lab-output/engine-3503-hybrid-device-app/Runner.m
+            lab-output/engine-3503-hybrid-device-app/main.dart
+          if-no-files-found: error
+          retention-days: 30
+      - name: Keep independent verification diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: flutter-3503-hybrid-graphics-probe-diagnostics
+          path: |
+            lab-output/engine-3503-hybrid-device-app/*.json
+            lab-output/engine-3503-hybrid-device-app/*.txt
+            lab-output/engine-3503-hybrid-device-app/*.log
+          if-no-files-found: warn
+          retention-days: 30

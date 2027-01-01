@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
-"""Assemble a real, still unsigned, minimal iPhoneOS Flutter app with the exact
-corrected hybrid framework. Never use old stock Flutter/Runner from retained
-AOT archives; only select their already-generated App.framework files."""
+"""Assemble optional graphics diagnostic app with exact v2 hybrid framework and fresh source AOT; never copy stock engine or prior Runner."""
 from pathlib import Path, PurePosixPath
 import hashlib,io,json,os,plistlib,re,shutil,struct,subprocess,sys,tarfile,zipfile
 ROOT,OUT,SDK,TOOLS=map(Path,sys.argv[1:]); SRC=Path(__file__).resolve().parent; REPO=SRC.parent
 sys.path.insert(0,str(REPO/"hybrid-framework-gate"))
 from prior_assemble import macho,exports_trie
 PIN="95122026668d749d712dbdb069255e7385e5029f"
-AOT_SHA="f69e82684bd9f9fbddae55b86f3cda1f1e7d480a4043ea83b873770cc424f4b2"
+BASELINE_AOT_SHA="f69e82684bd9f9fbddae55b86f3cda1f1e7d480a4043ea83b873770cc424f4b2"
 FW_SHA="a7695fc2d035c63f936609b28cc5e7f1e072daefa9850bc61f32cb1f8491b90a"
 BASELINE_RUNNER_SHA="25c11f00ef93ad964e3d9a74cf514649fa4e1fa727e22ccc931559cba0f3998d"
 BASELINE_RUNNER_OBJECT_SHA="064176501b635f6a8bc4bff3f0dbbc8ddd3087620f6cc8ace7e9dbcabd6a80e1"
@@ -22,8 +20,6 @@ def run(name,args):
     assert q.returncode==0,name
     return q.stdout
 PINS={
- "prior-x86":(11091727,"a02140266a9024f3820f3f7dcf7050e4612b07d78df344840b81cc0550ca95c9"),
- "prior-arm":(11091991,"4a8415895005131a53f85b24624fbca4de3a18e123a7e3190e95c4006f1d92c4"),
  "corrected-package":(6430527,"bf9393f6184a239c439bd0ec0e95d034f15c6bf1b4d3e9698c0eff41255b0e91"),
  "corrected-diagnostic":(4384607,"5bf310459ebb3cb530f7ff596515c804e890f58f95f88d6059154892f245be70"),
  "umbrella":(21556,"2113cd15e90dc3628c125fc23495a3e837c45fd028542de3dd90839a6a19bad8")}
@@ -31,14 +27,9 @@ zips={}
 for name,(size,digest) in PINS.items():
     f=ROOT/(name+".zip");assert f.stat().st_size==size and sha(f.read_bytes())==digest
     z=zipfile.ZipFile(f);assert z.testzip() is None;zips[name]=z
-# Prove exact Dart UI source and prior build script generated it; source is
-# kept here for inspection, not recompiled since both existing AOT results match.
-oldscript=(REPO/"scripts/linux-device-app.sh").read_bytes()
-assert gitblob(oldscript)=="ceed842ddf1374f814853f951422de29c3c24db3" and gitblob((REPO/"scripts/flutter-arm64-aot.sh").read_bytes())=="b3862b20daa54342a247a7760731812a35eb20a0"
-md=re.search(rb"cat > \"\$stage/flutter-app/lib/main\.dart\" <<'DART'\n(.*?)\nDART",oldscript,re.S)
-assert md and md.group(1)+b"\n"==(SRC/"main.dart").read_bytes()
+# Exact pinned fresh AOT compiler source workflow and untouched public Flutter app pubspec.
+assert gitblob((REPO/"scripts/flutter-arm64-aot.sh").read_bytes())=="b3862b20daa54342a247a7760731812a35eb20a0"
 assert gitblob((REPO/"flutter-app/pubspec.yaml").read_bytes())=="d3c56f4ad35c2df9cd44f3ef1a1bb616bddfb3ce"
-assert gitblob((REPO/"flutter-app/assets/lab.txt").read_bytes())=="27f5c1d37db9fbd85aa9a35e3328e5977d7725cf"
 # Generic Mach-O readback for device object/executable/dylib and import ordinals.
 def inspect(b,kind,check_chain=False,import_filter=None):
     magic,cpu,sub,ft,n,sz,flags,res=struct.unpack_from("<8I",b)
@@ -102,52 +93,31 @@ def inspect(b,kind,check_chain=False,import_filter=None):
             add(b[begin:end].decode(),ord,weak,"chained-fixups")
     exports=sorted(exports_trie(b[exp[0]:sum(exp)])) if exp and exp[1] else []
     return dict(sha256=sha(b),bytes=len(b),platform=ver[0],flags=hex(flags),filetype=kind,install_name=ids,rpaths=rpaths,loads=loads,undefined=raw,defined=defs,actual_imports=imports,exports=exports,entry=entry,sections=sections)
-# Recover App.framework from already-released research artifacts only.
-# The old archive contains a stock framework and old executable; they are
-# NEVER extracted, copied, linked or used. Iterate and select App.framework
-# regular files only. Host-specific .last_build_id bookkeeping may differ;
-# every other file must match byte-for-byte across hosts.
-AOTPINS={
- "prior-x86":"b716b998eed9d3c6a09e97a45891ff8c2fd1a4dc200f60b8eb27662d3639ceb4",
- "prior-arm":"c63677de4d8a9bbd22927b14855b220918bd6c7e12197e210c69276653a36886"}
-EXPECTED={
- "App":(2508304,AOT_SHA),
- "Info.plist":(733,"ef037b913ba401138ca431f61e31de9a45a9fc9f650adf1d88ca76464d65f65f"),
- "flutter_assets/NativeAssetsManifest.json":(45,"9548a31e4a048135c1d94f919328bfb62ae2c7bb3cab96557c7941daa97776cb"),
- "flutter_assets/assets/lab.txt":(62,"4d56a5293d8c4f16ee8e30edbde8ae47c04a202b42d19ab93743c6ec5e128df2"),
- "flutter_assets/FontManifest.json":(2,"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"),
- "flutter_assets/shaders/ink_sparkle.frag":(21784,"21975d71de6c4a6ef89eee193565b8d5583136ba5810565dbea3b4556fd70274"),
- "flutter_assets/shaders/stretch_effect.frag":(17616,"bc7599dbbbaab310efe41520574138d21fb18a88c8fe4495ed79315309336f6f"),
- "flutter_assets/NOTICES.Z":(101845,"f3c6cee8e40b306df9e58ffa2bfae0abe34f0cd93c5cb7c1d0f0d23bfd808ca5"),
- "flutter_assets/AssetManifest.bin":(45,"b32ce1ebcefacb6d2f74cd20ee5fef418b3dee3a1b4f28e57cb1ff9cdadcd88a")}
-IDHASH={"prior-x86":"37b7ba13668e8e083ad89dfb0910e251a8fc1667c30fee6425d57ba2bd3ffe6e","prior-arm":"9ae09f3b08fc6d4c6289c170fe4380a4e3e7e11e9d8937c1d2b4d40cd3257faf"}
-aot_files={};aot_receipts={}
-for key,hash in AOTPINS.items():
-    z=zips[key];tb=z.read("LinuxFlutter.app.tar.gz")
-    assert sha(tb)==hash and any(l.split()==[hash,"LinuxFlutter.app.tar.gz"] for l in z.read("SHA256SUMS").decode().splitlines())
-    logs=z.read("device-build.log").decode(errors="replace")
-    assert all(s in logs for s in ("Flutter 3.50.3","revision 493b58a7f9","revision 9512202666","Dart 3.14.3","FLUTTER_IOS_RELEASE_KERNEL_COMPILED","UNIFIED_DART_AOT_DYNAMIC_EXPORTS_VERIFIED","FLUTTER_IOS_DEVICE_ARM64_AOT_COMPILED",AOT_SHA))
-    prefix="LinuxFlutter.app/Frameworks/App.framework/";selected={}
-    with tarfile.open(fileobj=io.BytesIO(tb),mode="r:gz") as tar:
-        for member in tar:
-            if not member.name.startswith(prefix):continue
-            if member.isdir():continue
-            name=member.name[len(prefix):];assert member.isfile() and not member.issym() and name not in selected
-            assert name in set(EXPECTED)|{"flutter_assets/.last_build_id"},name
-            selected[name]=tar.extractfile(member).read()
-    assert set(selected)==set(EXPECTED)|{"flutter_assets/.last_build_id"}
-    assert all((len(selected[n]),sha(selected[n]))==v for n,v in EXPECTED.items())
-    assert len(selected["flutter_assets/.last_build_id"])==32 and sha(selected["flutter_assets/.last_build_id"])==IDHASH[key]
-    aa=inspect(selected["App"],6)
-    assert aa["sha256"]==AOT_SHA and aa["platform"][:2]==(2,0xf0000) and aa["install_name"]==["@rpath/App.framework/App"] and set(aa["rpaths"])=={"@executable_path/Frameworks","@loader_path/Frameworks"}
-    assert set(aa["exports"])=={"_kDartSnapshotData","_kDartSnapshotText"} and [r["path"] for r in aa["loads"]]==["/usr/lib/libSystem.B.dylib"]
-    assert json.loads(selected["flutter_assets/NativeAssetsManifest.json"])["native-assets"]=={}
-    assert selected["flutter_assets/assets/lab.txt"]==(REPO/"flutter-app/assets/lab.txt").read_bytes()
-    assert b"assets/lab.txt" in selected["flutter_assets/AssetManifest.bin"] and "flutter_assets/kernel_blob.bin" not in selected
-    assert plistlib.loads(selected["Info.plist"])["MinimumOSVersion"]=="15.0"
-    aot_files[key]=selected;aot_receipts[key]={"tar_sha256":sha(tb),"selected_app_framework":{n:{"bytes":len(v),"sha256":sha(v)} for n,v in selected.items()},"actual_aot_macho":{k:v for k,v in aa.items() if k!="defined"},"engine_pin":PIN,"dart_version":"3.14.3","flutter_version":"3.50.3","old_flutter_framework_extracted":False,"old_runner_extracted":False}
-assert all(aot_files["prior-x86"][n]==aot_files["prior-arm"][n] for n in EXPECTED)
-write("exact-prior-aot-reuse.json",{"artifacts":{"prior-x86":18203345640,"prior-arm":18201803937},"same_aot_and_nine_runtime_path_bytes_except_build_bookkeeping":True,"selected_host":"prior-x86","receipts":aot_receipts,"original_Dart_source_sha256":sha((SRC/"main.dart").read_bytes()),"same_engine":PIN,"no_recompilation":True})
+# Fresh AOT App.framework was generated in this workflow from only the new
+# Dart source, using the same attested pinned xcross gen_snapshot and exact
+# Flutter/Dart host frontend as the baseline. No prior AOT/app ZIP is read.
+fresh=ROOT/"fresh-aot/App.framework";receipt=json.loads((ROOT/"fresh-aot-receipt.json").read_text())
+assert receipt["engine_revision"]==PIN and receipt["flutter_version"]=="3.50.3" and receipt["dart_version"]=="3.14.3"
+assert receipt["fresh_source_aot"] and not receipt["stock_flutter_copied"]
+assert receipt["source_sha256"]==sha((SRC/"main.dart").read_bytes()) and receipt["asset_source_sha256"]==sha((SRC/"shader-probe-asset.txt").read_bytes())
+selected={}
+for f in sorted(fresh.rglob("*")):
+    assert not f.is_symlink()
+    if f.is_file():
+        n=str(f.relative_to(fresh));assert n=="App" or n=="Info.plist" or n.startswith("flutter_assets/")
+        assert not n.endswith((".dylib",".so",".framework",".a",".o",".dill",".exe")) and "kernel_blob" not in n and "Flutter.framework" not in n
+        selected[n]=f.read_bytes()
+assert set(selected)==set(receipt["files"])
+for n,r in receipt["files"].items():assert len(selected[n])==r["bytes"] and sha(selected[n])==r["sha256"]
+AOT_SHA=sha(selected["App"]);assert AOT_SHA!=BASELINE_AOT_SHA and AOT_SHA==receipt["app_aot_sha256"]
+aa=inspect(selected["App"],6)
+assert aa["platform"][:2]==(2,0xf0000) and aa["install_name"]==["@rpath/App.framework/App"] and set(aa["rpaths"])=={"@executable_path/Frameworks","@loader_path/Frameworks"}
+assert set(aa["exports"])=={"_kDartSnapshotData","_kDartSnapshotText"} and [r["path"] for r in aa["loads"]]==["/usr/lib/libSystem.B.dylib"]
+assert json.loads(selected["flutter_assets/NativeAssetsManifest.json"])["native-assets"]=={}
+assert selected["flutter_assets/assets/lab.txt"]==(SRC/"shader-probe-asset.txt").read_bytes()
+assert b"assets/lab.txt" in selected["flutter_assets/AssetManifest.bin"] and plistlib.loads(selected["Info.plist"])["MinimumOSVersion"]=="15.0"
+aot_files={"fresh":selected}
+write("fresh-source-aot-proof.json",{"receipt":receipt,"actual_aot_macho":{k:v for k,v in aa.items() if k!="defined"},"distinct_from_baseline_aot":True,"old_aot_read":False,"old_runner_read":False})
 # Actual gated hybrid framework artifact, no stock Flutter binary at all.
 pkg=zips["corrected-package"];gate=json.loads(pkg.read("corrected/diagnostic-static-gate.json"))
 assert gate["engine_revision"]==PIN and gate["source_link_run"]==53089469051 and gate["mode"]=="corrected"
@@ -286,15 +256,15 @@ write("actual-runner-linked-executable.json",{k:v for k,v in rexe.items() if k!=
 # provided complete diagnostic source framework retains public headers and
 # modules. This follows normal Flutter embedding: development header/module
 # resources are not included in the final application framework directory.
-app=ROOT/"Payload/HybridFlutter.app";(app/"Frameworks/App.framework").mkdir(parents=True)
+app=ROOT/"Payload/HybridShaderProbe.app";(app/"Frameworks/App.framework").mkdir(parents=True)
 shutil.copy2(exe,app/"Runner");(app/"Runner").chmod(0o755)
-for n,body in aot_files["prior-x86"].items():
+for n,body in aot_files["fresh"].items():
     p=app/"Frameworks/App.framework"/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(body);p.chmod(0o755 if n=="App" else 0o644)
 runtime_members=["Flutter","Info.plist","PrivacyInfo.xcprivacy","icudtl.dat"]
 for n in runtime_members:
     p=app/"Frameworks/Flutter.framework"/n;p.parent.mkdir(parents=True,exist_ok=True);data,mode=ff["Flutter.framework/"+n];p.write_bytes(data);p.chmod(mode)
     assert sha(p.read_bytes())==manifest["files"]["Flutter.framework/"+n]["sha256"]
-common=dict(CFBundleName="HybridFlutter",CFBundleDisplayName="Hybrid Flutter",CFBundleIdentifier="com.example.ioscilinuxlab",CFBundleExecutable="Runner",CFBundlePackageType="APPL",CFBundleVersion="1",CFBundleShortVersionString="1.0.0",CFBundleInfoDictionaryVersion="6.0",CFBundleSupportedPlatforms=["iPhoneOS"],MinimumOSVersion="15.0",LSRequiresIPhoneOS=True,UIDeviceFamily=[1,2],UILaunchScreen={},UISupportedInterfaceOrientations=["UIInterfaceOrientationPortrait"],UIApplicationSceneManifest={"UIApplicationSupportsMultipleScenes":False,"UISceneConfigurations":{"UIWindowSceneSessionRoleApplication":[{"UISceneConfigurationName":"Flutter Scene","UISceneDelegateClassName":"LabSceneDelegate"}]}})
+common=dict(CFBundleName="HybridShaderProbe",CFBundleDisplayName="Shader Probe",CFBundleIdentifier="com.example.ioscilinuxlab.shaderprobe",CFBundleExecutable="Runner",CFBundlePackageType="APPL",CFBundleVersion="1",CFBundleShortVersionString="1.0.0",CFBundleInfoDictionaryVersion="6.0",CFBundleSupportedPlatforms=["iPhoneOS"],MinimumOSVersion="15.0",LSRequiresIPhoneOS=True,UIDeviceFamily=[1,2],UILaunchScreen={},UISupportedInterfaceOrientations=["UIInterfaceOrientationPortrait"],UIApplicationSceneManifest={"UIApplicationSupportsMultipleScenes":False,"UISceneConfigurations":{"UIWindowSceneSessionRoleApplication":[{"UISceneConfigurationName":"Flutter Scene","UISceneDelegateClassName":"LabSceneDelegate"}]}})
 (app/"Info.plist").write_bytes(plistlib.dumps(common))
 assert sha((app/"Frameworks/Flutter.framework/Flutter").read_bytes())==FW_SHA
 assert sha((app/"Frameworks/App.framework/App").read_bytes())==AOT_SHA
@@ -303,9 +273,9 @@ assert sorted(x.name for x in (app/"Frameworks").iterdir())==["App.framework","F
 assert not (app/"embedded.mobileprovision").exists() and not (app/"Frameworks/Flutter.framework/Headers").exists()
 allfiles={str(p.relative_to(app)):{"bytes":p.stat().st_size,"sha256":sha(p.read_bytes()),"mode":oct(p.stat().st_mode&0o777)} for p in sorted(app.rglob("*")) if p.is_file()}
 # Runtime-only IPA includes the exact executable and both frameworks.
-tarout=OUT/"HybridFlutter.app.tar.gz"
+tarout=OUT/"HybridShaderProbe.app.tar.gz"
 with tarfile.open(tarout,"w:gz") as tar:tar.add(app,arcname=app.name)
-ipa=OUT/"HybridFlutter-unsigned.ipa"
+ipa=OUT/"HybridShaderProbe-unsigned.ipa"
 with zipfile.ZipFile(ipa,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
     for p in sorted(app.rglob("*")):
         if p.is_file():z.write(p,arcname="Payload/"+app.name+"/"+str(p.relative_to(app)))
@@ -316,10 +286,10 @@ with zipfile.ZipFile(ipa) as z:
 with tarfile.open(tarout,"r:gz") as tar:
     assert {m.name for m in tar.getmembers() if m.isfile()}=={app.name+"/"+n for n in allfiles}
     for n,row in allfiles.items():assert sha(tar.extractfile(app.name+"/"+n).read())==row["sha256"]
-proof={"schema":"unsigned-hybrid-flutter-typed-shaders-device-app-v2","scope":"actual linked native iPhoneOS app, hybrid source framework and exact source AOT, no signing/provisioning or runtime proof","engine_revision":PIN,"flutter_version":"3.50.3","dart_version":"3.14.3","framework_artifact":18382060815,"framework_tar_sha256":sha(tb),"framework_binary_sha256":FW_SHA,"original_linux_aot_artifacts":[18203345640,18201803937],"selected_aot_source":"prior-x86","app_aot_sha256":AOT_SHA,"actual_runner_sha256":rexe["sha256"],"runner_object_sha256":ro["sha256"],"header_module_compile_exit":0,"actual_strict_executable_link_exit":0,"strict_undefined_policy":"error","old_stock_flutter_extracted":False,"old_runner_extracted":False,"mac_only_translation":True,"baseline_app_artifact_id":18381146165,"strict_relinked_runner_byte_identical":True,"shader_abi_admission_sha256":"7066925a4e88643708f5928c8b9bc52b40abfd935da13d380e06d82314129043","typed_shader_payload_hashes_and_counts":expected_payloads,"apple_sdk_used_on_linux":False,"provider_interfaces_are_observed_declarations_only":True,"framework_runtime_members":runtime_members,"source_headers_and_modules_kept_in_separate_diagnostic_package":True,"original_canonical_targets":3035,"actual_selected_profile_slots":3073,"generated_shader_payload_runtime_verified":False,"gpu_runtime_verified":False,"physical_device_runtime_verified":False,"app_store_or_production_validated":False,"voucher_SPI_not_app_safe":True,"app_files":allfiles,"archives":{p.name:{"bytes":p.stat().st_size,"sha256":sha(p.read_bytes())} for p in (tarout,ipa)}}
+proof={"schema":"unsigned-hybrid-flutter-typed-shaders-graphics-probe-v1","scope":"actual linked native iPhoneOS app, hybrid source framework and exact source AOT, no signing/provisioning or runtime proof","engine_revision":PIN,"flutter_version":"3.50.3","dart_version":"3.14.3","framework_artifact":18382060815,"framework_tar_sha256":sha(tb),"framework_binary_sha256":FW_SHA,"fresh_source_aot_generated_this_workflow":True,"selected_aot_source":"fresh-pinned-linux-x64","previous_aot_reused":False,"app_aot_sha256":AOT_SHA,"actual_runner_sha256":rexe["sha256"],"runner_object_sha256":ro["sha256"],"header_module_compile_exit":0,"actual_strict_executable_link_exit":0,"strict_undefined_policy":"error","old_stock_flutter_extracted":False,"old_runner_extracted":False,"mac_only_translation":True,"baseline_app_artifact_id":18381146165,"strict_relinked_runner_byte_identical":True,"shader_abi_admission_sha256":"7066925a4e88643708f5928c8b9bc52b40abfd935da13d380e06d82314129043","typed_shader_payload_hashes_and_counts":expected_payloads,"apple_sdk_used_on_linux":False,"provider_interfaces_are_observed_declarations_only":True,"framework_runtime_members":runtime_members,"source_headers_and_modules_kept_in_separate_diagnostic_package":True,"original_canonical_targets":3035,"actual_selected_profile_slots":3073,"generated_shader_payload_runtime_verified":False,"gpu_runtime_verified":False,"physical_device_runtime_verified":False,"app_store_or_production_validated":False,"voucher_SPI_not_app_safe":True,"app_files":allfiles,"archives":{p.name:{"bytes":p.stat().st_size,"sha256":sha(p.read_bytes())} for p in (tarout,ipa)}}
 write("unsigned-hybrid-device-app-proof.json",proof)
 (OUT/"SHA256SUMS").write_text("".join(f"{sha(p.read_bytes())}  {p.name}\n" for p in (tarout,ipa)))
 for n in ("LICENSE","LICENSE.flutter-source","LICENSE.icu-source"):shutil.copy2(stage/n,OUT/n)
 shutil.copy2(SRC/"README.md",OUT/"README-SIGN-AND-TEST.md");shutil.copy2(SRC/"sign-device-app.sh",OUT/"sign-device-app.sh")
-shutil.copy2(SRC/"Runner.m",OUT/"Runner.m");shutil.copy2(SRC/"main.dart",OUT/"main.dart")
-print("ACTUAL_UNSIGNED_HYBRID_TYPED_SHADER_DEVICE_APP_CREATED",json.dumps({"runner_sha256":rexe["sha256"],"app_aot_sha256":AOT_SHA,"framework_sha256":FW_SHA,"actual_runtime_verified":False,"archives":proof["archives"]}),flush=True)
+shutil.copy2(SRC/"Runner.m",OUT/"Runner.m");shutil.copy2(SRC/"main.dart",OUT/"main.dart");shutil.copy2(SRC/"graphics-source-paths.json",OUT/"graphics-source-paths.json")
+print("ACTUAL_UNSIGNED_HYBRID_GRAPHICS_PROBE_APP_CREATED",json.dumps({"runner_sha256":rexe["sha256"],"app_aot_sha256":AOT_SHA,"framework_sha256":FW_SHA,"actual_runtime_verified":False,"archives":proof["archives"]}),flush=True)
