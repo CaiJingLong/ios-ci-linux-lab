@@ -1,0 +1,45 @@
+name: Flutter 3.47.9 30 Dart VM root targets 98:128 with actual retained Perfetto config and pinned C++ headers from retained graph
+on:
+  push:
+    branches: [engine-3479-dart-vm-root98-128-packed]
+    paths:
+      - 'engine-3479-dart-vm-root98-128-packed/**'
+      - '.github/workflows/engine-3479-dart-vm-root98-128-packed.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  dart-platform-bin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Hydrate exact older link graph artifact, verify and preserve command identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/engine-3479-verified-plan"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18380045030" > "$RUNNER_TEMP/older-plan-meta.json"
+          jq -e '.id==18380045030 and .expired==false and .workflow_run.id==53084315638 and .digest=="sha256:5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e"' "$RUNNER_TEMP/older-plan-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18380045030/zip" > "$RUNNER_TEMP/older-graph.zip"
+          echo "5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e  $RUNNER_TEMP/older-graph.zip" | sha256sum -c
+          unzip -tq "$RUNNER_TEMP/older-graph.zip"
+          unzip -q "$RUNNER_TEMP/older-graph.zip" -d "$RUNNER_TEMP/engine-3479-verified-plan"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18380607173/zip" > "$RUNNER_TEMP/older-perfetto-config.zip"
+          echo "8f16da1093ea470d65e8be47bfd2d41b298411deb65a0cd9246d73d179ff5bc7  $RUNNER_TEMP/older-perfetto-config.zip" | sha256sum -c
+          unzip -p "$RUNNER_TEMP/older-perfetto-config.zip" 'retained-generated/gen/flutter/third_party/dart/third_party/perfetto/src/build_config/perfetto_build_flags.h' > "$RUNNER_TEMP/engine-3479-verified-plan/perfetto_build_flags.h"
+          unzip -p "$RUNNER_TEMP/older-perfetto-config.zip" perfetto-build-flags.exact.rsp > "$RUNNER_TEMP/engine-3479-verified-plan/perfetto-build-flags.exact.rsp"
+      - name: Compile only 30 Dart VM root targets 98:128 using retained actual generated config from pinned older source
+        run: |
+          python3 -m py_compile engine-3479-dart-vm-root98-128-packed/{compile,fetch-deps}.py
+          bash engine-3479-dart-vm-root98-128-packed/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: engine-3479-dart-vm-root98-128-packed-modified-header
+          path: lab-output/engine-3479-dart-vm-root98-128-packed
+          retention-days: 90
+          if-no-files-found: error
