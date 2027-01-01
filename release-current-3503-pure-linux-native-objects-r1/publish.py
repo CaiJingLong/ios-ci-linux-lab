@@ -22,24 +22,20 @@ def safe(name):
  q=pathlib.PurePosixPath(name);return not q.is_absolute() and ".." not in q.parts and "\0" not in name
 def url_into(u,p):
  subprocess.run(["curl","-fLsS","--retry","3","--max-time","120",u,"-o",str(p)],check=True,timeout=150)
-# Existing authorized owner-created prerelease draft. Read-only admission before cache payload.
+# Existing owner draft, exact one previously verified notice only. Never recreate/overwrite.
 EXPECTED_BRANCH="engine-strict-partial-link-3035-swift56-os-frontier"
 matches=[r for r in api(f"repos/{REPO}/releases?per_page=100") if r["tag_name"]==TAG and r["draft"]]
-assert len(matches)==1,("exact owner-created draft not accessible",len(matches))
-draft=matches[0];rid=draft["id"];assert draft["prerelease"] and not draft["assets"] and draft["target_commitish"] in (EXPECTED_BRANCH,EXPECTED_HEAD)
+assert len(matches)==1
+draft=matches[0];rid=draft["id"];assert rid==506818141 and draft["prerelease"] and len(draft["assets"])==1 and draft["target_commitish"] in (EXPECTED_BRANCH,EXPECTED_HEAD)
 if draft["target_commitish"]==EXPECTED_BRANCH:assert api(f"repos/{REPO}/branches/{EXPECTED_BRANCH}")["commit"]["sha"]==EXPECTED_HEAD
 assert api(f"repos/{REPO}/releases/{rid}")["id"]==rid
 check=json.loads(gh("release","view",TAG,"--repo",REPO,"--json","isDraft,isPrerelease,tagName,url"))
 assert check["isDraft"] and check["isPrerelease"] and check["tagName"]==TAG
-jwrite(O/"existing-draft-read-admission.json",{"release_id":rid,"target":EXPECTED_HEAD,"tag":TAG,"draft":True,"initial_asset_count":0,"no_cache_downloaded":True})
-print("EXISTING_OWNER_DRAFT_READ_VERIFIED",rid,flush=True)
-notice=A/"Flutter-engine-BSD-LICENSE.txt"
-url_into(f"https://raw.githubusercontent.com/flutter/flutter/{ENGINE}/engine/src/flutter/LICENSE",notice)
-assert notice.stat().st_size==1519 and fsha(notice)=="89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
-subprocess.run(["gh","release","upload",TAG,str(notice),"--repo",REPO],check=True,timeout=90)
-d=api(f"repos/{REPO}/releases/{rid}");assert d["draft"] and len(d["assets"])==1 and d["assets"][0]["name"]==notice.name and d["assets"][0]["digest"]=="sha256:"+fsha(notice)
-jwrite(O/"draft-write-admission.json",{"release_id":rid,"target":EXPECTED_HEAD,"tag":TAG,"no_cache_downloaded":True,"notice_write_verified":True})
-print("DRAFT_ADMITTED",rid,flush=True)
+notice=A/"Flutter-engine-BSD-LICENSE.txt";prior=draft["assets"][0];assert prior["name"]==notice.name and prior["size"]==1519 and prior["digest"]=="sha256:89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+subprocess.run(["gh","release","download",TAG,"--repo",REPO,"--dir",str(A),"--pattern",notice.name],check=True,timeout=90)
+assert notice.stat().st_size==1519 and fsha(notice)==prior["digest"].split(":")[1]
+jwrite(O/"existing-draft-notice-readback-admission.json",{"release_id":rid,"target":EXPECTED_HEAD,"tag":TAG,"draft":True,"initial_asset_count":1,"exact_prior_notice_id":prior["id"],"no_cache_downloaded":True})
+print("EXISTING_OWNER_DRAFT_NOTICE_READBACK_VERIFIED",rid,flush=True)
 
 import urllib.request,zipfile,io,json,hashlib,collections
 SHA=lambda b:hashlib.sha256(b).hexdigest()
@@ -195,6 +191,7 @@ with tarfile.open(pack,"r:gz") as tf:
  assert len(tf.getmembers())==152 and set(tf.getnames())=={"payload-manifest.json",*[x["payload"] for x in actual.values()]}
  for h,r in actual.items():
   m=tf.getmember(r["payload"]);b=tf.extractfile(m).read();assert m.isfile() and len(b)==r["bytes"];validate(b,selected[h])
+assert pack.stat().st_size==22540616 and fsha(pack)=="95fcec3d94cd95ce78f177b7394cb42e6e86629e1fee6d3bd6d05a5bcdd6831d"
 jwrite(O/"selected-native-companion-audit.json",{"selected_payloads":len(actual),"source_zips":len(sources),"source_zip_bytes":result["source_zip_bytes"],"native_slots":3072,"canonical_release_hashes":4904,"generated_shader_source_release_hashes":len(shader_hashes),"pack_sha256":fsha(pack),"pack_bytes":pack.stat().st_size,"all_payloads_independently_readback":True,"no_published_duplicates":True,"no_sdk_or_provider_projections":True,"no_macos_translation":True})
 # Factual original link contract only. Never copy the source-port header or link projection file.
 facts={"engine":ENGINE,"historical_strict_run":52980983662,"historical_strict_artifact":18337320300,"historical_strict_zip_sha256":"598c39744d7494d9ea95e89ee8a96e1fe8ac0682f91a117bc5978114bf6a85e2","selected_source_profile_targets":3072,"historical_result":"actual Linux native and mixed strict link both failed, one unresolved Translation class","canonical_release":"https://github.com/CaiJingLong/ios-ci-linux-lab/releases/tag/lab-engine-v3.50.3-pure-linux-build-cache-r1","shader_source_release":"https://github.com/CaiJingLong/ios-ci-linux-lab/releases/tag/lab-engine-v3.50.3-pure-linux-shader-data-r1","historical_exact_link_flags":J("original-link-flags.json"),"commands":[J("native-batched-source-profile.command.json"),J("raw-ir-batched-source-profile.command.json")],"observed_unresolved":[z.read("native-batched-source-profile.undefined.txt").decode(),z.read("raw-ir-batched-source-profile.undefined.txt").decode()],"supplemental_compiler_rt":J("supplemental-compiler-rt-provider.json"),"supplemental_archive_member_proof":archive,"actual_generated_payloads":[{k:r[k] for k in ("target","native_sha256","original_sha256","payload_sha256","payload_bytes","producer_artifact","producer_artifact_zip_sha256","payload_mtlb_profile")} for r in J("actual-generated-shader-payload-variants.json")["payloads"]],"separate_corrected_AX_source_port":{"artifact":18415165317,"native_sha256":corrected_ax["sha256"],"scope":"Actual Linux-built observed weak getter ABI replacement, tested in hybrid v3, not part of historical pure strict selection."},"provider_projection_files_excluded":True,"mac_translation_excluded":True,"device_runtime_verified":False,"voucher_adopt_upstream_runtime_SPI":True}
@@ -204,7 +201,7 @@ jwrite(A/"historical-pure-linux-strict-replay-facts.json",facts)
 license_asset=A/"Flutter-3.50.3-THIRD-PARTY-LICENSES.txt"
 url_into("https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-pure-linux-build-cache-r1/"+license_asset.name,license_asset)
 assert license_asset.stat().st_size==1331982 and fsha(license_asset)=="0d5050142d6b4605704d8844fcd5656ac23e718cf8f7d1e41149950da5edb4ef"
-notices=[{"repo":"swiftlang/swift","ref":"51bb1b87378c36f0b1dc9cfbb5491d6bb4af3ac2","path":"LICENSE.txt","name":"Swift-LICENSE.txt","blob":"61b0c78195f2d00acaf658000eeca6ad406a3a29","len":11751},{"repo":"llvm/llvm-project","ref":"07d67299a15ce03b053736e2d31a668ee0576987","path":"compiler-rt/LICENSE.TXT","name":"compiler-rt-LICENSE.txt","blob":"5a79a1b9d5cb0af9a779751f07033e44ca3b14d8","len":16708},{"repo":"xenios-jp/spirv2air","ref":"b8075d8e5ed43f5f0f4c2554629226daffb13370","path":"LICENSE","name":"spirv2air-LICENSE.txt","blob":"18bfaaf5ec613e1cb0d08ec9307f0392416c877d","len":1505},{"repo":"KhronosGroup/SPIRV-Headers","ref":"ce4f29cd5a7b810166292fcf2bb0f7fb9918c60e","path":"LICENSE","name":"SPIRV-Headers-LICENSE.txt","blob":"a63e9c620ee123267192113ab0be3814782ba909","len":23499},{"repo":"kolabs-dev/isim","ref":"a9d8a1b82ef570e925c3d950706c8e8447f59a91","path":"LICENSE","name":"isim-v0.36.0-LICENSE.txt","blob":"d645695673349e3947e8e5ae42332d0ac3164cd7","len":11358},{"repo":"kolabs-dev/isim","ref":"a9d8a1b82ef570e925c3d950706c8e8447f59a91","path":"NOTICE","name":"isim-v0.36.0-NOTICE.txt","blob":"30e12710d5b226e67495ed5162c81abb8b274574","len":675}]
+notices=[{"repo":"swiftlang/swift","ref":"51bb1b87378c36f0b1dc9cfbb5491d6bb4af3ac2","path":"LICENSE.txt","name":"Swift-LICENSE.txt","blob":"61b0c78195f2d00acaf658000eeca6ad406a3a29","len":11751},{"repo":"llvm/llvm-project","ref":"07d67299a15ce03b053736e2d31a668ee0576987","path":"compiler-rt/LICENSE.TXT","name":"compiler-rt-LICENSE.txt","blob":"5a79a1b9d5cb0af9a779751f07033e44ca3b14d8","len":16708},{"repo":"xenios-jp/spirv2air","ref":"b8075d8e5ed43f5f0f4c2554629226daffb13370","path":"LICENSE","name":"spirv2air-LICENSE.txt","blob":"18bfaaf5ec613e1cb0d08ec9307f0392416c877d","len":1505},{"repo":"KhronosGroup/SPIRV-Headers","ref":"ce4f29cd5a7b810166292fcf2bb0f7fb9918c60e","path":"LICENSE","name":"SPIRV-Headers-LICENSE.txt","blob":"a63e9c620ee123267192113ab0be3814782ba909","len":23503},{"repo":"kolabs-dev/isim","ref":"a9d8a1b82ef570e925c3d950706c8e8447f59a91","path":"LICENSE","name":"isim-v0.36.0-LICENSE.txt","blob":"d645695673349e3947e8e5ae42332d0ac3164cd7","len":11358},{"repo":"kolabs-dev/isim","ref":"a9d8a1b82ef570e925c3d950706c8e8447f59a91","path":"NOTICE","name":"isim-v0.36.0-NOTICE.txt","blob":"30e12710d5b226e67495ed5162c81abb8b274574","len":675}]
 for n in notices:
  p=A/n["name"];url_into(f"https://raw.githubusercontent.com/{n['repo']}/{n['ref']}/{n['path']}",p)
  b=p.read_bytes();assert len(b)==n["len"] and hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==n["blob"],n
