@@ -15,6 +15,16 @@ ALTERNATES_BLOB="69b1fb2fb0593c09e139cbdd7d2a0de3c86ce49e"
 COMPUTE_LOCK_BLOB="016a3b489c6202edefd38cc42ab058a44063c028"
 COMPUTE_MANIFEST_SHA="770e97b98bc10e5f12fad89137374b13234aad4217ade842a948cf6fa082331b"
 COMPUTE_SOURCE_ADMISSION_SHA="5939ba2e4ddd17fb91f57134ddc2e8830b1279fe7302ea06269ff5d91afe36e4"
+# Producer rows from these exact three batches predate canonical_eligible.
+# Their pinned summary explicitly declares compatibility-header profile, and
+# every selected actual row says modified_header_profile=true. The compact
+# receipt expressly denies canonical credit. This is a conservative schema
+# translation only; no producer flag is fabricated in artifact bytes.
+COMPACT_MISSING_CANONICAL={
+18412611795:("247bfaf68d432d5b6ff98a592307715225e99d71f2144281db0df3cf73c90261","35fb63adf07e1d56eb0dd969099911ce4d5d00e2b478f88ebfecdcafd462d303",25),
+18413880256:("f2f7f8ea7b4624aa200c8b5657afff90d491a8e1bc24a98e56c18f6c0f8f3dbe","9f9aa7d72d0ece4f052fa425087e0e61498e04016d3d7fcb3037e833cf08c35d",54),
+18413885883:("7be5dcf605b86d2e1a27799bae0e97b5a1e9d2eb2b17f3e693415970e0e85155","a86e34bbc5a4a6a86be4233eee973bb08966b4b1f6cf8925f3cad4d18e917d9f",4)}
+COMPACT_CONSERVATIVE_CREDIT="Retained exact target-slot identity under actual modified Linux profile; not canonical SDK/native Swift or strict-link success"
 HERE=pathlib.Path(__file__).resolve().parent
 def require(ok,msg):s.require(ok,msg)
 def blob(b):return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
@@ -79,6 +89,8 @@ def metadata(provider,checkpoint):
     compact={}
     for f in idx["files"]:
         rec=c.checked_compact(f,compressed[f["path"]])
+        if f["artifact_id"] in COMPACT_MISSING_CANONICAL:
+            require(rec["profile_credit"]==COMPACT_CONSERVATIVE_CREDIT,"compact classification does not explicitly deny canonical credit")
         for row in rec["rows"]:
             require(row["target"] not in compact,"duplicate compact receipt")
             compact[row["target"]]=row
@@ -117,9 +129,38 @@ def full_compact(z,names,candidate,compact,g):
             and sm["payload_layout"]=="tar.zst","actual packed producer summary mismatch")
     packed=p.pack_info({"container_sha256":sm["packed_payload_sha256"],"tar_sha256":sm["inner_tar_sha256"],
                         "packed_payload_bytes":sm["packed_payload_bytes"],"packed_members":sm["packed_members"]})
-    return {**candidate,"source_schema":"compact","packed":packed,"manifest_sha256":p.sha(raw),
+    result={**candidate,"source_schema":"compact","packed":packed,"manifest_sha256":p.sha(raw),
             "summary_member":full_summary,"summary_sha256":p.sha(smr),
             "historical_driver_sha256":hd,"actual_driver_sha256":dd}
+    aid=candidate["artifact"]["artifact_id"]
+    if aid in COMPACT_MISSING_CANONICAL:
+        mh,sh,count=COMPACT_MISSING_CANONICAL[aid]
+        require(p.sha(raw)==mh and p.sha(smr)==sh and "canonical_eligible" not in actual
+                and actual["modified_header_profile"] is True and compact[t]["modified_header_profile"] is True
+                and candidate["canonical_eligible"] is False and candidate["profile"]=="source-header-profile-compact"
+                and sm["source_changed"] is False and sm["profile"]=="exact source/driver under public source-backed compatibility declarations; no licensed SDK"
+                and sm["actual_system_framework_link"] is False and sm["device_runtime_verified"] is False,
+                "missing canonical field without exact verified conservative evidence: "+t)
+        result["conservative_missing_canonical_field"]={"artifact_id":aid,"manifest_sha256":mh,"summary_sha256":sh,"expected_rows":count,"canonical_credit":0}
+    return result
+
+def verify_candidate_manifest(z,cand,cache):
+    adapter=cand.get("conservative_missing_canonical_field")
+    if adapter is not None and cand["manifest"] not in cache:
+        raw=a.read_small(z,cand["manifest"]);rows=p.json_data(raw)
+        require(p.sha(raw)==adapter["manifest_sha256"] and isinstance(rows,list),"conservative manifest lock changed")
+        indexed={};count=0
+        for row in rows:
+            t=p.path(row["target"],target=True);require(t not in indexed,"duplicate actual compact producer row")
+            if row["status"]=="verified-native-and-raw":
+                require("canonical_eligible" not in row and row["modified_header_profile"] is True,"canonical omission not exact producer schema")
+                # Retain original bytes as the verified manifest; classify only
+                # this reviewed row noncanonical in the transient check view.
+                indexed[t]={**row,"canonical_eligible":False};count+=1
+            else:indexed[t]=row
+        require(count==adapter["expected_rows"],"conservative classification count differs")
+        cache[cand["manifest"]]=(raw,False,indexed)
+    a.verify_manifest(z,cand,cache)
 
 def verify_replacement(z,candidate,compact,base_rows,g):
     t=candidate["target"];actual=p.json_data(a.read_small(z,candidate["manifest"]))
@@ -200,7 +241,10 @@ def payload_admission(provider,stage,scratch,g,selected,compact,base_rows):
                     cand=full_compact(z,names,cand,compact,g)
                 elif cand["source_schema"]=="explicit-cabi-replacement":
                     verify_replacement(z,cand,compact,base_rows,g)
-                if aid!=REFLECTION_ID:a.verify_manifest(z,cand,cache)
+                if aid!=REFLECTION_ID:verify_candidate_manifest(z,cand,cache)
+                if cand.get("conservative_missing_canonical_field") and not any(rr.get("artifact_id")==aid for rr in schema_receipts):
+                    schema_receipts.append(cand["conservative_missing_canonical_field"])
+                    print("VERIFIED_NONCANONICAL_SCHEMA_CLASSIFICATION",aid,flush=True)
                 normalized[t]=cand;verified_manifests.add(t)
             rows=[normalized.get(cand["target"],cand) for cand in payload[aid]]
             if not rows:continue
