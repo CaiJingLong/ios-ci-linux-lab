@@ -238,7 +238,7 @@ def verified_link(stage,g,admitted,toolchain,export_path,command_raw,provider,su
         require(not output.exists() and not map_path.exists(),"old link output already exists")
         # Preserve relative original filelist order; support objects explicitly
         # follow original entries, then actual old observed provider load order.
-        args=[ld,"-dylib","-arch","arm64","-platform_version","ios","15.0","15.0","-install_name","@rpath/Flutter.framework/Flutter",
+        args=[ld,"--error-limit=0","-dylib","-arch","arm64","-platform_version","ios","15.0","15.0","-install_name","@rpath/Flutter.framework/Flutter",
               "-application_extension","-dead_strip","-unexported_symbols_list",str(pathlib.Path(export_path).resolve()),
               "-undefined","error","-filelist",str(pth/rsp),"-why_load","-map",str(map_path),"-o",str(output)]+[str(f.resolve()) for _,f in support]+ifaces+runtime_args
         require("-flat_namespace" not in args and "dynamic_lookup" not in args and "-U" not in args and "-all_load" not in args,"unresolved coercion forbidden")

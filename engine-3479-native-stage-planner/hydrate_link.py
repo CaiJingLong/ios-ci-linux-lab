@@ -6,6 +6,7 @@ import admission as a
 import strict_native as s
 import checkpoint_adapter as c
 import strict_execute as e
+import stage_snapshot as snapshot
 
 REPO="CaiJingLong/ios-ci-linux-lab"
 GRAPH={"artifact_id":p.GRAPH_ARTIFACT,"zip_bytes":707975,"zip_sha256":"5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e","expires_at":None}
@@ -345,6 +346,7 @@ def main():
     for key in ("checkpoint","toolchain-zip","toolchain-root","export-list","scratch","output"):
         ap.add_argument("--"+key,type=pathlib.Path,required=True)
     ap.add_argument("--execute-real-strict",action="store_true")
+    ap.add_argument("--snapshot-output",type=pathlib.Path,help="optional separately retained verified native-stage snapshot (<=1 GB)")
     args=ap.parse_args()
     require(args.execute_real_strict,"explicit actual diagnostic switch required")
     out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
@@ -367,6 +369,16 @@ def main():
         print("ALL_NATIVE_3070_ADMITTED",manifest["native_bytes_admitted"],len(support),flush=True)
         result=e.verified_link(stage,g,manifest,tool,args.export_list,command,provider,support,out,authorized=True)
         e.write_json(out/"download-summary.json",{"actual_requests":provider.requests,"downloaded_bytes":provider.bytes,"previous_artifacts_modified":False})
+        if args.snapshot_output is not None:
+            # Strict results already written. Snapshot is optional; a snapshot
+            # failure cannot hide or change actual linker exit status.
+            try:
+                saved=snapshot.create_snapshot(stage,g,manifest,tool,support,out,args.snapshot_output.resolve())
+                e.write_json(out/"snapshot-status.json",{"snapshot_verified":True,**saved})
+                print("STAGE_SNAPSHOT_VERIFIED",saved["container_bytes"],saved["container_sha256"],flush=True)
+            except Exception as exc:
+                e.write_json(out/"snapshot-status.json",{"snapshot_verified":False,"reason":str(exc),"strict_results_preserved":True})
+                print("OPTIONAL_STAGE_SNAPSHOT_SKIPPED",str(exc),flush=True)
         print("STRICT_LINK_RESULTS",[(r["profile"],r["exit"]) for r in result],flush=True)
         # Diagnostic linker nonzero is valid evidence; job reports failure while retaining logs.
         return 0 if all(r["strict_undefined_error_link"] for r in result) else 2
