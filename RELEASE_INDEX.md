@@ -33,6 +33,7 @@ Only releases with verified public downloads appear here. Source-to-output prove
 | 3.47.9 | pure-linux | device-app | r1 | [lab-engine-v3.47.9-pure-linux-device-app-r1](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/tag/lab-engine-v3.47.9-pure-linux-device-app-r1) | Actual final unsigned IPA, Linux-native Runner/Engine/AOT; signing and runtime instructions |
 | 3.47.9 | pure-linux | aot | r1 | [lab-engine-v3.47.9-pure-linux-aot-r1](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/tag/lab-engine-v3.47.9-pure-linux-aot-r1) | Independently reusable exact old App AOT, native object/kernel/assets; not installable |
 | 3.50.3 | hybrid | framework | r1 | [lab-engine-v3.50.3-hybrid-framework-r1](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/tag/lab-engine-v3.50.3-hybrid-framework-r1) | Corrected v3 complete strict Framework; genuine Mac Translation only, not pure Linux |
+| 3.50.3 | hybrid | device-app | r1 | [lab-engine-v3.50.3-hybrid-device-app-r1](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/tag/lab-engine-v3.50.3-hybrid-device-app-r1) | Corrected v3 unsigned test IPA; authentic Mac Translation only, not pure Linux; physical test pending |
 
 ### Asset receipts
 
@@ -117,6 +118,22 @@ The validation archives contain selected factual metadata only, not SDK files, g
 | [mac-translation-source-only-receipt.json](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-hybrid-framework-r1/mac-translation-source-only-receipt.json) | 1,552 | `3e247165f0118a0fbb266fe252b52a5c7dadf0b74e7f690f409fd228cba5b797` | Corrected current hybrid Framework 53172830306 / 18415112192 |
 | [PROVENANCE.json](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-hybrid-framework-r1/PROVENANCE.json) | 6,818 | `2f16fd08ca22c1b4b582278705b98f6aeed7dca1ae8f0a8ba1c8426305886cf7` | Corrected current hybrid Framework 53172830306 / 18415112192 |
 | [THIRD-PARTY-NOTICES.zip](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-hybrid-framework-r1/THIRD-PARTY-NOTICES.zip) | 149,531 | `06369d9d224571ec2509010bce99a0e4010679428677590332455de0843684b6` | Corrected current hybrid Framework 53172830306 / 18415112192 |
+
+### Corrected current hybrid v3 unsigned App
+
+[Existing draft continuation 53185536604](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/53185536604) verified all 9 public assets, actual tag dereferences exact source producer 354daed1b31bb0edaa13691742cb11054ad99606. An earlier create request was denied; authorized draft continuation succeeded without changing repository permissions. This is an explicitly hybrid App with one authentic Mac-compiled Translation source object in the Engine. Development signing and real iPhone launch/Metal/Translation still pending.
+
+| Asset | Bytes | SHA-256 | Provenance |
+|---|---:|---|---|
+| [actual-linked-framework-ax-selector-proof.json](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-hybrid-device-app-r1/actual-linked-framework-ax-selector-proof.json) | 1,427 | `9bee37ec27d40c255bbac7710580483f5afbd62c523f9321a6c321c05b90344a` | Corrected current v3 hybrid App 53173174433 / 18414367842 |
+| [actual-linked-framework-shader-byte-readback.json](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-hybrid-device-app-r1/actual-linked-framework-shader-byte-readback.json) | 835 | `a1de7f11cab3c94ed3f96b5f744c78e44fb0a05ad00ab10721b30bec771cb27c` | Corrected current v3 hybrid App 53173174433 / 18414367842 |
+| [HybridFlutter-unsigned.ipa](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-hybrid-device-app-r1/HybridFlutter-unsigned.ipa) | 7,406,839 | `229e6b7a3eb1cf5cb7b62e2f8e1e247a03016248d71a1ff6b19ed8956255d346` | Corrected current v3 hybrid App 53173174433 / 18414367842 |
+| [PROVENANCE.json](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-hybrid-device-app-r1/PROVENANCE.json) | 8,098 | `6a9090115958396a571f9cc4ad62d8ec422adb4899f1ace5634d351aee9b39a9` | Corrected current v3 hybrid App 53173174433 / 18414367842 |
+| [README-RELEASE.md](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-hybrid-device-app-r1/README-RELEASE.md) | 1,737 | `1949da85b483594dd6cba6d234fedb7ea5abf13a0b5c071ef14ee020e6f9f1ad` | Corrected current v3 hybrid App 53173174433 / 18414367842 |
+| [README-SIGN-AND-TEST.md](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-hybrid-device-app-r1/README-SIGN-AND-TEST.md) | 4,791 | `4147b52890c47c520ec125a5051508106813bd6a57d677ca62b3353bff1ec747` | Corrected current v3 hybrid App 53173174433 / 18414367842 |
+| [sign-device-app.sh](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-hybrid-device-app-r1/sign-device-app.sh) | 2,317 | `dff3bfa584c843bf108b51b705770a705961aa4118e684a04fe3a00d1dd3d71f` | Corrected current v3 hybrid App 53173174433 / 18414367842 |
+| [THIRD-PARTY-NOTICES.zip](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-hybrid-device-app-r1/THIRD-PARTY-NOTICES.zip) | 149,531 | `06369d9d224571ec2509010bce99a0e4010679428677590332455de0843684b6` | Corrected current v3 hybrid App 53173174433 / 18414367842 |
+| [unsigned-hybrid-device-app-proof.json](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-hybrid-device-app-r1/unsigned-hybrid-device-app-proof.json) | 5,786 | `9f9944e9a0a8acbb251a42bca3d78486490abc375b2f0527821d2043fc0a60ac` | Corrected current v3 hybrid App 53173174433 / 18414367842 |
 
 ## Consumers
 
