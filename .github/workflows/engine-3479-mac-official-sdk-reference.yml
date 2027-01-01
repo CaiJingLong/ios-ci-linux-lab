@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - name: Verify exact staged native snapshot and actual SDK link, then 63 real symbol probes
+      - name: Verify same snapshot including actual Apple ar index normalization, then official SDK reference and 63 symbol probes
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
