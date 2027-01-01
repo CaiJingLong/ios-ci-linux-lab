@@ -16,6 +16,122 @@ replay=ArtifactInputs.from_env(ROOT)
 inputs=replay.inputs
 def fetch(id,digest,expected_size=None,run=None,head=None):
     return replay.fetch(id,digest,expected_size,run,head)
+# Hybrid lane: actual Apple compiler object from one exact upstream source,
+# independently pinned source and artifact. Never copy SDK files or stock binary.
+translation_t="obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/TranslateViewController.o"
+translation_h="99f3ecd5375de6f7b940f18592975793c56817e11f0838645fe55fa260c09229"
+translation_aid=18379206379
+translation_zip=fetch(translation_aid,"8f91793b8e4b37470c72afb36d9bb1005eb8886181234625a233ce00655edc50",58714,53083865213,"5946d8da5e21dd974a591749b51b8cf514801b80")
+with zipfile.ZipFile(translation_zip) as z:
+    translation_receipt=json.loads(z.read("receipt.json"))
+    translation_native=json.loads(z.read("native-macho.json"))
+    translation_linked=json.loads(z.read("strict-link-macho.json"))
+    translation_body=z.read("TranslateViewController.o")
+    source=z.read("TranslateViewController.swift")
+    assert sha(source)==translation_receipt["source_sha256"]=="e10082e1e4b397e725a5c5d68c77737535e0ce578313981030f93aff45a06c7a"
+    assert hashlib.sha1(b"blob "+str(len(source)).encode()+b"\0"+source).hexdigest()=="5ff136c945ce321288096f07a7b1a796327bbf15"
+    assert translation_receipt["engine_pin"]=="95122026668d749d712dbdb069255e7385e5029f"
+    assert translation_receipt["historical_native_target"]==translation_t and translation_receipt["historical_module"]=="InternalFlutterSwift"
+    assert translation_receipt["historical_flags"]==["-target","arm64-apple-ios15.0","-swift-version","5","-Osize","-g"]
+    assert translation_receipt["modified_profile"] and translation_receipt["canonical_original_batch_credit"]==0
+    assert not translation_receipt["sdk_files_uploaded"] and not translation_receipt["full_flutter_engine_built"] and not translation_receipt["device_runtime_tested"]
+    assert translation_receipt["generated_bridge_consumer_success"] and translation_receipt["strict_isolated_sdk_link_success"]
+    assert len(translation_body)==83608==translation_receipt["native_object_size"] and sha(translation_body)==translation_h==translation_receipt["native_object_sha256"]==translation_native["sha256"]
+    assert translation_native["cpu"]=="0x100000c" and translation_native["filetype"]==1 and translation_native["platform"]==2 and translation_native["minos"]=="15.0.0"
+    assert translation_linked["filetype"]==6 and translation_linked["platform"]==2 and translation_linked["minos"]=="15.0.0"
+    assert len(translation_native["linker_options"])==65
+    translation_undefined={r["name"]:r for r in translation_native["undefined_external"]}
+    translation_defined={r["name"]:r for r in translation_native["defined_external"]}
+    translation_linked_undefined={r["name"]:r for r in translation_linked["undefined_external"]}
+    assert len(translation_undefined)==125 and len(translation_defined)==124 and len(translation_linked_undefined)==157
+    assert all(translation_defined[n]["private_external"] for n in ("_OBJC_CLASS_$_FlutterTranslateViewController","_OBJC_METACLASS_$_FlutterTranslateViewController"))
+    translation_opts=translation_native["linker_options"]
+    translation_dylibs={r["ordinal"]:r for r in translation_linked["dylibs"]}
+    for r in translation_linked_undefined.values():
+        if r["library_path"]:assert translation_dylibs[r["library_ordinal"]]["path"]==r["library_path"]
+    translation_load_text=z.read("strict-link-load-commands.txt").decode()
+    translation_bridge=z.read("bridge-interface.txt").decode()
+    assert "FlutterTranslateViewController" in translation_bridge and "initWithTerm:" in translation_bridge and "popoverSourceRect:" in translation_bridge
+# Run the small evidence/readback check first, before loading ~413 MB of earlier
+# objects. LLVM's --extern-only excludes some N_PEXT symbols; the raw nlist must
+# match every exact Mac receipt row and all-defined LLVM view must contain it.
+def translation_raw_nlist(b):
+    assert struct.unpack_from("<IIII",b)==(0xfeedfacf,0x0100000c,0,1)
+    ncmd,sz=struct.unpack_from("<II",b,16);off=32;syminfo=None
+    for _ in range(ncmd):
+        c,span=struct.unpack_from("<II",b,off);assert span>=8 and off+span<=32+sz<=len(b)
+        if c==2:syminfo=struct.unpack_from("<IIII",b,off+8)
+        off+=span
+    assert syminfo and off==32+sz
+    so,ns,st,ss=syminfo;assert so+16*ns<=len(b) and st+ss<=len(b)
+    strings=b[st:st+ss];defs={};undefs={}
+    for j in range(ns):
+        ni,typ,sec,desc,val=struct.unpack_from("<IBBHQ",b,so+16*j)
+        if typ&0xe0 or not typ&1:continue
+        assert ni<len(strings)
+        name=strings[ni:].split(b"\0",1)[0].decode(errors="replace")
+        row={"name":name,"type":hex(typ),"desc":hex(desc),"private_external":bool(typ&0x10),"weak_ref":bool(desc&0x40),"weak_def_or_ref_to_weak":bool(desc&0x80)}
+        output=undefs if typ&0xe==0 else defs
+        assert name not in output
+        output[name]=row
+    return defs,undefs
+translation_raw_def,translation_raw_undef=translation_raw_nlist(translation_body)
+assert translation_raw_def==translation_defined and translation_raw_undef==translation_undefined
+translation_preflight_p=ROOT/"preflight-translation.o"
+assert not translation_preflight_p.exists()
+translation_preflight_p.write_bytes(translation_body);assert fh(translation_preflight_p)==translation_h
+def translation_preflight_nm(*flags):
+    return {l.split()[0] for l in subprocess.check_output([str(TOOLS/"llvm-nm"),*flags,"--format=posix",str(translation_preflight_p)],text=True).splitlines() if l.split()}
+translation_all_nm_defs=translation_preflight_nm("--defined-only")
+translation_ext_nm_defs=translation_preflight_nm("--extern-only","--defined-only")
+translation_nm_undef=translation_preflight_nm("--extern-only","--undefined-only")
+assert set(translation_undefined)==translation_nm_undef
+assert set(translation_defined)<=translation_all_nm_defs,(sorted(set(translation_defined)-translation_all_nm_defs),sorted(set(translation_defined)-translation_ext_nm_defs))
+assert {"_OBJC_CLASS_$_FlutterTranslateViewController","_OBJC_METACLASS_$_FlutterTranslateViewController"}<=translation_all_nm_defs
+translation_preflight_p.unlink()
+write(OUT/"hybrid-translation-preflight.json",{"artifact":translation_aid,"native_object_sha256":translation_h,"raw_nlist_exact_receipt_match":True,"llvm_nm_all_defined_contains_all_raw_external_and_private_external":True,"llvm_nm_external_defined_filtered_names":sorted(set(translation_defined)-translation_ext_nm_defs),"llvm_nm_undefined_match":True,"full_source_hydration_has_not_started":True})
+print("TRANSLATION_RAW_NLIST_PREFLIGHT",len(translation_raw_def),len(translation_raw_undef),"private_filtered",len(set(translation_defined)-translation_ext_nm_defs),flush=True)
+translation_overlap=set(translation_undefined)&set(translation_linked_undefined)
+translation_native_only=set(translation_undefined)-translation_overlap
+translation_selector_stubs={n for n in translation_native_only if n.startswith("_objc_msgSend$")}
+assert len(translation_overlap)==105 and len(translation_selector_stubs)==18 and translation_native_only-translation_selector_stubs=={"___isPlatformVersionAtLeast","__swift_FORCE_LOAD_$_swiftCompatibility56"}
+translation_weak_native={n for n in translation_overlap if translation_undefined[n]["weak_ref"]}
+assert all(translation_linked_undefined[n]["weak_ref"] for n in translation_weak_native)
+translation_true_weak={n for n in translation_overlap if translation_linked_undefined[n]["library_path"]=="/System/Library/Frameworks/_Translation_SwiftUI.framework/_Translation_SwiftUI"}
+assert len(translation_true_weak)==2 and translation_true_weak<=translation_weak_native
+assert all(translation_dylibs[translation_linked_undefined[n]["library_ordinal"]]["load_command"]=="0x80000018" for n in translation_true_weak)
+# Validate the independent exact same-pin provider receipt before large hydration,
+# then the late selection applies the same evidence to actual current object refs.
+translation_preflight_release=fetch(18290682046,"eb84fb0878c4e34cdcae263d30619b37f1b5e0fa9a384a4bcc8af3078396ae21")
+with zipfile.ZipFile(translation_preflight_release) as z:
+    p=z.read("public-import-contract.json")
+assert sha(p)=="6305a07bbba66fc02ee17e880820989fccdb625ae728ab4124017dfcaf18bd4b"
+p=json.loads(p)
+assert p["engine"]==translation_receipt["engine_pin"] and len(p["records"])==2
+for n in sorted(translation_overlap):
+    linked=translation_linked_undefined[n]
+    rows0=[(variant,e) for variant,r in p["records"].items() for e in r["observed_imports"].get(n,[])]
+    if n=="__swift_FORCE_LOAD_$_swiftCoreLocation":
+        assert not rows0 and translation_undefined[n]["weak_ref"] and linked["weak_ref"]
+        assert linked["library_path"]=="/usr/lib/swift/libswiftCoreLocation.dylib"
+        assert translation_dylibs[linked["library_ordinal"]]["load_command"]=="0x80000018"
+        path=linked["library_path"]
+        blocks=[block for block in translation_load_text.split("Load command ") if re.search(r"(?m)^\s*name "+re.escape(path)+r" \(offset \d+\)$",block)]
+        assert len(blocks)==1 and re.search(r"(?m)^\s*cmd LC_LOAD_WEAK_DYLIB$",blocks[0])
+        assert re.search(r"(?m)^\s*current version 57\.0\.0$",blocks[0]) and re.search(r"(?m)^\s*compatibility version 1\.0\.0$",blocks[0])
+        continue
+    assert len({v for v,e in rows0})==2 and all({e["source"] for v,e in rows0 if v==variant}=={"LC_DYSYMTAB.nlist","LC_DYLD_CHAINED_FIXUPS.import"} for variant in p["records"]),n
+    assert all(e["install_name"]==linked["library_path"] for v,e in rows0),n
+    if n=="_$s12CoreGraphics7CGFloatVMn":
+        assert not translation_undefined[n]["weak_ref"] and linked["weak_ref"] and all(not e["weak_reference"] for v,e in rows0)
+    else:assert all(e["weak_reference"]==linked["weak_ref"] for v,e in rows0),n
+print("TRANSLATION_RELEASE_PROVIDER_PREFLIGHT",len(translation_overlap),flush=True)
+# Independent exact readback of the immediately preceding strict 3.50.3
+# result: both profiles had precisely one unresolved Translation class.
+hybrid_prior=fetch(18337320300,"598c39744d7494d9ea95e89ee8a96e1fe8ac0682f91a117bc5978114bf6a85e2",767590,52980983662,"d1b63e0ccef8269a1d54a09545c8a7165d3bc946")
+with zipfile.ZipFile(hybrid_prior) as z:
+    hybrid_prior_names={label:set(z.read(label+".undefined.txt").decode().splitlines()) for label in ("native-batched-source-profile","raw-ir-batched-source-profile")}
+assert all(names=={"_OBJC_CLASS_$_FlutterTranslateViewController"} for names in hybrid_prior_names.values()),hybrid_prior_names
 index=fetch(18295300536,"2913fa5480d02d408b36bed86c0d89fadd0857a37c0e85907af957e1accb782f",19651469,52880784419,"bde83e4c33dcdfd26c239a2a9c34faa13909e82c")
 with zipfile.ZipFile(index) as z:
     (ROOT/"index.sqlite").write_bytes(z.read("symbol-provider-index.sqlite"))
@@ -726,54 +842,9 @@ with zipfile.ZipFile(compat_art) as z:
     tasklocal=json.loads(z.read("TaskLocal-sourceport.json"))
     assert tasklocal["modified_source_port"] and not tasklocal["original_source_credit"] and tasklocal["removed_unused_include"]=="asl.h"
     write(OUT/"actual-swiftCompatibility56-archive-evidence.json",{"artifact":18335589246,"archive_sha256":compat_hash,"prior_archive_artifact":18333492502,"actor_actual_reference_strength_proof":arefs,"actor_upstream_compatibility_min_profile":ap,"actual_archive_members":members,"active_native_members":compat_active,"intentional_empty_members":15-compat_active,"all_actual_native_imports_external":sorted(all_imports-all_defined),"all_actual_native_definitions":sorted(all_defined),"profile":cp,"native_member_audit":cs,"tasklocal_only_source_edit":tasklocal,"link_strategy":"regular static archive after ordered original slots and genuine supplemental objects; actual force-load symbol triggers extraction; not -force_load or -all_load","canonical_credit":0,"device_runtime_verified":False})
-# Hybrid lane: actual Apple compiler object from one exact upstream source,
-# independently pinned source and artifact. Never copy SDK files or stock binary.
-translation_t="obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/TranslateViewController.o"
-translation_h="99f3ecd5375de6f7b940f18592975793c56817e11f0838645fe55fa260c09229"
-translation_aid=18379206379
-translation_zip=fetch(translation_aid,"8f91793b8e4b37470c72afb36d9bb1005eb8886181234625a233ce00655edc50",58714,53083865213,"5946d8da5e21dd974a591749b51b8cf514801b80")
-with zipfile.ZipFile(translation_zip) as z:
-    translation_receipt=json.loads(z.read("receipt.json"))
-    translation_native=json.loads(z.read("native-macho.json"))
-    translation_linked=json.loads(z.read("strict-link-macho.json"))
-    translation_body=z.read("TranslateViewController.o")
-    source=z.read("TranslateViewController.swift")
-    assert sha(source)==translation_receipt["source_sha256"]=="e10082e1e4b397e725a5c5d68c77737535e0ce578313981030f93aff45a06c7a"
-    assert hashlib.sha1(b"blob "+str(len(source)).encode()+b"\0"+source).hexdigest()=="5ff136c945ce321288096f07a7b1a796327bbf15"
-    assert translation_receipt["engine_pin"]=="95122026668d749d712dbdb069255e7385e5029f"
-    assert translation_receipt["historical_native_target"]==translation_t and translation_receipt["historical_module"]=="InternalFlutterSwift"
-    assert translation_receipt["historical_flags"]==["-target","arm64-apple-ios15.0","-swift-version","5","-Osize","-g"]
-    assert translation_receipt["modified_profile"] and translation_receipt["canonical_original_batch_credit"]==0
-    assert not translation_receipt["sdk_files_uploaded"] and not translation_receipt["full_flutter_engine_built"] and not translation_receipt["device_runtime_tested"]
-    assert translation_receipt["generated_bridge_consumer_success"] and translation_receipt["strict_isolated_sdk_link_success"]
-    assert len(translation_body)==83608==translation_receipt["native_object_size"] and sha(translation_body)==translation_h==translation_receipt["native_object_sha256"]==translation_native["sha256"]
-    assert translation_native["cpu"]=="0x100000c" and translation_native["filetype"]==1 and translation_native["platform"]==2 and translation_native["minos"]=="15.0.0"
-    assert translation_linked["filetype"]==6 and translation_linked["platform"]==2 and translation_linked["minos"]=="15.0.0"
-    assert len(translation_native["linker_options"])==65
-    translation_undefined={r["name"]:r for r in translation_native["undefined_external"]}
-    translation_defined={r["name"]:r for r in translation_native["defined_external"]}
-    translation_linked_undefined={r["name"]:r for r in translation_linked["undefined_external"]}
-    assert len(translation_undefined)==125 and len(translation_defined)==124 and len(translation_linked_undefined)==157
-    assert all(translation_defined[n]["private_external"] for n in ("_OBJC_CLASS_$_FlutterTranslateViewController","_OBJC_METACLASS_$_FlutterTranslateViewController"))
-    translation_opts=translation_native["linker_options"]
-    translation_dylibs={r["ordinal"]:r for r in translation_linked["dylibs"]}
-    for r in translation_linked_undefined.values():
-        if r["library_path"]:assert translation_dylibs[r["library_ordinal"]]["path"]==r["library_path"]
-    translation_load_text=z.read("strict-link-load-commands.txt").decode()
-    translation_bridge=z.read("bridge-interface.txt").decode()
-    assert "FlutterTranslateViewController" in translation_bridge and "initWithTerm:" in translation_bridge and "popoverSourceRect:" in translation_bridge
 save(translation_h,translation_body,translation_aid,"TranslateViewController.o","native")
 assert nit(translation_h,"--undefined-only")==set(translation_undefined)
-assert set(translation_defined)<=nit(translation_h,"--defined-only")
-translation_overlap=set(translation_undefined)&set(translation_linked_undefined)
-translation_native_only=set(translation_undefined)-translation_overlap
-translation_selector_stubs={n for n in translation_native_only if n.startswith("_objc_msgSend$")}
-assert len(translation_overlap)==105 and len(translation_selector_stubs)==18 and translation_native_only-translation_selector_stubs=={"___isPlatformVersionAtLeast","__swift_FORCE_LOAD_$_swiftCompatibility56"}
-translation_weak_native={n for n in translation_overlap if translation_undefined[n]["weak_ref"]}
-assert all(translation_linked_undefined[n]["weak_ref"] for n in translation_weak_native)
-translation_true_weak={n for n in translation_overlap if translation_linked_undefined[n]["library_path"]=="/System/Library/Frameworks/_Translation_SwiftUI.framework/_Translation_SwiftUI"}
-assert len(translation_true_weak)==2 and translation_true_weak<=translation_weak_native
-assert all(translation_dylibs[translation_linked_undefined[n]["library_ordinal"]]["load_command"]=="0x80000018" for n in translation_true_weak)
+assert translation_raw_def==translation_defined and set(translation_defined)<=translation_all_nm_defs
 assert len(native)+len(batch_add)==3072
 add_variant(translation_t,translation_h)
 assert translation_t not in batch_raw and len(native)+len(batch_add)==3073
@@ -1319,12 +1390,6 @@ prior35zip=fetch(18328110220,"7153bd61f5e2bf99088b09511f9cc7e45fdfb9f70413ac3dad
 with zipfile.ZipFile(prior35zip) as z:
     prior35n=set(z.read("native-batched-source-profile.undefined.txt").decode().splitlines());prior35r=set(z.read("raw-ir-batched-source-profile.undefined.txt").decode().splitlines())
 assert len(prior35n)==35 and prior35n==prior35r
-# Independent exact readback of the immediately preceding strict 3.50.3
-# result: both profiles had precisely one unresolved Translation class.
-hybrid_prior=fetch(18337320300,"598c39744d7494d9ea95e89ee8a96e1fe8ac0682f91a117bc5978114bf6a85e2",767590,52980983662,"d1b63e0ccef8269a1d54a09545c8a7165d3bc946")
-with zipfile.ZipFile(hybrid_prior) as z:
-    hybrid_prior_names={label:set(z.read(label+".undefined.txt").decode().splitlines()) for label in ("native-batched-source-profile","raw-ir-batched-source-profile")}
-assert all(names=={"_OBJC_CLASS_$_FlutterTranslateViewController"} for names in hybrid_prior_names.values()),hybrid_prior_names
 candidate_dir=OUT.parent/"hybrid-linked-candidate"
 candidate_bytes=0
 reports=[]
