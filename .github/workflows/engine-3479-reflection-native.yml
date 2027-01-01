@@ -1,0 +1,46 @@
+name: Flutter 3.47.9 exact old generated reflection native objects
+on:
+  push:
+    branches: [engine-3479-reflection-native]
+    paths:
+      - 'engine-3479-reflection-native/**'
+      - '.github/workflows/engine-3479-reflection-native.yml'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  reflection-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Restore exact old graph and genuine generated shader source products
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/engine-3479-reflection-native"
+          plan="$RUNNER_TEMP/engine-3479-verified-plan"
+          mkdir -p "$out" "$plan"
+          fetch_art() {
+            local id="$1" run="$2" head="$3" bytes="$4" sha="$5" name="$6"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" > "$out/input-$name.json"
+            jq -e --argjson id "$id" --argjson run "$run" --arg head "$head" --argjson bytes "$bytes" --arg hash "sha256:$sha" '.id==$id and .workflow_run.id==$run and .workflow_run.head_sha==$head and .size_in_bytes==$bytes and .digest==$hash and .expired==false' "$out/input-$name.json"
+            timeout 90s gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$name.zip"
+            echo "$sha  $RUNNER_TEMP/$name.zip" | sha256sum -c
+          }
+          fetch_art 18380045030 53084315638 1773e3699783bef74948a31c28d8df2d2d4a85ce 707975 5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e older-plan
+          fetch_art 18379513942 53085628772 3df8811b19dea1065a9adb28689dfa3282991915 686335 095f8916b6df9979df5f238c8402573daa7557f642fb0edaf6654643c1d85aba older-msl
+          unzip -tq "$RUNNER_TEMP/older-plan.zip"
+          unzip -q "$RUNNER_TEMP/older-plan.zip" -d "$plan"
+      - name: Build exact 65 production and 3 separate test reflection C++ targets
+        run: bash engine-3479-reflection-native/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: engine-3479-original-reflection-native
+          path: lab-output/engine-3479-reflection-native
+          if-no-files-found: warn
+          retention-days: 90
