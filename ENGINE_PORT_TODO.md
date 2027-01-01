@@ -6,7 +6,9 @@
 
 Updated 2026-12-30 18:02 UTC+8. Target: Flutter 3.50.3 engine `95122026668d749d712dbdb069255e7385e5029f`, physical ARM64 iPhoneOS, Linux x86_64 and ARM64 build hosts. This is an experimental port, not a production framework or a general iOS SDK.
 
-## Milestones (6/12 complete)
+## Historical baseline (2026-12-30: 6/12 stage-level complete)
+
+The baseline table below is retained for the original research chronology. **For the current version-specific milestone state, see [PROJECT_STATUS.md](PROJECT_STATUS.md).**
 
 | # | Milestone | State | Evidence |
 |---|---|---|---|
