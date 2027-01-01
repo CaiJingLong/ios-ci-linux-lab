@@ -7,7 +7,7 @@ rows=json.loads((plan/"ordered-link-object-census.json").read_text())
 prefix="obj/flutter/third_party/dart/runtime/vm/"
 root=sorted((r for r in rows if r["scope"]=="device-object" and r["target"].startswith(prefix) and "/" not in r["target"][len(prefix):]),key=lambda r:r["target"])
 assert len(root)==192
-priority=["raw_object","visitor"]
+priority=["raw_object_fields","tags"]
 selected={prefix+"libdart_vm_aotruntime."+name+".o" for name in priority}
 desired={r["target"]:r for r in root if r["target"] in selected}
 assert desired.keys()==selected and len(desired)==2
@@ -138,7 +138,7 @@ def safe_one(item):
 with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:results=list(pool.map(safe_one,sorted(commands.items())))
 # Admission uses actual compressed paired payload sizes before shared lossless final pack.
 # The current group only; all previous artifacts untouched. Preserve both kinds or neither.
-budget=3_100_000
+budget=2_100_000
 admitted=0
 for r in sorted(results,key=lambda r:priority.index(r["target"].removeprefix(prefix+"libdart_vm_aotruntime.").removesuffix(".o"))):
     paths=[out/k/r["target"] for k in ("raw","native") if (out/k/r["target"]).is_file()]
@@ -161,6 +161,6 @@ total=sum(f.stat().st_size for label in ("raw","native") for f in (out/label).rg
 summary={"engine":"89c39edfdfae2949f6806e4a315c0c08522238b7","source_changed":True,"original_TU_changed":False,"modified_header":"runtime/platform/utils_macos.h","canonical_eligible":False,"all_previous_platform_bin_and_lib_not_recompiled":True,"target_count":len(desired),"native_only_new_objects_policy":True,"prior_artifacts_unchanged":True,"raw_lto_link_verified":False,"priority":priority,"actual_preflight_admitted_pair_zstd_bytes":admitted,"preflight_zstd_budget":budget,"graph_artifact_id":18380045030,"graph_artifact_sha256":"5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e","compiler_revision":"80743bd43fd5b38fedc503308e7a652e23d3ec93","compiler_bin_sha256":sha(tools/"clang"),"counts":counts,"retained_payload_bytes":total,"gn_regenerated":False,"reused_exact_generated_perfetto_config_artifact":18380607173,"perfetto_generated_config_retained":True,"actual_system_framework_link":False,"device_runtime_verified":False,"imports_unresolved":True,"profile":"actual original complete TU bodies with exact public arithmetic-equivalent source header port; retained raw/native candidate profile, no canonical unchanged identity credit; this is compile proof, not official SDK or framework"}
 (out/"dart-vm-root98-128-packed-summary.json").write_text(json.dumps(summary,indent=2)+"\n")
 (out/"dart-vm-root98-128-packed-provenance.json").write_text(json.dumps(results,indent=2)+"\n")
-print("OLDER_DART_GC_NATIVE_ONLY_REAL_BATCH",json.dumps(summary),flush=True)
+print("OLDER_DART_METADATA_NATIVE_ONLY_REAL_BATCH",json.dumps(summary),flush=True)
 assert admitted<=budget,admitted
 assert counts.get("verified-native-and-raw",0)+counts.get("verified-native-only-raw-regeneration-match",0)==len(desired)
