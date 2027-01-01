@@ -1,4 +1,4 @@
-name: Flutter 3.47.9 first 125 original ICU common native targets from retained graph
+name: Flutter 3.47.9 ICU common remaining77 plus stubdata/ABI repair from retained graph
 on:
   push:
     branches: [engine-3479-icu-native]
@@ -28,6 +28,11 @@ jobs:
           echo "5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e  $RUNNER_TEMP/older-graph.zip" | sha256sum -c
           unzip -tq "$RUNNER_TEMP/older-graph.zip"
           unzip -q "$RUNNER_TEMP/older-graph.zip" -d "$RUNNER_TEMP/engine-3479-verified-plan"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18379653259" > "$RUNNER_TEMP/prior-icu-meta.json"
+          jq -e '.id==18379653259 and .expired==false and .workflow_run.id==53086910599 and .workflow_run.head_sha=="82df88dab7fc06246bc038ffb89fd7366dd3485e" and .digest=="sha256:f123ad604ad14314080e57e88eb48f7425715c5dd81dd1142c8e6ad9d75345ec"' "$RUNNER_TEMP/prior-icu-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18379653259/zip" > "$RUNNER_TEMP/prior-icu.zip"
+          echo "f123ad604ad14314080e57e88eb48f7425715c5dd81dd1142c8e6ad9d75345ec  $RUNNER_TEMP/prior-icu.zip" | sha256sum -c
+          unzip -p "$RUNNER_TEMP/prior-icu.zip" icu-provenance.json > "$RUNNER_TEMP/engine-3479-verified-plan/prior-icu-provenance.json"
       - name: Compile exact original ICU common device targets from pinned older source
         run: |
           python3 -m py_compile engine-3479-icu-native/{compile,fetch-deps}.py
@@ -35,7 +40,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: engine-3479-icu-common-first125
-          path: lab-output/engine-3479-icu-native
+          name: engine-3479-icu-common-tail
+          path: lab-output/engine-3479-icu-common-tail
           retention-days: 90
           if-no-files-found: error

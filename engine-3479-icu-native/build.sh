@@ -2,7 +2,7 @@
 set -euo pipefail
 root="$GITHUB_WORKSPACE"
 work="$RUNNER_TEMP/engine-3479-pure-linux"
-out="$root/lab-output/engine-3479-icu-native"
+out="$root/lab-output/engine-3479-icu-common-tail"
 plan="$RUNNER_TEMP/engine-3479-verified-plan"
 mkdir -p "$work" "$out"
 exec > >(tee "$out/probe.log") 2>&1
@@ -48,6 +48,20 @@ p.write_bytes(new)
 (out/"fcntl-header-shas.txt").write_text(hashlib.sha256(old).hexdigest()+"  original\n"+hashlib.sha256(new).hexdigest()+"  corrected\n")
 (out/"openat-linkage-only.patch").write_text("".join(difflib.unified_diff(old.decode().splitlines(True),new.decode().splitlines(True),fromfile="fcntl.original.h",tofile="fcntl.corrected.h")))
 PY
+evidence="$out/public-time-source-evidence";mkdir -p "$evidence/bsd/sys"
+while read -r path blob; do
+  mkdir -p "$evidence/$(dirname "$path")"
+  curl -fLsS --retry 2 --max-time 60 "https://raw.githubusercontent.com/apple-oss-distributions/xnu/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/$path" -o "$evidence/$path"
+  test "$(git hash-object "$evidence/$path")" = "$blob"
+done <<'PINS'
+bsd/sys/time.h cf5e3d39a20fe64623ae71fff6871e6d64709156
+bsd/sys/cdefs.h 8b810050fab1aaf227de97edcfd0e55f6ae3fc2b
+bsd/sys/_types/_timeval.h 1b9a000a6be78efe2f68b326051010994af8cdb2
+bsd/sys/_types.h 5aa02f270135bca45af4d073df9ca7279091ef6e
+bsd/arm/_types.h 51cc23c7cf756e56652cdcf3c0149e22329f10dd
+PINS
+test "$(git hash-object "$root/engine-3479-icu-native/repair-time.py")" = 320d91ff88d05fbb6bccfe0b1894c381deae2d16
+python3 "$root/engine-3479-icu-native/repair-time.py" "$sdk" "$evidence" "$out"
 clang_rev=80743bd43fd5b38fedc503308e7a652e23d3ec93
 clang_dir="$src/flutter/buildtools/linux-x64/clang"
 mkdir -p "$clang_dir"
@@ -56,6 +70,18 @@ echo "2cb1c9337ce93fc48c245377e786975873b72684870c576109c2cc0830104b09  $work/cl
 unzip -q "$work/clang.zip" -d "$clang_dir"
 "$clang_dir/bin/clang" --version | tee "$out/compiler-version.txt"
 grep -Fq "$clang_rev" "$out/compiler-version.txt"
+cat > "$out/public-abi-fixture.cpp" <<'CPP'
+#include <sys/time.h>
+#include <stddef.h>
+static_assert(sizeof(timeval)==16 && offsetof(timeval,tv_sec)==0 && sizeof(((timeval*)0)->tv_sec)==8 && offsetof(timeval,tv_usec)==8 && sizeof(((timeval*)0)->tv_usec)==4);
+using Get=int(*)(timeval*,void*);
+using Put=int(*)(const char*,const timeval*);
+static_assert(__is_same(decltype(&gettimeofday),Get) && __is_same(decltype(&utimes),Put));
+int actual_time_imports(const char* p,timeval* tv){return gettimeofday(tv,nullptr)+utimes(p,tv);}
+CPP
+"$clang_dir/bin/clang++" -target arm64-apple-ios15.0 -isysroot "$sdk" -nostdinc++ -Werror -std=c++20 -c "$out/public-abi-fixture.cpp" -o "$out/public-abi-fixture.o"
+"$clang_dir/bin/llvm-nm" --undefined-only --format=posix "$out/public-abi-fixture.o" | tee "$out/public-abi-fixture.undefined.txt"
+test "$(awk '{print $1}' "$out/public-abi-fixture.undefined.txt" | LC_ALL=C sort)" = "$(printf '%s\n' _gettimeofday _utimes)"
 build="$src/out/ios_release";mkdir -p "$build/gen"
-git -C "$src/flutter/third_party/icu" diff --exit-code -- source/common source/i18n
+git -C "$src/flutter/third_party/icu" diff --exit-code -- source/common source/i18n source/stubdata
 python3 "$root/engine-3479-icu-native/compile.py" "$checkout" "$build" "$clang_dir/bin" "$plan" "$out"

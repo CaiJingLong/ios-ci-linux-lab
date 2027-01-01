@@ -18,7 +18,7 @@ for k,v in zip(a["deps"].keys,a["deps"].values):
 wanted={
  "flutter/third_party/libcxx":("bd557f6f764d1e40b62528a13b124ce740624f8f",["include"]),
  "flutter/third_party/libcxxabi":("a4dda1589d37a7e4b4f7a81ebad01b1083f2e726",["include"]),
- "flutter/third_party/icu":("d578f2e8b7bd5938e21cfb6bf15c079e0aa5b738",["source/common","source/i18n"]),
+ "flutter/third_party/icu":("d578f2e8b7bd5938e21cfb6bf15c079e0aa5b738",["source/common","source/i18n","source/stubdata"]),
 }
 allowed=set(ast.literal_eval(a["allowed_hosts"]))
 def fetch(item):

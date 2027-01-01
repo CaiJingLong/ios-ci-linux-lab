@@ -6,8 +6,16 @@ src=checkout/"engine/src"
 rows=json.loads((plan/"ordered-link-object-census.json").read_text())
 common=[r for r in rows if r["target"].startswith("obj/flutter/third_party/icu/source/common/") and r["scope"]=="device-object"]
 assert len(common)==202
-desired={r["target"]:r for r in common[:125]}
-assert len(desired)==125
+stub=[r for r in rows if r["target"].startswith("obj/flutter/third_party/icu/source/stubdata/") and r["scope"]=="device-object"]
+assert len(stub)==1 and stub[0]["target"].endswith("icuuc.stubdata.o")
+repair=[r for r in common[:125] if r["target"].endswith("icuuc.putil.o")]
+assert len(repair)==1
+desired={r["target"]:r for r in common[125:]+stub+repair}
+assert len(desired)==79
+prior=json.loads((plan/"prior-icu-provenance.json").read_text())
+assert len(prior)==125 and {r["target"] for r in prior if r["status"]=="verified-native-and-raw"}.isdisjoint(desired)
+prior_putil=next(r for r in prior if r["target"]==repair[0]["target"])
+assert prior_putil["status"]=="cabi-suspicious" and prior_putil["suspicious_names"]==["__Z12gettimeofdayP7timevalPv"]
 assert common[0]["target"].endswith("icuuc.appendable.o") and common[124]["target"].endswith("icuuc.ucnvsel.o")
 assert len([r for r in rows if r["target"].startswith("obj/flutter/third_party/icu/") and r["scope"]=="device-object"])==457
 commands={}
@@ -46,7 +54,7 @@ def one(item):
  target,a=item
  args=actual_row(target,a);r={"target":target,"historical_driver":a,"actual_driver":args,"path_only_rebase":True}
  source=(build/args[args.index("-c")+1]).resolve()
- assert source.is_relative_to(src/"flutter/third_party/icu/source/common") and source.is_file()
+ assert source.is_relative_to(src/"flutter/third_party/icu/source") and source.is_file()
  assert desired[target]["original_inputs"]["explicit"]==[args[args.index("-c")+1]]
  repo=src/"flutter/third_party/icu"
  rel=source.relative_to(repo)
@@ -100,6 +108,12 @@ def one(item):
     if m and m.group(2)[:int(m.group(1))] in {"openat","open","close","gettimeofday","fstat","faccessat","mkdirat","renameat"}:suspicious.append(name)
  if suspicious:
     r["status"]="cabi-suspicious";r["suspicious_names"]=suspicious;native.unlink();retained.unlink();save();return r
+ if target.endswith("icuuc.putil.o"):
+    old={x.split()[0] for x in prior_putil["undefined_symbols"]}; new={x.split()[0] for x in r["undefined_symbols"]}
+    assert r["source_sha256"]==prior_putil["source_sha256"] and r["source_blob_sha"]==prior_putil["source_blob_sha"]
+    assert new==(old-{"__Z12gettimeofdayP7timevalPv"})|{"_gettimeofday"},(sorted(new-old),sorted(old-new))
+    assert {x.split()[0] for x in r["defined_symbols"]}=={x.split()[0] for x in prior_putil["defined_symbols"]}
+    r["prior_native_observed_exact_abi_delta"]={"removed":["__Z12gettimeofdayP7timevalPv"],"added":["_gettimeofday"],"defined_symbols_unchanged":True}
  r["status"]="verified-native-and-raw"
  save();print("VERIFIED_ORIGINAL_ICU",target,r["native_sha256"],flush=True)
  return r
@@ -115,7 +129,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:results=list(p
 counts=dict(collections.Counter(r["status"] for r in results))
 total=sum(f.stat().st_size for label in ("raw","native") for f in (out/label).rglob("*.o"))
 assert total<=200_000_000,total
-summary={"engine":"89c39edfdfae2949f6806e4a315c0c08522238b7","source_changed":False,"target_count":len(desired),"icu_total_graph_count":457,"icu_common_graph_count":202,"selection":"first125-common-graph-order","graph_artifact_id":18380045030,"graph_artifact_sha256":"5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e","compiler_revision":"80743bd43fd5b38fedc503308e7a652e23d3ec93","compiler_bin_sha256":sha(tools/"clang"),"counts":counts,"retained_payload_bytes":total,"gn_regenerated":False,"actual_system_framework_link":False,"device_runtime_verified":False,"imports_unresolved":True,"profile":"actual original complete TUs, retained raw/native where verified, public compatibility headers with source-backed openat C linkage; this is compile proof, not official SDK or framework"}
+summary={"engine":"89c39edfdfae2949f6806e4a315c0c08522238b7","source_changed":False,"target_count":len(desired),"icu_total_graph_count":457,"icu_common_graph_count":202,"selection":"remaining77-common+stubdata1+repair1","graph_artifact_id":18380045030,"graph_artifact_sha256":"5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e","compiler_revision":"80743bd43fd5b38fedc503308e7a652e23d3ec93","compiler_bin_sha256":sha(tools/"clang"),"counts":counts,"retained_payload_bytes":total,"gn_regenerated":False,"actual_system_framework_link":False,"device_runtime_verified":False,"imports_unresolved":True,"profile":"actual original complete TUs, retained raw/native where verified, public compatibility headers with source-backed openat and timeval C linkage; this is compile proof, not official SDK or framework"}
 (out/"icu-summary.json").write_text(json.dumps(summary,indent=2)+"\n")
 (out/"icu-provenance.json").write_text(json.dumps(results,indent=2)+"\n")
 print("OLDER_ICU_REAL_BATCH",json.dumps(summary),flush=True)
