@@ -14,6 +14,8 @@ fetch_art 18379682995 53085166721 4349560 3a2ed787a5f1d1fe6ce7a8b2df40c295144033
 fetch_art 18335261027 52977216181 526449 0e1c31d823a3dc98d2d09859b09236aa619cce5d 5077d775c4eb3ca6766b4112e82963185044b5ef3a9f50507d6c5a184a5802dc package
 fetch_art 18334948484 52977545472 2209 f1c9ed6d24c06b8c77d6afd3c04da72f77a3a305 81e0827824feadb3b51a4b145db80773c453293d30c98af99372de9350fbf920 readback
 fetch_art 18335389157 52979538345 21556 0ade685ca75f22b191168bddb77ec176397392e7 2113cd15e90dc3628c125fc23495a3e837c45fd028542de3dd90839a6a19bad8 umbrella
+fetch_art 18379199117 53085884757 12124663 cd93c430e29bfc0f3712fc03ec628492e434a1e5 d685c8aae19291d7aabdf3018c006ea48b075bd53f5f356f27debbe21d949a1c corrected-candidate
+fetch_art 18380780043 53085884757 4359060 cd93c430e29bfc0f3712fc03ec628492e434a1e5 895bed475ca16ead5e6f9b4b045057b7e6ae1396fbd656a9df9df0a0d107c9cf corrected-diagnostic
 unset GH_TOKEN GITHUB_TOKEN
 
 clang="$w/source/engine/src/flutter/buildtools/linux-x64/clang";mkdir -p "$clang"
@@ -62,4 +64,14 @@ p=fw/"UIKit.framework/Headers/UIKit.h";p.write_text(p.read_text()+"\n#import <Co
 p=fw/"CoreMedia.framework/Headers/CoreMedia.h";p.write_text(p.read_text()+"\n#include <CoreVideo/CVPixelBuffer.h>\n")
 PY
 test "$(git hash-object "$GITHUB_WORKSPACE/hybrid-framework-gate/prior_assemble.py")" = d0a78f1a61fdeaf6ee9d58b4774e9f83d9ab0477
-python3 -B "$GITHUB_WORKSPACE/hybrid-framework-gate/gate.py" "$w" "$o" "$sdk" "$clang/bin"
+mkdir "$w/baseline" "$w/corrected" "$o/baseline" "$o/corrected"
+for item in package readback umbrella; do
+  ln -s "$w/$item.zip" "$w/baseline/$item.zip"
+  ln -s "$w/$item.zip" "$w/corrected/$item.zip"
+done
+for item in candidate diagnostic; do
+  ln -s "$w/$item.zip" "$w/baseline/$item.zip"
+  ln -s "$w/corrected-$item.zip" "$w/corrected/$item.zip"
+done
+python3 -B "$GITHUB_WORKSPACE/hybrid-framework-gate/gate.py" "$w/baseline" "$o/baseline" "$sdk" "$clang/bin" baseline
+python3 -B "$GITHUB_WORKSPACE/hybrid-framework-gate/gate.py" "$w/corrected" "$o/corrected" "$sdk" "$clang/bin" corrected "$o/baseline"

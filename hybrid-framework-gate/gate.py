@@ -8,7 +8,8 @@ import hashlib,json,zipfile,struct,sys,plistlib,shutil,subprocess,tarfile,tempfi
 from xml.sax.saxutils import escape
 from prior_assemble import macho,assemble,GateError,exports_trie
 
-ROOT=Path(sys.argv[1]);OUT=Path(sys.argv[2]);SDK=Path(sys.argv[3]);TOOLS=Path(sys.argv[4])
+ROOT=Path(sys.argv[1]);OUT=Path(sys.argv[2]);SDK=Path(sys.argv[3]);TOOLS=Path(sys.argv[4]);MODE=sys.argv[5];BASEOUT=Path(sys.argv[6]) if MODE=="corrected" else None
+assert MODE in ("baseline","corrected")
 OUT.mkdir(parents=True,exist_ok=True)
 PIN="95122026668d749d712dbdb069255e7385e5029f"
 PINS={
@@ -20,6 +21,13 @@ PINS={
 NATIVE="native-batched-source-profile";LTO="raw-ir-batched-source-profile"
 BIN={NATIVE:(18926056,"44145089b4f49a75573a980dcb8c4414edd49dd8c789ac03e04699cea0730a27"),
 LTO:(18879616,"dff8ffbaf32d9da3416fae4f506d4ce60f51694b108c5e07e9f82e1c7c6b7af4")}
+if MODE=="corrected":
+ PINS["candidate"]=(18379199117,12124663,"d685c8aae19291d7aabdf3018c006ea48b075bd53f5f356f27debbe21d949a1c")
+ PINS["diagnostic"]=(18380780043,4359060,"895bed475ca16ead5e6f9b4b045057b7e6ae1396fbd656a9df9df0a0d107c9cf")
+ BIN={NATIVE:(18927968,"6f28ae5526b7ae5e83b5f4a8579e29268b3e4190572f1528970c63a417f45487"),LTO:(18881528,"eca5627f408ce5054efbac1f6331f8e084ba3867ac68456facf55ab35d7cd2b7")}
+ LINK_RUN,LINK_JOB,LINK_HEAD=53085884757,164386007388,"cd93c430e29bfc0f3712fc03ec628492e434a1e5"
+else:
+ LINK_RUN,LINK_JOB,LINK_HEAD=53085166721,164383759846,"3a2ed787a5f1d1fe6ce7a8b2df40c295144033fa"
 def sha(b):return hashlib.sha256(b).hexdigest()
 def require(v,msg):
  if not v:raise GateError(msg)
@@ -102,7 +110,12 @@ source_set=json.loads(diag.read("selected-inputs.json"));batch=json.loads(diag.r
 missing={x["target"] for x in source_set["missing"]}-{x.get("target",x.get("actual_target")) for x in batch["new_variants"]}-set(batch["previous_profile_variants"])
 excluded={x["target"] for x in source_set["excluded"]}
 require(missing=={"obj/BUILD_DIR/gen/flutter/impeller/renderer/mtl/embed_mtl_compute_shaders.compute_shaders.o"} and len(excluded)==3 and all("test.comp.o" in x for x in excluded),"unexpected omitted identities")
-proof={"schema":"diagnostic-hybrid-package-gate-v1","engine_revision":PIN,"status":"not-a-full-framework-proof","actual_input_artifacts":PINS,"source_link_run":53085166721,"source_link_job":164383759846,"source_link_head":"3a2ed787a5f1d1fe6ce7a8b2df40c295144033fa","original_canonical_targets":3035,"selected_profile_slots":3073,"mac_translation_object_sha256":ss["hybrid_mac_translation_object_sha256"],"omitted":sorted(missing|excluded),"source_selection_manifest_sha256":sha(diag.read("batch-variant-inputs.json")),"source_input_manifest_sha256":sha(pkg.read("manifest.json")),"full_framework_gate_satisfied":False,"physical_device_runtime_verified":False,"GPU_runtime_verified":False,"voucher_SPI_not_app_safe":ss["voucher_runtime_SPI_not_app_safe"]}
+proof={"schema":"diagnostic-hybrid-package-gate-v1","engine_revision":PIN,"status":"not-a-full-framework-proof","actual_input_artifacts":PINS,"mode":MODE,"source_link_run":LINK_RUN,"source_link_job":LINK_JOB,"source_link_head":LINK_HEAD,"original_canonical_targets":3035,"selected_profile_slots":3073,"mac_translation_object_sha256":ss["hybrid_mac_translation_object_sha256"],"omitted":sorted(missing|excluded),"source_selection_manifest_sha256":sha(diag.read("batch-variant-inputs.json")),"source_input_manifest_sha256":sha(pkg.read("manifest.json")),"full_framework_gate_satisfied":False,"physical_device_runtime_verified":False,"GPU_runtime_verified":False,"voucher_SPI_not_app_safe":ss["voucher_runtime_SPI_not_app_safe"]}
+if MODE=="corrected":
+ corrected=ss["corrected_existing_bridge_slots"]
+ require(corrected["obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/ConnectionCollection.o"]["selected"]=="dfa3458610dcc136a072963f4b2ac2b8ca00971d0790fbba3571fafab2a34ecd","corrected ConnectionCollection missing")
+ require(corrected["obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/UIPressProxy.o"]["selected"]=="b7859fc9c844e2af27b8f8a4b73c731c3df082080e85ca194760c4ada73ad5e9","corrected UIPress missing")
+ proof["corrected_existing_bridge_slots"]=corrected
 pt={x["install_name"]:x for x in json.loads(diag.read("independent-provider-link-interfaces.json"))["providers"]}
 actual={};binaries={};required=set(m["required_public_export_symbols"]);require(len(required)==57,"unexpected public gate")
 for prof,(size,digest) in BIN.items():
@@ -136,7 +149,7 @@ for name,rec in m["inputs"].items():
  b=pkg.read("payload/"+name);require(len(b)==rec["size"] and sha(b)==rec["sha256"],"source payload hash mismatch "+name)
  p=inputroot/"payload"/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b)
 require(not (inputroot/"payload"/"Flutter").exists(),"unexpected source binary")
-root_bin=ROOT/"baseline-LTO.dylib";root_bin.write_bytes(binaries[LTO])
+root_bin=ROOT/"chosen-LTO.dylib";root_bin.write_bytes(binaries[LTO])
 receipt_path=ROOT/"actual-receipt.json";receipt_path.write_bytes(cand.read("receipt.json"))
 try:
  assemble(inputroot,root_bin,receipt_path,ROOT/"forbidden-full-framework")
@@ -182,14 +195,30 @@ src+='FlutterEngine *FlutterHybridEngineProbe(NSString *name) { FlutterEngine *e
 src+='FlutterMethodChannel *FlutterHybridChannelProbe(NSString *name, FlutterEngine *engine) { return [FlutterMethodChannel methodChannelWithName:name binaryMessenger:engine.binaryMessenger]; }\n'
 (OUT/"PublicConsumer.m").write_text(src)
 common=[TOOLS/"clang","-target","arm64-apple-ios15.0","-fno-objc-arc","-fblocks","-isysroot",SDK,"-F"+str(stage),"-fmodules","-fimplicit-module-maps","-fmodules-cache-path="+str(ROOT/"consumer-module-cache"),"-Rmodule-build","-Rmodule-import"]
-obj=OUT/"PublicConsumer.o"
-run("actual-public-consumer-compile",[*common,"-c",OUT/"PublicConsumer.m","-o",obj])
-proof["actual_public_consumer_object"]=native_object(obj)
-log=(OUT/"actual-public-consumer-compile.log").read_text()
-require("module 'Flutter'" in log,"real Flutter module import not observed")
+if MODE=="baseline":
+ obj=OUT/"PublicConsumer.o"
+ run("actual-public-consumer-compile",[*common,"-c",OUT/"PublicConsumer.m","-o",obj])
+ proof["actual_public_consumer_object"]=native_object(obj)
+ log=(OUT/"actual-public-consumer-compile.log").read_text()
+ require("module 'Flutter'" in log,"real Flutter module import not observed")
+ proof["consumer_object_reused"]=False
+else:
+ baseline=json.loads((BASEOUT/"diagnostic-static-gate.json").read_text())
+ require(baseline["status"]=="baseline-static-layout-actual-consumer-linked-not-packaged","baseline consumer link prerequisite failed")
+ require((OUT/"PublicConsumer.m").read_bytes()==(BASEOUT/"PublicConsumer.m").read_bytes(),"consumer source changed")
+ require(proof["source_resource_sha256"]==baseline["source_resource_sha256"],"public source resources changed")
+ obj=BASEOUT/"PublicConsumer.o"
+ require(native_object(obj)==baseline["actual_public_consumer_object"],"actual baseline consumer object changed")
+ proof["actual_public_consumer_object"]=native_object(obj)
+ proof["consumer_object_reused"]=True
+ proof["baseline_consumer_linked_binary_sha256"]=baseline["consumer_linked_binary"]["sha256"]
 u=run("actual-consumer-undefined",[TOOLS/"llvm-nm","-u","-j",obj]);undef=set(u.stdout.splitlines());expected_exports={"_OBJC_CLASS_$_"+n for n in classes}|{"_"+n for n in globals_}
 require(expected_exports<=undef,"actual consumer lacks required class/global references: "+str(sorted(expected_exports-undef)))
-system=undef-expected_exports
+selector_stubs={n for n in undef if n.startswith("_objc_msgSend$")}
+# ld64 synthesizes genuine selector stubs; never add fake per-selector providers.
+system=undef-expected_exports-selector_stubs
+if selector_stubs: system.add("_objc_msgSend")
+proof["compiler_generated_selector_stub_refs"]=sorted(selector_stubs)
 # Derive narrow link-only contracts from actual same-pin candidate provider evidence;
 # no SDK binary or guessed names. A missing/ambiguous contract is a hard failure.
 providers={}
@@ -210,20 +239,24 @@ args=[TOOLS/"ld64.lld","-arch","arm64","-platform_version","ios","15.0","15.0","
 run("actual-public-consumer-strict-link",args)
 b=consumer.read_bytes();e=extras(b,"@rpath/PublicConsumer.diagnostic.dylib",("@rpath/Flutter.framework/Flutter",))
 require({n for n,v in e["imports"].items() if v["provider"]=="@rpath/Flutter.framework/Flutter"}==expected_exports,"actual linked consumer Flutter import set differs")
+require(not any(n.startswith("_objc_msgSend$") for n in e["imports"]),"unresolved selector stub escaped actual link")
 for n in system:require(e["imports"][n]["provider"] in providers and n in providers[e["imports"][n]["provider"]],"unexpected actual linked system import")
 proof["consumer_linked_binary"]={"sha256":sha(b),"bytes":len(b),"actual_imports":e["imports"],"loads":e["loads"]}
 proof["consumer_flutter_imports"]=len(expected_exports);proof["consumer_system_import_contracts"]={k:sorted(v) for k,v in providers.items()}
-proof["status"]="unsigned-hybrid-diagnostic-static-package-and-actual-consumer-linked"
+proof["status"]="baseline-static-layout-actual-consumer-linked-not-packaged" if MODE=="baseline" else "unsigned-hybrid-diagnostic-static-package-and-actual-consumer-linked"
 proof["not_installable_or_runtime_validated"]=True
 write("diagnostic-static-gate.json",proof)
+if MODE=="baseline":
+ print("BASELINE_HYBRID_CONSUMER_LINKED",json.dumps({"source_link_run":LINK_RUN,"consumer_flutter_imports":proof["consumer_flutter_imports"],"consumer_linked_binary_sha256":proof["consumer_linked_binary"]["sha256"],"export_count":len(actual[LTO]["exports"]),"import_count":len(actual[LTO]["actual_imports"])}),flush=True)
+ sys.exit(0)
 # Only now emit portable tar; executable mode maintained and exact byte readback.
-readme="""Diagnostic experimental 3.50.3 hybrid framework. One original Translation Swift TU was compiled on macOS; all other retained source-profile inputs were linked on Linux. 3073/3077 selected, 3035 canonical; four test-related targets omitted. 57/57 public exports, 22/22 exact source resources and an actual linked public ObjC consumer passed static checks. This is not a complete original/full Linux framework, not a stock Flutter binary, not development-signed, not verified on an iPhone, and not claimed suitable for production/App Store. Runtime/Metal/provider ABI caveats remain. The original full framework assembler correctly refused this evidence. Do not install directly; treat as an experimental build candidate.
+readme="""Diagnostic experimental 3.50.3 hybrid framework. One original Translation Swift TU was compiled on macOS; all other retained source-profile inputs were linked on Linux. This is the corrected ConnectionCollection and original-body Swift UIPress candidate. 3073/3077 selected, 3035 canonical; four test-related targets omitted. 57/57 public exports, 22/22 exact source resources and an actual linked public ObjC consumer passed static checks. This is not a complete original/full Linux framework, not a stock Flutter binary, not development-signed, not verified on an iPhone, and not claimed suitable for production/App Store. Runtime/Metal/provider ABI caveats remain. The original full framework assembler correctly refused this evidence. Do not install directly; treat as an experimental build candidate.
 """
 (stage/"README-DIAGNOSTIC.txt").write_text(readme)
 files={}
 for p in sorted(stage.rglob("*")):
  if p.is_file():files[str(p.relative_to(stage))]={"bytes":p.stat().st_size,"sha256":sha(p.read_bytes()),"mode":oct(p.stat().st_mode&0o777)}
-(stage/"diagnostic-package-manifest.json").write_text(json.dumps({"scope":proof["status"],"engine_revision":PIN,"chosen_profile":LTO,"files":files,"source_link_run":53085166721,"runtime_verified":False},indent=2,sort_keys=True)+"\n")
+(stage/"diagnostic-package-manifest.json").write_text(json.dumps({"scope":proof["status"],"engine_revision":PIN,"chosen_profile":LTO,"files":files,"source_link_run":LINK_RUN,"runtime_verified":False},indent=2,sort_keys=True)+"\n")
 tar=OUT/"hybrid-flutter-3.50.3-ios-arm64-diagnostic.tar.gz"
 with tarfile.open(tar,"w:gz") as z:
  for p in sorted(stage.rglob("*")):z.add(p,arcname=p.relative_to(stage),recursive=False)
