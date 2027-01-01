@@ -1,0 +1,151 @@
+name: Older 3.47.9 common production fragment source regeneration
+on:
+  push:
+    branches: [engine-3479-typed-metal-source]
+    paths: ['.github/workflows/engine-3479-typed-common-fragment-batch.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  old-common:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Restore independently verified original older sources and exact historical compiler families
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/old-common-fragments"
+          mkdir -p "$out"
+          while read -r name id sha; do
+            timeout 90s gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$name.zip"
+            echo "$sha  $RUNNER_TEMP/$name.zip" | sha256sum -c
+            unzip -q "$RUNNER_TEMP/$name.zip" -d "$RUNNER_TEMP/$name"
+            echo "$name $id $sha" >> "$out/inputs.txt"
+          done <<'PINS'
+          old 18379513942 095f8916b6df9979df5f238c8402573daa7557f642fb0edaf6654643c1d85aba
+          oldrep 18382651609 bdb3f70617c59fe2aed149a21aacd69a2c37d2e97df0971c29a6f31bb31a782a
+          entity 18331126069 2db0c48be8b24412b59d30c05b4e28938f72996e9971b6726731460f00c60a14
+          family51 18329838595 6e4a0695b450d21bc97040b769d04a5a80fa46e6c7d313ab14ebcb8c50f47777
+          family54 18330294283 6353b4b21d6d605237e755d3fa4ad11fe536ceead59020dc3c1d79f7bf3df7ff
+          framebuffer 18329193235 a7a983e262d388f0f547b5caeb1003cda6544ad3bb732e1bc3513896142de708
+          current 18292081518 3c67986e74ad28bb05a8c4fc194d11aee3508b7775987d81d4552d73f74ac24b
+          currentTyped 18381426778 3c7d92ab79326c5e8d741e2facba3620f70574b2567df7f327a04ebb0238c5a4
+          currentFramebuffer 18381756128 e8ee4db9a286ca6d4662934d387108f9c9e63ea4b6431cf4bd1ffc869d74000b
+          currentModern 18380524588 6b8308c396d0429d9dd75be25685df793a2ae239550e831e81217b6d09605292
+          prior 18380710207 4d906a2f434160318f22ec64e883e48ad190624e0e5e0741dca0c08fdc13b1e7
+          PINS
+          echo '9d42f318624cb8f9c741d46de4e0d006e34e801d96b960b1588cb265e436a27c  '"$RUNNER_TEMP/entity/host-entrypoint-port.patch" | sha256sum -c
+          echo 'd68c36ab3cfec2a27c0fba0d2b72a279b35be2bfa123231628c75bd179775b62  '"$RUNNER_TEMP/family51/host-entrypoint-port.patch" | sha256sum -c
+          echo 'c7292e48a0958fe57f531a9ae1314532897e7f008a864a5dbac4d18357100d5b  '"$RUNNER_TEMP/family54/host-entrypoint-port.patch" | sha256sum -c
+          echo 'b4ab5776f152a9e88445371be8ba485a7f374cb9085c7d2f6270d7e173cb4b10  '"$RUNNER_TEMP/framebuffer/host-entrypoint-port.patch" | sha256sum -c
+          if ! command -v spirv-val || ! command -v spirv-dis; then timeout 90s sudo apt-get install -y --no-install-recommends spirv-tools; fi
+          for x in llvm-dis-20 llvm-dis-19 llvm-dis-18 llvm-dis; do if command -v "$x"; then echo "AIR_DIS=$(command -v "$x")" >> "$GITHUB_ENV"; break; fi; done
+      - name: Construct original measured source generator families with exact typed UBO and dynamic SSBO
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/old-common-fragments"
+          fetch_pin() {
+            git init -q "$1"
+            timeout 2m git -C "$1" fetch --depth 1 "$2" "$3"
+            git -C "$1" checkout --detach FETCH_HEAD
+            test "$(git -C "$1" rev-parse HEAD)" = "$3"
+          }
+          fetch_pin "$RUNNER_TEMP/base-converter" https://github.com/xenios-jp/spirv2air.git b8075d8e5ed43f5f0f4c2554629226daffb13370
+          fetch_pin "$RUNNER_TEMP/headers" https://github.com/KhronosGroup/SPIRV-Headers.git ce4f29cd5a7b810166292fcf2bb0f7fb9918c60e
+          for fam in entity family51 family54 framebuffer; do
+            work="$RUNNER_TEMP/old-gen-$fam";mkdir -p "$work"
+            git -C "$RUNNER_TEMP/base-converter" worktree add --detach "$work/converter" HEAD
+            cd "$work/converter"
+            git apply "$RUNNER_TEMP/$fam/host-entrypoint-port.patch"
+            cp LICENSE "$out/$fam-converter-LICENSE.txt"
+            cp src/spirv2air/translate.cpp "$RUNNER_TEMP/$fam-baseline.cpp"
+            FAMILY="$fam" python3 - <<'PY'
+          import os,pathlib
+          p=pathlib.Path('src/spirv2air/translate.cpp');s=p.read_text()
+          f=s.index('void Translator::addDirectResourceArg(')
+          if os.environ['FAMILY']=='entity':
+              a=s.index('if(legacySSBO()) {',f);b=s.index('bufferArg(binding(var).buffer, 1, memberDecor_[pt.elem].nonWritable || d.nonWritable);',a)
+              q=s[a:b];assert 'decor_[arr].stride!=32' in q and 'cm.offset.at(0)!=0||cm.offset.at(1)!=16' in q and 'cm.offset.at(2)!=20' in q and 'stored_[var]' in q
+              old='argOfInput_[var]=int(addArg(m_.ptrTy(i8_,1),{S("air.buffer")';assert q.count(old)==1
+              new='''std::vector<Type*> typedFields;
+                  for(auto member:c.members)typedFields.push_back(llvmType(member));
+                  typedFields.push_back(m_.arrayTy(i8_,lin?8:12));
+                  Type* colorPoint=m_.literalStructTy(typedFields);
+                  Type* colorData=m_.literalStructTy({m_.arrayTy(colorPoint,1)});
+                  argOfInput_[var]=int(addArg(m_.ptrTy(colorData,1),{S("air.buffer")'''
+              s=s[:a]+q.replace(old,new)+s[b:]
+              # The older source UberSDF uses actual 128B 16-member uniform
+              # solid color geometry. Preserve measured field offsets/type checks.
+              old='if(legacyUberSSBO()||legacyUberTexture()){\n          bytes=144;'
+              assert s.count(old)==1
+              new='''if(legacyUberTexture()&&block.members.size()==16){
+                  bytes=128;fields={{0,16,v4f32_,"float4","color"},{16,8,v2,"float2","center"},{24,8,v2,"float2","size"},{32,4,f32_,"float","stroke_width"},{36,4,f32_,"float","stroke_join"},{40,4,f32_,"float","aa_pixels"},{44,4,f32_,"float","stroked"},{48,4,f32_,"float","type"},{56,8,v2,"float2","superellipse_degree"},{64,8,v2,"float2","superellipse_semi_axis"},{72,8,v2,"float2","angle_span"},{80,4,f32_,"float","octant_offset_c"},{88,8,v2,"float2","circle_center_top"},{96,8,v2,"float2","circle_center_right"},{104,8,v2,"float2","superellipse_scale"},{112,16,v4f32_,"float4","radii"}};
+                }else if(legacyUberSSBO()||legacyUberTexture()){
+                  bytes=144;'''
+              s=s.replace(old,new)
+          i=s.index('case spv::StorageClassUniform:',f);j=s.index('case spv::StorageClassPushConstant:',i)
+          q=s[i:j];assert q.count('m_.ptrTy(i8_,2)')>=7
+          q=q.replace('m_.ptrTy(i8_,2)','m_.ptrTy(options_.legacyEntityProfile ? llvmType(pt.elem) : i8_,2)')
+          q=q.replace('m_.ptrTy(i8_, 2)','m_.ptrTy(options_.legacyEntityProfile ? llvmType(pt.elem) : i8_,2)')
+          s=s[:i]+q+s[j:]
+          old='  Value* addr = p.ptr;\n  bool zero =';assert s.count(old)==1
+          s=s.replace(old,'  Value* addr = p.ptr;\n  if (addr->type != m_.ptrTy(i8_, p.addrSpace)) addr = b_->cast(BitCast, addr, m_.ptrTy(i8_, p.addrSpace));\n  bool zero =')
+          p.write_text(s)
+          PY
+            diff -u "$RUNNER_TEMP/$fam-baseline.cpp" src/spirv2air/translate.cpp > "$out/$fam-old-source-only.patch" || test "$?" = 1
+            git diff --check
+            timeout --kill-after=10s 3m g++ -O1 -std=c++17 -Isrc -Isrc/airbc -Isrc/spirv2air -I"$RUNNER_TEMP/headers/include" src/metallib/metallib.cpp src/airbc/airbc.cpp src/spirv2air/{translate,mem2reg,scalarize,cse,instsimplify,simplifycfg,jumpthread,cleanup,branchfold}.cpp tools/spirv2air_cli.cpp -lcrypto -o "$work/spirv2air_cli" 2>&1 | tee "$out/$fam-build.log"
+          done
+      - name: Regenerate actual remaining old shader fragments, not current candidate bytes
+        run: |
+          set -euo pipefail
+          python3 engine-3479-typed-metal-source/old_common_fragment_batch.py | tee lab-output/old-common-fragments/source-batch.log
+      - name: Strict independent typed AIR and container check on every actual old source result
+        run: |
+          set -euo pipefail
+          src="$RUNNER_TEMP/independent";out="$GITHUB_WORKSPACE/lab-output/old-common-fragments"
+          git init -q "$src"
+          timeout 2m git -C "$src" fetch --depth 1 https://github.com/steelbrain/metal2vulkan.git 1273da017d3c735e3e6041a058029a5c9190a8bc
+          git -C "$src" checkout --detach FETCH_HEAD
+          test "$(git -C "$src" rev-parse HEAD)" = 1273da017d3c735e3e6041a058029a5c9190a8bc
+          test "$(git hash-object "$src/LICENSE")" = 901f4f84be924ce533c04ea044bdf7c168b78c65
+          cp "$src/LICENSE" "$out/independent-LICENSE"
+          mkdir -p "$src/crates/metal2vulkan-air/examples"
+          cp engine-3479-typed-metal-source/independent_old_air_audit.rs "$src/crates/metal2vulkan-air/examples/dot_old_entry_audit.rs"
+          printf '\n[[example]]\nname = "dot_old_entry_audit"\npath = "examples/dot_old_entry_audit.rs"\n' >> "$src/crates/metal2vulkan-air/Cargo.toml"
+          rustup toolchain install 1.98.0 --profile minimal
+          cd "$src"
+          test "$(git hash-object .cargo/config.toml)" = a1c475ee4192c59f23046bf99eab8f080548cf6c
+          mv .cargo/config.toml "$out/omitted-workspace-host-config.toml"
+          echo '8b67588dac52d2aad8bfd8dff3a7b2e0f2b9db6760bb9a66ff8a4324c8a4bd76  '"$RUNNER_TEMP/prior/Cargo.lock" | sha256sum -c
+          cp "$RUNNER_TEMP/prior/Cargo.lock" Cargo.lock
+          timeout --kill-after=10s 5m cargo +1.98.0 build --locked -j 2 -p metal2vulkan-air --example dot_old_entry_audit 2>&1 | tee "$out/independent-build.log"
+          python3 - <<'PY'
+          import pathlib,os,json
+          o=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'lab-output/old-common-fragments'
+          rows=json.loads((o/'old-common-fragment-manifest.json').read_text())['rows']
+          (o/'audit-input.tsv').write_text(''.join(r['entry']+'\t'+str(o/r['metallib_filename'])+'\n' for r in rows))
+          PY
+          timeout 90s "$src/target/debug/examples/dot_old_entry_audit" "$out/audit-input.tsv" | tee "$out/independent-typed-audit.tsv"
+          python3 - <<'PY'
+          import os,json,pathlib
+          o=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'lab-output/old-common-fragments';p=o/'old-common-fragment-manifest.json';m=json.loads(p.read_text())
+          lines=(o/'independent-typed-audit.tsv').read_text().splitlines()
+          verdict={x.split('\t')[1]:x.split('\t') for x in lines if x.startswith(('PASS\t','REFUSAL\t'))}
+          for r in m['rows']:
+              v=verdict[r['entry']];r['independent_typed_abi_pass']=v[0]=='PASS';r['independent_diagnostic']='\t'.join(v[2:]) if len(v)>2 else ''
+          m['counts']={'entry_candidates':len(m['rows']),'source_blocked':len(m['blocked']),'independent_pass':sum(r['independent_typed_abi_pass'] for r in m['rows']),'identical_current_air_after_old_regeneration':sum(r['identical_current_air_after_actual_old_generation'] for r in m['rows']),'actual_old_generated_now':sum(r['source_method'].startswith('actual-old-spv-regeneration') for r in m['rows'])}
+          p.write_text(json.dumps(m,indent=2)+'\n');print('OLD_COMMON_FRAGMENT_SUMMARY',m['counts'],flush=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: flutter3479-common-production-fragment-candidates
+          path: lab-output/old-common-fragments
+          retention-days: 90
+          if-no-files-found: error
