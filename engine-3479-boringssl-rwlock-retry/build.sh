@@ -67,7 +67,7 @@ echo "c14ac88c6c17f6eaea94ecd5a6fed5bb2a509cc154be43bfea44e6a4430468ca  $out/pth
 test "$(git hash-object "$root/scripts/adapt-boringssl-device-headers.py")" = 03eecca0c0094eb9d4de137da030c4a3e7131719
 test "$(git hash-object "$root/scripts/verify-boringssl-device-header-abi.cpp")" = 9e376c3725741b2ba2b2aad70c0c91afbb2d4157
 python3 "$root/scripts/adapt-boringssl-device-headers.py" "$sdk" "$out/pthread-public-header.patch"
-"$clang_dir/bin/clang++" -target arm64-apple-ios15.0 -isysroot "$sdk" -std=c++20 -Werror -c "$root/scripts/verify-boringssl-device-header-abi.cpp" -o "$out/pthread-abi-probe.o"
+"$clang_dir/bin/clang++" -target arm64-apple-ios15.0 -isysroot "$sdk" -std=c++20 -nostdinc++ -I"$src/flutter/build/secondary/flutter/third_party/libcxx/config" -I"$src/flutter/third_party/libcxx/include" -I"$src/flutter/third_party/libcxxabi/include" -Werror -c "$root/scripts/verify-boringssl-device-header-abi.cpp" -o "$out/pthread-abi-probe.o"
 "$clang_dir/bin/llvm-nm" --undefined-only --format=posix "$out/pthread-abi-probe.o" | tee "$out/pthread-abi-symbols.txt"
 grep -q '^_pthread_rwlock_rdlock ' "$out/pthread-abi-symbols.txt"
 grep -q '^_pthread_rwlock_unlock ' "$out/pthread-abi-symbols.txt"
