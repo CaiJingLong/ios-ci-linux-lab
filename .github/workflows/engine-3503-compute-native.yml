@@ -1,0 +1,205 @@
+name: 3.50.3 original compute test lane - actual source and Metal-only candidate
+on:
+  push:
+    branches: [engine-3503-compute-native]
+    paths: ['.github/workflows/engine-3503-compute-native.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  actual-compute:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Restore exact prior compute inputs and existing converter only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/compute"
+          mkdir -p "$out" "$RUNNER_TEMP/flutter-src"
+          while read -r name id sha; do
+            timeout 90s gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$name.zip"
+            echo "$sha  $RUNNER_TEMP/$name.zip" | sha256sum -c
+            unzip -q "$RUNNER_TEMP/$name.zip" -d "$RUNNER_TEMP/$name"
+            echo "$name $id $sha" >> "$out/inputs.txt"
+          done <<'PINS'
+          shader 18292081518 3c67986e74ad28bb05a8c4fc194d11aee3508b7775987d81d4552d73f74ac24b
+          converter 18331126069 2db0c48be8b24412b59d30c05b4e28938f72996e9971b6726731460f00c60a14
+          plan 18207972764 a68df66c3484d93b52749047bace7bb0c7ab61748c41b0118ac4f85732df5374
+          PINS
+          chmod u+x "$RUNNER_TEMP/converter/spirv2air_cli"
+          echo '4fc794e70736b9207b2081b23a03e920200ddebd3aa3cb76a3181fb191fa4f4a  '"$RUNNER_TEMP/converter/spirv2air_cli" | sha256sum -c
+          "$RUNNER_TEMP/converter/spirv2air_cli" --version
+          while read -r local path blob; do
+            curl -fLsS --retry 2 --max-time 30 "https://raw.githubusercontent.com/flutter/flutter/95122026668d749d712dbdb069255e7385e5029f/engine/src/flutter/impeller/$path" -o "$RUNNER_TEMP/flutter-src/$local"
+            test "$(git hash-object "$RUNNER_TEMP/flutter-src/$local")" = "$blob"
+            echo "$path $blob" >> "$out/source-pins.txt"
+          done <<'SOURCE'
+          renderer-BUILD.gn renderer/BUILD.gn a1bc7bdd1e4b59b0fda5b160b054bd089164a4d5
+          compute_unittests.cc renderer/compute_unittests.cc b9ca7147bf33d5101b95a9d636a54744cf339d1c
+          playground_impl_mtl.mm playground/backend/metal/playground_impl_mtl.mm 237c51a96b607096f82e72fd21ff163eac5364f4
+          compute_pass_mtl.mm renderer/backend/metal/compute_pass_mtl.mm d45f45392bb2a8222d4df9060c8185962827e29f
+          pipeline_library_mtl.mm renderer/backend/metal/pipeline_library_mtl.mm 6da6462bb796dbfbb8757e2fe6e8d73cd7fbdc14
+          SOURCE
+      - name: Prepare open-source SPIR-V validator and LLVM disassembler
+        run: |
+          set -euo pipefail
+          if ! command -v spirv-val; then
+            if ! timeout 75s sudo apt-get install -y --no-install-recommends spirv-tools; then
+              timeout 90s sudo apt-get update -qq
+              timeout 75s sudo apt-get install -y --no-install-recommends spirv-tools
+            fi
+          fi
+          for x in llvm-dis-20 llvm-dis-19 llvm-dis-18 llvm-dis; do
+            if command -v "$x"; then echo "AIR_LLVM_DIS=$(command -v "$x")" >> "$GITHUB_ENV"; exit 0; fi
+          done
+          exit 1
+      - name: Preserve exact reflected dispatch and test actual compute compiler
+        run: |
+          set -euo pipefail
+          python3 - "$GITHUB_WORKSPACE/lab-output/compute" "$RUNNER_TEMP" <<'PY'
+          #!/usr/bin/env python3
+          """Audit exact original test compute inputs, retain two source-derived existing outputs,
+          and test a narrowly dead Metal specialization-declaration normalization. No SDK or GPU claim."""
+          import hashlib,json,os,pathlib,re,shutil,struct,subprocess,sys
+          out,tmp=map(pathlib.Path,sys.argv[1:]); out.mkdir(parents=True,exist_ok=True)
+          src=tmp/'shader'; conv=tmp/'converter'/'spirv2air_cli'
+          sha=lambda b:hashlib.sha256(b if isinstance(b,bytes) else b.read_bytes()).hexdigest()
+          def run(args,log):
+              q=subprocess.run([str(x) for x in args],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=45)
+              (out/log).write_text(q.stdout);return q
+          def put(name,obj):
+              (out/name).write_text(json.dumps(obj,indent=2)+'\n')
+          names=['compute_3d_test.comp','prefix_sum_test.comp','threadgroup_sizing_test.comp']
+          rows={r['shader']:r for r in json.loads((src/'summary.json').read_text())['results']}
+          assert sha(conv)=='4fc794e70736b9207b2081b23a03e920200ddebd3aa3cb76a3181fb191fa4f4a'
+          expected=['7540f680a44cd4cb2b932f016c3ab0a527c1dd7d0096056b55e1cbc1a0ecc05b','c0b31207fca1148397051295b521c040fc9d44e5ad1baa6eccae002504bff619','3cd6e5d3e924f52d767c313f76067e43f94cad38c17291543b809528be2c0b99']
+          reflections=[]
+          for n,h in zip(names,expected):
+              r=rows[n]; p=src/(n+'.spv');assert r['spirv_sha256']==sha(p)==h
+              assert sha(src/(n+'.metal'))==r['msl_sha256'] and sha(src/(n+'.json'))==r['reflection_sha256']
+              assert r['spirv_val_exit']==0 and r['reflection_msl_slots_match'] and r['stage']==2
+              q=run(['spirv-val',p],n+'.original.val.log');assert q.returncode==0,q.stdout
+              reflection=json.loads((src/(n+'.json')).read_text())
+              reflections.append([reflection['workgroup_size_'+axis] for axis in 'xyz'])
+          assert reflections==[[2,3,4],[0,1,1],[32,1,1]],reflections
+          # Audit the original public source, graph and actual MTL dispatch.
+          gn=(tmp/'flutter-src'/'renderer-BUILD.gn').read_text()
+          assert 'impeller_shaders("compute_shaders")' in gn and 'public_deps += [ ":compute_shaders" ]' in gn and 'metal_version = "2.4"' in gn
+          assert all('"'+n+'"' in gn for n in names)
+          test=(tmp/'flutter-src'/'compute_unittests.cc').read_text()
+          play=(tmp/'flutter-src'/'playground_impl_mtl.mm').read_text()
+          dispatch=(tmp/'flutter-src'/'compute_pass_mtl.mm').read_text()
+          pipe=(tmp/'flutter-src'/'pipeline_library_mtl.mm').read_text()
+          assert 'impeller_compute_shaders_data, impeller_compute_shaders_length' in play
+          assert 'CanComputePrefixSum' in test and 'expected[kCount] = {1, 3, 6, 10, 15}' in test and 'CanComputePrefixSumLargeInteractive' in test
+          assert 'workgroup_size_[0] == 0u' in dispatch and 'maxTotalThreadsPerThreadgroup' in dispatch and 'threadsPerThreadgroup:threads_per_threadgroup' in dispatch
+          compute=pipe[pipe.index('static MTLComputePipelineDescriptor* GetMTLComputePipelineDescriptor('):pipe.index('static id<MTLDepthStencilState>')]
+          assert 'GetMTLFunction()' in compute and 'Specializ' not in compute
+          plan=(tmp/'plan'/'ninja-commands.txt').read_text()
+          line=[l for l in plan.splitlines() if 'metal_library.py' in l and '--output shaders/compute.metallib ' in l]; assert len(line)==1 and '--metal-version=2.4 --platform=ios' in line[0] and all('renderer/'+n+'.metal' in line[0] for n in names)
+          xxd=[l for l in plan.splitlines() if 'xxd.py --symbol-name compute_shaders ' in l]; assert len(xxd)==1
+          target='obj/BUILD_DIR/gen/flutter/impeller/renderer/mtl/embed_mtl_compute_shaders.compute_shaders.o'
+          compile=[l for l in plan.splitlines() if '-c gen/flutter/impeller/renderer/mtl/compute_shaders.cc -o '+target in l];assert len(compile)==1
+          put('original-compute-graph.json',{'shader_names':names,'reflection_workgroup_size_xyz':reflections,'metal_action':line[0],'xxd_action':xxd[0],'target':target,'target_compile':compile[0],'original_metal_language':'2.4','original_tool_source_pin':'95122026668d749d712dbdb069255e7385e5029f','gn_public_dep_not_testonly_target':True,'playground_test_consumer_observed':True,'stock_release_does_not_prove_compute_presence_or_runtime':True,'actual_metal_dispatch_dynamic_size_from_reflection':True})
+          # The original Vulkan SPIR-V has specialization 167 and WorkgroupSize composite168,
+          # but neither occurs in any executable instruction. Real upstream Metal output
+          # places them in a maybe_unused constant and Metal runtime dispatch controls size.
+          # This pass is intentionally exact-image-specific and cannot normalize live constants.
+          n=names[1];p=src/(n+'.spv')
+          original=p.read_bytes()
+          words=list(struct.unpack('<%dI'%(len(original)//4),original))
+          assert words[:1]==[0x07230203]
+          def decode(w):
+              i=5; result=[]
+              while i<len(w):
+                  count=w[i]>>16;opcode=w[i]&65535; assert count>0 and i+count<=len(w)
+                  result.append((opcode,w[i+1:i+count],w[i:i+count]));i+=count
+              assert i==len(w);return result
+          def normalize(w):
+              expected=[(71,[167,1,0]),(71,[168,11,25]),(50,[8,167,1]),(51,[11,168,167,56,56])]
+              found=[];outw=w[:5];original_body=[];retained_body=[];live=False
+              for op,args,allw in decode(w):
+                  if op==54:live=True
+                  if live:original_body.extend(allw)
+                  if 167 in args or 168 in args:
+                      assert (op,args) in expected and not live,('specialization use is not dead',op,args)
+                      found.append((op,args));continue
+                  # Converter uses LocalSize exclusively to emit an AIR maximum-workgroup
+                  # limit (verified pinned source), and this kernel never reads WorkgroupSize.
+                  # Use the source-declared shared block bound 1024 as an explicit maximum
+                  # for this MODIFIED Metal-only profile, not a baked dispatch size.
+                  if (op,args)==(16,[6,17,1,1,1]):
+                      assert not live
+                      allw=allw[:];allw[3]=1024
+                  outw.extend(allw)
+                  if live:retained_body.extend(allw)
+                  if op==56:live=False
+              assert found==expected and original_body==retained_body
+              return outw,found,original_body
+          variant,removed,body=normalize(words)
+          # Negative check: a live/mutated use is rejected before any executable is compiled.
+          negative=words[:]
+          for j,(op,args,_) in enumerate(decode(words)):
+              if op==61:
+                  # OpLoad whose actual operand is replaced by live spec ID: normalization
+                  # must reject; this intentionally invalid altered input is never executed.
+                  seq=decode(words);pos=5+sum(len(x[2]) for x in seq[:j]);negative[pos+3]=167;break
+          try:normalize(negative)
+          except AssertionError:negative_rejected=True
+          else:negative_rejected=False
+          assert negative_rejected
+          msl=(src/(n+'.metal')).read_text()
+          assert 'spvUnsafeArray<uint, 1024>' in msl and 'memory[1023] = 0u' in msl
+          assert '[['+'function_constant(0)]]' in msl and 'gl_WorkGroupSize [[maybe_unused]]' in msl and msl.count('gl_WorkGroupSize')==1
+          v=out/(n+'.metal-dead-spec.spv');v.write_bytes(struct.pack('<%dI'%len(variant),*variant))
+          assert v.read_bytes()!=original
+          q=run(['spirv-val',v],n+'.variant.val.log');assert q.returncode==0,q.stdout
+          put('exact-dead-specialization-proof.json',{'input_sha256':sha(original),'variant_sha256':sha(v),'removed_exact_nonexecuted_instructions':removed,'metal_profile_maximum_cap_source_block_size':1024,'local_size_declaration_changed_for_air_max_work_group_size':[1,1024],'executable_words_unchanged':True,'executable_sha256':sha(struct.pack('<%dI'%len(body),*body)),'live_use_negative_rejected':True,'original_reflection_retained':True,'original_reflection_dynamic_local_size':reflections[1],'no_shader_behavior_implementation_changed':True,'metal_dispatch_runtime_size_from_original_reflection':True,'not_a_vulkan_replacement':True})
+          # Recover two exact independently verified original-generated iOS18 AIR modules;
+          # no new compile of those controls. Then try the unchanged modern converter.
+          def inspect(n,p):
+              b=p.read_bytes();assert b[:4]==b'MTLB';platform,major,minor=struct.unpack_from('<3H',b,4)
+              assert (platform,major,minor,b[10],b[11],struct.unpack_from('<HH',b,12))==(1,2,8,0,0x82,(18,0))
+              total,fo,fs,po,ps,qo,qs,bo,bs=struct.unpack_from('<9Q',b,16)
+              assert total==len(b)==bo+bs and fo+4+fs+4==po and po+ps==qo and qo+qs==bo
+              assert struct.unpack_from('<I',b,fo)[0]==1
+              i=fo+8;tags={}
+              while b[i:i+4]!=b'ENDT':
+                  key=b[i:i+4].decode();l=struct.unpack_from('<H',b,i+4)[0];i+=6;assert key not in tags;tags[key]=b[i:i+l];i+=l
+              assert tags['NAME'].rstrip(b'\0').decode()==rows[n]['entry'] and tags['TYPE']==b'\x02'
+              assert struct.unpack('<4H',tags['VERS'])==(2,7,3,1) and struct.unpack('<3Q',tags['OFFT'])==(0,0,0)
+              air=b[bo:bo+bs];assert tags['HASH']==hashlib.sha256(air).digest() and struct.unpack('<Q',tags['MDSZ'])==(len(air),)
+              af=out/(n+'.air');af.write_bytes(air)
+              ll=out/(n+'.air.ll');q=run([os.environ['AIR_LLVM_DIS'],af,'-o',ll],n+'.llvm-dis.log');assert q.returncode==0,q.stdout
+              ir=ll.read_text();assert 'target triple = "air64_v27-apple-ios18.0.0"' in ir
+              buf=sorted({int(m.group(1)) for l in ir.splitlines() if '!"air.buffer"' in l for m in re.finditer(r'!"air.location_index", i32 (\d+)',l)})
+              assert buf==rows[n]['reflection_slots']['buffer'],(buf,rows[n]['reflection_slots']['buffer'])
+              assert '!air.kernel' in ir and rows[n]['entry'] in ir
+              return {'shader':n,'entry':rows[n]['entry'],'metallib_sha256':sha(p),'bytes':len(b),'air_sha256':sha(air),'air_profile':[2,7,3,1],'mtlb_profile':[2,8],'ios_minimum':18,'buffer_slots':buf,'actual_air_kernel':True,'gpu_verified':False}
+          records=[]
+          for n in (names[0],names[2]):
+              r=rows[n];p=src/(n+'.metallib');assert r['metallib_sha256']==sha(p)
+              dest=out/p.name;shutil.copyfile(p,dest);res=inspect(n,dest);assert res['air_sha256']==r['air_sha256']==sha(src/(n+'.air'))
+              res['existing_artifact_reused']=True;records.append(res)
+          n=names[1];r=rows[n];dest=out/(n+'.metallib')
+          args=[conv,v,dest,'--platform','ios','--min-os','18','--entry-point',r['entry']]+r['bindings']
+          q=run(args,n+'.translate.log');print('PREFIX_TRANSLATE',q.returncode,q.stdout,flush=True)
+          result={'original_compute_inputs':3,'existing_two_exact_reused':True,'prefix_translate_exit':q.returncode,'diagnostic':q.stdout,'original_msl2_4_target_not_claimed':True,'actual_gpu_verified':False,'records':records}
+          if q.returncode==0:
+              rec=inspect(n,dest);ir=(out/(n+'.air.ll')).read_text()
+              assert 'air.wg.barrier' in ir and 'addrspace(3)' in ir and '[1024 x i32]' in ir
+              assert '!"air.max_work_group_size", i32 1024' in ir
+              dup=out/(n+'.repeat.metallib');q2=run([conv,v,dup,'--platform','ios','--min-os','18','--entry-point',r['entry']]+r['bindings'],n+'.repeat.log');assert q2.returncode==0 and sha(dup)==sha(dest);dup.unlink()
+              rec.update({'deterministic':True,'shared_memory_and_workgroup_barrier_present':True,'actual_async_gpu_semantics_verified':False});records.insert(1,rec)
+          result['individual_modern_structural_candidates']=len(records)
+          put('summary.json',result);print('COMPUTE_BOUNDARY',json.dumps(result),flush=True)
+          
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: actual-compute-boundary
+          path: lab-output/compute
+          retention-days: 90
