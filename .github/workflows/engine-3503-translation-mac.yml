@@ -1,0 +1,26 @@
+name: Hybrid 3.50.3 Translation only on Mac
+on:
+  push:
+    branches: [engine-3503-translation-mac]
+    paths:
+      - '.github/workflows/engine-3503-translation-mac.yml'
+      - 'engine-3503-translation-mac/**'
+permissions:
+  contents: read
+jobs:
+  translation-device-object:
+    runs-on: xcode-27
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Compile the exact Translation source for iPhoneOS only
+        run: bash engine-3503-translation-mac/compile.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: hybrid-mac-translation-native-proof
+          path: lab-output/engine-3503-translation-mac
+          retention-days: 90
+          if-no-files-found: error
