@@ -1,0 +1,81 @@
+name: Old 3.47.9 65 genuine production shader entries into 3 original blob objects
+on:
+  push:
+    branches: [engine-3479-typed-shader-integration]
+    paths: ['engine-3479-typed-shader-integration/**', '.github/workflows/engine-3479-typed-shader-embed.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  embed-old:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify exact small retained source and candidate artifact ZIPs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/old-shader-inputs"
+          mkdir -p "$dir" "$RUNNER_TEMP/engine-3479-verified-plan"
+          total=0
+          while read -r id size sha; do
+            total=$((total + size))
+            test "$total" -le 4927278
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" > "$dir/$id-meta.json"
+            jq -e --argjson id "$id" --argjson size "$size" --arg sha "sha256:$sha" '.id==$id and .expired==false and .size_in_bytes==$size and .digest==$sha and .workflow_run.id>0 and (.workflow_run.head_sha|test("^[a-f0-9]{40}$"))' "$dir/$id-meta.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$dir/$id.zip"
+            echo "$sha  $dir/$id.zip" | sha256sum -c
+            unzip -tq "$dir/$id.zip"
+          done <<'PINS'
+          18379513942 686335 095f8916b6df9979df5f238c8402573daa7557f642fb0edaf6654643c1d85aba
+          18382895916 513607 448510254983698acf79b307d7bbd11d6829a156fbe6a1bbff906300a2676c9c
+          18381953730 38342 4d33c90cd89e2d23929a31169b6b681e099112b09f9fc7d86aa3ad94004e79aa
+          18381426778 534566 3c7d92ab79326c5e8d741e2facba3620f70574b2567df7f327a04ebb0238c5a4
+          18381756128 33066 e8ee4db9a286ca6d4662934d387108f9c9e63ea4b6431cf4bd1ffc869d74000b
+          18325378325 565949 f844cb511ec4d78f8c0a9291cc7f20d0e34820919f5c2c4568bd23fb4f53531a
+          18325286382 435823 b01f7d545ffba33496ab2de6092ebba9ad160a9d4ab3c5eae488ceab4ac9b5b5
+          18325778928 632733 83881c486c528abe3a0277f04c50ced706d193b2574985fd25dfa2cb65224b98
+          18326156134 577794 63d5cf48ace2d726b0c584145dacb8e4fe15d783e6e444550d31f25a78b083f8
+          18323220263 201088 978b928fe857a0f2bbf6604a37969965c81fe0958acddb207fe959b156f4670d
+          18380045030 707975 5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e
+          PINS
+          test "$total" -eq 4927278
+          jq -e '.workflow_run.id==53084315638 and .workflow_run.head_sha=="1773e3699783bef74948a31c28d8df2d2d4a85ce"' "$dir/18380045030-meta.json"
+          unzip -q "$dir/18380045030.zip" -d "$RUNNER_TEMP/engine-3479-verified-plan"
+      - name: Admit old 65 exact source entries then compile only original three older blob objects
+        run: |
+          set -euo pipefail
+          python3 -m py_compile engine-3479-typed-shader-integration/{old_gate,old_embed,fetch-deps}.py
+          bash engine-3479-typed-shader-integration/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: engine-3479-source-derived-entity-shader-embed
+          path: lab-output/engine-3479-typed-shader-embed/entity
+          retention-days: 90
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: engine-3479-source-derived-modern-shader-embed
+          path: lab-output/engine-3479-typed-shader-embed/modern
+          retention-days: 90
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: engine-3479-source-derived-framebuffer-shader-embed
+          path: lab-output/engine-3479-typed-shader-embed/framebuffer_blend
+          retention-days: 90
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: engine-3479-shader-embed-blocked-diagnostics
+          path: lab-output/engine-3479-typed-shader-embed
+          retention-days: 30
+          if-no-files-found: ignore
