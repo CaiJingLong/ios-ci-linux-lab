@@ -1,0 +1,1 @@
+Retry exactly three older Abseil public-declaration compile blockers, using verified prior artifact status and preserving 103 successful object identities without compilation. Actual pinned public Apple OSS libpthread and CF declarations, exact C ABI fixture and native unresolved names. No source implementation substitution, no system SDK, no framework link claim.
