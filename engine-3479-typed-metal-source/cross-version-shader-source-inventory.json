@@ -1,0 +1,3371 @@
+{
+  "old_engine": "89c39edfdfae2949f6806e4a315c0c08522238b7",
+  "new_engine": "95122026668d749d712dbdb069255e7385e5029f",
+  "old_source_artifact": 18379513942,
+  "old_artifact_sha256": "095f8916b6df9979df5f238c8402573daa7557f642fb0edaf6654643c1d85aba",
+  "new_source_artifact": 18292081518,
+  "new_artifact_sha256": "3c67986e74ad28bb05a8c4fc194d11aee3508b7775987d81d4552d73f74ac24b",
+  "rows": [
+    {
+      "entry": "imp_solid_fill_vertex_main",
+      "group": "shaders/entity.metallib",
+      "stage": "vertex",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/solid_fill.vert",
+      "old_source_sha": "e970c0cf4ff5a9b2495d4c8bb66777eb99b2ef87967f23c051ab8c1b9f8bbe97",
+      "new_source": "entity/shaders/solid_fill.vert",
+      "old_git_blob": "4d8e67e74a2ef986f2f19f6632b1c33fb18229bb",
+      "old_msl_sha": "fedee351328acb2dcb27ebba6ef6a4a12864375ddc58af2c0e3b896c394ce613",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/solid_fill.vert.metal",
+      "old_spirv_sha": "5ae4d82170d5a1668516db22548252b3b6464464f86bb74568b47ca80bca115e",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/solid_fill.vert.spirv",
+      "old_reflection_sha": "32039f8a1aaa54d55eab034bc6f0c5df70c85fb28a1afd7fdf71323c07b6eb95",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/solid_fill.vert.json",
+      "new_source_sha": "e970c0cf4ff5a9b2495d4c8bb66777eb99b2ef87967f23c051ab8c1b9f8bbe97",
+      "new_msl_sha": "fedee351328acb2dcb27ebba6ef6a4a12864375ddc58af2c0e3b896c394ce613",
+      "new_spirv_sha": "5ae4d82170d5a1668516db22548252b3b6464464f86bb74568b47ca80bca115e",
+      "new_reflection_sha": "32039f8a1aaa54d55eab034bc6f0c5df70c85fb28a1afd7fdf71323c07b6eb95",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": true,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_solid_fill_vertex_main",
+        "raw_identical": true,
+        "origin_normalized_identical": true,
+        "old_norm_sha": "5ae4d82170d5a1668516db22548252b3b6464464f86bb74568b47ca80bca115e",
+        "new_norm_sha": "5ae4d82170d5a1668516db22548252b3b6464464f86bb74568b47ca80bca115e",
+        "old_origin_changes": [],
+        "new_origin_changes": [],
+        "raw_differing_word_count": 0,
+        "first_different_words": [],
+        "old_len": 2784,
+        "new_len": 2784
+      }
+    },
+    {
+      "entry": "imp_framebuffer_blend_fragment_main",
+      "group": "shaders/framebuffer_blend.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/blending/framebuffer_blend.frag",
+      "old_source_sha": "1a15cd8e6a4a14c5ed2ba91dd10341b3ebfcc7c219a3428d92130a3573aab74b",
+      "new_source": "entity/shaders/blending/framebuffer_blend.frag",
+      "old_git_blob": "624bb7dc17d71280799bde0f82dc307e2c4c1b27",
+      "old_msl_sha": "c912858502055b6c24e36ae7a24727f54077d8e005cfb4b1c18510a84d25e706",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/framebuffer_blend.frag.metal",
+      "old_spirv_sha": "24d3a293c24afbd360847d7e4df129ae2c78ee268214d39da63817c9286689cd",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/framebuffer_blend.frag.spirv",
+      "old_reflection_sha": "bc15e810435587e091db3e734b2c234db9b007bb1dca9746c6b591452c058580",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/framebuffer_blend.frag.json",
+      "new_source_sha": "1a15cd8e6a4a14c5ed2ba91dd10341b3ebfcc7c219a3428d92130a3573aab74b",
+      "new_msl_sha": "c912858502055b6c24e36ae7a24727f54077d8e005cfb4b1c18510a84d25e706",
+      "new_spirv_sha": "86c24671935d799a773c0de00de3a45f75d38763d49b8b035a48050ec89c32c7",
+      "new_reflection_sha": "bc15e810435587e091db3e734b2c234db9b007bb1dca9746c6b591452c058580",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_framebuffer_blend_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "24d3a293c24afbd360847d7e4df129ae2c78ee268214d39da63817c9286689cd",
+        "new_norm_sha": "86c24671935d799a773c0de00de3a45f75d38763d49b8b035a48050ec89c32c7",
+        "old_origin_changes": [],
+        "new_origin_changes": [],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 41248,
+        "new_len": 41548
+      }
+    },
+    {
+      "entry": "imp_linear_gradient_ssbo_fill_fragment_main",
+      "group": "shaders/modern.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/gradients/linear_gradient_ssbo_fill.frag",
+      "old_source_sha": "f14d9bff1be2de86d485f0caf983d498bb9f8c698702cc90018fa199bfdded95",
+      "new_source": "entity/shaders/gradients/linear_gradient_ssbo_fill.frag",
+      "old_git_blob": "00d5d5529faeed009ef2928b72cc51f01d5176d1",
+      "old_msl_sha": "72141b159c06fd0257275becf2974968e443ed0d904423f4a9de440aaad48fdc",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/linear_gradient_ssbo_fill.frag.metal",
+      "old_spirv_sha": "c8a06be82d5e96461e73dc492625fb500548d1af06684483ad916ebab8661bf5",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/linear_gradient_ssbo_fill.frag.spirv",
+      "old_reflection_sha": "58030779ee75bd875d0bbf9359d415b8c868ae54588e16c954d8693597046766",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/linear_gradient_ssbo_fill.frag.json",
+      "new_source_sha": "f14d9bff1be2de86d485f0caf983d498bb9f8c698702cc90018fa199bfdded95",
+      "new_msl_sha": "72141b159c06fd0257275becf2974968e443ed0d904423f4a9de440aaad48fdc",
+      "new_spirv_sha": "067732bd4bbd53748fbd6094e463a2621b1e653a65f9b2f193b770af5f1e2df3",
+      "new_reflection_sha": "58030779ee75bd875d0bbf9359d415b8c868ae54588e16c954d8693597046766",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_linear_gradient_ssbo_fill_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "c8a06be82d5e96461e73dc492625fb500548d1af06684483ad916ebab8661bf5",
+        "new_norm_sha": "067732bd4bbd53748fbd6094e463a2621b1e653a65f9b2f193b770af5f1e2df3",
+        "old_origin_changes": [],
+        "new_origin_changes": [],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 21952,
+        "new_len": 22356
+      }
+    },
+    {
+      "entry": "imp_prefix_sum_test_compute_main",
+      "group": "shaders/compute.metallib",
+      "stage": "compute",
+      "old_source": "engine/src/flutter/impeller/renderer/prefix_sum_test.comp",
+      "old_source_sha": "5004178b56b3383e0966e416fc17383125bf2d3bdeef7a9bda1323157927e549",
+      "new_source": "renderer/prefix_sum_test.comp",
+      "old_git_blob": "7cc940fb1251e9a3cd90ef1898946103ac752fe0",
+      "old_msl_sha": "66e5f145aa3e6df5f19bf0c70fd194fe6d98042d7c3e7a73ff71e32d36b2dde6",
+      "old_msl_path": "generated/gen/flutter/impeller/renderer/prefix_sum_test.comp.metal",
+      "old_spirv_sha": "c0b31207fca1148397051295b521c040fc9d44e5ad1baa6eccae002504bff619",
+      "old_spirv_path": "generated/gen/flutter/impeller/renderer/prefix_sum_test.comp.spirv",
+      "old_reflection_sha": "e912bf3a999df93f508aed7e6f546803dea761ceeb50fb016d3107ed1a31adee",
+      "old_reflection_path": "generated/gen/flutter/impeller/renderer/prefix_sum_test.comp.json",
+      "new_source_sha": "5004178b56b3383e0966e416fc17383125bf2d3bdeef7a9bda1323157927e549",
+      "new_msl_sha": "66e5f145aa3e6df5f19bf0c70fd194fe6d98042d7c3e7a73ff71e32d36b2dde6",
+      "new_spirv_sha": "c0b31207fca1148397051295b521c040fc9d44e5ad1baa6eccae002504bff619",
+      "new_reflection_sha": "e912bf3a999df93f508aed7e6f546803dea761ceeb50fb016d3107ed1a31adee",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": true,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=2.4"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=2.4"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_prefix_sum_test_compute_main",
+        "raw_identical": true,
+        "origin_normalized_identical": true,
+        "old_norm_sha": "c0b31207fca1148397051295b521c040fc9d44e5ad1baa6eccae002504bff619",
+        "new_norm_sha": "c0b31207fca1148397051295b521c040fc9d44e5ad1baa6eccae002504bff619",
+        "old_origin_changes": [],
+        "new_origin_changes": [],
+        "raw_differing_word_count": 0,
+        "first_different_words": [],
+        "old_len": 6748,
+        "new_len": 6748
+      }
+    },
+    {
+      "entry": "imp_advanced_blend_vertex_main",
+      "group": "shaders/entity.metallib",
+      "stage": "vertex",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/blending/advanced_blend.vert",
+      "old_source_sha": "86f8eabcb73f6c16485d9201ffdbb6146a60165cb58c5a06af855fd74505bbc5",
+      "new_source": "entity/shaders/blending/advanced_blend.vert",
+      "old_git_blob": "cc72aeae977965d13eeeb3d0cda1ead8a11a98a2",
+      "old_msl_sha": "3747afe80ac135b1f60db26956b025a0385bf91348f6431005f981a787b14dab",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/advanced_blend.vert.metal",
+      "old_spirv_sha": "6463f261cac6b13c41d2e1328052582189b0fde16e75b9b5870aaa63b7ac0bd7",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/advanced_blend.vert.spirv",
+      "old_reflection_sha": "9508f813d50dcca1d9e977684fb291cce16d8da9017faa4635ebeba578e93cbd",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/advanced_blend.vert.json",
+      "new_source_sha": "86f8eabcb73f6c16485d9201ffdbb6146a60165cb58c5a06af855fd74505bbc5",
+      "new_msl_sha": "3747afe80ac135b1f60db26956b025a0385bf91348f6431005f981a787b14dab",
+      "new_spirv_sha": "6463f261cac6b13c41d2e1328052582189b0fde16e75b9b5870aaa63b7ac0bd7",
+      "new_reflection_sha": "9508f813d50dcca1d9e977684fb291cce16d8da9017faa4635ebeba578e93cbd",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": true,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_advanced_blend_vertex_main",
+        "raw_identical": true,
+        "origin_normalized_identical": true,
+        "old_norm_sha": "6463f261cac6b13c41d2e1328052582189b0fde16e75b9b5870aaa63b7ac0bd7",
+        "new_norm_sha": "6463f261cac6b13c41d2e1328052582189b0fde16e75b9b5870aaa63b7ac0bd7",
+        "old_origin_changes": [],
+        "new_origin_changes": [],
+        "raw_differing_word_count": 0,
+        "first_different_words": [],
+        "old_len": 3376,
+        "new_len": 3376
+      }
+    },
+    {
+      "entry": "imp_advanced_blend_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/blending/advanced_blend.frag",
+      "old_source_sha": "40e603ba755265e8a34f7dbd4e312e74cc4df5cb41bfdba9358e21e0e27f5f11",
+      "new_source": "entity/shaders/blending/advanced_blend.frag",
+      "old_git_blob": "ff553b7c6b25e42544ceab710c26c213c782600d",
+      "old_msl_sha": "77b4f64f43a1d66948cb961d507380c9b1ad0ec4c679827ba6ddafa8b54e16c6",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/advanced_blend.frag.metal",
+      "old_spirv_sha": "f991e293e590f3c1bcb65c60ee3bdb2bccf9a80fdbbfce2f65e3f3de3d609e09",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/advanced_blend.frag.spirv",
+      "old_reflection_sha": "14df073f7444be45f99e34c49359f629f1f2793fc6c2c8023cd80fd68f3c397b",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/advanced_blend.frag.json",
+      "new_source_sha": "40e603ba755265e8a34f7dbd4e312e74cc4df5cb41bfdba9358e21e0e27f5f11",
+      "new_msl_sha": "77b4f64f43a1d66948cb961d507380c9b1ad0ec4c679827ba6ddafa8b54e16c6",
+      "new_spirv_sha": "e0fdc9b1ac379222ce88d82f3ba0b6bee2163453d565d665ff02c9de2362c21f",
+      "new_reflection_sha": "14df073f7444be45f99e34c49359f629f1f2793fc6c2c8023cd80fd68f3c397b",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_advanced_blend_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "2d8aecbfa6c77e878f2cf8a0bdc47ec5d1896dd930e9465c38fd76ebb8c8282a",
+        "new_norm_sha": "58150c439d59f85557133cec0bfff44d716277a2f8eaedb55526854eaeb70a3c",
+        "old_origin_changes": [
+          51
+        ],
+        "new_origin_changes": [
+          51
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 42372,
+        "new_len": 42688
+      }
+    },
+    {
+      "entry": "imp_circle_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/circle.frag",
+      "old_source_sha": "12f607069a497e92300e711969d74994d71fd7d21dbb8a4e3a8522e84bed3a1d",
+      "new_source": "entity/shaders/circle.frag",
+      "old_git_blob": "998574e2746defeebc53a01c258949458062d6da",
+      "old_msl_sha": "02980dc3ae52d8c54a51253377120acc90ad581573214eca89aa5127e839eba1",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/circle.frag.metal",
+      "old_spirv_sha": "44337a6dde5f7feb8d63c3a948d2e342fce87303bd73a718b398ee466ab17ec3",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/circle.frag.spirv",
+      "old_reflection_sha": "8923b081b141e904cc91095ee90db81a7645c9e110d2b61b58dc750a1dcfbeac",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/circle.frag.json",
+      "new_source_sha": "12f607069a497e92300e711969d74994d71fd7d21dbb8a4e3a8522e84bed3a1d",
+      "new_msl_sha": "02980dc3ae52d8c54a51253377120acc90ad581573214eca89aa5127e839eba1",
+      "new_spirv_sha": "c5a6e8e20d51afadbfac67561dd264f113b131fe72eaabb4ab7d6afb19b4e948",
+      "new_reflection_sha": "8923b081b141e904cc91095ee90db81a7645c9e110d2b61b58dc750a1dcfbeac",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_circle_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "52bd2e64433f998ba15f46440ddca8b6f3faa46d73bd56cde0c5da75982f511e",
+        "new_norm_sha": "0b2869db222ee3ef134f7943fa412611c74121e239709f11e68a1e756b924cab",
+        "old_origin_changes": [
+          27
+        ],
+        "new_origin_changes": [
+          27
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 13192,
+        "new_len": 13244
+      }
+    },
+    {
+      "entry": "imp_circle_vertex_main",
+      "group": "shaders/entity.metallib",
+      "stage": "vertex",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/circle.vert",
+      "old_source_sha": "85be7dd2613c2ff1020bb89ed3fbc98753bd7d6cfead2a7b43388456c9045960",
+      "new_source": "entity/shaders/circle.vert",
+      "old_git_blob": "157a20629a756ea29fb4990349b3e86e87888a7d",
+      "old_msl_sha": "ced5073a7bfcf237d8ad354a516f458cbca1161d20479df93cffc02f42689f4c",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/circle.vert.metal",
+      "old_spirv_sha": "7b69c3e139afda39a567cbdbfc94819114b9cd679a9f649f752267de7004ac4e",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/circle.vert.spirv",
+      "old_reflection_sha": "d4380dab22407684f3ac36599274b88c36ca10c3f79025357beb416f60d22bb8",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/circle.vert.json",
+      "new_source_sha": "85be7dd2613c2ff1020bb89ed3fbc98753bd7d6cfead2a7b43388456c9045960",
+      "new_msl_sha": "ced5073a7bfcf237d8ad354a516f458cbca1161d20479df93cffc02f42689f4c",
+      "new_spirv_sha": "7b69c3e139afda39a567cbdbfc94819114b9cd679a9f649f752267de7004ac4e",
+      "new_reflection_sha": "d4380dab22407684f3ac36599274b88c36ca10c3f79025357beb416f60d22bb8",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": true,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_circle_vertex_main",
+        "raw_identical": true,
+        "origin_normalized_identical": true,
+        "old_norm_sha": "7b69c3e139afda39a567cbdbfc94819114b9cd679a9f649f752267de7004ac4e",
+        "new_norm_sha": "7b69c3e139afda39a567cbdbfc94819114b9cd679a9f649f752267de7004ac4e",
+        "old_origin_changes": [],
+        "new_origin_changes": [],
+        "raw_differing_word_count": 0,
+        "first_different_words": [],
+        "old_len": 2924,
+        "new_len": 2924
+      }
+    },
+    {
+      "entry": "imp_complex_rse_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/complex_rse.frag",
+      "old_source_sha": "51484bfc70fee89468c70a7b0b4c5217fa08802d95bc02859805a89fc6edc17b",
+      "new_source": "entity/shaders/complex_rse.frag",
+      "old_git_blob": "fe48c767958e6c82a2ab3dc6d0593cfa03df5c9b",
+      "old_msl_sha": "21cce9c2418bcb1cee7b1539457a28dfb7f1d6c79d37947bdb074429d25a10dd",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/complex_rse.frag.metal",
+      "old_spirv_sha": "485e8f2d21a8d68bd75532a18dd3e5c687e33de6a1e4060b1ab66b90cc02c4ea",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/complex_rse.frag.spirv",
+      "old_reflection_sha": "c44a539aa2c2cf1e54b5ae36ab5d88bd56a768787487ec57898d933b8d20b54e",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/complex_rse.frag.json",
+      "new_source_sha": "170a7db44dfa51f2623c3bb418bb3d3118381408d1b53c690d64d9aa6555eec4",
+      "new_msl_sha": "806d8e09642438bc7aeeae5b95fe53036c2cc57b0082e174b643d4b9bf29b12a",
+      "new_spirv_sha": "ed2e921e036f0a86a7851bd2b76110744119023840bdd3f4aeb5a86cb832dc32",
+      "new_reflection_sha": "c44a539aa2c2cf1e54b5ae36ab5d88bd56a768787487ec57898d933b8d20b54e",
+      "source_same": false,
+      "msl_same": false,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_complex_rse_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "f0333122589f0157fc0fe886ceb40b598a0f2924c2deec63ecfd7403b0ffb5cb",
+        "new_norm_sha": "81d05de0d5c99c24d85c37c61b627cd4f8808120f4d8315215fc353472dc6faa",
+        "old_origin_changes": [
+          27
+        ],
+        "new_origin_changes": [
+          27
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 34556,
+        "new_len": 36488
+      }
+    },
+    {
+      "entry": "imp_uber_sdf_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/uber_sdf.frag",
+      "old_source_sha": "a8466e1e9a0c62261a87bb5af2e4ee84bfaecd39f34aab66b7e651f03771ddc7",
+      "new_source": "entity/shaders/uber_sdf.frag",
+      "old_git_blob": "97a5f5b715928004c33b666f9f7891f572ab8907",
+      "old_msl_sha": "9a2317ad3aaef4f87f491f7e46aee95202162a787ae02d9c76d75b33bde5835e",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/uber_sdf.frag.metal",
+      "old_spirv_sha": "e4a5e7ae43616ba0f9eb3943c7a5e204f8b57073f877b5d6a495f0515f0b2cff",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/uber_sdf.frag.spirv",
+      "old_reflection_sha": "6a2e6ed618ace5f7530e286093a6001b943d1d2a399dd5f9b8a6a12b30700f26",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/uber_sdf.frag.json",
+      "new_source_sha": "08312e68f7d9a86ae116694113edd99dff4485d25fdf6b3633acd94077907178",
+      "new_msl_sha": "fccf60dd77e97672782a28317185ccda9d235d56529d0d97c45eee65f7f10d93",
+      "new_spirv_sha": "687d7a26e753bd006ef120af0fe9c20e3e247515cb15bb272bc6ba1cc404d382",
+      "new_reflection_sha": "df2608a015233681de6296e17a2b0eb9f0c46a12db2a3af492346bf60e18813a",
+      "source_same": false,
+      "msl_same": false,
+      "spirv_same": false,
+      "reflection_same": false,
+      "resource_layout_same": false,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_uber_sdf_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "c68c8926ba8d7b7bd31e1bbcd8f5367eeceeae30f782cc17427af3575902288e",
+        "new_norm_sha": "d4b72c20d4529fedbc26e51844848ab61a5c395483f813427b13339607dd47de",
+        "old_origin_changes": [
+          27
+        ],
+        "new_origin_changes": [
+          27
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 44228,
+        "new_len": 68380
+      }
+    },
+    {
+      "entry": "imp_clip_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/clip.frag",
+      "old_source_sha": "22c2b5e7ec6644d1d4bbcb9a61ca22588789bc8134b2632c12e7f3ba84d89ee4",
+      "new_source": "entity/shaders/clip.frag",
+      "old_git_blob": "61d44949136b6aaeaf6bdce4438679929dd6b984",
+      "old_msl_sha": "4c69f99e684479813defd8cc44a838b2fc6b5618f4f79ae356b584851bc5a341",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/clip.frag.metal",
+      "old_spirv_sha": "abda18218806f15d493b384549f533a0c2910b40c38c7cb5b63a28b6af3617db",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/clip.frag.spirv",
+      "old_reflection_sha": "90b182fd41b598dffacb5bddadaed69f4748ec483c18a73b12df505eaa3ca108",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/clip.frag.json",
+      "new_source_sha": "22c2b5e7ec6644d1d4bbcb9a61ca22588789bc8134b2632c12e7f3ba84d89ee4",
+      "new_msl_sha": "4c69f99e684479813defd8cc44a838b2fc6b5618f4f79ae356b584851bc5a341",
+      "new_spirv_sha": "ed8e7db3b242e54d7ff8898e9607f3294e2f9629eafe7e079beec175f36b6f6c",
+      "new_reflection_sha": "90b182fd41b598dffacb5bddadaed69f4748ec483c18a73b12df505eaa3ca108",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_clip_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "bb279d90cdb38e0a661bb7524021fb6680298dcd7f706a4cb2d190936eef473f",
+        "new_norm_sha": "f8f8c09f65a03c23c85f703c01c9e18f43a8f6b4a6360bbdf662aa24e2009132",
+        "old_origin_changes": [
+          23
+        ],
+        "new_origin_changes": [
+          23
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 1944,
+        "new_len": 2000
+      }
+    },
+    {
+      "entry": "imp_clip_vertex_main",
+      "group": "shaders/entity.metallib",
+      "stage": "vertex",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/clip.vert",
+      "old_source_sha": "3b2abe7fcadf14b2fbce7180e775ced0563611623f8c2f52c98a8668538c42eb",
+      "new_source": "entity/shaders/clip.vert",
+      "old_git_blob": "1842dc6df25a1602c9c6306a87cf0076267763e1",
+      "old_msl_sha": "8dc4cec707410c395d26a92f8399413f2a70d31ae4c73f5526dc363655e309ce",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/clip.vert.metal",
+      "old_spirv_sha": "fab26fb6cbee5756d89e254c9746a59a94b5994b3417f5712f1dd14a30867d9d",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/clip.vert.spirv",
+      "old_reflection_sha": "28a9ed72c5486c3eb4855bf1d812d609c7b7364b4841c3a7aa91b9b0792f9845",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/clip.vert.json",
+      "new_source_sha": "3b2abe7fcadf14b2fbce7180e775ced0563611623f8c2f52c98a8668538c42eb",
+      "new_msl_sha": "8dc4cec707410c395d26a92f8399413f2a70d31ae4c73f5526dc363655e309ce",
+      "new_spirv_sha": "fab26fb6cbee5756d89e254c9746a59a94b5994b3417f5712f1dd14a30867d9d",
+      "new_reflection_sha": "28a9ed72c5486c3eb4855bf1d812d609c7b7364b4841c3a7aa91b9b0792f9845",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": true,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_clip_vertex_main",
+        "raw_identical": true,
+        "origin_normalized_identical": true,
+        "old_norm_sha": "fab26fb6cbee5756d89e254c9746a59a94b5994b3417f5712f1dd14a30867d9d",
+        "new_norm_sha": "fab26fb6cbee5756d89e254c9746a59a94b5994b3417f5712f1dd14a30867d9d",
+        "old_origin_changes": [],
+        "new_origin_changes": [],
+        "raw_differing_word_count": 0,
+        "first_different_words": [],
+        "old_len": 3284,
+        "new_len": 3284
+      }
+    },
+    {
+      "entry": "imp_glyph_atlas_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/glyph_atlas.frag",
+      "old_source_sha": "f4909940775992676d4e5f5017065cc278946013c06ca28e6d4a4fc8e67aa8ef",
+      "new_source": "entity/shaders/glyph_atlas.frag",
+      "old_git_blob": "19e7c055bbbc3af583851a7e73d6069166cf53b5",
+      "old_msl_sha": "a0bf94c2d788f805cfb02bcfa75c4c7ab25919ea2008e7564c2475914b6c4dc2",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/glyph_atlas.frag.metal",
+      "old_spirv_sha": "23d982ea71670b58c57fb546d2e9f38c2254fcb016478647092f80250721c8e2",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/glyph_atlas.frag.spirv",
+      "old_reflection_sha": "e97252818fe7fbd2b7682849adf932e29e9e2cc0b0255b792c0947ba0dc34461",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/glyph_atlas.frag.json",
+      "new_source_sha": "f4909940775992676d4e5f5017065cc278946013c06ca28e6d4a4fc8e67aa8ef",
+      "new_msl_sha": "a0bf94c2d788f805cfb02bcfa75c4c7ab25919ea2008e7564c2475914b6c4dc2",
+      "new_spirv_sha": "22588ba004541bb33127c62412ac17f731d7ed9aa65a310e1846f2d2d571fc43",
+      "new_reflection_sha": "e97252818fe7fbd2b7682849adf932e29e9e2cc0b0255b792c0947ba0dc34461",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_glyph_atlas_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "a4a0c1127b102ec379ecf6d6425131012fa5d80d84ddb83aac9f8a6c25d152a1",
+        "new_norm_sha": "2b6b2a441c78d8f620c09d16d4a189cacbfb8347313510b2b9d789e2bd6dec1c",
+        "old_origin_changes": [
+          50
+        ],
+        "new_origin_changes": [
+          50
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 5224,
+        "new_len": 5280
+      }
+    },
+    {
+      "entry": "imp_glyph_atlas_vertex_main",
+      "group": "shaders/entity.metallib",
+      "stage": "vertex",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/glyph_atlas.vert",
+      "old_source_sha": "3cbabece903dc1487ee298eea340f3c5859aed29047f880c48e7fcee26fad4af",
+      "new_source": "entity/shaders/glyph_atlas.vert",
+      "old_git_blob": "75a8d2fa8a36148e3fdc63c9dd8ae06612e5467e",
+      "old_msl_sha": "a101fe69fe1ef82b2a585fb4c45ae363b2227c320177ece7b4f541884987497c",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/glyph_atlas.vert.metal",
+      "old_spirv_sha": "164d63c7407cc52f8fcc5bf3994828ef81ed7faff035ebdff423162c8efa35c3",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/glyph_atlas.vert.spirv",
+      "old_reflection_sha": "27cd921d19e6d836f89858a6d0c75351ccb0aa7b5861d09ad4fb59170c12372d",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/glyph_atlas.vert.json",
+      "new_source_sha": "3cbabece903dc1487ee298eea340f3c5859aed29047f880c48e7fcee26fad4af",
+      "new_msl_sha": "a101fe69fe1ef82b2a585fb4c45ae363b2227c320177ece7b4f541884987497c",
+      "new_spirv_sha": "164d63c7407cc52f8fcc5bf3994828ef81ed7faff035ebdff423162c8efa35c3",
+      "new_reflection_sha": "27cd921d19e6d836f89858a6d0c75351ccb0aa7b5861d09ad4fb59170c12372d",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": true,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_glyph_atlas_vertex_main",
+        "raw_identical": true,
+        "origin_normalized_identical": true,
+        "old_norm_sha": "164d63c7407cc52f8fcc5bf3994828ef81ed7faff035ebdff423162c8efa35c3",
+        "new_norm_sha": "164d63c7407cc52f8fcc5bf3994828ef81ed7faff035ebdff423162c8efa35c3",
+        "old_origin_changes": [],
+        "new_origin_changes": [],
+        "raw_differing_word_count": 0,
+        "first_different_words": [],
+        "old_len": 4996,
+        "new_len": 4996
+      }
+    },
+    {
+      "entry": "imp_gradient_fill_vertex_main",
+      "group": "shaders/entity.metallib",
+      "stage": "vertex",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/gradients/gradient_fill.vert",
+      "old_source_sha": "64e4006865950b842350200d279d0abee19d728c5a0673aed4ea5879109e955f",
+      "new_source": "entity/shaders/gradients/gradient_fill.vert",
+      "old_git_blob": "824f496ea8c2231a0ba6975ac54113c255dc25e4",
+      "old_msl_sha": "81ee7a1c3ac252c33d14593f2578969660f91184c19014b503be23caf212c75f",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/gradient_fill.vert.metal",
+      "old_spirv_sha": "83739a3b222c901c2b614e44f7c567919e49daba70957130d81208a91316bc2e",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/gradient_fill.vert.spirv",
+      "old_reflection_sha": "7b1a68670ca70183b1610223e113da154e9d56f116a8d185f430178d93a60dba",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/gradient_fill.vert.json",
+      "new_source_sha": "64e4006865950b842350200d279d0abee19d728c5a0673aed4ea5879109e955f",
+      "new_msl_sha": "81ee7a1c3ac252c33d14593f2578969660f91184c19014b503be23caf212c75f",
+      "new_spirv_sha": "83739a3b222c901c2b614e44f7c567919e49daba70957130d81208a91316bc2e",
+      "new_reflection_sha": "7b1a68670ca70183b1610223e113da154e9d56f116a8d185f430178d93a60dba",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": true,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_gradient_fill_vertex_main",
+        "raw_identical": true,
+        "origin_normalized_identical": true,
+        "old_norm_sha": "83739a3b222c901c2b614e44f7c567919e49daba70957130d81208a91316bc2e",
+        "new_norm_sha": "83739a3b222c901c2b614e44f7c567919e49daba70957130d81208a91316bc2e",
+        "old_origin_changes": [],
+        "new_origin_changes": [],
+        "raw_differing_word_count": 0,
+        "first_different_words": [],
+        "old_len": 5312,
+        "new_len": 5312
+      }
+    },
+    {
+      "entry": "imp_conical_gradient_fill_conical_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/gradients/conical_gradient_fill_conical.frag",
+      "old_source_sha": "c4e55d39bbda079cfa72ff055bcdaf52983be68b59e83e82a3505b64b857bea6",
+      "new_source": "entity/shaders/gradients/conical_gradient_fill_conical.frag",
+      "old_git_blob": "5f5b3e332e90d57d4682ace41042a134d8761e8e",
+      "old_msl_sha": "e13eaa60b6b01f75c6d3ae6d53b755a91aa72f4dfe4a616a98f75479d284ac54",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/conical_gradient_fill_conical.frag.metal",
+      "old_spirv_sha": "bc48d29e4e67eece153c943281374b95f7ebae53f04bf3e5ab98f805fb6a262f",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/conical_gradient_fill_conical.frag.spirv",
+      "old_reflection_sha": "2f681c7b3bda3e50cfa95e959c70a023266412c1e55afa130c31d8f0aadc078c",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/conical_gradient_fill_conical.frag.json",
+      "new_source_sha": "c4e55d39bbda079cfa72ff055bcdaf52983be68b59e83e82a3505b64b857bea6",
+      "new_msl_sha": "6f684ec84185c115f1262bd2dac552d223ad11981a2f72f6a914560171b25d67",
+      "new_spirv_sha": "c099964fe9c4aedd7442fea9157f9ae59a9a5c78ae10fac1582f3b45cb6707af",
+      "new_reflection_sha": "2f681c7b3bda3e50cfa95e959c70a023266412c1e55afa130c31d8f0aadc078c",
+      "source_same": true,
+      "msl_same": false,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_conical_gradient_fill_conical_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "4f7f0c016913f0356d36a39a020a132364278d89e9e0fd5c5cfbbb0b8b94cd8b",
+        "new_norm_sha": "f37b3fcc9eb02bb953e42aed2a55d47908e3c219469a41439137b2d112a6f972",
+        "old_origin_changes": [
+          27
+        ],
+        "new_origin_changes": [
+          27
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 28616,
+        "new_len": 30856
+      }
+    },
+    {
+      "entry": "imp_conical_gradient_fill_strip_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/gradients/conical_gradient_fill_strip.frag",
+      "old_source_sha": "984f198c25c421ced17d7f1b229922a18166070c181184f306e90356d2c72d33",
+      "new_source": "entity/shaders/gradients/conical_gradient_fill_strip.frag",
+      "old_git_blob": "4997ef92c6a2cae4c18d2b1188a1065ff032579d",
+      "old_msl_sha": "fb494d1e76a042a71b6a33524aed1a1d0cec1a44007308140715a19403e3afab",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/conical_gradient_fill_strip.frag.metal",
+      "old_spirv_sha": "fbad5fe8dbcd5a123a61bee88ed1e5a501be0bf4b36dccfa948d53ed72371d08",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/conical_gradient_fill_strip.frag.spirv",
+      "old_reflection_sha": "ea459a8f0f8147e447509c8ee17266817c6a4798af34f316cbca53c8cf79e663",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/conical_gradient_fill_strip.frag.json",
+      "new_source_sha": "984f198c25c421ced17d7f1b229922a18166070c181184f306e90356d2c72d33",
+      "new_msl_sha": "b3939075343545a3337998e263063eed69962fe943552aacaa776688ee015416",
+      "new_spirv_sha": "c665e48102db6102ada076d62c6daf9fc65f52f06e17e7746c43c3b5f0ed2c2f",
+      "new_reflection_sha": "ea459a8f0f8147e447509c8ee17266817c6a4798af34f316cbca53c8cf79e663",
+      "source_same": true,
+      "msl_same": false,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_conical_gradient_fill_strip_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "33470e351c56105e4c828ec20b4b5edccefbad3ad08311541f9a2a1e92516b9d",
+        "new_norm_sha": "362b89bbb0e725b8f04c4dd3def7b75e4706916f08ab73e4e4d4867d7fb3629c",
+        "old_origin_changes": [
+          27
+        ],
+        "new_origin_changes": [
+          27
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 26388,
+        "new_len": 28624
+      }
+    },
+    {
+      "entry": "imp_conical_gradient_fill_radial_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/gradients/conical_gradient_fill_radial.frag",
+      "old_source_sha": "de23f169f7cda40b23d3da2526dcb6d10492856981ed63bcaf85fc0c692abe85",
+      "new_source": "entity/shaders/gradients/conical_gradient_fill_radial.frag",
+      "old_git_blob": "8dce92c60adc86b32cf56990f807b4f03ac92d96",
+      "old_msl_sha": "7d4c8275b0ae42173e9f332255469b4a22f3a2bec453ecfb78c1d3b1eea0024f",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/conical_gradient_fill_radial.frag.metal",
+      "old_spirv_sha": "0dd410e40277295303107cb06a9a11584f8bff63c12543bb059b48e7ab16f5aa",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/conical_gradient_fill_radial.frag.spirv",
+      "old_reflection_sha": "821c985c9421b0ec647deabe280f130cae2c6ef1c85f19fb1a9779765b5a072b",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/conical_gradient_fill_radial.frag.json",
+      "new_source_sha": "de23f169f7cda40b23d3da2526dcb6d10492856981ed63bcaf85fc0c692abe85",
+      "new_msl_sha": "7a6b55052f9b1f2bbb7556d0cadeb7e80a1bf4b1db79ffc3c6009fa00cdb5938",
+      "new_spirv_sha": "4934b1c1fad1afb758cec7dede3ab10d4b2bb13015f16b4efc30b36b50ccdb5c",
+      "new_reflection_sha": "821c985c9421b0ec647deabe280f130cae2c6ef1c85f19fb1a9779765b5a072b",
+      "source_same": true,
+      "msl_same": false,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_conical_gradient_fill_radial_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "155c167b9ea03f2b1b86b82a7296add6ed34bf701edb493b9ce59648ba5149f9",
+        "new_norm_sha": "f3d58010119c85ec939e0d26543d390d9e46e3ee1bb8209ae9064ce0792e47b2",
+        "old_origin_changes": [
+          27
+        ],
+        "new_origin_changes": [
+          27
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 25308,
+        "new_len": 27548
+      }
+    },
+    {
+      "entry": "imp_conical_gradient_fill_strip_radial_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/gradients/conical_gradient_fill_strip_radial.frag",
+      "old_source_sha": "17969156e41060e19260b65d0db61935abcdddabb6e10cef535e7adec4be0ce6",
+      "new_source": "entity/shaders/gradients/conical_gradient_fill_strip_radial.frag",
+      "old_git_blob": "377b7370e9d4259a1325ec36063afb8b39b3b1e8",
+      "old_msl_sha": "929a82ce9144b776f4cc3a81f85e058362f64bcfe0e9826e905b095929e94d9b",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/conical_gradient_fill_strip_radial.frag.metal",
+      "old_spirv_sha": "7c0bfd9232b3ec0f01a18cc71f99c94f2338041a4e12326b556aee330d9b058d",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/conical_gradient_fill_strip_radial.frag.spirv",
+      "old_reflection_sha": "e2462b6b23cb9b511c892b0265a3cdeff4dea16dfd6082a6564dbfa1716ced1a",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/conical_gradient_fill_strip_radial.frag.json",
+      "new_source_sha": "17969156e41060e19260b65d0db61935abcdddabb6e10cef535e7adec4be0ce6",
+      "new_msl_sha": "929a82ce9144b776f4cc3a81f85e058362f64bcfe0e9826e905b095929e94d9b",
+      "new_spirv_sha": "4110f3b7651f36786d92b85647466cb20245f6be1190fbcecb6f918d1c301443",
+      "new_reflection_sha": "e2462b6b23cb9b511c892b0265a3cdeff4dea16dfd6082a6564dbfa1716ced1a",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_conical_gradient_fill_strip_radial_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "be82740fbee0819aa5f892adc77a26ffe7ae616b2c89532ad43c064e770f7c8e",
+        "new_norm_sha": "5e3d05629e07246a02ffe572b94b55b7a97799e351823366d06e00e49a096bf4",
+        "old_origin_changes": [
+          26
+        ],
+        "new_origin_changes": [
+          26
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 21932,
+        "new_len": 24168
+      }
+    },
+    {
+      "entry": "imp_conical_gradient_uniform_fill_conical_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/gradients/conical_gradient_uniform_fill_conical.frag",
+      "old_source_sha": "822d08dd8a736c99ae2bf9aa215151e08689c42b6c652f10b52dfbb1e096364a",
+      "new_source": "entity/shaders/gradients/conical_gradient_uniform_fill_conical.frag",
+      "old_git_blob": "d83cad2d5cf00991a2a2a2f39355b62f2ab4a688",
+      "old_msl_sha": "fc64f69143100bc5f12d40005b31ed6d18e8aa209c21488f8cf43c01b6923e95",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/conical_gradient_uniform_fill_conical.frag.metal",
+      "old_spirv_sha": "9413fa847abfa934b62d76c81959f213b90d7232128810b99b8fcdee0061eb9b",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/conical_gradient_uniform_fill_conical.frag.spirv",
+      "old_reflection_sha": "bb9f5f9c2704fd04ec440fca046022e5245e60f708f66d560ae64351d48b09e5",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/conical_gradient_uniform_fill_conical.frag.json",
+      "new_source_sha": "822d08dd8a736c99ae2bf9aa215151e08689c42b6c652f10b52dfbb1e096364a",
+      "new_msl_sha": "fc64f69143100bc5f12d40005b31ed6d18e8aa209c21488f8cf43c01b6923e95",
+      "new_spirv_sha": "e6bf97f97b3e17e78ad4c2b9188078cf3647d5130ec9bca11f745bf3aa05f766",
+      "new_reflection_sha": "bb9f5f9c2704fd04ec440fca046022e5245e60f708f66d560ae64351d48b09e5",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_conical_gradient_uniform_fill_conical_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "d820fbe553ba8d69e64129a30332969e1f7ab7a494901e5382da623f27676fa7",
+        "new_norm_sha": "dbccac7a5d4a127d06d2cbc1c71191a162f7fd3b1ca49bf4ae378878fcfffdb3",
+        "old_origin_changes": [
+          27
+        ],
+        "new_origin_changes": [
+          27
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 32364,
+        "new_len": 34604
+      }
+    },
+    {
+      "entry": "imp_conical_gradient_uniform_fill_strip_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/gradients/conical_gradient_uniform_fill_strip.frag",
+      "old_source_sha": "adb8fcc2bffcaf69ac8bf13c760d215d588f4e38dff24dc327b8329cffd11e78",
+      "new_source": "entity/shaders/gradients/conical_gradient_uniform_fill_strip.frag",
+      "old_git_blob": "2292614338f59da0e8c81cb83f3a29c9890f2cc4",
+      "old_msl_sha": "171e3158b88f06abd090608b8c461a81edb0fdf069e70d55f6de5256b067b736",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/conical_gradient_uniform_fill_strip.frag.metal",
+      "old_spirv_sha": "bc7ce1172bb72a0603c1a1df85ffd1b6da5fcee93758f05cdeb9eb3bb4ff5af0",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/conical_gradient_uniform_fill_strip.frag.spirv",
+      "old_reflection_sha": "59c2a7f11f8fc6952a6faa004086df6902c82bb9cc1974bbc0ee165fcb8061f9",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/conical_gradient_uniform_fill_strip.frag.json",
+      "new_source_sha": "adb8fcc2bffcaf69ac8bf13c760d215d588f4e38dff24dc327b8329cffd11e78",
+      "new_msl_sha": "171e3158b88f06abd090608b8c461a81edb0fdf069e70d55f6de5256b067b736",
+      "new_spirv_sha": "ea253a326fc6f1b145fde58e237679adb873a1634fe51007b56c24e2a8bfa5fe",
+      "new_reflection_sha": "59c2a7f11f8fc6952a6faa004086df6902c82bb9cc1974bbc0ee165fcb8061f9",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_conical_gradient_uniform_fill_strip_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "eb1e8e4dc0bc74c5b6d98976815ed0a861fc6e171a40420751e6115177ed1b5d",
+        "new_norm_sha": "977e35958646021b520005dd8bd8a692caa421764fe78c349a91b209710b5ab8",
+        "old_origin_changes": [
+          27
+        ],
+        "new_origin_changes": [
+          27
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 30136,
+        "new_len": 32372
+      }
+    },
+    {
+      "entry": "imp_conical_gradient_uniform_fill_radial_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/gradients/conical_gradient_uniform_fill_radial.frag",
+      "old_source_sha": "80034164888f00e4cfd2943c5ea3afeeaffa8bc3d2d9e6bbcdb3b90b5fd706ca",
+      "new_source": "entity/shaders/gradients/conical_gradient_uniform_fill_radial.frag",
+      "old_git_blob": "ab98e5e094a6ba3649dadb0915f01523cc28ae85",
+      "old_msl_sha": "9aec32667f8f5c015b79c3d214b49ada0281f3b976bb914b47efaa94b8cbaed1",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/conical_gradient_uniform_fill_radial.frag.metal",
+      "old_spirv_sha": "9386c753f093a92036c65919dc1a43ebc474e49f7026723e991e76d790ec406e",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/conical_gradient_uniform_fill_radial.frag.spirv",
+      "old_reflection_sha": "88dd265e7c17815acd61348ae05ac9b1871910ae5e2c965299cc37166dec259e",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/conical_gradient_uniform_fill_radial.frag.json",
+      "new_source_sha": "80034164888f00e4cfd2943c5ea3afeeaffa8bc3d2d9e6bbcdb3b90b5fd706ca",
+      "new_msl_sha": "9aec32667f8f5c015b79c3d214b49ada0281f3b976bb914b47efaa94b8cbaed1",
+      "new_spirv_sha": "f8cef539e5d82ba3cd4652b0c23ffb3a5aad1befc464c9bcde6b0fe98ea21420",
+      "new_reflection_sha": "88dd265e7c17815acd61348ae05ac9b1871910ae5e2c965299cc37166dec259e",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_conical_gradient_uniform_fill_radial_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "75a86b1e9c1e8ef14af5881d331a22a8ec2aa3ff10f52222cbde44a761b3065b",
+        "new_norm_sha": "09c87dd8776a9c3b1e151a182cd48f3b9354453829e2fc4b56ce0b86ed74ab0d",
+        "old_origin_changes": [
+          27
+        ],
+        "new_origin_changes": [
+          27
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 29148,
+        "new_len": 31388
+      }
+    },
+    {
+      "entry": "imp_conical_gradient_uniform_fill_strip_radial_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/gradients/conical_gradient_uniform_fill_strip_radial.frag",
+      "old_source_sha": "a492a007c718d3fd0adc95c101dd326706ef2cbcc68ef9a786bd6a8eb611504f",
+      "new_source": "entity/shaders/gradients/conical_gradient_uniform_fill_strip_radial.frag",
+      "old_git_blob": "e730bd282c71ef40871faacdcfd63027e72adb22",
+      "old_msl_sha": "cba09a5ddf812f545c57d72d15c95dc5f91caa57ce79a4da6649b2a422e60695",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/conical_gradient_uniform_fill_strip_radial.frag.metal",
+      "old_spirv_sha": "6fc55daf38a19fd0eb5b46e2986445efa07a4ebf833363212990ca803236eb13",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/conical_gradient_uniform_fill_strip_radial.frag.spirv",
+      "old_reflection_sha": "545e003b79fe68b563a54746618f96114b2bb8f15f989630065309720f77c9dc",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/conical_gradient_uniform_fill_strip_radial.frag.json",
+      "new_source_sha": "a492a007c718d3fd0adc95c101dd326706ef2cbcc68ef9a786bd6a8eb611504f",
+      "new_msl_sha": "cba09a5ddf812f545c57d72d15c95dc5f91caa57ce79a4da6649b2a422e60695",
+      "new_spirv_sha": "999f42d6f655cb00784ff496f01354a464b71dd1141031cd0e5cbdeb9c73838f",
+      "new_reflection_sha": "545e003b79fe68b563a54746618f96114b2bb8f15f989630065309720f77c9dc",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_conical_gradient_uniform_fill_strip_radial_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "d90e5d3337af61fd9793cee55a0cc7bfa036dff5348b1a145881292702c2ecb6",
+        "new_norm_sha": "11be862ae8a126ea6233c900bfacca18932edee7fd3cd7d2c67d4aa63f7084ef",
+        "old_origin_changes": [
+          26
+        ],
+        "new_origin_changes": [
+          26
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 25692,
+        "new_len": 27932
+      }
+    },
+    {
+      "entry": "imp_linear_gradient_fill_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/gradients/linear_gradient_fill.frag",
+      "old_source_sha": "be8ca878b72addc784723ea559f6aaf40c91b8b77948e23f9285b55454410ac9",
+      "new_source": "entity/shaders/gradients/linear_gradient_fill.frag",
+      "old_git_blob": "4c12983c34a1a6d33d027eaeb61374e6c3c01b2c",
+      "old_msl_sha": "13699879144ed6eac49cbb4aeeb95e306f0c5507662ffbb82cd3f8c38bb621c4",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/linear_gradient_fill.frag.metal",
+      "old_spirv_sha": "c72e4e593150c8a32429cde67133ef6bf15dc8e214b79605c60fa4b0c6d56295",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/linear_gradient_fill.frag.spirv",
+      "old_reflection_sha": "979e00cdf945745385cc1ad00921ce6fd12c167ca589ba608980df36a815b8de",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/linear_gradient_fill.frag.json",
+      "new_source_sha": "e2a1348c2507e80f75651f383db5441f6340c6fc0eea0d8896795325d6196f65",
+      "new_msl_sha": "b8811fea7338cfce6dadd347b57d8b6c881f783567b04f005dda45fed2be8388",
+      "new_spirv_sha": "88fa920884e19ccef736a8f818d5183cb38eb1da1f7bad6608e92ecfff0bd279",
+      "new_reflection_sha": "979e00cdf945745385cc1ad00921ce6fd12c167ca589ba608980df36a815b8de",
+      "source_same": false,
+      "msl_same": false,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_linear_gradient_fill_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "31b2c836f700b1106efa6d025d51c7995a08b69f4e48911f9bd628a8e1b4dbb9",
+        "new_norm_sha": "3aedb90911db51f0d9ea8e382a69e618bf16609aecb6df3300acd38a90ea55d5",
+        "old_origin_changes": [
+          27
+        ],
+        "new_origin_changes": [
+          27
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 17696,
+        "new_len": 26528
+      }
+    },
+    {
+      "entry": "imp_linear_gradient_uniform_fill_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/gradients/linear_gradient_uniform_fill.frag",
+      "old_source_sha": "4fcd160dc71d3bad876d0767d71a59db6fef55fa2faf9a0e692d0fc85a9e22d9",
+      "new_source": "entity/shaders/gradients/linear_gradient_uniform_fill.frag",
+      "old_git_blob": "b5432f14d6f5b1d97909e217c74d32801f5c6ef9",
+      "old_msl_sha": "77e3ba882f304a11d084abc92dbe122e03325f7814efd2fb85033cf99c292758",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/linear_gradient_uniform_fill.frag.metal",
+      "old_spirv_sha": "e56c7ca50fd6607d0d27babc0d20df723e6666e782bd4b8c3e14c91e296a0747",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/linear_gradient_uniform_fill.frag.spirv",
+      "old_reflection_sha": "568605b87107cfe1221062df5974623ee00eb94e23a4f9a5c503d7fca2e3d8cc",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/linear_gradient_uniform_fill.frag.json",
+      "new_source_sha": "4fcd160dc71d3bad876d0767d71a59db6fef55fa2faf9a0e692d0fc85a9e22d9",
+      "new_msl_sha": "77e3ba882f304a11d084abc92dbe122e03325f7814efd2fb85033cf99c292758",
+      "new_spirv_sha": "d96018783e11adee1f436eb09a44ca42b0874a538fcbcc29f845e73ac2f4673a",
+      "new_reflection_sha": "568605b87107cfe1221062df5974623ee00eb94e23a4f9a5c503d7fca2e3d8cc",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_linear_gradient_uniform_fill_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "fa6b30404fcf58b02063137aa2d64b9f6cd3b6d2724033b71a26c8460936f23a",
+        "new_norm_sha": "3d51160f8431f8ad0045c2161b5364128b9c0bcbbcbd91b8ae895b06768b9be1",
+        "old_origin_changes": [
+          27
+        ],
+        "new_origin_changes": [
+          27
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 28192,
+        "new_len": 30432
+      }
+    },
+    {
+      "entry": "imp_radial_gradient_fill_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/gradients/radial_gradient_fill.frag",
+      "old_source_sha": "6601cde059c5c151ebb45f586dc37f61d75a2f183969e39660ef8e9f4834d6a5",
+      "new_source": "entity/shaders/gradients/radial_gradient_fill.frag",
+      "old_git_blob": "866ebfaeeed26f82e8de8227a25ee87014e914e1",
+      "old_msl_sha": "d1a67ee0337da3942567163bff8d9151a666ddb858786cd1327978533112e340",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/radial_gradient_fill.frag.metal",
+      "old_spirv_sha": "215f8d7eb07a4ded01e7e24e1b204f89d60da25d51e756468e9fe9815a36f105",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/radial_gradient_fill.frag.spirv",
+      "old_reflection_sha": "0f7f435e6e034da3d544a4d82148894f3eee790439d4a89a17cdb481217b3d51",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/radial_gradient_fill.frag.json",
+      "new_source_sha": "fad0aa2cacc1c5fe93a59a78bf5783a1ba4d5130d8e9acf8d8a8c511ef34a1f9",
+      "new_msl_sha": "d4367bd2cd017c8ccb41e499768c875a1d18084b2bbaf3e6396768de210d8cd2",
+      "new_spirv_sha": "043be181969b496ea1dfb160845809cc6ab50c19aea0ed0196dabaf706274be4",
+      "new_reflection_sha": "0f7f435e6e034da3d544a4d82148894f3eee790439d4a89a17cdb481217b3d51",
+      "source_same": false,
+      "msl_same": false,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_radial_gradient_fill_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "d847c13e433e9b421e68ba63b94b931f6bf9735da205e153fd65207402236882",
+        "new_norm_sha": "f4218de2dfd25dd5319df783eb31ff7095a72591001b41f07f86d9bec4996d83",
+        "old_origin_changes": [
+          27
+        ],
+        "new_origin_changes": [
+          27
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 17492,
+        "new_len": 26272
+      }
+    },
+    {
+      "entry": "imp_radial_gradient_uniform_fill_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/gradients/radial_gradient_uniform_fill.frag",
+      "old_source_sha": "a97a20fe966962d62c49014c0c60d3ea70a85df8fda88b459f2179dbd8dee2f5",
+      "new_source": "entity/shaders/gradients/radial_gradient_uniform_fill.frag",
+      "old_git_blob": "306605ee6fbc81b22296591673c631e881bc3066",
+      "old_msl_sha": "d0daaba430d329352c03728a7b143bf2f7509d4ad0dd4764288481b95f56c329",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/radial_gradient_uniform_fill.frag.metal",
+      "old_spirv_sha": "f074b9aed4d61e53464a37b9aa3e779735d784c55240cab700fb72678c1b9a74",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/radial_gradient_uniform_fill.frag.spirv",
+      "old_reflection_sha": "be241ac2c2763a1bdfa6eb6d2d1f32e3764985ec5d5678e4b8be5895a9dd2285",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/radial_gradient_uniform_fill.frag.json",
+      "new_source_sha": "a97a20fe966962d62c49014c0c60d3ea70a85df8fda88b459f2179dbd8dee2f5",
+      "new_msl_sha": "d0daaba430d329352c03728a7b143bf2f7509d4ad0dd4764288481b95f56c329",
+      "new_spirv_sha": "5517277153f02c3096144dfb881f5ac0923bebcde4c884c21c9941e51f0cfdb0",
+      "new_reflection_sha": "be241ac2c2763a1bdfa6eb6d2d1f32e3764985ec5d5678e4b8be5895a9dd2285",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_radial_gradient_uniform_fill_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "43537b959aba442d4b9bc00253cf48cef7c1e31931d2d7debea982057e3a3994",
+        "new_norm_sha": "f10666e9aabecfe6d4c232411960c231fa8ec0ead20e6638397e61252b0212aa",
+        "old_origin_changes": [
+          27
+        ],
+        "new_origin_changes": [
+          27
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 27984,
+        "new_len": 30224
+      }
+    },
+    {
+      "entry": "imp_sweep_gradient_fill_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/gradients/sweep_gradient_fill.frag",
+      "old_source_sha": "35651561537a154b3dcef4ec32ade270ef4e8606299dcfc324ceb12525ef89f7",
+      "new_source": "entity/shaders/gradients/sweep_gradient_fill.frag",
+      "old_git_blob": "47f5e1d15549545150d8e16a716b48d1d74b05b3",
+      "old_msl_sha": "d59cdd809c4d471963979233974b81564a88294f459d56a2662a29b782716b2a",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/sweep_gradient_fill.frag.metal",
+      "old_spirv_sha": "38ab8261ea78514b2d2f70ad1fbb665a235e7bffc682965ada07f6959ed16a14",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/sweep_gradient_fill.frag.spirv",
+      "old_reflection_sha": "c82dedfdfa1430b884caf90099bd9c6e6c00ec103694399e9822bfc2e48bb9e0",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/sweep_gradient_fill.frag.json",
+      "new_source_sha": "35651561537a154b3dcef4ec32ade270ef4e8606299dcfc324ceb12525ef89f7",
+      "new_msl_sha": "b5f8744cb9d795ead837fd5b6fa7e6e82d02c933ea3e7a69e1536ed47b51aac7",
+      "new_spirv_sha": "3bd99ab3f3697ac1df9e5fee90a0c8e235edfc5b5cd335ca88c37af64850f422",
+      "new_reflection_sha": "c82dedfdfa1430b884caf90099bd9c6e6c00ec103694399e9822bfc2e48bb9e0",
+      "source_same": true,
+      "msl_same": false,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_sweep_gradient_fill_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "233d2fd178f73e33605b1403d697c21be61af4a0da6a352f75b24be39438e719",
+        "new_norm_sha": "55c8a5240c6fc2a94d4fc2d29b20e5f0bd8fb4fb4280ab6716d971d2212cecea",
+        "old_origin_changes": [
+          27
+        ],
+        "new_origin_changes": [
+          27
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 17880,
+        "new_len": 18192
+      }
+    },
+    {
+      "entry": "imp_sweep_gradient_uniform_fill_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/gradients/sweep_gradient_uniform_fill.frag",
+      "old_source_sha": "09156c1a8e7c5ad0d1516ead53fbc62b8041f15cd97d38c5c0857c62c69309b2",
+      "new_source": "entity/shaders/gradients/sweep_gradient_uniform_fill.frag",
+      "old_git_blob": "2877f0438870f32e9ae6e36297d83eed54239efd",
+      "old_msl_sha": "2b42015d47742b9261fbfac871ae9154ee652ab9e8d3fd20542f4f453daab5dc",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/sweep_gradient_uniform_fill.frag.metal",
+      "old_spirv_sha": "8acb320c6bdba5ebebc6806a7ccad0fdd703f7de18ac1b82186a1948e6913cac",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/sweep_gradient_uniform_fill.frag.spirv",
+      "old_reflection_sha": "2b617ae2e8e177289a297f5a755b241936f8909197416783a825112a5622f585",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/sweep_gradient_uniform_fill.frag.json",
+      "new_source_sha": "09156c1a8e7c5ad0d1516ead53fbc62b8041f15cd97d38c5c0857c62c69309b2",
+      "new_msl_sha": "2b42015d47742b9261fbfac871ae9154ee652ab9e8d3fd20542f4f453daab5dc",
+      "new_spirv_sha": "5dd14b57d81ebe751c951294b7e6451dad194f749a18f0efacd9bcbc8d1d3987",
+      "new_reflection_sha": "2b617ae2e8e177289a297f5a755b241936f8909197416783a825112a5622f585",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_sweep_gradient_uniform_fill_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "3aef0543d0153d8c738768a63c0d96e7d9e09f5924c942900a2315c14424b7db",
+        "new_norm_sha": "3621a3ca3fb90fa4da4fa385b983c0dc03e00818fd9e83157aa61d0fb64b8234",
+        "old_origin_changes": [
+          27
+        ],
+        "new_origin_changes": [
+          27
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 28344,
+        "new_len": 30584
+      }
+    },
+    {
+      "entry": "imp_line_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/line.frag",
+      "old_source_sha": "01ce0d382f84cad5a9bd7c6796014f8314b4cab52dc43910c1e9a70cdf226bcf",
+      "new_source": null,
+      "old_git_blob": "24666fcb6e91f21b1657c5409e67fc6799bb151e",
+      "old_msl_sha": "e3515ec959d831dc065c4a93c8a73af7348f84b9a14481b4eb6753e3af555b55",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/line.frag.metal",
+      "old_spirv_sha": "df2f54568e46bc3ab25f27adbab07a6f53c19c3b6d4e06bf075a3b3e39e1a770",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/line.frag.spirv",
+      "old_reflection_sha": "0aacc9e871d3b8615f592c91848d060aa34fe10e853703735463a52acef83936",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/line.frag.json",
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "spirv_comparison": null
+    },
+    {
+      "entry": "imp_line_vertex_main",
+      "group": "shaders/entity.metallib",
+      "stage": "vertex",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/line.vert",
+      "old_source_sha": "5c6f2b1c0bd9529202f6cce48c4cbcbf180edce78b36b94bcd73d861c93d62c1",
+      "new_source": null,
+      "old_git_blob": "938bfdc2825d921603eb99d42846d4d76e63c73f",
+      "old_msl_sha": "477c7f945e4ac9e45db218439b6932821e7ea721450b72d55bbde6d4d342bae6",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/line.vert.metal",
+      "old_spirv_sha": "a8ec2a347cc8e2df9a5fce909b6c90e32b4bd597599f40bc4cb7fca11264ac46",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/line.vert.spirv",
+      "old_reflection_sha": "41410767f82b95be308cb6420c9309231bc57f86c05ee723c7ebed037d231c42",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/line.vert.json",
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "spirv_comparison": null
+    },
+    {
+      "entry": "imp_rrect_blur_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/rrect_blur.frag",
+      "old_source_sha": "d145b1a8f3111d14542319ca19ee11d6e96c64134244e7c727031eb041015422",
+      "new_source": "entity/shaders/rrect_blur.frag",
+      "old_git_blob": "b20851f87c45d81c2602a45faf58f473c391e4cc",
+      "old_msl_sha": "aa184fba9354f26fb8c15a2816429179515f287b151694b82af5b64b5a838cfc",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/rrect_blur.frag.metal",
+      "old_spirv_sha": "3c883aa37fd6907a3a34bc369b45bc5885dcdb16257984aaa31e896645cb5a39",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/rrect_blur.frag.spirv",
+      "old_reflection_sha": "c3add739074065d20230a76247085c8dbaa9861e97ebee811f230d49e0f5b6b8",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/rrect_blur.frag.json",
+      "new_source_sha": "d145b1a8f3111d14542319ca19ee11d6e96c64134244e7c727031eb041015422",
+      "new_msl_sha": "3a1d0f48d44fc5aa0185b4390df6cc3491b53ecb6545e5ed05564f0d6be7215b",
+      "new_spirv_sha": "478a041839ff404e91cbb15aede1ad577358aaa40c5b4cfca43174f12fa47f38",
+      "new_reflection_sha": "c3add739074065d20230a76247085c8dbaa9861e97ebee811f230d49e0f5b6b8",
+      "source_same": true,
+      "msl_same": false,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_rrect_blur_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "9b97dc445ea267faf87391aefbb4d4e50261ffbbf3034cf424c9997f70dfdb24",
+        "new_norm_sha": "ddf795f242836e4ce7957a374c1eac267f12c0522d044e21cee1648ec7523cac",
+        "old_origin_changes": [
+          27
+        ],
+        "new_origin_changes": [
+          27
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 11996,
+        "new_len": 12208
+      }
+    },
+    {
+      "entry": "imp_rrect_like_blur_vertex_main",
+      "group": "shaders/entity.metallib",
+      "stage": "vertex",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/rrect_like_blur.vert",
+      "old_source_sha": "cede6a392f22b12271193460d88fbd92499a2b97958724a18d53bbb5a6d346a9",
+      "new_source": "entity/shaders/rrect_like_blur.vert",
+      "old_git_blob": "87382f6b4dcbe7226ba4cc498999c0cfbf0add87",
+      "old_msl_sha": "9b1b215d9f823873ad5da180dbc97f50f64ac76f09c6fc63adb38d482036ec38",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/rrect_like_blur.vert.metal",
+      "old_spirv_sha": "30fec0c206ae4d6b47fefc46a0ffd430795a1faaa42bb9be8ac320accf54fdbe",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/rrect_like_blur.vert.spirv",
+      "old_reflection_sha": "4b0b350713be7bc4a29190589a3b4ce36ec59a16b444f8b5a39ff3bdbe4c1872",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/rrect_like_blur.vert.json",
+      "new_source_sha": "cede6a392f22b12271193460d88fbd92499a2b97958724a18d53bbb5a6d346a9",
+      "new_msl_sha": "9b1b215d9f823873ad5da180dbc97f50f64ac76f09c6fc63adb38d482036ec38",
+      "new_spirv_sha": "30fec0c206ae4d6b47fefc46a0ffd430795a1faaa42bb9be8ac320accf54fdbe",
+      "new_reflection_sha": "4b0b350713be7bc4a29190589a3b4ce36ec59a16b444f8b5a39ff3bdbe4c1872",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": true,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_rrect_like_blur_vertex_main",
+        "raw_identical": true,
+        "origin_normalized_identical": true,
+        "old_norm_sha": "30fec0c206ae4d6b47fefc46a0ffd430795a1faaa42bb9be8ac320accf54fdbe",
+        "new_norm_sha": "30fec0c206ae4d6b47fefc46a0ffd430795a1faaa42bb9be8ac320accf54fdbe",
+        "old_origin_changes": [],
+        "new_origin_changes": [],
+        "raw_differing_word_count": 0,
+        "first_different_words": [],
+        "old_len": 3008,
+        "new_len": 3008
+      }
+    },
+    {
+      "entry": "imp_rsuperellipse_blur_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/rsuperellipse_blur.frag",
+      "old_source_sha": "61e6a4c2fd0a8f94ae3aaa76e43311f7d71d1b3351073a42a86e99702883bc02",
+      "new_source": "entity/shaders/rsuperellipse_blur.frag",
+      "old_git_blob": "f1bddcbd2cc0cbe5cc4c6231d72d60b48ecc5214",
+      "old_msl_sha": "ab4a6e82bd896556ff3baf17cf9a8a8dbe061d5f6cdfc8b73f4d5e0fd2e18118",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/rsuperellipse_blur.frag.metal",
+      "old_spirv_sha": "4005c07b5f600ca566e40a2f4857ac0a49368389b99c722c52f1e72c41a16433",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/rsuperellipse_blur.frag.spirv",
+      "old_reflection_sha": "b1a3026959437329a1fb226cc7eca7fd3b109805375e334e8ef369f3c7ffca44",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/rsuperellipse_blur.frag.json",
+      "new_source_sha": "61e6a4c2fd0a8f94ae3aaa76e43311f7d71d1b3351073a42a86e99702883bc02",
+      "new_msl_sha": "ca45d2b4cfa50da8ce13d1ab78032d097c2491d61eb72a8fa937cd487501e088",
+      "new_spirv_sha": "b48e9eedcd47f5f3d814a93773c42cea88676a025c102017799537eedaafa8c3",
+      "new_reflection_sha": "b1a3026959437329a1fb226cc7eca7fd3b109805375e334e8ef369f3c7ffca44",
+      "source_same": true,
+      "msl_same": false,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_rsuperellipse_blur_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "003f749d0a2e94a0ec52b51c33ef2b2dcde50bb12c1974882c30fca6d4eec391",
+        "new_norm_sha": "1c76d254ac0cd60448f871f5fe675aefb088b2d9e7c54824b284fff8711e0bf5",
+        "old_origin_changes": [
+          27
+        ],
+        "new_origin_changes": [
+          27
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 17812,
+        "new_len": 18028
+      }
+    },
+    {
+      "entry": "imp_runtime_effect_vertex_main",
+      "group": "shaders/entity.metallib",
+      "stage": "vertex",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/runtime_effect.vert",
+      "old_source_sha": "a2e33976396f515af5913656d7042f6036b79bee6d5ea57177434f086157e99a",
+      "new_source": "entity/shaders/runtime_effect.vert",
+      "old_git_blob": "77b92d221142ce92b4c59c8353fda9258ef277b5",
+      "old_msl_sha": "8360633c8f21b8635f0ba460b404d65fa046bbe51623d1e8f4319d1c7c24b9aa",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/runtime_effect.vert.metal",
+      "old_spirv_sha": "7c582ae76ac9dcf66f4800ac796e3fbba4fa8687adffda13d60e9a169a792ba1",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/runtime_effect.vert.spirv",
+      "old_reflection_sha": "2881ef7a4e2ae97f77df286244f33d6147cedf1bda033a79dc5e61a5818e96e8",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/runtime_effect.vert.json",
+      "new_source_sha": "a2e33976396f515af5913656d7042f6036b79bee6d5ea57177434f086157e99a",
+      "new_msl_sha": "8360633c8f21b8635f0ba460b404d65fa046bbe51623d1e8f4319d1c7c24b9aa",
+      "new_spirv_sha": "7c582ae76ac9dcf66f4800ac796e3fbba4fa8687adffda13d60e9a169a792ba1",
+      "new_reflection_sha": "2881ef7a4e2ae97f77df286244f33d6147cedf1bda033a79dc5e61a5818e96e8",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": true,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_runtime_effect_vertex_main",
+        "raw_identical": true,
+        "origin_normalized_identical": true,
+        "old_norm_sha": "7c582ae76ac9dcf66f4800ac796e3fbba4fa8687adffda13d60e9a169a792ba1",
+        "new_norm_sha": "7c582ae76ac9dcf66f4800ac796e3fbba4fa8687adffda13d60e9a169a792ba1",
+        "old_origin_changes": [],
+        "new_origin_changes": [],
+        "raw_differing_word_count": 0,
+        "first_different_words": [],
+        "old_len": 3128,
+        "new_len": 3128
+      }
+    },
+    {
+      "entry": "imp_shadow_vertices_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/shadow_vertices.frag",
+      "old_source_sha": "bd38bd96e45c148ab66d013b9acd5c4ede9a4ff024676913a0328ff576fdb830",
+      "new_source": "entity/shaders/shadow_vertices.frag",
+      "old_git_blob": "8bd5b66c2601ef2ffa07d0bab8a5840716f05bfa",
+      "old_msl_sha": "98f5bd1756fd8fed2e1632e55a6e644943850f56b830654a8248349b53420bbd",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/shadow_vertices.frag.metal",
+      "old_spirv_sha": "ce48c603d69aac8465f41f319fb6c72ad9c8b10ca0ffea6f59102194c63e4af4",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/shadow_vertices.frag.spirv",
+      "old_reflection_sha": "20fadc1fc27f8789e1a282557db8a56fac9cd6599ef60489af617209659f698a",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/shadow_vertices.frag.json",
+      "new_source_sha": "bd38bd96e45c148ab66d013b9acd5c4ede9a4ff024676913a0328ff576fdb830",
+      "new_msl_sha": "98f5bd1756fd8fed2e1632e55a6e644943850f56b830654a8248349b53420bbd",
+      "new_spirv_sha": "cae596387c4029ca00c43cebff69961945f012fec9a3e2edce7165412249814d",
+      "new_reflection_sha": "20fadc1fc27f8789e1a282557db8a56fac9cd6599ef60489af617209659f698a",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_shadow_vertices_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "6b40a507bb2f09c8f754419b5ea2778ecf67563038ee1cf5194052f4d2d3f0b5",
+        "new_norm_sha": "c448213b36b2948fe1debb51aafeb7dcf07db928056ae52c730bd0f2af9cbab0",
+        "old_origin_changes": [
+          38
+        ],
+        "new_origin_changes": [
+          38
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 8256,
+        "new_len": 8308
+      }
+    },
+    {
+      "entry": "imp_shadow_vertices_vertex_main",
+      "group": "shaders/entity.metallib",
+      "stage": "vertex",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/shadow_vertices.vert",
+      "old_source_sha": "0769ff6793b401ed8ee909849687b676af2d6f86909af6d602725f8175a4608d",
+      "new_source": "entity/shaders/shadow_vertices.vert",
+      "old_git_blob": "aef573854e2c1020d8afa02a10402563ec725737",
+      "old_msl_sha": "9fc01fe97c685c5a96c1f356dd0acb897b63f16ad1efc5cd7915659093bb0666",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/shadow_vertices.vert.metal",
+      "old_spirv_sha": "c006c6809490eeafab0f9f38cbe973ed9bdf5d004fa657ccf517d8c0b5b62de9",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/shadow_vertices.vert.spirv",
+      "old_reflection_sha": "2412b074e397ccb615373fffd1f8f96d27ae908aeb880283ef07e50a7116370f",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/shadow_vertices.vert.json",
+      "new_source_sha": "0769ff6793b401ed8ee909849687b676af2d6f86909af6d602725f8175a4608d",
+      "new_msl_sha": "9fc01fe97c685c5a96c1f356dd0acb897b63f16ad1efc5cd7915659093bb0666",
+      "new_spirv_sha": "c006c6809490eeafab0f9f38cbe973ed9bdf5d004fa657ccf517d8c0b5b62de9",
+      "new_reflection_sha": "2412b074e397ccb615373fffd1f8f96d27ae908aeb880283ef07e50a7116370f",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": true,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_shadow_vertices_vertex_main",
+        "raw_identical": true,
+        "origin_normalized_identical": true,
+        "old_norm_sha": "c006c6809490eeafab0f9f38cbe973ed9bdf5d004fa657ccf517d8c0b5b62de9",
+        "new_norm_sha": "c006c6809490eeafab0f9f38cbe973ed9bdf5d004fa657ccf517d8c0b5b62de9",
+        "old_origin_changes": [],
+        "new_origin_changes": [],
+        "raw_differing_word_count": 0,
+        "first_different_words": [],
+        "old_len": 3124,
+        "new_len": 3124
+      }
+    },
+    {
+      "entry": "imp_solid_fill_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/solid_fill.frag",
+      "old_source_sha": "3bfda8392beb3befacca9bf66b829959e80d8c3fdf28d7add29fa1d4acd83ab9",
+      "new_source": "entity/shaders/solid_fill.frag",
+      "old_git_blob": "b00d69b2db7e0f1077a95cf2f67e4b0bc6d9d19c",
+      "old_msl_sha": "8783f8bf5c92e96e0f22cc5df3ed5c156183787e98bc1c1723a14e82b5ed3598",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/solid_fill.frag.metal",
+      "old_spirv_sha": "b70b6dd6eea12d9b395580a93a597a48da7c83e17a690f8d9f3c4f1964d56425",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/solid_fill.frag.spirv",
+      "old_reflection_sha": "7770563bd5571c725741e3d6df25e61a5658b476aa1e6e5ecc771583949529ec",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/solid_fill.frag.json",
+      "new_source_sha": "3bfda8392beb3befacca9bf66b829959e80d8c3fdf28d7add29fa1d4acd83ab9",
+      "new_msl_sha": "8783f8bf5c92e96e0f22cc5df3ed5c156183787e98bc1c1723a14e82b5ed3598",
+      "new_spirv_sha": "4b0264cb237c7d360f4b3de585dab7a9bb74e8d192eb058e9db40fe4de63d6fe",
+      "new_reflection_sha": "7770563bd5571c725741e3d6df25e61a5658b476aa1e6e5ecc771583949529ec",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_solid_fill_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "37d51d95b1488c3cb354cf3a6734c7e252761e962e440101e1f19eab1fb00a7c",
+        "new_norm_sha": "d2845b1e09c86c148ad1d4b27cac141b2f6680ed471c402eb434a9a811b6716d",
+        "old_origin_changes": [
+          24
+        ],
+        "new_origin_changes": [
+          24
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 2440,
+        "new_len": 2496
+      }
+    },
+    {
+      "entry": "imp_texture_fill_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/texture_fill.frag",
+      "old_source_sha": "c1fac22816e3b52fa75643a1a7a8a01e122cde3d0def9ad6ba690c4faee96185",
+      "new_source": "entity/shaders/texture_fill.frag",
+      "old_git_blob": "bd9dbd30c374e7fe5e495f25d356af5cdf37d33d",
+      "old_msl_sha": "16758d59b7c6308f521ee2b59a10e4f40aa0ee3941b1e43bc4a607c5f235f57c",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/texture_fill.frag.metal",
+      "old_spirv_sha": "d93b8fda519393818ce8585b946829840fd00aef6dfeb6b4b4f2da33d12c1d87",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/texture_fill.frag.spirv",
+      "old_reflection_sha": "57948f22948e0aba405d92c9f0b4d4a781992467694669cd2018dbe65442ffbb",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/texture_fill.frag.json",
+      "new_source_sha": "c1fac22816e3b52fa75643a1a7a8a01e122cde3d0def9ad6ba690c4faee96185",
+      "new_msl_sha": "16758d59b7c6308f521ee2b59a10e4f40aa0ee3941b1e43bc4a607c5f235f57c",
+      "new_spirv_sha": "7e1393834d5ecb3fbee17802513573eae3b22aaeaff400771f91bf0298dc3231",
+      "new_reflection_sha": "57948f22948e0aba405d92c9f0b4d4a781992467694669cd2018dbe65442ffbb",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_texture_fill_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "f211dae534aeb863c22b188f2cbf36577dffb052f23a69e3617721fda6f2cf8f",
+        "new_norm_sha": "e436492b697ecf3885fc81d76a5f25ae56e9c757ca9d3c013f453b00609f1640",
+        "old_origin_changes": [
+          48
+        ],
+        "new_origin_changes": [
+          48
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 4088,
+        "new_len": 4144
+      }
+    },
+    {
+      "entry": "imp_texture_fill_vertex_main",
+      "group": "shaders/entity.metallib",
+      "stage": "vertex",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/texture_fill.vert",
+      "old_source_sha": "dd35f1670f2ca53f4d5d3764949194400b71cc86b64674942c691375ff8b0965",
+      "new_source": "entity/shaders/texture_fill.vert",
+      "old_git_blob": "5e04fbb6da1751aea015b1c30abed5e4610763e0",
+      "old_msl_sha": "8bb513685861b4e27488653f3764867bc71713dbf6e1263180f2986c7e2c17f3",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/texture_fill.vert.metal",
+      "old_spirv_sha": "fb9f45d34ce345971028f30245f9b6d77955237908704c1d02bfc901ffbd4867",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/texture_fill.vert.spirv",
+      "old_reflection_sha": "10b184bbd495b279dc512bb7f2ab0192a7100df31848a242c291bca34ff650e6",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/texture_fill.vert.json",
+      "new_source_sha": "dd35f1670f2ca53f4d5d3764949194400b71cc86b64674942c691375ff8b0965",
+      "new_msl_sha": "8bb513685861b4e27488653f3764867bc71713dbf6e1263180f2986c7e2c17f3",
+      "new_spirv_sha": "fb9f45d34ce345971028f30245f9b6d77955237908704c1d02bfc901ffbd4867",
+      "new_reflection_sha": "10b184bbd495b279dc512bb7f2ab0192a7100df31848a242c291bca34ff650e6",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": true,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_texture_fill_vertex_main",
+        "raw_identical": true,
+        "origin_normalized_identical": true,
+        "old_norm_sha": "fb9f45d34ce345971028f30245f9b6d77955237908704c1d02bfc901ffbd4867",
+        "new_norm_sha": "fb9f45d34ce345971028f30245f9b6d77955237908704c1d02bfc901ffbd4867",
+        "old_origin_changes": [],
+        "new_origin_changes": [],
+        "raw_differing_word_count": 0,
+        "first_different_words": [],
+        "old_len": 3064,
+        "new_len": 3064
+      }
+    },
+    {
+      "entry": "imp_texture_uv_fill_vertex_main",
+      "group": "shaders/entity.metallib",
+      "stage": "vertex",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/texture_uv_fill.vert",
+      "old_source_sha": "ec0615565b367a71da41743d8d279957de50fcb6467eba3c98a7dc3c07151341",
+      "new_source": "entity/shaders/texture_uv_fill.vert",
+      "old_git_blob": "5f419beda1648d9cf6bc2ecec8518ff97e763c89",
+      "old_msl_sha": "4648f1b2fe8b80de4d5528ec0ffb598f04e2aaa9c085c9192581029dfc6f77ab",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/texture_uv_fill.vert.metal",
+      "old_spirv_sha": "af6cda3282f4f1e4b0729367a56484fce57a5be5aced009f61c57c3029b0d784",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/texture_uv_fill.vert.spirv",
+      "old_reflection_sha": "38e8add806b7ca4649239701e67046305e6613d4f95d62dc852873c2fd7b63d6",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/texture_uv_fill.vert.json",
+      "new_source_sha": "ec0615565b367a71da41743d8d279957de50fcb6467eba3c98a7dc3c07151341",
+      "new_msl_sha": "4648f1b2fe8b80de4d5528ec0ffb598f04e2aaa9c085c9192581029dfc6f77ab",
+      "new_spirv_sha": "af6cda3282f4f1e4b0729367a56484fce57a5be5aced009f61c57c3029b0d784",
+      "new_reflection_sha": "38e8add806b7ca4649239701e67046305e6613d4f95d62dc852873c2fd7b63d6",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": true,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_texture_uv_fill_vertex_main",
+        "raw_identical": true,
+        "origin_normalized_identical": true,
+        "old_norm_sha": "af6cda3282f4f1e4b0729367a56484fce57a5be5aced009f61c57c3029b0d784",
+        "new_norm_sha": "af6cda3282f4f1e4b0729367a56484fce57a5be5aced009f61c57c3029b0d784",
+        "old_origin_changes": [],
+        "new_origin_changes": [],
+        "raw_differing_word_count": 0,
+        "first_different_words": [],
+        "old_len": 3368,
+        "new_len": 3368
+      }
+    },
+    {
+      "entry": "imp_tiled_texture_fill_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/tiled_texture_fill.frag",
+      "old_source_sha": "af656ebe42846c8069457838d707cace7346d5651f64a50a97b2ceb7adfa6109",
+      "new_source": "entity/shaders/tiled_texture_fill.frag",
+      "old_git_blob": "25b2af3526ecfb4151a8028fb0e20f30f59cea35",
+      "old_msl_sha": "e8cb3410e1abf1841dfa98eca51f8cf31dfb69c48f7859587d8362dfd5a4b2b1",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/tiled_texture_fill.frag.metal",
+      "old_spirv_sha": "2be06bb115812b832852743f573c5bf7016de701a6886487c3a99eb951969a05",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/tiled_texture_fill.frag.spirv",
+      "old_reflection_sha": "0ffb1595ac893ca2a7f304ff7caccd23aee77a46056030ed8720cdd9f2b5e157",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/tiled_texture_fill.frag.json",
+      "new_source_sha": "af656ebe42846c8069457838d707cace7346d5651f64a50a97b2ceb7adfa6109",
+      "new_msl_sha": "e8cb3410e1abf1841dfa98eca51f8cf31dfb69c48f7859587d8362dfd5a4b2b1",
+      "new_spirv_sha": "aaa548124adc0e816d8ecb909555eb52475e51d4bb12e9652549abfd3c1655b4",
+      "new_reflection_sha": "0ffb1595ac893ca2a7f304ff7caccd23aee77a46056030ed8720cdd9f2b5e157",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_tiled_texture_fill_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "afcac41ad4cead9cc3162a1bf9da7803d189e579ca2147a277cc8347fe3ffe09",
+        "new_norm_sha": "efec1d00eb5aff61147ebbd0e3f86423ababb5a8d0a20c6c59da8869d37a0fc8",
+        "old_origin_changes": [
+          48
+        ],
+        "new_origin_changes": [
+          48
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 14340,
+        "new_len": 14652
+      }
+    },
+    {
+      "entry": "imp_tiled_texture_fill_external_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/tiled_texture_fill_external.frag",
+      "old_source_sha": "853a6f563f48c9f4e254ad85b8af7978052b8379463862aa61cd7fce75da90d6",
+      "new_source": "entity/shaders/tiled_texture_fill_external.frag",
+      "old_git_blob": "610c4bb44936c11d0e10072702c68c9b0b6ee667",
+      "old_msl_sha": "90ecaf5ff2f2aa7d1ce17c2e201ef16b6d5bb3ed775ac060eb94a56a620b6a2d",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/tiled_texture_fill_external.frag.metal",
+      "old_spirv_sha": "1d9baa210c7569d07d383b57925d5eaf4d5da01c6c9bc0d86502d153d3e1559a",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/tiled_texture_fill_external.frag.spirv",
+      "old_reflection_sha": "5a737b76f9dc021db9bcae76c1dd1d525119c98380fe8cfe107ce3405a4c0cfe",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/tiled_texture_fill_external.frag.json",
+      "new_source_sha": "853a6f563f48c9f4e254ad85b8af7978052b8379463862aa61cd7fce75da90d6",
+      "new_msl_sha": "90ecaf5ff2f2aa7d1ce17c2e201ef16b6d5bb3ed775ac060eb94a56a620b6a2d",
+      "new_spirv_sha": "fb9f439c21badc3935f3a81818466555dcd537c447248a24a8e2b5729e67bdcc",
+      "new_reflection_sha": "5a737b76f9dc021db9bcae76c1dd1d525119c98380fe8cfe107ce3405a4c0cfe",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_tiled_texture_fill_external_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "e67f6dadebe4c12c50dff9b877c2106e8b91ac3b9c8281361fbaad13844b5b92",
+        "new_norm_sha": "71a0d960ac2976a32d116fd7813501fe888c39d5fb519e918aef0a652a4a5deb",
+        "old_origin_changes": [
+          25
+        ],
+        "new_origin_changes": [
+          25
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 6424,
+        "new_len": 6480
+      }
+    },
+    {
+      "entry": "imp_texture_fill_strict_src_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/texture_fill_strict_src.frag",
+      "old_source_sha": "d1dc117d49fb5e23c6108b1f2ca2e51291c6dadb3afcd965c29e96e3241ad690",
+      "new_source": "entity/shaders/texture_fill_strict_src.frag",
+      "old_git_blob": "0165250b8a9682368e8169b23adb445703fc8708",
+      "old_msl_sha": "ae8698f1e0b2aecd8bd268cf2416883349f640fa00d207a97d8b6399630c1f2c",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/texture_fill_strict_src.frag.metal",
+      "old_spirv_sha": "8c29df1104481a9f97665545206e931c8e939237ef218280983a971e81aa9c44",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/texture_fill_strict_src.frag.spirv",
+      "old_reflection_sha": "3993e1f68234d025ae92f9ecac1578bcc0f79a7ca5554b5ba34c02773ef4a519",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/texture_fill_strict_src.frag.json",
+      "new_source_sha": "d1dc117d49fb5e23c6108b1f2ca2e51291c6dadb3afcd965c29e96e3241ad690",
+      "new_msl_sha": "ae8698f1e0b2aecd8bd268cf2416883349f640fa00d207a97d8b6399630c1f2c",
+      "new_spirv_sha": "227f48522616044eea38cb6949ac65160b5d0d703f7476b7e3f43d4093eb593f",
+      "new_reflection_sha": "3993e1f68234d025ae92f9ecac1578bcc0f79a7ca5554b5ba34c02773ef4a519",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_texture_fill_strict_src_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "ebf88c6795b5416413492e89939ea45f1ebf864dff420c356fd95369e731765d",
+        "new_norm_sha": "c676ea016c3ca82069cf1b53a968050fb8a8767800081731c5cbb95b00958ba7",
+        "old_origin_changes": [
+          48
+        ],
+        "new_origin_changes": [
+          48
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 4920,
+        "new_len": 4976
+      }
+    },
+    {
+      "entry": "imp_porter_duff_blend_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/blending/porter_duff_blend.frag",
+      "old_source_sha": "b369646b5d6ad559ba8fff3be4636a185dc3eceeef0c678cc014d897c42585f3",
+      "new_source": "entity/shaders/blending/porter_duff_blend.frag",
+      "old_git_blob": "50fa645645c88eef9d425c0caa6b24ce26807f7d",
+      "old_msl_sha": "1c37dab44827e592d113328992370ff5f927d463b5f3df03ea36f9b7bd2ce16c",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/porter_duff_blend.frag.metal",
+      "old_spirv_sha": "84acd7ee992807bf943672a5b4c99718fff988a1817701c9b09bbab1f1575b94",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/porter_duff_blend.frag.spirv",
+      "old_reflection_sha": "e31382559427d511754d6c6edc4589d162eca502127524aa5dbc81bb861726fe",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/porter_duff_blend.frag.json",
+      "new_source_sha": "b369646b5d6ad559ba8fff3be4636a185dc3eceeef0c678cc014d897c42585f3",
+      "new_msl_sha": "1c37dab44827e592d113328992370ff5f927d463b5f3df03ea36f9b7bd2ce16c",
+      "new_spirv_sha": "bf105ec7db7bacc2462c9082c0269093617b468e70e5a1c524ccb361bb59846c",
+      "new_reflection_sha": "e31382559427d511754d6c6edc4589d162eca502127524aa5dbc81bb861726fe",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_porter_duff_blend_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "4af6893750716cd026dc87348b8dc4ca4c9708b562ca881eb7fbb284676a2c62",
+        "new_norm_sha": "35a1eaca81ccba3e3e3df8e42692a126a4360fc49ba523d824e31a6a5dab2dec",
+        "old_origin_changes": [
+          49
+        ],
+        "new_origin_changes": [
+          49
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 25808,
+        "new_len": 26124
+      }
+    },
+    {
+      "entry": "imp_porter_duff_blend_vertex_main",
+      "group": "shaders/entity.metallib",
+      "stage": "vertex",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/blending/porter_duff_blend.vert",
+      "old_source_sha": "6ddb53b544c09f0b78c7568b27c7084f5b85bab7e86ecf3c80805aa3cea78e14",
+      "new_source": "entity/shaders/blending/porter_duff_blend.vert",
+      "old_git_blob": "13b2529f08c8d71d64d7018afef2c6533cb06018",
+      "old_msl_sha": "fd1cf41b74c25e6cf9cd65fdc1309e985e9bf38ab959a4f5871d354d2889697b",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/porter_duff_blend.vert.metal",
+      "old_spirv_sha": "9bd303d7c2aabc53f66cfea3b48af0eaefc58e38a7737123fb530b1ea77d6f1c",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/porter_duff_blend.vert.spirv",
+      "old_reflection_sha": "43023da8d2bf59ade8ae9fd29021323e69b0722e3294d968a8f01699d5353598",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/porter_duff_blend.vert.json",
+      "new_source_sha": "6ddb53b544c09f0b78c7568b27c7084f5b85bab7e86ecf3c80805aa3cea78e14",
+      "new_msl_sha": "fd1cf41b74c25e6cf9cd65fdc1309e985e9bf38ab959a4f5871d354d2889697b",
+      "new_spirv_sha": "9bd303d7c2aabc53f66cfea3b48af0eaefc58e38a7737123fb530b1ea77d6f1c",
+      "new_reflection_sha": "43023da8d2bf59ade8ae9fd29021323e69b0722e3294d968a8f01699d5353598",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": true,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_porter_duff_blend_vertex_main",
+        "raw_identical": true,
+        "origin_normalized_identical": true,
+        "old_norm_sha": "9bd303d7c2aabc53f66cfea3b48af0eaefc58e38a7737123fb530b1ea77d6f1c",
+        "new_norm_sha": "9bd303d7c2aabc53f66cfea3b48af0eaefc58e38a7737123fb530b1ea77d6f1c",
+        "old_origin_changes": [],
+        "new_origin_changes": [],
+        "raw_differing_word_count": 0,
+        "first_different_words": [],
+        "old_len": 3420,
+        "new_len": 3420
+      }
+    },
+    {
+      "entry": "imp_border_mask_blur_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/filters/border_mask_blur.frag",
+      "old_source_sha": "cd5fd544ee5afefe56ea7041c0b5f57120c72a9eca38c2ee59ae1baad8fbf51d",
+      "new_source": "entity/shaders/filters/border_mask_blur.frag",
+      "old_git_blob": "55247604ad9537acdcdf02922b81812974838b14",
+      "old_msl_sha": "63d00ba042fb28e6eb6754de19b3ed7a46034254ea2bb7d5f5ae22af5136c204",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/border_mask_blur.frag.metal",
+      "old_spirv_sha": "8c09c30524d0e6308619bca7b8bc403e237d4ca7e1bbde96c4f56e84f6c830f0",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/border_mask_blur.frag.spirv",
+      "old_reflection_sha": "8ee56748fc7373f31e09a8e450259a6a07b759fb8b45883d86f7199d9b880782",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/border_mask_blur.frag.json",
+      "new_source_sha": "cd5fd544ee5afefe56ea7041c0b5f57120c72a9eca38c2ee59ae1baad8fbf51d",
+      "new_msl_sha": "3a204e78bfa0cdc05858b6ad1444dcaa5222153705865be1e4c2c0884ec9256f",
+      "new_spirv_sha": "3dcfec8d83026d08057c218e8e2f3a4e4190280f5ca84e7fbba97a9066b8c731",
+      "new_reflection_sha": "8ee56748fc7373f31e09a8e450259a6a07b759fb8b45883d86f7199d9b880782",
+      "source_same": true,
+      "msl_same": false,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_border_mask_blur_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "c36c413c40c25f04afd67c74c2eeb24407c8b1b90105f965ff58f6c6f2d9d762",
+        "new_norm_sha": "c27a2d7e68e170f05ab504a2c6d96a68a8caea0fe187b3239080542a76f07de2",
+        "old_origin_changes": [
+          50
+        ],
+        "new_origin_changes": [
+          50
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 20224,
+        "new_len": 20552
+      }
+    },
+    {
+      "entry": "imp_color_matrix_color_filter_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/filters/color_matrix_color_filter.frag",
+      "old_source_sha": "bd4c4b22ae53f0eac07756ae2c61bbc839e847003db679cb8c1a99b1c926760c",
+      "new_source": "entity/shaders/filters/color_matrix_color_filter.frag",
+      "old_git_blob": "c9e74b1eda0efce36b4fcc5635686e7855ccd152",
+      "old_msl_sha": "57c87cb04be82b1c3476c65ea7dfd3df4a1b54a1828673f7f802d66e38221fff",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/color_matrix_color_filter.frag.metal",
+      "old_spirv_sha": "2d78f86cba4fa6295724ae2e70bb28694f904d046c0eda9e6e5dccd4480671d1",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/color_matrix_color_filter.frag.spirv",
+      "old_reflection_sha": "d243dc745907d091a302dabbe4c39cbe6ab11c1e8a84909181a37cbb31f9955c",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/color_matrix_color_filter.frag.json",
+      "new_source_sha": "bd4c4b22ae53f0eac07756ae2c61bbc839e847003db679cb8c1a99b1c926760c",
+      "new_msl_sha": "57c87cb04be82b1c3476c65ea7dfd3df4a1b54a1828673f7f802d66e38221fff",
+      "new_spirv_sha": "fe8f7cf661103a254691056e2e2c941cd0cece998a1fb0dbe55fca6910b4bbdc",
+      "new_reflection_sha": "d243dc745907d091a302dabbe4c39cbe6ab11c1e8a84909181a37cbb31f9955c",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_color_matrix_color_filter_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "7e9f6749917b4327ba22d90a92e6eec52ef3ec3b4d3f4b9e62bc9de1101fab86",
+        "new_norm_sha": "76451f5e5c1e780c1ebc4e6d2e7358f1a1a458a637321f06d0d9d0a38677d78d",
+        "old_origin_changes": [
+          50
+        ],
+        "new_origin_changes": [
+          50
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 16620,
+        "new_len": 16936
+      }
+    },
+    {
+      "entry": "imp_filter_position_vertex_main",
+      "group": "shaders/entity.metallib",
+      "stage": "vertex",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/filters/filter_position.vert",
+      "old_source_sha": "0ffd7dba096c7baf51ad555322738edf514693df8dbb9fa9518df3e10971c176",
+      "new_source": "entity/shaders/filters/filter_position.vert",
+      "old_git_blob": "24792885511fbd4b424994c7985553b2fd6cc3de",
+      "old_msl_sha": "9b41cbeee8823c9a17b956cdc5720e396aa9602281e26e4e9eb744ab752bdc06",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/filter_position.vert.metal",
+      "old_spirv_sha": "6f4f9a2141c904fe1e4a27484a1280e1a15d3ca25a785a4deeb871fb0161bff4",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/filter_position.vert.spirv",
+      "old_reflection_sha": "1cb5b96456e3bce92d317f1d7ac31ad154618316da43e0febb31602c5e8e83e7",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/filter_position.vert.json",
+      "new_source_sha": "0ffd7dba096c7baf51ad555322738edf514693df8dbb9fa9518df3e10971c176",
+      "new_msl_sha": "9b41cbeee8823c9a17b956cdc5720e396aa9602281e26e4e9eb744ab752bdc06",
+      "new_spirv_sha": "6f4f9a2141c904fe1e4a27484a1280e1a15d3ca25a785a4deeb871fb0161bff4",
+      "new_reflection_sha": "1cb5b96456e3bce92d317f1d7ac31ad154618316da43e0febb31602c5e8e83e7",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": true,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_filter_position_vertex_main",
+        "raw_identical": true,
+        "origin_normalized_identical": true,
+        "old_norm_sha": "6f4f9a2141c904fe1e4a27484a1280e1a15d3ca25a785a4deeb871fb0161bff4",
+        "new_norm_sha": "6f4f9a2141c904fe1e4a27484a1280e1a15d3ca25a785a4deeb871fb0161bff4",
+        "old_origin_changes": [],
+        "new_origin_changes": [],
+        "raw_differing_word_count": 0,
+        "first_different_words": [],
+        "old_len": 2968,
+        "new_len": 2968
+      }
+    },
+    {
+      "entry": "imp_filter_position_uv_vertex_main",
+      "group": "shaders/entity.metallib",
+      "stage": "vertex",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/filters/filter_position_uv.vert",
+      "old_source_sha": "372669b30382d7f8d205516d040c87af418eea33fda4bcd4a4dec08983e193e0",
+      "new_source": "entity/shaders/filters/filter_position_uv.vert",
+      "old_git_blob": "a504e7a9e23c8e02fabfedd75f4fe539a5b10858",
+      "old_msl_sha": "6d2d7dbb06cb57ed8a2c25afec4866a630fa55397d1ab3a6b1848b8b9fd00e7e",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/filter_position_uv.vert.metal",
+      "old_spirv_sha": "71dbe5d79067e8a2c5a90d30fc0bf6819b8632445c839099f5837894312cf96c",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/filter_position_uv.vert.spirv",
+      "old_reflection_sha": "55cba856ab9a12c57e5f8e2f73b6fc83c07c20fba332f66de54564db56f0a83a",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/filter_position_uv.vert.json",
+      "new_source_sha": "372669b30382d7f8d205516d040c87af418eea33fda4bcd4a4dec08983e193e0",
+      "new_msl_sha": "6d2d7dbb06cb57ed8a2c25afec4866a630fa55397d1ab3a6b1848b8b9fd00e7e",
+      "new_spirv_sha": "71dbe5d79067e8a2c5a90d30fc0bf6819b8632445c839099f5837894312cf96c",
+      "new_reflection_sha": "55cba856ab9a12c57e5f8e2f73b6fc83c07c20fba332f66de54564db56f0a83a",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": true,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_filter_position_uv_vertex_main",
+        "raw_identical": true,
+        "origin_normalized_identical": true,
+        "old_norm_sha": "71dbe5d79067e8a2c5a90d30fc0bf6819b8632445c839099f5837894312cf96c",
+        "new_norm_sha": "71dbe5d79067e8a2c5a90d30fc0bf6819b8632445c839099f5837894312cf96c",
+        "old_origin_changes": [],
+        "new_origin_changes": [],
+        "raw_differing_word_count": 0,
+        "first_different_words": [],
+        "old_len": 3080,
+        "new_len": 3080
+      }
+    },
+    {
+      "entry": "imp_gaussian_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/filters/gaussian.frag",
+      "old_source_sha": "43f0684a1ddbf4d86f2e4b7d0e0e50e359fcb53ea775318c43fba6707a254067",
+      "new_source": "entity/shaders/filters/gaussian.frag",
+      "old_git_blob": "1912b2cc4121662e5b186aa17c01d01a88f8b235",
+      "old_msl_sha": "d139bc23865209327842db454a0ba0812782420d855a53d3b85457e69990958d",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/gaussian.frag.metal",
+      "old_spirv_sha": "2446b385cfea4fc7ba8fff3f6f680b4ec6d183b4b439cf58007fa3c5b97dea2f",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/gaussian.frag.spirv",
+      "old_reflection_sha": "04918c3b19fae1fd0cbd303f0141c651be3e6fd601e996e9a9e4df28094d9671",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/gaussian.frag.json",
+      "new_source_sha": "43f0684a1ddbf4d86f2e4b7d0e0e50e359fcb53ea775318c43fba6707a254067",
+      "new_msl_sha": "d139bc23865209327842db454a0ba0812782420d855a53d3b85457e69990958d",
+      "new_spirv_sha": "427557e77f852179d54feefbc0c3dd23935fec36cd4c0d11d76cb871de9e4efd",
+      "new_reflection_sha": "04918c3b19fae1fd0cbd303f0141c651be3e6fd601e996e9a9e4df28094d9671",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_gaussian_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "a53455e66c0df28c2a065333a2f9116b9f895e700e11653a8eae138c89e8fd35",
+        "new_norm_sha": "dce7c51d484f4586277a7f746aa504656be2644c59d03e07e082d8083d594040",
+        "old_origin_changes": [
+          48
+        ],
+        "new_origin_changes": [
+          48
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 20480,
+        "new_len": 20796
+      }
+    },
+    {
+      "entry": "imp_yuv_to_rgb_filter_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/filters/yuv_to_rgb_filter.frag",
+      "old_source_sha": "29ec201d656d422dd1b44bf0a3c7dcf0fe71bc7dfcaafbb56f38a10b4417f00f",
+      "new_source": "entity/shaders/filters/yuv_to_rgb_filter.frag",
+      "old_git_blob": "b2f9416e180048f5e948aefa0273b588dacb2b22",
+      "old_msl_sha": "616215f078e69c1cf08c59c790cecf14c47d881edbbcebbf9a8cc0a7686dad19",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/yuv_to_rgb_filter.frag.metal",
+      "old_spirv_sha": "2720239eb410b93c9212d1b165738c447b0e581b6a767edc44cb06bc5dd5f8fc",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/yuv_to_rgb_filter.frag.spirv",
+      "old_reflection_sha": "dbf1d60761f49733d2ed26ef4f242a527950355e98df80ed20bb51ba99cf387d",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/yuv_to_rgb_filter.frag.json",
+      "new_source_sha": "29ec201d656d422dd1b44bf0a3c7dcf0fe71bc7dfcaafbb56f38a10b4417f00f",
+      "new_msl_sha": "616215f078e69c1cf08c59c790cecf14c47d881edbbcebbf9a8cc0a7686dad19",
+      "new_spirv_sha": "89db186c9ff4b4308fe9bf537b9120636e658c73f7a4d82b586de90ec8b5ffe4",
+      "new_reflection_sha": "dbf1d60761f49733d2ed26ef4f242a527950355e98df80ed20bb51ba99cf387d",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_yuv_to_rgb_filter_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "547dbdcea5d3031bac99184ee6e9fbff6041471d6494241ad7571c62a4a55f52",
+        "new_norm_sha": "3ec78a0b6c21ecd04a57b4fc910b2f3ddeeedbb4d24c42069436919b1ee01eaf",
+        "old_origin_changes": [
+          48
+        ],
+        "new_origin_changes": [
+          48
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 15460,
+        "new_len": 15776
+      }
+    },
+    {
+      "entry": "imp_srgb_to_linear_filter_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/filters/srgb_to_linear_filter.frag",
+      "old_source_sha": "8f37dd76a49923444ca2c96840216fc9d895810acec274413f071b79378d8fbe",
+      "new_source": "entity/shaders/filters/srgb_to_linear_filter.frag",
+      "old_git_blob": "67736e2185563708c9d936c4b1b5ed955c511743",
+      "old_msl_sha": "5512d7357c60e1530c4c443ffc91539b0d81ef228c357b602fc188aca745c81c",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/srgb_to_linear_filter.frag.metal",
+      "old_spirv_sha": "13fe6b43a61b2bf5f8e8439dd8d25dae92956eef5d80fa4a255de39deabb4b7d",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/srgb_to_linear_filter.frag.spirv",
+      "old_reflection_sha": "d1c116125de8cf8018a2dd171f1baee6c29fabea73e5b63dd2076449f8bd7aa1",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/srgb_to_linear_filter.frag.json",
+      "new_source_sha": "8f37dd76a49923444ca2c96840216fc9d895810acec274413f071b79378d8fbe",
+      "new_msl_sha": "5512d7357c60e1530c4c443ffc91539b0d81ef228c357b602fc188aca745c81c",
+      "new_spirv_sha": "e391caf1c1907875499e0d22ed863e3d2db942c1dd068bdb1cd43a7470ab4b39",
+      "new_reflection_sha": "d1c116125de8cf8018a2dd171f1baee6c29fabea73e5b63dd2076449f8bd7aa1",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_srgb_to_linear_filter_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "6edfef18aa099f9ceb55b7c2df90e9436f95d0684ca4ef1ac1c52454227eb193",
+        "new_norm_sha": "fca5c3d0e6f8d7e5cde627d3f5825b3b9855989dd304cc62459b93e30035bb39",
+        "old_origin_changes": [
+          50
+        ],
+        "new_origin_changes": [
+          50
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 10220,
+        "new_len": 10272
+      }
+    },
+    {
+      "entry": "imp_linear_to_srgb_filter_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/filters/linear_to_srgb_filter.frag",
+      "old_source_sha": "8d111ac23b607039a6bff466701a11fd0176fb74ee34a612522c035aa4b0aade",
+      "new_source": "entity/shaders/filters/linear_to_srgb_filter.frag",
+      "old_git_blob": "d1f9e82930230aa499129ece00c7d3ed03f43b97",
+      "old_msl_sha": "2eaa2d948c1385d1dbeef29ba24528a812e29d162ab12983a35c9cb52a4a9f01",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/linear_to_srgb_filter.frag.metal",
+      "old_spirv_sha": "529f1f3c79409456b57795db05f29a53957df62f809a669a69cb0eee2a18c680",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/linear_to_srgb_filter.frag.spirv",
+      "old_reflection_sha": "f3cd1a6340522f7fdd5b7edb8ed70da6e145833b4f2668548773893aa7116013",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/linear_to_srgb_filter.frag.json",
+      "new_source_sha": "8d111ac23b607039a6bff466701a11fd0176fb74ee34a612522c035aa4b0aade",
+      "new_msl_sha": "2eaa2d948c1385d1dbeef29ba24528a812e29d162ab12983a35c9cb52a4a9f01",
+      "new_spirv_sha": "0f6dea2a62b087036d566e99a7ee356c02999666674ee8f747a72eab3599df5b",
+      "new_reflection_sha": "f3cd1a6340522f7fdd5b7edb8ed70da6e145833b4f2668548773893aa7116013",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_linear_to_srgb_filter_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "c2990e8ed8961c82c0ff158ae712141bdc88793e0c0a1d224b9b692b10cd607c",
+        "new_norm_sha": "f602cd7a48c6169ca3d255f94e7c1eb66f62dd9e5c368241eb2c142184f58f75",
+        "old_origin_changes": [
+          50
+        ],
+        "new_origin_changes": [
+          50
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 10280,
+        "new_len": 10336
+      }
+    },
+    {
+      "entry": "imp_morphology_filter_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/filters/morphology_filter.frag",
+      "old_source_sha": "2256a20ed424fe2e848d370b29375af44715a7033d711ca504154eaaf6a14597",
+      "new_source": "entity/shaders/filters/morphology_filter.frag",
+      "old_git_blob": "5cd47811367e43750e719d622c3b174520d295d3",
+      "old_msl_sha": "dcc44cc6e40ef6d68bd5b6aec38584c2a591833192ad130481c646051fc6bb60",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/morphology_filter.frag.metal",
+      "old_spirv_sha": "ea6fc08c3d1b4785c8c11b2ec48273e5bea6ba0818f526363e675d7605b0c8f3",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/morphology_filter.frag.spirv",
+      "old_reflection_sha": "81a09e7b817bb22e2bf382e174d674930ea7bd7035b236f421d64f1494a9874d",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/morphology_filter.frag.json",
+      "new_source_sha": "2256a20ed424fe2e848d370b29375af44715a7033d711ca504154eaaf6a14597",
+      "new_msl_sha": "dcc44cc6e40ef6d68bd5b6aec38584c2a591833192ad130481c646051fc6bb60",
+      "new_spirv_sha": "7309ff20d80ff5d31047a483c61f3ba5c0b19056a93dfac201f8b0250259b93f",
+      "new_reflection_sha": "81a09e7b817bb22e2bf382e174d674930ea7bd7035b236f421d64f1494a9874d",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_morphology_filter_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "e6ad3fc6a1fe382a61acef7418ef71ca1faa4428ba8f929262a523f5893a7dba",
+        "new_norm_sha": "d200e221ceee6d78f0b3d3dfc3624e412909033e98e858943a5dfb45ed299b3b",
+        "old_origin_changes": [
+          50
+        ],
+        "new_origin_changes": [
+          50
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 14652,
+        "new_len": 14968
+      }
+    },
+    {
+      "entry": "imp_vertices_uber_1_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/blending/vertices_uber_1.frag",
+      "old_source_sha": "5017c3d90dd41f60691b1b242b9b98675ef3b8c388cb4c1c7184940fa722dace",
+      "new_source": "entity/shaders/blending/vertices_uber_1.frag",
+      "old_git_blob": "86335d1d9a330db898ebfa780ed9a63d180aeea5",
+      "old_msl_sha": "3eb7ea72f53d28d1776dbc2ddbb38baedcadb7bb2544836cc26221d64cc63c4b",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/vertices_uber_1.frag.metal",
+      "old_spirv_sha": "a7b4ed9e2a8a6579c6062a0050339504932cc32fb2d6d71f942c35fd9f4f272f",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/vertices_uber_1.frag.spirv",
+      "old_reflection_sha": "aac03a2f109bc5bf261867676903ea23c52b5542b0eff9300ccd28a22ad5915a",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/vertices_uber_1.frag.json",
+      "new_source_sha": "5017c3d90dd41f60691b1b242b9b98675ef3b8c388cb4c1c7184940fa722dace",
+      "new_msl_sha": "3eb7ea72f53d28d1776dbc2ddbb38baedcadb7bb2544836cc26221d64cc63c4b",
+      "new_spirv_sha": "df36ae3aafb4debbe1afe92436ffcc1e4bf69cd583cf10d3af1f23f7c31a3f3e",
+      "new_reflection_sha": "aac03a2f109bc5bf261867676903ea23c52b5542b0eff9300ccd28a22ad5915a",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_vertices_uber_1_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "af8eb4e434ae2b2342bd69b8d67c1cd4e140ba4955f40a5c17e10203c0e7041a",
+        "new_norm_sha": "da62a8cd10fb131bdcfdf33d2cd6c2773f3a9430b2e34a7503e9e7fcb2a1e337",
+        "old_origin_changes": [
+          51
+        ],
+        "new_origin_changes": [
+          51
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 32688,
+        "new_len": 33004
+      }
+    },
+    {
+      "entry": "imp_vertices_uber_2_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/blending/vertices_uber_2.frag",
+      "old_source_sha": "6adf106e06190699efc3fa818956ea93b848fe97e7e568a28fd0a811a708b5ea",
+      "new_source": "entity/shaders/blending/vertices_uber_2.frag",
+      "old_git_blob": "2878219790d78e594f50135a8a7bb4a3be94919d",
+      "old_msl_sha": "9203943c595c55aaa07d20fbb42e7c93efa7ab59f293f830f6d4ba7de105459a",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/vertices_uber_2.frag.metal",
+      "old_spirv_sha": "3e2788cf73960b3a668c47970b14eee4aed9b37b06203f5a659544557f6f380b",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/vertices_uber_2.frag.spirv",
+      "old_reflection_sha": "9a79fcd592a5ffe62365a5196b3cfb4dcd8c49994c375e63596a970b542d9a77",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/vertices_uber_2.frag.json",
+      "new_source_sha": "6adf106e06190699efc3fa818956ea93b848fe97e7e568a28fd0a811a708b5ea",
+      "new_msl_sha": "9203943c595c55aaa07d20fbb42e7c93efa7ab59f293f830f6d4ba7de105459a",
+      "new_spirv_sha": "763d066389e60c5b3cc41725fcaa23eaced7a3d2ffde64985cd3a65ea7aa8fdb",
+      "new_reflection_sha": "9a79fcd592a5ffe62365a5196b3cfb4dcd8c49994c375e63596a970b542d9a77",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_vertices_uber_2_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "fa68cf1664f0cfc2045dd46de0195713aeb8b85988e6ef2645ceb9735558efaa",
+        "new_norm_sha": "ac12ad67700e5ddd8459685e975b7931399bf4ffcb80d1ab0c12603c097fc007",
+        "old_origin_changes": [
+          51
+        ],
+        "new_origin_changes": [
+          51
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 37596,
+        "new_len": 37912
+      }
+    },
+    {
+      "entry": "imp_fast_gradient_vertex_main",
+      "group": "shaders/entity.metallib",
+      "stage": "vertex",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/gradients/fast_gradient.vert",
+      "old_source_sha": "be511a7ff6dea50f886ab947ce48b44f4b98bad23884d0172d5a090796912dec",
+      "new_source": "entity/shaders/gradients/fast_gradient.vert",
+      "old_git_blob": "44f1acae66c62092b1b75b30615d8e3f93dc98bc",
+      "old_msl_sha": "b9fc41a833f3480ca207473c160cefba72ec01fa45f9efb1e6c963c1ad0c166d",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/fast_gradient.vert.metal",
+      "old_spirv_sha": "56eb2ef8adfe1962138c3815193d0ff645684edb08f80fb3d38ac98f14195c03",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/fast_gradient.vert.spirv",
+      "old_reflection_sha": "ce8c6a3f30718c7758458f04a31412f46ca4791e754401a8f8d9c06ccd7d2033",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/fast_gradient.vert.json",
+      "new_source_sha": "be511a7ff6dea50f886ab947ce48b44f4b98bad23884d0172d5a090796912dec",
+      "new_msl_sha": "b9fc41a833f3480ca207473c160cefba72ec01fa45f9efb1e6c963c1ad0c166d",
+      "new_spirv_sha": "56eb2ef8adfe1962138c3815193d0ff645684edb08f80fb3d38ac98f14195c03",
+      "new_reflection_sha": "ce8c6a3f30718c7758458f04a31412f46ca4791e754401a8f8d9c06ccd7d2033",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": true,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_fast_gradient_vertex_main",
+        "raw_identical": true,
+        "origin_normalized_identical": true,
+        "old_norm_sha": "56eb2ef8adfe1962138c3815193d0ff645684edb08f80fb3d38ac98f14195c03",
+        "new_norm_sha": "56eb2ef8adfe1962138c3815193d0ff645684edb08f80fb3d38ac98f14195c03",
+        "old_origin_changes": [],
+        "new_origin_changes": [],
+        "raw_differing_word_count": 0,
+        "first_different_words": [],
+        "old_len": 5176,
+        "new_len": 5176
+      }
+    },
+    {
+      "entry": "imp_fast_gradient_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/gradients/fast_gradient.frag",
+      "old_source_sha": "9d1e4e7c1cce397ff19f50700b3ef6833b7c88094e8b924d594fc7c727fa1514",
+      "new_source": "entity/shaders/gradients/fast_gradient.frag",
+      "old_git_blob": "b52f9aa3b2b55e8209656c87994e77ce57e4a4d8",
+      "old_msl_sha": "9b5e68e423727a90b7b57b2a6d9632f95596375c322c582b8dce07363ee2b158",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/fast_gradient.frag.metal",
+      "old_spirv_sha": "72c9ecedd8ed39f3515653ca4161af8c99b311c06c40183d8150211c4a0d3945",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/fast_gradient.frag.spirv",
+      "old_reflection_sha": "8c6a54964a6ee5195dfda2b33bebd2e38d635b9b4edd558212a43ddc6b0cb2ff",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/fast_gradient.frag.json",
+      "new_source_sha": "9d1e4e7c1cce397ff19f50700b3ef6833b7c88094e8b924d594fc7c727fa1514",
+      "new_msl_sha": "9b5e68e423727a90b7b57b2a6d9632f95596375c322c582b8dce07363ee2b158",
+      "new_spirv_sha": "82c7215290b1020a9ca87d797e9c5183a930016f980df299c4f26d85e0e95f6a",
+      "new_reflection_sha": "8c6a54964a6ee5195dfda2b33bebd2e38d635b9b4edd558212a43ddc6b0cb2ff",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_fast_gradient_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "d53cfcb27742552647db9ee615574b4907e6ec6fb08778edd5833573b4c6cbf9",
+        "new_norm_sha": "41024b2e3460140cfe889ba64a25e884aaf77e8334b3e71681e93bc9688d8cc3",
+        "old_origin_changes": [
+          28
+        ],
+        "new_origin_changes": [
+          28
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 11452,
+        "new_len": 11508
+      }
+    },
+    {
+      "entry": "imp_texture_downsample_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/texture_downsample.frag",
+      "old_source_sha": "c09e57428e82fac3d7720d03b731a32a4fbc7853b15186cf16126e9152ec4438",
+      "new_source": "entity/shaders/texture_downsample.frag",
+      "old_git_blob": "9616ca14b05c5d817ed6e1f2adc035a4d966e99c",
+      "old_msl_sha": "abd5fa24b0498f8228cc795a4a23e9e2bc8666573f7c9a325eef7d9538fd4e9d",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/texture_downsample.frag.metal",
+      "old_spirv_sha": "08acb955f6b9e283a9988e44f71a63acc4583ae3eafd5c7fd01f0445c1fec3b1",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/texture_downsample.frag.spirv",
+      "old_reflection_sha": "ed5d23a05aa822caa30381d1ea6e5aeacb8aefa48273eba12845ca28b4a84567",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/texture_downsample.frag.json",
+      "new_source_sha": "c09e57428e82fac3d7720d03b731a32a4fbc7853b15186cf16126e9152ec4438",
+      "new_msl_sha": "abd5fa24b0498f8228cc795a4a23e9e2bc8666573f7c9a325eef7d9538fd4e9d",
+      "new_spirv_sha": "f2c47e9444f4ba498b115718a71fa72b8f883a210044657bfa97c9bb603c4556",
+      "new_reflection_sha": "ed5d23a05aa822caa30381d1ea6e5aeacb8aefa48273eba12845ca28b4a84567",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_texture_downsample_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "39189ce2b9394912e9839416b0bcba529e2e307d93e208a55597811048d50a88",
+        "new_norm_sha": "f18c50e57e9dac3315f7153c6eac195b41e6ea0ccbf245f32f9a3ea50459bb73",
+        "old_origin_changes": [
+          39
+        ],
+        "new_origin_changes": [
+          39
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 5484,
+        "new_len": 5540
+      }
+    },
+    {
+      "entry": "imp_texture_downsample_bounded_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/texture_downsample_bounded.frag",
+      "old_source_sha": "7f169f9acf46d33fa89c9746e9bf55ae546509f568cb92eb59f60e880ce7c973",
+      "new_source": "entity/shaders/texture_downsample_bounded.frag",
+      "old_git_blob": "d8db4aef5318be1ffeeb2de1793745ffc968350d",
+      "old_msl_sha": "4fcf158f280d8936f0f502ec27d5b0dbd33795dbbcfe868ee040524bcca29224",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/texture_downsample_bounded.frag.metal",
+      "old_spirv_sha": "d6073834df0629ebbef18015f4984af917baf91f30b95d5ca6794475af721a67",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/texture_downsample_bounded.frag.spirv",
+      "old_reflection_sha": "f8bd60ea7fc22b47a03150387d330214936ca9659d050396bab11462230ca2f6",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/texture_downsample_bounded.frag.json",
+      "new_source_sha": "7f169f9acf46d33fa89c9746e9bf55ae546509f568cb92eb59f60e880ce7c973",
+      "new_msl_sha": "4fcf158f280d8936f0f502ec27d5b0dbd33795dbbcfe868ee040524bcca29224",
+      "new_spirv_sha": "15737eb560e425f729566ce0486d97fbb5aac052bf83eb0beaa88d711332dce0",
+      "new_reflection_sha": "f8bd60ea7fc22b47a03150387d330214936ca9659d050396bab11462230ca2f6",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_texture_downsample_bounded_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "17846a82054df8d08335cb7a641512e5b79c94d154bf601a89ccbc25a7aa2436",
+        "new_norm_sha": "f6a09bbd9ec1474a8a756dd40924ce13e0385be77709b316b4c8cf1e97aef131",
+        "old_origin_changes": [
+          39
+        ],
+        "new_origin_changes": [
+          39
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 6748,
+        "new_len": 6800
+      }
+    },
+    {
+      "entry": "imp_texture_downsample_gles_fragment_main",
+      "group": "shaders/entity.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/texture_downsample_gles.frag",
+      "old_source_sha": "75cb3c1a854d57acb223fca1e259f9913a1e9424042bbb01bd6cd2d40a44f389",
+      "new_source": "entity/shaders/texture_downsample_gles.frag",
+      "old_git_blob": "423771cf485e64219bd4cf9e25cbd01725f20b54",
+      "old_msl_sha": "5f259ee4e7d6e5985849f6cc4f5e1863f06384a506e40b9fc9a73b09580920d9",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/texture_downsample_gles.frag.metal",
+      "old_spirv_sha": "fde9d0366a77c5e90e2244d26838f14c02db0beeae315d6e5c4d0a56f7b8b68a",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/texture_downsample_gles.frag.spirv",
+      "old_reflection_sha": "434e1bd61d113cd034b5dae09a760a4c4a258328dc031e577342c389618cc041",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/texture_downsample_gles.frag.json",
+      "new_source_sha": "75cb3c1a854d57acb223fca1e259f9913a1e9424042bbb01bd6cd2d40a44f389",
+      "new_msl_sha": "5f259ee4e7d6e5985849f6cc4f5e1863f06384a506e40b9fc9a73b09580920d9",
+      "new_spirv_sha": "777a8e5d1d0a40e13a0f6b9cf55f621521f3b74796df90d0866c50daeb81eb33",
+      "new_reflection_sha": "434e1bd61d113cd034b5dae09a760a4c4a258328dc031e577342c389618cc041",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2",
+        "--use-half-textures"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_texture_downsample_gles_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "ec68909df6b029e1348bedfb2d9078b40f6a2d486dff0376875e135bda5077b3",
+        "new_norm_sha": "5f1d5f280b13ae3408df647ce477dcd656bd85f999c8b1f5b11e71c492c0bda6",
+        "old_origin_changes": [
+          39
+        ],
+        "new_origin_changes": [
+          39
+        ],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 6352,
+        "new_len": 6404
+      }
+    },
+    {
+      "entry": "imp_framebuffer_blend_vertex_main",
+      "group": "shaders/framebuffer_blend.metallib",
+      "stage": "vertex",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/blending/framebuffer_blend.vert",
+      "old_source_sha": "34d20209dd06a3dabf1d22ef999a0f0c281d82134ff6c839de92d7d2dd2c79d1",
+      "new_source": "entity/shaders/blending/framebuffer_blend.vert",
+      "old_git_blob": "928915f6688b36256cae74c36063f07f56c17d80",
+      "old_msl_sha": "84495ef4688224f5d38a89144e0bf1973d2b09367b3cfb2e54f57ebc2eedb30e",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/framebuffer_blend.vert.metal",
+      "old_spirv_sha": "9fda6da7e17fbf1e6403b5d704cc6b2c013f1dc9a77731cce194c78de510b196",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/framebuffer_blend.vert.spirv",
+      "old_reflection_sha": "f6968d18f0bc420ba0ba749adaa08f388021257e91194efd9f936848abdc3a14",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/framebuffer_blend.vert.json",
+      "new_source_sha": "34d20209dd06a3dabf1d22ef999a0f0c281d82134ff6c839de92d7d2dd2c79d1",
+      "new_msl_sha": "84495ef4688224f5d38a89144e0bf1973d2b09367b3cfb2e54f57ebc2eedb30e",
+      "new_spirv_sha": "9fda6da7e17fbf1e6403b5d704cc6b2c013f1dc9a77731cce194c78de510b196",
+      "new_reflection_sha": "f6968d18f0bc420ba0ba749adaa08f388021257e91194efd9f936848abdc3a14",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": true,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_framebuffer_blend_vertex_main",
+        "raw_identical": true,
+        "origin_normalized_identical": true,
+        "old_norm_sha": "9fda6da7e17fbf1e6403b5d704cc6b2c013f1dc9a77731cce194c78de510b196",
+        "new_norm_sha": "9fda6da7e17fbf1e6403b5d704cc6b2c013f1dc9a77731cce194c78de510b196",
+        "old_origin_changes": [],
+        "new_origin_changes": [],
+        "raw_differing_word_count": 0,
+        "first_different_words": [],
+        "old_len": 3212,
+        "new_len": 3212
+      }
+    },
+    {
+      "entry": "imp_conical_gradient_ssbo_fill_fragment_main",
+      "group": "shaders/modern.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/gradients/conical_gradient_ssbo_fill.frag",
+      "old_source_sha": "18b4b9060dd17ea549c9c2405a65543e8d7ba6162c35489b8d88927e637fb058",
+      "new_source": "entity/shaders/gradients/conical_gradient_ssbo_fill.frag",
+      "old_git_blob": "6282d9e4ec589c5416533eb5762a7cb0cdb7419f",
+      "old_msl_sha": "65880e105e85575df55819d7975b2348d489c2e28cff70d6b9b4509eaad70130",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/conical_gradient_ssbo_fill.frag.metal",
+      "old_spirv_sha": "04bde3e455a63ead505a66e07a347a2e71c7e0fc02968dc21e322d6e60ce9e00",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/conical_gradient_ssbo_fill.frag.spirv",
+      "old_reflection_sha": "d94c3a6244c36d95a47bf074fabdd401b20f0914dc595c4057cdc626d8ba7961",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/conical_gradient_ssbo_fill.frag.json",
+      "new_source_sha": "18b4b9060dd17ea549c9c2405a65543e8d7ba6162c35489b8d88927e637fb058",
+      "new_msl_sha": "0ff2931eaf2732a33860f44dcee17166e3ab9a8faa571d828fc931efb2d43dd5",
+      "new_spirv_sha": "a5c7baf8a783fe73f32153d7eb263da744682243f4ee1cb4defb2c32e2ae3fa9",
+      "new_reflection_sha": "d94c3a6244c36d95a47bf074fabdd401b20f0914dc595c4057cdc626d8ba7961",
+      "source_same": true,
+      "msl_same": false,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_conical_gradient_ssbo_fill_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "04bde3e455a63ead505a66e07a347a2e71c7e0fc02968dc21e322d6e60ce9e00",
+        "new_norm_sha": "a5c7baf8a783fe73f32153d7eb263da744682243f4ee1cb4defb2c32e2ae3fa9",
+        "old_origin_changes": [],
+        "new_origin_changes": [],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 33384,
+        "new_len": 35680
+      }
+    },
+    {
+      "entry": "imp_radial_gradient_ssbo_fill_fragment_main",
+      "group": "shaders/modern.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/gradients/radial_gradient_ssbo_fill.frag",
+      "old_source_sha": "b6843a75dff49f4be8af7a0248a8d80c867a944157852106726c91f9ae003827",
+      "new_source": "entity/shaders/gradients/radial_gradient_ssbo_fill.frag",
+      "old_git_blob": "2a7390ce39e0b649c139d8540a28987a6c1e0640",
+      "old_msl_sha": "5cbeb7f6c5fe99c2c0e80f977a411c87790c3129686199db76cee2da963a1e90",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/radial_gradient_ssbo_fill.frag.metal",
+      "old_spirv_sha": "777077bf669f2766a09908a0b95a6bcf5b2df351f1520bc12ddb20d978905efb",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/radial_gradient_ssbo_fill.frag.spirv",
+      "old_reflection_sha": "0453390bb5960b91d0ccf34b40f89cf236f08c4bd283a997a319d39b5f814e0c",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/radial_gradient_ssbo_fill.frag.json",
+      "new_source_sha": "b6843a75dff49f4be8af7a0248a8d80c867a944157852106726c91f9ae003827",
+      "new_msl_sha": "5cbeb7f6c5fe99c2c0e80f977a411c87790c3129686199db76cee2da963a1e90",
+      "new_spirv_sha": "1286de1014fe1b24b92bdb6cf0c6137b8f85c7a657d84bf05b7fd0694e80e530",
+      "new_reflection_sha": "0453390bb5960b91d0ccf34b40f89cf236f08c4bd283a997a319d39b5f814e0c",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_radial_gradient_ssbo_fill_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "777077bf669f2766a09908a0b95a6bcf5b2df351f1520bc12ddb20d978905efb",
+        "new_norm_sha": "1286de1014fe1b24b92bdb6cf0c6137b8f85c7a657d84bf05b7fd0694e80e530",
+        "old_origin_changes": [],
+        "new_origin_changes": [],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 28432,
+        "new_len": 30744
+      }
+    },
+    {
+      "entry": "imp_sweep_gradient_ssbo_fill_fragment_main",
+      "group": "shaders/modern.metallib",
+      "stage": "fragment",
+      "old_source": "engine/src/flutter/impeller/entity/shaders/gradients/sweep_gradient_ssbo_fill.frag",
+      "old_source_sha": "6a380eb12a724ad6c1ee83ee381843d05e3aa4a71d8eab0eb35315e20c600fe7",
+      "new_source": "entity/shaders/gradients/sweep_gradient_ssbo_fill.frag",
+      "old_git_blob": "20d7f7d91b1481d886c77ee7b1f1502b908fda39",
+      "old_msl_sha": "0a9e835d0d02ca92806eaaaf1ca38ab40023613054dac8794f6df8717f0a6e9c",
+      "old_msl_path": "generated/gen/flutter/impeller/entity/sweep_gradient_ssbo_fill.frag.metal",
+      "old_spirv_sha": "b72352cb2837d0fce994ecbc4d76de569fcc9e023ed5a41395f31feef476d38d",
+      "old_spirv_path": "generated/gen/flutter/impeller/entity/sweep_gradient_ssbo_fill.frag.spirv",
+      "old_reflection_sha": "a63fba3107e1041aa34e5788467702ed3aa7dc2770797dd6beab87eeb5de1cc6",
+      "old_reflection_path": "generated/gen/flutter/impeller/entity/sweep_gradient_ssbo_fill.frag.json",
+      "new_source_sha": "6a380eb12a724ad6c1ee83ee381843d05e3aa4a71d8eab0eb35315e20c600fe7",
+      "new_msl_sha": "0a9e835d0d02ca92806eaaaf1ca38ab40023613054dac8794f6df8717f0a6e9c",
+      "new_spirv_sha": "7dd2f67909980369e1a1cc04f5e5e9adf027dc3f3b8a5ea7cad7cead63d235a3",
+      "new_reflection_sha": "a63fba3107e1041aa34e5788467702ed3aa7dc2770797dd6beab87eeb5de1cc6",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": false,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=1.2"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=1.2"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_sweep_gradient_ssbo_fill_fragment_main",
+        "raw_identical": false,
+        "origin_normalized_identical": false,
+        "old_norm_sha": "b72352cb2837d0fce994ecbc4d76de569fcc9e023ed5a41395f31feef476d38d",
+        "new_norm_sha": "7dd2f67909980369e1a1cc04f5e5e9adf027dc3f3b8a5ea7cad7cead63d235a3",
+        "old_origin_changes": [],
+        "new_origin_changes": [],
+        "raw_differing_word_count": null,
+        "first_different_words": [],
+        "old_len": 28204,
+        "new_len": 30516
+      }
+    },
+    {
+      "entry": "imp_compute_3d_test_compute_main",
+      "group": "shaders/compute.metallib",
+      "stage": "compute",
+      "old_source": "engine/src/flutter/impeller/renderer/compute_3d_test.comp",
+      "old_source_sha": "88b18ab54885826ff6bbc7797ba5b590f24f45cf8adc0251a1338c17daf4bb81",
+      "new_source": "renderer/compute_3d_test.comp",
+      "old_git_blob": "ea06beecd3410c0ffe1fd00fff3a5a3776c99283",
+      "old_msl_sha": "7926a2b33d1a3da90a35fd95192376329367a53492d16fb66f22d40cf47a8847",
+      "old_msl_path": "generated/gen/flutter/impeller/renderer/compute_3d_test.comp.metal",
+      "old_spirv_sha": "7540f680a44cd4cb2b932f016c3ab0a527c1dd7d0096056b55e1cbc1a0ecc05b",
+      "old_spirv_path": "generated/gen/flutter/impeller/renderer/compute_3d_test.comp.spirv",
+      "old_reflection_sha": "2593bbae832e131748eacf97d97883da301c1f09c84631dab1595c5640815078",
+      "old_reflection_path": "generated/gen/flutter/impeller/renderer/compute_3d_test.comp.json",
+      "new_source_sha": "88b18ab54885826ff6bbc7797ba5b590f24f45cf8adc0251a1338c17daf4bb81",
+      "new_msl_sha": "7926a2b33d1a3da90a35fd95192376329367a53492d16fb66f22d40cf47a8847",
+      "new_spirv_sha": "7540f680a44cd4cb2b932f016c3ab0a527c1dd7d0096056b55e1cbc1a0ecc05b",
+      "new_reflection_sha": "2593bbae832e131748eacf97d97883da301c1f09c84631dab1595c5640815078",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": true,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=2.4"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=2.4"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_compute_3d_test_compute_main",
+        "raw_identical": true,
+        "origin_normalized_identical": true,
+        "old_norm_sha": "7540f680a44cd4cb2b932f016c3ab0a527c1dd7d0096056b55e1cbc1a0ecc05b",
+        "new_norm_sha": "7540f680a44cd4cb2b932f016c3ab0a527c1dd7d0096056b55e1cbc1a0ecc05b",
+        "old_origin_changes": [],
+        "new_origin_changes": [],
+        "raw_differing_word_count": 0,
+        "first_different_words": [],
+        "old_len": 2236,
+        "new_len": 2236
+      }
+    },
+    {
+      "entry": "imp_threadgroup_sizing_test_compute_main",
+      "group": "shaders/compute.metallib",
+      "stage": "compute",
+      "old_source": "engine/src/flutter/impeller/renderer/threadgroup_sizing_test.comp",
+      "old_source_sha": "51c4c4cc2ae21856d059d6bad68e7903560b81009b16c4165709d477a27cca0d",
+      "new_source": "renderer/threadgroup_sizing_test.comp",
+      "old_git_blob": "72310b283eeeee2f75c0342c63bd4d33eccb7f05",
+      "old_msl_sha": "ac1dd41bd032edbfc57e8100b7ab4a877b90da0ec05abe274d50717a41395496",
+      "old_msl_path": "generated/gen/flutter/impeller/renderer/threadgroup_sizing_test.comp.metal",
+      "old_spirv_sha": "3cd6e5d3e924f52d767c313f76067e43f94cad38c17291543b809528be2c0b99",
+      "old_spirv_path": "generated/gen/flutter/impeller/renderer/threadgroup_sizing_test.comp.spirv",
+      "old_reflection_sha": "4c46f89564a51f6a32361cfa7771b5c22e869e4f4fc8914b98777225f427e293",
+      "old_reflection_path": "generated/gen/flutter/impeller/renderer/threadgroup_sizing_test.comp.json",
+      "new_source_sha": "51c4c4cc2ae21856d059d6bad68e7903560b81009b16c4165709d477a27cca0d",
+      "new_msl_sha": "ac1dd41bd032edbfc57e8100b7ab4a877b90da0ec05abe274d50717a41395496",
+      "new_spirv_sha": "3cd6e5d3e924f52d767c313f76067e43f94cad38c17291543b809528be2c0b99",
+      "new_reflection_sha": "4c46f89564a51f6a32361cfa7771b5c22e869e4f4fc8914b98777225f427e293",
+      "source_same": true,
+      "msl_same": true,
+      "spirv_same": true,
+      "reflection_same": true,
+      "resource_layout_same": true,
+      "old_profile": [
+        "--metal-ios",
+        "--metal-version=2.4"
+      ],
+      "new_profile": [
+        "--metal-ios",
+        "--metal-version=2.4"
+      ],
+      "same_profile": true,
+      "spirv_comparison": {
+        "entry": "imp_threadgroup_sizing_test_compute_main",
+        "raw_identical": true,
+        "origin_normalized_identical": true,
+        "old_norm_sha": "3cd6e5d3e924f52d767c313f76067e43f94cad38c17291543b809528be2c0b99",
+        "new_norm_sha": "3cd6e5d3e924f52d767c313f76067e43f94cad38c17291543b809528be2c0b99",
+        "old_origin_changes": [],
+        "new_origin_changes": [],
+        "raw_differing_word_count": 0,
+        "first_different_words": [],
+        "old_len": 1572,
+        "new_len": 1572
+      }
+    }
+  ],
+  "scope": "Exact source/variant evidence; no old fragment candidate reuse"
+}
