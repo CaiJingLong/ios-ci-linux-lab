@@ -30,10 +30,11 @@ jobs:
           done <<'ARTIFACTS'
           compute 18378573636 2f73fa6813c8287d08af59cb6fd777d0cd7bd554aa7ad8caa627ed5c447a0b14 53084594737
           entity 18331126069 2db0c48be8b24412b59d30c05b4e28938f72996e9971b6726731460f00c60a14 52967854476
+          prior 18379394293 7e025969069a81f6f4492c6a6d71cfba82592d9d97b33b40e8b02eb22e9e699f 53085187420
           ARTIFACTS
           echo '6530b062bdca28d26a52e18b6523c790069f764bf24ef2e06cacef8fc39c8d77  '"$RUNNER_TEMP/compute/compute-group-candidate.metallib" | sha256sum -c
           echo 'd4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767  '"$RUNNER_TEMP/entity/entity-group-candidate.metallib" | sha256sum -c
-      - name: Get exact public translator and freeze the first resolved dependency lock
+      - name: Get exact public translator and reuse the independently resolved lock
         run: |
           set -euo pipefail
           out="$GITHUB_WORKSPACE/lab-output/metal2vulkan"
@@ -57,9 +58,16 @@ jobs:
           timeout 3m rustup toolchain install 1.98.0 --profile minimal
           rustc +1.98.0 -vV | tee "$out/rustc-version.txt"
           cd "$src"
-          timeout 2m cargo +1.98.0 generate-lockfile 2>&1 | tee "$out/resolve.log"
+          test "$(git hash-object .cargo/config.toml)" = a1c475ee4192c59f23046bf99eab8f080548cf6c
+          # Upstream explicitly says this file is only workspace host build settings,
+          # not read by consumers. Its nightly profile-rustflags broke the documented
+          # stable Rust 1.98 build; omit ONLY this local config as a normal consumer.
+          mv .cargo/config.toml "$out/omitted-workspace-host-config.toml"
+          echo '8b67588dac52d2aad8bfd8dff3a7b2e0f2b9db6760bb9a66ff8a4324c8a4bd76  '"$RUNNER_TEMP/prior/Cargo.lock" | sha256sum -c
+          cp "$RUNNER_TEMP/prior/Cargo.lock" Cargo.lock
           cp Cargo.lock "$out/Cargo.lock"
           sha256sum Cargo.lock > "$out/dependency-lock.sha256"
+          git diff --check
       - name: Prepare actual Vulkan software ICD and SPIR-V validator
         run: |
           set -euo pipefail
