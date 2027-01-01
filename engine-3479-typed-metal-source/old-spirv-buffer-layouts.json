@@ -1,0 +1,6100 @@
+{
+  "scope": "Old exact generated SPIR-V source natural types and actual declared offsets/strides; not compiled AIR/runtime proof",
+  "engine": "89c39edfdfae2949f6806e4a315c0c08522238b7",
+  "entries": {
+    "imp_solid_fill_vertex_main": {
+      "FrameInfo": {
+        "binding": 0,
+        "set": 0,
+        "layout": {
+          "size": 64,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "mvp",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": 16,
+              "column_major": true,
+              "layout": {
+                "size": 64,
+                "align": 16,
+                "kind": "matrix",
+                "count": 4,
+                "stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_framebuffer_blend_fragment_main": {
+      "FragInfo": {
+        "binding": 66,
+        "set": 0,
+        "layout": {
+          "size": 4,
+          "align": 2,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "src_input_alpha",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 2,
+                "align": 2,
+                "kind": "float16"
+              }
+            },
+            {
+              "name": "dst_input_alpha",
+              "offset": 2,
+              "declared_offset": 2,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 2,
+                "align": 2,
+                "kind": "float16"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_linear_gradient_ssbo_fill_fragment_main": {
+      "FragInfo": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 80,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "start_point",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "end_point",
+              "offset": 8,
+              "declared_offset": 8,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "alpha",
+              "offset": 16,
+              "declared_offset": 16,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "tile_mode",
+              "offset": 20,
+              "declared_offset": 20,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "decal_border_color",
+              "offset": 32,
+              "declared_offset": 32,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "colors_length",
+              "offset": 48,
+              "declared_offset": 48,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "int32"
+              }
+            },
+            {
+              "name": "start_to_end",
+              "offset": 56,
+              "declared_offset": 56,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "inverse_dot_start_to_end",
+              "offset": 64,
+              "declared_offset": 64,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            }
+          ]
+        }
+      },
+      "ColorData": {
+        "binding": 64,
+        "set": 0,
+        "layout": {
+          "size": 0,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "colors",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 0,
+                "align": 16,
+                "kind": "runtime-array",
+                "stride": 32,
+                "item": {
+                  "size": 32,
+                  "align": 16,
+                  "kind": "struct",
+                  "members": [
+                    {
+                      "name": "color",
+                      "offset": 0,
+                      "declared_offset": 0,
+                      "matrix_stride": null,
+                      "column_major": false,
+                      "layout": {
+                        "size": 16,
+                        "store_size": 16,
+                        "align": 16,
+                        "kind": "vec",
+                        "count": 4,
+                        "item": {
+                          "size": 4,
+                          "align": 4,
+                          "kind": "float32"
+                        }
+                      }
+                    },
+                    {
+                      "name": "stop",
+                      "offset": 16,
+                      "declared_offset": 16,
+                      "matrix_stride": null,
+                      "column_major": false,
+                      "layout": {
+                        "size": 4,
+                        "align": 4,
+                        "kind": "float32"
+                      }
+                    },
+                    {
+                      "name": "inverse_delta",
+                      "offset": 20,
+                      "declared_offset": 20,
+                      "matrix_stride": null,
+                      "column_major": false,
+                      "layout": {
+                        "size": 4,
+                        "align": 4,
+                        "kind": "float32"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_advanced_blend_vertex_main": {
+      "FrameInfo": {
+        "binding": 0,
+        "set": 0,
+        "layout": {
+          "size": 64,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "mvp",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": 16,
+              "column_major": true,
+              "layout": {
+                "size": 64,
+                "align": 16,
+                "kind": "matrix",
+                "count": 4,
+                "stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_advanced_blend_fragment_main": {
+      "BlendInfo": {
+        "binding": 64,
+        "set": 0,
+        "layout": {
+          "size": 24,
+          "align": 8,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "dst_input_alpha",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 2,
+                "align": 2,
+                "kind": "float16"
+              }
+            },
+            {
+              "name": "src_input_alpha",
+              "offset": 2,
+              "declared_offset": 2,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 2,
+                "align": 2,
+                "kind": "float16"
+              }
+            },
+            {
+              "name": "color_factor",
+              "offset": 4,
+              "declared_offset": 4,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 2,
+                "align": 2,
+                "kind": "float16"
+              }
+            },
+            {
+              "name": "color",
+              "offset": 8,
+              "declared_offset": 8,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 2,
+                  "align": 2,
+                  "kind": "float16"
+                }
+              }
+            },
+            {
+              "name": "supports_decal_sampler_address_mode",
+              "offset": 16,
+              "declared_offset": 16,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_circle_fragment_main": {
+      "FragInfo": {
+        "binding": 64,
+        "set": 0,
+        "layout": {
+          "size": 48,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "color",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "center",
+              "offset": 16,
+              "declared_offset": 16,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "radius",
+              "offset": 24,
+              "declared_offset": 24,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "stroke_width",
+              "offset": 28,
+              "declared_offset": 28,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "aa_pixels",
+              "offset": 32,
+              "declared_offset": 32,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "stroked",
+              "offset": 36,
+              "declared_offset": 36,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_circle_vertex_main": {
+      "FrameInfo": {
+        "binding": 0,
+        "set": 0,
+        "layout": {
+          "size": 64,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "mvp",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": 16,
+              "column_major": true,
+              "layout": {
+                "size": 64,
+                "align": 16,
+                "kind": "matrix",
+                "count": 4,
+                "stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_complex_rse_fragment_main": {
+      "FragInfo": {
+        "binding": 64,
+        "set": 0,
+        "layout": {
+          "size": 336,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "color",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "center",
+              "offset": 16,
+              "declared_offset": 16,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "size",
+              "offset": 24,
+              "declared_offset": 24,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "stroke_width",
+              "offset": 32,
+              "declared_offset": 32,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "stroked",
+              "offset": 36,
+              "declared_offset": 36,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "superellipse_degrees_top",
+              "offset": 48,
+              "declared_offset": 48,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "superellipse_degrees_right",
+              "offset": 64,
+              "declared_offset": 64,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "superellipse_semi_axes_top",
+              "offset": 80,
+              "declared_offset": 80,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "superellipse_semi_axes_right",
+              "offset": 96,
+              "declared_offset": 96,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "angle_spans_top",
+              "offset": 112,
+              "declared_offset": 112,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "angle_spans_right",
+              "offset": 128,
+              "declared_offset": 128,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "octant_offsets_c",
+              "offset": 144,
+              "declared_offset": 144,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "radii_width",
+              "offset": 160,
+              "declared_offset": 160,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "radii_height",
+              "offset": 176,
+              "declared_offset": 176,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "circle_centers_top_x",
+              "offset": 192,
+              "declared_offset": 192,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "circle_centers_top_y",
+              "offset": 208,
+              "declared_offset": 208,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "circle_centers_right_x",
+              "offset": 224,
+              "declared_offset": 224,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "circle_centers_right_y",
+              "offset": 240,
+              "declared_offset": 240,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "superellipse_scales_x",
+              "offset": 256,
+              "declared_offset": 256,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "superellipse_scales_y",
+              "offset": 272,
+              "declared_offset": 272,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "quadrant_centers_x",
+              "offset": 288,
+              "declared_offset": 288,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "quadrant_centers_y",
+              "offset": 304,
+              "declared_offset": 304,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "quadrant_splits",
+              "offset": 320,
+              "declared_offset": 320,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_uber_sdf_fragment_main": {
+      "FragInfo": {
+        "binding": 64,
+        "set": 0,
+        "layout": {
+          "size": 128,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "color",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "center",
+              "offset": 16,
+              "declared_offset": 16,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "size",
+              "offset": 24,
+              "declared_offset": 24,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "stroke_width",
+              "offset": 32,
+              "declared_offset": 32,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "stroke_join",
+              "offset": 36,
+              "declared_offset": 36,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "aa_pixels",
+              "offset": 40,
+              "declared_offset": 40,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "stroked",
+              "offset": 44,
+              "declared_offset": 44,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "type",
+              "offset": 48,
+              "declared_offset": 48,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "superellipse_degree",
+              "offset": 56,
+              "declared_offset": 56,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "superellipse_semi_axis",
+              "offset": 64,
+              "declared_offset": 64,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "angle_span",
+              "offset": 72,
+              "declared_offset": 72,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "octant_offset_c",
+              "offset": 80,
+              "declared_offset": 80,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "circle_center_top",
+              "offset": 88,
+              "declared_offset": 88,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "circle_center_right",
+              "offset": 96,
+              "declared_offset": 96,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "superellipse_scale",
+              "offset": 104,
+              "declared_offset": 104,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "radii",
+              "offset": 112,
+              "declared_offset": 112,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_clip_fragment_main": {},
+    "imp_clip_vertex_main": {
+      "FrameInfo": {
+        "binding": 0,
+        "set": 0,
+        "layout": {
+          "size": 80,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "mvp",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": 16,
+              "column_major": true,
+              "layout": {
+                "size": 64,
+                "align": 16,
+                "kind": "matrix",
+                "count": 4,
+                "stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            },
+            {
+              "name": "depth",
+              "offset": 64,
+              "declared_offset": 64,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_glyph_atlas_fragment_main": {
+      "FragInfo": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 24,
+          "align": 8,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "is_color_glyph",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "use_text_color",
+              "offset": 4,
+              "declared_offset": 4,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "text_color",
+              "offset": 8,
+              "declared_offset": 8,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 2,
+                  "align": 2,
+                  "kind": "float16"
+                }
+              }
+            },
+            {
+              "name": "text_contrast",
+              "offset": 16,
+              "declared_offset": 16,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_glyph_atlas_vertex_main": {
+      "FrameInfo": {
+        "binding": 0,
+        "set": 0,
+        "layout": {
+          "size": 64,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "mvp",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": 16,
+              "column_major": true,
+              "layout": {
+                "size": 64,
+                "align": 16,
+                "kind": "matrix",
+                "count": 4,
+                "stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_gradient_fill_vertex_main": {
+      "FrameInfo": {
+        "binding": 0,
+        "set": 0,
+        "layout": {
+          "size": 128,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "mvp",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": 16,
+              "column_major": true,
+              "layout": {
+                "size": 64,
+                "align": 16,
+                "kind": "matrix",
+                "count": 4,
+                "stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            },
+            {
+              "name": "matrix",
+              "offset": 64,
+              "declared_offset": 64,
+              "matrix_stride": 16,
+              "column_major": true,
+              "layout": {
+                "size": 64,
+                "align": 16,
+                "kind": "matrix",
+                "count": 4,
+                "stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_conical_gradient_fill_conical_fragment_main": {
+      "FragInfo": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 64,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "center",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "radius",
+              "offset": 8,
+              "declared_offset": 8,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "tile_mode",
+              "offset": 12,
+              "declared_offset": 12,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "decal_border_color",
+              "offset": 16,
+              "declared_offset": 16,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "alpha",
+              "offset": 32,
+              "declared_offset": 32,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "half_texel",
+              "offset": 40,
+              "declared_offset": 40,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "focus",
+              "offset": 48,
+              "declared_offset": 48,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "focus_radius",
+              "offset": 56,
+              "declared_offset": 56,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_conical_gradient_fill_strip_fragment_main": {
+      "FragInfo": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 64,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "center",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "radius",
+              "offset": 8,
+              "declared_offset": 8,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "tile_mode",
+              "offset": 12,
+              "declared_offset": 12,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "decal_border_color",
+              "offset": 16,
+              "declared_offset": 16,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "alpha",
+              "offset": 32,
+              "declared_offset": 32,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "half_texel",
+              "offset": 40,
+              "declared_offset": 40,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "focus",
+              "offset": 48,
+              "declared_offset": 48,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "focus_radius",
+              "offset": 56,
+              "declared_offset": 56,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_conical_gradient_fill_radial_fragment_main": {
+      "FragInfo": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 64,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "center",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "radius",
+              "offset": 8,
+              "declared_offset": 8,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "tile_mode",
+              "offset": 12,
+              "declared_offset": 12,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "decal_border_color",
+              "offset": 16,
+              "declared_offset": 16,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "alpha",
+              "offset": 32,
+              "declared_offset": 32,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "half_texel",
+              "offset": 40,
+              "declared_offset": 40,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "focus",
+              "offset": 48,
+              "declared_offset": 48,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "focus_radius",
+              "offset": 56,
+              "declared_offset": 56,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_conical_gradient_fill_strip_radial_fragment_main": {
+      "FragInfo": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 64,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "center",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "radius",
+              "offset": 8,
+              "declared_offset": 8,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "tile_mode",
+              "offset": 12,
+              "declared_offset": 12,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "decal_border_color",
+              "offset": 16,
+              "declared_offset": 16,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "alpha",
+              "offset": 32,
+              "declared_offset": 32,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "half_texel",
+              "offset": 40,
+              "declared_offset": 40,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "focus",
+              "offset": 48,
+              "declared_offset": 48,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "focus_radius",
+              "offset": 56,
+              "declared_offset": 56,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_conical_gradient_uniform_fill_conical_fragment_main": {
+      "FragInfo": {
+        "binding": 64,
+        "set": 0,
+        "layout": {
+          "size": 64,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "center",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "focus",
+              "offset": 8,
+              "declared_offset": 8,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "focus_radius",
+              "offset": 16,
+              "declared_offset": 16,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "radius",
+              "offset": 20,
+              "declared_offset": 20,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "tile_mode",
+              "offset": 24,
+              "declared_offset": 24,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "alpha",
+              "offset": 28,
+              "declared_offset": 28,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "colors_length",
+              "offset": 32,
+              "declared_offset": 32,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "decal_border_color",
+              "offset": 48,
+              "declared_offset": 48,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "StopPairsInfo": {
+        "binding": 66,
+        "set": 0,
+        "layout": {
+          "size": 2048,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "stop_pairs",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 2048,
+                "align": 16,
+                "kind": "array",
+                "count": 128,
+                "stride": 16,
+                "spirv_stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "ColorsInfo": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 4096,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "colors",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4096,
+                "align": 16,
+                "kind": "array",
+                "count": 256,
+                "stride": 16,
+                "spirv_stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_conical_gradient_uniform_fill_strip_fragment_main": {
+      "FragInfo": {
+        "binding": 64,
+        "set": 0,
+        "layout": {
+          "size": 64,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "center",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "focus",
+              "offset": 8,
+              "declared_offset": 8,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "focus_radius",
+              "offset": 16,
+              "declared_offset": 16,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "radius",
+              "offset": 20,
+              "declared_offset": 20,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "tile_mode",
+              "offset": 24,
+              "declared_offset": 24,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "alpha",
+              "offset": 28,
+              "declared_offset": 28,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "colors_length",
+              "offset": 32,
+              "declared_offset": 32,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "decal_border_color",
+              "offset": 48,
+              "declared_offset": 48,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "StopPairsInfo": {
+        "binding": 66,
+        "set": 0,
+        "layout": {
+          "size": 2048,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "stop_pairs",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 2048,
+                "align": 16,
+                "kind": "array",
+                "count": 128,
+                "stride": 16,
+                "spirv_stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "ColorsInfo": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 4096,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "colors",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4096,
+                "align": 16,
+                "kind": "array",
+                "count": 256,
+                "stride": 16,
+                "spirv_stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_conical_gradient_uniform_fill_radial_fragment_main": {
+      "FragInfo": {
+        "binding": 64,
+        "set": 0,
+        "layout": {
+          "size": 64,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "center",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "focus",
+              "offset": 8,
+              "declared_offset": 8,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "focus_radius",
+              "offset": 16,
+              "declared_offset": 16,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "radius",
+              "offset": 20,
+              "declared_offset": 20,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "tile_mode",
+              "offset": 24,
+              "declared_offset": 24,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "alpha",
+              "offset": 28,
+              "declared_offset": 28,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "colors_length",
+              "offset": 32,
+              "declared_offset": 32,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "decal_border_color",
+              "offset": 48,
+              "declared_offset": 48,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "StopPairsInfo": {
+        "binding": 66,
+        "set": 0,
+        "layout": {
+          "size": 2048,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "stop_pairs",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 2048,
+                "align": 16,
+                "kind": "array",
+                "count": 128,
+                "stride": 16,
+                "spirv_stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "ColorsInfo": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 4096,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "colors",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4096,
+                "align": 16,
+                "kind": "array",
+                "count": 256,
+                "stride": 16,
+                "spirv_stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_conical_gradient_uniform_fill_strip_radial_fragment_main": {
+      "FragInfo": {
+        "binding": 64,
+        "set": 0,
+        "layout": {
+          "size": 64,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "center",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "focus",
+              "offset": 8,
+              "declared_offset": 8,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "focus_radius",
+              "offset": 16,
+              "declared_offset": 16,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "radius",
+              "offset": 20,
+              "declared_offset": 20,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "tile_mode",
+              "offset": 24,
+              "declared_offset": 24,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "alpha",
+              "offset": 28,
+              "declared_offset": 28,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "colors_length",
+              "offset": 32,
+              "declared_offset": 32,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "decal_border_color",
+              "offset": 48,
+              "declared_offset": 48,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "StopPairsInfo": {
+        "binding": 66,
+        "set": 0,
+        "layout": {
+          "size": 2048,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "stop_pairs",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 2048,
+                "align": 16,
+                "kind": "array",
+                "count": 128,
+                "stride": 16,
+                "spirv_stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "ColorsInfo": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 4096,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "colors",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4096,
+                "align": 16,
+                "kind": "array",
+                "count": 256,
+                "stride": 16,
+                "spirv_stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_linear_gradient_fill_fragment_main": {
+      "FragInfo": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 64,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "start_point",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "end_point",
+              "offset": 8,
+              "declared_offset": 8,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "tile_mode",
+              "offset": 16,
+              "declared_offset": 16,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "decal_border_color",
+              "offset": 32,
+              "declared_offset": 32,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "alpha",
+              "offset": 48,
+              "declared_offset": 48,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "half_texel",
+              "offset": 56,
+              "declared_offset": 56,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_linear_gradient_uniform_fill_fragment_main": {
+      "FragInfo": {
+        "binding": 64,
+        "set": 0,
+        "layout": {
+          "size": 48,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "start_point",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "start_to_end",
+              "offset": 8,
+              "declared_offset": 8,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "alpha",
+              "offset": 16,
+              "declared_offset": 16,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "tile_mode",
+              "offset": 20,
+              "declared_offset": 20,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "colors_length",
+              "offset": 24,
+              "declared_offset": 24,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "inverse_dot_start_to_end",
+              "offset": 28,
+              "declared_offset": 28,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "decal_border_color",
+              "offset": 32,
+              "declared_offset": 32,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "StopPairsInfo": {
+        "binding": 66,
+        "set": 0,
+        "layout": {
+          "size": 2048,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "stop_pairs",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 2048,
+                "align": 16,
+                "kind": "array",
+                "count": 128,
+                "stride": 16,
+                "spirv_stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "ColorsInfo": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 4096,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "colors",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4096,
+                "align": 16,
+                "kind": "array",
+                "count": 256,
+                "stride": 16,
+                "spirv_stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_radial_gradient_fill_fragment_main": {
+      "FragInfo": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 48,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "center",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "radius",
+              "offset": 8,
+              "declared_offset": 8,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "tile_mode",
+              "offset": 12,
+              "declared_offset": 12,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "decal_border_color",
+              "offset": 16,
+              "declared_offset": 16,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "alpha",
+              "offset": 32,
+              "declared_offset": 32,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "half_texel",
+              "offset": 40,
+              "declared_offset": 40,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_radial_gradient_uniform_fill_fragment_main": {
+      "FragInfo": {
+        "binding": 64,
+        "set": 0,
+        "layout": {
+          "size": 48,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "center",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "radius",
+              "offset": 8,
+              "declared_offset": 8,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "tile_mode",
+              "offset": 12,
+              "declared_offset": 12,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "alpha",
+              "offset": 16,
+              "declared_offset": 16,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "colors_length",
+              "offset": 20,
+              "declared_offset": 20,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "decal_border_color",
+              "offset": 32,
+              "declared_offset": 32,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "StopPairsInfo": {
+        "binding": 66,
+        "set": 0,
+        "layout": {
+          "size": 2048,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "stop_pairs",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 2048,
+                "align": 16,
+                "kind": "array",
+                "count": 128,
+                "stride": 16,
+                "spirv_stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "ColorsInfo": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 4096,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "colors",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4096,
+                "align": 16,
+                "kind": "array",
+                "count": 256,
+                "stride": 16,
+                "spirv_stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_sweep_gradient_fill_fragment_main": {
+      "FragInfo": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 64,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "center",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "bias",
+              "offset": 8,
+              "declared_offset": 8,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "scale",
+              "offset": 12,
+              "declared_offset": 12,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "tile_mode",
+              "offset": 16,
+              "declared_offset": 16,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "decal_border_color",
+              "offset": 32,
+              "declared_offset": 32,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "alpha",
+              "offset": 48,
+              "declared_offset": 48,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "half_texel",
+              "offset": 56,
+              "declared_offset": 56,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_sweep_gradient_uniform_fill_fragment_main": {
+      "FragInfo": {
+        "binding": 64,
+        "set": 0,
+        "layout": {
+          "size": 48,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "center",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "bias",
+              "offset": 8,
+              "declared_offset": 8,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "scale",
+              "offset": 12,
+              "declared_offset": 12,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "tile_mode",
+              "offset": 16,
+              "declared_offset": 16,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "alpha",
+              "offset": 20,
+              "declared_offset": 20,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "colors_length",
+              "offset": 24,
+              "declared_offset": 24,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "decal_border_color",
+              "offset": 32,
+              "declared_offset": 32,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "StopPairsInfo": {
+        "binding": 66,
+        "set": 0,
+        "layout": {
+          "size": 2048,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "stop_pairs",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 2048,
+                "align": 16,
+                "kind": "array",
+                "count": 128,
+                "stride": 16,
+                "spirv_stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "ColorsInfo": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 4096,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "colors",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4096,
+                "align": 16,
+                "kind": "array",
+                "count": 256,
+                "stride": 16,
+                "spirv_stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_line_fragment_main": {
+      "FragInfo": {
+        "binding": 64,
+        "set": 0,
+        "layout": {
+          "size": 32,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "color",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "cap_type",
+              "offset": 16,
+              "declared_offset": 16,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_line_vertex_main": {
+      "FrameInfo": {
+        "binding": 0,
+        "set": 0,
+        "layout": {
+          "size": 64,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "mvp",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": 16,
+              "column_major": true,
+              "layout": {
+                "size": 64,
+                "align": 16,
+                "kind": "matrix",
+                "count": 4,
+                "stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_rrect_blur_fragment_main": {
+      "FragInfo": {
+        "binding": 64,
+        "set": 0,
+        "layout": {
+          "size": 64,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "color",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "center_adjust",
+              "offset": 16,
+              "declared_offset": 16,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "r1_exponent_exponentInv",
+              "offset": 32,
+              "declared_offset": 32,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 12,
+                "align": 16,
+                "kind": "vec",
+                "count": 3,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "sInv_minEdge_scale",
+              "offset": 48,
+              "declared_offset": 48,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 12,
+                "align": 16,
+                "kind": "vec",
+                "count": 3,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_rrect_like_blur_vertex_main": {
+      "FrameInfo": {
+        "binding": 0,
+        "set": 0,
+        "layout": {
+          "size": 64,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "mvp",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": 16,
+              "column_major": true,
+              "layout": {
+                "size": 64,
+                "align": 16,
+                "kind": "matrix",
+                "count": 4,
+                "stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_rsuperellipse_blur_fragment_main": {
+      "FragInfo": {
+        "binding": 64,
+        "set": 0,
+        "layout": {
+          "size": 144,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "color",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "center_adjust",
+              "offset": 16,
+              "declared_offset": 16,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "r1_exponent_exponentInv",
+              "offset": 32,
+              "declared_offset": 32,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 12,
+                "align": 16,
+                "kind": "vec",
+                "count": 3,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "sInv_minEdge_scale",
+              "offset": 48,
+              "declared_offset": 48,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 12,
+                "align": 16,
+                "kind": "vec",
+                "count": 3,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "halfAxes_retractionDepth",
+              "offset": 64,
+              "declared_offset": 64,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "infoTop",
+              "offset": 80,
+              "declared_offset": 80,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "infoRight",
+              "offset": 96,
+              "declared_offset": 96,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "polyTop",
+              "offset": 112,
+              "declared_offset": 112,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "polyRight",
+              "offset": 128,
+              "declared_offset": 128,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_runtime_effect_vertex_main": {
+      "FrameInfo": {
+        "binding": 0,
+        "set": 0,
+        "layout": {
+          "size": 64,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "mvp",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": 16,
+              "column_major": true,
+              "layout": {
+                "size": 64,
+                "align": 16,
+                "kind": "matrix",
+                "count": 4,
+                "stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_shadow_vertices_fragment_main": {
+      "FragInfo": {
+        "binding": 64,
+        "set": 0,
+        "layout": {
+          "size": 8,
+          "align": 8,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "shadow_color",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 2,
+                  "align": 2,
+                  "kind": "float16"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_shadow_vertices_vertex_main": {
+      "FrameInfo": {
+        "binding": 0,
+        "set": 0,
+        "layout": {
+          "size": 64,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "mvp",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": 16,
+              "column_major": true,
+              "layout": {
+                "size": 64,
+                "align": 16,
+                "kind": "matrix",
+                "count": 4,
+                "stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_solid_fill_fragment_main": {
+      "FragInfo": {
+        "binding": 64,
+        "set": 0,
+        "layout": {
+          "size": 16,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "color",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_texture_fill_fragment_main": {
+      "FragInfo": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 4,
+          "align": 4,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "alpha",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_texture_fill_vertex_main": {
+      "FrameInfo": {
+        "binding": 0,
+        "set": 0,
+        "layout": {
+          "size": 64,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "mvp",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": 16,
+              "column_major": true,
+              "layout": {
+                "size": 64,
+                "align": 16,
+                "kind": "matrix",
+                "count": 4,
+                "stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_texture_uv_fill_vertex_main": {
+      "FrameInfo": {
+        "binding": 0,
+        "set": 0,
+        "layout": {
+          "size": 128,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "mvp",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": 16,
+              "column_major": true,
+              "layout": {
+                "size": 64,
+                "align": 16,
+                "kind": "matrix",
+                "count": 4,
+                "stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            },
+            {
+              "name": "uv_transform",
+              "offset": 64,
+              "declared_offset": 64,
+              "matrix_stride": 16,
+              "column_major": true,
+              "layout": {
+                "size": 64,
+                "align": 16,
+                "kind": "matrix",
+                "count": 4,
+                "stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_tiled_texture_fill_fragment_main": {
+      "FragInfo": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 12,
+          "align": 4,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "x_tile_mode",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "y_tile_mode",
+              "offset": 4,
+              "declared_offset": 4,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "alpha",
+              "offset": 8,
+              "declared_offset": 8,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_tiled_texture_fill_external_fragment_main": {
+      "FragInfo": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 12,
+          "align": 4,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "x_tile_mode",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "y_tile_mode",
+              "offset": 4,
+              "declared_offset": 4,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "alpha",
+              "offset": 8,
+              "declared_offset": 8,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_texture_fill_strict_src_fragment_main": {
+      "FragInfo": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 32,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "source_rect",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "alpha",
+              "offset": 16,
+              "declared_offset": 16,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_porter_duff_blend_fragment_main": {
+      "FragInfo": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 48,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "input_alpha_output_alpha_tmx_tmy",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "source_rect",
+              "offset": 16,
+              "declared_offset": 16,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "use_strict_source_rect",
+              "offset": 32,
+              "declared_offset": 32,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_porter_duff_blend_vertex_main": {
+      "FrameInfo": {
+        "binding": 0,
+        "set": 0,
+        "layout": {
+          "size": 64,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "mvp",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": 16,
+              "column_major": true,
+              "layout": {
+                "size": 64,
+                "align": 16,
+                "kind": "matrix",
+                "count": 4,
+                "stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_border_mask_blur_fragment_main": {
+      "FragInfo": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 12,
+          "align": 4,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "src_factor",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 2,
+                "align": 2,
+                "kind": "float16"
+              }
+            },
+            {
+              "name": "inner_blur_factor",
+              "offset": 2,
+              "declared_offset": 2,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 2,
+                "align": 2,
+                "kind": "float16"
+              }
+            },
+            {
+              "name": "outer_blur_factor",
+              "offset": 4,
+              "declared_offset": 4,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 2,
+                "align": 2,
+                "kind": "float16"
+              }
+            },
+            {
+              "name": "alpha",
+              "offset": 6,
+              "declared_offset": 6,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 2,
+                "align": 2,
+                "kind": "float16"
+              }
+            },
+            {
+              "name": "sigma_uv",
+              "offset": 8,
+              "declared_offset": 8,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "store_size": 4,
+                "align": 4,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 2,
+                  "align": 2,
+                  "kind": "float16"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_color_matrix_color_filter_fragment_main": {
+      "FragInfo": {
+        "binding": 64,
+        "set": 0,
+        "layout": {
+          "size": 80,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "color_m",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": 16,
+              "column_major": true,
+              "layout": {
+                "size": 64,
+                "align": 16,
+                "kind": "matrix",
+                "count": 4,
+                "stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            },
+            {
+              "name": "color_v",
+              "offset": 64,
+              "declared_offset": 64,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 2,
+                  "align": 2,
+                  "kind": "float16"
+                }
+              }
+            },
+            {
+              "name": "input_alpha",
+              "offset": 72,
+              "declared_offset": 72,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 2,
+                "align": 2,
+                "kind": "float16"
+              }
+            },
+            {
+              "name": "output_alpha",
+              "offset": 74,
+              "declared_offset": 74,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 2,
+                "align": 2,
+                "kind": "float16"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_filter_position_vertex_main": {
+      "FrameInfo": {
+        "binding": 0,
+        "set": 0,
+        "layout": {
+          "size": 64,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "mvp",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": 16,
+              "column_major": true,
+              "layout": {
+                "size": 64,
+                "align": 16,
+                "kind": "matrix",
+                "count": 4,
+                "stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_filter_position_uv_vertex_main": {
+      "FrameInfo": {
+        "binding": 0,
+        "set": 0,
+        "layout": {
+          "size": 64,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "mvp",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": 16,
+              "column_major": true,
+              "layout": {
+                "size": 64,
+                "align": 16,
+                "kind": "matrix",
+                "count": 4,
+                "stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_gaussian_fragment_main": {
+      "FragInfo": {
+        "binding": 66,
+        "set": 0,
+        "layout": {
+          "size": 8,
+          "align": 4,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "unpremultiply",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "sample_count",
+              "offset": 4,
+              "declared_offset": 4,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            }
+          ]
+        }
+      },
+      "KernelSamples": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 800,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "sample_data",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 800,
+                "align": 16,
+                "kind": "array",
+                "count": 50,
+                "stride": 16,
+                "spirv_stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_yuv_to_rgb_filter_fragment_main": {
+      "FragInfo": {
+        "binding": 66,
+        "set": 0,
+        "layout": {
+          "size": 80,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "matrix",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": 16,
+              "column_major": true,
+              "layout": {
+                "size": 64,
+                "align": 16,
+                "kind": "matrix",
+                "count": 4,
+                "stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            },
+            {
+              "name": "yuv_color_space",
+              "offset": 64,
+              "declared_offset": 64,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_srgb_to_linear_filter_fragment_main": {
+      "FragInfo": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 2,
+          "align": 2,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "input_alpha",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 2,
+                "align": 2,
+                "kind": "float16"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_linear_to_srgb_filter_fragment_main": {
+      "FragInfo": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 2,
+          "align": 2,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "input_alpha",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 2,
+                "align": 2,
+                "kind": "float16"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_morphology_filter_fragment_main": {
+      "FragInfo": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 16,
+          "align": 4,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "uv_offset",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "store_size": 4,
+                "align": 4,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 2,
+                  "align": 2,
+                  "kind": "float16"
+                }
+              }
+            },
+            {
+              "name": "radius",
+              "offset": 4,
+              "declared_offset": 4,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 2,
+                "align": 2,
+                "kind": "float16"
+              }
+            },
+            {
+              "name": "morph_type",
+              "offset": 8,
+              "declared_offset": 8,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "supports_decal_sampler_address_mode",
+              "offset": 12,
+              "declared_offset": 12,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_vertices_uber_1_fragment_main": {
+      "FragInfo": {
+        "binding": 64,
+        "set": 0,
+        "layout": {
+          "size": 12,
+          "align": 4,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "alpha",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 2,
+                "align": 2,
+                "kind": "float16"
+              }
+            },
+            {
+              "name": "blend_mode",
+              "offset": 2,
+              "declared_offset": 2,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 2,
+                "align": 2,
+                "kind": "float16"
+              }
+            },
+            {
+              "name": "tmx",
+              "offset": 4,
+              "declared_offset": 4,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "tmy",
+              "offset": 8,
+              "declared_offset": 8,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_vertices_uber_2_fragment_main": {
+      "FragInfo": {
+        "binding": 64,
+        "set": 0,
+        "layout": {
+          "size": 12,
+          "align": 4,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "alpha",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 2,
+                "align": 2,
+                "kind": "float16"
+              }
+            },
+            {
+              "name": "blend_mode",
+              "offset": 2,
+              "declared_offset": 2,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 2,
+                "align": 2,
+                "kind": "float16"
+              }
+            },
+            {
+              "name": "tmx",
+              "offset": 4,
+              "declared_offset": 4,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "tmy",
+              "offset": 8,
+              "declared_offset": 8,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_fast_gradient_vertex_main": {
+      "FrameInfo": {
+        "binding": 0,
+        "set": 0,
+        "layout": {
+          "size": 64,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "mvp",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": 16,
+              "column_major": true,
+              "layout": {
+                "size": 64,
+                "align": 16,
+                "kind": "matrix",
+                "count": 4,
+                "stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_fast_gradient_fragment_main": {
+      "FragInfo": {
+        "binding": 64,
+        "set": 0,
+        "layout": {
+          "size": 4,
+          "align": 4,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "alpha",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_texture_downsample_fragment_main": {
+      "FragInfo": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 16,
+          "align": 8,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "edge",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "ratio",
+              "offset": 4,
+              "declared_offset": 4,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "pixel_size",
+              "offset": 8,
+              "declared_offset": 8,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_texture_downsample_bounded_fragment_main": {
+      "FragInfo": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 16,
+          "align": 8,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "edge",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "ratio",
+              "offset": 4,
+              "declared_offset": 4,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "pixel_size",
+              "offset": 8,
+              "declared_offset": 8,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "BoundInfo": {
+        "binding": 66,
+        "set": 0,
+        "layout": {
+          "size": 64,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "quad_line_params",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": 16,
+              "column_major": true,
+              "layout": {
+                "size": 64,
+                "align": 16,
+                "kind": "matrix",
+                "count": 4,
+                "stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_texture_downsample_gles_fragment_main": {
+      "FragInfo": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 16,
+          "align": 8,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "edge",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "ratio",
+              "offset": 4,
+              "declared_offset": 4,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "pixel_size",
+              "offset": 8,
+              "declared_offset": 8,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_framebuffer_blend_vertex_main": {
+      "FrameInfo": {
+        "binding": 0,
+        "set": 0,
+        "layout": {
+          "size": 64,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "mvp",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": 16,
+              "column_major": true,
+              "layout": {
+                "size": 64,
+                "align": 16,
+                "kind": "matrix",
+                "count": 4,
+                "stride": 16,
+                "item": {
+                  "size": 16,
+                  "store_size": 16,
+                  "align": 16,
+                  "kind": "vec",
+                  "count": 4,
+                  "item": {
+                    "size": 4,
+                    "align": 4,
+                    "kind": "float32"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_conical_gradient_ssbo_fill_fragment_main": {
+      "FragInfo": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 64,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "center",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "radius",
+              "offset": 8,
+              "declared_offset": 8,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "tile_mode",
+              "offset": 12,
+              "declared_offset": 12,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "decal_border_color",
+              "offset": 16,
+              "declared_offset": 16,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "alpha",
+              "offset": 32,
+              "declared_offset": 32,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "colors_length",
+              "offset": 36,
+              "declared_offset": 36,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "int32"
+              }
+            },
+            {
+              "name": "focus",
+              "offset": 40,
+              "declared_offset": 40,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "focus_radius",
+              "offset": 48,
+              "declared_offset": 48,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            }
+          ]
+        }
+      },
+      "ColorData": {
+        "binding": 64,
+        "set": 0,
+        "layout": {
+          "size": 0,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "colors",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 0,
+                "align": 16,
+                "kind": "runtime-array",
+                "stride": 32,
+                "item": {
+                  "size": 32,
+                  "align": 16,
+                  "kind": "struct",
+                  "members": [
+                    {
+                      "name": "color",
+                      "offset": 0,
+                      "declared_offset": 0,
+                      "matrix_stride": null,
+                      "column_major": false,
+                      "layout": {
+                        "size": 16,
+                        "store_size": 16,
+                        "align": 16,
+                        "kind": "vec",
+                        "count": 4,
+                        "item": {
+                          "size": 4,
+                          "align": 4,
+                          "kind": "float32"
+                        }
+                      }
+                    },
+                    {
+                      "name": "stop",
+                      "offset": 16,
+                      "declared_offset": 16,
+                      "matrix_stride": null,
+                      "column_major": false,
+                      "layout": {
+                        "size": 4,
+                        "align": 4,
+                        "kind": "float32"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_radial_gradient_ssbo_fill_fragment_main": {
+      "FragInfo": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 48,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "center",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "radius",
+              "offset": 8,
+              "declared_offset": 8,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "tile_mode",
+              "offset": 12,
+              "declared_offset": 12,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "decal_border_color",
+              "offset": 16,
+              "declared_offset": 16,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "alpha",
+              "offset": 32,
+              "declared_offset": 32,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "colors_length",
+              "offset": 36,
+              "declared_offset": 36,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "int32"
+              }
+            }
+          ]
+        }
+      },
+      "ColorData": {
+        "binding": 64,
+        "set": 0,
+        "layout": {
+          "size": 0,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "colors",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 0,
+                "align": 16,
+                "kind": "runtime-array",
+                "stride": 32,
+                "item": {
+                  "size": 32,
+                  "align": 16,
+                  "kind": "struct",
+                  "members": [
+                    {
+                      "name": "color",
+                      "offset": 0,
+                      "declared_offset": 0,
+                      "matrix_stride": null,
+                      "column_major": false,
+                      "layout": {
+                        "size": 16,
+                        "store_size": 16,
+                        "align": 16,
+                        "kind": "vec",
+                        "count": 4,
+                        "item": {
+                          "size": 4,
+                          "align": 4,
+                          "kind": "float32"
+                        }
+                      }
+                    },
+                    {
+                      "name": "stop",
+                      "offset": 16,
+                      "declared_offset": 16,
+                      "matrix_stride": null,
+                      "column_major": false,
+                      "layout": {
+                        "size": 4,
+                        "align": 4,
+                        "kind": "float32"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "imp_sweep_gradient_ssbo_fill_fragment_main": {
+      "FragInfo": {
+        "binding": 65,
+        "set": 0,
+        "layout": {
+          "size": 64,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "center",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 8,
+                "store_size": 8,
+                "align": 8,
+                "kind": "vec",
+                "count": 2,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "bias",
+              "offset": 8,
+              "declared_offset": 8,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "scale",
+              "offset": 12,
+              "declared_offset": 12,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "tile_mode",
+              "offset": 16,
+              "declared_offset": 16,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "decal_border_color",
+              "offset": 32,
+              "declared_offset": 32,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 16,
+                "store_size": 16,
+                "align": 16,
+                "kind": "vec",
+                "count": 4,
+                "item": {
+                  "size": 4,
+                  "align": 4,
+                  "kind": "float32"
+                }
+              }
+            },
+            {
+              "name": "alpha",
+              "offset": 48,
+              "declared_offset": 48,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "float32"
+              }
+            },
+            {
+              "name": "colors_length",
+              "offset": 52,
+              "declared_offset": 52,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 4,
+                "align": 4,
+                "kind": "int32"
+              }
+            }
+          ]
+        }
+      },
+      "ColorData": {
+        "binding": 64,
+        "set": 0,
+        "layout": {
+          "size": 0,
+          "align": 16,
+          "kind": "struct",
+          "members": [
+            {
+              "name": "colors",
+              "offset": 0,
+              "declared_offset": 0,
+              "matrix_stride": null,
+              "column_major": false,
+              "layout": {
+                "size": 0,
+                "align": 16,
+                "kind": "runtime-array",
+                "stride": 32,
+                "item": {
+                  "size": 32,
+                  "align": 16,
+                  "kind": "struct",
+                  "members": [
+                    {
+                      "name": "color",
+                      "offset": 0,
+                      "declared_offset": 0,
+                      "matrix_stride": null,
+                      "column_major": false,
+                      "layout": {
+                        "size": 16,
+                        "store_size": 16,
+                        "align": 16,
+                        "kind": "vec",
+                        "count": 4,
+                        "item": {
+                          "size": 4,
+                          "align": 4,
+                          "kind": "float32"
+                        }
+                      }
+                    },
+                    {
+                      "name": "stop",
+                      "offset": 16,
+                      "declared_offset": 16,
+                      "matrix_stride": null,
+                      "column_major": false,
+                      "layout": {
+                        "size": 4,
+                        "align": 4,
+                        "kind": "float32"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}
