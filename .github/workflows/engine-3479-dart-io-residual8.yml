@@ -1,0 +1,47 @@
+name: Flutter 3.47.9 eight measured Dart public I/O and signal header residuals from retained graph
+on:
+  push:
+    branches: [engine-3479-dart-io-residual8]
+    paths:
+      - 'engine-3479-dart-io-residual8/**'
+      - '.github/workflows/engine-3479-dart-io-residual8.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  dart-platform-bin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Hydrate exact older link graph artifact, verify and preserve command identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/engine-3479-verified-plan"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18380045030" > "$RUNNER_TEMP/older-plan-meta.json"
+          jq -e '.id==18380045030 and .expired==false and .workflow_run.id==53084315638 and .digest=="sha256:5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e"' "$RUNNER_TEMP/older-plan-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18380045030/zip" > "$RUNNER_TEMP/older-graph.zip"
+          echo "5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e  $RUNNER_TEMP/older-graph.zip" | sha256sum -c
+          unzip -tq "$RUNNER_TEMP/older-graph.zip"
+          unzip -q "$RUNNER_TEMP/older-graph.zip" -d "$RUNNER_TEMP/engine-3479-verified-plan"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18378774856/zip" > "$RUNNER_TEMP/older-dart-first.zip"
+          echo "729105dab2d83ef5198d394382075461fbdc096f86a17e592da4278e51c5194a  $RUNNER_TEMP/older-dart-first.zip" | sha256sum -c
+          unzip -p "$RUNNER_TEMP/older-dart-first.zip" dart-platform-bin-provenance.json > "$RUNNER_TEMP/engine-3479-verified-plan/prior-dart-platform-bin-provenance.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18379977178/zip" > "$RUNNER_TEMP/older-dart-retry52.zip"
+          echo "eccba475b4f15e009d9dd24a4eec9dd2e19d26594040903cdd80ef67374e88d3  $RUNNER_TEMP/older-dart-retry52.zip" | sha256sum -c
+          unzip -p "$RUNNER_TEMP/older-dart-retry52.zip" dart-availability-retry52-provenance.json > "$RUNNER_TEMP/engine-3479-verified-plan/prior-dart-availability-retry52-provenance.json"
+      - name: Compile only eight source-backed I/O and signal targets from pinned older source
+        run: |
+          python3 -m py_compile engine-3479-dart-io-residual8/{compile,fetch-deps}.py
+          bash engine-3479-dart-io-residual8/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: engine-3479-dart-io-residual8-modified-header
+          path: lab-output/engine-3479-dart-io-residual8
+          retention-days: 90
+          if-no-files-found: error
