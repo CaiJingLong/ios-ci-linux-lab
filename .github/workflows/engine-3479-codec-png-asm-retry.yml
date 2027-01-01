@@ -1,0 +1,45 @@
+name: Flutter 3.47.9 sole original libpng assembly retry from retained graph
+on:
+  push:
+    branches: [engine-3479-codec-native]
+    paths:
+      - 'engine-3479-codec-png-asm-retry/**'
+      - '.github/workflows/engine-3479-codec-png-asm-retry.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  codecs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Hydrate exact older link graph artifact, verify and preserve command identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/engine-3479-verified-plan"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18380045030" > "$RUNNER_TEMP/older-plan-meta.json"
+          jq -e '.id==18380045030 and .expired==false and .workflow_run.id==53084315638 and .digest=="sha256:5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e"' "$RUNNER_TEMP/older-plan-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18380045030/zip" > "$RUNNER_TEMP/older-graph.zip"
+          echo "5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e  $RUNNER_TEMP/older-graph.zip" | sha256sum -c
+          unzip -tq "$RUNNER_TEMP/older-graph.zip"
+          unzip -q "$RUNNER_TEMP/older-graph.zip" -d "$RUNNER_TEMP/engine-3479-verified-plan"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18381695761/zip" > "$RUNNER_TEMP/png-first.zip"
+          echo "d4a3ca576568bb2d2a4f0d511a3961a58c6aa6b1f1cd1739f1ddc517cc748e0b  $RUNNER_TEMP/png-first.zip" | sha256sum -c
+          unzip -tq "$RUNNER_TEMP/png-first.zip"
+          unzip -p "$RUNNER_TEMP/png-first.zip" codec-provenance.json > "$RUNNER_TEMP/engine-3479-verified-plan/prior-png-provenance.json"
+      - name: Execute sole exact historical assembly target without rejecting inherited C11 flags
+        run: |
+          python3 -m py_compile engine-3479-codec-png-asm-retry/compile.py engine-3479-codec-native/fetch-deps.py
+          bash engine-3479-codec-png-asm-retry/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: engine-3479-png-original-asm-retry
+          path: lab-output/engine-3479-codec-png-asm-retry/libpng
+          retention-days: 90
+          if-no-files-found: error
