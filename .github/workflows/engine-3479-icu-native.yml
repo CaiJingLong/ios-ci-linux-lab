@@ -1,4 +1,4 @@
-name: Flutter 3.47.9 ICU common remaining77 plus stubdata/ABI repair from retained graph
+name: Flutter 3.47.9 ICU i18n first127 plus exact mapfile ABI repair from retained graph
 on:
   push:
     branches: [engine-3479-icu-native]
@@ -33,14 +33,19 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18379653259/zip" > "$RUNNER_TEMP/prior-icu.zip"
           echo "f123ad604ad14314080e57e88eb48f7425715c5dd81dd1142c8e6ad9d75345ec  $RUNNER_TEMP/prior-icu.zip" | sha256sum -c
           unzip -p "$RUNNER_TEMP/prior-icu.zip" icu-provenance.json > "$RUNNER_TEMP/engine-3479-verified-plan/prior-icu-provenance.json"
-      - name: Compile exact original ICU common device targets from pinned older source
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18379798243" > "$RUNNER_TEMP/prior-icu-tail-meta.json"
+          jq -e '.id==18379798243 and .expired==false and .workflow_run.id==53087242489 and .workflow_run.head_sha=="5c0bc0de4c8df15361fea2ef11b2f9423ded8b65" and .digest=="sha256:292cb374e0c3b072aaf26cd96d7c36f5e92b209cefc607d0d8c26a2bc0495086"' "$RUNNER_TEMP/prior-icu-tail-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18379798243/zip" > "$RUNNER_TEMP/prior-icu-tail.zip"
+          echo "292cb374e0c3b072aaf26cd96d7c36f5e92b209cefc607d0d8c26a2bc0495086  $RUNNER_TEMP/prior-icu-tail.zip" | sha256sum -c
+          unzip -p "$RUNNER_TEMP/prior-icu-tail.zip" icu-provenance.json > "$RUNNER_TEMP/engine-3479-verified-plan/prior-icu-tail-provenance.json"
+      - name: Compile exact original ICU i18n device targets from pinned older source
         run: |
           python3 -m py_compile engine-3479-icu-native/{compile,fetch-deps}.py
           bash engine-3479-icu-native/build.sh
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: engine-3479-icu-common-tail
-          path: lab-output/engine-3479-icu-common-tail
+          name: engine-3479-icu-i18n-first127
+          path: lab-output/engine-3479-icu-i18n-first127
           retention-days: 90
           if-no-files-found: error

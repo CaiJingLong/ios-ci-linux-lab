@@ -2,7 +2,7 @@
 set -euo pipefail
 root="$GITHUB_WORKSPACE"
 work="$RUNNER_TEMP/engine-3479-pure-linux"
-out="$root/lab-output/engine-3479-icu-common-tail"
+out="$root/lab-output/engine-3479-icu-i18n-first127"
 plan="$RUNNER_TEMP/engine-3479-verified-plan"
 mkdir -p "$work" "$out"
 exec > >(tee "$out/probe.log") 2>&1
@@ -39,14 +39,24 @@ import pathlib,hashlib,difflib,sys
 p,out=map(pathlib.Path,sys.argv[1:])
 old=p.read_bytes();xnu=(out/"xnu-fcntl-public.h").read_text()
 assert "int     openat(int, const char *, int, ...)" in xnu and "__BEGIN_DECLS" in xnu
+row="int     open(const char *, int, ...) __DARWIN_ALIAS_C(open);"
+assert xnu.count(row)==1
+pos=xnu.index(row)
+assert xnu.rfind("__BEGIN_DECLS",0,pos)>xnu.rfind("__END_DECLS",0,pos)
 needle=b"int openat(int, const char *, int, ...);"
 assert old.count(needle)==1
 replacement=b'#ifdef __cplusplus\nextern "C" {\n#endif\n'+needle+b'\n#ifdef __cplusplus\n}\n#endif'
 new=old.replace(needle,replacement,1)
 assert new.replace(replacement,needle,1)==old
+open_needle=b"int open(const char *, int, ...);"
+assert new.count(open_needle)==1
+open_replacement=b'#ifdef __cplusplus\nextern "C" {\n#endif\n'+open_needle+b'\n#ifdef __cplusplus\n}\n#endif'
+corrected=new.replace(open_needle,open_replacement,1)
+assert corrected.replace(open_replacement,open_needle,1)==new
+new=corrected
 p.write_bytes(new)
 (out/"fcntl-header-shas.txt").write_text(hashlib.sha256(old).hexdigest()+"  original\n"+hashlib.sha256(new).hexdigest()+"  corrected\n")
-(out/"openat-linkage-only.patch").write_text("".join(difflib.unified_diff(old.decode().splitlines(True),new.decode().splitlines(True),fromfile="fcntl.original.h",tofile="fcntl.corrected.h")))
+(out/"open-openat-linkage-only.patch").write_text("".join(difflib.unified_diff(old.decode().splitlines(True),new.decode().splitlines(True),fromfile="fcntl.original.h",tofile="fcntl.corrected.h")))
 PY
 evidence="$out/public-time-source-evidence";mkdir -p "$evidence/bsd/sys"
 while read -r path blob; do
@@ -72,16 +82,17 @@ unzip -q "$work/clang.zip" -d "$clang_dir"
 grep -Fq "$clang_rev" "$out/compiler-version.txt"
 cat > "$out/public-abi-fixture.cpp" <<'CPP'
 #include <sys/time.h>
+#include <fcntl.h>
 #include <stddef.h>
 static_assert(sizeof(timeval)==16 && offsetof(timeval,tv_sec)==0 && sizeof(((timeval*)0)->tv_sec)==8 && offsetof(timeval,tv_usec)==8 && sizeof(((timeval*)0)->tv_usec)==4);
 using Get=int(*)(timeval*,void*);
 using Put=int(*)(const char*,const timeval*);
 static_assert(__is_same(decltype(&gettimeofday),Get) && __is_same(decltype(&utimes),Put));
-int actual_time_imports(const char* p,timeval* tv){return gettimeofday(tv,nullptr)+utimes(p,tv);}
+int actual_time_imports(const char* p,timeval* tv){return gettimeofday(tv,nullptr)+utimes(p,tv)+open(p,O_RDONLY);}
 CPP
 "$clang_dir/bin/clang++" -target arm64-apple-ios15.0 -isysroot "$sdk" -nostdinc++ -Werror -std=c++20 -c "$out/public-abi-fixture.cpp" -o "$out/public-abi-fixture.o"
 "$clang_dir/bin/llvm-nm" --undefined-only --format=posix "$out/public-abi-fixture.o" | tee "$out/public-abi-fixture.undefined.txt"
-test "$(awk '{print $1}' "$out/public-abi-fixture.undefined.txt" | LC_ALL=C sort)" = "$(printf '%s\n' _gettimeofday _utimes)"
+test "$(awk '{print $1}' "$out/public-abi-fixture.undefined.txt" | LC_ALL=C sort)" = "$(printf '%s\n' _gettimeofday _open _utimes)"
 build="$src/out/ios_release";mkdir -p "$build/gen"
 git -C "$src/flutter/third_party/icu" diff --exit-code -- source/common source/i18n source/stubdata
 python3 "$root/engine-3479-icu-native/compile.py" "$checkout" "$build" "$clang_dir/bin" "$plan" "$out"
