@@ -1,0 +1,83 @@
+{
+  "schema": "public-ios-actual-nlist-provider-observation-v1",
+  "engine": "89c39edfdfae2949f6806e4a315c0c08522238b7",
+  "candidate_artifact_id": 18381076084,
+  "candidate_zip_sha256": "f93719082158ea073f4425b02394309f2f42e386e36009cb5451eb535b04088f",
+  "native_candidate_sha256": "1dca8022fa4cc422506c650002ff686b250fb1b8ff34865e18a88a23b8a104d0",
+  "observation_method": "Actual public open-source app IPA SHA-verified in RAM; exact native member SHA-verified, Mach-O ARM64 LC_BUILD_VERSION platform/min, actual external undefined nlist and dylib ordinals mapped to load command paths. No executable files retained, no proprietary Apple SDK, no device execution.",
+  "nlist_schema": [
+    "name",
+    "ordinal",
+    "provider",
+    "weak_reference"
+  ],
+  "records": [
+    {
+      "release_tag": "v0.4",
+      "release_url": "https://github.com/Aidoku/Aidoku/releases/tag/v0.4",
+      "asset_url": "https://github.com/Aidoku/Aidoku/releases/download/v0.4/Aidoku.ipa",
+      "asset_sha256": "9fe74d90a60ce30d388ab9e95f5e656f5a1cdb98e13e962d74d96bdcaf7a82fb",
+      "native_member": "Payload/Aidoku.app/Aidoku",
+      "native_sha256": "d534b6c1b8abb83c2b3cc1987a0b0ef70924e3b4e52c6126ac2b759c8f2ade34",
+      "platform": 2,
+      "min_os": "14.0",
+      "nlist": [
+        [
+          "_$ss38_bridgeAnythingNonVerbatimToObjectiveCyyXlxnlF",
+          26,
+          "/usr/lib/swift/libswiftCore.dylib",
+          false
+        ],
+        [
+          "_$syXlN",
+          26,
+          "/usr/lib/swift/libswiftCore.dylib",
+          false
+        ],
+        [
+          "_objc_getClass",
+          3,
+          "/usr/lib/libobjc.A.dylib",
+          false
+        ],
+        [
+          "_swift_dynamicCast",
+          26,
+          "/usr/lib/swift/libswiftCore.dylib",
+          false
+        ]
+      ]
+    },
+    {
+      "release_tag": "v0.9.1",
+      "release_url": "https://github.com/Aidoku/Aidoku/releases/tag/v0.9.1",
+      "asset_url": "https://github.com/Aidoku/Aidoku/releases/download/v0.9.1/Aidoku.ipa",
+      "asset_sha256": "565497e095bbd7f37d437d3d78a9be2676cec9f9c9e9f6248b8a8d6f8868ff18",
+      "native_member": "Payload/Aidoku.app/Aidoku",
+      "native_sha256": "0cd96b05d495eb39ef937430ba4131290ed41fb36b18612866e27f14aefec34a",
+      "platform": 2,
+      "min_os": "15.0",
+      "nlist": [
+        [
+          "_$ss38_bridgeAnythingNonVerbatimToObjectiveCyyXlxnlF",
+          42,
+          "/usr/lib/swift/libswiftCore.dylib",
+          false
+        ],
+        [
+          "_$syXlN",
+          42,
+          "/usr/lib/swift/libswiftCore.dylib",
+          false
+        ],
+        [
+          "_swift_dynamicCast",
+          42,
+          "/usr/lib/swift/libswiftCore.dylib",
+          false
+        ]
+      ]
+    }
+  ],
+  "scope": "Confirms both new standard dynamic-cast references have independent actual public iPhoneOS libswiftCore provider observations at min14 and min15. Does not prove candidate runtime behavior or final framework link."
+}
