@@ -202,6 +202,8 @@ The validation archives contain selected factual metadata only, not SDK files, g
 
 ## Consumers
 
+For a measured, executable reconstruction of both historic native and mixed current inputs using only public releases, see [RELEASE_REPLAY.md](RELEASE_REPLAY.md). It documents exact toolchain version and symlink, ordered RSP/archives, accepted/missing slots, and limitations. This is input restoration, not pure-current link success.
+
 Retrieve named assets using a pinned release tag and verify the byte count and SHA-256 before reuse. Never select a toolchain or framework merely by newest release, matching platform, or filename. A successful build or reference SDK link is not a physical-device runtime result. Runtime verification, signing, GPU checks and upstream source modifications are recorded separately.
 
 Actions artifacts remain short-lived staging outputs. Retain originals until equivalent release downloads have been verified; no automatic deletion.
