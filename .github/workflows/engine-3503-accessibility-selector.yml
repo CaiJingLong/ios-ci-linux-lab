@@ -1,0 +1,26 @@
+name: Correct current 3.50.3 Accessibility notification selector
+on:
+  push:
+    branches: [engine-3503-accessibility-selector-corrected]
+    paths: ['.github/workflows/engine-3503-accessibility-selector.yml','engine-3503-accessibility-selector/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  current-correction:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Build genuine corrected current native provider and compare original compiler-generated Swift interface
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine-3503-accessibility-selector/correct-selector.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: current-accessibility-selector-corrected-native
+          path: lab-output/ax-selector-current
+          retention-days: 90
