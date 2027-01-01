@@ -30,6 +30,13 @@ cp "$plan/TargetConditionals.device.h" "$sdk/usr/include/TargetConditionals.h"
 test "$(git hash-object "$root/scripts/adapt-engine-device-headers.py")" = a6fc52d069dfdaa24a88057636627f08b488744a
 python3 "$root/scripts/adapt-engine-device-headers.py" "$sdk" "$out/public-headers.patch"
 cmp "$out/public-headers.patch" "$plan/public-headers.patch"
+# Every old FreeType TU failed on missing AvailabilityMacros.h. Use actual Apple OSS
+# CarbonHeaders APSL source at fixed commit; not an Apple SDK or a guessed macro.
+test ! -e "$sdk/usr/include/AvailabilityMacros.h"
+curl -fLsS --retry 2 --max-time 60 "https://raw.githubusercontent.com/apple-oss-distributions/CarbonHeaders/214a9ae7ab3c0c78ddb50328ca226e6313c4c782/AvailabilityMacros.h" -o "$sdk/usr/include/AvailabilityMacros.h"
+test "$(git hash-object "$sdk/usr/include/AvailabilityMacros.h")" = 9f045d8bf5d517d48954e3c3b2b065507e8ea5de
+printf "%s\n" "Apple OSS CarbonHeaders 214a9ae7ab3c0c78ddb50328ca226e6313c4c782 AvailabilityMacros.h 9f045d8bf5d517d48954e3c3b2b065507e8ea5de APSL-2.0" > "$out/availability-header-source.txt"
+sha256sum "$sdk/usr/include/AvailabilityMacros.h" >> "$out/availability-header-source.txt"
 # Same proven C linkage only correction, re-evaluated against actual source
 # for the older compile; the system openat symbol must stay undefined.
 curl -fLsS --retry 2 --max-time 60 "https://raw.githubusercontent.com/apple-oss-distributions/xnu/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/sys/fcntl.h" -o "$out/xnu-fcntl-public.h"
