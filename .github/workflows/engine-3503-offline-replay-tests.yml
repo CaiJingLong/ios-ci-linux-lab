@@ -1,0 +1,30 @@
+name: Strict 3.50.3 replay input adapter unit tests only
+on:
+  push:
+    branches: [engine-3503-offline-replay]
+    paths:
+      - 'engine-strict-partial-link-3035-swift56-os-frontier/replay_inputs.py'
+      - 'engine-strict-partial-link-3035-swift56-os-frontier/test_replay_inputs.py'
+      - 'engine-strict-partial-link-3035-swift56-os-frontier/verify_retained_subset.py'
+      - 'engine-strict-partial-link-3035-swift56-os-frontier/strict.py'
+      - '.github/workflows/engine-3503-offline-replay-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay-input-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify Python entry files parse and run synthetic ZIP tests
+        working-directory: engine-strict-partial-link-3035-swift56-os-frontier
+        run: |
+          python3 -B - <<'PY'
+          from pathlib import Path
+          for name in ['strict.py', 'replay_inputs.py', 'verify_retained_subset.py', 'test_replay_inputs.py']:
+              compile(Path(name).read_text(), name, 'exec')
+          PY
+          python3 -B -m unittest -v test_replay_inputs.py
