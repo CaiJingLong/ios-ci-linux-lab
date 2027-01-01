@@ -1,0 +1,129 @@
+name: Flutter Darwin ConnectionCollection Unicode parity
+on:
+  push:
+    branches: [engine-3503-darwin-bridge-audit]
+    paths: ['engine-3503-connection-unicode/**', '.github/workflows/engine-3503-connection-unicode.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  connection-parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify immutable prior object, source and artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/connection-unicode" lab-output/connection-unicode
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18326316277" > lab-output/connection-unicode/prior-metadata.json
+          jq -e '.id == 18326316277 and .expired == false and .size_in_bytes == 4154614 and .workflow_run.head_sha == "17d53c00f4fd9f109b3444991d94bf5837bf8d33" and .workflow_run.id == 52956491430 and .digest == "sha256:2e057dac7a18128128d77167363d810cad48f166712aa143a123116b921ccf7a"' lab-output/connection-unicode/prior-metadata.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18326316277/zip" > "$RUNNER_TEMP/connection-unicode/prior.zip"
+          echo "2e057dac7a18128128d77167363d810cad48f166712aa143a123116b921ccf7a  $RUNNER_TEMP/connection-unicode/prior.zip" | sha256sum -c
+          python3 engine-3503-connection-unicode/prepare.py "$RUNNER_TEMP/connection-unicode/prior.zip" "$RUNNER_TEMP/connection-unicode/source"
+          cp "$RUNNER_TEMP/connection-unicode/source/"{ConnectionCollection.swift,FlutterConnectionCollection.h,FlutterConnectionCollection.m,FlutterConnectionCollection.candidate.m,operations.json,main.swift,test.m,LICENSE} lab-output/connection-unicode/
+      - name: Actual original Swift source behavior on Linux host (annotations only removed)
+        run: |
+          set -euo pipefail
+          src="$RUNNER_TEMP/connection-unicode/source"
+          swiftc --version | tee lab-output/connection-unicode/swift-host-version.txt
+          swiftc -O "$src/main.swift" -o "$RUNNER_TEMP/connection-unicode/swift-reference"
+          "$RUNNER_TEMP/connection-unicode/swift-reference" | tee lab-output/connection-unicode/swift.trace
+          test "$(grep -c '^CC_TRACE|' lab-output/connection-unicode/swift.trace)" = "$(jq '[.[][1][]] | length' "$src/operations.json")"
+      - name: Fetch open compatibility runtime and pinned Clang
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/connection-unicode"
+          cd "$work"
+          curl -fLsS --retry 2 --max-time 400 "https://github.com/kolabs-dev/isim/releases/download/v0.36.0/isim-0.36.0-linux-x86_64.tar.gz" -o isim.tar.gz
+          echo "d8c53a24daa9eddbad0bc8e51efe93d3854c9f2d868f3d7f452102aa34746520  isim.tar.gz" | sha256sum -c
+          tar -xzf isim.tar.gz
+          curl -fLsS --retry 2 --max-time 400 "https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-amd64/+/git_revision:07d67299a15ce03b053736e2d31a668ee0576987" -o clang.zip
+          echo "6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3  clang.zip" | sha256sum -c
+          unzip -q clang.zip -d clang
+      - name: Verify baseline failure and candidate behavior with real open Foundation
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/connection-unicode"
+          src="$work/source"
+          out="$GITHUB_WORKSPACE/lab-output/connection-unicode"
+          isim="$work/isim-0.36.0-linux-x86_64/bin/isim"
+          export PATH="$work/clang/bin:$PATH" ISIM_DATA="$work/device" ISIM_HEADLESS=1 ISIM_STANDALONE=1 SDL_AUDIO_DRIVER=dummy
+          "$isim" version | tee "$out/isim-version.txt"
+          for profile in old candidate; do
+            impl="$src/FlutterConnectionCollection.m"
+            if [ "$profile" = candidate ]; then impl="$src/FlutterConnectionCollection.candidate.m"; fi
+            "$isim" cc -x objective-c -I "$src" -fobjc-arc -fblocks -Wall -Werror -Wno-unused-parameter "$impl" "$src/test.m" -framework Foundation -o "$work/$profile"
+            timeout 60s "$isim" run "$work/$profile" --headless 2>&1 | tee "$out/$profile.log"
+            grep '^CC_TRACE|' "$out/$profile.log" > "$out/$profile.trace"
+          done
+          if cmp -s "$out/old.trace" "$out/swift.trace"; then
+            echo "Unexpected baseline parity: proposed correction lacks reproduced issue."
+            exit 1
+          fi
+          diff -u "$out/swift.trace" "$out/old.trace" > "$out/baseline.diff" || test "$?" -eq 1
+          # Existing ASCII behavior must match exactly; no broad unrelated regressions.
+          diff -u <(grep '^CC_TRACE|ascii|' "$out/swift.trace") <(grep '^CC_TRACE|ascii|' "$out/old.trace")
+          diff -u "$out/swift.trace" "$out/candidate.trace"
+          echo "CONNECTION_COLLECTION_ACTUAL_UNICODE_PARITY_PASS"
+      - name: Native device ARM64 iPhoneOS 15 candidate and real Objective-C selectors
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/connection-unicode"
+          src="$work/source"
+          out="$GITHUB_WORKSPACE/lab-output/connection-unicode"
+          sdk="$work/isim-0.36.0-linux-x86_64/sdk"
+          python3 - "$sdk/usr/include/TargetConditionals.h" <<'PY'
+          import pathlib,sys
+          p=pathlib.Path(sys.argv[1]); lines=p.read_text().splitlines()
+          for name,value in [('TARGET_OS_SIMULATOR',0),('TARGET_IPHONE_SIMULATOR',0),('TARGET_CPU_X86_64',0),('TARGET_CPU_ARM64',1),('TARGET_OS_ISIM',0)]:
+              matches=[i for i,line in enumerate(lines) if line in (f"#define {name} 0",f"#define {name} 1")]
+              assert len(matches)==1,(name,matches)
+              lines[matches[0]]=f"#define {name} {value}"
+          p.write_text("\n".join(lines)+"\n")
+          PY
+          clang="$work/clang/bin/clang"
+          "$clang" --version | tee "$out/clang-version.txt"
+          "$clang" -x objective-c -target arm64-apple-ios15.0 -isysroot "$sdk" -fobjc-arc -fblocks -Wall -Werror -Wno-unused-parameter -Os -I "$src" -c "$src/FlutterConnectionCollection.candidate.m" -o "$out/FlutterConnectionCollection.o"
+          "$work/clang/bin/llvm-nm" "$out/FlutterConnectionCollection.o" > "$out/ConnectionCollection.symbols.txt"
+          "$work/clang/bin/llvm-objdump" --macho --private-headers "$out/FlutterConnectionCollection.o" > "$out/ConnectionCollection.load-commands.txt"
+          "$work/clang/bin/llvm-objdump" --macho --objc-meta-data "$out/FlutterConnectionCollection.o" > "$out/ConnectionCollection.objc-metadata.txt"
+          for s in '_OBJC_CLASS_$_FlutterConnectionCollection' '_OBJC_METACLASS_$_FlutterConnectionCollection'; do grep -F "$s" "$out/ConnectionCollection.symbols.txt"; done
+          for s in acquireConnectionForChannel: cleanupConnectionWithID: makeErrorConnectionWithErrorCode: precomposedStringWithCanonicalMapping; do grep -F "$s" "$out/ConnectionCollection.objc-metadata.txt" "$out/ConnectionCollection.symbols.txt"; done
+          python3 - "$out" <<'PY'
+          import hashlib,json,pathlib,struct,sys
+          p=pathlib.Path(sys.argv[1]); b=(p/"FlutterConnectionCollection.o").read_bytes()
+          assert struct.unpack_from("<II",b)==(0xfeedfacf,0x0100000c)
+          assert struct.unpack_from("<I",b,12)[0]==1
+          pos=32; platforms=[]
+          for _ in range(struct.unpack_from("<I",b,16)[0]):
+              cmd,size=struct.unpack_from("<II",b,pos)
+              assert size>=8 and pos+size<=len(b)
+              if cmd==0x32: platforms.append(struct.unpack_from("<II",b,pos+8))
+              pos+=size
+          assert platforms==[(2,0x000f0000)],platforms
+          ref=(p/"swift.trace").read_bytes()
+          assert ref==(p/"candidate.trace").read_bytes() and ref!=(p/"old.trace").read_bytes()
+          result={"engine":"95122026668d749d712dbdb069255e7385e5029f",
+            "target":"obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/ConnectionCollection.o",
+            "original_unchanged_swift_blob":"686bd7d8c278f765ba48854fc7b0e604c38ab3cf",
+            "prior_native":"2f485f4e1f65ac7252c0e7842ea3c99f21429dd2001762e799183d5b3116ebdf",
+            "native_sha256":hashlib.sha256(b).hexdigest(),"native_bytes":len(b),
+            "platform":2,"minimum":"15.0.0","host_trace_rows":len(ref.splitlines()),
+            "canonical_credit":0,"physical_runtime_verified":False,
+            "actual_original_swift_host_parity":True,"actual_prior_port_host_mismatch":True,
+            "source_sha256":hashlib.sha256((p/"FlutterConnectionCollection.candidate.m").read_bytes()).hexdigest()}
+          (p/"summary.json").write_text(json.dumps(result,indent=2)+"\n")
+          print(json.dumps(result))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: genuine-darwin-connection-unicode-sourceport-audit
+          path: lab-output/connection-unicode
+          retention-days: 90
+          if-no-files-found: error
