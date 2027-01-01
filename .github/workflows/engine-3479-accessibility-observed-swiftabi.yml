@@ -1,0 +1,26 @@
+name: Exact old corrected Accessibility source-port using observed weak Swift ABI
+on:
+  push:
+    branches: [engine-3479-accessibility-observed-swiftabi]
+    paths: ['.github/workflows/engine-3479-accessibility-observed-swiftabi.yml', 'engine-3479-accessibility-splash/**']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Rebuild only old AX alternate using exact old observed weak getter contracts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine-3479-accessibility-splash/build-observed.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: old-ax-real-observed-swiftabi-source-port
+          path: lab-output/ax-observed-swift
+          retention-days: 90
