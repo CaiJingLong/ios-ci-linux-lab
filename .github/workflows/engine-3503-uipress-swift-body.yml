@@ -1,7 +1,7 @@
-name: Actual 3.50.3 UIPressProxy Swift original-body native probe
+name: Actual 3.47.9 UIPressProxy and LaunchEngine Swift source-body probes
 on:
   push:
-    branches: [engine-3503-uipress-swift-body]
+    branches: [engine-3479-uipress-launch-swift-v1]
     paths:
       - 'swift-uipress-original-body/**'
       - '.github/workflows/engine-3503-uipress-swift-body.yml'
@@ -11,7 +11,7 @@ permissions:
 jobs:
   original-swift-body:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 22
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -21,12 +21,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           bash -n swift-uipress-original-body/build.sh
-          python3 -m py_compile swift-uipress-original-body/build.py
+          python3 -m py_compile swift-uipress-original-body/{build,launch}.py
           bash swift-uipress-original-body/build.sh
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: uipress-swift-original-body-native-evidence
-          path: lab-output/engine-3503-uipress-swift-original-body
+          name: older-uipress-launch-swift-source-ports
+          path: lab-output/engine-3479-uipress-launch-swift
           retention-days: 90
           if-no-files-found: error

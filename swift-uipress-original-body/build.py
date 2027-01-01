@@ -12,7 +12,7 @@ target='arm64-apple-ios15.0'
 module=prior/'core-target/Swift.swiftmodule';pins=out/'public-objc4';port=out/'port';port.mkdir()
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 assert sha(module)=='ab8426fcadce430ca5424c15d396211b905f6411d7c4dd2ab0ac8c45e801401f'
-s={'profile':'original-UIPressProxy-Swift-body with narrow documented public ObjC compatibility import','target':target,'canonical_credit':0,'source_module_rebuilt':False,'source_module_sha256':sha(module),'apple_sdk_used':False,'device_runtime_verified':False}
+s={'engine':'89c39edfdfae2949f6806e4a315c0c08522238b7','original_target_slot':'obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/UIPressProxy.o','source_blob_sha':'6b0810f9951807dcae8244cf6c82f7c7fc74f135','profile':'original-UIPressProxy-Swift-body with narrow documented public ObjC compatibility import','target':target,'canonical_credit':0,'source_module_rebuilt':False,'source_module_sha256':sha(module),'apple_sdk_used':False,'device_runtime_verified':False}
 def write():
  (out/'summary.json').write_text(json.dumps(s,indent=2,sort_keys=True)+'\n')
  print('UIPRESS_ORIGINAL_BODY_RESULT',json.dumps(s),flush=True)
