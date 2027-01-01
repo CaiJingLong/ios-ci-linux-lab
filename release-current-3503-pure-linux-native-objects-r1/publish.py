@@ -22,14 +22,17 @@ def safe(name):
  q=pathlib.PurePosixPath(name);return not q.is_absolute() and ".." not in q.parts and "\0" not in name
 def url_into(u,p):
  subprocess.run(["curl","-fLsS","--retry","3","--max-time","120",u,"-o",str(p)],check=True,timeout=150)
-# Release preflight before retrieving any cache payload. No automatic create retry.
-check=subprocess.run(["gh","release","view",TAG,"--repo",REPO],capture_output=True,text=True,timeout=60)
-assert check.returncode!=0 and "release not found" in check.stderr.lower(),check.stderr
-notes="Experimental Flutter 3.50.3 Linux-built selected native/LLVM IR companion for exact strict diagnostic 52980983662, source-derived overlays, generated shader embeddings, actual supplementary native and Swift compatibility archive. The historical 3072-target pure Linux link failed on exactly one real Translation class; no Mac translation object or SDK/projection bytes included. Separate corrected AX alternative is not part of historical selection; no physical device/GPU/runtime or official release claim. Requires canonical cache r1; source shader data already separately published. Exact licenses and proof manifest included."
-subprocess.run(["gh","release","create",TAG,"--repo",REPO,"--target",EXPECTED_HEAD,"--title","Experimental Flutter 3.50.3 pure-Linux selected native replay companion r1","--draft","--prerelease","--latest=false","--notes",notes],check=True,timeout=120)
+# Existing authorized owner-created prerelease draft. Read-only admission before cache payload.
+EXPECTED_BRANCH="engine-strict-partial-link-3035-swift56-os-frontier"
 matches=[r for r in api(f"repos/{REPO}/releases?per_page=100") if r["tag_name"]==TAG and r["draft"]]
-assert len(matches)==1;draft=matches[0];rid=draft["id"];assert draft["prerelease"] and not draft["assets"] and draft["target_commitish"]==EXPECTED_HEAD
+assert len(matches)==1,("exact owner-created draft not accessible",len(matches))
+draft=matches[0];rid=draft["id"];assert draft["prerelease"] and not draft["assets"] and draft["target_commitish"] in (EXPECTED_BRANCH,EXPECTED_HEAD)
+if draft["target_commitish"]==EXPECTED_BRANCH:assert api(f"repos/{REPO}/branches/{EXPECTED_BRANCH}")["commit"]["sha"]==EXPECTED_HEAD
 assert api(f"repos/{REPO}/releases/{rid}")["id"]==rid
+check=json.loads(gh("release","view",TAG,"--repo",REPO,"--json","isDraft,isPrerelease,tagName,url"))
+assert check["isDraft"] and check["isPrerelease"] and check["tagName"]==TAG
+jwrite(O/"existing-draft-read-admission.json",{"release_id":rid,"target":EXPECTED_HEAD,"tag":TAG,"draft":True,"initial_asset_count":0,"no_cache_downloaded":True})
+print("EXISTING_OWNER_DRAFT_READ_VERIFIED",rid,flush=True)
 notice=A/"Flutter-engine-BSD-LICENSE.txt"
 url_into(f"https://raw.githubusercontent.com/flutter/flutter/{ENGINE}/engine/src/flutter/LICENSE",notice)
 assert notice.stat().st_size==1519 and fsha(notice)=="89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
