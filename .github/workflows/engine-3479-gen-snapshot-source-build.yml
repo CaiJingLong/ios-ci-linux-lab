@@ -1,0 +1,31 @@
+name: Exact Flutter3.47.9 Dart3.13.7 Linux x64 iOS gen_snapshot source build
+on:
+  push:
+    branches: [engine-3479-gen-snapshot-source-build]
+    paths: ['.github/workflows/engine-3479-gen-snapshot-source-build.yml','engine-3479-gen-snapshot-source/**']
+permissions:
+  contents: read
+jobs:
+  compiler:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Build exact old public Dart SDK cross-target compiler using audited pinned xcross source
+        run: bash engine-3479-gen-snapshot-source/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: flutter-3.47.9-linux-x64-ios-arm64-gen-snapshot-source-built
+          path: lab-output/old-3479-gen-snapshot-delivery
+          retention-days: 90
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: old-3479-gen-snapshot-source-build-failure-diagnostics
+          path: lab-output/old-3479-gen-snapshot-failure
+          retention-days: 30
+          if-no-files-found: ignore
