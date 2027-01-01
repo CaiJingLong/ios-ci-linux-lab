@@ -1,0 +1,29 @@
+name: Flutter 3.47.9 old Logger genuine source body and public Darwin bridge
+on:
+  push:
+    branches: [engine-3479-swift-logger-source-port]
+    paths:
+      - 'engine-3479-swift-logger-source-port/**'
+      - '.github/workflows/engine-3479-swift-logger-source-port.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  logger:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Compile exact old Logger with genuine public Darwin wrappers and verify host semantics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine-3479-swift-logger-source-port/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: engine-3479-swift-logger-source-port
+          path: lab-output/engine-3479-swift-logger-source-port
+          retention-days: 90
+          if-no-files-found: error

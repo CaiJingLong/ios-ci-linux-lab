@@ -1,0 +1,25 @@
+{
+  "source": "Exact previous SHA-verified public Flutter 3.47.9 normal release; read-only HTTP Range central/local ZIP member extraction, no executable retained",
+  "engine": "89c39edfdfae2949f6806e4a315c0c08522238b7",
+  "archive_url": "https://storage.googleapis.com/flutter_infra_release/flutter/89c39edfdfae2949f6806e4a315c0c08522238b7/ios-release/artifacts.zip",
+  "archive_sha256_prior_observation": "74ae4aafa7dcef5a96d0a7bddd727fb8c2bf73617d45cb01440c5820952cbf43",
+  "member": "Flutter.xcframework/ios-arm64/Flutter.framework/Flutter",
+  "member_binary_sha256": "6ea9b99400feb60dd0638c92a4375955d0e02b5ce22be4b4147cc00cf1af6fff",
+  "compressed_member_bytes": 4044243,
+  "native_member_bytes": 9432832,
+  "method_name_section_sha256": "0177b84a07b7e9558599f111b11f83a9ec487f61ec8271141e395bc39cc40760",
+  "method_name_section_bytes": 71450,
+  "actual_logger_selectors": [
+    "writeLineWithLevel::",
+    "outputWriter",
+    "setOutputWriter:",
+    "logLevel",
+    "setLogLevel:",
+    "logInfo:",
+    "logImportant:",
+    "logWarning:",
+    "logError:",
+    "logFatal:",
+    "logDirect:"
+  ]
+}
