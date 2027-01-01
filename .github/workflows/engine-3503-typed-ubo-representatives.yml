@@ -1,0 +1,231 @@
+name: Four exact typed UBO production representatives
+on:
+  push:
+    branches: [engine-3503-compute-native]
+    paths: ['.github/workflows/engine-3503-typed-ubo-representatives.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  typed-ubo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - name: Restore exact prior source-generated shader and real host fixtures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/typed-representatives"
+          mkdir -p "$out"
+          while read -r name id sha; do
+            timeout 90s gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$name.zip"
+            echo "$sha  $RUNNER_TEMP/$name.zip" | sha256sum -c
+            unzip -q "$RUNNER_TEMP/$name.zip" -d "$RUNNER_TEMP/$name"
+            echo "$name $id $sha" >> "$out/inputs.txt"
+          done <<'PINS'
+          entity 18331126069 2db0c48be8b24412b59d30c05b4e28938f72996e9971b6726731460f00c60a14
+          raw 18292081518 3c67986e74ad28bb05a8c4fc194d11aee3508b7775987d81d4552d73f74ac24b
+          position 18323220263 978b928fe857a0f2bbf6604a37969965c81fe0958acddb207fe959b156f4670d
+          blur 18326156134 63d5cf48ace2d726b0c584145dacb8e4fe15d783e6e444550d31f25a78b083f8
+          gradient 18326437242 0de59e2fd28f35893114033d4887a550f7aaeef45ebb29a9e87d2da4cc6df7a1
+          glyph 18327708251 a3cbfa4885be54cd7fea6a0e9113dd81d1048e863f0917f0c58ce4eed885497c
+          vertex 18325378325 f844cb511ec4d78f8c0a9291cc7f20d0e34820919f5c2c4568bd23fb4f53531a
+          prior 18380710207 4d906a2f434160318f22ec64e883e48ad190624e0e5e0741dca0c08fdc13b1e7
+          PINS
+          echo '9d42f318624cb8f9c741d46de4e0d006e34e801d96b960b1588cb265e436a27c  '"$RUNNER_TEMP/entity/host-entrypoint-port.patch" | sha256sum -c
+          if ! command -v spirv-val; then timeout 90s sudo apt-get install -y --no-install-recommends spirv-tools; fi
+          for x in llvm-dis-20 llvm-dis-19 llvm-dis-18 llvm-dis; do if command -v "$x"; then echo "AIR_DIS=$(command -v "$x")" >> "$GITHUB_ENV"; break; fi; done
+      - name: Generalize only measured legacy UBO source typing
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/typed-representatives"
+          work="$RUNNER_TEMP/typed-work"
+          mkdir -p "$work"
+          fetch_pin() {
+            git init -q "$1"
+            timeout 2m git -C "$1" fetch --depth 1 "$2" "$3"
+            git -C "$1" checkout --detach FETCH_HEAD
+            test "$(git -C "$1" rev-parse HEAD)" = "$3"
+          }
+          fetch_pin "$work/converter" https://github.com/xenios-jp/spirv2air.git b8075d8e5ed43f5f0f4c2554629226daffb13370
+          fetch_pin "$work/headers" https://github.com/KhronosGroup/SPIRV-Headers.git ce4f29cd5a7b810166292fcf2bb0f7fb9918c60e
+          cd "$work/converter"
+          git apply "$RUNNER_TEMP/entity/host-entrypoint-port.patch"
+          cp LICENSE "$out/converter-LICENSE.txt"
+          cp src/spirv2air/translate.cpp "$RUNNER_TEMP/baseline-translate.cpp"
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('src/spirv2air/translate.cpp');s=p.read_text()
+          f=s.index('void Translator::addDirectResourceArg(')
+          i=s.index('case spv::StorageClassUniform:',f)
+          j=s.index('case spv::StorageClassPushConstant:',i)
+          region=s[i:j]
+          assert region.count('m_.ptrTy(i8_,2)')>=7
+          # Measured explicit UBO branches only; no generic bufferArg/AS1 change.
+          region=region.replace('m_.ptrTy(i8_,2)','m_.ptrTy(options_.legacyEntityProfile ? llvmType(pt.elem) : i8_,2)')
+          region=region.replace('m_.ptrTy(i8_, 2)','m_.ptrTy(options_.legacyEntityProfile ? llvmType(pt.elem) : i8_,2)')
+          s=s[:i]+region+s[j:]
+          old='  Value* addr = p.ptr;\n  bool zero ='
+          assert s.count(old)==1
+          s=s.replace(old,'  Value* addr = p.ptr;\n  if (addr->type != m_.ptrTy(i8_, p.addrSpace)) addr = b_->cast(BitCast, addr, m_.ptrTy(i8_, p.addrSpace));\n  bool zero =')
+          p.write_text(s)
+          PY
+          diff -u "$RUNNER_TEMP/baseline-translate.cpp" src/spirv2air/translate.cpp > "$out/typed-source-only.patch" || test "$?" = 1
+          git diff --check
+          timeout --kill-after=15s 3m g++ -O1 -std=c++17 -Isrc -Isrc/airbc -Isrc/spirv2air -I"$work/headers/include" src/metallib/metallib.cpp src/airbc/airbc.cpp src/spirv2air/{translate,mem2reg,scalarize,cse,instsimplify,simplifycfg,jumpthread,cleanup,branchfold}.cpp tools/spirv2air_cli.cpp -lcrypto -o "$work/spirv2air_cli" 2>&1 | tee "$out/compiler-build.log"
+          cp "$RUNNER_TEMP/entity/partial-writer.cpp" "$work/pair-writer.cpp"
+          sed -i 's/inputs.size()<55||inputs.size()>57/inputs.size()!=2/' "$work/pair-writer.cpp"
+          g++ -O1 -std=c++17 -Isrc/metallib "$work/pair-writer.cpp" src/metallib/metallib.cpp -lcrypto -o "$work/pair-writer"
+      - name: Build eight original stages only and compare resource ABI and executable instructions
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib,os,json,hashlib,re,subprocess,struct
+          t=pathlib.Path(os.environ['RUNNER_TEMP'])
+          o=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'lab-output/typed-representatives'
+          w=t/'typed-work'
+          meta={r['shader']:r for r in json.loads((t/'raw/summary.json').read_text())['results']}
+          prior={r['shader']:r for r in json.loads((t/'entity/summary.json').read_text())['results']}
+          ref=json.loads((t/'entity/legacy-reference-details.json').read_text())
+          pairs={'clip':('clip.vert','clip.frag'),'gradient':('gradient_fill.vert','linear_gradient_uniform_fill.frag'),'rrect':('rrect_like_blur.vert','rrect_blur.frag'),'glyph':('glyph_atlas.vert','glyph_atlas.frag')}
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          def ir(air,name):
+              off,n=struct.unpack_from('<2I',air,8);bc=t/(name+'.bc');bc.write_bytes(air[off:off+n]);return subprocess.check_output([os.environ['AIR_DIS'],str(bc),'-o','-'],text=True)
+          def body(ir,entry):
+              m=re.search(r'^define [^\n]*@'+entry+r'\([^\n]*\{[\s\S]*?^\}',ir,re.M|re.S);assert m
+              # Find definition exactly; declarations cannot match beginning of definition.
+              return m.group(0)
+          def canonical_body(ir,entry):
+              # Opaque-pointer LLVM disassembly: strip only no-op same-type pointer bitcasts.
+              a=body(ir,entry);aliases={}
+              def fix(s):
+                  for k in range(30):
+                      t=re.sub(r'%\d+',lambda m:aliases.get(m.group(0),m.group(0)),s)
+                      if t==s:return s
+                      s=t
+                  raise AssertionError('alias cycle')
+              lines=[]
+              for line in a.splitlines():
+                  line=fix(line)
+                  m=re.fullmatch(r'\s*(%\d+) = bitcast (ptr(?: addrspace\(\d+\))?) (%\d+) to (ptr(?: addrspace\(\d+\))?)',line)
+                  if m and m.group(2)==m.group(4):aliases[m.group(1)]=m.group(3);continue
+                  if line.startswith('define'):line=re.sub(r'\s+(local_unnamed_addr|#\d+)(?=\s|$)','',line)
+                  lines.append(line)
+              ids={}
+              return re.sub(r'%\d+',lambda m:'%v'+str(ids.setdefault(m.group(0),len(ids))),'\n'.join(lines))
+          def buffers(ir):
+              nodes={int(m.group(1)):m.group(2) for m in re.finditer(r'^!(\d+) = (!\{.*\})$',ir,re.M)}
+              def expand(v,depth=0):
+                  if depth>10:return v
+                  return re.sub(r'(?<=[, ])!(\d+)(?=[,}])',lambda m:expand(nodes[int(m.group(1))],depth+1),v)
+              return sorted(expand(v) for v in nodes.values() if re.match(r'!\{i32 \d+, !"air.buffer"',v))
+          results=[]
+          for pair,shaders in pairs.items():
+              for n in shaders:
+                  r=meta[n];p=prior[n];entry=r['entry'];orig=(t/'raw'/(n+'.spv')).read_bytes()
+                  assert sha(orig)==r['spirv_sha256']==p['original_spirv_sha256']
+                  if n.endswith('.vert'):v=(t/'position'/(n+'.position.spv')).read_bytes()
+                  else:
+                      z=list(struct.unpack('<%dI'%(len(orig)//4),orig));k=5;changed=[]
+                      while k<len(z):
+                          count=z[k]>>16;op=z[k]&65535
+                          if op==16 and count==3 and z[k+2]==8:z[k+2]=7;changed.append(k+2)
+                          k+=count
+                      assert len(changed)==1
+                      v=struct.pack('<%dI'%len(z),*z)
+                  assert sha(v)==p['used_spirv_sha256'],n
+                  src=t/(n+'.typed.spv');src.write_bytes(v);subprocess.run(['spirv-val',src],check=True)
+                  dest=o/(n+'.metallib')
+                  cmd=[str(w/'spirv2air_cli'),str(src),str(dest),'--platform','ios','--min-os','11','--entry-point',entry,'--direct-bindings','--legacy-ios11-msl12',*r['bindings']]
+                  subprocess.run(cmd,check=True); b=dest.read_bytes()
+                  subprocess.run(cmd,check=True);assert dest.read_bytes()==b
+                  bo,bs=struct.unpack_from('<2Q',b,72);air=b[bo:bo+bs]
+                  (o/(n+'.air')).write_bytes(air)
+                  actual=ir(air,n+'-new');(o/(n+'.ll')).write_text(actual)
+                  oldair=(t/'entity'/(n+'.legacy.air')).read_bytes();assert sha(oldair)==p['air_sha256']
+                  old=ir(oldair,n+'-old')
+                  assert buffers(actual)==buffers(old)==sorted(x for x in ref[entry]['stage_binding_metadata'] if re.match(r'!\{i32 \d+, !"air.buffer"',x)),n
+                  assert canonical_body(actual,entry)==canonical_body(old,entry),('non-cast executable difference',n)
+                  if not buffers(old):assert air==oldair
+                  rows=(t/'entity/writer-input.tsv').read_text().splitlines()
+                  line=[x for x in rows if x.split('\t')[0]==entry];assert len(line)==1
+                  cols=line[0].split('\t');assert len(cols)==5
+                  cols[2]=str(o/(n+'.air'))
+                  (o/(n+'.tsv')).write_text('\t'.join(cols)+'\n')
+                  results.append({'shader':n,'entry':entry,'source_sha256':sha(orig),'used_spirv_sha256':sha(v),'old_air_sha256':sha(oldair),'new_air_sha256':sha(air),'metadata_exact':True,'same_executable_after_only_noop_bitcasts':True})
+              tab=o/(pair+'.tsv');tab.write_text(''.join((o/(n+'.tsv')).read_text() for n in shaders))
+              subprocess.run([w/'pair-writer',tab,o/(pair+'-pair.metallib')],check=True)
+              # Real original reflected vertex layout, same reserved Metal slot as SolidFill.
+              vr=json.loads((t/'raw'/(shaders[0]+'.json')).read_text())
+              stride=next(x['byte_length'] for x in vr['struct_definitions'] if x['name']=='PerVertexData')
+              attrs={str(x['location']):{'format':'Float2','offset':x['offset'],'buffer_index':30} for x in vr['stage_inputs']}
+              assert all(x['type']['vec_size']==2 and x['type']['bit_width']==32 for x in vr['stage_inputs'])
+              (o/(pair+'-vertex.json')).write_text(json.dumps({'layouts':{'30':{'stride':stride,'step_function':'PerVertex','step_rate':1}},'attributes':attrs})+'\n')
+          (o/'representatives.json').write_text(json.dumps(results,indent=2)+'\n')
+          print('TRUE_UBO_REPRESENTATIVES',json.dumps(results),flush=True)
+          PY
+      - name: Re-execute genuine older semantic harness with the actual new shader definition
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib,os,re,subprocess
+          t=pathlib.Path(os.environ['RUNNER_TEMP']);o=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'lab-output/typed-representatives'
+          for n,folder in [('gradient_fill.vert','vertex'),('glyph_atlas.vert','vertex'),('linear_gradient_uniform_fill.frag','gradient'),('rrect_blur.frag','blur'),('glyph_atlas.frag','glyph')]:
+              oldhost=(t/folder/(n+'.host.ll')).read_text()
+              new=(o/(n+'.ll')).read_text()
+              entry='imp_'+n.replace('.vert','_vertex_main').replace('.frag','_fragment_main')
+              pattern=r'^define [^\n]*@'+entry+r'\([^\n]*\{[\s\S]*?^\}'
+              m=re.search(pattern,new,re.M);assert m,n
+              body=m.group(0);body=re.sub(r'\s+local_unnamed_addr(?=\s)','',body);body=re.sub(r'\s+#\d+(?=\s|$)','',body)
+              oldhost,count=re.subn(pattern,lambda _:body,oldhost,flags=re.M);assert count==1
+              ll=t/(n+'.typed-host.ll');ll.write_text(oldhost);exe=t/(n+'.typed-host')
+              c=t/folder/(n+'.host.c')
+              p=subprocess.run(['clang','-O2',ll,c,'-lm','-o',exe],capture_output=True,text=True)
+              (o/(n+'.host-build.log')).write_text(p.stdout+p.stderr);assert p.returncode==0,(n,p.stderr)
+              p=subprocess.run([str(exe)],capture_output=True,text=True,timeout=45)
+              (o/(n+'.host-run.log')).write_text(p.stdout+p.stderr);print(n,p.stdout,flush=True);assert p.returncode==0,n
+          PY
+      - name: Independent validator on each genuine new pair, no weakened checks
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/typed-representatives"
+          src="$RUNNER_TEMP/independent"
+          git init -q "$src"
+          timeout 2m git -C "$src" fetch --depth 1 https://github.com/steelbrain/metal2vulkan.git 1273da017d3c735e3e6041a058029a5c9190a8bc
+          git -C "$src" checkout --detach FETCH_HEAD
+          test "$(git -C "$src" rev-parse HEAD)" = 1273da017d3c735e3e6041a058029a5c9190a8bc
+          test "$(git hash-object "$src/LICENSE")" = 901f4f84be924ce533c04ea044bdf7c168b78c65
+          cp "$src/LICENSE" "$out/independent-LICENSE"
+          rustup toolchain install 1.98.0 --profile minimal
+          cd "$src"
+          test "$(git hash-object .cargo/config.toml)" = a1c475ee4192c59f23046bf99eab8f080548cf6c
+          mv .cargo/config.toml "$out/omitted-workspace-host-config.toml"
+          echo '8b67588dac52d2aad8bfd8dff3a7b2e0f2b9db6760bb9a66ff8a4324c8a4bd76  '"$RUNNER_TEMP/prior/Cargo.lock" | sha256sum -c
+          cp "$RUNNER_TEMP/prior/Cargo.lock" Cargo.lock
+          timeout --kill-after=10s 5m cargo +1.98.0 build --locked -j 2 -p metal2vulkan --features cli 2>&1 | tee "$out/independent-build.log"
+          python3 - <<'PY'
+          import os,pathlib,subprocess,json
+          o=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'lab-output/typed-representatives';t=pathlib.Path(os.environ['RUNNER_TEMP'])
+          cli=t/'independent/target/debug/metal2vulkan'
+          pairs={'clip':('clip','clip'),'gradient':('gradient_fill','linear_gradient_uniform_fill'),'rrect':('rrect_like_blur','rrect_blur'),'glyph':('glyph_atlas','glyph_atlas')}
+          rows=[]
+          for name,(v,f) in pairs.items():
+              cmd=[str(cli),str(o/(name+'-pair.metallib')),str(o/(name+'.spv')),'--profile',str(t/'prior/reference-profile.json'),'--function','imp_'+v+'_vertex_main','--fragment','imp_'+f+'_fragment_main','--vertex-descriptor',str(o/(name+'-vertex.json')),'--color-format','0:RGBA8Unorm','--timeout-ms','15000','--emit-meta',str(o/(name+'.meta.json'))]
+              p=subprocess.run(cmd,capture_output=True,text=True,timeout=35)
+              (o/(name+'-independent.log')).write_text(p.stdout+p.stderr)
+              files=list(o.glob(name+'*.spv'))
+              if p.returncode==0:
+                  assert len(files)==2
+                  for f in files:subprocess.run(['spirv-val',str(f)],check=True)
+              else:assert not files
+              row={'pair':name,'exit':p.returncode,'diagnostic':p.stdout+p.stderr,'spirv_outputs':len(files)}
+              rows.append(row);print('INDEPENDENT',json.dumps(row),flush=True)
+          (o/'independent-summary.json').write_text(json.dumps(rows,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exact-typed-ubo-representatives
+          path: lab-output/typed-representatives
+          retention-days: 90
