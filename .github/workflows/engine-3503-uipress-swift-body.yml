@@ -1,32 +1,29 @@
-name: Actual 3.47.9 VSyncClient and static DisplayLinkManager Swift source probes
+name: Actual old VSync and static DisplayLink Objective-C source ports
 on:
   push:
-    branches: [engine-3479-vsync-display-swift-v1]
+    branches: [engine-3479-vsync-display-objc-v1]
     paths:
-      - 'swift-uipress-original-body/**'
+      - 'swift-vsync-sourceport/**'
       - '.github/workflows/engine-3503-uipress-swift-body.yml'
 permissions:
   contents: read
   actions: read
 jobs:
-  original-swift-body:
+  native-source-port:
     runs-on: ubuntu-24.04
     timeout-minutes: 22
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - name: Reuse exact source-built SwiftCore and test original body in documented public ObjC import profile
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Verify exact old source and compatibility-native Objective-C port; run real behavior tests
         run: |
-          bash -n swift-uipress-original-body/vsync.sh
-          python3 -m py_compile swift-uipress-original-body/vsync.py
-          bash swift-uipress-original-body/vsync.sh
+          bash -n swift-vsync-sourceport/build.sh
+          bash swift-vsync-sourceport/build.sh
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: older-vsync-display-swift-source-ports
-          path: lab-output/engine-3479-vsync-display-swift
+          name: older-vsync-display-objc-source-ports
+          path: lab-output/engine-3479-vsync-display-objc-port
           retention-days: 90
           if-no-files-found: error
