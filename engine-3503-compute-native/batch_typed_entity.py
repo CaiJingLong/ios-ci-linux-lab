@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """Build the already-inventoried Entity typed UBO candidates only; no group replacement."""
-import os,pathlib,hashlib,subprocess,struct,re,json,sys
+import os,pathlib,hashlib,subprocess,struct,re,json,sys,shutil
 from raw_air_types import pointer_layout,source_shape
 
 t=pathlib.Path(os.environ['RUNNER_TEMP'])
 o=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'lab-output/typed-entity'
 base=pathlib.Path(__file__).resolve().parent
 w=t/'typed-work'
+resume_path=t/'entityresume'
+resume_rows={r['entry']:r for r in json.loads((resume_path/'candidate-manifest.json').read_text())['rows']} if resume_path.exists() else {}
+assert all(r['independent_typed_abi_pass'] for r in resume_rows.values())
+nine54={'advanced_blend.frag','vertices_uber_1.frag','vertices_uber_2.frag'}
+nine51={'texture_downsample.frag','gaussian.frag','texture_downsample_bounded.frag','texture_downsample_gles.frag','yuv_to_rgb_filter.frag','color_matrix_color_filter.frag'}
 meta={r['shader']:r for r in json.loads((t/'raw/summary.json').read_text())['results']}
 prior={r['shader']:r for r in json.loads((t/'entity/summary.json').read_text())['results']}
 ref=json.loads((t/'entity/legacy-reference-details.json').read_text())
@@ -76,6 +81,12 @@ def get_source(n):
     return f,sha(v)
 def build_one(order,cols):
     entry=cols[0];n=byentry[entry]['shader'];r=meta[n];p=prior[n];inv=inventory[n]
+    if entry in resume_rows:
+        accepted=resume_rows[entry];assert accepted['order']==order and accepted['shader']==n and accepted['independent_typed_abi_pass']
+        for ext,key in [('air','air_sha256'),('metallib','metallib_sha256')]:
+            filename=n+'.'+ext;b=(resume_path/filename).read_bytes();assert sha(b)==accepted[key];(o/filename).write_bytes(b)
+        shutil.copyfile(resume_path/(n+'.ll'),o/(n+'.ll'))
+        return accepted|{'resumed_from_artifact18381556319':True}
     src,used=get_source(n);dest=o/(n+'.metallib')
     if not inv['buffers']:
         b=(t/'entity'/(n+'.legacy.metallib')).read_bytes();method='original-no-buffer-unchanged';dest.write_bytes(b)
@@ -84,7 +95,9 @@ def build_one(order,cols):
     elif n in ('solid_fill.vert','solid_fill.frag'):
         stage=n.split('.')[-1];b=(t/'solid'/(stage+'.metallib')).read_bytes();method='verified-solid-fill';dest.write_bytes(b)
     else:
-        cmd=[str(w/'spirv2air_cli'),str(src),str(dest),'--platform','ios','--min-os','11','--entry-point',entry,'--direct-bindings','--legacy-ios11-msl12','--native-varying-names',*r['bindings']]
+        gen=(t/'typed-work54' if n in nine54 else t/'typed-work51') if resume_rows else w
+        assert not resume_rows or n in nine54|nine51
+        cmd=[str(gen/'spirv2air_cli'),str(src),str(dest),'--platform','ios','--min-os','11','--entry-point',entry,'--direct-bindings','--legacy-ios11-msl12','--native-varying-names',*r['bindings']]
         q=subprocess.run(cmd,capture_output=True,text=True,timeout=30)
         (o/(n+'.generate.log')).write_text(q.stdout+q.stderr)
         assert q.returncode==0,q.stdout+q.stderr
