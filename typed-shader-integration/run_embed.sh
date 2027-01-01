@@ -18,6 +18,7 @@ rev=95122026668d749d712dbdb069255e7385e5029f
 # Gate all real producer outputs before downloading compiler/tooling. No
 # generated source or group files exist if any original entry is absent.
 python3 "$scripts/admit_groups.py" "$base" "$producer" "$pins" "$work/admitted"
+(cd "$work/admitted"; sha256sum -c "$scripts/expected-admission.sha256")
 src="$work/source/engine/src"
 mkdir -p "$src/out/ios_release/gen" "$src/out/ios_release/shaders"
 # Unmodified public original generator and exact pinned libc++ config.

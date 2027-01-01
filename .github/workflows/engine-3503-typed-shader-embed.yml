@@ -1,0 +1,72 @@
+name: Three genuine typed shader blob embeds after full independent gate
+on:
+  push:
+    branches: [engine-3503-typed-shader-integration]
+    paths:
+      - '.github/workflows/engine-3503-typed-shader-embed.yml'
+      - 'typed-shader-integration/producer-pins.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  embed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Hydrate exact original and newly independently admitted producer artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/shader-baseline" "$RUNNER_TEMP/shader-producers"
+          while read -r dest id run size head sha; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" > "$RUNNER_TEMP/shader-$id-meta.json"
+            jq -e --argjson id "$id" --argjson run "$run" --argjson size "$size" --arg head "$head" --arg sha "sha256:$sha" '.id==$id and .expired==false and .workflow_run.id==$run and .workflow_run.head_sha==$head and .size_in_bytes==$size and .digest==$sha' "$RUNNER_TEMP/shader-$id-meta.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/shader-$dest/$id.zip"
+            echo "$sha  $RUNNER_TEMP/shader-$dest/$id.zip" | sha256sum -c
+            unzip -tq "$RUNNER_TEMP/shader-$dest/$id.zip"
+          done <<'PINS'
+          baseline 18331725750 52968301946 578187 72f287159f73f58cb8f38da279b03c3158595245 b03a11db7256cdaeee19bd1b2c545e2a5708d05a44ac27811cd80210f5d5c8ea
+          baseline 18330114286 52966591466 145025 73daf4c834396f5f388d6aa6be046cd00ab4c0a1 db34ec2dcb2f61ee58b29a36c2fd95752c354549f9e482a9f0800d1cc118ba2b
+          baseline 18331250033 52966746748 81166 e1e94eb2d8f3667de45829896f3ddb4d53402f63 f6a2d4ad4063004f17c095f7295e5ec3f8d33e24f103cacdf54fbc415c1fc5ea
+          baseline 18292081518 52874006116 1081358 e2b47bc8bb75abf9411abd7021309f29397497c2 3c67986e74ad28bb05a8c4fc194d11aee3508b7775987d81d4552d73f74ac24b
+          producers 18381426778 53088790029 534566 07627e997aac49af410f23932b4503c87ef04ae2 3c7d92ab79326c5e8d741e2facba3620f70574b2567df7f327a04ebb0238c5a4
+          producers 18380524588 53088322296 290026 4e49abc7369ceac221c4f5f4ece8324196f247b1 6b8308c396d0429d9dd75be25685df793a2ae239550e831e81217b6d09605292
+          producers 18381756128 53088790029 33066 07627e997aac49af410f23932b4503c87ef04ae2 e8ee4db9a286ca6d4662934d387108f9c9e63ea4b6431cf4bd1ffc869d74000b
+          PINS
+      - name: Validate all 64 actual AIR entries, then original three device blob object commands only
+        run: |
+          set -euo pipefail
+          python3 -B typed-shader-integration/test_gate.py "$RUNNER_TEMP/shader-baseline"
+          bash typed-shader-integration/run_embed.sh "$RUNNER_TEMP/shader-baseline" "$RUNNER_TEMP/shader-producers" typed-shader-integration/producer-pins.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: typed-entity-generated-profile
+          path: lab-output/typed-shader-embed/Entity
+          retention-days: 90
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: typed-modern-generated-profile
+          path: lab-output/typed-shader-embed/Modern
+          retention-days: 90
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: typed-framebuffer-generated-profile
+          path: lab-output/typed-shader-embed/Framebuffer
+          retention-days: 90
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: typed-shader-embed-blocked-diagnostics
+          path: lab-output/typed-shader-embed
+          retention-days: 30
+          if-no-files-found: ignore
