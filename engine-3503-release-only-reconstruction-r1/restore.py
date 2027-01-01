@@ -22,15 +22,20 @@ toolurl="https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/
 toolzip=W/"public-pinned-clang24.zip"
 subprocess.run(["curl","-fLsS","--retry","2","--max-time","600",toolurl,"-o",str(toolzip)],check=True,timeout=620)
 assert F(toolzip)==TOOL_ZIP_SHA
-tool=W/"pinned-llvm-ar";tool.mkdir();p=tool/"llvm-ar"
+assert toolzip.stat().st_size==567516080
+tool=W/"pinned-llvm-ar";tool.mkdir();p=tool/"llvm";link=tool/"llvm-ar"
 with zipfile.ZipFile(toolzip) as z:
- info=z.getinfo("bin/llvm-ar");assert not info.is_dir()
- with z.open(info) as src,p.open("xb") as dst:shutil.copyfileobj(src,dst)
- assert p.stat().st_size==info.file_size and p.read_bytes()[:4]==b"\x7fELF"
-p.chmod(0o755);ar=str(p)
+ info=z.getinfo("bin/llvm-ar");raw=z.read(info)
+ assert (info.external_attr>>16)&0o170000==0o120000 and raw==b"llvm" and SHA(raw)=="ef5a927f5a4ae8bdfa7d187079fa7b2aabc8d72ce219c564f78c9498ff59d2f9"
+ resolved=posixpath.normpath(posixpath.join("bin",raw.decode()));assert resolved=="bin/llvm"
+ inf=z.getinfo(resolved);assert (inf.external_attr>>16)&0o170000==0o100000 and inf.file_size==164053768
+ with z.open(inf) as src,p.open("xb") as dst:shutil.copyfileobj(src,dst)
+ assert p.stat().st_size==164053768 and F(p)=="01a6ac9dcb2b773537a4f17cc4cf90646e3bcede32d0f085ab80d63d1b987663"
+ with p.open("rb") as f:assert f.read(4)==b"\x7fELF"
+p.chmod(0o755);link.symlink_to("llvm");assert link.resolve()==p.resolve() and os.readlink(link)=="llvm";ar=str(link)
 v=subprocess.run([ar,"--version"],capture_output=True,text=True,timeout=30);assert v.returncode==0 and "24.0.0git" in v.stdout,(v.stdout,v.stderr)
 arversion=v.stdout
-write("actual-pinned-host-archiver.json",{"pin":TOOL_PIN,"public_url":toolurl,"tool_archive_bytes":toolzip.stat().st_size,"tool_archive_sha256":F(toolzip),"executable_path_in_archive":"bin/llvm-ar","actual_executable_bytes":p.stat().st_size,"actual_executable_sha256":F(p),"actual_version":arversion.strip(),"only_archiver_extracted":True,"no_sdk_or_compiler_executed":True})
+write("actual-pinned-host-archiver.json",{"pin":TOOL_PIN,"public_url":toolurl,"tool_archive_bytes":toolzip.stat().st_size,"tool_archive_sha256":F(toolzip),"original_symlink_in_archive":"bin/llvm-ar","symlink_payload":"llvm","resolved_executable_path_in_archive":"bin/llvm","actual_executable_bytes":p.stat().st_size,"actual_executable_sha256":F(p),"actual_version":arversion.strip(),"only_exact_multicall_executable_extracted":True,"only_llvm_ar_invoked":True,"no_sdk_or_compiler_executed":True})
 toolzip.unlink()
 print("PINNED_LLVM24_ARCHIVER_VERIFIED",arversion.strip(),flush=True)
 downloads=[]

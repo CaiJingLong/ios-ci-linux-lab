@@ -1,4 +1,4 @@
-name: Current Flutter 3.50.3 release-only mixed input recovery with pinned LLVM24
+name: Current Flutter 3.50.3 mixed release recovery with exact pinned LLVM24 multicall
 on:
   push:
     branches: [engine-3503-release-only-reconstruction-r1]
@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - name: Verify exact public pinned host LLVM24 archiver, restore mixed Release-only Engine inputs and real indexed archives
+      - name: Resolve confined authentic llvm-ar multicall symlink, verify actual version, reconstruct indexed mixed archive inputs
         run: |
           python3 -m py_compile engine-3503-release-only-reconstruction-r1/restore.py
           python3 -u engine-3503-release-only-reconstruction-r1/restore.py "$RUNNER_TEMP/current-release-reconstruction" lab-output/current-release-reconstruction
