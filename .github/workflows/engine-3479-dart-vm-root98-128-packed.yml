@@ -1,7 +1,7 @@
-name: Flutter 3.47.9 native-only OffsetsTable VMTag diagnostic metadata provider proof
+name: Flutter 3.47.9 remaining Dart VM exact driver two-lane proof
 on:
   push:
-    branches: [engine-3479-dart-metadata-native-only]
+    branches: [engine-3479-dart-remaining-dual-v1]
     paths:
       - 'engine-3479-dart-vm-root98-128-packed/**'
       - '.github/workflows/engine-3479-dart-vm-root98-128-packed.yml'
@@ -11,7 +11,14 @@ permissions:
 jobs:
   dart-platform-bin:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        group: [active, guarded]
+    env:
+      DART_PROBE_GROUP: ${{ matrix.group }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -28,11 +35,16 @@ jobs:
           echo "5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e  $RUNNER_TEMP/older-graph.zip" | sha256sum -c
           unzip -tq "$RUNNER_TEMP/older-graph.zip"
           unzip -q "$RUNNER_TEMP/older-graph.zip" -d "$RUNNER_TEMP/engine-3479-verified-plan"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18382870873/zip" > "$RUNNER_TEMP/older-v7-index.zip"
+          echo "2f3e512823409da928ea129e5203d1f43afe49598abdb0dbfd2e5ca823318a5a  $RUNNER_TEMP/older-v7-index.zip" | sha256sum -c
+          unzip -tq "$RUNNER_TEMP/older-v7-index.zip"
+          unzip -p "$RUNNER_TEMP/older-v7-index.zip" ordered-target-ledger.json > "$RUNNER_TEMP/engine-3479-verified-plan/ordered-target-ledger.json"
+          echo "826056b8196fa80d35b90e5a0a5308eef63dacd253b6d71ebcfd1a0516e871d5  $RUNNER_TEMP/engine-3479-verified-plan/ordered-target-ledger.json" | sha256sum -c
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18380607173/zip" > "$RUNNER_TEMP/older-perfetto-config.zip"
           echo "8f16da1093ea470d65e8be47bfd2d41b298411deb65a0cd9246d73d179ff5bc7  $RUNNER_TEMP/older-perfetto-config.zip" | sha256sum -c
           unzip -p "$RUNNER_TEMP/older-perfetto-config.zip" 'retained-generated/gen/flutter/third_party/dart/third_party/perfetto/src/build_config/perfetto_build_flags.h' > "$RUNNER_TEMP/engine-3479-verified-plan/perfetto_build_flags.h"
           unzip -p "$RUNNER_TEMP/older-perfetto-config.zip" perfetto-build-flags.exact.rsp > "$RUNNER_TEMP/engine-3479-verified-plan/perfetto-build-flags.exact.rsp"
-      - name: Compile exact raw_object_fields and tags metadata targets; prove regeneration before native-only retention
+      - name: Compile actual remaining Dart VM targets; preserve genuine raw and native
         run: |
           python3 -m py_compile engine-3479-dart-vm-root98-128-packed/{compile,fetch-deps}.py
           bash engine-3479-dart-vm-root98-128-packed/build.sh
@@ -47,13 +59,13 @@ jobs:
           files=[p for p in out.rglob("*") if p.is_file()]
           total=sum(p.stat().st_size for p in files)
           print("Artifact staging bytes:",total,"files:",len(files))
-          assert total+len(files)*512<=2_400_000
+          assert total+len(files)*512<=95_000_000
           PY
           echo 'safe=true' >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always() && steps.cap.outputs.safe == 'true'
         with:
-          name: engine-3479-dart-metadata-native-only-modified-header
+          name: engine-3479-dart-remaining-dual-v1-${{ matrix.group }}-modified-header
           path: lab-output/engine-3479-dart-vm-root98-128-packed
           retention-days: 90
           if-no-files-found: error

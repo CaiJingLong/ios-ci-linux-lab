@@ -1,16 +1,26 @@
 #!/usr/bin/env python3
 """Compile exact retained 3.47.9 GN driver rows; no GN regeneration or link."""
-import pathlib,sys,hashlib,shlex,json,subprocess,struct,shutil,concurrent.futures,collections,re,tempfile,tarfile
+import pathlib,sys,hashlib,shlex,json,subprocess,struct,shutil,concurrent.futures,collections,re,tempfile,tarfile,os
 checkout,build,tools,plan,out=map(pathlib.Path,sys.argv[1:])
 src=checkout/"engine/src"
 rows=json.loads((plan/"ordered-link-object-census.json").read_text())
 prefix="obj/flutter/third_party/dart/runtime/vm/"
 root=sorted((r for r in rows if r["scope"]=="device-object" and r["target"].startswith(prefix) and "/" not in r["target"][len(prefix):]),key=lambda r:r["target"])
 assert len(root)==192
-priority=["raw_object_fields","tags"]
+# Exactly 41 physically missing Dart targets from independently verified v7
+# minus all thirteen post-v7 receipts; do not duplicate previous payloads.
+GROUPS={"active":["os_thread_macos","program_visitor","random","report","roots","runtime_entry","scopes","signal_handler_macos","snapshot","so_writer","source_report","stub_code","thread_interrupter_macos","timer","token","tsan_symbolize","type_testing_stubs","unwinding_records","v8_snapshot_writer","virtual_memory","virtual_memory_compressed","virtual_memory_posix"],"guarded":["signal_handler_android","signal_handler_fuchsia","signal_handler_linux","signal_handler_win","simulator_arm","simulator_arm64","simulator_riscv","simulator_x64","thread_interrupter_android","thread_interrupter_fuchsia","thread_interrupter_linux","thread_interrupter_win","timeline_android","timeline_fuchsia","timeline_linux","unwinding_records_win","virtual_memory_fuchsia","virtual_memory_win"]}
+POST_V7_DART=["obj/flutter/third_party/dart/runtime/include/dart_api.dart_api_dl.o","obj/BUILD_DIR/gen/flutter/third_party/dart/runtime/libdart_aotruntime.version.o","obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.thread.o","obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.zone.o","obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.thread_stack_resource.o","obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.raw_object.o","obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.visitor.o","obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.thread_pool.o","obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.thread_registry.o","obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.thread_interrupter.o","obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.thread_state.o","obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.stack_frame.o","obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.stack_trace.o","obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.reverse_pc_lookup_cache.o","obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.symbols.o","obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.resolver.o","obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.unicode.o","obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.unicode_data.o","obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.token_position.o","obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.zone_text_buffer.o","obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.os_macos.o","obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.timeline.o","obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.service.o","obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.service_event.o","obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.service_isolate.o","obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.raw_object_fields.o","obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.tags.o"]
+group=os.environ["DART_PROBE_GROUP"]
+priority=GROUPS[group]
+ledger=json.loads((plan/"ordered-target-ledger.json").read_text())
+expected_missing={r["target"] for r in ledger if r["status"]=="missing" and "dart/runtime" in r["target"]}-set(POST_V7_DART)
+expected_group_targets={prefix+"libdart_vm_aotruntime."+v+".o" for vs in GROUPS.values() for v in vs}
+assert len(expected_missing)==41 and expected_missing == expected_group_targets | {prefix+"libdart_vm_aotruntime.timeline_macos.o"}
+assert len(expected_group_targets)==40 and sum(map(len,GROUPS.values()))==40
 selected={prefix+"libdart_vm_aotruntime."+name+".o" for name in priority}
 desired={r["target"]:r for r in root if r["target"] in selected}
-assert desired.keys()==selected and len(desired)==2
+assert desired.keys()==selected and len(desired)==len(priority)
 assert all(r["rule"]=="cxx" and not r["original_inputs"]["implicit"] and r["original_inputs"]["order_only"]==["phony/flutter/third_party/dart/third_party/perfetto/src/gn/gen_buildflags"] for r in desired.values())
 commands={}
 for line in (plan/"ninja-commands.txt").read_text().splitlines():
@@ -58,7 +68,7 @@ def one(item):
  logs=out/"logs"/(target+".json")
  logs.parent.mkdir(parents=True,exist_ok=True)
  def save():logs.write_text(json.dumps(r,indent=2)+"\n")
- def run(label,argv,cwd=build,timeout=180):
+ def run(label,argv,cwd=build,timeout=360):
     try:q=subprocess.run(argv,cwd=cwd,text=True,capture_output=True,timeout=timeout)
     except subprocess.TimeoutExpired as e:
         data=(e.stderr or b"").decode(errors="replace") if isinstance(e.stderr,bytes) else (e.stderr or "")
@@ -94,6 +104,12 @@ def one(item):
     data=subprocess.check_output([str(tools/"llvm-nm"),"--extern-only",flag,"--format=posix",str(native)],text=True)
     r[name+"_symbols"]=data.splitlines()
  names={x.split()[0] for x in r["undefined_symbols"] if x.split()}
+ r["external_definition_count"]=len([x for x in r["defined_symbols"] if x.split()])
+ r["external_import_count"]=len(names)
+ nm_all=subprocess.check_output([str(tools/"llvm-nm"),"--format=posix",str(native)],text=True)
+ r["all_native_symbol_count"]=len([x for x in nm_all.splitlines() if x.split()])
+ r["source_group_hypothesis"]=group
+ r["no_external_symbols"]=r["external_definition_count"]==r["external_import_count"]==0
  # Do not credit a known incorrect language-linkage object as a verified native provider.
  if target.endswith("fml.file_posix.o"):
     assert "_openat" in names and "__Z6openatiPKciz" not in names,names
@@ -103,28 +119,12 @@ def one(item):
     if m and m.group(2)[:int(m.group(1))] in {"openat","open","close","gettimeofday","fstat","faccessat","mkdirat","renameat"}:suspicious.append(name)
  if suspicious:
     r["status"]="cabi-suspicious";r["suspicious_names"]=suspicious;save();return r
- # Re-run the exact historical driver with the same physical path.
- # Original raw is staged independently; ensure second output actually created.
- raw.unlink()
- regen_rc,_=run("deterministic_raw_regeneration",args,timeout=180)
- r["raw_regeneration_actual_driver"]=args
- r["raw_regeneration_match"]=False
- if regen_rc==0 and raw.is_file():
-    r["raw_regenerated_sha256"]=sha(raw)
-    r["raw_regenerated_bytes"]=raw.stat().st_size
-    r["raw_regeneration_match"]=r["raw_regenerated_sha256"]==r["raw_sha256"] and r["raw_regenerated_bytes"]==r["raw_bytes"]
+ # Storage-approved resumed lane: preserve both raw and native, not another
+ # deliberate compile replay solely to reduce retention.  No LTO link claim.
+ r["raw_retained"]=True
+ r["retention_profile"]="dual-retention-original-raw-and-native"
  r["raw_lto_link_verified"]=False
- if r["raw_regeneration_match"] and r["raw_kind"]=="llvm-bitcode-ios-arm64-min15":
-    # Only this NEW staging raw can be omitted; raw metadata and real replay evidence remain.
-    retained.unlink()
-    r["raw_retained"]=False
-    r["retention_profile"]="native-only-exact-same-environment-raw-regeneration"
-    r["status"]="verified-native-only-raw-regeneration-match"
- else:
-    # Preserve genuine raw+native if reconstitution did not prove exact.
-    r["raw_retained"]=True
-    r["retention_profile"]="dual-retention-raw-regeneration-not-proven"
-    r["status"]="verified-native-and-raw"
+ r["status"]="verified-native-and-raw"
  save();print("VERIFIED_OLDER_REAL_DART_VM_ROOT",target,r["native_sha256"],flush=True)
  return r
 def safe_one(item):
@@ -138,7 +138,7 @@ def safe_one(item):
 with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:results=list(pool.map(safe_one,sorted(commands.items())))
 # Admission uses actual compressed paired payload sizes before shared lossless final pack.
 # The current group only; all previous artifacts untouched. Preserve both kinds or neither.
-budget=2_100_000
+budget=85_000_000
 admitted=0
 for r in sorted(results,key=lambda r:priority.index(r["target"].removeprefix(prefix+"libdart_vm_aotruntime.").removesuffix(".o"))):
     paths=[out/k/r["target"] for k in ("raw","native") if (out/k/r["target"]).is_file()]
@@ -149,7 +149,7 @@ for r in sorted(results,key=lambda r:priority.index(r["target"].removeprefix(pre
                 for x in paths:
                     ti=tarfile.TarInfo(str(x.relative_to(out)));ti.size=x.stat().st_size;ti.mtime=0;ti.uid=ti.gid=0;ti.uname=ti.gname="";ti.mode=0o644
                     with x.open("rb") as data:tf.addfile(ti,data)
-            subprocess.run(["zstd","-q","-19","-T2","--check","-f",str(archive),"-o",str(compressed)],check=True,timeout=180)
+            subprocess.run(["zstd","-q","-19","-T2","--check","-f",str(archive),"-o",str(compressed)],check=True,timeout=240)
             n=compressed.stat().st_size
         r["actual_preflight_pair_zstd_bytes"]=n
         if admitted+n<=budget:admitted+=n;continue
@@ -158,9 +158,9 @@ for r in sorted(results,key=lambda r:priority.index(r["target"].removeprefix(pre
         if x.exists():x.unlink()
 counts=dict(collections.Counter(r["status"] for r in results))
 total=sum(f.stat().st_size for label in ("raw","native") for f in (out/label).rglob("*.o"))
-summary={"engine":"89c39edfdfae2949f6806e4a315c0c08522238b7","source_changed":True,"original_TU_changed":False,"modified_header":"runtime/platform/utils_macos.h","canonical_eligible":False,"all_previous_platform_bin_and_lib_not_recompiled":True,"target_count":len(desired),"native_only_new_objects_policy":True,"prior_artifacts_unchanged":True,"raw_lto_link_verified":False,"priority":priority,"actual_preflight_admitted_pair_zstd_bytes":admitted,"preflight_zstd_budget":budget,"graph_artifact_id":18380045030,"graph_artifact_sha256":"5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e","compiler_revision":"80743bd43fd5b38fedc503308e7a652e23d3ec93","compiler_bin_sha256":sha(tools/"clang"),"counts":counts,"retained_payload_bytes":total,"gn_regenerated":False,"reused_exact_generated_perfetto_config_artifact":18380607173,"perfetto_generated_config_retained":True,"actual_system_framework_link":False,"device_runtime_verified":False,"imports_unresolved":True,"profile":"actual original complete TU bodies with exact public arithmetic-equivalent source header port; retained raw/native candidate profile, no canonical unchanged identity credit; this is compile proof, not official SDK or framework"}
+summary={"engine":"89c39edfdfae2949f6806e4a315c0c08522238b7","source_changed":True,"original_TU_changed":False,"modified_header":"runtime/platform/utils_macos.h","canonical_eligible":False,"all_previous_platform_bin_and_lib_not_recompiled":True,"target_count":len(desired),"native_only_new_objects_policy":False,"probe_group":group,"deferred_private_signpost":prefix+"libdart_vm_aotruntime.timeline_macos.o","baseline_durable_dart_missing":41,"dual_retention_requested":True,"prior_artifacts_unchanged":True,"raw_lto_link_verified":False,"priority":priority,"actual_preflight_admitted_pair_zstd_bytes":admitted,"preflight_zstd_budget":budget,"graph_artifact_id":18380045030,"graph_artifact_sha256":"5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e","compiler_revision":"80743bd43fd5b38fedc503308e7a652e23d3ec93","compiler_bin_sha256":sha(tools/"clang"),"counts":counts,"retained_payload_bytes":total,"gn_regenerated":False,"reused_exact_generated_perfetto_config_artifact":18380607173,"perfetto_generated_config_retained":True,"actual_system_framework_link":False,"device_runtime_verified":False,"imports_unresolved":True,"profile":"actual original complete TU bodies with exact public arithmetic-equivalent source header port; retained raw/native candidate profile, no canonical unchanged identity credit; this is compile proof, not official SDK or framework"}
 (out/"dart-vm-root98-128-packed-summary.json").write_text(json.dumps(summary,indent=2)+"\n")
 (out/"dart-vm-root98-128-packed-provenance.json").write_text(json.dumps(results,indent=2)+"\n")
-print("OLDER_DART_METADATA_NATIVE_ONLY_REAL_BATCH",json.dumps(summary),flush=True)
+print("OLDER_DART_REMAINING_REAL_BATCH",json.dumps(summary),flush=True)
 assert admitted<=budget,admitted
 assert counts.get("verified-native-and-raw",0)+counts.get("verified-native-only-raw-regeneration-match",0)==len(desired)
