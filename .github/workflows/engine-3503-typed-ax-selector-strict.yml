@@ -1,0 +1,51 @@
+name: Typed 3.50.3 hybrid strict replay with only selected AX selector correction
+on:
+  push:
+    branches: [engine-3503-typed-ax-selector-strict]
+    paths: ['.github/workflows/engine-3503-typed-ax-selector-strict.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  strict:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify exact prior replay and new selector-only wrapper
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object engine-strict-partial-link-3035-swift56-os-frontier/strict.py)" = 635aaa7c91cf91a464a424c5d9709bf53c5d6078
+          test "$(git hash-object engine-strict-partial-link-3035-swift56-os-frontier/replay_inputs.py)" = 03b4d1b18c26122af0ac8ab8c08a7f6d0a06af2d
+          test "$(git hash-object engine-3503-typed-ax-selector-gate/prior_assemble.py)" = d0a78f1a61fdeaf6ee9d58b4774e9f83d9ab0477
+          python3 -m py_compile engine-3503-typed-ax-selector-gate/*.py
+          cd engine-strict-partial-link-3035-swift56-os-frontier
+          python3 -m unittest -v test_replay_inputs.py
+      - name: Fetch exact pinned public LLVM, no SDK or new Mac
+        run: |
+          mkdir -p "$RUNNER_TEMP/llvm"
+          curl -fLsS --retry 2 --max-time 600 "https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-amd64/+/git_revision:07d67299a15ce03b053736e2d31a668ee0576987" -o "$RUNNER_TEMP/clang.zip"
+          echo "6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3  $RUNNER_TEMP/clang.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/clang.zip" -d "$RUNNER_TEMP/llvm"
+          "$RUNNER_TEMP/llvm/bin/ld64.lld" --version
+      - name: Actual v2 ordered native and mixed-LTO strict relink and exact ABI and selector gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -u engine-3503-typed-ax-selector-gate/ax_replay.py "$RUNNER_TEMP/hybrid-strict" lab-output/hybrid-diagnostic "$RUNNER_TEMP/llvm/bin"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: hybrid-3503-typed-ax-selector-strict-diagnostic
+          path: lab-output/hybrid-diagnostic
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: hybrid-3503-typed-ax-selector-linked-candidates-not-framework
+          path: lab-output/hybrid-linked-candidate
+          retention-days: 30
+          if-no-files-found: error
