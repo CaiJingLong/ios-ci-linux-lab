@@ -1,0 +1,3 @@
+# Exact older Flutter runtime 19
+
+19 production dependency targets: 1 plugin registrant+17 runtime+test_font1 (release embedding disabled in original source/flags, no runtime test claim). Older original graph 18380045030, restore exact prior old 68 source reflection headers and two generated runtime stage schemas, execute actual third shader_bundle GN action with prior exact public flatc ELF; no fake Metal embed or cross-version binaries. Pinned old public dependencies and actual Apple OSS public availability generator/XNU byteorder only. Original source unchanged. One bounded runner, shared lossless tar.zst artifact only.
