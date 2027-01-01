@@ -131,6 +131,48 @@ def verify_replacement(z,candidate,compact,base_rows,g):
     require(actual[0]["removed_undefined"]==bad and actual[0]["added_undefined"]==good
             and actual[0]["removed_defined"]==actual[0]["added_defined"]==[],"actual C ABI delta mismatch")
 
+# The normalized v7 ledger uses generated_header_sha256; the actual
+# reflection producer used header_sha256. Exact artifact-specific adapter only.
+REFLECTION_ID=18381154360
+REFLECTION_MANIFEST_SHA="257a1b31e21b686f24bc9d35e22de438184ce7324bd865f5a080ffd5a9ccac5f"
+REFLECTION_INPUT_SHA="448d896f0749f0c18f7f398e9b84fba55a4da8f10cfde78df481a63a1895f81f"
+REFLECTION_GENERATOR={"artifact_id":18379513942,"zip_bytes":686335,"zip_sha256":"095f8916b6df9979df5f238c8402573daa7557f642fb0edaf6654643c1d85aba","expires_at":None}
+def reflection_manifest_adapter(provider,z,candidates,g,base_rows):
+    raw=a.read_small(z,"reflection-native-provenance.json")
+    inp=a.read_small(z,"generated-reflection-inputs.json")
+    require(p.sha(raw)==REFLECTION_MANIFEST_SHA and p.sha(inp)==REFLECTION_INPUT_SHA,"reflection exact producer/input manifest lock mismatch")
+    rows=p.json_data(raw);meta=p.json_data(inp)
+    actual={r["target"]:r for r in rows};inputs={r["source_path"]:r for r in meta["rows"]}
+    require(len(candidates)==len(rows)==len(actual)==len(inputs)==68
+            and set(actual)=={c["target"] for c in candidates}
+            and meta["engine"]==p.ENGINE and meta["graph_artifact_id"]==p.GRAPH_ARTIFACT
+            and meta["generator_artifact_id"]==REFLECTION_GENERATOR["artifact_id"]
+            and meta["restored_count"]==136 and meta["all_six_outputs_verified_per_action"] is True
+            and meta["actual_mtlb_generated"] is False,"reflection producer/generator scope mismatch")
+    with checked(provider,REFLECTION_GENERATOR) as (gen,_):
+        for cand in candidates:
+            t=cand["target"];r=actual[t];b=base_rows[t];i=inputs[r["source"]]
+            require(cand["source_schema"]=="v7" and cand["profile"]=="original-generated"
+                    and cand["artifact"]["artifact_id"]==REFLECTION_ID and cand["manifest_artifact"]["artifact_id"]==REFLECTION_ID
+                    and cand["manifest"]=="reflection-native-provenance.json","reflection normalization cannot apply elsewhere")
+            require("generated_header_sha256" not in r and r["header_sha256"]==cand["generated_header_sha256"]==b["generated_header_sha256"]==i["header_sha256"]
+                    and r["generator_artifact_id"]==b["generator_artifact_id"]==REFLECTION_GENERATOR["artifact_id"]
+                    and r["source_sha256"]==cand["source_sha256"]==i["source_sha256"]
+                    and r["header"]==i["header_path"] and r["historical_driver"]==r["actual_driver"]==g["commands"][t]
+                    and g["commands"][t][g["commands"][t].index("-c")+1]==r["source"],
+                    "reflection field alias is not independently verified: "+t)
+            for kind in ("source","header"):
+                raw_member=a.read_small(gen,"generated/"+r[kind])
+                require(len(raw_member)==i[kind+"_bytes"] and p.sha(raw_member)==i[kind+"_sha256"],"actual generated reflection source/header differs: "+t)
+            # Do not remove/ignore any field: verified exact schema alias is added
+            # for this candidate only, then normal strict receipt checks run.
+            a.compare_row({**r,"generated_header_sha256":r["header_sha256"]},cand)
+    return {"producer_artifact":REFLECTION_ID,"producer_manifest_sha256":REFLECTION_MANIFEST_SHA,
+            "inputs_manifest_sha256":REFLECTION_INPUT_SHA,"generator_artifact":REFLECTION_GENERATOR,
+            "verified_target_count":68,"actual_generated_source_header_count":136,
+            "historical_actual_driver_count":68,"normalized_field_alias":"generated_header_sha256 == actual header_sha256",
+            "selected_payload_hash_checks_unchanged":True}
+
 def payload_admission(provider,stage,scratch,g,selected,compact,base_rows):
     payload=collections.defaultdict(list);manifest=collections.defaultdict(list);artifacts={}
     for candidate in selected.values():
@@ -145,18 +187,20 @@ def payload_admission(provider,stage,scratch,g,selected,compact,base_rows):
     free=shutil.disk_usage(scratch).free
     require(free>=estimate,"insufficient disk for old actual native stage")
     print("NATIVE_STAGE_PREFLIGHT",native_bytes,estimate,free,flush=True)
-    admitted={};verified_manifests=set()
+    admitted={};verified_manifests=set();schema_receipts=[]
     for i,aid in enumerate(sorted(artifacts)):
         print("VERIFY_ARTIFACT",i+1,len(artifacts),aid,artifacts[aid]["zip_bytes"],flush=True)
         with checked(provider,artifacts[aid]) as (z,names):
             cache={};normalized={}
+            if aid==REFLECTION_ID:
+                schema_receipts.append(reflection_manifest_adapter(provider,z,manifest[aid],g,base_rows))
             for cand in manifest[aid]:
                 t=cand["target"];require(t not in verified_manifests,"duplicate manifest verification")
                 if cand["source_schema"]=="compact-export-provisional":
                     cand=full_compact(z,names,cand,compact,g)
                 elif cand["source_schema"]=="explicit-cabi-replacement":
                     verify_replacement(z,cand,compact,base_rows,g)
-                a.verify_manifest(z,cand,cache)
+                if aid!=REFLECTION_ID:a.verify_manifest(z,cand,cache)
                 normalized[t]=cand;verified_manifests.add(t)
             rows=[normalized.get(cand["target"],cand) for cand in payload[aid]]
             if not rows:continue
@@ -179,7 +223,7 @@ def payload_admission(provider,stage,scratch,g,selected,compact,base_rows):
             require(not set(new)&set(admitted),"duplicate native target")
             admitted.update(new)
     require(set(admitted)==set(selected)==verified_manifests,"payload/manifest/selection coverage mismatch")
-    return admitted,sorted(artifacts),{"disk_free":free,"disk_lower_bound":estimate}
+    return admitted,sorted(set(artifacts)|{REFLECTION_GENERATOR["artifact_id"]}),{"disk_free":free,"disk_lower_bound":estimate,"verified_schema_adapters":schema_receipts}
 
 def exact_member(z,row):
     b=a.read_small(z,row["path"])
