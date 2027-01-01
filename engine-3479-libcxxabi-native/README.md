@@ -1,0 +1,3 @@
+# Older original libcxxabi device targets
+
+All 16 original old graph C++ driver rows, 16 source-only, no generated/assembly entries. Fixed pinned libC++ and libcxxabi source, exact older private configuration, genuine exception-enabled profile. Real native and original raw proof, no fake ABI, proprietary SDK, platform unwind/thread execution or final framework claim. 50MB uncompressed payload cap, no redundant archive.
