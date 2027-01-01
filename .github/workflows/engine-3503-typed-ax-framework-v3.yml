@@ -1,0 +1,31 @@
+name: Verified typed shader + AX corrected hybrid Framework v3
+on:
+  push:
+    branches: [engine-3503-typed-ax-framework-v3]
+    paths: ['.github/workflows/engine-3503-typed-ax-framework-v3.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  framework:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify exact prior source gate and real AX corrected strict candidates, reproduce framework/consumer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git hash-object typed-shader-framework-gate/gate.py)" = 55eb48fdce69588643bb19bf003cf46c38ce23e4
+          test "$(git hash-object typed-shader-framework-gate/build.sh)" = 5215728bca2ac4532e45399a1eaf10a9e157009a
+          python3 -m py_compile typed-ax-framework-v3/gate.py
+          bash typed-ax-framework-v3/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: hybrid-3503-typed-ax-framework-v3-diagnostic-static-evidence
+          path: lab-output/typed-ax-framework-v3
+          retention-days: 30
+          if-no-files-found: error
