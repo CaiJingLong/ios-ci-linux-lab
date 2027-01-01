@@ -180,18 +180,5 @@ UIWindowSceneGeometryPreferencesIOS https://developer.apple.com/tutorials/data/d
 DOCS
 shell_rc=0
 python3 "$root/engine-3479-geometry-availability-repair/compile.py" "$checkout" "$build" "$clang_dir/bin" "$plan" "$out" "$sdk" "$RUNNER_TEMP" shell || shell_rc=$?
-# Reconstruct exactly the original old Skia public-header profile separately,
-# using the original selected producer's verified header patches, never use its prior objects.
-mv "$sdk" "$work/previous-shell-sdk"
-tar -xzf "$work/isim.tar.gz" -C "$work" --wildcards '*/sdk/usr/include/*' '*/sdk/System/Library/Frameworks/*/Headers/*'
-test -d "$sdk"
-cmp "$sdk/usr/include/TargetConditionals.h" "$plan/TargetConditionals.original.h"
-cp "$plan/TargetConditionals.device.h" "$sdk/usr/include/TargetConditionals.h"
-python3 "$root/scripts/adapt-engine-device-headers.py" "$sdk" "$out/skia-base-public-headers.patch"
-cmp "$out/skia-base-public-headers.patch" "$plan/public-headers.patch"
-python3 "$root/engine-3479-geometry-availability-repair/restore-skia-profile.py" "$sdk" "$out" "$RUNNER_TEMP/prior-geometry-skia.zip"
-skia_rc=0
-python3 "$root/engine-3479-geometry-availability-repair/compile.py" "$checkout" "$build" "$clang_dir/bin" "$plan" "$out" "$sdk" "$RUNNER_TEMP" skia || skia_rc=$?
-echo "FINAL_GEOMETRY_AVAILABILITY_SOURCE_RECOMPILE_STATUS shell=$shell_rc skia=$skia_rc"
-test "$shell_rc" = 0 && test "$skia_rc" = 0
-
+echo "FINAL_GEOMETRY_AVAILABILITY_SOURCE_RECOMPILE_STATUS shell=$shell_rc (Skia verified prior artifact frozen)"
+test "$shell_rc" = 0

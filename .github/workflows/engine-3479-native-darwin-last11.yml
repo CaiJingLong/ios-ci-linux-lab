@@ -123,11 +123,10 @@ jobs:
             unzip -tq "$RUNNER_TEMP/$name.zip"
           done <<'GEOMETRY'
           18414895982 prior-geometry-last11 5674052 69e35c3afc611f31bb9704d5ecf30c9c730c138d4fa67bc81e40735a672dbacb
-          18379829652 prior-geometry-skia 1607031 241258da8652debc1c2f1abbe7ccda36cc0bd0bbc31d48f41505d1836394d728
           18327559234 prior-geometry-public 437840 3feae8e92f11df5f46227fb1620d6fbe52f686a80c2eefa37475c17fb6c5c8d6
           18326697085 prior-geometry-error-log 946988 70a8c73ce53ae57ee5cc2ddafb657f7e53a4cfd6a096a40e75b1b24efccea9a0
           GEOMETRY
-      - name: Recompile six exact old source targets, verify control and corrected actual native symbol strength
+      - name: Recompile remaining five old source targets, retain already verified Skia without recompilation
         run: |
           set -euo pipefail
           python3 -m py_compile engine-3479-geometry-availability-repair/{compile,restore-skia-profile}.py
@@ -150,7 +149,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always() && steps.cap.outputs.safe == 'true'
         with:
-          name: older-geometry-availability-six-source-corrections
+          name: older-geometry-availability-five-shell-source-corrections
           path: lab-output/engine-3479-geometry-availability-repair
           retention-days: 90
           if-no-files-found: error

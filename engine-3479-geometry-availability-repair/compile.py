@@ -144,6 +144,19 @@ def compile_phase(phase):
  (out/f'{group}-{phase}-provenance.json').write_text(json.dumps(result,indent=2)+'\n')
  print('PHASE',group,phase,[(r['target'],r['status']) for r in result],flush=True)
  return result
+if group=='shell':
+ # Restore exact selected old PlatformViews category declaration from its actual
+ # prior verified artifact (GNUstep public signature, no implementation).
+ tail=(prior/'prior-darwin-tail2.zip').read_bytes()
+ assert len(tail)==481651 and sha(tail)=='7164c03873b5ce991f537a055b6a16550a07aeda0a44d282aca3543378a3e495'
+ with zipfile.ZipFile(io.BytesIO(tail)) as z:
+  assert z.testzip() is None
+  decl=z.read('NSMutableSet-public-capacity-declaration.h');src=z.read('public-NSSet.h')
+  assert sha(decl)=='6362fca1b5d0da9adac0cc1c9eed555a3026329da40d57ba202e30147d6259b7' and sha(src)=='63430b854871b9ed35e58ecc088b6334cd489d2941ef6a1290775a7b3c3768f8'
+  assert gitblob(src)=='83305f72a16abccaabf056c79453d75d2acb9456' and b'- (instancetype) initWithCapacity: (NSUInteger)numItems;' in src and b'@interface NSMutableSet (FlutterLabPublicCapacity)' in decl
+ f=sdk/'System/Library/Frameworks/Foundation.framework/Headers/Foundation.h'
+ original=f.read_bytes();assert decl not in original;f.write_bytes(original+decl)
+ (proofdir/'NSMutableSet-public-capacity-declaration.h').write_bytes(decl);(proofdir/'public-NSSet.h').write_bytes(src)
 controls=compile_phase('control')
 # Exact single declaration replacements, full source bodies are extracted from
 # independent pinned open-source CoreGraphics.c. No external symbol definition.
@@ -195,10 +208,10 @@ if group=='shell':
  ld,lu=symbols(logobj.read_bytes());assert '__os_log_error_impl' in lu and not any(lu['__os_log_error_impl']) and '__os_log_impl' not in lu
  (proofdir/'log-error-fixture-symbols.json').write_text(json.dumps({'native_sha256':sha(logobj.read_bytes()),'source_sha256':sha(logsrc.read_bytes()),'severity':16,'buffer_bytes':12,'header_bytes':'02014008','actual_native_undefined':lu},indent=2)+'\n')
  # Actual public compatible headers compiled for iOS15 prove all three class weak.
- fixture=proofdir/'availability-fixture.mm';fixture.write_text('#import <UIKit/UIKit.h>\nvoid probe(void) { if (@available(iOS 16.0,*)) { (void)[UIEditMenuConfiguration configurationWithIdentifier:nil sourcePoint:CGPointZero]; (void)[[UIEditMenuInteraction alloc] initWithDelegate:nil]; (void)[[UIWindowSceneGeometryPreferencesIOS alloc] initWithInterfaceOrientations:UIInterfaceOrientationMaskAll]; } }\n')
+ fixture=proofdir/'availability-fixture.m';fixture.write_text('#import <UIKit/UIKit.h>\nvoid probe(void) { if (@available(iOS 16.0,*)) { (void)[UIEditMenuConfiguration configurationWithIdentifier:nil sourcePoint:CGPointZero]; (void)[[UIEditMenuInteraction alloc] initWithDelegate:nil]; (void)[[UIWindowSceneGeometryPreferencesIOS alloc] initWithInterfaceOrientations:UIInterfaceOrientationMaskAll]; } }\n')
  dest=proofdir/'availability-fixture.o'
  # Use exact architecture/minimum, no link, actual source-backed declarations.
- subprocess.run([tools/'clang++','-target','arm64-apple-ios15.0','-isysroot',sdk,'-fobjc-arc','-fblocks','-O0','-c',fixture,'-o',dest],check=True)
+ subprocess.run([tools/'clang','-target','arm64-apple-ios15.0','-isysroot',sdk,'-fobjc-arc','-fblocks','-O0','-c',fixture,'-o',dest],check=True)
  fd,fu=symbols(dest.read_bytes());assert all(fu[k] and all(fu[k]) for k in ['_OBJC_CLASS_$_UIEditMenuConfiguration','_OBJC_CLASS_$_UIEditMenuInteraction','_OBJC_CLASS_$_UIWindowSceneGeometryPreferencesIOS'])
  (proofdir/'availability-fixture-symbols.json').write_text(json.dumps({'native_sha256':sha(dest.read_bytes()),'weak':fu},indent=2)+'\n')
 corrected=compile_phase('corrected')
