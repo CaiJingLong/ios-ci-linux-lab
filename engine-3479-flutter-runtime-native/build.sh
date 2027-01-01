@@ -46,24 +46,28 @@ for n in AvailabilityVersions.h AvailabilityMacros.h; do
     sha256sum "$sdk/usr/include/$n" >> "$out/availability-header-shas.txt"
   fi
 done
+# OSS byteorder headers are evidence only. Do not import broad sys/_types or
+# override the pre-existing __mbstate_t ABI. Use the already validated exact
+# old Dart dependency-header source port, narrowly activated on iOS ARM64.
+test ! -e "$sdk/usr/include/libkern/OSByteOrder.h"
+dart_dir="$src/flutter/third_party/dart"
+test "$(git hash-object "$dart_dir/runtime/platform/utils_macos.h")" = cae3427e69d5fd135a91ad02b6cb17dc26ffe311
+test "$(git hash-object "$root/engine-3479-flutter-runtime-native/dart-runtime-ios-port.patch")" = 9ee2aa4a84ccd89d701bf8f332753e7873d073b5
+sed '/^--- a\/runtime\/vm\/os_thread_macos.cc$/,$d' "$root/engine-3479-flutter-runtime-native/dart-runtime-ios-port.patch" > "$out/exact-byteorder-header-port.patch"
+git -C "$dart_dir" apply --check "$out/exact-byteorder-header-port.patch"
+git -C "$dart_dir" apply "$out/exact-byteorder-header-port.patch"
+test "$(git -C "$dart_dir" diff --name-only)" = runtime/platform/utils_macos.h
+git hash-object "$dart_dir/runtime/platform/utils_macos.h" > "$out/modified-dependency-blob.txt"
+evidence="$out/public-byteorder-evidence"; mkdir -p "$evidence"
 while read -r source dest blob; do
-  if test -e "$sdk/usr/include/$dest"; then continue; fi
-  mkdir -p "$(dirname "$sdk/usr/include/$dest")"
-  curl -fLsS --retry 2 --max-time 120 "https://raw.githubusercontent.com/apple-oss-distributions/xnu/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/$source" -o "$sdk/usr/include/$dest"
-  test "$(git hash-object "$sdk/usr/include/$dest")" = "$blob"
-  sha256sum "$sdk/usr/include/$dest" >> "$out/public-xnu-byteorder-shas.txt"
-done <<'HEADERS'
-libkern/libkern/OSByteOrder.h libkern/OSByteOrder.h 63d67d449677ef1eb72874ae9400383fbcd7efb8
-libkern/libkern/_OSByteOrder.h libkern/_OSByteOrder.h 06232695d4c881e43bf1e15ead7da3ae7fe74a00
-libkern/libkern/arm/OSByteOrder.h libkern/arm/OSByteOrder.h 4a6516a0d51b1d798ea1ae1216932c21e52dee6e
-libkern/libkern/arm/_OSByteOrder.h libkern/arm/_OSByteOrder.h ad76091822d358124cb5eaffaec30d2826e6ddb5
-bsd/sys/_types/_os_inline.h sys/_types/_os_inline.h fd68cff47a57f2cfef94db5e7b4653c01b1f5e6e
-osfmk/arm/arch.h arm/arch.h bfa00910f9c051fe0a0d5665a09f4ec0129b2ad1
-bsd/sys/_types.h sys/_types.h 5aa02f270135bca45af4d073df9ca7279091ef6e
-bsd/machine/_types.h machine/_types.h 47dbe8c1889038382c618d54767f6e1eb459bf15
-bsd/arm/_types.h arm/_types.h 51cc23c7cf756e56652cdcf3c0149e22329f10dd
-EXTERNAL_HEADERS/sys/_pthread/_pthread_types.h sys/_pthread/_pthread_types.h d9d51b89eae3f13e8b2d55486d574256c1aa2e94
-HEADERS
+  curl -fLsS --retry 2 --max-time 100 "https://raw.githubusercontent.com/apple-oss-distributions/xnu/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/$source" -o "$evidence/$dest"
+  test "$(git hash-object "$evidence/$dest")" = "$blob"
+done <<'PUBLIC'
+libkern/libkern/OSByteOrder.h OSByteOrder.h 63d67d449677ef1eb72874ae9400383fbcd7efb8
+libkern/libkern/_OSByteOrder.h _OSByteOrder.h 06232695d4c881e43bf1e15ead7da3ae7fe74a00
+libkern/libkern/arm/_OSByteOrder.h arm-_OSByteOrder.h ad76091822d358124cb5eaffaec30d2826e6ddb5
+bsd/sys/ioctl.h ioctl.xnu.h b5482799a6c13be3d1b7b025a6efb8806cb61807
+PUBLIC
 
 # Same proven C linkage only correction, re-evaluated against actual source
 # for the older compile; the system openat symbol must stay undefined.
@@ -91,8 +95,23 @@ echo "2cb1c9337ce93fc48c245377e786975873b72684870c576109c2cc0830104b09  $work/cl
 unzip -q "$work/clang.zip" -d "$clang_dir"
 "$clang_dir/bin/clang" --version | tee "$out/compiler-version.txt"
 grep -Fq "$clang_rev" "$out/compiler-version.txt"
+test "$(git hash-object "$root/engine-3479-flutter-runtime-native/prove-byteorder.py")" = 4c34ea18f704a42934485612f0f1bdc57a2f196c
+python3 "$root/engine-3479-flutter-runtime-native/prove-byteorder.py" "$evidence" "$sdk" "$dart_dir"
+"$clang_dir/bin/clang++" -target arm64-apple-ios15.0 -isysroot "$sdk" -nostdinc++ -std=c++20 -O2 -S -emit-llvm "$evidence/public-byteorder-proof.cpp" -o "$evidence/public-byteorder-proof.ll"
+python3 - "$evidence/public-byteorder-proof.ll" <<'PY'
+import pathlib,re,sys
+s=pathlib.Path(sys.argv[1]).read_text()
+assert 'target triple = "arm64-apple-ios15.0.0"' in s
+for bits in (16,32,64):
+ for name in ("swap","little"):
+    a=re.search(r"(?ms)^define[^\n]*@public_"+name+str(bits)+r"\([^\n]*\) [^\n]*\{\n(.*?)^\}",s)
+    b=re.search(r"(?ms)^define[^\n]*@fallback_"+name+str(bits)+r"\([^\n]*\) [^\n]*\{\n(.*?)^\}",s)
+    assert a and b and a.group(1)==b.group(1),(bits,name)
+ print("ACTUAL_OLDER_PUBLIC_BYTEORDER_BODY_EQUIVALENT",bits,flush=True)
+PY
 build="$src/out/ios_release";mkdir -p "$build/gen"
 python3 "$root/engine-3479-flutter-runtime-native/restore-generated.py" "$build" "$out" "$RUNNER_TEMP/older-msl.zip" "$RUNNER_TEMP/older-flatc.zip" "$plan" "$checkout" "$RUNNER_TEMP/older-runtime18.zip"
+test "$(git -C "$dart_dir" diff --name-only)" = runtime/platform/utils_macos.h
 git -C "$checkout" diff --exit-code -- engine/src/flutter/runtime
 cp "$src/flutter/runtime/BUILD.gn" "$out/original-runtime-BUILD.gn"
 test "$(git -C "$checkout" rev-parse HEAD:engine/src/flutter/runtime/BUILD.gn)" = "$(git hash-object "$out/original-runtime-BUILD.gn")"
