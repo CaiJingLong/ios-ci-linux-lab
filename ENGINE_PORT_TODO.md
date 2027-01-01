@@ -1,5 +1,7 @@
 # Linux → iPhoneOS Flutter Engine source-port TODO
 
+**Research history and negative results:** [Research journal](RESEARCH_JOURNAL.md), including motivation, route changes, failed experiments and reproducibility.
+
 **Durable verified artifacts:** see the [experimental Release asset index](RELEASE_INDEX.md) for pinned version/route/stage tags and SHA-256 download receipts. Current detailed status is in [ENGINE_LINK_CHECKPOINT.md](ENGINE_LINK_CHECKPOINT.md).
 
 Updated 2026-12-30 18:02 UTC+8. Target: Flutter 3.50.3 engine `95122026668d749d712dbdb069255e7385e5029f`, physical ARM64 iPhoneOS, Linux x86_64 and ARM64 build hosts. This is an experimental port, not a production framework or a general iOS SDK.
