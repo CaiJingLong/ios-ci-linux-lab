@@ -106,6 +106,8 @@ verify_object "$out/FlutterDisplayLinkManager.o"
 grep -Fq '_OBJC_CLASS_$_FlutterDisplayLinkManager' "$out/FlutterDisplayLinkManager.o.symbols.txt"
 grep -Eq 'U +_OBJC_CLASS_\$_CADisplayLink' "$out/FlutterDisplayLinkManager.o.symbols.txt"
 grep -Eq 'U +_OBJC_CLASS_\$_UIScreen' "$out/FlutterDisplayLinkManager.o.symbols.txt"
+! grep -Eq 'U +_CAFrameRateRangeMake' "$out/FlutterVSyncClient.o.symbols.txt"
+! grep -Eq 'U +_OBJC_CLASS_\$_NSConstantIntegerNumber' "$out/FlutterDisplayLinkManager.o.symbols.txt"
 cp "$port/FlutterVSyncClient.h" "$port/FlutterDisplayLinkManager.h" "$out/"
 cat > "$out/DisplayConsumer.m" <<'EOF'
 #import "FlutterDisplayLinkManager.h"

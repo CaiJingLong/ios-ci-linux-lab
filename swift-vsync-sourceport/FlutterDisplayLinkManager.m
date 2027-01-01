@@ -7,7 +7,7 @@
 static BOOL FlutterOldConditionalBool(id value) {
   // Swift Foundation's public conditional NSNumber Boolean bridge accepts
   // one/zero only, returning false for zero, nonnumber, other numeric values.
-  return [value isKindOfClass:NSNumber.class] && [(NSNumber*)value isEqualToNumber:@1];
+  return [value isKindOfClass:NSNumber.class] && [(NSNumber*)value isEqualToNumber:[NSNumber numberWithInt:1]];
 }
 #ifdef FLUTTER_OLD_DISPLAYLINK_TEST
 BOOL FlutterOldDisplayLinkBoolForTest(id value) { return FlutterOldConditionalBool(value); }

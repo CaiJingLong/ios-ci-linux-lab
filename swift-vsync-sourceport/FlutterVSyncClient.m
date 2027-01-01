@@ -76,9 +76,10 @@
 
   FlutterVSyncFrameRange range = FlutterVSyncRequestedRange(requestedRate);
   if (@available(iOS 15.0, *)) {
-    link.preferredFrameRateRange = CAFrameRateRangeMake((float)range.minimum,
-                                                       (float)range.maximum,
-                                                       (float)range.preferred);
+    // Same public C structure fields as the exact upstream Swift memberwise initializer.
+    link.preferredFrameRateRange = (CAFrameRateRange){.minimum=(float)range.minimum,
+                                                     .maximum=(float)range.maximum,
+                                                     .preferred=(float)range.preferred};
   } else {
     link.preferredFramesPerSecond = (NSInteger)range.maximum;
   }
