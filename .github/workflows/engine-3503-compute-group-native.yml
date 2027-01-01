@@ -1,0 +1,77 @@
+name: 3.50.3 compute group - real AIR host checks, native generated payload
+on:
+  push:
+    branches: [engine-3503-compute-native]
+    paths: ['.github/workflows/engine-3503-compute-group-native.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  group-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Restore exact successful 3 original compute candidates and writer source patch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/compute-group-native"
+          mkdir -p "$out"
+          while read -r name id sha run; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" > "$out/input-$id.json"
+            jq -e --arg sha "sha256:$sha" --argjson id "$id" --argjson run "$run" '.id==$id and .expired==false and .digest==$sha and .workflow_run.id==$run' "$out/input-$id.json"
+            timeout 90s gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$name.zip"
+            echo "$sha  $RUNNER_TEMP/$name.zip" | sha256sum -c
+            unzip -q "$RUNNER_TEMP/$name.zip" -d "$RUNNER_TEMP/$name"
+          done <<'PINS'
+          compute 18378469523 3303cedecfed68f072028ebe244bceccb9f63342dd241fb0d3f82999f0f1b30d 53084217320
+          converter 18331126069 2db0c48be8b24412b59d30c05b4e28938f72996e9971b6726731460f00c60a14 52967854476
+          PINS
+          for x in llvm-dis-20 llvm-dis-19 llvm-dis-18 llvm-dis; do
+            if command -v "$x"; then echo "AIR_LLVM_DIS=$(command -v "$x")" >> "$GITHUB_ENV"; exit 0; fi
+          done
+          exit 1
+      - name: Execute real generated AIR body under explicit host workgroup phase scheduler
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/compute-group-native"
+          python3 engine-3503-compute-native/host.py "$RUNNER_TEMP/compute" "$out"
+          clang -O0 "$out/"*.host.ll engine-3503-compute-native/host.c -o "$RUNNER_TEMP/compute-host-check" 2>&1 | tee "$out/host-build.log"
+          timeout 90s "$RUNNER_TEMP/compute-host-check" | tee "$out/host-run.log"
+      - name: Build true multi-entry iOS18 test group from the 3 exact source-derived AIRs
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/compute-group-native"
+          src="$RUNNER_TEMP/writer-source"
+          git init -q "$src"
+          timeout 2m git -C "$src" fetch --depth 1 https://github.com/xenios-jp/spirv2air.git b8075d8e5ed43f5f0f4c2554629226daffb13370
+          git -C "$src" checkout --detach FETCH_HEAD
+          test "$(git -C "$src" rev-parse HEAD)" = b8075d8e5ed43f5f0f4c2554629226daffb13370
+          test "$(git hash-object "$src/src/metallib/metallib.h")" = 72d4faa06253f9d4b00eab64e760f3ca550e4b8f
+          test "$(git hash-object "$src/src/metallib/metallib.cpp")" = 4d322e2d5b3836c43590d36a5fb167668fb7044a
+          git -C "$src" apply "$RUNNER_TEMP/converter/host-entrypoint-port.patch"
+          git -C "$src" diff --check
+          git -C "$src" diff -- src/metallib/ > "$out/writer-actual.patch"
+          cp "$src/LICENSE" "$out/spirv2air-LICENSE.txt"
+          g++ -O1 -std=c++17 -I"$src/src/metallib" engine-3503-compute-native/writer.cpp "$src/src/metallib/metallib.cpp" -lcrypto -o "$RUNNER_TEMP/compute-writer"
+          for f in compute-group-candidate compute-group-repeat; do
+            "$RUNNER_TEMP/compute-writer" "$RUNNER_TEMP/compute/compute_3d_test.comp.air" "$RUNNER_TEMP/compute/prefix_sum_test.comp.air" "$RUNNER_TEMP/compute/threadgroup_sizing_test.comp.air" "$out/$f.metallib"
+          done
+          python3 engine-3503-compute-native/group.py "$RUNNER_TEMP/compute" "$out"
+      - name: Replay actual original xxd and historical iOS ARM64 driver for compute generated slot only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          bash engine-3503-compute-native/embed.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: verified-compute-test-generated-payload-profile
+          path: lab-output/compute-group-native
+          retention-days: 90
+          if-no-files-found: error
