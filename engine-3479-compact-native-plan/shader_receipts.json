@@ -1,0 +1,32 @@
+[
+  {
+    "artifact_id": 18383990079,
+    "zip_bytes": 519050,
+    "zip_sha256": "281255b8e0ce85e5dbd88cd14d74c750015145dccde4291205c4a8fa5f0a1d82",
+    "target": "obj/BUILD_DIR/gen/flutter/impeller/entity/mtl/embed_mtl_entity_shaders.entity_shaders.o",
+    "raw_bytes": 234416,
+    "raw_sha256": "ac4914ab032b9242afe0a85d2eeaf1f52f7974e1496ed3012f5040ffa9d80a8c",
+    "native_bytes": 233744,
+    "native_sha256": "ec3d2791956edda63a188bb335f57689db062fba84813a6224a663177df8959f"
+  },
+  {
+    "artifact_id": 18383600841,
+    "zip_bytes": 102795,
+    "zip_sha256": "ebd700f85483bd593f80d990dedf03642e149356a48ed87bf78e1ad042a2a7d7",
+    "target": "obj/BUILD_DIR/gen/flutter/impeller/entity/mtl/embed_mtl_modern_entity_shaders.modern_shaders.o",
+    "raw_bytes": 23184,
+    "raw_sha256": "30c630051159ef8ca500328426d80b7c211f88b9628e4b449b0d3f80bcf10188",
+    "native_bytes": 22512,
+    "native_sha256": "93be66f8b3aea3add9838afc1828b1b9109d4356baea0b170e1735aebb02fb1a"
+  },
+  {
+    "artifact_id": 18383865480,
+    "zip_bytes": 87349,
+    "zip_sha256": "ee05fc8a47636b9fb2b083c0df233dc7f39f29e2c5ed0ce5086c6a5602b1a0fc",
+    "target": "obj/BUILD_DIR/gen/flutter/impeller/entity/mtl/embed_mtl_framebuffer_blend_entity_shaders.framebuffer_blend_shaders.o",
+    "raw_bytes": 14176,
+    "raw_sha256": "30bf5320a1cdd3915511feb4ccfac154960e974a230aea7157a361b9343a06af",
+    "native_bytes": 13464,
+    "native_sha256": "61a96a8701b9acf73dcd51fd3b643c68e388e846d9d88c6b73d663e27b0b8491"
+  }
+]

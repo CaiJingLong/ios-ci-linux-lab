@@ -1,0 +1,463 @@
+{
+  "actual_core_checkpoint_verified": true,
+  "alternate_count": 9,
+  "alternates": [
+    {
+      "artifact_id": 18379281297,
+      "canonical_credit": 0,
+      "companions_require_independent_review": true,
+      "device_runtime_verified": false,
+      "manifest": "trace-summary.json",
+      "manifest_sha256": "27950e89e901df60077ffd09a49adf78d5d7071d470cedc7e8a6f17f6d2405ae",
+      "members": [
+        {
+          "member": "TraceScope.o",
+          "native_bytes": 10912,
+          "native_sha256": "ff691ecf5751f3911bdf071c502e3e5eabeca652dfc007fda0f01c97fcf50cce"
+        },
+        {
+          "member": "TracePort.o",
+          "native_bytes": 2352,
+          "native_sha256": "21117d7557c3873908e3b32869fab1391b8e2b5b31ecc90edb02b3f595e8ed04"
+        }
+      ],
+      "profile": "separate-3479-genuine-tracescope-public-objc-source-port",
+      "selected_for_original_rsp": false,
+      "swift_actor_isolation_verified": null,
+      "target": "obj/flutter/shell/platform/darwin/common/InternalFlutterSwiftCommon/Tracing+TraceScope.o",
+      "zip_bytes": 78427,
+      "zip_sha256": "78fc46dfae5a0b8313b95bae0482af0b6af146b577c617b2ebf432eec664f1cd"
+    },
+    {
+      "artifact_id": 18381076084,
+      "canonical_credit": 0,
+      "companions_require_independent_review": true,
+      "device_runtime_verified": false,
+      "manifest": "connection-dynamiccast-summary.json",
+      "manifest_sha256": "4644478c8a146c28689206427df80c5cb18fba3cb5f3b6b807ffc85924ccf260",
+      "members": [
+        {
+          "member": "ConnectionCollection.dynamiccast.o",
+          "native_bytes": 18832,
+          "native_sha256": "1dca8022fa4cc422506c650002ff686b250fb1b8ff34865e18a88a23b8a104d0"
+        },
+        {
+          "member": "ConnectionRuntime.o",
+          "native_bytes": 1288,
+          "native_sha256": "23b6f79dbffe5cd23420e4b083b1bd4a8853d11936fb2899128be2e368cbfa84"
+        }
+      ],
+      "profile": "separate-3479-genuine-connection-swift-standard-dynamiccast-source-port",
+      "selected_for_original_rsp": false,
+      "swift_actor_isolation_verified": null,
+      "target": "obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/ConnectionCollection.o",
+      "zip_bytes": 63108,
+      "zip_sha256": "f93719082158ea073f4425b02394309f2f42e386e36009cb5451eb535b04088f"
+    },
+    {
+      "artifact_id": 18382007538,
+      "canonical_credit": 0,
+      "companions_require_independent_review": true,
+      "device_runtime_verified": false,
+      "manifest": "logger-summary.json",
+      "manifest_sha256": "792bfad570f3e8b16576bf11304473a74eeafaf7ed09fceae67da62cae38f735",
+      "members": [
+        {
+          "member": "Logger.o",
+          "native_bytes": 40200,
+          "native_sha256": "0f5b4ad89cfdc044d39252fa683b5fc225b7ced58b31ad7e8b1580e56ed19bf2"
+        },
+        {
+          "member": "LoggerRuntime.o",
+          "native_bytes": 1272,
+          "native_sha256": "2a9d4ecd8e09c9709e1706e413f01a9b4171c0eadab8672d15f5c359411a96be"
+        }
+      ],
+      "profile": "separate-3479-genuine-logger-swift-source-port",
+      "selected_for_original_rsp": false,
+      "swift_actor_isolation_verified": null,
+      "target": "obj/flutter/shell/platform/darwin/common/InternalFlutterSwiftCommon/Logger.o",
+      "zip_bytes": 96087,
+      "zip_sha256": "5dac207990363f3348819c2bfa89bd046eb3fd093b264048a273b3c653aab80b"
+    },
+    {
+      "artifact_id": 18413747983,
+      "canonical_credit": 0,
+      "companions_require_independent_review": false,
+      "device_runtime_verified": false,
+      "initial_consumer_exit": 1,
+      "manifest": "summary.json",
+      "manifest_sha256": "15093a4f416b4b878549abf37d29afcd7b47253dc677618ed1f6170ccc7081c0",
+      "members": [
+        {
+          "member": "UIPressProxy.o",
+          "native_bytes": 15008,
+          "native_sha256": "f01dc970ef627bee6bf8d9f9f6747f93d449141cc384453e58e53a5311f5f99e"
+        }
+      ],
+      "profile": "original-UIPressProxy-Swift-body with narrow documented public ObjC compatibility import",
+      "second_consumer_summary": {
+        "canonical_credit": 0,
+        "compiler_generated_header_unmodified": true,
+        "consumer_exit": 0,
+        "generated_header_sha256": "a5e7608dad2e9b71ce63a3cf0a7d31fad793456083a84a943d170dae92bd97dc",
+        "native_bytes": 2472,
+        "native_sha256": "5612497402b66543099ea07b71aa8baf53c1278a3d1e68577b96a13600620756"
+      },
+      "second_consumer_summary_sha256": "a43bc57ff469710a9fb08d5f323e04ca0d7d4adc7b213cccc189d886afaceeae",
+      "selected_for_original_rsp": false,
+      "swift_actor_isolation_verified": false,
+      "target": "obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/UIPressProxy.o",
+      "zip_bytes": 88481,
+      "zip_sha256": "e863b92422a7b9dbaa0f98262948be9a19329d19e2ed47987756dcfd9344c72d"
+    },
+    {
+      "artifact_id": 18413747983,
+      "canonical_credit": 0,
+      "companions_require_independent_review": true,
+      "device_runtime_verified": false,
+      "manifest": "launch/launch-summary.json",
+      "manifest_sha256": "a3dd04730e4d9fc4c463ca11a7908a0bf1c775dc6a7f60e079348a6fe4199f16",
+      "members": [
+        {
+          "member": "launch/LaunchEngine.o",
+          "native_bytes": 11472,
+          "native_sha256": "f2ba9a485b6a99d19f15b6b9daa2fdbea6a4b64977e1c9101a89f04209d244e8"
+        },
+        {
+          "member": "launch/LaunchRuntime.o",
+          "native_bytes": 2072,
+          "native_sha256": "b9d46f645772b43886a07a6bec0d541cd280650f44a86344cbd66b1ed2f64309"
+        }
+      ],
+      "profile": "old exact Swift state machine with real source-derived Objective-C constructor boundary",
+      "selected_for_original_rsp": false,
+      "swift_actor_isolation_verified": null,
+      "target": "obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/LaunchEngine.o",
+      "zip_bytes": 88481,
+      "zip_sha256": "e863b92422a7b9dbaa0f98262948be9a19329d19e2ed47987756dcfd9344c72d"
+    },
+    {
+      "artifact_id": 18383990079,
+      "canonical_credit": 0,
+      "manifest": "manifest.json",
+      "manifest_sha256": "4edfb72937fbdb2b9ca189ddad64df46547f503a54f3abbb67ad54945153c72c",
+      "native_bytes": 233744,
+      "native_member": "generated-profile-native/obj/BUILD_DIR/gen/flutter/impeller/entity/mtl/embed_mtl_entity_shaders.entity_shaders.o",
+      "native_sha256": "ec3d2791956edda63a188bb335f57689db062fba84813a6224a663177df8959f",
+      "physical_gpu_verified": false,
+      "profile": "generated-production-shader-alternate",
+      "raw_bytes": 234416,
+      "raw_member": "generated-profile-raw/obj/BUILD_DIR/gen/flutter/impeller/entity/mtl/embed_mtl_entity_shaders.entity_shaders.o",
+      "raw_sha256": "ac4914ab032b9242afe0a85d2eeaf1f52f7974e1496ed3012f5040ffa9d80a8c",
+      "selected_for_original_rsp": false,
+      "target": "obj/BUILD_DIR/gen/flutter/impeller/entity/mtl/embed_mtl_entity_shaders.entity_shaders.o",
+      "test_only": false,
+      "zip_bytes": 519050,
+      "zip_sha256": "281255b8e0ce85e5dbd88cd14d74c750015145dccde4291205c4a8fa5f0a1d82"
+    },
+    {
+      "artifact_id": 18383600841,
+      "canonical_credit": 0,
+      "manifest": "manifest.json",
+      "manifest_sha256": "5e6ca61060572a650919b0ccce76c81081394cca999cc629c2a8f69177333531",
+      "native_bytes": 22512,
+      "native_member": "generated-profile-native/obj/BUILD_DIR/gen/flutter/impeller/entity/mtl/embed_mtl_modern_entity_shaders.modern_shaders.o",
+      "native_sha256": "93be66f8b3aea3add9838afc1828b1b9109d4356baea0b170e1735aebb02fb1a",
+      "physical_gpu_verified": false,
+      "profile": "generated-production-shader-alternate",
+      "raw_bytes": 23184,
+      "raw_member": "generated-profile-raw/obj/BUILD_DIR/gen/flutter/impeller/entity/mtl/embed_mtl_modern_entity_shaders.modern_shaders.o",
+      "raw_sha256": "30c630051159ef8ca500328426d80b7c211f88b9628e4b449b0d3f80bcf10188",
+      "selected_for_original_rsp": false,
+      "target": "obj/BUILD_DIR/gen/flutter/impeller/entity/mtl/embed_mtl_modern_entity_shaders.modern_shaders.o",
+      "test_only": false,
+      "zip_bytes": 102795,
+      "zip_sha256": "ebd700f85483bd593f80d990dedf03642e149356a48ed87bf78e1ad042a2a7d7"
+    },
+    {
+      "artifact_id": 18383865480,
+      "canonical_credit": 0,
+      "manifest": "manifest.json",
+      "manifest_sha256": "b4e3d573781c439e5c9f2044dd27e91322c28e40be6922f483e257409c3b6aca",
+      "native_bytes": 13464,
+      "native_member": "generated-profile-native/obj/BUILD_DIR/gen/flutter/impeller/entity/mtl/embed_mtl_framebuffer_blend_entity_shaders.framebuffer_blend_shaders.o",
+      "native_sha256": "61a96a8701b9acf73dcd51fd3b643c68e388e846d9d88c6b73d663e27b0b8491",
+      "physical_gpu_verified": false,
+      "profile": "generated-production-shader-alternate",
+      "raw_bytes": 14176,
+      "raw_member": "generated-profile-raw/obj/BUILD_DIR/gen/flutter/impeller/entity/mtl/embed_mtl_framebuffer_blend_entity_shaders.framebuffer_blend_shaders.o",
+      "raw_sha256": "30bf5320a1cdd3915511feb4ccfac154960e974a230aea7157a361b9343a06af",
+      "selected_for_original_rsp": false,
+      "target": "obj/BUILD_DIR/gen/flutter/impeller/entity/mtl/embed_mtl_framebuffer_blend_entity_shaders.framebuffer_blend_shaders.o",
+      "test_only": false,
+      "zip_bytes": 87349,
+      "zip_sha256": "ee05fc8a47636b9fb2b083c0df233dc7f39f29e2c5ed0ce5086c6a5602b1a0fc"
+    },
+    {
+      "artifact_id": 18412673187,
+      "canonical_credit": 0,
+      "manifest": "manifest.json",
+      "manifest_sha256": "770e97b98bc10e5f12fad89137374b13234aad4217ade842a948cf6fa082331b",
+      "native_bytes": 11864,
+      "native_member": "generated-profile-native/obj/BUILD_DIR/gen/flutter/impeller/renderer/mtl/embed_mtl_compute_shaders.compute_shaders.o",
+      "native_sha256": "402a46d55c2077209d935e28913d014479ed902adc70a32e1e6ceb5bcba9779d",
+      "physical_gpu_verified": false,
+      "profile": "generated-compute-test-only",
+      "raw_bytes": 12544,
+      "raw_member": "generated-profile-raw/obj/BUILD_DIR/gen/flutter/impeller/renderer/mtl/embed_mtl_compute_shaders.compute_shaders.o",
+      "raw_sha256": "9277f287100bf7f43ed8bd2652c3a17152d2b7d84f3a82d7fe5739c068b5a534",
+      "selected_for_original_rsp": false,
+      "target": "obj/BUILD_DIR/gen/flutter/impeller/renderer/mtl/embed_mtl_compute_shaders.compute_shaders.o",
+      "test_only": true,
+      "zip_bytes": 41949,
+      "zip_sha256": "ac79462921e0c08c9070ff084ddc58976ae9bd296f8556e9792d34b8b776434d"
+    }
+  ],
+  "archive_summary": [
+    {
+      "complete": true,
+      "member_count": 44,
+      "ordered_member_sha256": "20415dcb7bb6f5e3151809d210a54db10cf82b600617805016dac0ef58e3c559",
+      "path": "obj/flutter/third_party/libjpeg-turbo/libjpeg.a"
+    },
+    {
+      "complete": true,
+      "member_count": 1,
+      "ordered_member_sha256": "36b126f7749806b04b03189770445e647a535d24558ca36365499c57028491c2",
+      "path": "obj/flutter/third_party/libjpeg-turbo/libsimd.a"
+    },
+    {
+      "complete": true,
+      "member_count": 3,
+      "ordered_member_sha256": "170a478fcebd18a747a36306abbd64abb5cb91ab96e831d41a477ef82c61d0fd",
+      "path": "obj/flutter/third_party/expat/libexpat.a"
+    },
+    {
+      "complete": true,
+      "member_count": 2,
+      "ordered_member_sha256": "f33889ddd33ba71ef0f826deeb9585d739d2817c6a78c0ba46f27340c3faf4ac",
+      "path": "obj/flutter/skia/modules/skcms/libskcms.a"
+    },
+    {
+      "complete": true,
+      "member_count": 24,
+      "ordered_member_sha256": "913a4b830bb3884647d53693d263a74a171c512bf1fe0c80ca9436df1bdd0a39",
+      "path": "obj/flutter/third_party/freetype2/libfreetype2.a"
+    },
+    {
+      "complete": true,
+      "member_count": 4,
+      "ordered_member_sha256": "aea8da8481e656e6fcc71dc43bfa2305fa8c81487e7fefdc065a45788c34789d",
+      "path": "obj/flutter/third_party/dart/runtime/libdart_aotruntime.a"
+    }
+  ],
+  "compact_checkpoint_provisional": true,
+  "engine": "89c39edfdfae2949f6806e4a315c0c08522238b7",
+  "expanded_order_sha256": "3e080ac837ef7ef6eef8a743dff0a47a88cc5abff2e0ba086968a039881526c2",
+  "expanded_slots": 3070,
+  "explicit_selection_sha256": "b99d728136044e521bca28152b16f31bef1c83d080aa952930699a162c5c5e87",
+  "graph_artifact_id": 18380045030,
+  "historical_compiler_commands": 3061,
+  "issues": [
+    {
+      "available_candidate_ids": [],
+      "reason": "missing",
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterAppDelegate.o"
+    },
+    {
+      "available_candidate_ids": [],
+      "reason": "missing",
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterEngine.o"
+    },
+    {
+      "available_candidate_ids": [],
+      "reason": "missing",
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterHeadlessDartRunner.o"
+    },
+    {
+      "available_candidate_ids": [],
+      "reason": "missing",
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterKeyboardInsetManager.o"
+    },
+    {
+      "available_candidate_ids": [],
+      "reason": "missing",
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterMetalLayer.o"
+    },
+    {
+      "available_candidate_ids": [],
+      "reason": "missing",
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterPlatformPlugin.o"
+    },
+    {
+      "available_candidate_ids": [],
+      "reason": "missing",
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterTextInputPlugin.o"
+    },
+    {
+      "available_candidate_ids": [],
+      "reason": "missing",
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterViewController.o"
+    },
+    {
+      "available_candidate_ids": [],
+      "reason": "missing",
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.accessibility_bridge.o"
+    },
+    {
+      "available_candidate_ids": [],
+      "reason": "missing",
+      "target": "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.vsync_waiter_ios.o"
+    },
+    {
+      "available_candidate_ids": [],
+      "reason": "missing",
+      "target": "obj/flutter/shell/platform/darwin/ios/flutter_framework_source.platform_view_ios.o"
+    },
+    {
+      "available_candidate_ids": [],
+      "reason": "missing",
+      "target": "obj/flutter/shell/platform/darwin/ios/flutter_framework_source.rendering_api_selection.o"
+    },
+    {
+      "available_candidate_ids": [],
+      "reason": "missing",
+      "target": "obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/AccessibilityFeatures.o"
+    },
+    {
+      "available_candidate_ids": [],
+      "reason": "missing",
+      "target": "obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/ConnectionCollection.o"
+    },
+    {
+      "available_candidate_ids": [],
+      "reason": "missing",
+      "target": "obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/DisplayLinkManager.o"
+    },
+    {
+      "available_candidate_ids": [],
+      "reason": "missing",
+      "target": "obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/LaunchEngine.o"
+    },
+    {
+      "available_candidate_ids": [],
+      "reason": "missing",
+      "target": "obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/SplashScreenManager.o"
+    },
+    {
+      "available_candidate_ids": [],
+      "reason": "missing",
+      "target": "obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/UIPressProxy.o"
+    },
+    {
+      "available_candidate_ids": [],
+      "reason": "missing",
+      "target": "obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/VSyncClient.o"
+    },
+    {
+      "available_candidate_ids": [],
+      "reason": "missing",
+      "target": "obj/BUILD_DIR/gen/flutter/impeller/renderer/mtl/embed_mtl_compute_shaders.compute_shaders.o"
+    },
+    {
+      "available_candidate_ids": [],
+      "reason": "missing",
+      "target": "obj/BUILD_DIR/gen/flutter/impeller/entity/mtl/embed_mtl_entity_shaders.entity_shaders.o"
+    },
+    {
+      "available_candidate_ids": [],
+      "reason": "missing",
+      "target": "obj/BUILD_DIR/gen/flutter/impeller/entity/mtl/embed_mtl_framebuffer_blend_entity_shaders.framebuffer_blend_shaders.o"
+    },
+    {
+      "available_candidate_ids": [],
+      "reason": "missing",
+      "target": "obj/BUILD_DIR/gen/flutter/impeller/entity/mtl/embed_mtl_modern_entity_shaders.modern_shaders.o"
+    },
+    {
+      "available_candidate_ids": [],
+      "reason": "missing",
+      "target": "obj/flutter/shell/platform/darwin/common/InternalFlutterSwiftCommon/Logger.o"
+    },
+    {
+      "available_candidate_ids": [],
+      "reason": "missing",
+      "target": "obj/flutter/shell/platform/darwin/common/InternalFlutterSwiftCommon/Tracing+TraceScope.o"
+    },
+    {
+      "available_candidate_ids": [],
+      "reason": "missing",
+      "target": "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.timeline_macos.o"
+    }
+  ],
+  "later_stage": {
+    "allow_coalescing": false,
+    "allow_partial_archive": false,
+    "original_six_archives_only": true,
+    "require_exact_native_sha_size_macho_platform": true,
+    "require_full_artifact_zip_sha_crc": true,
+    "require_inner_tar_sha_member_validation": true,
+    "zip_hydration_policy": "one verified artifact at a time; temporary native files only"
+  },
+  "link_command_sha256": "297d5472b9d3f8e3549a3375d8a799ce30d27c49e40416bf2d4c3a257135f6c8",
+  "link_permitted": false,
+  "metadata_plan_complete": false,
+  "metadata_plan_source_checkpoint": "d1eab18278773f57b3c1f39900cdb8bfb7a5514e",
+  "native_payload_bytes_selected": 1047961368,
+  "negative_tests": [
+    "changed compressed receipt",
+    "duplicate new slot",
+    "duplicate explicit selection",
+    "wrong replacement selector"
+  ],
+  "new_unique_slots_from_replacements": 0,
+  "original_rsp_entries": 2998,
+  "original_rsp_sha256": "c33d511ef1e471349f47078970dd443a3bc2aa70bd50d1e6376642647313957f",
+  "payload_admission_verified": false,
+  "profile_counts": {
+    "original": 2384,
+    "original-generated": 69,
+    "source-body-port-compact": 2,
+    "source-dependency-port": 1,
+    "source-header-c-linkage-replacement": 4,
+    "source-header-port": 246,
+    "source-header-port-native-only": 22,
+    "source-header-profile-compact": 313,
+    "source-include-port": 2,
+    "source-security-port": 1
+  },
+  "provisional_artifact_counts": 89,
+  "raw_and_native_retention_distinct": true,
+  "raw_lto_link_verified": false,
+  "replacement_selections": {
+    "obj/flutter/third_party/boringssl/src/crypto/bio/boringssl.socket_helper.o": "18413861245:078454ae54b4d967fa302b2e1c7701f002aa14d075769f7f6237b232e2d5c079:source-header-c-linkage-replacement",
+    "obj/flutter/third_party/dart/runtime/bin/libdart_builtin.file_macos.o": "18413861245:bb03361e3caeec260d606f67f9fe412d69f6f5c0dfa9834fc8bbba6cd47ad465:source-header-c-linkage-replacement",
+    "obj/flutter/third_party/dart/third_party/perfetto/src/src/base/base.pipe.o": "18413861245:772d0a74300face6e4f9bc0ecd67d1d490d66039a7d7e4922fde697753b4f289:source-header-c-linkage-replacement",
+    "obj/flutter/third_party/libcxx/src/filesystem/libcxx.operations.o": "18413861245:b67d2c68a38c5631a86dabeb8eb9fe43be2ec721463ab9b425b4c41ed432654f:source-header-c-linkage-replacement"
+  },
+  "required_target_count": 3070,
+  "selected_artifact_zip_bytes": 661488929,
+  "selected_original_canonical_count": 2453,
+  "selected_target_count": 3044,
+  "strict_link_verified": false,
+  "unrepresented_after_alternate_coverage": [
+    "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterAppDelegate.o",
+    "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterEngine.o",
+    "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterHeadlessDartRunner.o",
+    "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterKeyboardInsetManager.o",
+    "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterMetalLayer.o",
+    "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterPlatformPlugin.o",
+    "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterTextInputPlugin.o",
+    "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.FlutterViewController.o",
+    "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.accessibility_bridge.o",
+    "obj/flutter/shell/platform/darwin/ios/framework/Source/flutter_framework_source.vsync_waiter_ios.o",
+    "obj/flutter/shell/platform/darwin/ios/flutter_framework_source.platform_view_ios.o",
+    "obj/flutter/shell/platform/darwin/ios/flutter_framework_source.rendering_api_selection.o",
+    "obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/AccessibilityFeatures.o",
+    "obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/DisplayLinkManager.o",
+    "obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/SplashScreenManager.o",
+    "obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/VSyncClient.o",
+    "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.timeline_macos.o"
+  ]
+}

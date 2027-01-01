@@ -1,0 +1,182 @@
+[
+  {
+    "artifact_id": 18386421059,
+    "zip_bytes": 916348,
+    "zip_sha256": "c2b6d103cca3cfe614007e2b054f01b67d502796b2d3720977a707e1fcf5d5bb",
+    "manifest": "small-runtime-closure6-provenance.json",
+    "summary": "small-runtime-closure6-summary.json",
+    "profile": "original",
+    "accepted_targets": 6,
+    "expected_targets": [
+      "obj/flutter/third_party/dart/runtime/include/dart_api.dart_api_dl.o",
+      "obj/flutter/third_party/expat/expat/lib/libexpat.xmlparse.o",
+      "obj/flutter/third_party/expat/expat/lib/libexpat.xmlrole.o",
+      "obj/flutter/third_party/expat/expat/lib/libexpat.xmltok.o",
+      "obj/flutter/third_party/wuffs/release/c/wuffs.wuffs-v0.3.o",
+      "obj/BUILD_DIR/gen/flutter/third_party/dart/runtime/libdart_aotruntime.version.o"
+    ]
+  },
+  {
+    "artifact_id": 18388566634,
+    "zip_bytes": 536136,
+    "zip_sha256": "bf5ed07a3069ca0f9dae036a56736e149ee9fce70e4e01afbff71be678afdf91",
+    "manifest": "assets3-bounded-provenance.json",
+    "summary": "assets3-bounded-summary.json",
+    "profile": "original",
+    "accepted_targets": 2,
+    "expected_targets": [
+      "obj/flutter/assets/assets.asset_manager.o",
+      "obj/flutter/assets/assets.native_assets.o"
+    ],
+    "expected_nonaccepted_targets": [
+      "obj/flutter/assets/assets.directory_asset_bundle.o"
+    ]
+  },
+  {
+    "artifact_id": 18389275533,
+    "zip_bytes": 687421,
+    "zip_sha256": "c7890832d78c52e25c0282fb0c9f17614a35245ff817f6d80896896e26213cc7",
+    "manifest": "assets3-bounded-provenance.json",
+    "summary": "assets3-bounded-summary.json",
+    "profile": "original",
+    "accepted_targets": 1,
+    "expected_targets": [
+      "obj/flutter/assets/assets.directory_asset_bundle.o"
+    ]
+  },
+  {
+    "artifact_id": 18391510416,
+    "zip_bytes": 1928443,
+    "zip_sha256": "965420b3f9d3f4408b86b8941ad9cf04d794670e59fa4a5f2dadabd05ca027b1",
+    "manifest": "dart-vm-root98-128-packed-provenance.json",
+    "summary": "dart-vm-root98-128-packed-summary.json",
+    "profile": "source-header-port",
+    "accepted_targets": 3,
+    "expected_targets": [
+      "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.thread.o",
+      "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.zone.o",
+      "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.thread_stack_resource.o"
+    ]
+  },
+  {
+    "artifact_id": 18390419019,
+    "zip_bytes": 434511,
+    "zip_sha256": "854d1c26c3f9f151bc954216f4d1ee4057041ab9f6c4b734e4d9447e8988af1f",
+    "manifest": "dart-vm-root98-128-packed-provenance.json",
+    "summary": "dart-vm-root98-128-packed-summary.json",
+    "profile": "source-header-port",
+    "accepted_targets": 2,
+    "expected_targets": [
+      "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.raw_object.o",
+      "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.visitor.o"
+    ]
+  },
+  {
+    "artifact_id": 18390009875,
+    "zip_bytes": 457447,
+    "zip_sha256": "3a3bda8da4e1acb495a9fd62ea1019885ad25df48b1202635c6481e9ff8a7af0",
+    "manifest": "dart-vm-root98-128-packed-provenance.json",
+    "summary": "dart-vm-root98-128-packed-summary.json",
+    "profile": "source-header-port",
+    "accepted_targets": 4,
+    "expected_targets": [
+      "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.thread_pool.o",
+      "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.thread_registry.o",
+      "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.thread_interrupter.o",
+      "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.thread_state.o"
+    ]
+  },
+  {
+    "artifact_id": 18391127368,
+    "zip_bytes": 773458,
+    "zip_sha256": "c0873d0c4db95ef9c055a52950ffe66ae211e201d751bd8beb1f1cce778dc033",
+    "manifest": "dart-vm-root98-128-packed-provenance.json",
+    "summary": "dart-vm-root98-128-packed-summary.json",
+    "profile": "source-header-port",
+    "accepted_targets": 3,
+    "expected_targets": [
+      "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.stack_frame.o",
+      "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.stack_trace.o",
+      "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.reverse_pc_lookup_cache.o"
+    ]
+  },
+  {
+    "artifact_id": 18391792819,
+    "zip_bytes": 760735,
+    "zip_sha256": "d7ddfa7e9587015c28e5b74052684b521a5fc14abe5f739d839d99d6760ea291",
+    "manifest": "dart-vm-root98-128-packed-provenance.json",
+    "summary": "dart-vm-root98-128-packed-summary.json",
+    "profile": "source-header-port",
+    "accepted_targets": 4,
+    "expected_targets": [
+      "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.symbols.o",
+      "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.resolver.o",
+      "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.unicode.o",
+      "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.unicode_data.o"
+    ]
+  },
+  {
+    "artifact_id": 18391542325,
+    "zip_bytes": 454941,
+    "zip_sha256": "3a6a09a7c8582038bd9de537fcf4e9d9c5b766a3f79746c132345bf6829242ab",
+    "manifest": "dart-vm-root98-128-packed-provenance.json",
+    "summary": "dart-vm-root98-128-packed-summary.json",
+    "profile": "source-header-port",
+    "accepted_targets": 2,
+    "expected_targets": [
+      "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.token_position.o",
+      "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.zone_text_buffer.o"
+    ]
+  },
+  {
+    "artifact_id": 18391977576,
+    "zip_bytes": 391783,
+    "zip_sha256": "1512175b50bbb180f65ed377b673a83d102038e6544dca55e3c44dba10ba4b59",
+    "manifest": "dart-os-macos-native-only-provenance.json",
+    "summary": "dart-os-macos-native-only-summary.json",
+    "profile": "source-header-port",
+    "accepted_targets": 1,
+    "expected_targets": [
+      "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.os_macos.o"
+    ]
+  },
+  {
+    "artifact_id": 18391339549,
+    "zip_bytes": 622866,
+    "zip_sha256": "7dd29ba1ba074ebb19ca3fd9daf59d9c70934a65536eaf0efec825f30ea08170",
+    "manifest": "dart-timeline-native-only-provenance.json",
+    "summary": "dart-timeline-native-only-summary.json",
+    "profile": "source-header-port",
+    "accepted_targets": 1,
+    "expected_targets": [
+      "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.timeline.o"
+    ]
+  },
+  {
+    "artifact_id": 18392763120,
+    "zip_bytes": 1148104,
+    "zip_sha256": "9e4d0c18eaa0bc9aaee78c46bd0b57754ba23f75b67b0f7ef93d6b433ec7ba42",
+    "manifest": "dart-vm-root98-128-packed-provenance.json",
+    "summary": "dart-vm-root98-128-packed-summary.json",
+    "profile": "source-header-port",
+    "accepted_targets": 3,
+    "expected_targets": [
+      "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.service.o",
+      "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.service_event.o",
+      "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.service_isolate.o"
+    ]
+  },
+  {
+    "artifact_id": 18392454442,
+    "zip_bytes": 506124,
+    "zip_sha256": "b54ae330553c606a13d6f5521d405c944939472655ee1dda514aa7edce372ef3",
+    "manifest": "dart-vm-root98-128-packed-provenance.json",
+    "summary": "dart-vm-root98-128-packed-summary.json",
+    "profile": "source-header-port",
+    "accepted_targets": 2,
+    "expected_targets": [
+      "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.raw_object_fields.o",
+      "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.tags.o"
+    ]
+  }
+]
