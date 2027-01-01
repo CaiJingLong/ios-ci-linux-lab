@@ -1,0 +1,102 @@
+name: Preserve audited Engine experiment releases r1
+on:
+  push:
+    branches: [lab-release-preservation-r1]
+    paths: [.github/workflows/lab-release-preservation-r1.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'CaiJingLong/ios-ci-linux-lab'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Audit, extract and verify draft then publish exact prereleases
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib,subprocess,json,hashlib,zipfile,os,sys,re,struct
+          repo=os.environ['GITHUB_REPOSITORY']; assert repo=='CaiJingLong/ios-ci-linux-lab'
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'lab-release-preservation';root.mkdir()
+          def sh(*v): return subprocess.check_output(v)
+          def sha(v):return hashlib.sha256(v).hexdigest()
+          def verify_text(b):
+           s=b.decode('utf-8')
+           assert not re.search(r'(?i)gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|https?://[^\\\s"<>]+[?&](?:sig|token|signature)=[^\\\s"<>]+',s)
+           return b
+          def grab(artifact,run,head,size,digest):
+           m=json.loads(sh('gh','api',f'repos/{repo}/actions/artifacts/{artifact}'))
+           assert m['workflow_run']['id']==run and m['workflow_run']['head_sha']==head and m['size_in_bytes']==size and m['digest']=='sha256:'+digest and not m['expired']
+           p=root/f'{artifact}.zip'
+           with p.open('wb') as out: subprocess.run(['gh','api',f'repos/{repo}/actions/artifacts/{artifact}/zip'],stdout=out,check=True)
+           b=p.read_bytes();assert len(b)==size and sha(b)==digest
+           z=zipfile.ZipFile(p);assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+           return z,{'artifact_id':artifact,'run_id':run,'head_sha':head,'source_zip_bytes':size,'source_zip_sha256':digest,'source_action_url':f'https://github.com/{repo}/actions/runs/{run}'}
+          def emit_zip(path,z,selected,version):
+           assert len(selected)==len(set(selected));rows=[]
+           with zipfile.ZipFile(path,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as out:
+            for name in sorted(selected):
+             assert name in z.namelist() and not name.startswith('/') and '..' not in pathlib.PurePosixPath(name).parts
+             b=z.read(name)
+             if name!='compiler/gen_snapshot':verify_text(b)
+             info=zipfile.ZipInfo(name,(1980,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;info.create_system=3;info.external_attr=(0o100755 if name=='compiler/gen_snapshot' else 0o100644)<<16;out.writestr(info,b,compresslevel=9)
+             rows.append({'member':name,'bytes':len(b),'sha256':sha(b)})
+           with zipfile.ZipFile(path) as out:
+            assert out.testzip() is None and sorted(out.namelist())==sorted(selected)
+           return {'name':path.name,'bytes':path.stat().st_size,'sha256':sha(path.read_bytes()),'members':rows}
+          def prep(tag,title,head,body,items):
+           d=root/tag;d.mkdir()
+           desc=[]
+           for name,z,selected,source in items:
+            fact=emit_zip(d/name,z,selected,'1');fact['source']=source;fact['omitted_source_members']=sorted(set(z.namelist())-set(selected));desc.append(fact)
+           manifest={'schema':'lab-engine-release-provenance-v1','tag':tag,'title':title,'target_commitish':head,'experimental':True,'latest':False,'source_artifacts_preserved':True,'release_assets':desc,'no_sdk_or_os_payloads':True,'no_runtime_claim':True}
+           p=d/'PROVENANCE.json';p.write_text(json.dumps(manifest,indent=2,sort_keys=True)+'\n')
+           return d,manifest,title,head,body
+          compiler,comp_src=grab(18418742245,53180687544,'fcbe292808fae4e47170931daa95c03207d38d27',1771583,'c3f67ac9f05564f13466a59296ed9d5e7f42479f56f837e61190f7abf0ae0414')
+          c=json.loads(compiler.read('source-built-compiler-receipt.json'))
+          assert c['actual_source_build'] and c['apple_sdk_used']==False and c['host']=='linux-x64' and c['flutter_version']=='3.47.9'
+          exe=compiler.read('compiler/gen_snapshot');assert len(exe)==4665000 and sha(exe)=='eba543e413d2eb91de567d46c7e9f5fc42df8793b85f882a11f9ac1b0e9479ed' and exe[:4]==b'\x7fELF' and struct.unpack_from('<H',exe,18)[0]==62
+          lic=c['actual_output_licenses'];assert set(lic)=={'compiler/licenses/LICENSE.'+x for x in ['apple-libc-qsort','boringssl','dart-sdk','double-conversion','icu','zlib']}
+          for n,h in lic.items():assert sha(compiler.read(n))==h
+          tool_members=['compiler/gen_snapshot','compiler/build.json','source-built-compiler-receipt.json','gen-snapshot-version.txt','gen-snapshot-help.txt','actual-cipd-instance-pins.json','actual-old-gen-snapshot-args.gn','audited-xcross-pins.txt','host-dart-revision.txt','host-dart-version.txt','xcross-source-commit.txt']+list(lic)
+          sdk,sdk_src=grab(18417914321,53181088832,'9b1736f4a82b75532d7d6f3f5a2284846367a1e5',35109,'be94cfa1365695ab95690a0c7ae94c504d3f9dbf7e371a5b49f1df2a0213348e')
+          s=json.loads(sdk.read('old3479-final-framework-apple-sdk-validation-summary.json'))
+          assert s['no_sdk_files_exported'] and s['no_mac_engine_build'] and s['no_runtime_claim'] and s['actual_import_provider_matches']==931 and s['actual_import_strength_matches']==931
+          strict,strict_src=grab(18417144622,53179276082,'bb147286618c240a9131707092fa45257552949c',14663935,'be394ac8b50ec85db76b63d73597648debeff546bc52d6c23d997e597b56bb6f')
+          for profile in ['production-without-compute-test','original-test-inclusive']:
+           m=json.loads(strict.read(profile+'.candidate-macho-metadata.json'));assert m['native_candidate_structural_core_ok'] and m['actual_dynamic_import_count']==931 and m['actual_export_count']==567 and not m['dynamic_lookup_import_present']
+           assert strict.read(profile+'.stderr')==b''
+          sdk_members=['old3479-final-framework-apple-sdk-validation-summary.json','actual-931-import-provider-facts.json','actual-prior-63-sdk-reference-facts.json','actual-public-consumer-proof.json','actual-original-package-zip-receipt.json','actual-sdk-version.json']
+          strict_members=['strict-summary.json','production-without-compute-test.candidate-macho-metadata.json','original-test-inclusive.candidate-macho-metadata.json','overlay-reselection.json','snapshot-restored.json']
+          groups=[
+           prep('lab-engine-v3.47.9-pure-linux-toolchain-r1','Flutter 3.47.9 | Pure Linux toolchain | r1',comp_src['head_sha'],'Experimental source-built Linux x86_64 gen_snapshot targeting iOS ARM64 release. No Apple SDK, no device runtime claim. Six upstream linked-code license notices included. Source/pins: source-built-compiler-receipt.json, exact Dart revision and pinned https://github.com/arxdeus/xcross_gen_snapshot/tree/71b6a479369a4a43dbf81d537450c16376bd570b. Extracted from original verified Actions artifact; no recompilation.',[('gen-snapshot-linux-x64-ios-arm64.zip',compiler,tool_members,comp_src)]),
+           prep('lab-engine-v3.47.9-pure-linux-validation-r1','Flutter 3.47.9 | Pure Linux validation evidence | r1',strict_src['head_sha'],'Experimental validation facts only. Both Linux strict linker profiles resolved all symbols. Separate Apple-host official SDK comparison confirms unchanged Linux-built Framework: 931/931 import provider and strength checks. No SDK files, no Apple-built tools, no copied interface stubs, no runtime or physical-device guarantee. Original source artifacts remain intact.',[('strict-linux-facts.zip',strict,strict_members,strict_src),('apple-sdk-static-reference-facts.zip',sdk,sdk_members,sdk_src)])
+          ]
+          for d,manifest,title,head,body in groups:
+           tag=manifest['tag']
+           # Ref/release preflight prohibits replacing any existing release/revision.
+           assert tag not in {r['tagName'] for r in json.loads(sh('gh','release','list','--repo',repo,'--limit','100','--json','tagName'))}
+           assert subprocess.run(['gh','api',f'repos/{repo}/git/ref/tags/{tag}'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode!=0
+           assets=sorted(d.iterdir());expected={p.name:(p.stat().st_size,sha(p.read_bytes())) for p in assets}
+           subprocess.run(['gh','release','create',tag,'--repo',repo,'--target',head,'--title',title,'--notes',body,'--draft','--prerelease','--latest=false'],check=True)
+           subprocess.run(['gh','release','upload',tag,'--repo',repo]+[str(p) for p in assets],check=True)
+           r=json.loads(sh('gh','release','view',tag,'--repo',repo,'--json','isDraft,isPrerelease,assets,tagName,url,targetCommitish'))
+           assert r['isDraft'] and r['isPrerelease'] and r['tagName']==tag and r['targetCommitish']==head
+           verify=d/'readback';verify.mkdir()
+           subprocess.run(['gh','release','download',tag,'--repo',repo,'--dir',str(verify),'--pattern','*'],check=True)
+           assert {p.name:(p.stat().st_size,sha(p.read_bytes())) for p in verify.iterdir()}==expected
+           subprocess.run(['gh','release','edit',tag,'--repo',repo,'--draft=false','--prerelease','--latest=false'],check=True)
+           published=json.loads(sh('gh','release','view',tag,'--repo',repo,'--json','isDraft,isPrerelease,tagName,url,targetCommitish'))
+           assert not published['isDraft'] and published['isPrerelease'] and published['targetCommitish']==head
+           for name,(size,digest) in sorted(expected.items()):
+            f=verify/('public-'+name)
+            subprocess.run(['curl','--fail','--silent','--show-error','--location','--retry','5','--retry-all-errors','--output',str(f),f'https://github.com/{repo}/releases/download/{tag}/{name}'],check=True)
+            assert f.stat().st_size==size and sha(f.read_bytes())==digest
+            print('PUBLIC_READBACK',tag,name,size,digest,flush=True)
+           print('RELEASE_VERIFIED',published['url'],head,flush=True)
+          
+          PY
