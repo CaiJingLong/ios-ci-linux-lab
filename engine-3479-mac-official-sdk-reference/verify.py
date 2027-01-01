@@ -104,6 +104,7 @@ with tarfile.open(tarpath,mode="r:") as z:
      refs[name]["weak" if u["weak_reference"] else "strong"]+=1
      refs[name]["actual_targets"].append(m.name)
 assert counts=={"native-slot":3070,"original-archive":6,"explicit-support":4,"admission-proof":5}
+write("snapshot-native-restoration-before-apple-ar.json",{"snapshot":snapmeta,"receipt_sha256":H(rraw),"packed_sha256":F(packed),"tar_sha256":F(tarpath),"member_count":sum(counts.values()),"verified_kinds":dict(counts),"all_regular_member_hashes_verified":True,"all_native_platform_minimum_verified":True,"mac_engine_rebuild":False})
 # Do not derive a new order. Preserve the exact production relative response path sequence.
 stage=root/"stage";original=(root/"proof/original.rsp").read_bytes();production=(root/"proof/production-without-compute-test.rsp").read_bytes()
 assert H(original)=="c33d511ef1e471349f47078970dd443a3bc2aa70bd50d1e6376642647313957f"
@@ -115,21 +116,27 @@ assert len(set(orig))==2998 and all((stage/n).is_file() for n in orig)
 archive=json.loads((root/"proof/archive-receipt.json").read_text())
 assert archive["all_original_archives_reconstructed"] and archive["archive_count"]==6
 ap=[r for r in members if r["kind"]=="original-archive"]
+apple_archive_lists=[]
 for r,a in zip(ap,archive["archives"]):
  path=root/r["path"];assert F(path)==a["archive_sha256"] and path.stat().st_size==a["archive_bytes"]
  listing=got("apple-ar-list-"+path.name,["xcrun","ar","t",path]).splitlines()
- assert listing==a["listing"] and a["all_member_readbacks_verified"]
+ # BSD/Apple ar t lists the Darwin archive symbol index that LLVM ar t omits.
+ # Only a single leading recognized symbol-index pseudo-member is normalized.
+ pseudo=listing[0] if listing and listing[0] in ("__.SYMDEF","__.SYMDEF SORTED") else None
+ normalized=listing[1:] if pseudo else listing
+ assert normalized==a["listing"] and a["all_member_readbacks_verified"]
+ apple_archive_lists.append({"archive":r["path"],"actual_archive_sha256":F(path),"apple_ar_symbol_index_pseudo_member":pseudo,"actual_object_member_count":len(normalized),"exact_previous_order":True})
 companions=[root/r["path"] for r in members if r["kind"]=="explicit-support"]
 assert [p.name for p in companions]==["18381076084-ConnectionCollection-0.o","18413747983-LaunchEngine-0.o","18382007538-Logger-0.o","18379281297-Tracing+TraceScope-0.o"]
 rsp=W/"production-native.rsp";rsp.write_text("\n".join(str(stage/n) for n in prod)+"\n")
 metadata=json.loads((root/"proof/metadata-selection.json").read_text())
 assert metadata["engine"]==ENGINE and metadata["native_original_slots"]==3057 and metadata["alternate_slots"]==13 and metadata["canonical_eligible"]==2453
-write("actual-snapshot-restoration.json",{"snapshot":snapmeta,"receipt_sha256":H(rraw),"packed_sha256":F(packed),"tar_sha256":F(tarpath),"exact_members":dict(counts),"original_rsp_sha256":H(original),"production_rsp_sha256":H(production),"absolute_rsp_sha256":F(rsp),"all_6_archive_lists_verified":True,"no_objects_recompiled":True,"actual_prior_63_undefined":refs})
+write("actual-snapshot-restoration.json",{"snapshot":snapmeta,"receipt_sha256":H(rraw),"packed_sha256":F(packed),"tar_sha256":F(tarpath),"exact_members":dict(counts),"original_rsp_sha256":H(original),"production_rsp_sha256":H(production),"absolute_rsp_sha256":F(rsp),"all_6_archive_lists_verified":True,"apple_archive_lists":apple_archive_lists,"no_objects_recompiled":True,"actual_prior_63_undefined":refs})
 # Official linker/SDK on THIS Apple host. Original explicit library/framework order comes from prior pinned driver.
 assert got("host-arch",["uname","-m"])=="arm64"
 got("xcode-version",["xcodebuild","-version"])
 sdk=got("actual-sdk-path",["xcrun","--sdk","iphoneos","--show-sdk-path"]);version=got("actual-sdk-version",["xcrun","--sdk","iphoneos","--show-sdk-version"])
-ld=got("actual-apple-ld",["xcrun","--sdk","iphoneos","--find","ld"]);clang=got("actual-apple-clang",["xcrun","--sdk","iphoneos","--find","clang"]);cmd("actual-ld-version",[ld,"-v"])
+ld=got("actual-apple-ld",["xcrun","--sdk","iphoneos","--find","ld"]);clang=got("actual-apple-clang",["xcrun","--sdk","iphoneos","--find","clang"]);cmd("actual-ld-version",[ld,"-v"]);cmd("actual-apple-ld-help",[ld,"-help"])
 driver=json.loads(diag.read("driver.json"))
 flags=driver["explicit_framework_and_library_order"]
 assert flags[:2]==["libdl","libpthread"] and len(flags)==19
@@ -145,7 +152,7 @@ if target_info["exit"]==0:
 swift_search=[x for d in swift_dirs for x in ("-L",d)]
 # Exact pinned public LLVM export list from prior old driver, not an SDK file.
 url="https://llvm.googlesource.com/llvm-project/libcxxabi/+/a4dda1589d37a7e4b4f7a81ebad01b1083f2e726/lib/new-delete.exp?format=TEXT"
-with urllib.request.urlopen(url,timeout=60) as f:b=base64.b64decode(f.read())
+b=base64.b64decode(subprocess.check_output(["curl","-fLsS","--retry","2","--max-time","120",url],timeout=150))
 assert H(b)=="c91e6574491b8b45f003e85a18f201b4ad3df976b4294fd609295a5df67b1a11"
 exp=W/"new-delete.exp";exp.write_bytes(b)
 common=[ld,"-dylib","-arch","arm64","-platform_version","ios","15.0",version,"-syslibroot",sdk,"-install_name","@rpath/Flutter.framework/Flutter","-application_extension","-dead_strip","-unexported_symbols_list",exp,"-undefined","error","-filelist",rsp,"-why_load"]
