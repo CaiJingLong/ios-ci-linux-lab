@@ -1,0 +1,29 @@
+name: Archive unique current pure Linux release-only reconstruction facts
+on:
+  push:
+    branches: [release-current-3503-replay-validation-r1]
+    paths: ['.github/workflows/release-current-3503-replay-validation-r1.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish-facts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify owner draft and exact facts-only receipt bytes, public prerelease verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m py_compile release-current-3503-replay-validation-r1/publish.py
+          python3 -u release-current-3503-replay-validation-r1/publish.py "$RUNNER_TEMP/current-replay-validation" lab-output/current-replay-validation
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: current-3503-replay-validation-release-receipt
+          path: lab-output/current-replay-validation
+          if-no-files-found: warn
+          retention-days: 30
