@@ -17,10 +17,10 @@ jobs:
       - name: Build old exact source-compatible AX and Splash ports
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash engine-3479-accessibility-splash/build.sh
+        run: bash engine-3479-accessibility-splash/correct-selector.sh
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: old-accessibility-splash-real-source-ports
-          path: lab-output/swift-splash-port
+          name: old-accessibility-selector-corrected-native
+          path: lab-output/ax-selector
           retention-days: 90

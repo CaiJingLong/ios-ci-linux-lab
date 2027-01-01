@@ -11,7 +11,7 @@ NSArray *VerifyNames(FlutterAccessibilityFeatures *f) {
   (void)[FlutterAccessibilityFeatures reduceMotionStatusDidChangeNotification];
   (void)[FlutterAccessibilityFeatures boldTextStatusDidChangeNotification];
   (void)[FlutterAccessibilityFeatures darkerSystemColorsStatusDidChangeNotification];
-  (void)[FlutterAccessibilityFeatures onOffSwitchLabelsStatusDidChangeNotification];
+  (void)[FlutterAccessibilityFeatures onOffSwitchLabelsDidChangeNotification];
   (void)[FlutterAccessibilityFeatures videosAutoPlayStatusDidChangeNotification];
   if (@available(iOS 18.0,*)) {
     (void)[FlutterAccessibilityFeatures animatedImagesAutoPlayStatusDidChangeNotification];

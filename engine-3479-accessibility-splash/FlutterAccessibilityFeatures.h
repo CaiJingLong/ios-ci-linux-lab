@@ -22,7 +22,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (BOOL)isBoldTextEnabled;
 + (NSString*)darkerSystemColorsStatusDidChangeNotification;
 - (BOOL)isDarkerSystemColorsEnabled;
-+ (NSString*)onOffSwitchLabelsStatusDidChangeNotification;
++ (NSString*)onOffSwitchLabelsDidChangeNotification;
 - (BOOL)isOnOffSwitchLabelsEnabled;
 + (NSString*)videosAutoPlayStatusDidChangeNotification;
 - (BOOL)isVideosAutoPlayEnabled;

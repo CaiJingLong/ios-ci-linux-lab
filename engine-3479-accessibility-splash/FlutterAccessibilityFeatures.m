@@ -34,7 +34,7 @@
     [FlutterAccessibilityFeatures reduceMotionStatusDidChangeNotification],
     [FlutterAccessibilityFeatures boldTextStatusDidChangeNotification],
     [FlutterAccessibilityFeatures darkerSystemColorsStatusDidChangeNotification],
-    [FlutterAccessibilityFeatures onOffSwitchLabelsStatusDidChangeNotification],
+    [FlutterAccessibilityFeatures onOffSwitchLabelsDidChangeNotification],
     [FlutterAccessibilityFeatures videosAutoPlayStatusDidChangeNotification],
   ]];
   FLUTTER_AX_IF_NEW {
@@ -64,7 +64,7 @@
 - (BOOL)isBoldTextEnabled { return UIAccessibilityIsBoldTextEnabled(); }
 + (NSString*)darkerSystemColorsStatusDidChangeNotification { return UIAccessibilityDarkerSystemColorsStatusDidChangeNotification; }
 - (BOOL)isDarkerSystemColorsEnabled { return UIAccessibilityDarkerSystemColorsEnabled(); }
-+ (NSString*)onOffSwitchLabelsStatusDidChangeNotification { return UIAccessibilityOnOffSwitchLabelsDidChangeNotification; }
++ (NSString*)onOffSwitchLabelsDidChangeNotification { return UIAccessibilityOnOffSwitchLabelsDidChangeNotification; }
 - (BOOL)isOnOffSwitchLabelsEnabled { return UIAccessibilityIsOnOffSwitchLabelsEnabled(); }
 + (NSString*)videosAutoPlayStatusDidChangeNotification { return UIAccessibilityVideoAutoplayStatusDidChangeNotification; }
 - (BOOL)isVideosAutoPlayEnabled { return UIAccessibilityIsVideoAutoplayEnabled(); }
