@@ -1,9 +1,9 @@
-name: Old eleven remaining measured Darwin targets with actual legacy display interfaces
+name: Old exact geometry and iOS 16 class availability source corrections
 on:
   push:
-    branches: [engine-3479-native-darwin-last11]
+    branches: [engine-3479-geometry-availability-repair-v1]
     paths:
-      - 'engine-3479-native-darwin-last11/**'
+      - 'engine-3479-geometry-availability-repair/**'
       - '.github/workflows/engine-3479-native-darwin-last11.yml'
 permissions:
   contents: read
@@ -111,20 +111,27 @@ jobs:
           18414282215 prior-old-display-vsync 76166c2a03fc5233a9aa0b6e965fbdf9d800e22a9cf91823526153229980e16b
           18414191844 prior-darwin-ready10 12e890cb09884b5965bdd882de1942bc043ffd8caf232f98fdf7f5c16d4d9f25
           RECEIPTS
-      - name: Compile eleven exact remaining Darwin targets
+      - name: Verify exact prior selected geometry rows and independent source proof
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          python3 -m py_compile engine-3479-native-darwin-last11/{compile,patch-public-and-source,restore-actual-tail-swift}.py
-          set +e
-          bash engine-3479-native-darwin-last11/build.sh
-          rc=$?
-          set -e
-          out="lab-output/engine-3479-native-darwin-last11"
-          test "$(git hash-object engine-3479-flutter-runtime-native/pack-verified.py)" = d4fae241b302d43d4cd23ac5f73e4ea2cad62a15
-          if test -f "$out/darwin-last-native-summary.json"; then
-            python3 engine-3479-flutter-runtime-native/pack-verified.py "$out" darwin-last-native
-          fi
-          exit "$rc"
+          while read -r id name size digest; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" | jq -e --argjson id "$id" --argjson n "$size" --arg h "sha256:$digest" '.id==$id and .expired==false and .size_in_bytes==$n and .digest==$h'
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$name.zip"
+            echo "$digest  $RUNNER_TEMP/$name.zip" | sha256sum -c
+            unzip -tq "$RUNNER_TEMP/$name.zip"
+          done <<'GEOMETRY'
+          18414895982 prior-geometry-last11 5674052 69e35c3afc611f31bb9704d5ecf30c9c730c138d4fa67bc81e40735a672dbacb
+          18379829652 prior-geometry-skia 1607031 241258da8652debc1c2f1abbe7ccda36cc0bd0bbc31d48f41505d1836394d728
+          18327559234 prior-geometry-public 437840 3feae8e92f11df5f46227fb1620d6fbe52f686a80c2eefa37475c17fb6c5c8d6
+          GEOMETRY
+      - name: Recompile six exact old source targets, verify control and corrected actual native symbol strength
+        run: |
+          set -euo pipefail
+          python3 -m py_compile engine-3479-geometry-availability-repair/{compile,restore-skia-profile}.py
+          bash -n engine-3479-geometry-availability-repair/build.sh
+          bash engine-3479-geometry-availability-repair/build.sh
       - name: Validate new compressed staging against allocated budget
         id: cap
         if: always()
@@ -132,7 +139,7 @@ jobs:
           set -euo pipefail
           python3 - <<'PY'
           import pathlib
-          out=pathlib.Path("lab-output/engine-3479-native-darwin-last11")
+          out=pathlib.Path("lab-output/engine-3479-geometry-availability-repair")
           files=[p for p in out.rglob("*") if p.is_file()]
           total=sum(p.stat().st_size for p in files)
           assert files and total+len(files)*512<=80_000_000,(total,len(files))
@@ -142,7 +149,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always() && steps.cap.outputs.safe == 'true'
         with:
-          name: engine-3479-native-darwin-last11
-          path: lab-output/engine-3479-native-darwin-last11
+          name: older-geometry-availability-six-source-corrections
+          path: lab-output/engine-3479-geometry-availability-repair
           retention-days: 90
           if-no-files-found: error
