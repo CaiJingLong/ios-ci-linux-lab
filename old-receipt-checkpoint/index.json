@@ -2,11 +2,17 @@
   "schema": "old-flutter-engine-compact-receipt-index-v1",
   "engine": "89c39edfdfae2949f6806e4a315c0c08522238b7",
   "base_target_slots": 2729,
-  "new_unique_slots": 308,
-  "unique_total": 3037,
+  "new_unique_slots": 315,
+  "unique_total": 3044,
   "unique_denominator": 3070,
-  "retained_old_counted_zip_bytes": 673639151,
+  "retained_old_counted_zip_bytes": 674967064,
   "additional_replacement_zip_bytes": 986875,
+  "selected_profile_receipt_diagnostic": {
+    "original_unresolved": 847,
+    "selected_unresolved": 846,
+    "selected_exact_stock_observed": 661,
+    "selected_unobserved": 185
+  },
   "alternate_swift_slots_not_counted": [
     "Logger",
     "Tracing+TraceScope",
@@ -144,6 +150,26 @@
       "gzip_bytes": 11853,
       "gzip_sha256": "971730133fcf09da6d53b4dd7f35ae14fe583c39622b0f76472a132fe68573b9",
       "path": "18413861245.json.gz"
+    },
+    {
+      "artifact_id": 18413444790,
+      "artifact_zip_bytes": 481651,
+      "artifact_zip_sha256": "7164c03873b5ce991f537a055b6a16550a07aeda0a44d282aca3543378a3e495",
+      "manifest": "darwin-public-tail-native-provenance.json",
+      "target_slots": 1,
+      "gzip_bytes": 2992,
+      "gzip_sha256": "210db815162d341f2f873b344e757ccccfd98a2b801cbfdf56484ffa3a92deca",
+      "path": "18413444790.json.gz"
+    },
+    {
+      "artifact_id": 18412854047,
+      "artifact_zip_bytes": 846262,
+      "artifact_zip_sha256": "797eb95a93586fab24fe9a0f244d12ff3241d81e9cd0f209d97da7122758bdf8",
+      "manifest": "darwin-swift-consumers-native-provenance.json",
+      "target_slots": 6,
+      "gzip_bytes": 4381,
+      "gzip_sha256": "484bd6fe35842cc0bfd39771ded2eefda60767c1d98855a329c08255ec8771c7",
+      "path": "18412854047.json.gz"
     }
   ]
 }
