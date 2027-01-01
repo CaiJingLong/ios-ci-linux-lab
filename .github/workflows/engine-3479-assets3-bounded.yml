@@ -1,7 +1,7 @@
-name: Flutter 3.47.9 original assets source-set native batch from retained graph
+name: Flutter 3.47.9 exact directory asset retention replay (one object)
 on:
   push:
-    branches: [engine-3479-assets3-bounded]
+    branches: [engine-3479-asset-directory-retention-replay]
     paths:
       - 'engine-3479-assets3-bounded/**'
       - '.github/workflows/engine-3479-assets3-bounded.yml'
@@ -28,7 +28,7 @@ jobs:
           echo "5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e  $RUNNER_TEMP/older-graph.zip" | sha256sum -c
           unzip -tq "$RUNNER_TEMP/older-graph.zip"
           unzip -q "$RUNNER_TEMP/older-graph.zip" -d "$RUNNER_TEMP/engine-3479-verified-plan"
-      - name: Compile exact original assets source-set targets from pinned older source
+      - name: Replay only capacity-withheld directory asset object; require byte identity
         run: |
           python3 -m py_compile engine-3479-assets3-bounded/{compile,fetch-deps}.py
           set +e
@@ -60,7 +60,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always() && steps.cap.outputs.safe == 'true'
         with:
-          name: engine-3479-original-assets3-bounded
+          name: engine-3479-exact-directory-asset-retention-replay
           path: lab-output/engine-3479-assets3-bounded
           retention-days: 90
           if-no-files-found: error
