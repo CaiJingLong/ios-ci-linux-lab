@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - name: Verify exact Linux-built framework and official SDK public consumer and actual provider references
+      - name: Verify exact Linux-built 28 manifested files plus manifest, official SDK consumer and provider references
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

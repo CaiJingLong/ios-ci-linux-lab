@@ -63,13 +63,14 @@ def nlist(b,kind):
  return {"sha256":H(b),"bytes":len(b),"platform":pl[0],"filetype":kind,"undefined":u,"defined":d,"loads":loads,"install_name":ids}
 
 z,meta=download(18417656616,5750784,"01ee9444770595d2318a76a1ce623ade7c9d84007c6a725a515d9762fff13f8c")
+write("actual-original-package-zip-receipt.json",meta)
 diag,dm=download(18416088333,354474,"ee9cf1d80fdadb9a1cbe5c6ab20aa241a40190e559c1b0c33210d943d3181921")
 os.environ.pop("GH_TOKEN",None);os.environ.pop("GITHUB_TOKEN",None)
 tdata=z.read("flutter-3.47.9-ios-arm64-linux-source-profile-diagnostic.tar.gz")
 assert len(tdata)==5737747 and H(tdata)=="dee16d846278fbbebc9650dd6196309625279d46c7d5b2984af56845593a3121"
 root=W/"package";root.mkdir()
 with tarfile.open(fileobj=io.BytesIO(tdata),mode="r:gz") as t:
- ms=t.getmembers();assert len(ms)==28 and len({m.name for m in ms})==len(ms)
+ ms=t.getmembers();assert len(ms)==29 and len({m.name for m in ms})==len(ms)
  mraw=t.extractfile("diagnostic-package-manifest.json").read()
  assert H(mraw)=="9a878ace5b794b35a86ddceada1a07783f4cf028f32801c49f92db1e167894ad"
  m=json.loads(mraw);assert m["engine_revision"]==ENGINE and not m["apple_sdk_used"] and not m["mac_build_used"]
