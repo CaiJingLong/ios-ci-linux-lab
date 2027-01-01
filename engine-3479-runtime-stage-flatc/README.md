@@ -1,0 +1,2 @@
+# Reusable 3.47.9 runtime-stage host generator
+Builds the genuine FlatBuffers host compiler from the exact older Flutter DEPS source at 067bfdbde9b10c1beb5d6b02d67ae9db8b96f736 via upstream CMake. Uses the exact two original retained GN actions (not invented flags) for runtime_stage.fbs and runtime_stage_types.fbs, retains real generated headers and actual host tool with independent provenance, verifies headers with actual matching FlatBuffers headers. No GN regeneration, device or metal library binary and no Apple SDK.
