@@ -8,7 +8,7 @@ cd "$w"
 exec > >(tee "$out/probe.log") 2>&1
 swiftc --version | tee "$out/swift-version.txt"
 test "$(uname -m)" = x86_64
-swiftc -parse-as-library -module-name LabABI -enable-library-evolution -emit-library -emit-module -emit-module-path provider/LabABI.swiftmodule -emit-module-interface-path provider/LabABI.swiftinterface "$src/Provider.swift" -o provider/libLabABI.so
+swiftc -language-mode 5 -parse-as-library -module-name LabABI -enable-library-evolution -emit-library -emit-module -emit-module-path provider/LabABI.swiftmodule -emit-module-interface-path provider/LabABI.swiftinterface "$src/Provider.swift" -o provider/libLabABI.so
 # No Apple SDK, no Apple provider module, no Apple source, and no fake library.
 cp provider/LabABI.swiftinterface textual/LabABI.swiftinterface
 test -f textual/LabABI.swiftinterface
@@ -27,7 +27,7 @@ cp incomplete/LabABI.swiftinterface "$out/incomplete-own-declaration.swiftinterf
 # Compile original generic consumer against both real compiled and own genuine textual interface only.
 for profile in compiled textual; do
   path=provider; if [[ "$profile" = textual ]]; then path=textual; fi
-  swiftc -Osize -module-name Client -I "$path" -module-cache-path "cache-$profile" -emit-object "$src/Client.swift" -o "generic-$profile.o"
+  swiftc -language-mode 5 -Osize -module-name Client -I "$path" -module-cache-path "cache-$profile" -emit-object "$src/Client.swift" -o "generic-$profile.o"
   swiftc "generic-$profile.o" -L provider -lLabABI -Xlinker -rpath -Xlinker "$w/provider" -o "generic-$profile"
   "./generic-$profile" | tee "$out/generic-$profile.log"
   grep -Fxq 'GENUINE_GENERIC_OPAQUE_WITNESS=42' "$out/generic-$profile.log"
@@ -36,7 +36,7 @@ done
 diff -u "$out/generic-compiled-undefined.txt" "$out/generic-textual-undefined.txt" > "$out/generic-undefined-diff.txt"
 # Compare a genuine public @frozen layout with an intentionally missing internal stored field.
 for profile in textual incomplete; do
-  swiftc -Osize -module-name Layout -I "$profile" -module-cache-path "cache-$profile" -emit-object "$src/Layout.swift" -o "layout-$profile.o"
+  swiftc -language-mode 5 -Osize -module-name Layout -I "$profile" -module-cache-path "cache-$profile" -emit-object "$src/Layout.swift" -o "layout-$profile.o"
   swiftc "layout-$profile.o" -L provider -lLabABI -Xlinker -rpath -Xlinker "$w/provider" -o "layout-$profile"
   "./layout-$profile" | tee "$out/layout-$profile.log"
   nm -u "layout-$profile.o" | LC_ALL=C sort > "$out/layout-$profile-undefined.txt"
