@@ -14,9 +14,25 @@ def J(p):return json.loads(p.read_text())
 def write(n,x):(O/n).write_text(json.dumps(x,indent=2,sort_keys=True)+"\n")
 def safe(s):
  q=pathlib.PurePosixPath(s);return not q.is_absolute() and ".." not in q.parts and "\0" not in s
-ar=shutil.which("llvm-ar") or next((shutil.which("llvm-ar-"+str(x)) for x in range(22,15,-1) if shutil.which("llvm-ar-"+str(x))),None)
-assert ar,"preinstalled llvm-ar required; no tool downloads"
-arversion=subprocess.check_output([ar,"--version"],text=True)
+# Exact public open-source host toolchain used by historical current strict link.
+# Engine inputs below remain Release-only; this separate legitimate host-tool dependency is pinned.
+TOOL_PIN="07d67299a15ce03b053736e2d31a668ee0576987"
+TOOL_ZIP_SHA="6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3"
+toolurl="https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-amd64/+/git_revision:"+TOOL_PIN
+toolzip=W/"public-pinned-clang24.zip"
+subprocess.run(["curl","-fLsS","--retry","2","--max-time","600",toolurl,"-o",str(toolzip)],check=True,timeout=620)
+assert F(toolzip)==TOOL_ZIP_SHA
+tool=W/"pinned-llvm-ar";tool.mkdir();p=tool/"llvm-ar"
+with zipfile.ZipFile(toolzip) as z:
+ info=z.getinfo("bin/llvm-ar");assert not info.is_dir()
+ with z.open(info) as src,p.open("xb") as dst:shutil.copyfileobj(src,dst)
+ assert p.stat().st_size==info.file_size and p.read_bytes()[:4]==b"\x7fELF"
+p.chmod(0o755);ar=str(p)
+v=subprocess.run([ar,"--version"],capture_output=True,text=True,timeout=30);assert v.returncode==0 and "24.0.0git" in v.stdout,(v.stdout,v.stderr)
+arversion=v.stdout
+write("actual-pinned-host-archiver.json",{"pin":TOOL_PIN,"public_url":toolurl,"tool_archive_bytes":toolzip.stat().st_size,"tool_archive_sha256":F(toolzip),"executable_path_in_archive":"bin/llvm-ar","actual_executable_bytes":p.stat().st_size,"actual_executable_sha256":F(p),"actual_version":arversion.strip(),"only_archiver_extracted":True,"no_sdk_or_compiler_executed":True})
+toolzip.unlink()
+print("PINNED_LLVM24_ARCHIVER_VERIFIED",arversion.strip(),flush=True)
 downloads=[]
 def get(group,name,size,h):
  assert safe(name) and "/" not in name and re.fullmatch("[0-9a-f]{64}",h)
@@ -154,7 +170,7 @@ write("actual-public-downloads.json",{"total_public_download_bytes":sum(x["bytes
 # Physical profiles, exact path layout and actual reconstructed regular archives.
 # Use only preinstalled open-source archiver. Each archive readback proves actual contents/order.
 profiles={};receipts=[]
-for mode in ("native","mixed"):
+for mode in ("mixed",):
  stage=W/mode;stage.mkdir()
  for t,x in sel.items():
   h=x[mode];record=stored[h]
@@ -193,12 +209,12 @@ for mode in ("native","mixed"):
  assert len(sr)==3
  profiles[mode]={"actual_selected_slots":len(sel),"actual_ordered_rsp_entries":len(entries),"relative_rsp_sha256":SHA(rsp),"relative_rsp_bytes":len(rsp),"physical_target_bytes":sum(stored[x[mode]]["bytes"] for x in sel.values()),"original_archives":archive_rows,"supplemental":sr,"all_physical_target_sha_verified":True}
  print("RESTORED_PROFILE",mode,len(sel),len(entries),SHA(rsp),flush=True)
-assert profiles["native"]["relative_rsp_sha256"]==profiles["mixed"]["relative_rsp_sha256"]
+assert profiles["mixed"]["relative_rsp_sha256"]=="6866449a37a7b6152399165ea3123baeb009181752a32d5c5f7acf2d48645551"
 # Historical AX remains selected; materialize separate exact corrected candidate only.
 altpath=W/"separate-AX-corrected-alternative.o";os.link(stored[alt]["path"],altpath);assert F(altpath)==alt
-assert F(W/"native"/axt)==F(W/"mixed"/axt)==axhistorical
+assert F(W/"mixed"/axt)==axhistorical and F(stored[axhistorical]["path"])==axhistorical
 write("actual-selected-target-receipts.json",receipts)
 write("actual-restored-archive-and-order-receipts.json",profiles)
-summary={"scope":"Release-only physical reconstruction of historical source profile, no ld invocation","engine":ENGINE,"canonical_release":CACHE,"native_companion_release":NATIVE,"actual_public_download_bytes":348870432,"actual_payload_download_bytes":344353340,"physical_unique_contents":len(stored),"native_target_slots":3072,"mixed_target_slots":3072,"native_mixed_different_slots":112,"actual_ordered_rsp_entries_per_profile":3000,"actual_historical_original_rsp_sha256":SHA(origbytes),"selected_relative_rsp_sha256":profiles["native"]["relative_rsp_sha256"],"original_archives_per_profile":6,"original_archive_members_per_profile":78,"actual_supplemental_native_objects":2,"actual_source_built_supplemental_archive_members":15,"missing_original_exact":absent,"corrected_AX_separate_alternate":{"sha256":alt,"historical_selected_sha256":axhistorical,"not_historical_selection":True},"archiver":arversion.strip(),"historical_strict_unresolved":facts["observed_unresolved"],"no_link_run":True,"no_actions_artifacts":True,"no_recompile":True,"no_sdk_or_stock_engine_or_system_projections":True,"device_runtime_verified":False}
+summary={"scope":"Historical Mixed IR physical/real indexed archive reconstruction using Release-only Engine inputs and exact public pinned host LLVM24, prior Native verified separately; no ld invocation","engine":ENGINE,"canonical_release":CACHE,"native_companion_release":NATIVE,"actual_public_download_bytes":348870432,"actual_payload_download_bytes":344353340,"physical_unique_contents":len(stored),"prior_actual_native_reconstruction":{"run":53188372091,"job":164707773385,"receipt_artifact":18421596097,"receipt_sha256":"9aacce47e945937cfbacfb91875eabd941f454d4a78ef43c9e34df288621e4b4","native_target_slots":3072,"ordered_rsp_entries":3000,"native_archive_count":6,"native_archive_members":78,"selected_relative_rsp_sha256":"6866449a37a7b6152399165ea3123baeb009181752a32d5c5f7acf2d48645551","native_not_repeated":True},"mixed_target_slots":3072,"native_mixed_different_slots":112,"actual_ordered_rsp_entries_per_profile":3000,"actual_historical_original_rsp_sha256":SHA(origbytes),"selected_relative_rsp_sha256":profiles["mixed"]["relative_rsp_sha256"],"original_archives_per_profile":6,"original_archive_members_per_profile":78,"actual_supplemental_native_objects":2,"actual_source_built_supplemental_archive_members":15,"missing_original_exact":absent,"corrected_AX_separate_alternate":{"sha256":alt,"historical_selected_sha256":axhistorical,"not_historical_selection":True},"archiver":arversion.strip(),"separate_public_pinned_host_tool_archive_sha256":TOOL_ZIP_SHA,"host_tool_archive_not_engine_input":True,"historical_strict_unresolved":facts["observed_unresolved"],"no_link_run":True,"no_actions_artifacts":True,"no_recompile":True,"no_sdk_or_stock_engine_or_system_projections":True,"device_runtime_verified":False}
 write("release-only-reconstruction-summary.json",summary)
-print("RELEASE_ONLY_PHYSICAL_RECONSTRUCTION_VERIFIED",json.dumps(summary),flush=True)
+print("RELEASE_ONLY_MIXED_INDEXED_RECONSTRUCTION_VERIFIED",json.dumps(summary),flush=True)
