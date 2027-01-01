@@ -1,0 +1,23 @@
+name: Self-owned Swift concrete versus generic forwarding ABI boundary
+on:
+  push:
+    branches: [engine-3503-swift-generic-concrete-abi-boundary]
+    paths: ['.github/workflows/engine-3503-swift-generic-concrete-abi-boundary.yml','engine-3503-swift-generic-concrete-abi-boundary/**']
+permissions:
+  contents: read
+jobs:
+  abi:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34ea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Measure the native calling convention of self-owned frozen, resilient and generic operands
+        run: bash engine-3503-swift-generic-concrete-abi-boundary/probe.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: swift-generic-concrete-abi-facts
+          path: lab-output/swift-generic-concrete-abi
+          retention-days: 90
