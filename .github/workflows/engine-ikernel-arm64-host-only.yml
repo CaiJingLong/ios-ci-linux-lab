@@ -1,0 +1,225 @@
+name: Open-source ikernel ARM64 substrate proof (no Apple firmware or SDK)
+on:
+  push:
+    branches: [engine-ikernel-arm64-host-only]
+    paths: ['.github/workflows/engine-ikernel-arm64-host-only.yml']
+permissions:
+  contents: read
+jobs:
+  host-proof:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 25
+    env:
+      SOURCE_SHA: 416b5ad430f1c04372f9f898c2e93a744d14bb53
+    steps:
+      - name: Record native host and exact source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          {
+            echo "proof_scope=clean-room ikernel and native source host tests; no macOS/iOS firmware, no Apple SDK, no dyld/shared cache"
+            echo "source=$SOURCE_SHA"
+            uname -a
+            getconf PAGESIZE
+            lscpu
+            df -h "$PWD"
+            free -m
+            g++ --version
+            cmake --version
+            ninja --version
+          } | tee evidence/host.txt
+          test "$(uname -m)" = aarch64
+          git init -q source
+          git -C source remote add origin https://github.com/tiann/iDroid.git
+          git -C source -c core.hooksPath=/dev/null fetch --depth=1 origin "$SOURCE_SHA"
+          git -C source -c core.hooksPath=/dev/null checkout -q --detach FETCH_HEAD
+          test "$(git -C source rev-parse HEAD)" = "$SOURCE_SHA"
+          git -C source status --porcelain > evidence/source-status.txt
+          test ! -s evidence/source-status.txt
+          git -C source rev-parse HEAD > evidence/source-pin.txt
+          sha256sum source/CMakeLists.txt source/docs/contracts/substrate.md source/kernel/loader.cpp source/scripts/test-host.sh | tee evidence/source-sha256.txt
+      - name: Verify kernel substrate (native pages, LSE/PAC, actual SIGSYS, guest VA, shared memory)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat >/tmp/ikernel_host_probe.c <<'C'
+          #define _GNU_SOURCE
+          #include <asm/hwcap.h>
+          #include <errno.h>
+          #include <linux/filter.h>
+          #include <linux/prctl.h>
+          #include <linux/seccomp.h>
+          #include <signal.h>
+          #include <stddef.h>
+          #include <stdint.h>
+          #include <stdio.h>
+          #include <sys/auxv.h>
+          #include <sys/mman.h>
+          #include <sys/prctl.h>
+          #include <sys/syscall.h>
+          #include <sys/wait.h>
+          #include <unistd.h>
+
+          static int failed;
+          static void check(const char *name, int ok) {
+            printf("%s=%s\n", name, ok ? "PASS" : "FAIL");
+            if (!ok) failed++;
+          }
+          static void trapped(int s, siginfo_t *info, void *ctx) {
+            _exit(s == SIGSYS && info != 0 && info->si_syscall == SYS_getpid && ctx != 0 ? 0 : 3);
+          }
+          static int wait_ok(pid_t pid) {
+            int status;
+            return pid > 0 && waitpid(pid, &status, 0) == pid && WIFEXITED(status) && WEXITSTATUS(status) == 0;
+          }
+          int main(void) {
+            setvbuf(stdout, NULL, _IONBF, 0);
+            long p = sysconf(_SC_PAGESIZE);
+            unsigned long hw = getauxval(AT_HWCAP);
+            printf("pagesize=%ld hwcap=%#lx hwcap2=%#lx\n", p, hw, getauxval(AT_HWCAP2));
+            check("page_4k_or_16k", p == 4096 || p == 16384);
+            check("arm64_lse", (hw & HWCAP_ATOMICS) != 0);
+            if ((hw & HWCAP_PACA) != 0) {
+              pid_t pac = fork();
+              if (pac == 0) {
+                long r = prctl(PR_PAC_SET_ENABLED_KEYS, PR_PAC_APIAKEY|PR_PAC_APIBKEY|PR_PAC_APDAKEY|PR_PAC_APDBKEY, 0, 0, 0);
+                _exit(r == 0 ? 0 : 1);
+              }
+              check("pac_disable_key_control_child", wait_ok(pac));
+            } else {
+              puts("pac_disable_key_control_child=NOT_APPLICABLE_NO_PACA");
+            }
+            uint64_t t1,t2;
+            asm volatile("mrs %0, cntvct_el0" : "=r"(t1));
+            usleep(1000);
+            asm volatile("mrs %0, cntvct_el0" : "=r"(t2));
+            check("cntvct_el0_advances", t2 > t1);
+            const uint64_t lo=4ULL<<30;
+            int admitted=0;
+            for (uint64_t hi=(320ULL<<30); hi>=(192ULL<<30); hi-=(64ULL<<30)) {
+              size_t n=hi-lo;
+              void *at=(void*)lo;
+              void *r=mmap(at,n,PROT_NONE,MAP_PRIVATE|MAP_ANONYMOUS|MAP_NORESERVE|MAP_FIXED_NOREPLACE,-1,0);
+              if (r==at) {
+                printf("guest_virtual_range_gib=4-%llu\n",(unsigned long long)(hi>>30));
+                munmap(r,n);
+                admitted=1;
+                break;
+              }
+              if (r!=MAP_FAILED) munmap(r,n);
+            }
+            check("mac_guest_va_reservation",admitted);
+            pid_t child=fork();
+            if (child==0) {
+              struct sigaction sa={0};
+              sa.sa_sigaction=trapped;
+              sa.sa_flags=SA_SIGINFO;
+              if (sigaction(SIGSYS,&sa,NULL)!=0) _exit(4);
+              struct sock_filter code[]={
+                BPF_STMT(BPF_LD|BPF_W|BPF_ABS,offsetof(struct seccomp_data,nr)),
+                BPF_JUMP(BPF_JMP|BPF_JEQ|BPF_K,SYS_getpid,0,1),
+                BPF_STMT(BPF_RET|BPF_K,SECCOMP_RET_TRAP),
+                BPF_STMT(BPF_RET|BPF_K,SECCOMP_RET_ALLOW)
+              };
+              struct sock_fprog fp={.len=sizeof(code)/sizeof(code[0]),.filter=code};
+              if (prctl(PR_SET_NO_NEW_PRIVS,1,0,0,0)!=0) _exit(5);
+              if (syscall(SYS_seccomp,SECCOMP_SET_MODE_FILTER,SECCOMP_FILTER_FLAG_TSYNC,&fp)!=0) _exit(6);
+              syscall(SYS_getpid);
+              _exit(7);
+            }
+            check("native_seccomp_tsync_delivers_sigsys",wait_ok(child));
+            int fd=syscall(SYS_memfd_create,"ikernel-shared-proof",0);
+            int ok=fd>=0 && ftruncate(fd,p)==0;
+            if (ok) {
+              int *v=mmap(NULL,p,PROT_READ|PROT_WRITE,MAP_SHARED,fd,0);
+              if (v==MAP_FAILED) ok=0;
+              else {
+                *v=0;
+                child=fork();
+                if(child==0){*v=1234;_exit(0);}
+                ok=wait_ok(child) && *v==1234;
+                munmap(v,p);
+              }
+            }
+            if(fd>=0) close(fd);
+            check("memfd_shared_fork",ok);
+            printf("substrate_failures=%d\n",failed);
+            return failed ? 1:0;
+          }
+          C
+          gcc -std=gnu11 -Wall -Wextra -O2 /tmp/ikernel_host_probe.c -o /tmp/ikernel_host_probe
+          sha256sum /tmp/ikernel_host_probe.c /tmp/ikernel_host_probe > evidence/probe-sha256.txt
+          /tmp/ikernel_host_probe | tee evidence/substrate.txt
+      - name: Build upstream clean-room native ikernel (no guest image)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cmake -S source -B host-build -G Ninja -DCMAKE_BUILD_TYPE=Release 2>&1 | tee evidence/cmake.txt
+          cmake --build host-build --parallel 3 2>&1 | tee evidence/build.txt
+          file host-build/ikernel | tee evidence/kernel-file.txt
+          readelf -h -l host-build/ikernel > evidence/kernel-elf.txt
+          sha256sum host-build/ikernel | tee evidence/kernel-sha256.txt
+          test -s host-build/ikernel
+          grep -q AArch64 evidence/kernel-elf.txt
+          grep -q 'statically linked' evidence/kernel-file.txt
+          # Usage handling starts the binary without guest data; do NOT invent a dyld or cache.
+          set +e
+          timeout 15 host-build/ikernel > evidence/kernel-usage.txt 2>&1
+          rc=$?
+          set -e
+          cat evidence/kernel-usage.txt
+          echo "usage_exit=$rc" | tee -a evidence/kernel-usage.txt
+          test "$rc" -ne 0 && test "$rc" -lt 124
+          grep -qi 'usage:.*ikernel' evidence/kernel-usage.txt
+      - name: Compile and run selected exact upstream native host tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          output="$PWD/evidence"
+          build="$PWD/host-tests"
+          mkdir -p "$build"
+          cd source
+          # These are selected exact host tests and their Linux-native build inputs as
+          # specified by scripts/test-host.sh. No firmware-dependent tests are executed.
+          f=0
+          run_test() {
+            local t="$1"; shift
+            local rc
+            printf '%s\n' "c++ -std=gnu++20 -O2 -fno-exceptions -fno-rtti $* -o $t" > "$output/$t.command.txt"
+            if g++ -std=gnu++20 -O2 -fno-exceptions -fno-rtti "$@" -o "$build/$t" > "$output/$t.build.txt" 2>&1; then
+              set +e
+              timeout 60 "$build/$t" > "$output/$t.txt" 2>&1
+              rc=$?
+              set -e
+              cat "$output/$t.txt"
+              if [ "$rc" -eq 0 ]; then
+                echo "$t PASS" | tee -a "$output/test-results.txt"
+              else
+                echo "$t FAIL exit=$rc" | tee -a "$output/test-results.txt"
+                f=1
+              fi
+            else
+              cat "$output/$t.build.txt"
+              echo "$t BUILD_FAIL" | tee -a "$output/test-results.txt"
+              f=1
+            fi
+          }
+          run_test machotest tests/host/machotest.cpp
+          run_test loaderheadertest -pthread -ffunction-sections -fdata-sections -Wl,--gc-sections tests/host/loaderheadertest.cpp
+          run_test stacklayouttest -pthread -ffunction-sections -fdata-sections -Wl,--gc-sections tests/host/stacklayouttest.cpp
+          run_test commpagetest -pthread tests/host/commpagetest.cpp kernel/commpage.cpp kernel/counter.cpp
+          run_test countertest -pthread tests/host/countertest.cpp kernel/counter.cpp
+          run_test regiontest -pthread tests/host/regiontest.cpp
+          run_test vmfixedclaimtest -pthread -ffunction-sections -fdata-sections -Wl,--gc-sections tests/host/vmfixedclaimtest.cpp kernel/vm.cpp kernel/shm.cpp kernel/counter.cpp
+          run_test mmaptailtest -pthread -ffunction-sections -fdata-sections -Wl,--gc-sections tests/host/mmaptailtest.cpp
+          sha256sum tests/host/{machotest,loaderheadertest,stacklayouttest,commpagetest,countertest,regiontest,vmfixedclaimtest,mmaptailtest}.cpp > "$output/test-source-sha256.txt"
+          test "$f" -eq 0
+      - name: Preserve only evidence and hashes (not Apple or built binaries)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ikernel-native-arm64-open-source-receipt
+          path: evidence/
+          retention-days: 30
+          if-no-files-found: error
