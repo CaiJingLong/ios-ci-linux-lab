@@ -99,7 +99,7 @@ cat > "$out/absl-public-abi.cpp" <<'CPP'
 #include <pthread.h>
 #include <sched.h>
 #include <stddef.h>
-#include <CoreFoundation/CoreFoundation.h>
+#include <CoreFoundation/CFTimeZone.h>
 static_assert(sizeof(sched_param)==8 && alignof(sched_param)==4 && offsetof(sched_param,sched_priority)==0);
 static_assert(kCFStringEncodingUTF8==0x08000100);
 int check_abi(pthread_t p, int* policy, sched_param* param, pthread_cond_t* c, pthread_mutex_t* m, timespec* t, CFStringRef str, char* buf) {
