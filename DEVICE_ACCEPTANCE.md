@@ -39,7 +39,7 @@ Check that the selected development certificate and actual iPhone are covered by
 ```sh
 security cms -D -i "$PROFILE" | python3 -c '
 import hashlib, plistlib, sys
-p = plistlib.load(sys.stdin.buffer)
+p = plistlib.loads(sys.stdin.buffer.read())
 cert, udid = sys.argv[1:]
 assert cert.lower() in {hashlib.sha1(c).hexdigest() for c in p["DeveloperCertificates"]}, "Certificate not covered"
 assert udid.lower() in {d.lower() for d in p["ProvisionedDevices"]}, "Target iPhone not covered"
