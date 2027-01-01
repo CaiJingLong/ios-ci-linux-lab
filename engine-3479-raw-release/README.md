@@ -1,0 +1,3 @@
+# Exact old selected raw IR retention metadata
+
+This is a metadata-only checkpoint generated from the already verified 3070-slot final old native strict admission. 2914 distinct physical raw hashes (3 disjoint producer shards, 1,321,035,440 bytes expanded), 125 same-as-native aliases and 31 native fallback slots. Raw source payloads are not included here. Four Swift support objects, six original archive orders and published native/dependency releases remain explicit. No full LTO or runtime claim. Concatenate numbered binary parts in index order, verify every part and complete gzip/JSON hashes. Raw candidate actual magic/triple and source ZIP/member hashes must be independently validated before publication.
