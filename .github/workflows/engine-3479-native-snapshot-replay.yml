@@ -32,7 +32,7 @@ jobs:
         run: |
           set -euo pipefail
           cd engine-3479-native-stage-planner
-          python3 -m py_compile planner.py admission.py strict_native.py checkpoint_adapter.py strict_execute.py hydrate_link.py stage_snapshot.py restore_stage.py measured_overlays.py runtime_supplements.py provider_additions.py replay_verified_stage.py
+          python3 -m py_compile planner.py admission.py strict_native.py checkpoint_adapter.py strict_execute.py hydrate_link.py stage_snapshot.py restore_stage.py measured_overlays.py runtime_supplements.py provider_additions.py replay_verified_stage.py candidate_inspection.py
           python3 -m unittest -v test_planner.py test_admission.py test_strict_native.py
       - name: Fetch exact old pinned public Linux LLVM and public old export list
         run: |
@@ -43,6 +43,8 @@ jobs:
           unzip -q "$RUNNER_TEMP/old3479-clang.zip" -d "$RUNNER_TEMP/old3479-llvm"
           curl -fLsS --retry 2 --max-time 120 "https://llvm.googlesource.com/llvm-project/libcxxabi/+/a4dda1589d37a7e4b4f7a81ebad01b1083f2e726/lib/new-delete.exp?format=TEXT" | base64 -d > "$RUNNER_TEMP/old3479-new-delete.exp"
           echo "c91e6574491b8b45f003e85a18f201b4ad3df976b4294fd609295a5df67b1a11  $RUNNER_TEMP/old3479-new-delete.exp" | sha256sum -c
+          curl -fLsS --retry 2 --max-time 120 "https://raw.githubusercontent.com/apple/darwin-libplatform/215b09856ab5765b7462a91be7076183076600df/include/os/lock.h" -o "$RUNNER_TEMP/old3479-public-lock-evidence.h"
+          echo "02125eb8da23e895cfdb26767960da1cc51b43bc27c7d377866beb7d19b9d1f2  $RUNNER_TEMP/old3479-public-lock-evidence.h" | sha256sum -c
           "$RUNNER_TEMP/old3479-llvm/bin/ld64.lld" --version
           zstd --version
       - name: Restore exact verified stage, validate seven measured overlays and explicit runtime/provider facts, execute strict link
@@ -59,6 +61,7 @@ jobs:
             --output "$GITHUB_WORKSPACE/lab-output/old3479-snapshot-replay-strict" \
             --public-doc "$GITHUB_WORKSPACE/old-public-provider-proof/engine-3479-accessibility-splash/PUBLIC_SYSTEM_ABI_EVIDENCE.md" \
             --swift-receipts "$GITHUB_WORKSPACE/old-swift-provider-proof/old-3479-swift-runtime-receipts" \
+            --public-lock-header "$RUNNER_TEMP/old3479-public-lock-evidence.h" \
             --execute-real-strict
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

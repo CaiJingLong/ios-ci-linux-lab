@@ -134,3 +134,77 @@ def swift20_additions(groups,old,defs,refs,receipt_dir):
             and len(potential["observations"])==48,"reviewed separately locked Swift archive metadata mismatch")
     return {"actual_swift20_projection":result,"compatibility56_reuse_receipt_sha256":SWIFT_REUSE_SHA,
             "compatibility56_external_observations_sha256":SWIFT_EXTERNAL_SHA,"potential_archive_imports_not_automatically_admitted":True}
+
+# Exact previously measured old replay after all seven overlays and real CRT/
+# natural Swift56 archive, only two actual live undefineds remained.
+PREVIOUS_REPLAY={"artifact_id":18417492130,"zip_bytes":363939,"zip_sha256":"6e85e1050d50b6c7f1cf65c920787703e815c25a5b31710b7ead85dd1c617e5e","expires_at":None}
+PREVIOUS_REPLAY_SUMMARY_SHA="387ca8cfe8d17fdb6e70be32cedc0ba5583a59c70207d650a6dfa63e61f07fe5"
+LOCK_HEADER_PIN="215b09856ab5765b7462a91be7076183076600df"
+LOCK_HEADER_SHA="02125eb8da23e895cfdb26767960da1cc51b43bc27c7d377866beb7d19b9d1f2"
+LOCK_HEADER_BLOB="5c46f28e94697e440ed5c85626b61241624593fe"
+LOCK_PAIR={"_os_unfair_lock_lock","_os_unfair_lock_unlock"}
+def two_measured_lock_additions(groups,old,defs,refs,provider,receipt_dir,public_lock_header):
+    """Only actual pulled archive member's two real previous errors.
+
+    Public source declares iOS10+; actual selected target min15. Independent
+    real min15 and min17.4 app imports are strong. Old stock weak facts are
+    preserved, not reclassified; actual stronger evidence is separate.
+    """
+    import hashlib
+    header=local_lock(public_lock_header,LOCK_HEADER_SHA,5506)
+    require(hashlib.sha1(b"blob "+str(len(header)).encode()+b"\0"+header).hexdigest()==LOCK_HEADER_BLOB,
+            "authoritative public lock header Git blob mismatch")
+    text=header.decode("utf-8")
+    require("#define OS_UNFAIR_LOCK_AVAILABILITY" in text and "__API_AVAILABLE(macos(10.12), ios(10.0), tvos(10.0), watchos(3.0))" in text,
+            "actual public lock header iOS10 availability missing")
+    for name in ("os_unfair_lock_lock","os_unfair_lock_unlock"):
+        require("OS_UNFAIR_LOCK_AVAILABILITY\nOS_EXPORT OS_NOTHROW OS_NONNULL_ALL\nvoid "+name+"(os_unfair_lock_t lock);" in text,
+                "actual public lock function declaration missing")
+    with provider(PREVIOUS_REPLAY) as (f,meta):
+        with a.verified_zip(f,meta,PREVIOUS_REPLAY) as (z,_):
+            raw=a.read_small(z,"strict-summary.json");require(len(raw)==16183 and p.sha(raw)==PREVIOUS_REPLAY_SUMMARY_SHA,"actual previous replay summary lock mismatch")
+            sm=p.json_data(raw);require(sm["engine"]==p.ENGINE and sm["old_baseline_actual_undefined_count"]==63
+                  and sm["actual_source_overlay_count"]==7 and sm["actual_CRT_direct_supplement"]==sm["actual_Swift56_regular_archive_supplement"]==1
+                  and sm["baseline_snapshot"]["artifact_id"]==18415518741,"actual previous replay baseline/features differ")
+            for report in sm["reports"]:
+                require(report["exit"]==1 and set(report["actual_unique_undefined"])==LOCK_PAIR and report["actual_unique_undefined_count"]==2
+                        and report["error_limit_unlimited"] is True and report["natural_archive_search_only"] is True
+                        and report["runtime_force_load_override_used"] is False and "-force_load" not in report["argv"]
+                        and report["other_link_errors"]==[],"actual previous measured strict frontier differs")
+                require(any("forced load" in line and "libswiftCompatibility56-candidate.a(stdlib_toolchain_Compatibility56_Concurrency_MutexPThread.cpp.o)" in line for line in report["actual_swiftCompatibility56_archive_load_evidence"]),
+                        "actual previous Swift archive member not naturally extracted")
+                stderr=a.read_small(z,report["profile"]+".stderr");require(len(stderr)==1800 and p.sha(stderr)=="cbd02e57b05b972ce5ddf38dd9fcf4083a60329f57b5d335bdd6a50bb0668e6c",
+                        "actual previous strict stderr lock mismatch")
+                for name in LOCK_PAIR:
+                    require(("ld64.lld: error: undefined symbol: "+name+"\n").encode() in stderr and b"libswiftCompatibility56-candidate.a(stdlib_toolchain_Compatibility56_Concurrency_MutexPThread.cpp.o)" in stderr,
+                            "actual live archive error absent")
+    proof=p.json_data(local_lock(pathlib.Path(receipt_dir)/"compatibility56-external-import-observations.json",SWIFT_EXTERNAL_SHA,53185))
+    apps=proof["independent_application_sources"]
+    require(apps["aidoku91"]["minimum_os"]==[[15,0,0]] and apps["aidoku91"]["platform"]==2 and apps["aidoku91"]["publisher_digest_confirmed"] is True
+            and apps["altstore23"]["minimum_os"]==[[17,4,0]] and apps["altstore23"]["platform"]==2 and apps["altstore23"]["publisher_digest_confirmed"] is True,
+            "actual independent lock provider app evidence differs")
+    result=[]
+    for n in sorted(LOCK_PAIR):
+        r=proof["observations"][n]
+        require(r["must_check_actual_archive_extraction_and_existing_link_provider"] is True,"archive evidence actual extraction gate missing")
+        for variant,record in old["records"].items():
+            actual,why=e.contract(record,n)
+            require(why is None and actual==(1,SYSTEM,88866816,65536,"0xc",True)
+                    and r["same_pin_import_observations"][variant]==record["observed_imports"][n],"old actual weak observation must remain exact")
+        for app in ("aidoku91","altstore23"):
+            observations=r["independent_import_observations"][app]
+            require({v["source"] for v in observations}=={"actual_nlist_undefined","actual_chained_fixups_import"}
+                    and all(v["name"]==SYSTEM and v["load_command"]=="0xc" and v["weak_reference"] is False and v["ordinal"]>0 for v in observations),
+                    "independent real strong System lock provider evidence differs")
+        actual=[v for v in refs.get(n,[]) if v["target"]=="swiftCompatibility56:stdlib_toolchain_Compatibility56_Concurrency_MutexPThread.cpp.o"]
+        require(actual and all(v["weak"] is False for v in actual),"actual current selected archive member strong reference differs")
+        result.append(add_confirmed(groups,old,defs,refs,n,SYSTEM,{"kind":"actual_pulled_archive_member_and_independent_strong_provider_public_ios10_availability",
+            "previous_actual_replay_artifact":PREVIOUS_REPLAY,"previous_actual_replay_summary_sha256":PREVIOUS_REPLAY_SUMMARY_SHA,
+            "public_darwin_libplatform_source_pin":LOCK_HEADER_PIN,"public_header_sha256":LOCK_HEADER_SHA,
+            "public_header_git_blob":LOCK_HEADER_BLOB,"public_iOS10_availability_observed":True,
+            "old_same_pin_weak_observations_preserved":r["same_pin_import_observations"],
+            "independent_strong_observations":r["independent_import_observations"],
+            "actual_prior_archive_member_naturally_loaded":True,"exact_receipt_sha256":SWIFT_EXTERNAL_SHA,
+            "exact_old_SDK_export_verified":False}))
+    require(len(result)==2,"only two measured lock provider facts allowed")
+    return result

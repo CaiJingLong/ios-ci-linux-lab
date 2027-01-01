@@ -10,6 +10,7 @@ import restore_stage as restore
 import measured_overlays as overlays
 import runtime_supplements as runtime
 import provider_additions as additional
+import candidate_inspection as candidate
 
 def require(ok,msg):s.require(ok,msg)
 def validate_candidate(output):
@@ -29,7 +30,7 @@ def validate_candidate(output):
     return s.file_hash(output)
 def main():
     ap=argparse.ArgumentParser()
-    for key in ("toolchain-zip","toolchain-root","export-list","scratch","output","public-doc","swift-receipts"):
+    for key in ("toolchain-zip","toolchain-root","export-list","scratch","output","public-doc","swift-receipts","public-lock-header"):
         ap.add_argument("--"+key,type=pathlib.Path,required=True)
     ap.add_argument("--execute-real-strict",action="store_true")
     args=ap.parse_args();require(args.execute_real_strict,"explicit authorized actual replay only")
@@ -76,13 +77,14 @@ def main():
         initial_groups=sum(len(v) for v in groups.values())
         public=additional.public_system_additions(groups,old,defs,refs,provider,args.public_doc)
         swift=additional.swift20_additions(groups,old,defs,refs,args.swift_receipts)
+        measured_locks=additional.two_measured_lock_additions(groups,old,defs,refs,provider,args.swift_receipts,args.public_lock_header)
         admitted_names={n for v in groups.values() for n in v}
         require(sum(len(v) for v in groups.values())==len(admitted_names),"conflicting provider projections")
         ifaces,group_receipt=e.render_observed(groups,out/"interfaces")
         e.write_json(out/"projected-provider-evidence.json",{"initial_exact_same_pin_observed_count":initial_groups,
               "all_admitted_interface_names":len(admitted_names),"actual_static_unresolved_before_providers":len(set(refs)-set(defs)),
               "remaining_static_unprojected":{k:v for k,v in rejected.items() if k not in admitted_names},
-              "public_system":public,"swift20":swift,"providers":group_receipt,
+              "public_system":public,"swift20":swift,"two_actual_loaded_runtime_lock_facts":measured_locks,"providers":group_receipt,
               "provider_proof_not_Apple_SDK_or_current_runtime":True,"unobserved_compatibility48_not_blanket_admitted":True})
         actual_driver=e.original_driver(command,tool,current["stage"],out,args.export_list);e.write_json(out/"driver.json",actual_driver)
         require(not actual_driver["implicit_compiler_rt_paths"],"actual old driver implicit archive changed; reviewed supplement only")
@@ -113,6 +115,15 @@ def main():
                 "system_provider_runtime_verified":False,"original_slot_count":3070 if label=="original-test-inclusive" else 3069}
             if proc.returncode==0:
                 hh,nn=validate_candidate(output);report.update(diagnostic_dylib_sha256=hh,diagnostic_dylib_bytes=nn)
+                try:
+                    info=candidate.inspect_dylib(output,label,groups)
+                    e.write_json(out/(label+".candidate-macho-metadata.json"),info)
+                    report.update(candidate_inspection_completed=True,native_candidate_structural_core_ok=info["native_candidate_structural_core_ok"],
+                                  actual_export_count=info["actual_export_count"],actual_dynamic_import_count=info["actual_dynamic_import_count"],
+                                  actual_weak_dynamic_import_count=info["actual_weak_dynamic_import_count"],
+                                  production_all_three_shader_payload_hashes_match=info["production_all_three_shader_payload_hashes_match"])
+                except Exception as exc:
+                    report.update(candidate_inspection_completed=False,native_candidate_structural_core_ok=False,candidate_inspection_error=str(exc))
             elif output.exists():output.unlink()
             reports.append(report);e.write_json(out/(label+".json"),report)
             print("ACTUAL_REPLAY_STRICT",label,proc.returncode,len(missing),other,"SWIFT_ARCHIVE_EXTRACTION",lines,flush=True)
@@ -120,6 +131,6 @@ def main():
             "actual_source_overlay_count":7,"actual_CRT_direct_supplement":1,"actual_Swift56_regular_archive_supplement":1,
             "canonical_credit_added":0,"framework_created":False,"system_provider_runtime_verified":False,
             "raw_lto_materialized":False,"actual_download_count":provider.requests,"actual_download_bytes":provider.bytes,
-            "old_baseline_actual_undefined_count":63,"prior_artifacts_modified":False})
+            "old_baseline_actual_undefined_count":63,"previous_actual_replay_undefined_count":2,"prior_artifacts_modified":False})
         return 0 if all(r["exit"]==0 for r in reports) else 2
 if __name__=="__main__":raise SystemExit(main())
