@@ -2,7 +2,7 @@
 set -euo pipefail
 root="$GITHUB_WORKSPACE"
 work="$RUNNER_TEMP/engine-3479-pure-linux"
-out="$root/lab-output/engine-3479-icu-i18n-first127"
+out="$root/lab-output/engine-3479-icu-i18n-tail127"
 plan="$RUNNER_TEMP/engine-3479-verified-plan"
 mkdir -p "$work" "$out"
 exec > >(tee "$out/probe.log") 2>&1

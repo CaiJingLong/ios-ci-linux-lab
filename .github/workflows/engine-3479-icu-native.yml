@@ -1,4 +1,4 @@
-name: Flutter 3.47.9 ICU i18n first127 plus exact mapfile ABI repair from retained graph
+name: Flutter 3.47.9 ICU i18n final disjoint127 from retained graph
 on:
   push:
     branches: [engine-3479-icu-native]
@@ -38,6 +38,11 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18379798243/zip" > "$RUNNER_TEMP/prior-icu-tail.zip"
           echo "292cb374e0c3b072aaf26cd96d7c36f5e92b209cefc607d0d8c26a2bc0495086  $RUNNER_TEMP/prior-icu-tail.zip" | sha256sum -c
           unzip -p "$RUNNER_TEMP/prior-icu-tail.zip" icu-provenance.json > "$RUNNER_TEMP/engine-3479-verified-plan/prior-icu-tail-provenance.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18381205670" > "$RUNNER_TEMP/prior-icu-i18n-first-meta.json"
+          jq -e '.id==18381205670 and .expired==false and .workflow_run.id==53087513872 and .workflow_run.head_sha=="c8d0ae897067c81501af6e02380e5a1eeca47cc9" and .digest=="sha256:8337b32df705a3bb5a159b6e72fc6204fdea5632d05279fb68007980c0a05bde"' "$RUNNER_TEMP/prior-icu-i18n-first-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18381205670/zip" > "$RUNNER_TEMP/prior-icu-i18n-first.zip"
+          echo "8337b32df705a3bb5a159b6e72fc6204fdea5632d05279fb68007980c0a05bde  $RUNNER_TEMP/prior-icu-i18n-first.zip" | sha256sum -c
+          unzip -p "$RUNNER_TEMP/prior-icu-i18n-first.zip" icu-provenance.json > "$RUNNER_TEMP/engine-3479-verified-plan/prior-icu-i18n-first-provenance.json"
       - name: Compile exact original ICU i18n device targets from pinned older source
         run: |
           python3 -m py_compile engine-3479-icu-native/{compile,fetch-deps}.py
@@ -45,7 +50,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: engine-3479-icu-i18n-first127
-          path: lab-output/engine-3479-icu-i18n-first127
+          name: engine-3479-icu-i18n-tail127
+          path: lab-output/engine-3479-icu-i18n-tail127
           retention-days: 90
           if-no-files-found: error
