@@ -1,0 +1,3 @@
+# Older Flutter display_list last 22 exact original target group
+
+Remaining root14, complexity implementation in benchmarking4, Skia4. Actual upstream immutable BUILD.gn checked: all22 original .cc source rows explicitly listed in ordinary source_set("display_list"), no testonly. Separate test benchmark executables are not included. Disjoint from previous effects/geometry/image/utils 33 and previous Impeller display_list13. No generated dependency per exact graph. Shared immutable tar.zst pack only new raw/native, no duplicate physical retained data.
