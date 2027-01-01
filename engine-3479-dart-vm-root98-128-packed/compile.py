@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Compile exact retained 3.47.9 GN driver rows; no GN regeneration or link."""
-import pathlib,sys,hashlib,shlex,json,subprocess,struct,shutil,concurrent.futures,collections,re
+import pathlib,sys,hashlib,shlex,json,subprocess,struct,shutil,concurrent.futures,collections,re,tempfile,tarfile
 checkout,build,tools,plan,out=map(pathlib.Path,sys.argv[1:])
 src=checkout/"engine/src"
 rows=json.loads((plan/"ordered-link-object-census.json").read_text())
 prefix="obj/flutter/third_party/dart/runtime/vm/"
 root=sorted((r for r in rows if r["scope"]=="device-object" and r["target"].startswith(prefix) and "/" not in r["target"][len(prefix):]),key=lambda r:r["target"])
 assert len(root)==192
-desired={r["target"]:r for r in root[98:128]}
-assert len(desired)==30
+priority=["thread","zone","thread_stack_resource"]
+selected={prefix+"libdart_vm_aotruntime."+name+".o" for name in priority}
+desired={r["target"]:r for r in root if r["target"] in selected}
+assert desired.keys()==selected and len(desired)==3
+assert all(r["rule"]=="cxx" and not r["original_inputs"]["implicit"] and r["original_inputs"]["order_only"]==["phony/flutter/third_party/dart/third_party/perfetto/src/gn/gen_buildflags"] for r in desired.values())
 commands={}
 for line in (plan/"ninja-commands.txt").read_text().splitlines():
  try:a=shlex.split(line)
@@ -111,12 +114,32 @@ def safe_one(item):
     p.write_text(repr(e)+"\n")
     print("VERIFICATION_ERROR",target,repr(e),flush=True)
     return {"target":target,"status":"verification-error","error":repr(e)}
-with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:results=list(pool.map(safe_one,sorted(commands.items())))
+with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:results=list(pool.map(safe_one,sorted(commands.items())))
+# Admission uses actual compressed paired payload sizes before shared lossless final pack.
+# The current group only; all previous artifacts untouched. Preserve both kinds or neither.
+budget=3_100_000
+admitted=0
+for r in sorted(results,key=lambda r:priority.index(r["target"].removeprefix(prefix+"libdart_vm_aotruntime.").removesuffix(".o"))):
+    paths=[out/k/r["target"] for k in ("raw","native")]
+    if r["status"]=="verified-native-and-raw":
+        with tempfile.TemporaryDirectory(prefix="provider-size-gate-") as temp:
+            p=pathlib.Path(temp); archive=p/"candidate.tar"; compressed=p/"candidate.tar.zst"
+            with tarfile.open(archive,"w",format=tarfile.PAX_FORMAT) as tf:
+                for x in paths:
+                    ti=tarfile.TarInfo(str(x.relative_to(out)));ti.size=x.stat().st_size;ti.mtime=0;ti.uid=ti.gid=0;ti.uname=ti.gname="";ti.mode=0o644
+                    with x.open("rb") as data:tf.addfile(ti,data)
+            subprocess.run(["zstd","-q","-19","-T2","--check","-f",str(archive),"-o",str(compressed)],check=True,timeout=180)
+            n=compressed.stat().st_size
+        r["actual_preflight_pair_zstd_bytes"]=n
+        if admitted+n<=budget:admitted+=n;continue
+        r["status"]="capacity-withheld-native-and-raw";r["compressed_pair_admission_budget"]=budget
+    for x in paths:
+        if x.exists():x.unlink()
 counts=dict(collections.Counter(r["status"] for r in results))
 total=sum(f.stat().st_size for label in ("raw","native") for f in (out/label).rglob("*.o"))
-summary={"engine":"89c39edfdfae2949f6806e4a315c0c08522238b7","source_changed":True,"original_TU_changed":False,"modified_header":"runtime/platform/utils_macos.h","canonical_eligible":False,"all_previous_platform_bin_and_lib_not_recompiled":True,"target_count":len(desired),"graph_artifact_id":18380045030,"graph_artifact_sha256":"5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e","compiler_revision":"80743bd43fd5b38fedc503308e7a652e23d3ec93","compiler_bin_sha256":sha(tools/"clang"),"counts":counts,"retained_payload_bytes":total,"gn_regenerated":False,"reused_exact_generated_perfetto_config_artifact":18380607173,"perfetto_generated_config_retained":True,"actual_system_framework_link":False,"device_runtime_verified":False,"imports_unresolved":True,"profile":"actual original complete TU bodies with exact public arithmetic-equivalent source header port; retained raw/native candidate profile, no canonical unchanged identity credit; this is compile proof, not official SDK or framework"}
+summary={"engine":"89c39edfdfae2949f6806e4a315c0c08522238b7","source_changed":True,"original_TU_changed":False,"modified_header":"runtime/platform/utils_macos.h","canonical_eligible":False,"all_previous_platform_bin_and_lib_not_recompiled":True,"target_count":len(desired),"priority":priority,"actual_preflight_admitted_pair_zstd_bytes":admitted,"preflight_zstd_budget":budget,"graph_artifact_id":18380045030,"graph_artifact_sha256":"5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e","compiler_revision":"80743bd43fd5b38fedc503308e7a652e23d3ec93","compiler_bin_sha256":sha(tools/"clang"),"counts":counts,"retained_payload_bytes":total,"gn_regenerated":False,"reused_exact_generated_perfetto_config_artifact":18380607173,"perfetto_generated_config_retained":True,"actual_system_framework_link":False,"device_runtime_verified":False,"imports_unresolved":True,"profile":"actual original complete TU bodies with exact public arithmetic-equivalent source header port; retained raw/native candidate profile, no canonical unchanged identity credit; this is compile proof, not official SDK or framework"}
 (out/"dart-vm-root98-128-packed-summary.json").write_text(json.dumps(summary,indent=2)+"\n")
 (out/"dart-vm-root98-128-packed-provenance.json").write_text(json.dumps(results,indent=2)+"\n")
-print("OLDER_DART_VM_ROOT98_128_PACKED_REAL_BATCH",json.dumps(summary),flush=True)
-assert total<=180_000_000,total
+print("OLDER_DART_CORE_PROVIDER3_REAL_BATCH",json.dumps(summary),flush=True)
+assert admitted<=budget,admitted
 assert counts.get("verified-native-and-raw",0)==len(desired)
