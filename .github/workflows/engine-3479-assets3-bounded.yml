@@ -1,0 +1,66 @@
+name: Flutter 3.47.9 original assets source-set native batch from retained graph
+on:
+  push:
+    branches: [engine-3479-assets3-bounded]
+    paths:
+      - 'engine-3479-assets3-bounded/**'
+      - '.github/workflows/engine-3479-assets3-bounded.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assets3-bounded:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Hydrate exact older link graph artifact, verify and preserve command identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/engine-3479-verified-plan"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18380045030" > "$RUNNER_TEMP/older-plan-meta.json"
+          jq -e '.id==18380045030 and .expired==false and .workflow_run.id==53084315638 and .workflow_run.head_sha=="1773e3699783bef74948a31c28d8df2d2d4a85ce" and .size_in_bytes==707975 and .digest=="sha256:5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e"' "$RUNNER_TEMP/older-plan-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18380045030/zip" > "$RUNNER_TEMP/older-graph.zip"
+          echo "5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e  $RUNNER_TEMP/older-graph.zip" | sha256sum -c
+          unzip -tq "$RUNNER_TEMP/older-graph.zip"
+          unzip -q "$RUNNER_TEMP/older-graph.zip" -d "$RUNNER_TEMP/engine-3479-verified-plan"
+      - name: Compile exact original assets source-set targets from pinned older source
+        run: |
+          python3 -m py_compile engine-3479-assets3-bounded/{compile,fetch-deps}.py
+          set +e
+          bash engine-3479-assets3-bounded/build.sh
+          rc=$?
+          set -e
+          out="lab-output/engine-3479-assets3-bounded"
+          test "$(git hash-object engine-3479-assets3-bounded/pack-verified.py)" = d4fae241b302d43d4cd23ac5f73e4ea2cad62a15
+          if test -f "$out/assets3-bounded-summary.json"; then
+            python3 engine-3479-assets3-bounded/pack-verified.py "$out" assets3-bounded
+          fi
+          exit "$rc"
+      - name: Hard retained archive staging limit (all files)
+        id: cap
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib
+          out=pathlib.Path("lab-output/engine-3479-assets3-bounded")
+          files=[p for p in out.rglob("*") if p.is_file()]
+          total=sum(p.stat().st_size for p in files)
+          # Includes all logs, metadata, retained source receipts, and packed payload.
+          # Budget for ZIP headers is at least 100 KB.
+          print("Artifact staging bytes:",total,"files:",len(files))
+          assert total+len(files)*512<=3_850_000
+          PY
+          echo 'safe=true' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.cap.outputs.safe == 'true'
+        with:
+          name: engine-3479-original-assets3-bounded
+          path: lab-output/engine-3479-assets3-bounded
+          retention-days: 90
+          if-no-files-found: error
