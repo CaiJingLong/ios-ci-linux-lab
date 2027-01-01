@@ -1,0 +1,29 @@
+name: Audit and publish current pure Linux source-built cache r1
+on:
+  push:
+    branches: [release-current-3503-pure-linux-cache-r1]
+    paths: ['.github/workflows/release-current-3503-pure-linux-cache-r1.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  audit-release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Audit selected cache and notices, draft upload and verify then publish verified prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m py_compile release-current-3503-pure-linux-cache-r1/publish.py
+          python3 -u release-current-3503-pure-linux-cache-r1/publish.py "$RUNNER_TEMP/current-cache-release" lab-output/current-cache-release
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: current-3503-pure-linux-cache-release-audit-receipt
+          path: lab-output/current-cache-release
+          if-no-files-found: warn
+          retention-days: 30
