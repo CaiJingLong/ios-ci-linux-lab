@@ -2,24 +2,21 @@
   "schema": "old-flutter-engine-compact-receipt-index-v1",
   "engine": "89c39edfdfae2949f6806e4a315c0c08522238b7",
   "base_target_slots": 2729,
-  "new_unique_slots": 315,
-  "unique_total": 3044,
+  "new_unique_slots": 317,
+  "unique_total": 3046,
   "unique_denominator": 3070,
-  "retained_old_counted_zip_bytes": 674967064,
+  "retained_old_counted_zip_bytes": 675827482,
   "additional_replacement_zip_bytes": 986875,
   "selected_profile_receipt_diagnostic": {
-    "original_unresolved": 847,
-    "selected_unresolved": 846,
-    "selected_exact_stock_observed": 661,
-    "selected_unobserved": 185
+    "original_unresolved": 912,
+    "selected_unresolved": 911,
+    "selected_exact_stock_observed": 728,
+    "selected_unobserved": 183
   },
-  "alternate_swift_slots_not_counted": [
-    "Logger",
-    "Tracing+TraceScope",
-    "ConnectionCollection",
-    "UIPressProxy",
-    "LaunchEngine"
-  ],
+  "selected_alternate_swift_and_production_shader": "selected-alternatives.json",
+  "selected_swift_alternate_slots": 9,
+  "selected_shader_production_alternate_slots": 3,
+  "alternate_slots_not_counted_in_unique_total": true,
   "files": [
     {
       "artifact_id": 18412991042,
@@ -170,6 +167,26 @@
       "gzip_bytes": 4381,
       "gzip_sha256": "484bd6fe35842cc0bfd39771ded2eefda60767c1d98855a329c08255ec8771c7",
       "path": "18412854047.json.gz"
+    },
+    {
+      "artifact_id": 18414191844,
+      "artifact_zip_bytes": 676341,
+      "artifact_zip_sha256": "12e890cb09884b5965bdd882de1942bc043ffd8caf232f98fdf7f5c16d4d9f25",
+      "manifest": "darwin-final-ready-native-provenance.json",
+      "target_slots": 1,
+      "gzip_bytes": 4302,
+      "gzip_sha256": "e37aaa26ed3aaf45c58c8035475422b4002e3b63618ee19043700b0f9abea803",
+      "path": "18414191844.json.gz"
+    },
+    {
+      "artifact_id": 18413852547,
+      "artifact_zip_bytes": 184077,
+      "artifact_zip_sha256": "2749aaaccf0abf2366d4514d173ebe9b167edc60e64720f7d7964959495b25f4",
+      "manifest": "dart-timeline-macos-signpost-provenance.json",
+      "target_slots": 1,
+      "gzip_bytes": 1746,
+      "gzip_sha256": "07998b33890164de9e77e9872fb4569445c8a14dd866957861b8e7cc099d86ac",
+      "path": "18413852547.json.gz"
     }
   ]
 }
