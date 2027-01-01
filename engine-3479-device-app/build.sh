@@ -61,6 +61,15 @@ file "$w/App.framework/App" "$w/app.o"; sha256sum "$w/App.framework/App" "$w/app
 cd "$w/project"
 flutter build bundle --release --target-platform=ios --no-tree-shake-icons --asset-dir="$w/App.framework/flutter_assets"
 test -s "$w/App.framework/flutter_assets/AssetManifest.bin"
+# Persist independently reusable real AOT output before final native Runner/package gate.
+aot="$GITHUB_WORKSPACE/lab-output/old-aot-stage";mkdir -p "$aot"
+tar -czf "$aot/old-3479-source-AOT-stage.tar.gz" -C "$w" App.framework app.o app.dill
+sha256sum "$aot/old-3479-source-AOT-stage.tar.gz" > "$aot/SHA256SUMS"
+cp "$out"/{compiler-artifact.json,source-built-compiler-receipt.json,aot-file-hashes.txt,frontend-input-hashes.txt,host-flutter-version.json} "$aot/"
+curl -fLsS --retry 2 --max-time 60 https://raw.githubusercontent.com/dart-lang/sdk/416e33b0ffaef062a60ec966bb8c82ed2b83f128/runtime/vm/mach_o.cc -o "$w/old-macho.cc"
+curl -fLsS --retry 2 --max-time 60 https://raw.githubusercontent.com/dart-lang/sdk/416e33b0ffaef062a60ec966bb8c82ed2b83f128/runtime/include/dart_api.h -o "$w/old-dart-api.h"
+python3 "$src/aot_gate.py" "$w" "$out" || { test ! -f "$out/old-aot-native-measurement.json" || cp "$out/old-aot-native-measurement.json" "$aot/"; exit 1; }
+cp "$out/old-aot-native-measurement.json" "$aot/"
 # Reuse exact old source-profile declarations; never extract SDK/runtime dylibs.
 cd "$w"
 curl -fLsS --retry 2 --max-time 400 'https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-amd64/+/git_revision:80743bd43fd5b38fedc503308e7a652e23d3ec93' -o "$w/clang.zip" &

@@ -9,7 +9,12 @@ assert sha((fw/'Flutter').read_bytes())=='cd95f7da464d5a08b16739f5b9ed3ed0d536fc
 aa=inspect((af/'App').read_bytes(),6);ao=inspect((w/'app.o').read_bytes(),1)
 assert aa['platform'][:2]==(2,0xf0000) and aa['install_name']==['@rpath/App.framework/App']
 assert set(aa['rpaths'])=={'@executable_path/Frameworks','@loader_path/Frameworks'}
-assert set(aa['exports'])=={'_kDartSnapshotData','_kDartSnapshotText'} and [r['path'] for r in aa['loads']]==['/usr/lib/libSystem.B.dylib']
+# Exact older source writer emits the LC_DYSYMTAB external defined range, not a modern export trie.
+from aot_gate import inspect_old
+g=json.loads((out/'old-aot-native-measurement.json').read_text()); assert g['actual_source_derived_old_export_and_provider_gate']
+assert json.loads(json.dumps(inspect_old((af/'App').read_bytes(),6)))==g['actual_outputs']['App']
+assert json.loads(json.dumps(inspect_old((w/'app.o').read_bytes(),1)))==g['actual_outputs']['app.o']
+assert not aa['exports'] and [r['path'] for r in aa['loads']]==['/usr/lib/libSystem.B.dylib']
 assert ao['platform'][:2]==(2,0xf0000)
 assets=af/'flutter_assets';assert (assets/'assets/lab.txt').read_bytes()==(src/'app/assets/lab.txt').read_bytes()
 assert b'assets/lab.txt' in (assets/'AssetManifest.bin').read_bytes()
@@ -36,7 +41,7 @@ with zipfile.ZipFile(ipa) as z:
  for n,r in files.items():
   name='Payload/'+app.name+'/'+n;assert sha(z.read(name))==r['sha256'] and (z.getinfo(name).external_attr>>16)&0o777==int(r['mode'],8)
 # One IPA only to avoid redundant retention. User can unzip on Mac for signing.
-proof={'engine_revision':'89c39edfdfae2949f6806e4a315c0c08522238b7','flutter_version':'3.47.9','dart_revision':'416e33b0ffaef062a60ec966bb8c82ed2b83f128','dart_version':'3.13.7','framework_artifact':18417656616,'strict_artifact':18417144622,'compiler_receipt':json.loads((out/'source-built-compiler-receipt.json').read_text()),'actual_old_fresh_AOT':{k:v for k,v in aa.items() if k!='defined'},'actual_old_AOT_native_object':{k:v for k,v in ao.items() if k!='defined'},'actual_kernel_sha256':sha((w/'app.dill').read_bytes()),'actual_source_sha256':sha((src/'app/lib/main.dart').read_bytes()),'actual_asset_source_sha256':sha((src/'app/assets/lab.txt').read_bytes()),'actual_runner_proof':rp,'app_files':files,'ipa':{'bytes':ipa.stat().st_size,'sha256':sha(ipa.read_bytes())},'strict_undefined_policy':'error','apple_sdk_used':False,'stock_target_engine_used':False,'stock_target_aot_used':False,'mac_build_used':False,'signed':False,'device_runtime_verified':False,'gpu_runtime_verified':False,'production_validated':False,'voucher_SPI_not_app_safe':True}
+proof={'engine_revision':'89c39edfdfae2949f6806e4a315c0c08522238b7','flutter_version':'3.47.9','dart_revision':'416e33b0ffaef062a60ec966bb8c82ed2b83f128','dart_version':'3.13.7','framework_artifact':18417656616,'strict_artifact':18417144622,'compiler_receipt':json.loads((out/'source-built-compiler-receipt.json').read_text()),'source_derived_old_aot_dynamic_external_definition_receipt':g,'actual_old_fresh_AOT':{k:v for k,v in aa.items() if k!='defined'},'actual_old_AOT_native_object':{k:v for k,v in ao.items() if k!='defined'},'actual_kernel_sha256':sha((w/'app.dill').read_bytes()),'actual_source_sha256':sha((src/'app/lib/main.dart').read_bytes()),'actual_asset_source_sha256':sha((src/'app/assets/lab.txt').read_bytes()),'actual_runner_proof':rp,'app_files':files,'ipa':{'bytes':ipa.stat().st_size,'sha256':sha(ipa.read_bytes())},'strict_undefined_policy':'error','apple_sdk_used':False,'stock_target_engine_used':False,'stock_target_aot_used':False,'mac_build_used':False,'signed':False,'device_runtime_verified':False,'gpu_runtime_verified':False,'production_validated':False,'voucher_SPI_not_app_safe':True}
 dump('old-unsigned-device-app-proof.json',proof)
 (out/'SHA256SUMS').write_text(sha(ipa.read_bytes())+'  '+ipa.name+'\n')
 for n in ('LICENSE','LICENSE.flutter-source','LICENSE.icu-source'):shutil.copy2(w/'framework-stage'/n,out/n)
