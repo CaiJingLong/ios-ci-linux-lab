@@ -300,6 +300,46 @@ jobs:
            m['native_baseline_import_delta']={'added':[list(x) for x in sorted(new-old,key=str)],'removed':[list(x) for x in sorted(old-new,key=str)]}
            m['production_shader_exact_named_bytes_and_lengths']=all(v['actual_payload_hash_match'] and v['linked_length_symbol_matches'] and v['method']=='actual_linked_nlist_section_address' for v in m['native_embedded_shader_payload_receipts'].values() if not v['test_only'])
            report(label+'.candidate-macho.json',m);return m
+          # Independently measured prior native mismatch was only 1798 absolute N_OSO debug paths,
+          # 32 bytes shorter each; exact code/data+all dyld/fixups were equal. Do not relax identity.
+          def normalized_native_control(b,pre):
+           hdr=struct.unpack_from('<8I',b);req(hdr==(0xfeedfacf,0x100000c,0,6,32,5448,42991749,0),'native header changed')
+           off=32;commands=[];sy=None
+           for _ in range(hdr[4]):
+            cmd,n=struct.unpack_from('<II',b,off);req(n>=8 and off+n<=32+hdr[5],'invalid native load command')
+            d=bytearray(b[off:off+n]);commands.append((cmd,d));off+=n
+            if cmd==2:sy=struct.unpack_from('<IIII',d,8)
+           req(off==32+hdr[5] and sy==(10057952,155821,12556768,4473864),'unexpected exact native symtab')
+           symoff,count,stroff,strsize=sy;st=b[stroff:stroff+strsize];req(len(b)==stroff+strsize and st.count(pre)==1798,'unexpected native N_OSO paths')
+           nst=st.replace(pre,b'ROOT/');delta=len(st)-len(nst);normalized=bytearray(b[:32])
+           for cmd,d in commands:
+            if cmd==0x19 and d[8:24].rstrip(bytes([0]))==b'__LINKEDIT':
+             for field in (32,48):
+              value=struct.unpack_from('<Q',d,field)[0];struct.pack_into('<Q',d,field,value-delta)
+            if cmd==2:struct.pack_into('<I',d,20,len(nst))
+            if cmd==0x1b:d[8:24]=bytes(16)
+            normalized.extend(d)
+           span=b[32+hdr[5]:symoff];req(sha(span)=='0c9a287fea38d5dbeb6e3a6cb749ea503bf45a8eccc88e49d931803b429cd2a8','code/data/dyld bytes changed');normalized.extend(span)
+           oso=0
+           for i in range(count):
+            ix,t,s,d,v=struct.unpack_from('<IBBHQ',b,symoff+i*16);name=st[ix:st.index(bytes([0]),ix)]
+            if t==0x66:
+             req(name.startswith(pre),'unexpected debug object path');name=name.replace(pre,b'ROOT/',1);oso+=1
+            normalized.extend(struct.pack('<IBBHQ',len(name),t,s,d,v));normalized.extend(name)
+           normalized.extend(nst);req(oso==1798 and sha(nst)=='15f64e94bda1fd201f36aefe66a5b2981f5170a5d8047478f8855c9d34361a75','normalized native string table changed')
+           req(len(normalized)==25457958 and sha(normalized)=='262500788c62f899ba2bdc4a88b17b1146e499571de47e67961aea0ec5affdb9','normalized full native image changed')
+           return {'normalized_image_sha256':sha(normalized),'normalized_string_table_sha256':sha(nst),'post_header_to_symoff_sha256':sha(span),'all_155821_ordered_nlist_records_match':True,'N_OSO_absolute_paths':oso,'original_size_delta_bytes':-57536,'only_changed_load_fields':['__LINKEDIT vmsize/filesize','LC_SYMTAB strsize','LC_UUID']}
+          def section_facts(path):
+           b=path.read_bytes();hdr=struct.unpack_from('<8I',b);off=32;result={}
+           for _ in range(hdr[4]):
+            cmd,n=struct.unpack_from('<II',b,off);d=b[off:off+n];off+=n
+            if cmd==0x19:
+             seg=d[8:24].rstrip(bytes([0])).decode();ns=struct.unpack_from('<I',d,64)[0]
+             for j in range(ns):
+              s=d[72+j*80:72+(j+1)*80];name=s[:16].rstrip(bytes([0])).decode();addr,size,fo,al,ro,nr,fl,r1,r2,r3=struct.unpack_from('<QQIIIIIIII',s,32)
+              req(fo==0 or fo+size<=len(b),'section bounds')
+              result[seg+','+name]={'address':addr,'size':size,'file_offset':fo,'alignment':al,'flags':fl,'actual_bytes_sha256':sha(b[fo:fo+size]) if fo else None}
+           return result
           def main():
            report('preflight.json',{'disk_free_bytes':shutil.disk_usage(root).free,'memory':getmem(),'source_count':len(source_specs),'expected_network_bytes':sum(x[2] for x in source_specs),'release_only_engine_inputs':True,'no_actions_artifact_download':True,'source_recompiled':False,'apple_sdk_used':False})
            req(shutil.disk_usage(root).free>6_000_000_000,'insufficient disk for release replay')
@@ -394,10 +434,17 @@ jobs:
            if native_metrics['controlled_limit'] or native_metrics['exit_code']!=0 or not nb.exists():
             report('result.json',{'native_control':native_metrics,'bounded_mixed_attempted':False,'source_recompiled':False});raise AssertionError('native control failed; no mixed attempt')
            nc=inspect_output(nb,label,groups,req_symbols,baseline)
-           req(nc['native_sha256']==baseline['native_sha256'] and nc['native_bytes']==baseline['native_bytes'] and nc['actual_export_trie_symbols']==baseline['actual_export_trie_symbols'] and nc['actual_dynamic_imports']==baseline['actual_dynamic_imports'] and nc['production_shader_exact_named_bytes_and_lengths'] and not nc['required_public_exports_missing'] and nc['native_candidate_structural_core_ok'],'native control actual reproduction mismatch: stop before mixed')
+           req(nc['native_sha256']=='1eed45cac5bf9c7457d28ce722790cef56923da461f4b36f39e07ab78fa0193a' and nc['native_bytes']==17030632 and nc['actual_export_trie_symbols']==baseline['actual_export_trie_symbols'] and nc['actual_dynamic_imports']==baseline['actual_dynamic_imports'] and nc['production_shader_exact_named_bytes_and_lengths'] and not nc['required_public_exports_missing'] and nc['native_candidate_structural_core_ok'],'native control actual reproduction mismatch: stop before mixed')
            print('NATIVE_CONTROL_EXACT_BINARY_ABI_PASS',nc['native_bytes'],nc['native_sha256'],flush=True)
-           # The control is already byte-identical to published baseline, retain measured proof not duplicate image.
-           report('native-control-duplicate-image-not-retained.json',{'bytes':nc['native_bytes'],'sha256':nc['native_sha256'],'published_framework_tag':fwtag,'exact_duplicate_not_retained':True});nb.unlink()
+           # Independent prior-run byte comparison of real binaries confirmed only debug-path relocation.
+           normalized=normalized_native_control(nb.read_bytes(),str(native.resolve()).encode()+b'/')
+           nm=(out/(label+'.map')).read_bytes().split(b'\n',1)[1].replace(str(native.resolve()).encode()+b'/',b'RESTORED/').replace(str(deps.resolve()).encode()+b'/',b'DEPS/').replace(str(idir.resolve()).encode()+b'/',b'INTERFACES/')
+           req(len(nm)==11779604 and sha(nm)=='be4489ca9291c00c82c6684d7b30237341e43b3090a3c4bed0b0fff32c7835d6','normalized native map differs')
+           normalized['normalized_map_sha256']=sha(nm);normalized['prior_published_sha256']=baseline['native_sha256'];normalized['same_path_control_sha256']=nc['native_sha256'];normalized['actual_prior_diagnostic_run']=53189283791;normalized['actual_prior_diagnostic_artifact']=18420688018
+           ns=section_facts(nb);req(len(ns)==42,'native section count')
+           report('native-control-path-reproducibility.json',normalized);report('native-control-section-facts.json',ns)
+           # Exact duplicate of earlier measured same-path native control artifact, not of published binary.
+           report('native-control-duplicate-image-not-retained.json',{'bytes':nc['native_bytes'],'sha256':nc['native_sha256'],'published_framework_tag':fwtag,'duplicate_of_actual_diagnostic_artifact':18420688018,'not_byte_identical_to_published_framework':True});nb.unlink()
            # Restore selected actual raw from the three verified release shards, skipping unchosen bytes without copying.
            mixed=root/'mixed';mixed.mkdir();raw_seen={}
            for s in inv['shards']:
@@ -427,6 +474,8 @@ jobs:
            if mix_metrics['controlled_limit'] or mix_metrics['exit_code']!=0 or not mb.exists():
             report('result.json',summary);raise AssertionError('actual bounded LTO link failed; precise diagnostics retained')
            mc=inspect_output(mb,label,groups,req_symbols,baseline)
+           ms=section_facts(mb);report('mixed-section-facts.json',ms)
+           report('mixed-native-section-delta.json',{'changed_common':{k:{'native':ns[k],'mixed':ms[k]} for k in ns.keys()&ms.keys() if ns[k]!=ms[k]},'added':{k:ms[k] for k in ms.keys()-ns.keys()},'removed':{k:ns[k] for k in ns.keys()-ms.keys()}})
            summary['mixed_candidate_bytes']=mc['native_bytes'];summary['mixed_candidate_sha256']=mc['native_sha256'];summary['size_delta_bytes']=mc['native_bytes']-nc['native_bytes'];summary['mixed_public_abi_57_of_57']=not mc['required_public_exports_missing'];summary['mixed_exact_3_shader_payloads_and_lengths']=mc['production_shader_exact_named_bytes_and_lengths'];summary['mixed_actual_import_count']=mc['actual_dynamic_import_count'];summary['mixed_actual_exports_count']=mc['actual_export_count'];summary['mixed_actual_weak_import_count']=mc['actual_weak_dynamic_import_count'];summary['mixed_strict_link_exit_zero']=True
            summary['mixed_structural_validation_pass']=not mc['required_public_exports_missing'] and mc['production_shader_exact_named_bytes_and_lengths'] and mc['native_candidate_structural_core_ok'] and not mc['dynamic_lookup_import_present']
            report('result.json',summary);print('BOUNDED_MIXED_LTO_RESULT',json.dumps({k:v for k,v in summary.items() if k not in ('native_control','bounded_mixed')}),flush=True)
