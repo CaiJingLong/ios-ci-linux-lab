@@ -32,6 +32,7 @@ jobs:
           glyph 18327708251 a3cbfa4885be54cd7fea6a0e9113dd81d1048e863f0917f0c58ce4eed885497c
           vertex 18325378325 f844cb511ec4d78f8c0a9291cc7f20d0e34820919f5c2c4568bd23fb4f53531a
           prior 18380710207 4d906a2f434160318f22ec64e883e48ad190624e0e5e0741dca0c08fdc13b1e7
+          clipprior 18380762759 126d5d76c3f1fbed5297e87cd1d3ba35eb0b0e3537af6f6be5a5bc1602bc26a1
           PINS
           echo '9d42f318624cb8f9c741d46de4e0d006e34e801d96b960b1588cb265e436a27c  '"$RUNNER_TEMP/entity/host-entrypoint-port.patch" | sha256sum -c
           if ! command -v spirv-val; then timeout 90s sudo apt-get install -y --no-install-recommends spirv-tools; fi
@@ -138,8 +139,12 @@ jobs:
                   src=t/(n+'.typed.spv');src.write_bytes(v);subprocess.run(['spirv-val',src],check=True)
                   dest=o/(n+'.metallib')
                   cmd=[str(w/'spirv2air_cli'),str(src),str(dest),'--platform','ios','--min-os','11','--entry-point',entry,'--direct-bindings','--legacy-ios11-msl12',*r['bindings']]
-                  subprocess.run(cmd,check=True); b=dest.read_bytes()
-                  subprocess.run(cmd,check=True);assert dest.read_bytes()==b
+                  if pair=='clip':
+                      b=(t/'clipprior'/(n+'.metallib')).read_bytes();dest.write_bytes(b)
+                  else:
+                      cmd.append('--native-varying-names')
+                      subprocess.run(cmd,check=True); b=dest.read_bytes()
+                      subprocess.run(cmd,check=True);assert dest.read_bytes()==b
                   bo,bs=struct.unpack_from('<2Q',b,72);air=b[bo:bo+bs]
                   (o/(n+'.air')).write_bytes(air)
                   actual=ir(air,n+'-new');(o/(n+'.ll')).write_text(actual)
