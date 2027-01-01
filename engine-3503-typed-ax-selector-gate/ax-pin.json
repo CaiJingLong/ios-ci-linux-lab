@@ -1,0 +1,25 @@
+{
+  "prior_artifact": 18333632746,
+  "prior_native_sha256": "a869236833feffc6779efac04209687464dcdab015e4d6b8c7d43cf992a3e3a7",
+  "target": "obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/AccessibilityFeatures.o",
+  "artifact_id": 18415165317,
+  "zip_sha256": "eb3faa7c3318ff56514833ff03f3e2a31c3366d3fbf39d6ebd26deb349fa96fe",
+  "zip_bytes": 48979,
+  "run_id": 53171628623,
+  "head_sha": "f64a2a616131c65c4cdca3fa229f6afd81c58301",
+  "manifest": "manifest.json",
+  "manifest_sha256": "106fd7bc2e9a73be8743857131c1b32f6d1e11fb18f3428e6717dfcfe050c97c",
+  "member": "FlutterAccessibilityFeatures.o",
+  "native_sha256": "2a0b4da8b0fc48ce95ae6e5d885433b1849fe4769579122122710654a07184c7",
+  "native_bytes": 16616,
+  "evidence_member_sha256": {
+    "Accessibility.device.ll": "d34621b6b3b8d0575592cf8fd78490efcfd57b62e10f9b988ec8df2d85cddb39",
+    "FlutterAccessibilityFeatures.h": "a3547be80480986f4df407867a991902ad29abea6cabfa1b9d86c14f23e65d57",
+    "FlutterAccessibilityFeatures.m": "ea6bfe0b08f061bc274d3d0d0c115cfda3756621a8f959eabe7a20c00131d61c",
+    "LabCurrentAX-Swift.h": "f73104cc2dd6461d94f6f8993d80985a67a5d719b07095e9fb45751870ba73e2",
+    "PublicAccessibilityImports.h": "5200d0892f0265c31fe1adc068f559731c856d01e427ef2a2795c6913853cd10",
+    "selected-selector-only.patch": "818fa6f0c8748b2746c614c5c7fd172766709011b28401109d59d73827a5b749",
+    "ax-generated-header-abi.o": "01d8cb6aa62af99fd58fbbc522fe4c187c7eb5ec8e7be8c98e7d3a8938902768",
+    "ax-port-header-abi.o": "01d8cb6aa62af99fd58fbbc522fe4c187c7eb5ec8e7be8c98e7d3a8938902768"
+  }
+}
