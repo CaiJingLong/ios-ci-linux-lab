@@ -163,7 +163,7 @@ with tarfile.open(fileobj=io.BytesIO(tb),mode="r:gz") as tar:
         ff[m.name]=(tar.extractfile(m).read(),m.mode)
 manifest=json.loads(ff["diagnostic-package-manifest.json"][0])
 assert manifest["engine_revision"]==PIN and manifest["source_link_run"]==53085884757 and manifest["chosen_profile"]=="raw-ir-batched-source-profile" and not manifest["runtime_verified"]
-assert set(ff)==set(manifest["files"])|{"diagnostic-package-manifest.json"} and len(ff)==28
+assert set(ff)==set(manifest["files"])|{"diagnostic-package-manifest.json"} and len(ff)==29 and len(manifest["files"])==28
 for n,m in manifest["files"].items():
     data,mode=ff[n];assert len(data)==m["bytes"] and sha(data)==m["sha256"] and oct(mode)==m["mode"],n
 actual=ff["Flutter.framework/Flutter"][0];assert sha(actual)==FW_SHA
