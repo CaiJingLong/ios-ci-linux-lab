@@ -1,0 +1,29 @@
+name: Old Flutter 3.47.9 official Apple SDK reference of unchanged Linux native snapshot
+on:
+  push:
+    branches: [engine-3479-mac-official-sdk-reference]
+    paths: ['.github/workflows/engine-3479-mac-official-sdk-reference.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  old-mac-reference:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify exact staged native snapshot and actual SDK link, then 63 real symbol probes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m py_compile engine-3479-mac-official-sdk-reference/verify.py
+          python3 -u engine-3479-mac-official-sdk-reference/verify.py "$RUNNER_TEMP/old3479-mac-reference" lab-output/old3479-mac-reference
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: old3479-actual-apple-sdk-reference-link-and-symbol-evidence-only
+          path: lab-output/old3479-mac-reference
+          if-no-files-found: error
+          retention-days: 30
