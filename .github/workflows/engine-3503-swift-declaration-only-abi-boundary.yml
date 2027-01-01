@@ -1,0 +1,23 @@
+name: Public Swift declaration-only ABI boundary (self-owned model only)
+on:
+  push:
+    branches: [engine-3503-swift-declaration-only-abi-boundary]
+    paths: ['.github/workflows/engine-3503-swift-declaration-only-abi-boundary.yml', 'engine-3503-swift-declaration-only-abi-boundary/**']
+permissions:
+  contents: read
+jobs:
+  boundary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Probe original toy library-evolution module, then one missing frozen ABI field
+        run: bash engine-3503-swift-declaration-only-abi-boundary/probe.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: swift-declaration-only-generic-boundary-evidence
+          path: lab-output/swift-declaration-only-abi
+          retention-days: 90
