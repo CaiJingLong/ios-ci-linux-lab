@@ -36,6 +36,17 @@ def kind(b):
  return "native"
 def safe(p):
  q=pathlib.PurePosixPath(p);return not q.is_absolute() and ".." not in q.parts and "\0" not in p
+# No update/overwrite of existing releases. Create draft at this exact isolated commit.
+check=subprocess.run(["gh","release","view",TAG,"--repo",REPO],capture_output=True,text=True,timeout=60)
+assert check.returncode!=0 and "release not found" in check.stderr.lower(),check.stderr
+notes="Experimental source-built ARM64 iPhoneOS15 native/LLVM IR cache for Flutter 3.50.3 (95122026668d749d712dbdb069255e7385e5029f). 15 deduplicated cache shards; additional exact canonical target fallback object-only archive. Includes source provenance, ordered graph, exact notices and checksums. This is not Apple SDK, stock Flutter engine, official release, ready-to-run framework, or runtime certification. The current canonical ledger covers 3035/3077 slots; modified source ports and Mac Translation are excluded from this group. No proprietary SDK/header files, signed assets or credentials."
+subprocess.run(["gh","release","create",TAG,"--repo",REPO,"--target","d591279508481bbdaf51a2c3ba249f0b1caa4302","--title","Experimental Flutter 3.50.3 pure-Linux source-built cache r1","--draft","--prerelease","--latest=false","--notes",notes],check=True,timeout=120)
+release=json.loads(gh("release","view",TAG,"--repo",REPO,"--json","isDraft,isPrerelease,tagName,url"))
+assert release["isDraft"] and release["isPrerelease"] and release["tagName"]==TAG
+matches=[r for r in api(f"repos/{REPO}/releases?per_page=100") if r["tag_name"]==TAG and r["draft"]]
+assert len(matches)==1;rid=matches[0]["id"]
+assert matches[0]["target_commitish"]=="d591279508481bbdaf51a2c3ba249f0b1caa4302"
+jwrite(O/"draft-provenance-admission.json",{"release_id":rid,"tag":TAG,"actual_canonical_producer":"d591279508481bbdaf51a2c3ba249f0b1caa4302","draft":True,"no_payload_downloaded":True})
 entries=json.loads((P/"entries.json").read_text());assert len(entries)==15 and sum(x["zip_bytes"] for x in entries)==567049808
 seen={};records=[]
 for s in entries:
@@ -171,7 +182,7 @@ def tar_add(tf,name,b,mode=0o644):
  t=tarfile.TarInfo(name);t.size=len(b);t.mode=mode;t.mtime=0;t.uid=t.gid=0;tf.addfile(t,io.BytesIO(b))
 fallback_receipt={"engine":ENGINE,"scope":"exact latest canonical index selected original object bytes only","index":18328778246,"source_artifacts":fallback_sources,"objects":fresh}
 fallback_asset=A/"current-cache-canonical-fallback-objects.tar.gz"
-with fallback_asset.open("xb") as f,gzip.GzipFile(fileobj=f,filename="",mtime=0,compresslevel=6) as gz,tarfile.open(fileobj=gz,mode="w|") as tf:
+with fallback_asset.open("xb") as f,gzip.GzipFile(fileobj=f,mode="wb",filename="",mtime=0,compresslevel=6) as gz,tarfile.open(fileobj=gz,mode="w|") as tf:
  tar_add(tf,"fallback-manifest.json",(json.dumps(fallback_receipt,indent=2,sort_keys=True)+"\n").encode())
  for h,row in sorted(fresh.items()):tar_add(tf,row["location"],(fallback/pathlib.Path(row["location"]).name).read_bytes())
 with tarfile.open(fallback_asset,"r:gz") as tf:
@@ -202,15 +213,8 @@ assert sum(x["bytes"] for x in assets)<3_000_000_000
 manifest={"schema":"source-built-current-cache-release-v1","engine":ENGINE,"flutter":"3.50.3","tag":TAG,"scope":"Exact source-built object/IR cache only. Canonical coverage 3035/3077, not full link, framework, Apple SDK, device or signing result. Hybrid Mac Translation, modified-port artifacts, dependency tool binaries and provider projections intentionally excluded.","original_cache_shards":15,"source_payload_hashes":4549,"canonical_fallback_hashes":len(fresh),"canonical_selected_hashes":len(wanted),"all_selected_canonical_hashes_verified":True,"assets":assets,"licenses":{"flutter_aggregate":"exact sky_engine LICENSE, official engine pin","flutter_engine":"exact BSD source LICENSE","isim":"Apache2 LICENSE + NOTICE v0.36.0, used public compatibility declarations; no header package copied"}}
 jwrite(A/"release-manifest.json",manifest);assets.append({"name":"release-manifest.json","bytes":(A/"release-manifest.json").stat().st_size,"sha256":F(A/"release-manifest.json")})
 jwrite(O/"verified-release-plan.json",{"tag":TAG,"assets":assets,"total_bytes":sum(x["bytes"] for x in assets),"all_content_audited":True})
-# No update/overwrite of existing releases. Create draft at this exact isolated commit.
-check=subprocess.run(["gh","release","view",TAG,"--repo",REPO],capture_output=True,text=True,timeout=60)
-assert check.returncode!=0 and "release not found" in check.stderr.lower(),check.stderr
-notes="Experimental source-built ARM64 iPhoneOS15 native/LLVM IR cache for Flutter 3.50.3 (95122026668d749d712dbdb069255e7385e5029f). 15 deduplicated cache shards; additional exact canonical target fallback object-only archive. Includes source provenance, ordered graph, exact notices and checksums. This is not Apple SDK, stock Flutter engine, official release, ready-to-run framework, or runtime certification. The current canonical ledger covers 3035/3077 slots; modified source ports and Mac Translation are excluded from this group. No proprietary SDK/header files, signed assets or credentials."
-subprocess.run(["gh","release","create",TAG,"--repo",REPO,"--target",os.environ["GITHUB_SHA"],"--title","Experimental Flutter 3.50.3 pure-Linux source-built cache r1","--draft","--prerelease","--latest=false","--notes",notes],check=True,timeout=120)
-release=json.loads(gh("release","view",TAG,"--repo",REPO,"--json","isDraft,isPrerelease,tagName,url"))
-assert release["isDraft"] and release["isPrerelease"] and release["tagName"]==TAG
-matches=[r for r in api(f"repos/{REPO}/releases?per_page=100") if r["tag_name"]==TAG and r["draft"]]
-assert len(matches)==1;rid=matches[0]["id"]
+prior=json.loads((P/"prior-verified-release-plan.json").read_text())
+assert prior["tag"]==TAG and prior["assets"]==assets and prior["total_bytes"]==sum(x["bytes"] for x in assets),("audited release plan changed",prior,assets)
 for x in assets:
  subprocess.run(["gh","release","upload",TAG,str(A/x["name"]),"--repo",REPO],check=True,timeout=300)
  print("DRAFT_ASSET_UPLOADED",x["name"],x["bytes"],flush=True)
