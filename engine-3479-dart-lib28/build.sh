@@ -140,12 +140,21 @@ test "$(sha256sum "$clang_dir/bin/clang" | cut -d' ' -f1)" = a50ded9e62bb9004874
 # Preserve the missing generated upstream Perfetto configuration as an independently reusable artifact.
 ninja -C "$build" -t commands libFlutter.dylib > "$out/replayed-ninja-commands.txt"
 python3 - "$plan/ninja-commands.txt" "$out/replayed-ninja-commands.txt" "$work" <<'PY'
-import pathlib,sys
+import pathlib,sys,re
 prior,actual=map(pathlib.Path,sys.argv[1:3])
 old="/home/runner/work/_temp/engine-3479-pure-linux"
 a=actual.read_text().replace(sys.argv[3],old)
-assert a==prior.read_text(),"Replayed GN commands differ from retained older graph"
-print("EXACT_OLDER_GRAPH_COMMAND_REPLAY_MATCH")
+x=prior.read_text().splitlines();y=a.splitlines()
+assert len(x)==len(y)==5015
+changed=[]
+for i,(p,q) in enumerate(zip(x,y)):
+ if p==q:continue
+ assert ' /usr/bin/python3 ../../build/toolchain/darwin/swiftc.py --module-name InternalFlutterSwift' in p and ' /usr/bin/python3 ../../build/toolchain/darwin/swiftc.py --module-name InternalFlutterSwift' in q
+ def norm(l):return re.sub(r'^TOOL_VERSION=(\d+) JSON_VERSION=\1 ', 'TOOL_VERSION=<generated-epoch> JSON_VERSION=<generated-epoch> ',l)
+ assert norm(p)==norm(q),(i,p,q)
+ changed.append(i)
+assert len(changed)==2,changed
+print("EXACT_OLDER_GRAPH_COMMAND_REPLAY_MATCH except two generated Swift epoch fields; no Swift targets compiled",changed)
 PY
 dart_dir="$src/flutter/third_party/dart"
 perf="$dart_dir/third_party/perfetto/src"
