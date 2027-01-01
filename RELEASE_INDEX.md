@@ -2,6 +2,8 @@
 
 This is the durable lookup for **verified Linux iPhoneOS engine laboratory artifacts**. These are research prereleases, not official Flutter releases and not App Store-ready products. The [living engine checkpoint](ENGINE_LINK_CHECKPOINT.md) contains detailed build receipts.
 
+For the proactive candidate assessment of every original milestone, see [RELEASE_RETROSPECTIVE.md](RELEASE_RETROSPECTIVE.md). This is a candidate list, not a claim of completed publication. See [RESEARCH_JOURNAL.md](RESEARCH_JOURNAL.md) for decisions and failed experiments and [RUNNER_USAGE.md](RUNNER_USAGE.md) for measured resource use.
+
 ## Naming and grouping
 
 Tag: `lab-engine-v<flutter-version>-<route>-<stage>-r<revision>`
