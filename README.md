@@ -6,6 +6,8 @@
 
 **Durable verified artifacts:** see the [experimental Release asset index](RELEASE_INDEX.md) for pinned version/route/stage tags and SHA-256 download receipts. Current detailed status is in [ENGINE_LINK_CHECKPOINT.md](ENGINE_LINK_CHECKPOINT.md).
 
+**Reproduce archived inputs:** [Release-only native and mixed replay guide](RELEASE_REPLAY.md), including the verified LLVM24 toolchain and exact cache/companion downloads.
+
 **Preservation and usage:** [12-milestone release retrospective](RELEASE_RETROSPECTIVE.md) identifies reusable historical inputs, and [Runner usage](RUNNER_USAGE.md) provides measured resource records and the reproducible dataset.
 
 Independent research repository for iOS-compatible CI on GitHub-hosted Linux runners. This is not a production build or release pipeline.
