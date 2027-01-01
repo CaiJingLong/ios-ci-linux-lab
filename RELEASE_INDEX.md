@@ -8,7 +8,7 @@ Tag: `lab-engine-v<flutter-version>-<route>-<stage>-r<revision>`
 
 - `pure-linux`: all engine compilation and linking took place on Linux; independent Mac verification does not change the build route.
 - `hybrid`: the release includes an explicitly documented Apple-host-compiled component.
-- Stage: `build-cache` (expensive reusable native build inputs), `toolchain` (source-built host tools), `framework` (packaged engine and associated verification), `device-app` (unsigned test apps), or `validation` (independent evidence).
+- Stage: `toolchain` (source-built host tools), `dependency-libs` (independently reusable compiled libraries), `native-objects` (reusable object/archive groups), `build-cache` (verified whole-stage snapshots), `framework` (final packaged engine), `device-app` (final unsigned test app), or `validation` (independent evidence). A compilation library, reusable intermediate stage, or final product can have its own release. Group by actual reuse boundary rather than placing every file together.
 - Revision begins at `r1`. Changes to immutable payloads get a new revision, not replacement under an existing tag.
 - Group related payloads that share a version, route, and stage; never mix incompatible caches or silently replace an earlier payload.
 - Each release is an explicitly experimental prerelease, not marked latest. Its notes and manifest record source revisions, original run/artifact identities, exact byte counts, SHA-256 and redistribution notices.
