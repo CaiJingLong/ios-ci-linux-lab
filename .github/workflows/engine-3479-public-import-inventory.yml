@@ -1,0 +1,68 @@
+name: Flutter 3.47.9 exact public device import and Swift bridge evidence
+on:
+  push:
+    branches: [engine-3479-public-import-inventory]
+    paths:
+      - 'engine-3479-public-import-inventory/**'
+      - '.github/workflows/engine-3479-public-import-inventory.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  imports:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Read exact old Swift candidate artifacts, only verified residual lists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/engine-3479-public-import-inventory"
+          mkdir -p "$out"
+          while read -r name id digest; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$name.zip"
+            echo "$digest  $RUNNER_TEMP/$name.zip" | sha256sum -c
+            unzip -tq "$RUNNER_TEMP/$name.zip"
+          done <<'INPUTS'
+          trace 18379281297 78fc46dfae5a0b8313b95bae0482af0b6af146b577c617b2ebf432eec664f1cd
+          connection 18379815768 dfff7679f752e5e0a88b5a5eb1d9d4b3d035f23a0c103f13b7004b6f136e54ba
+          INPUTS
+          unzip -p "$RUNNER_TEMP/trace.zip" trace-summary.json > "$out/trace-summary.json"
+          unzip -p "$RUNNER_TEMP/connection.zip" connection-summary.json > "$out/connection-summary.json"
+          jq -e '.engine=="89c39edfdfae2949f6806e4a315c0c08522238b7" and .actual_swift_trace_scope_port_exit==0' "$out/trace-summary.json"
+          jq -e '.engine=="89c39edfdfae2949f6806e4a315c0c08522238b7" and .actual_native_exit==0' "$out/connection-summary.json"
+          { jq -r '.native_objc_wrapper.native_undefined[],.actual_swift_trace_scope_port.native_undefined[]' "$out/trace-summary.json"; jq -r '.real_native_ordinal_check_wrapper.native_undefined[],.actual_native_swift.native_undefined[]' "$out/connection-summary.json"; } | sort -u > "$out/real-candidate-undefined.txt"
+      - name: Observe actual same-pin released device binaries, never upload or reuse stock binary
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/engine-3479-public-import-inventory"
+          release=c197ca5199e9ee5661e865596c9c07294dfab51c
+          curl -fLsS --retry 2 --max-time 40 "https://raw.githubusercontent.com/flutter/flutter/$release/bin/internal/engine.version" -o "$out/release-engine.version"
+          test "$(git hash-object "$out/release-engine.version")" = 7333f9df915acb8055f129316110503b62f4d151
+          engine="$(cat "$out/release-engine.version")"
+          test "$engine" = 89c39edfdfae2949f6806e4a315c0c08522238b7
+          url="https://storage.googleapis.com/flutter_infra_release/flutter/$engine/ios-release/artifacts.zip"
+          printf 'release_sha=%s\nengine=%s\nurl=%s\n' "$release" "$engine" "$url" > "$out/public-release-provenance.txt"
+          curl -fLsS --retry 2 --max-time 300 --max-filesize 536870912 -D "$out/public-release-http-headers.txt" "$url" -o "$RUNNER_TEMP/older-release.zip"
+          sha256sum "$RUNNER_TEMP/older-release.zip" > "$out/official-zip-sha256.txt"
+          python3 engine-3479-public-import-inventory/inventory.py "$RUNNER_TEMP/older-release.zip" "$out/real-candidate-undefined.txt" "$out"
+          member="$(jq -r '.default_variant' "$out/public-import-contract.json")"
+          unzip -p "$RUNNER_TEMP/older-release.zip" "$member" > "$RUNNER_TEMP/reference-older-Flutter"
+          if command -v llvm-objdump-20 >/dev/null; then obj=llvm-objdump-20; nm=llvm-nm-20
+          elif command -v llvm-objdump >/dev/null && command -v llvm-nm >/dev/null; then obj=llvm-objdump; nm=llvm-nm
+          else sudo apt-get update -qq; sudo apt-get install -y --no-install-recommends llvm-20; obj=llvm-objdump-20; nm=llvm-nm-20; fi
+          "$obj" --macho --dylibs-used "$RUNNER_TEMP/reference-older-Flutter" > "$out/llvm-dylibs-used.txt"
+          "$nm" -m --undefined-only "$RUNNER_TEMP/reference-older-Flutter" > "$out/llvm-nm-undefined.txt"
+          if jq -e '.records[.default_variant].chained_fixups' "$out/public-import-contract.json" >/dev/null; then "$obj" --macho --chained-fixups "$RUNNER_TEMP/reference-older-Flutter" > "$out/llvm-chain-fixups.txt"; fi
+          rm -f "$RUNNER_TEMP/reference-older-Flutter" "$RUNNER_TEMP/older-release.zip"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: engine-3479-public-link-import-metadata-only
+          path: lab-output/engine-3479-public-import-inventory
+          retention-days: 90
+          if-no-files-found: error
