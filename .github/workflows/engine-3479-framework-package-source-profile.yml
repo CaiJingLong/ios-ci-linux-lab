@@ -1,0 +1,34 @@
+name: Actual old 3.47.9 Linux source-profile framework package and public consumer
+on:
+  push:
+    branches: [engine-3479-framework-package-source-profile]
+    paths: ['.github/workflows/engine-3479-framework-package-source-profile.yml','engine-3479-framework-package/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify retained strict old production candidate, exact source resources and actual old public consumer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine-3479-framework-package/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: flutter-3.47.9-ios-arm64-linux-source-profile-diagnostic
+          path: lab-output/old-framework-delivery
+          retention-days: 90
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: old-framework-package-failed-gate-diagnostics
+          path: lab-output/old-framework-failure
+          retention-days: 90
+          if-no-files-found: ignore
