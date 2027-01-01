@@ -1,0 +1,31 @@
+name: Verified typed-shader hybrid Framework and actual public consumer
+on:
+  push:
+    branches: [engine-3503-typed-shader-integration]
+    paths:
+      - 'typed-shader-framework-gate/**'
+      - '.github/workflows/engine-3503-typed-shader-framework.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  framework:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify new exact 3 shader payloads in both strict binaries and relink retained actual public native consumer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m py_compile typed-shader-framework-gate/gate.py
+          bash typed-shader-framework-gate/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: hybrid-3503-typed-shader-framework-diagnostic-static-evidence
+          path: lab-output/typed-shader-framework-gate
+          retention-days: 30
+          if-no-files-found: error
