@@ -1,0 +1,54 @@
+name: Old Engine four exact Darwin C ABI consumer repairs
+on:
+  push:
+    branches: [engine-3479-cabi-fcntl-utimes4]
+    paths: ['.github/workflows/engine-3479-cabi4.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  repair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Hydrate exact original plan and prior inventory
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          p="$RUNNER_TEMP/engine-3479-verified-plan"
+          mkdir -p "$p"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18380045030/zip" > "$RUNNER_TEMP/cabi-graph.zip"
+          echo "5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e  $RUNNER_TEMP/cabi-graph.zip" | sha256sum -c
+          unzip -tq "$RUNNER_TEMP/cabi-graph.zip"
+          unzip -q "$RUNNER_TEMP/cabi-graph.zip" -d "$p"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18382870873/zip" > "$RUNNER_TEMP/cabi-ledger.zip"
+          echo "2f3e512823409da928ea129e5203d1f43afe49598abdb0dbfd2e5ca823318a5a  $RUNNER_TEMP/cabi-ledger.zip" | sha256sum -c
+          unzip -tq "$RUNNER_TEMP/cabi-ledger.zip"
+          unzip -p "$RUNNER_TEMP/cabi-ledger.zip" ordered-target-ledger.json > "$p/ordered-target-ledger.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18381586077/zip" > "$RUNNER_TEMP/cabi-perfetto.zip"
+          echo "908acbf6e8fa60242f16c454a8f1f2b247900a766b58ef6e1d2e039a16ebec01  $RUNNER_TEMP/cabi-perfetto.zip" | sha256sum -c
+          unzip -tq "$RUNNER_TEMP/cabi-perfetto.zip"
+          unzip -p "$RUNNER_TEMP/cabi-perfetto.zip" perfetto-build-flags.exact.rsp > "$p/perfetto-build-flags.exact.rsp"
+          unzip -p "$RUNNER_TEMP/cabi-perfetto.zip" perfetto_build_flags.h > "$p/perfetto_build_flags.h"
+      - name: Cache exact public compatibility headers and pinned LLVM
+        run: |
+          set -euxo pipefail
+          cache="$RUNNER_TEMP/cabi4-cache"
+          mkdir -p "$cache"
+          curl -fLsS --retry 2 --max-time 180 https://github.com/kolabs-dev/isim/releases/download/v0.36.0/isim-0.36.0-linux-x86_64.tar.gz -o "$cache/isim.tar.gz"
+          echo "d8c53a24daa9eddbad0bc8e51efe93d3854c9f2d868f3d7f452102aa34746520  $cache/isim.tar.gz" | sha256sum -c
+          curl -fLsS --retry 2 --max-time 600 "https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-amd64/+/git_revision:80743bd43fd5b38fedc503308e7a652e23d3ec93" -o "$cache/clang.zip"
+          echo "2cb1c9337ce93fc48c245377e786975873b72684870c576109c2cc0830104b09  $cache/clang.zip" | sha256sum -c
+      - name: Evidence-based four consumer rebuilds with original drivers
+        run: python3 -u engine-3479-cabi4/orchestrate.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: engine-3479-cabi4-consumer-repairs
+          path: lab-output/engine-3479-cabi4
+          if-no-files-found: error
+          retention-days: 90
