@@ -38,8 +38,12 @@ def fetch(item):
  git("-c","protocol.version=2","fetch","--depth","1","--filter=blob:none","origin",pin)
  git("sparse-checkout","init","--cone");git("sparse-checkout","set",*sparse);git("checkout","--detach","FETCH_HEAD")
  actual=subprocess.check_output(["git","-C",str(dest),"rev-parse","HEAD"],text=True).strip()
- assert actual==pin
- print("EXACT_FLOW_TXT_DEP",path,pin,flush=True)
- return {"path":path,"url":url,"pin":pin,"sparse_paths":sparse}
+ kind=subprocess.check_output(["git","-C",str(dest),"cat-file","-t",pin],text=True).strip()
+ assert kind in ("commit","tag")
+ peeled=subprocess.check_output(["git","-C",str(dest),"rev-parse",pin+"^{commit}"],text=True).strip()
+ assert actual==peeled
+ if kind=="tag":(out/(path.rsplit("/",1)[-1]+"-pinned-tag.txt")).write_text(subprocess.check_output(["git","-C",str(dest),"cat-file","-p",pin],text=True))
+ print("EXACT_FLOW_TXT_DEP",path,pin,kind,peeled,flush=True)
+ return {"path":path,"url":url,"pin":pin,"pin_type":kind,"resolved_commit":peeled,"sparse_paths":sparse}
 with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:r=list(pool.map(fetch,sorted(wanted.items())))
 (out/"dependency-pins.json").write_text(json.dumps(r,indent=2)+"\n")
