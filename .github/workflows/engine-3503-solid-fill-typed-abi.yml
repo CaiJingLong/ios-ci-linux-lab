@@ -75,11 +75,11 @@ jobs:
           git diff --check
           timeout --kill-after=15s 3m g++ -O1 -std=c++17 -Isrc -Isrc/airbc -Isrc/spirv2air -I"$work/headers/include" src/metallib/metallib.cpp src/airbc/airbc.cpp src/spirv2air/{translate,mem2reg,scalarize,cse,instsimplify,simplifycfg,jumpthread,cleanup,branchfold}.cpp tools/spirv2air_cli.cpp -lcrypto -o "$work/spirv2air_cli" 2>&1 | tee "$out/build.log"
           for stage in vert frag; do
-            entry=imp_solid_fill_vertex_main; input=solid_fill.vert.position.spv
-            if test "$stage" = frag; then entry=imp_solid_fill_fragment_main; input=solid_fill.frag.verified-normalized.spv; fi
+            entry=imp_solid_fill_vertex_main; input=solid_fill.vert.position.spv; binding=0:0:0
+            if test "$stage" = frag; then entry=imp_solid_fill_fragment_main; input=solid_fill.frag.verified-normalized.spv; binding=0:64:0; fi
             spirv-val "$RUNNER_TEMP/solid/$input"
-            "$work/spirv2air_cli" "$RUNNER_TEMP/solid/$input" "$out/$stage.metallib" --platform ios --min-os 11 --entry-point "$entry" --direct-bindings --legacy-ios11-msl12 --buffer 0:0:0 2>&1 | tee "$out/$stage-translate.log"
-            "$work/spirv2air_cli" "$RUNNER_TEMP/solid/$input" "$out/$stage-repeat.metallib" --platform ios --min-os 11 --entry-point "$entry" --direct-bindings --legacy-ios11-msl12 --buffer 0:0:0 >/dev/null
+            "$work/spirv2air_cli" "$RUNNER_TEMP/solid/$input" "$out/$stage.metallib" --platform ios --min-os 11 --entry-point "$entry" --direct-bindings --legacy-ios11-msl12 --buffer "$binding" 2>&1 | tee "$out/$stage-translate.log"
+            "$work/spirv2air_cli" "$RUNNER_TEMP/solid/$input" "$out/$stage-repeat.metallib" --platform ios --min-os 11 --entry-point "$entry" --direct-bindings --legacy-ios11-msl12 --buffer "$binding" >/dev/null
             cmp "$out/$stage.metallib" "$out/$stage-repeat.metallib"; rm "$out/$stage-repeat.metallib"
           done
           python3 - <<'PY'
