@@ -1,0 +1,1 @@
+Actual old pinned Swift source bodies only, host Swift canonical Unicode regression controls, and explicit real runtime bridge adaptation on iOS ARM64. No proprietary SDK, old object reuse, canonical original credit, full source-level NSString header equivalence, or device claim.
