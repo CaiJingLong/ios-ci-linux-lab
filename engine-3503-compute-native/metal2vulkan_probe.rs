@@ -1,6 +1,6 @@
 // Independent test harness. Uses public metal2vulkan runtime API, not linked into Flutter.
 // Real input is our previously verified three-entry source-generated metallib.
-use metal2vulkan_runtime::{Library, Device, DeviceOptions, Instance, MemoryClass, Buffer,
+use metal2vulkan_runtime::{Library, Device, DeviceOptions, Instance, MemoryClass,
     ComputePipelineDescriptor, FunctionDescriptor, StageSource, DispatchType};
 fn check_dispatch(
     dev: &Device, lib: &Library, name: &str, groups: [u32;3], local: [u32;3],
@@ -70,7 +70,7 @@ fn main()->Result<(),String>{
         let (_,i)=instance.raw();
         let props=unsafe{i.get_physical_device_properties(p.raw())};
         let name=unsafe{std::ffi::CStr::from_ptr(props.device_name.as_ptr())}.to_string_lossy();
-        println!("PHYSICAL_VULKAN name={name} type={:?} api={:#x}",props.device_type,props.api_version);
+        println!("PHYSICAL_VULKAN name={name} type={} api={:#x}",props.device_type.as_raw(),props.api_version);
         props.device_type==ash::vk::PhysicalDeviceType::CPU
     }).ok_or("no CPU software Vulkan device; not a hardware GPU test")?;
     let dev=Device::new(cpu,DeviceOptions::default()).map_err(|e|format!("actual CPU Vulkan device below runtime floor or create failure: {e:?}"))?;
