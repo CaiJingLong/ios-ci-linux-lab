@@ -1,0 +1,26 @@
+name: Current Flutter 3.50.3 public-release-only exact input reconstruction
+on:
+  push:
+    branches: [engine-3503-release-only-reconstruction-r1]
+    paths: ['.github/workflows/engine-3503-release-only-reconstruction-r1.yml']
+permissions:
+  contents: read
+jobs:
+  reconstruct:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Restore exact native and mixed historical profiles using public Release assets only, verify archive membership
+        run: |
+          python3 -m py_compile engine-3503-release-only-reconstruction-r1/restore.py
+          python3 -u engine-3503-release-only-reconstruction-r1/restore.py "$RUNNER_TEMP/current-release-reconstruction" lab-output/current-release-reconstruction
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: current-3503-public-release-only-reconstruction-evidence
+          path: lab-output/current-release-reconstruction
+          if-no-files-found: warn
+          retention-days: 30
