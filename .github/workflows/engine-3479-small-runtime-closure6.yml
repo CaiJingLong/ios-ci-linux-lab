@@ -1,0 +1,56 @@
+name: Flutter 3.47.9 six bounded small runtime control and C dependency targets
+on:
+  push:
+    branches: [engine-3479-small-runtime-closure6]
+    paths:
+      - 'engine-3479-small-runtime-closure6/**'
+      - '.github/workflows/engine-3479-small-runtime-closure6.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  small-runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Hydrate exact older link graph artifact, verify and preserve command identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/engine-3479-verified-plan"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18380045030" > "$RUNNER_TEMP/older-plan-meta.json"
+          jq -e '.id==18380045030 and .expired==false and .workflow_run.id==53084315638 and .digest=="sha256:5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e"' "$RUNNER_TEMP/older-plan-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18380045030/zip" > "$RUNNER_TEMP/older-graph.zip"
+          echo "5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e  $RUNNER_TEMP/older-graph.zip" | sha256sum -c
+          unzip -tq "$RUNNER_TEMP/older-graph.zip"
+          unzip -q "$RUNNER_TEMP/older-graph.zip" -d "$RUNNER_TEMP/engine-3479-verified-plan"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18382870873/zip" > "$RUNNER_TEMP/old-v7-index.zip"
+          echo "2f3e512823409da928ea129e5203d1f43afe49598abdb0dbfd2e5ca823318a5a  $RUNNER_TEMP/old-v7-index.zip" | sha256sum -c
+          unzip -p "$RUNNER_TEMP/old-v7-index.zip" ordered-target-ledger.json > "$RUNNER_TEMP/engine-3479-verified-plan/prior-v7-ledger.json"
+      - name: Compile five original C objects and genuine generated version using pinned source
+        run: |
+          python3 -m py_compile engine-3479-small-runtime-closure6/{compile,fetch-deps}.py
+          bash engine-3479-small-runtime-closure6/build.sh
+      - name: Enforce bounded 3.5MB pre-archive retained size
+        id: cap
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path("lab-output/engine-3479-small-runtime-closure6")
+          n=sum(f.stat().st_size for f in p.rglob('*') if f.is_file())
+          print("BOUNDED_PREARCHIVE_BYTES",n,flush=True)
+          assert n<=3500000, "Retention cap exceeded; no object credit or upload"
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.cap.outcome == 'success'
+        with:
+          name: engine-3479-small-runtime-closure6-packed
+          path: lab-output/engine-3479-small-runtime-closure6
+          retention-days: 90
+          if-no-files-found: error
