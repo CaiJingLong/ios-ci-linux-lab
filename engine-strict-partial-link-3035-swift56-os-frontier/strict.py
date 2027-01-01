@@ -52,9 +52,9 @@ with zipfile.ZipFile(translation_zip) as z:
     translation_load_text=z.read("strict-link-load-commands.txt").decode()
     translation_bridge=z.read("bridge-interface.txt").decode()
     assert "FlutterTranslateViewController" in translation_bridge and "initWithTerm:" in translation_bridge and "popoverSourceRect:" in translation_bridge
-# Run the small evidence/readback check first, before loading ~413 MB of earlier
-# objects. LLVM's --extern-only excludes some N_PEXT symbols; the raw nlist must
-# match every exact Mac receipt row and all-defined LLVM view must contain it.
+# Run small exact raw nlist and independent LLVM POSIX readback first.
+# Swift reflection/witness-table symbols can contain spaces; splitting at the
+# first whitespace is not a valid Mach-O symbol-name parser.
 def translation_raw_nlist(b):
     assert struct.unpack_from("<IIII",b)==(0xfeedfacf,0x0100000c,0,1)
     ncmd,sz=struct.unpack_from("<II",b,16);off=32;syminfo=None
@@ -81,15 +81,25 @@ translation_preflight_p=ROOT/"preflight-translation.o"
 assert not translation_preflight_p.exists()
 translation_preflight_p.write_bytes(translation_body);assert fh(translation_preflight_p)==translation_h
 def translation_preflight_nm(*flags):
-    return {l.split()[0] for l in subprocess.check_output([str(TOOLS/"llvm-nm"),*flags,"--format=posix",str(translation_preflight_p)],text=True).splitlines() if l.split()}
-translation_all_nm_defs=translation_preflight_nm("--defined-only")
-translation_ext_nm_defs=translation_preflight_nm("--extern-only","--defined-only")
-translation_nm_undef=translation_preflight_nm("--extern-only","--undefined-only")
-assert set(translation_undefined)==translation_nm_undef
-assert set(translation_defined)<=translation_all_nm_defs,(sorted(set(translation_defined)-translation_all_nm_defs),sorted(set(translation_defined)-translation_ext_nm_defs))
+    raw=subprocess.check_output([str(TOOLS/"llvm-nm"),*flags,"--format=posix",str(translation_preflight_p)],text=True)
+    return raw.splitlines()
+def translation_nm_exact(lines,known):
+    # POSIX fields: full symbol name then type, value, size. Some LLVM views
+    # leave absent value/size blank. Match only exact known names plus this
+    # numeric suffix; do not split embedded whitespace in symbolic names.
+    return {n for n in known if any(line.startswith(n) and re.fullmatch(r"\s+[A-Za-z?](?:\s+[0-9A-Fa-f]+){0,2}\s*",line[len(n):]) for line in lines)}
+translation_nm_all_lines=translation_preflight_nm("--defined-only")
+translation_nm_ext_lines=translation_preflight_nm("--extern-only","--defined-only")
+translation_nm_undef_lines=translation_preflight_nm("--extern-only","--undefined-only")
+translation_all_nm_defs=translation_nm_exact(translation_nm_all_lines,translation_defined)
+translation_ext_nm_defs=translation_nm_exact(translation_nm_ext_lines,translation_defined)
+translation_nm_undef=translation_nm_exact(translation_nm_undef_lines,translation_undefined)
+write(OUT/"hybrid-translation-nm-readback.json",{"raw_defined":sorted(translation_defined),"raw_undefined":sorted(translation_undefined),"actual_llvm_nm_all_defined_lines":translation_nm_all_lines,"actual_llvm_nm_external_defined_lines":translation_nm_ext_lines,"actual_llvm_nm_undefined_lines":translation_nm_undef_lines,"full_name_all_defined_verified":sorted(translation_all_nm_defs),"full_name_external_defined_verified":sorted(translation_ext_nm_defs),"full_name_undefined_verified":sorted(translation_nm_undef)})
+assert set(translation_undefined)==translation_nm_undef,(sorted(set(translation_undefined)-translation_nm_undef),translation_nm_undef_lines)
+assert set(translation_defined)==translation_all_nm_defs,(sorted(set(translation_defined)-translation_all_nm_defs),translation_nm_all_lines)
 assert {"_OBJC_CLASS_$_FlutterTranslateViewController","_OBJC_METACLASS_$_FlutterTranslateViewController"}<=translation_all_nm_defs
 translation_preflight_p.unlink()
-write(OUT/"hybrid-translation-preflight.json",{"artifact":translation_aid,"native_object_sha256":translation_h,"raw_nlist_exact_receipt_match":True,"llvm_nm_all_defined_contains_all_raw_external_and_private_external":True,"llvm_nm_external_defined_filtered_names":sorted(set(translation_defined)-translation_ext_nm_defs),"llvm_nm_undefined_match":True,"full_source_hydration_has_not_started":True})
+write(OUT/"hybrid-translation-preflight.json",{"artifact":translation_aid,"native_object_sha256":translation_h,"raw_nlist_exact_receipt_match":True,"llvm_nm_all_defined_contains_all_raw_external_and_private_external":True,"llvm_nm_external_defined_filtered_names":sorted(set(translation_defined)-translation_ext_nm_defs),"actual_names_with_whitespace":sorted(n for n in translation_defined if " " in n),"llvm_nm_undefined_match":True,"full_source_hydration_has_not_started":True})
 print("TRANSLATION_RAW_NLIST_PREFLIGHT",len(translation_raw_def),len(translation_raw_undef),"private_filtered",len(set(translation_defined)-translation_ext_nm_defs),flush=True)
 translation_overlap=set(translation_undefined)&set(translation_linked_undefined)
 translation_native_only=set(translation_undefined)-translation_overlap
