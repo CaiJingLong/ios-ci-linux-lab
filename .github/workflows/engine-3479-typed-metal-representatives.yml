@@ -1,0 +1,188 @@
+name: Flutter 3.47.9 genuine old typed Metal representatives
+on:
+  push:
+    branches: [engine-3479-typed-metal-source]
+    paths: ['.github/workflows/engine-3479-typed-metal-representatives.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  old-metal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Restore exact old real source, qualified exact reused vertices and prior host fixtures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/old-typed-representatives"
+          mkdir -p "$out"
+          while read -r name id sha; do
+            timeout 90s gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$name.zip"
+            echo "$sha  $RUNNER_TEMP/$name.zip" | sha256sum -c
+            unzip -q "$RUNNER_TEMP/$name.zip" -d "$RUNNER_TEMP/$name"
+            echo "$name $id $sha" >> "$out/inputs.txt"
+          done <<'PINS'
+          old 18379513942 095f8916b6df9979df5f238c8402573daa7557f642fb0edaf6654643c1d85aba
+          currentTyped 18381426778 3c7d92ab79326c5e8d741e2facba3620f70574b2567df7f327a04ebb0238c5a4
+          entity 18331126069 2db0c48be8b24412b59d30c05b4e28938f72996e9971b6726731460f00c60a14
+          current 18292081518 3c67986e74ad28bb05a8c4fc194d11aee3508b7775987d81d4552d73f74ac24b
+          gradient 18326437242 0de59e2fd28f35893114033d4887a550f7aaeef45ebb29a9e87d2da4cc6df7a1
+          glyph 18327708251 a3cbfa4885be54cd7fea6a0e9113dd81d1048e863f0917f0c58ce4eed885497c
+          prior 18380710207 4d906a2f434160318f22ec64e883e48ad190624e0e5e0741dca0c08fdc13b1e7
+          PINS
+          echo '9d42f318624cb8f9c741d46de4e0d006e34e801d96b960b1588cb265e436a27c  '"$RUNNER_TEMP/entity/host-entrypoint-port.patch" | sha256sum -c
+          if ! command -v spirv-val; then timeout 90s sudo apt-get install -y --no-install-recommends spirv-tools; fi
+          for x in llvm-dis-20 llvm-dis-19 llvm-dis-18 llvm-dis; do if command -v "$x"; then echo "AIR_DIS=$(command -v "$x")" >> "$GITHUB_ENV"; break; fi; done
+      - name: Generalize only measured legacy UBO source typing
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/old-typed-representatives"
+          work="$RUNNER_TEMP/typed-work"
+          mkdir -p "$work"
+          fetch_pin() {
+            git init -q "$1"
+            timeout 2m git -C "$1" fetch --depth 1 "$2" "$3"
+            git -C "$1" checkout --detach FETCH_HEAD
+            test "$(git -C "$1" rev-parse HEAD)" = "$3"
+          }
+          fetch_pin "$work/converter" https://github.com/xenios-jp/spirv2air.git b8075d8e5ed43f5f0f4c2554629226daffb13370
+          fetch_pin "$work/headers" https://github.com/KhronosGroup/SPIRV-Headers.git ce4f29cd5a7b810166292fcf2bb0f7fb9918c60e
+          cd "$work/converter"
+          git apply "$RUNNER_TEMP/entity/host-entrypoint-port.patch"
+          cp LICENSE "$out/converter-LICENSE.txt"
+          cp src/spirv2air/translate.cpp "$RUNNER_TEMP/baseline-translate.cpp"
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('src/spirv2air/translate.cpp');s=p.read_text()
+          f=s.index('void Translator::addDirectResourceArg(')
+          i=s.index('case spv::StorageClassUniform:',f)
+          j=s.index('case spv::StorageClassPushConstant:',i)
+          region=s[i:j]
+          assert region.count('m_.ptrTy(i8_,2)')>=7
+          # Measured explicit UBO branches only; no generic bufferArg/AS1 change.
+          region=region.replace('m_.ptrTy(i8_,2)','m_.ptrTy(options_.legacyEntityProfile ? llvmType(pt.elem) : i8_,2)')
+          region=region.replace('m_.ptrTy(i8_, 2)','m_.ptrTy(options_.legacyEntityProfile ? llvmType(pt.elem) : i8_,2)')
+          s=s[:i]+region+s[j:]
+          old='  Value* addr = p.ptr;\n  bool zero ='
+          assert s.count(old)==1
+          s=s.replace(old,'  Value* addr = p.ptr;\n  if (addr->type != m_.ptrTy(i8_, p.addrSpace)) addr = b_->cast(BitCast, addr, m_.ptrTy(i8_, p.addrSpace));\n  bool zero =')
+          p.write_text(s)
+          PY
+          diff -u "$RUNNER_TEMP/baseline-translate.cpp" src/spirv2air/translate.cpp > "$out/typed-source-only.patch" || test "$?" = 1
+          git diff --check
+          timeout --kill-after=15s 3m g++ -O1 -std=c++17 -Isrc -Isrc/airbc -Isrc/spirv2air -I"$work/headers/include" src/metallib/metallib.cpp src/airbc/airbc.cpp src/spirv2air/{translate,mem2reg,scalarize,cse,instsimplify,simplifycfg,jumpthread,cleanup,branchfold}.cpp tools/spirv2air_cli.cpp -lcrypto -o "$work/spirv2air_cli" 2>&1 | tee "$out/compiler-build.log"
+          cp "$RUNNER_TEMP/entity/partial-writer.cpp" "$work/pair-writer.cpp"
+          sed -i 's/inputs.size()<55||inputs.size()>57/inputs.size()!=2/' "$work/pair-writer.cpp"
+          g++ -O1 -std=c++17 -Isrc/metallib "$work/pair-writer.cpp" src/metallib/metallib.cpp -lcrypto -o "$work/pair-writer"
+      - name: Generate actual older source fragments and pair eligible exact old vertices
+        run: |
+          set -euo pipefail
+          python3 engine-3479-typed-metal-source/old_typed_representatives.py | tee lab-output/old-typed-representatives/source-generate.log
+      - name: Execute actual old fragment shader bodies against genuine controlled source fixtures
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib,os,re,subprocess,ctypes as C,random,json
+          t=pathlib.Path(os.environ['RUNNER_TEMP']);o=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'lab-output/old-typed-representatives'
+          rows=json.loads((o/'old-candidate-manifest.json').read_text())['rows']
+          results=[]
+          for r in rows:
+              if r['source_method']!='genuine-old-fragment-generation':continue
+              n=r['shader'];entry=r['entry'];actual=(o/(n+'.ll')).read_text()
+              try:
+                  if n in ('linear_gradient_uniform_fill.frag','glyph_atlas.frag'):
+                      folder='gradient' if n.startswith('linear_') else 'glyph'
+                      host=(t/folder/(n+'.host.ll')).read_text()
+                      patt=r'^define [^\n]*@'+entry+r'\([^\n]*\{[\s\S]*?^\}'
+                      body=re.search(patt,actual,re.M).group(0)
+                      body=re.sub(r'\s+local_unnamed_addr(?=\s)','',body);body=re.sub(r'\s+#\d+(?=\s|$)','',body)
+                      host,num=re.subn(patt,lambda _:body,host,flags=re.M);assert num==1
+                      ll=t/(n+'.old-host.ll');ll.write_text(host);exe=t/(n+'.old-host')
+                      cmd=['clang','-O0',ll,t/folder/(n+'.host.c'),'-lm','-o',exe]
+                      if folder=='glyph':cmd+=['-DKIND=0']
+                      q=subprocess.run(cmd,capture_output=True,text=True);(o/(n+'.host-build.log')).write_text(q.stdout+q.stderr);assert q.returncode==0,q.stderr
+                      q=subprocess.run([exe],capture_output=True,text=True,timeout=45);assert q.returncode==0,q.stderr
+                      result=q.stdout
+                  elif n=='solid_fill.frag':
+                      ir='\n'.join(l for l in actual.splitlines() if not l.startswith(('!','target datalayout','target triple'))).replace(' addrspace(2)','')
+                      ir+='\ndefine void @probe(ptr %src, ptr %dst) {\n %r = call %ret_main_ty @imp_solid_fill_fragment_main(ptr %src)\n %v = extractvalue %ret_main_ty %r, 0\n store <4 x float> %v, ptr %dst, align 4\n ret void\n}\n'
+                      ll=t/'solid-old-host.ll';ll.write_text(ir);lib=t/'solid-old.so'
+                      subprocess.run(['clang','-O2','-shared','-fPIC',ll,'-o',lib],check=True)
+                      p=C.CDLL(str(lib)).probe;p.argtypes=[C.c_void_p]*2;p.restype=None
+                      rng=random.Random(3479)
+                      for k in range(128):
+                          vals=[rng.randint(-1000,1000)/16 for _ in range(4)];src=(C.c_float*4)(*vals);dst=(C.c_float*6)(-999,0,0,0,0,-999)
+                          p(src,C.byref(dst,4));assert list(dst)==[-999,*vals,-999] and list(src)==vals
+                      result='OLD_SOLID_CPU cases=128 values=512 guards=256 unchanged input max_error=0'
+                  else:
+                      assert n=='clip.frag'
+                      ir='\n'.join(l for l in actual.splitlines() if not l.startswith(('!','target datalayout','target triple')))
+                      assert 'ret void' in ir and not any(x in ir for x in [' load ',' store ','call '])
+                      ll=t/'clip-old-host.ll';ll.write_text(ir);lib=t/'clip-old.so'
+                      subprocess.run(['clang','-O2','-shared','-fPIC',ll,'-o',lib],check=True)
+                      C.CDLL(str(lib)).imp_clip_fragment_main()
+                      result='OLD_CLIP_EMPTY_FRAGMENT actual function executed, ret void, no side effects'
+                  (o/(n+'.host-run.log')).write_text(result+'\n');print(n,result,flush=True);results.append(dict(shader=n,pass_=True,result=result))
+              except Exception as e:
+                  print('HOST_BLOCKED',n,repr(e),flush=True);results.append(dict(shader=n,pass_=False,error=repr(e)))
+          (o/'host-results.json').write_text(json.dumps(results,indent=2)+'\n')
+          PY
+      - name: Independent strict AIR and Vulkan validation of each real old candidate pair
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lab-output/old-typed-representatives"
+          src="$RUNNER_TEMP/independent"
+          git init -q "$src"
+          timeout 2m git -C "$src" fetch --depth 1 https://github.com/steelbrain/metal2vulkan.git 1273da017d3c735e3e6041a058029a5c9190a8bc
+          git -C "$src" checkout --detach FETCH_HEAD
+          test "$(git -C "$src" rev-parse HEAD)" = 1273da017d3c735e3e6041a058029a5c9190a8bc
+          test "$(git hash-object "$src/LICENSE")" = 901f4f84be924ce533c04ea044bdf7c168b78c65
+          cp "$src/LICENSE" "$out/independent-LICENSE"
+          rustup toolchain install 1.98.0 --profile minimal
+          cd "$src"
+          test "$(git hash-object .cargo/config.toml)" = a1c475ee4192c59f23046bf99eab8f080548cf6c
+          mv .cargo/config.toml "$out/omitted-workspace-host-config.toml"
+          echo '8b67588dac52d2aad8bfd8dff3a7b2e0f2b9db6760bb9a66ff8a4324c8a4bd76  '"$RUNNER_TEMP/prior/Cargo.lock" | sha256sum -c
+          cp "$RUNNER_TEMP/prior/Cargo.lock" Cargo.lock
+          timeout --kill-after=10s 5m cargo +1.98.0 build --locked -j 2 -p metal2vulkan --features cli 2>&1 | tee "$out/independent-build.log"
+          python3 - <<'PY'
+          import os,pathlib,subprocess,json,hashlib
+          o=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'lab-output/old-typed-representatives';t=pathlib.Path(os.environ['RUNNER_TEMP'])
+          cli=t/'independent/target/debug/metal2vulkan'
+          pairs={'solid':('solid_fill','solid_fill'),'clip':('clip','clip'),'gradient':('gradient_fill','linear_gradient_uniform_fill'),'glyph':('glyph_atlas','glyph_atlas')}
+          rows=[]
+          for name,(v,f) in pairs.items():
+              lib=o/(name+'-pair.metallib')
+              if not lib.exists():rows.append(dict(pair=name,status='source blocked'));continue
+              cmd=[str(cli),str(lib),str(o/(name+'.spv')),'--profile',str(t/'prior/reference-profile.json'),'--function','imp_'+v+'_vertex_main','--fragment','imp_'+f+'_fragment_main','--vertex-descriptor',str(o/(name+'-vertex.json')),'--color-format','0:RGBA8Unorm','--timeout-ms','15000','--emit-meta',str(o/(name+'.meta.json'))]
+              p=subprocess.run(cmd,capture_output=True,text=True,timeout=35)
+              (o/(name+'-independent.log')).write_text(p.stdout+p.stderr);files=list(o.glob(name+'*.spv'))
+              if p.returncode==0:
+                  assert len(files)==2
+                  for f in files:subprocess.run(['spirv-val',str(f)],check=True)
+              else:assert not files
+              row=dict(pair=name,exit=p.returncode,diagnostic=p.stdout+p.stderr,spirv_outputs=[dict(name=x.name,sha256=hashlib.sha256(x.read_bytes()).hexdigest()) for x in files])
+              rows.append(row);print('OLD_INDEPENDENT',json.dumps(row),flush=True)
+          (o/'independent-summary.json').write_text(json.dumps(rows,indent=2)+'\n')
+          # The referenced source-derived older-compatible vertices already exist as exact
+          # candidates in the current-version evidence. Retain pair and receipts, not redundant standalone files.
+          manifest=json.loads((o/'old-candidate-manifest.json').read_text())
+          for r in manifest['rows']:
+              if r['source_method']=='exact-reused-vertex':
+                  (o/r['air_filename']).unlink();(o/r['metallib_filename']).unlink()
+                  r['payload_retained_here']=False
+              else:r['payload_retained_here']=True
+          (o/'old-candidate-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: flutter3479-typed-metal-representatives
+          path: lab-output/old-typed-representatives
+          retention-days: 90
+          if-no-files-found: error
