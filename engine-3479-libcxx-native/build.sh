@@ -1,0 +1,126 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$GITHUB_WORKSPACE"
+work="$RUNNER_TEMP/engine-3479-pure-linux"
+out="$root/lab-output/engine-3479-libcxx-native"
+plan="$RUNNER_TEMP/engine-3479-verified-plan"
+mkdir -p "$work" "$out"
+exec > >(tee "$out/probe.log") 2>&1
+test "$(uname -m)" = x86_64
+rev=89c39edfdfae2949f6806e4a315c0c08522238b7
+checkout="$work/source"
+git init -q "$checkout"
+git -C "$checkout" remote add origin https://github.com/flutter/flutter.git
+timeout 180 git -C "$checkout" -c protocol.version=2 fetch --depth 1 --filter=blob:none origin "$rev"
+git -C "$checkout" sparse-checkout init --cone
+git -C "$checkout" sparse-checkout set engine/src/flutter/build/secondary/flutter/third_party/libcxx/config engine/src/flutter/common
+timeout 180 git -C "$checkout" checkout --detach FETCH_HEAD
+test "$(git -C "$checkout" rev-parse HEAD)" = "$rev"
+cmp "$checkout/DEPS" "$plan/DEPS.original"
+src="$checkout/engine/src"
+test "$(git hash-object "$src/flutter/build/secondary/flutter/third_party/libcxx/config/__config_site")" = f5696925ff8a0b82b82b9ada99bf3c9009cef7bb
+python3 "$root/engine-3479-libcxx-native/fetch-deps.py" "$checkout" "$out"
+# Restore the exact open-source header profile from the older graph artifact.
+curl -fLsS --retry 2 --max-time 180 https://github.com/kolabs-dev/isim/releases/download/v0.36.0/isim-0.36.0-linux-x86_64.tar.gz -o "$work/isim.tar.gz"
+echo "d8c53a24daa9eddbad0bc8e51efe93d3854c9f2d868f3d7f452102aa34746520  $work/isim.tar.gz" | sha256sum -c
+tar -xzf "$work/isim.tar.gz" -C "$work" --wildcards '*/sdk/usr/include/*' '*/sdk/System/Library/Frameworks/*/Headers/*'
+sdk="$work/isim-0.36.0-linux-x86_64/sdk"
+cmp "$sdk/usr/include/TargetConditionals.h" "$plan/TargetConditionals.original.h"
+cp "$plan/TargetConditionals.device.h" "$sdk/usr/include/TargetConditionals.h"
+test "$(git hash-object "$root/scripts/adapt-engine-device-headers.py")" = a6fc52d069dfdaa24a88057636627f08b488744a
+python3 "$root/scripts/adapt-engine-device-headers.py" "$sdk" "$out/public-headers.patch"
+cmp "$out/public-headers.patch" "$plan/public-headers.patch"
+# Same proven C linkage only correction, re-evaluated against actual source
+# for the older compile; the system openat symbol must stay undefined.
+curl -fLsS --retry 2 --max-time 60 "https://raw.githubusercontent.com/apple-oss-distributions/xnu/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/sys/fcntl.h" -o "$out/xnu-fcntl-public.h"
+test "$(git hash-object "$out/xnu-fcntl-public.h")" = 0fceed9045da36a4295fd318715b8bd06212164a
+python3 - "$sdk/usr/include/fcntl.h" "$out" <<'PY'
+import pathlib,hashlib,difflib,sys
+p,out=map(pathlib.Path,sys.argv[1:])
+old=p.read_bytes();xnu=(out/"xnu-fcntl-public.h").read_text()
+assert "int     openat(int, const char *, int, ...)" in xnu and "__BEGIN_DECLS" in xnu
+needle=b"int openat(int, const char *, int, ...);"
+assert old.count(needle)==1
+replacement=b'#ifdef __cplusplus\nextern "C" {\n#endif\n'+needle+b'\n#ifdef __cplusplus\n}\n#endif'
+new=old.replace(needle,replacement,1)
+assert new.replace(replacement,needle,1)==old
+p.write_bytes(new)
+(out/"fcntl-header-shas.txt").write_text(hashlib.sha256(old).hexdigest()+"  original\n"+hashlib.sha256(new).hexdigest()+"  corrected\n")
+(out/"openat-linkage-only.patch").write_text("".join(difflib.unified_diff(old.decode().splitlines(True),new.decode().splitlines(True),fromfile="fcntl.original.h",tofile="fcntl.corrected.h")))
+PY
+clang_rev=80743bd43fd5b38fedc503308e7a652e23d3ec93
+clang_dir="$src/flutter/buildtools/linux-x64/clang"
+mkdir -p "$clang_dir"
+curl -fLsS --retry 2 --max-time 600 "https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-amd64/+/git_revision:$clang_rev" -o "$work/clang.zip"
+echo "2cb1c9337ce93fc48c245377e786975873b72684870c576109c2cc0830104b09  $work/clang.zip" | sha256sum -c
+unzip -q "$work/clang.zip" -d "$clang_dir"
+"$clang_dir/bin/clang" --version | tee "$out/compiler-version.txt"
+grep -Fq "$clang_rev" "$out/compiler-version.txt"
+# Reuse exact previous source-backed declarations only after verifying original public files.
+pub=https://raw.githubusercontent.com/apple-oss-distributions/libpthread/42d026df5b07825070f60134b980a1ec2552dfee
+curl -fLsS --retry 2 --max-time 60 "$pub/include/sys/_pthread/_pthread_types.h" -o "$out/pthread_types.public.h"
+curl -fLsS --retry 2 --max-time 60 "$pub/include/pthread/pthread_impl.h" -o "$out/pthread_impl.public.h"
+curl -fLsS --retry 2 --max-time 60 "$pub/include/pthread/pthread.h" -o "$out/pthread.public.h"
+echo "741433612525badf767d48b1924d4c7ba564ccc5c1bab5cb7045c238850fa86b  $out/pthread_types.public.h" | sha256sum -c
+echo "42896cbc575d9099c53f8c0afbaa04f40b2d11d24f92af5ccd7dacdaf8690231  $out/pthread_impl.public.h" | sha256sum -c
+echo "c14ac88c6c17f6eaea94ecd5a6fed5bb2a509cc154be43bfea44e6a4430468ca  $out/pthread.public.h" | sha256sum -c
+test "$(git hash-object "$root/scripts/adapt-boringssl-device-headers.py")" = 03eecca0c0094eb9d4de137da030c4a3e7131719
+test "$(git hash-object "$root/scripts/verify-boringssl-device-header-abi.cpp")" = 9e376c3725741b2ba2b2aad70c0c91afbb2d4157
+python3 "$root/scripts/adapt-boringssl-device-headers.py" "$sdk" "$out/pthread-public-header.patch"
+echo "56ae3c3cf04430245028c383532d61ef707a3b6f352904f19c86dacb052d0a0f  $out/pthread-public-header.patch" | sha256sum -c
+"$clang_dir/bin/clang++" -target arm64-apple-ios15.0 -isysroot "$sdk" -std=c++20 -nostdinc++ -I"$src/flutter/build/secondary/flutter/third_party/libcxx/config" -I"$src/flutter/third_party/libcxx/include" -I"$src/flutter/third_party/libcxxabi/include" -Werror -c "$root/scripts/verify-boringssl-device-header-abi.cpp" -o "$out/pthread-abi-probe.o"
+"$clang_dir/bin/llvm-nm" --undefined-only --format=posix "$out/pthread-abi-probe.o" | tee "$out/pthread-abi-symbols.txt"
+grep -q '^_pthread_rwlock_rdlock ' "$out/pthread-abi-symbols.txt"
+grep -q '^_pthread_rwlock_unlock ' "$out/pthread-abi-symbols.txt"
+grep -q '^_pthread_atfork ' "$out/pthread-abi-symbols.txt"
+"$clang_dir/bin/llvm-objdump" --macho --private-headers "$out/pthread-abi-probe.o" | tee "$out/pthread-abi-macho.txt"
+build="$src/out/ios_release";mkdir -p "$build/gen"
+git -C "$src/flutter/third_party/libcxx" diff --exit-code -- src include
+# These are original libcxx checkout bytes; compatibility header edits are separate.
+test "$(git -C "$src/flutter/third_party/libcxx" rev-parse HEAD)" = bd557f6f764d1e40b62528a13b124ce740624f8f
+# Public XNU exact declaration and field layout; no implementation or source changes.
+pub=https://raw.githubusercontent.com/apple-oss-distributions/xnu/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/sys
+curl -fLsS --retry 2 --max-time 60 "$pub/time.h" -o "$out/xnu-time-public.h"
+curl -fLsS --retry 2 --max-time 60 "$pub/_types/_timeval.h" -o "$out/xnu-timeval-public.h"
+echo "863406e0dbf0b08d6bf8558026207496e292c4c3698f0a85da6706316e6a1ba5  $out/xnu-time-public.h" | sha256sum -c
+echo "f723018fec267200e915777897515b5d7ed20901bcb294873f94b1d835f9ae45  $out/xnu-timeval-public.h" | sha256sum -c
+cat > "$out/timeval-probe.cc" <<'EOF'
+#include <sys/time.h>
+#include <stddef.h>
+static_assert(sizeof(timeval)==16 && alignof(timeval)==8 && offsetof(timeval,tv_sec)==0 && offsetof(timeval,tv_usec)==8 && sizeof(((timeval*)0)->tv_usec)==4);
+extern "C" int lab_call(timeval* t) { return gettimeofday(t,nullptr); }
+EOF
+probe() {
+  tag="$1"; symbol="$2"
+  "$clang_dir/bin/clang++" -target arm64-apple-ios15.0 -isysroot "$sdk" -std=c++20 -nostdinc++ -I"$src/flutter/build/secondary/flutter/third_party/libcxx/config" -I"$src/flutter/third_party/libcxx/include" -I"$src/flutter/third_party/libcxxabi/include" -Werror -c "$out/timeval-probe.cc" -o "$out/timeval-$tag.o"
+  "$clang_dir/bin/llvm-nm" --undefined-only --format=posix "$out/timeval-$tag.o" | tee "$out/timeval-$tag.symbols"
+  grep -q "^$symbol " "$out/timeval-$tag.symbols"
+  "$clang_dir/bin/llvm-objdump" --macho --private-headers "$out/timeval-$tag.o" > "$out/timeval-$tag.macho"
+}
+probe before __Z12gettimeofdayP7timevalPv
+python3 - "$sdk/usr/include/sys/time.h" "$out" <<'PY'
+import pathlib,difflib,sys
+p,out=map(pathlib.Path,sys.argv[1:])
+public=(out/"xnu-time-public.h").read_text()
+assert "int     gettimeofday(struct timeval * __restrict, void * __restrict);" in public
+assert "__BEGIN_DECLS" in public[:public.index("int     gettimeofday")].split("__END_DECLS")[-1]
+fields=(out/"xnu-timeval-public.h").read_text()
+assert "__darwin_time_t         tv_sec" in fields and "__darwin_suseconds_t    tv_usec" in fields
+old=p.read_text();needle="int gettimeofday(struct timeval *, void *);"
+assert old.count(needle)==1
+new=old.replace(needle,"__BEGIN_DECLS\nint gettimeofday(struct timeval * __restrict, void * __restrict);\n__END_DECLS")
+new=new.replace("#pragma once\n","#pragma once\n#include <sys/cdefs.h>\n",1)
+p.write_text(new)
+(out/"gettimeofday-public-linkage.patch").write_text("".join(difflib.unified_diff(old.splitlines(True),new.splitlines(True),fromfile="sys/time.h.before",tofile="sys/time.h.after")))
+PY
+probe after _gettimeofday
+! grep -q '^__Z12gettimeofdayP7timevalPv ' "$out/timeval-after.symbols"
+echo "b260dc3fd7cdbb84325f50f2738b696718cde33d3e8e088d97f2f01ae2385418  $out/gettimeofday-public-linkage.patch" | sha256sum -c
+rc=0
+python3 -u "$root/engine-3479-libcxx-native/compile.py" "$checkout" "$build" "$clang_dir/bin" "$plan" "$out" || rc=$?
+git -C "$src/flutter/third_party/libcxx" diff --exit-code -- src include
+test "$(git hash-object "$root/engine-3479-libcxx-native/pack-verified.py")" = d4fae241b302d43d4cd23ac5f73e4ea2cad62a15
+if [ -f "$out/libcxx-provenance.json" ] && [ -f "$out/libcxx-summary.json" ]; then
+  python3 "$root/engine-3479-libcxx-native/pack-verified.py" "$out" libcxx
+fi
+exit "$rc"
