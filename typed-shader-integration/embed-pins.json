@@ -1,0 +1,26 @@
+{
+  "Entity": {
+    "id": 18381960308,
+    "sha256": "1f2b6c9c1418a72a9496d606b9b44faff06efd6a7ef8b157bcd2af6dee4fe49c",
+    "bytes": 499390,
+    "run": 53089184288,
+    "head": "e457d19ed19929e8f7d3381c8a08c1949bc722ec",
+    "admission_sha256": "7066925a4e88643708f5928c8b9bc52b40abfd935da13d380e06d82314129043"
+  },
+  "Modern": {
+    "id": 18381002926,
+    "sha256": "1520da679aac4d79775fea60153e8bdc3c588451316ceb06acb5db6a43df8cbd",
+    "bytes": 134446,
+    "run": 53089184288,
+    "head": "e457d19ed19929e8f7d3381c8a08c1949bc722ec",
+    "admission_sha256": "7066925a4e88643708f5928c8b9bc52b40abfd935da13d380e06d82314129043"
+  },
+  "Framebuffer": {
+    "id": 18380979767,
+    "sha256": "68665e401e3a8da2a52c00b4264a051b537c35796c0620a4cd522b9ea7719be6",
+    "bytes": 81007,
+    "run": 53089184288,
+    "head": "e457d19ed19929e8f7d3381c8a08c1949bc722ec",
+    "admission_sha256": "7066925a4e88643708f5928c8b9bc52b40abfd935da13d380e06d82314129043"
+  }
+}
