@@ -1,0 +1,378 @@
+[
+  {
+    "shader": "clip.vert",
+    "used": "0e676c5e65597d90f1b738a2592f7ebd8072b337f7e9a6e8e06c22d2846a0859",
+    "orig": "fab26fb6cbee5756d89e254c9746a59a94b5994b3417f5712f1dd14a30867d9d",
+    "method": "artifact",
+    "artifact": 18325286382,
+    "path": "clip.vert.position.spv"
+  },
+  {
+    "shader": "clip.frag",
+    "used": "f8f8c09f65a03c23c85f703c01c9e18f43a8f6b4a6360bbdf662aa24e2009132",
+    "orig": "ed8e7db3b242e54d7ff8898e9607f3294e2f9629eafe7e079beec175f36b6f6c",
+    "method": "normalized"
+  },
+  {
+    "shader": "solid_fill.vert",
+    "used": "fe9d239d2bdec4f88dc9d8486ac2a0a740b5455b75ce55bf37c903bc9dcad486",
+    "orig": "5ae4d82170d5a1668516db22548252b3b6464464f86bb74568b47ca80bca115e",
+    "method": "artifact",
+    "artifact": 18325286382,
+    "path": "solid_fill.vert.position.spv"
+  },
+  {
+    "shader": "solid_fill.frag",
+    "used": "d2845b1e09c86c148ad1d4b27cac141b2f6680ed471c402eb434a9a811b6716d",
+    "orig": "4b0264cb237c7d360f4b3de585dab7a9bb74e8d192eb058e9db40fe4de63d6fe",
+    "method": "normalized"
+  },
+  {
+    "shader": "rrect_like_blur.vert",
+    "used": "3f0ee18cdc3a3f5196f99cf5589f198368e361144438cb95f1b327af2e60e1b3",
+    "orig": "30fec0c206ae4d6b47fefc46a0ffd430795a1faaa42bb9be8ac320accf54fdbe",
+    "method": "artifact",
+    "artifact": 18326156134,
+    "path": "rrect_like_blur.vert.position.spv"
+  },
+  {
+    "shader": "circle.vert",
+    "used": "0ee02498f6696015f3f8a5c5351e1c73ed7c64bd839d787b17f8eff546c6ba16",
+    "orig": "7b69c3e139afda39a567cbdbfc94819114b9cd679a9f649f752267de7004ac4e",
+    "method": "artifact",
+    "artifact": 18326156134,
+    "path": "circle.vert.position.spv"
+  },
+  {
+    "shader": "filter_position.vert",
+    "used": "24c23070c58ce4fe2b92a9ceef1dfa7726f545f66cdd841ce2c9aa516528d491",
+    "orig": "6f4f9a2141c904fe1e4a27484a1280e1a15d3ca25a785a4deeb871fb0161bff4",
+    "method": "artifact",
+    "artifact": 18326156134,
+    "path": "filter_position.vert.position.spv"
+  },
+  {
+    "shader": "runtime_effect.vert",
+    "used": "5d9fbac72edfc0effb8302ba342d4b7f54b0a291992cb93936aa064fddd14ce4",
+    "orig": "7c582ae76ac9dcf66f4800ac796e3fbba4fa8687adffda13d60e9a169a792ba1",
+    "method": "artifact",
+    "artifact": 18326156134,
+    "path": "runtime_effect.vert.position.spv"
+  },
+  {
+    "shader": "rrect_blur.frag",
+    "used": "ddf795f242836e4ce7957a374c1eac267f12c0522d044e21cee1648ec7523cac",
+    "orig": "478a041839ff404e91cbb15aede1ad577358aaa40c5b4cfca43174f12fa47f38",
+    "method": "normalized"
+  },
+  {
+    "shader": "rsuperellipse_blur.frag",
+    "used": "1c76d254ac0cd60448f871f5fe675aefb088b2d9e7c54824b284fff8711e0bf5",
+    "orig": "b48e9eedcd47f5f3d814a93773c42cea88676a025c102017799537eedaafa8c3",
+    "method": "normalized"
+  },
+  {
+    "shader": "advanced_blend.vert",
+    "used": "9d5002020fdd348eea9b75268b24251fa2dbcff1b4d9398a950c126752b2813d",
+    "orig": "6463f261cac6b13c41d2e1328052582189b0fde16e75b9b5870aaa63b7ac0bd7",
+    "method": "artifact",
+    "artifact": 18325378325,
+    "path": "advanced_blend.vert.position.spv"
+  },
+  {
+    "shader": "filter_position_uv.vert",
+    "used": "947579366b8135fb4b5cdfe44c2c54e3f177fb6b7b4b64a00319d13ca9fcb495",
+    "orig": "71dbe5d79067e8a2c5a90d30fc0bf6819b8632445c839099f5837894312cf96c",
+    "method": "artifact",
+    "artifact": 18325378325,
+    "path": "filter_position_uv.vert.position.spv"
+  },
+  {
+    "shader": "texture_fill.vert",
+    "used": "b225b6414f6de8035299267963b502494b84e0a9b295bdea263a72715007c72e",
+    "orig": "fb9f45d34ce345971028f30245f9b6d77955237908704c1d02bfc901ffbd4867",
+    "method": "artifact",
+    "artifact": 18325378325,
+    "path": "texture_fill.vert.position.spv"
+  },
+  {
+    "shader": "glyph_atlas.vert",
+    "used": "1726dc393f912e5d2e92273ef5da2ae542190a0cc7d8f9e1558027d0ccf9bb23",
+    "orig": "164d63c7407cc52f8fcc5bf3994828ef81ed7faff035ebdff423162c8efa35c3",
+    "method": "artifact",
+    "artifact": 18325378325,
+    "path": "glyph_atlas.vert.position.spv"
+  },
+  {
+    "shader": "fast_gradient.vert",
+    "used": "9148763e8f70c4d1827578981b8f68d2a5c1392740c20642e3818afd51fd1232",
+    "orig": "56eb2ef8adfe1962138c3815193d0ff645684edb08f80fb3d38ac98f14195c03",
+    "method": "artifact",
+    "artifact": 18325378325,
+    "path": "fast_gradient.vert.position.spv"
+  },
+  {
+    "shader": "gradient_fill.vert",
+    "used": "1b2c0853a6bf48efd5c8bf1d195e546a4abe19c4c5d634afc86bae97acd0b3b3",
+    "orig": "83739a3b222c901c2b614e44f7c567919e49daba70957130d81208a91316bc2e",
+    "method": "artifact",
+    "artifact": 18325378325,
+    "path": "gradient_fill.vert.position.spv"
+  },
+  {
+    "shader": "texture_uv_fill.vert",
+    "used": "ca686061bce80a6480746657ed37735551f80e86a43c1a7ee75bedb3368f881e",
+    "orig": "af6cda3282f4f1e4b0729367a56484fce57a5be5aced009f61c57c3029b0d784",
+    "method": "artifact",
+    "artifact": 18325378325,
+    "path": "texture_uv_fill.vert.position.spv"
+  },
+  {
+    "shader": "linear_gradient_uniform_fill.frag",
+    "used": "3d51160f8431f8ad0045c2161b5364128b9c0bcbbcbd91b8ae895b06768b9be1",
+    "orig": "d96018783e11adee1f436eb09a44ca42b0874a538fcbcc29f845e73ac2f4673a",
+    "method": "normalized"
+  },
+  {
+    "shader": "radial_gradient_uniform_fill.frag",
+    "used": "f10666e9aabecfe6d4c232411960c231fa8ec0ead20e6638397e61252b0212aa",
+    "orig": "5517277153f02c3096144dfb881f5ac0923bebcde4c884c21c9941e51f0cfdb0",
+    "method": "normalized"
+  },
+  {
+    "shader": "sweep_gradient_uniform_fill.frag",
+    "used": "3621a3ca3fb90fa4da4fa385b983c0dc03e00818fd9e83157aa61d0fb64b8234",
+    "orig": "5dd14b57d81ebe751c951294b7e6451dad194f749a18f0efacd9bcbc8d1d3987",
+    "method": "normalized"
+  },
+  {
+    "shader": "conical_gradient_uniform_fill_radial.frag",
+    "used": "09c87dd8776a9c3b1e151a182cd48f3b9354453829e2fc4b56ce0b86ed74ab0d",
+    "orig": "f8cef539e5d82ba3cd4652b0c23ffb3a5aad1befc464c9bcde6b0fe98ea21420",
+    "method": "normalized"
+  },
+  {
+    "shader": "conical_gradient_uniform_fill_conical.frag",
+    "used": "dbccac7a5d4a127d06d2cbc1c71191a162f7fd3b1ca49bf4ae378878fcfffdb3",
+    "orig": "e6bf97f97b3e17e78ad4c2b9188078cf3647d5130ec9bca11f745bf3aa05f766",
+    "method": "normalized"
+  },
+  {
+    "shader": "conical_gradient_uniform_fill_strip.frag",
+    "used": "977e35958646021b520005dd8bd8a692caa421764fe78c349a91b209710b5ab8",
+    "orig": "ea253a326fc6f1b145fde58e237679adb873a1634fe51007b56c24e2a8bfa5fe",
+    "method": "normalized"
+  },
+  {
+    "shader": "porter_duff_blend.vert",
+    "used": "f8cbf91991e431ff9d54d6567a6aaf1420b5bbeae99e77a754ec86eb327b8244",
+    "orig": "9bd303d7c2aabc53f66cfea3b48af0eaefc58e38a7737123fb530b1ea77d6f1c",
+    "method": "artifact",
+    "artifact": 18325778928,
+    "path": "porter_duff_blend.vert.position.spv"
+  },
+  {
+    "shader": "shadow_vertices.vert",
+    "used": "4533f3da7792386e859ca1b6ffbd6232490f7d2cce36bc928c18ce1f43b04edf",
+    "orig": "c006c6809490eeafab0f9f38cbe973ed9bdf5d004fa657ccf517d8c0b5b62de9",
+    "method": "artifact",
+    "artifact": 18325778928,
+    "path": "shadow_vertices.vert.position.spv"
+  },
+  {
+    "shader": "conical_gradient_uniform_fill_strip_radial.frag",
+    "used": "e948502610ee6d9a1ba3f91fb218aadc3f06922a00c74bcfb6249296f191ca55",
+    "orig": "999f42d6f655cb00784ff496f01354a464b71dd1141031cd0e5cbdeb9c73838f",
+    "method": "artifact",
+    "artifact": 18325778928,
+    "path": "conical_gradient_uniform_fill_strip_radial.frag.dead-declarations.spv"
+  },
+  {
+    "shader": "shadow_vertices.frag",
+    "used": "c448213b36b2948fe1debb51aafeb7dcf07db928056ae52c730bd0f2af9cbab0",
+    "orig": "cae596387c4029ca00c43cebff69961945f012fec9a3e2edce7165412249814d",
+    "method": "normalized"
+  },
+  {
+    "shader": "texture_fill.frag",
+    "used": "e436492b697ecf3885fc81d76a5f25ae56e9c757ca9d3c013f453b00609f1640",
+    "orig": "7e1393834d5ecb3fbee17802513573eae3b22aaeaff400771f91bf0298dc3231",
+    "method": "normalized"
+  },
+  {
+    "shader": "texture_fill_strict_src.frag",
+    "used": "c676ea016c3ca82069cf1b53a968050fb8a8767800081731c5cbb95b00958ba7",
+    "orig": "227f48522616044eea38cb6949ac65160b5d0d703f7476b7e3f43d4093eb593f",
+    "method": "normalized"
+  },
+  {
+    "shader": "linear_to_srgb_filter.frag",
+    "used": "f602cd7a48c6169ca3d255f94e7c1eb66f62dd9e5c368241eb2c142184f58f75",
+    "orig": "0f6dea2a62b087036d566e99a7ee356c02999666674ee8f747a72eab3599df5b",
+    "method": "normalized"
+  },
+  {
+    "shader": "srgb_to_linear_filter.frag",
+    "used": "fca5c3d0e6f8d7e5cde627d3f5825b3b9855989dd304cc62459b93e30035bb39",
+    "orig": "e391caf1c1907875499e0d22ed863e3d2db942c1dd068bdb1cd43a7470ab4b39",
+    "method": "normalized"
+  },
+  {
+    "shader": "border_mask_blur.frag",
+    "used": "c27a2d7e68e170f05ab504a2c6d96a68a8caea0fe187b3239080542a76f07de2",
+    "orig": "3dcfec8d83026d08057c218e8e2f3a4e4190280f5ca84e7fbba97a9066b8c731",
+    "method": "normalized"
+  },
+  {
+    "shader": "fast_gradient.frag",
+    "used": "41024b2e3460140cfe889ba64a25e884aaf77e8334b3e71681e93bc9688d8cc3",
+    "orig": "82c7215290b1020a9ca87d797e9c5183a930016f980df299c4f26d85e0e95f6a",
+    "method": "normalized"
+  },
+  {
+    "shader": "circle.frag",
+    "used": "0b2869db222ee3ef134f7943fa412611c74121e239709f11e68a1e756b924cab",
+    "orig": "c5a6e8e20d51afadbfac67561dd264f113b131fe72eaabb4ab7d6afb19b4e948",
+    "method": "normalized"
+  },
+  {
+    "shader": "tiled_texture_fill.frag",
+    "used": "efec1d00eb5aff61147ebbd0e3f86423ababb5a8d0a20c6c59da8869d37a0fc8",
+    "orig": "aaa548124adc0e816d8ecb909555eb52475e51d4bb12e9652549abfd3c1655b4",
+    "method": "normalized"
+  },
+  {
+    "shader": "glyph_atlas.frag",
+    "used": "2b6b2a441c78d8f620c09d16d4a189cacbfb8347313510b2b9d789e2bd6dec1c",
+    "orig": "22588ba004541bb33127c62412ac17f731d7ed9aa65a310e1846f2d2d571fc43",
+    "method": "normalized"
+  },
+  {
+    "shader": "morphology_filter.frag",
+    "used": "d200e221ceee6d78f0b3d3dfc3624e412909033e98e858943a5dfb45ed299b3b",
+    "orig": "7309ff20d80ff5d31047a483c61f3ba5c0b19056a93dfac201f8b0250259b93f",
+    "method": "normalized"
+  },
+  {
+    "shader": "porter_duff_blend.frag",
+    "used": "35a1eaca81ccba3e3e3df8e42692a126a4360fc49ba523d824e31a6a5dab2dec",
+    "orig": "bf105ec7db7bacc2462c9082c0269093617b468e70e5a1c524ccb361bb59846c",
+    "method": "normalized"
+  },
+  {
+    "shader": "linear_gradient_fill.frag",
+    "used": "3aedb90911db51f0d9ea8e382a69e618bf16609aecb6df3300acd38a90ea55d5",
+    "orig": "88fa920884e19ccef736a8f818d5183cb38eb1da1f7bad6608e92ecfff0bd279",
+    "method": "normalized"
+  },
+  {
+    "shader": "radial_gradient_fill.frag",
+    "used": "f4218de2dfd25dd5319df783eb31ff7095a72591001b41f07f86d9bec4996d83",
+    "orig": "043be181969b496ea1dfb160845809cc6ab50c19aea0ed0196dabaf706274be4",
+    "method": "normalized"
+  },
+  {
+    "shader": "sweep_gradient_fill.frag",
+    "used": "55c8a5240c6fc2a94d4fc2d29b20e5f0bd8fb4fb4280ab6716d971d2212cecea",
+    "orig": "3bd99ab3f3697ac1df9e5fee90a0c8e235edfc5b5cd335ca88c37af64850f422",
+    "method": "normalized"
+  },
+  {
+    "shader": "conical_gradient_fill_radial.frag",
+    "used": "f3d58010119c85ec939e0d26543d390d9e46e3ee1bb8209ae9064ce0792e47b2",
+    "orig": "4934b1c1fad1afb758cec7dede3ab10d4b2bb13015f16b4efc30b36b50ccdb5c",
+    "method": "normalized"
+  },
+  {
+    "shader": "tiled_texture_fill_external.frag",
+    "used": "71a0d960ac2976a32d116fd7813501fe888c39d5fb519e918aef0a652a4a5deb",
+    "orig": "fb9f439c21badc3935f3a81818466555dcd537c447248a24a8e2b5729e67bdcc",
+    "method": "normalized"
+  },
+  {
+    "shader": "conical_gradient_fill_conical.frag",
+    "used": "f37b3fcc9eb02bb953e42aed2a55d47908e3c219469a41439137b2d112a6f972",
+    "orig": "c099964fe9c4aedd7442fea9157f9ae59a9a5c78ae10fac1582f3b45cb6707af",
+    "method": "normalized"
+  },
+  {
+    "shader": "conical_gradient_fill_strip.frag",
+    "used": "362b89bbb0e725b8f04c4dd3def7b75e4706916f08ab73e4e4d4867d7fb3629c",
+    "orig": "c665e48102db6102ada076d62c6daf9fc65f52f06e17e7746c43c3b5f0ed2c2f",
+    "method": "normalized"
+  },
+  {
+    "shader": "texture_downsample.frag",
+    "used": "f18c50e57e9dac3315f7153c6eac195b41e6ea0ccbf245f32f9a3ea50459bb73",
+    "orig": "f2c47e9444f4ba498b115718a71fa72b8f883a210044657bfa97c9bb603c4556",
+    "method": "normalized"
+  },
+  {
+    "shader": "texture_downsample_gles.frag",
+    "used": "5f1d5f280b13ae3408df647ce477dcd656bd85f999c8b1f5b11e71c492c0bda6",
+    "orig": "777a8e5d1d0a40e13a0f6b9cf55f621521f3b74796df90d0866c50daeb81eb33",
+    "method": "normalized"
+  },
+  {
+    "shader": "gaussian.frag",
+    "used": "dce7c51d484f4586277a7f746aa504656be2644c59d03e07e082d8083d594040",
+    "orig": "427557e77f852179d54feefbc0c3dd23935fec36cd4c0d11d76cb871de9e4efd",
+    "method": "normalized"
+  },
+  {
+    "shader": "texture_downsample_bounded.frag",
+    "used": "f6a09bbd9ec1474a8a756dd40924ce13e0385be77709b316b4c8cf1e97aef131",
+    "orig": "15737eb560e425f729566ce0486d97fbb5aac052bf83eb0beaa88d711332dce0",
+    "method": "normalized"
+  },
+  {
+    "shader": "color_matrix_color_filter.frag",
+    "used": "76451f5e5c1e780c1ebc4e6d2e7358f1a1a458a637321f06d0d9d0a38677d78d",
+    "orig": "fe8f7cf661103a254691056e2e2c941cd0cece998a1fb0dbe55fca6910b4bbdc",
+    "method": "normalized"
+  },
+  {
+    "shader": "yuv_to_rgb_filter.frag",
+    "used": "3ec78a0b6c21ecd04a57b4fc910b2f3ddeeedbb4d24c42069436919b1ee01eaf",
+    "orig": "89db186c9ff4b4308fe9bf537b9120636e658c73f7a4d82b586de90ec8b5ffe4",
+    "method": "normalized"
+  },
+  {
+    "shader": "advanced_blend.frag",
+    "used": "58150c439d59f85557133cec0bfff44d716277a2f8eaedb55526854eaeb70a3c",
+    "orig": "e0fdc9b1ac379222ce88d82f3ba0b6bee2163453d565d665ff02c9de2362c21f",
+    "method": "normalized"
+  },
+  {
+    "shader": "vertices_uber_1.frag",
+    "used": "da62a8cd10fb131bdcfdf33d2cd6c2773f3a9430b2e34a7503e9e7fcb2a1e337",
+    "orig": "df36ae3aafb4debbe1afe92436ffcc1e4bf69cd583cf10d3af1f23f7c31a3f3e",
+    "method": "normalized"
+  },
+  {
+    "shader": "vertices_uber_2.frag",
+    "used": "ac12ad67700e5ddd8459685e975b7931399bf4ffcb80d1ab0c12603c097fc007",
+    "orig": "763d066389e60c5b3cc41725fcaa23eaced7a3d2ffde64985cd3a65ea7aa8fdb",
+    "method": "normalized"
+  },
+  {
+    "shader": "conical_gradient_fill_strip_radial.frag",
+    "used": "63dcd3b214a936e742bcea164abf1bb06e1dddbd9ee229e4ad4dbe5da9d0861e",
+    "orig": "4110f3b7651f36786d92b85647466cb20245f6be1190fbcecb6f918d1c301443",
+    "method": "artifact",
+    "artifact": 18331126069,
+    "path": "conical_gradient_fill_strip_radial.frag.metal-origin.spv"
+  },
+  {
+    "shader": "uber_sdf.frag",
+    "used": "d4b72c20d4529fedbc26e51844848ab61a5c395483f813427b13339607dd47de",
+    "orig": "687d7a26e753bd006ef120af0fe9c20e3e247515cb15bb272bc6ba1cc404d382",
+    "method": "normalized"
+  },
+  {
+    "shader": "complex_rse.frag",
+    "used": "81d05de0d5c99c24d85c37c61b627cd4f8808120f4d8315215fc353472dc6faa",
+    "orig": "ed2e921e036f0a86a7851bd2b76110744119023840bdd3f4aeb5a86cb832dc32",
+    "method": "normalized"
+  }
+]
