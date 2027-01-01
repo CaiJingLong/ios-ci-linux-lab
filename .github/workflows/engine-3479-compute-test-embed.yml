@@ -1,0 +1,61 @@
+name: Flutter 3.47.9 exact-source compute test-only native embed profile
+on:
+  push:
+    branches: [engine-3479-compute-test-embed]
+    paths:
+      - 'engine-3479-compute-test-embed/**'
+      - '.github/workflows/engine-3479-compute-test-embed.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compute-test-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify existing graph and source-derived exact compute artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/engine-3479-verified-plan" "$RUNNER_TEMP/compute-test-inputs"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18380045030" > "$RUNNER_TEMP/older-plan-meta.json"
+          jq -e '.id==18380045030 and .expired==false and .workflow_run.id==53084315638 and .workflow_run.head_sha=="1773e3699783bef74948a31c28d8df2d2d4a85ce" and .size_in_bytes==707975 and .digest=="sha256:5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e"' "$RUNNER_TEMP/older-plan-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18380045030/zip" > "$RUNNER_TEMP/older-graph.zip"
+          echo "5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e  $RUNNER_TEMP/older-graph.zip" | sha256sum -c
+          unzip -tq "$RUNNER_TEMP/older-graph.zip"
+          unzip -q "$RUNNER_TEMP/older-graph.zip" -d "$RUNNER_TEMP/engine-3479-verified-plan"
+          while read -r name id sha size; do
+            p="$RUNNER_TEMP/compute-test-inputs/$name"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" > "$p.meta.json"
+            jq -e --arg sha "sha256:$sha" --argjson id "$id" --argjson size "$size" '.id==$id and .expired==false and .digest==$sha and .size_in_bytes==$size' "$p.meta.json"
+            timeout 90s gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$p.zip"
+            echo "$sha  $p.zip" | sha256sum -c
+            unzip -tq "$p.zip"
+          done <<'PINS'
+          old 18379513942 095f8916b6df9979df5f238c8402573daa7557f642fb0edaf6654643c1d85aba 686335
+          current 18292081518 3c67986e74ad28bb05a8c4fc194d11aee3508b7775987d81d4552d73f74ac24b 1081358
+          air 18378469523 3303cedecfed68f072028ebe244bceccb9f63342dd241fb0d3f82999f0f1b30d 26428
+          group 18378573636 2f73fa6813c8287d08af59cb6fd777d0cd7bd554aa7ad8caa627ed5c447a0b14 71530
+          PINS
+      - name: Gate 9 byte-identical shader inputs and build only exact original old xxd slot
+        run: |
+          python3 -m py_compile engine-3479-compute-test-embed/{gate,embed,mtlb_gate,fetch-deps}.py
+          bash engine-3479-compute-test-embed/build.sh
+      - name: Verify output staging size
+        id: cap
+        if: always()
+        run: |
+          set -euo pipefail
+          test "$(du -sb lab-output/engine-3479-compute-test-embed | cut -f1)" -lt 2000000
+          echo 'safe=true' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.cap.outputs.safe == 'true'
+        with:
+          name: engine-3479-compute-test-embed
+          path: lab-output/engine-3479-compute-test-embed
+          retention-days: 90
+          if-no-files-found: error
