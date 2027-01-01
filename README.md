@@ -1,5 +1,7 @@
 # iOS CI Linux Lab
 
+**Current project status:** [route-by-route status and 12-milestone consistency audit](PROJECT_STATUS.md). Older sections below are dated experiments; their original results are preserved.
+
 **Research history and negative results:** [Research journal](RESEARCH_JOURNAL.md), including motivation, route changes, failed experiments and reproducibility.
 
 **Durable verified artifacts:** see the [experimental Release asset index](RELEASE_INDEX.md) for pinned version/route/stage tags and SHA-256 download receipts. Current detailed status is in [ENGINE_LINK_CHECKPOINT.md](ENGINE_LINK_CHECKPOINT.md).
@@ -8,10 +10,10 @@
 
 Independent research repository for iOS-compatible CI on GitHub-hosted Linux runners. This is not a production build or release pipeline.
 
-The experiment reports runner capacity, compiles a small original Objective-C native image test as an iOS-simulator-targeted Mach-O using the open-source [isim](https://github.com/kolabs-dev/isim) SDK, and runs it headlessly under isim's own runtime. The checks are intended to catch real compile and behavioral failures without claiming Apple Xcode or Simulator equivalence.
+The initial simulator-compatibility experiment reports runner capacity, compiles a small original Objective-C native image test as an iOS-simulator-targeted Mach-O using the open-source [isim](https://github.com/kolabs-dev/isim) SDK, and runs it headlessly under isim's own runtime. The checks are intended to catch real compile and behavioral failures without claiming Apple Xcode or Simulator equivalence.
 
 - No Apple proprietary SDK, macOS image, provisioning profile, signing credential, or production project code.
-- No macOS runner, remote Mac, or KVM is used for this experiment.
+- No macOS runner, remote Mac, or KVM was used for this initial experiment. Later independent Mac SDK validation and the explicitly hybrid Translation route are recorded separately.
 - The result is an independent compatibility check, not a substitute for Apple Xcode build, Apple Simulator, physical-device validation, signing or App Store publication.
 - The Linux job runs on push to main and manual dispatch only, without secrets, and with a read-only token.
 - Proof CI is deliberately omitted from this first experiment: actual tests run on every job.
