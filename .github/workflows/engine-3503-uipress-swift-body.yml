@@ -1,7 +1,7 @@
-name: Actual 3.47.9 UIPressProxy and LaunchEngine Swift source-body probes
+name: Actual 3.47.9 VSyncClient and static DisplayLinkManager Swift source probes
 on:
   push:
-    branches: [engine-3479-uipress-launch-swift-v1]
+    branches: [engine-3479-vsync-display-swift-v1]
     paths:
       - 'swift-uipress-original-body/**'
       - '.github/workflows/engine-3503-uipress-swift-body.yml'
@@ -20,13 +20,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          bash -n swift-uipress-original-body/build.sh
-          python3 -m py_compile swift-uipress-original-body/{build,launch}.py
-          bash swift-uipress-original-body/build.sh
+          bash -n swift-uipress-original-body/vsync.sh
+          python3 -m py_compile swift-uipress-original-body/vsync.py
+          bash swift-uipress-original-body/vsync.sh
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: older-uipress-launch-swift-source-ports
-          path: lab-output/engine-3479-uipress-launch-swift
+          name: older-vsync-display-swift-source-ports
+          path: lab-output/engine-3479-vsync-display-swift
           retention-days: 90
           if-no-files-found: error
