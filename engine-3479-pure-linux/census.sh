@@ -113,6 +113,9 @@ dest.write_text(body)
 print("GENERATED_EXACT_GCLIENT_DEFAULTS",path,flush=True)
 PY
   fi
+  if [ -d "$src/flutter/third_party/vulkan-deps/.git" ] && [ ! -f "$out/recursive-vulkan-pins.json" ]; then
+    python3 "$root/engine-3479-pure-linux/populate-vulkan-deps.py" "$src" "$out"
+  fi
 done
 test "$(cat "$out/gn-$i.exit")" = 0
 echo GN_HOST_PORT_GRAPH_GENERATED_NO_BUILD > "$out/status.txt"
