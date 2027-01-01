@@ -9,7 +9,9 @@ sys.path.insert(0,str(REPO/"hybrid-framework-gate"))
 from prior_assemble import macho,exports_trie
 PIN="95122026668d749d712dbdb069255e7385e5029f"
 AOT_SHA="f69e82684bd9f9fbddae55b86f3cda1f1e7d480a4043ea83b873770cc424f4b2"
-FW_SHA="eca5627f408ce5054efbac1f6331f8e084ba3867ac68456facf55ab35d7cd2b7"
+FW_SHA="a7695fc2d035c63f936609b28cc5e7f1e072daefa9850bc61f32cb1f8491b90a"
+BASELINE_RUNNER_SHA="25c11f00ef93ad964e3d9a74cf514649fa4e1fa727e22ccc931559cba0f3998d"
+BASELINE_RUNNER_OBJECT_SHA="064176501b635f6a8bc4bff3f0dbbc8ddd3087620f6cc8ace7e9dbcabd6a80e1"
 def sha(b):return hashlib.sha256(b).hexdigest()
 def gitblob(b):return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
 def write(name,x): (OUT/name).write_text(json.dumps(x,indent=2,sort_keys=True)+"\n")
@@ -22,8 +24,8 @@ def run(name,args):
 PINS={
  "prior-x86":(11091727,"a02140266a9024f3820f3f7dcf7050e4612b07d78df344840b81cc0550ca95c9"),
  "prior-arm":(11091991,"4a8415895005131a53f85b24624fbca4de3a18e123a7e3190e95c4006f1d92c4"),
- "corrected-package":(6471932,"2187708bff80e3ebbc2738f55f24be88522f7d5c87c71bb5b359adcc2b1540d6"),
- "corrected-diagnostic":(4359060,"895bed475ca16ead5e6f9b4b045057b7e6ae1396fbd656a9df9df0a0d107c9cf"),
+ "corrected-package":(6430527,"bf9393f6184a239c439bd0ec0e95d034f15c6bf1b4d3e9698c0eff41255b0e91"),
+ "corrected-diagnostic":(4384607,"5bf310459ebb3cb530f7ff596515c804e890f58f95f88d6059154892f245be70"),
  "umbrella":(21556,"2113cd15e90dc3628c125fc23495a3e837c45fd028542de3dd90839a6a19bad8")}
 zips={}
 for name,(size,digest) in PINS.items():
@@ -148,12 +150,12 @@ assert all(aot_files["prior-x86"][n]==aot_files["prior-arm"][n] for n in EXPECTE
 write("exact-prior-aot-reuse.json",{"artifacts":{"prior-x86":18203345640,"prior-arm":18201803937},"same_aot_and_nine_runtime_path_bytes_except_build_bookkeeping":True,"selected_host":"prior-x86","receipts":aot_receipts,"original_Dart_source_sha256":sha((SRC/"main.dart").read_bytes()),"same_engine":PIN,"no_recompilation":True})
 # Actual gated hybrid framework artifact, no stock Flutter binary at all.
 pkg=zips["corrected-package"];gate=json.loads(pkg.read("corrected/diagnostic-static-gate.json"))
-assert gate["engine_revision"]==PIN and gate["source_link_run"]==53085884757 and gate["mode"]=="corrected"
+assert gate["engine_revision"]==PIN and gate["source_link_run"]==53089469051 and gate["mode"]=="corrected"
 assert gate["chosen_profile"]=="raw-ir-batched-source-profile" and gate["source_resource_member_count"]==22 and gate["consumer_flutter_imports"]==30
 assert gate["consumer_linked_binary"]["actual_imports"]["_OBJC_CLASS_$_FlutterEngine"]["provider"]=="@rpath/Flutter.framework/Flutter"
 assert not gate["physical_device_runtime_verified"] and not gate["full_framework_gate_satisfied"] and gate["not_installable_or_runtime_validated"]
-member="corrected/hybrid-flutter-3.50.3-ios-arm64-diagnostic.tar.gz";tb=pkg.read(member)
-assert len(tb)==6398997 and sha(tb)=="2cdbf8f98b3b1b05561c09c9951c8d2acb72193978895beb2e69297fdd5b5728"
+member="corrected/hybrid-flutter-3.50.3-ios-arm64-typed-shader-diagnostic.tar.gz";tb=pkg.read(member)
+assert len(tb)==6400491 and sha(tb)=="e1877c86f385f41b597b7d1e2b9031d5b65d18372809d7c90ed22d016d118461"
 ff={}
 with tarfile.open(fileobj=io.BytesIO(tb),mode="r:gz") as tar:
     for m in tar:
@@ -162,12 +164,16 @@ with tarfile.open(fileobj=io.BytesIO(tb),mode="r:gz") as tar:
         assert m.isfile() and not m.issym() and m.name not in ff
         ff[m.name]=(tar.extractfile(m).read(),m.mode)
 manifest=json.loads(ff["diagnostic-package-manifest.json"][0])
-assert manifest["engine_revision"]==PIN and manifest["source_link_run"]==53085884757 and manifest["chosen_profile"]=="raw-ir-batched-source-profile" and not manifest["runtime_verified"]
+assert manifest["engine_revision"]==PIN and manifest["source_link_run"]==53089469051 and manifest["chosen_profile"]=="raw-ir-batched-source-profile" and not manifest["runtime_verified"]
 assert set(ff)==set(manifest["files"])|{"diagnostic-package-manifest.json"} and len(ff)==29 and len(manifest["files"])==28
 for n,m in manifest["files"].items():
     data,mode=ff[n];assert len(data)==m["bytes"] and sha(data)==m["sha256"] and oct(mode)==m["mode"],n
 actual=ff["Flutter.framework/Flutter"][0];assert sha(actual)==FW_SHA
 fwinfo=macho(actual);assert fwinfo["minimum_ios"]=="15.0" and fwinfo["install_name"]=="@rpath/Flutter.framework/Flutter"
+# Shader blobs alone must not change the public or dynamic contract.
+base_contract={"exports":(475,"174a28e31a30837b7be23a6e02a3ba2f0fea1a9c94158aa707d143466a5855ec"),"imports":(973,"09ff811f8d25922f8cf2c7f3b3a296b4d1623f97bb2aebc4fab70400696eea8d"),"dylibs":(39,"45f3d3d915716c60ad008c114ee48d4d36155e8b027ee796a43d434d0a77b274")}
+for k,(n,h) in base_contract.items():assert len(fwinfo[k])==n and sha(json.dumps(fwinfo[k],sort_keys=True,separators=(",",":")).encode())==h,k
+write("unchanged-framework-link-contract.json",{"baseline_framework_sha256":"eca5627f408ce5054efbac1f6331f8e084ba3867ac68456facf55ab35d7cd2b7","updated_framework_sha256":FW_SHA,"exact_same_exports_import_providers_and_dylib_order":True,"contract_hashes":base_contract})
 # Full verified framework used as development import/link input. No private
 # SDK copied and no framework binary from old stock-based app.
 stage=ROOT/"actual-package";stage.mkdir()
@@ -181,6 +187,25 @@ diag=zips["corrected-diagnostic"]
 ss=json.loads(diag.read("strict-partial-summary.json"));assert ss["batched_profile_slots"]==3073 and ss["canonical_original_targets_retained"]==3035
 assert all(r["exit"]==0 and r["undefined_diagnostic_names"]==r["duplicate_diagnostic_names"]==0 and not r["other_errors"] for r in ss["reports"])
 assert ss["hybrid_mac_translation_profile_only"] and ss["hybrid_mac_translation_artifact_id"]==18379206379 and not ss["generated_payload_gpu_runtime_verified"]
+shaderproof=json.loads(diag.read("actual-generated-shader-payload-variants.json"))
+assert shaderproof["canonical_original_credit"]==0 and not shaderproof["physical_gpu_verified"] and len(shaderproof["payloads"])==3
+expected_payloads={"cb4bb00d396a30611975994ba39786e34d9fd38a9e7abba44aacce0f36169f6e":(225121,57),"043eaa2fc5a448b419d3777048ca2798c883af3d266977321a80040ff6262c1d":(30958,5),"245eb3460b96297b5557ac662f88021cfbcf0e1cb370f9963ef2b1bfe1b9631f":(10996,2)}
+assert {m["payload_sha256"]:(m["payload_bytes"],len(m["payload_entries"])) for m in shaderproof["payloads"]}==expected_payloads
+assert all(m["updated_shader_abi_admission_sha256"]=="7066925a4e88643708f5928c8b9bc52b40abfd935da13d380e06d82314129043" and m["canonical_credit"]==0 and not m["payload_mtlb_profile"]["physical_gpu_verified"] for m in shaderproof["payloads"])
+# Read exact actual MTLB bytes from the final linked candidate, not just the prior object/manifest.
+embedded={}
+for hit in re.finditer(b"MTLB",actual):
+    i=hit.start()
+    if i+88>len(actual):continue
+    total=struct.unpack_from("<Q",actual,i+16)[0]
+    if total not in {v[0] for v in expected_payloads.values()} or i+total>len(actual):continue
+    d=sha(actual[i:i+total])
+    if d in expected_payloads:
+        assert struct.unpack_from("<3H",actual,i+4)==(1,2,2) and d not in embedded
+        embedded[d]={"bytes":total,"offset":i,"sha256":d}
+assert set(embedded)==set(expected_payloads),embedded
+write("actual-linked-framework-shader-byte-readback.json",{"framework_sha256":FW_SHA,"actual_linked_payloads":embedded,"verified_exact_payload_count":3,"physical_gpu_verified":False})
+write("shader-typed-payload-proof.json",{"admission_sha256":"7066925a4e88643708f5928c8b9bc52b40abfd935da13d380e06d82314129043","payload_hashes_and_counts":expected_payloads,"actual_strict_link_run":53089469051,"actual_corrected_framework_sha256":FW_SHA,"physical_gpu_verified":False})
 contract=json.loads(diag.read("independent-provider-link-interfaces.json"))["providers"]
 by_name={}
 for row in contract:
@@ -254,6 +279,8 @@ for n,obs in rexe["actual_imports"].items():
     else:assert n in system_refs and by_name[n]["install_name"]==obs["provider"],(n,obs)
 assert rexe["actual_imports"]["_UIApplicationMain"]["provider"]=="/System/Library/Frameworks/UIKit.framework/UIKit"
 assert ro["sha256"]==sha(obj.read_bytes()) and rexe["sha256"]==sha(exe.read_bytes())
+assert ro["sha256"]==BASELINE_RUNNER_OBJECT_SHA and rexe["sha256"]==BASELINE_RUNNER_SHA, (ro["sha256"],rexe["sha256"])
+write("exact-baseline-runner-relink.json",{"baseline_app_artifact_id":18381146165,"actual_runner_sha256":BASELINE_RUNNER_SHA,"actual_runner_object_sha256":BASELINE_RUNNER_OBJECT_SHA,"actual_new_framework_sha256":FW_SHA,"strict_relink_against_new_framework_exit":0,"byte_identical_actual_runner":True})
 write("actual-runner-linked-executable.json",{k:v for k,v in rexe.items() if k!="defined"})
 # Actual app embedding uses only runtime Flutter files; the separately
 # provided complete diagnostic source framework retains public headers and
@@ -289,10 +316,10 @@ with zipfile.ZipFile(ipa) as z:
 with tarfile.open(tarout,"r:gz") as tar:
     assert {m.name for m in tar.getmembers() if m.isfile()}=={app.name+"/"+n for n in allfiles}
     for n,row in allfiles.items():assert sha(tar.extractfile(app.name+"/"+n).read())==row["sha256"]
-proof={"schema":"unsigned-hybrid-flutter-device-app-v1","scope":"actual linked native iPhoneOS app, hybrid source framework and exact source AOT, no signing/provisioning or runtime proof","engine_revision":PIN,"flutter_version":"3.50.3","dart_version":"3.14.3","framework_artifact":18380820822,"framework_tar_sha256":sha(tb),"framework_binary_sha256":FW_SHA,"original_linux_aot_artifacts":[18203345640,18201803937],"selected_aot_source":"prior-x86","app_aot_sha256":AOT_SHA,"actual_runner_sha256":rexe["sha256"],"runner_object_sha256":ro["sha256"],"header_module_compile_exit":0,"actual_strict_executable_link_exit":0,"strict_undefined_policy":"error","old_stock_flutter_extracted":False,"old_runner_extracted":False,"mac_only_translation":True,"apple_sdk_used_on_linux":False,"provider_interfaces_are_observed_declarations_only":True,"framework_runtime_members":runtime_members,"source_headers_and_modules_kept_in_separate_diagnostic_package":True,"original_canonical_targets":3035,"actual_selected_profile_slots":3073,"generated_shader_payload_runtime_verified":False,"gpu_runtime_verified":False,"physical_device_runtime_verified":False,"app_store_or_production_validated":False,"voucher_SPI_not_app_safe":True,"app_files":allfiles,"archives":{p.name:{"bytes":p.stat().st_size,"sha256":sha(p.read_bytes())} for p in (tarout,ipa)}}
+proof={"schema":"unsigned-hybrid-flutter-typed-shaders-device-app-v2","scope":"actual linked native iPhoneOS app, hybrid source framework and exact source AOT, no signing/provisioning or runtime proof","engine_revision":PIN,"flutter_version":"3.50.3","dart_version":"3.14.3","framework_artifact":18382060815,"framework_tar_sha256":sha(tb),"framework_binary_sha256":FW_SHA,"original_linux_aot_artifacts":[18203345640,18201803937],"selected_aot_source":"prior-x86","app_aot_sha256":AOT_SHA,"actual_runner_sha256":rexe["sha256"],"runner_object_sha256":ro["sha256"],"header_module_compile_exit":0,"actual_strict_executable_link_exit":0,"strict_undefined_policy":"error","old_stock_flutter_extracted":False,"old_runner_extracted":False,"mac_only_translation":True,"baseline_app_artifact_id":18381146165,"strict_relinked_runner_byte_identical":True,"shader_abi_admission_sha256":"7066925a4e88643708f5928c8b9bc52b40abfd935da13d380e06d82314129043","typed_shader_payload_hashes_and_counts":expected_payloads,"apple_sdk_used_on_linux":False,"provider_interfaces_are_observed_declarations_only":True,"framework_runtime_members":runtime_members,"source_headers_and_modules_kept_in_separate_diagnostic_package":True,"original_canonical_targets":3035,"actual_selected_profile_slots":3073,"generated_shader_payload_runtime_verified":False,"gpu_runtime_verified":False,"physical_device_runtime_verified":False,"app_store_or_production_validated":False,"voucher_SPI_not_app_safe":True,"app_files":allfiles,"archives":{p.name:{"bytes":p.stat().st_size,"sha256":sha(p.read_bytes())} for p in (tarout,ipa)}}
 write("unsigned-hybrid-device-app-proof.json",proof)
 (OUT/"SHA256SUMS").write_text("".join(f"{sha(p.read_bytes())}  {p.name}\n" for p in (tarout,ipa)))
 for n in ("LICENSE","LICENSE.flutter-source","LICENSE.icu-source"):shutil.copy2(stage/n,OUT/n)
 shutil.copy2(SRC/"README.md",OUT/"README-SIGN-AND-TEST.md");shutil.copy2(SRC/"sign-device-app.sh",OUT/"sign-device-app.sh")
 shutil.copy2(SRC/"Runner.m",OUT/"Runner.m");shutil.copy2(SRC/"main.dart",OUT/"main.dart")
-print("ACTUAL_UNSIGNED_HYBRID_DEVICE_APP_CREATED",json.dumps({"runner_sha256":rexe["sha256"],"app_aot_sha256":AOT_SHA,"framework_sha256":FW_SHA,"actual_runtime_verified":False,"archives":proof["archives"]}),flush=True)
+print("ACTUAL_UNSIGNED_HYBRID_TYPED_SHADER_DEVICE_APP_CREATED",json.dumps({"runner_sha256":rexe["sha256"],"app_aot_sha256":AOT_SHA,"framework_sha256":FW_SHA,"actual_runtime_verified":False,"archives":proof["archives"]}),flush=True)
