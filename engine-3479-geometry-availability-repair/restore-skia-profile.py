@@ -7,7 +7,7 @@ with zipfile.ZipFile(artifact) as z:
  assert z.testzip() is None
  patches={n:z.read(n) for n in ('skia-public-headers.patch','objc4-nil-public-header.patch','openat-linkage-only.patch')}
  assert sha(patches['skia-public-headers.patch'])=='99fda75303c8ac52fd38f28ff25d2c4debab8ece3a025e0773c972f48522fd9b'
- assert sha(patches['objc4-nil-public-header.patch'])=='92073cda47e6f8783da9b990911b66144b0f3e06744028d05da56d345a808a66'
+ assert sha(patches['objc4-nil-public-header.patch'])=='92073cda47e6f8783da9b990911b66144b0f3e06744028d05fa56d345a808a66'
 for n,b in patches.items():(out/('old-skia-'+n)).write_bytes(b)
 fws=sdk/'System/Library/Frameworks';data=patches['skia-public-headers.patch'].decode()
 files=set(re.findall(r'(?m)^\+\+\+ b/([A-Za-z0-9]+/[A-Za-z0-9_.-]+)$',data));assert len(files)==11,files

@@ -125,6 +125,7 @@ jobs:
           18414895982 prior-geometry-last11 5674052 69e35c3afc611f31bb9704d5ecf30c9c730c138d4fa67bc81e40735a672dbacb
           18379829652 prior-geometry-skia 1607031 241258da8652debc1c2f1abbe7ccda36cc0bd0bbc31d48f41505d1836394d728
           18327559234 prior-geometry-public 437840 3feae8e92f11df5f46227fb1620d6fbe52f686a80c2eefa37475c17fb6c5c8d6
+          18326697085 prior-geometry-error-log 946988 70a8c73ce53ae57ee5cc2ddafb657f7e53a4cfd6a096a40e75b1b24efccea9a0
           GEOMETRY
       - name: Recompile six exact old source targets, verify control and corrected actual native symbol strength
         run: |

@@ -15,7 +15,7 @@ T+'FlutterPlatformViews.o':('prior-darwin-tail2.zip','darwin-public-tail-native-
 T+'FlutterView.o':('prior-darwin-retry41.zip','darwin-retry-native-provenance.json','3d9d5a936b54b9802f4bdf14695aa3fa04078d68fbc422afc8c4ad1834b98ff9','79224704031b03142ed32454c46ee4f274d41403bd7eeb7b99250855419127c6',{'_CGSizeEqualToSize'},set()),
 S+'ios_surface_metal_impeller.o':('prior-darwin-retry41.zip','darwin-retry-native-provenance.json','0cbcc01d10e53135578dded2531d68915911e894b23323dc11e1c19af199e85f','752d0f1ec386481ecf03d7284515bc759c50c3b39ce5747b71fefc42ff9d971c',{'_CGSizeEqualToSize'},set()),
 T+'FlutterTextInputPlugin.o':('prior-darwin-ready10.zip','darwin-final-ready-native-provenance.json','445edb7d3106ef3807082eff302440502e110455a68161c0bdaa27f7dfcccebe','a7970333fcc7b6d9130976ff93f3d7abb8628274843194bb2e099bf17391bb84',set(),{'_OBJC_CLASS_$_UIEditMenuConfiguration','_OBJC_CLASS_$_UIEditMenuInteraction'}),
-T+'FlutterViewController.o':('prior-geometry-last11.zip','darwin-last-native-provenance.json','2d16a2d85266f982aae9a3a52f6be3567a08fa70a9ee7d7ac5ab90667d761973','d1d61788de79b5b0bffea11ad7fd94f0ffc522ab9073ef80339d44e592e8d831',{'_CGPointEqualToPoint'},{'_OBJC_CLASS_$_UIWindowSceneGeometryPreferencesIOS'}),
+T+'FlutterViewController.o':('prior-geometry-last11.zip','darwin-last-native-provenance.json','2d16a2d85266f982aae9a3a52f6be3567a08fa70a9ee7d7ac5ab90667d761973','d1d61788de79b5b0bffea11ad7fd94f0ffc522ab9073ef80339d44e592e8d831',{'_CGPointEqualToPoint','__os_log_impl'},{'_OBJC_CLASS_$_UIWindowSceneGeometryPreferencesIOS'}),
 K:('prior-geometry-skia.zip','skia-provenance.json','030032cc992113a59405cef315c25ae619af0d0ab406af586fb73c795f8520ae','07308d20a1eb00e037e94e2a2c5a99be52b279695cda3effe2a8af05d3028de7',{'_CGAffineTransformMake','_CGSizeApplyAffineTransform','_CGPointApplyAffineTransform'},set()),
 }
 artifact={
@@ -44,7 +44,8 @@ for fname in sorted({spec[t][0] for t in wanted}):
   assert z.testzip() is None
   name=next(spec[t][1] for t in wanted if spec[t][0]==fname)
   rows=json.loads(z.read(name))
-  picked={r['target']:r for r in rows if r['target'] in wanted}
+  picked={r['target']:r for r in rows if r['target'] in wanted and spec[r['target']][0]==fname and r['status']=='verified-native-and-raw'}
+  assert set(picked)=={t for t in wanted if spec[t][0]==fname}
   if 'verified-payloads.tar.zst' in z.namelist():
    pack=json.loads(z.read('packed-payload-receipt.json'));compressed=z.read('verified-payloads.tar.zst');assert sha(compressed)==pack['container_sha256']
    tar=subprocess.check_output(['zstd','-q','-d','-c'],input=compressed);assert sha(tar)==pack['tar_sha256']
@@ -116,18 +117,19 @@ def compile_one(t,phase):
   lower=[str(tools/'clang'),'-target','arm64-apple-ios15.0','-Werror=override-module','-O2','-c','-x','ir',str(destraw),'-o',str(destnative)]
   previous=r['native_lower_command'];assert previous[1:8]==lower[1:8] and previous[-2]=='-o'
   row['native_lower_command']=lower;run('native-lower',lower)
-  n=destnative.read_bytes();D,U=symbols(n);D0,U0=symbols(oldnative[t]);removed=spec[t][4];weak=spec[t][5]
+  n=destnative.read_bytes();D,U=symbols(n);D0,U0=symbols(oldnative[t]);removed=spec[t][4];weak=spec[t][5];added={'__os_log_error_impl'} if t.endswith('FlutterViewController.o') else set()
   if phase=='control':
    assert D==D0 and U==U0,('control prior symbol mismatch',t,sorted(set(D)^set(D0)),sorted(set(U)^set(U0)))
   else:
    want={k:v for k,v in U0.items() if k not in removed}
    assert removed<=set(U0) and weak<=set(want)
    for k in weak:assert not any(want[k]);want[k]=[True]*len(want[k])
+   for k in added:assert k not in U0;want[k]=[False]
    assert D==D0 and U==want,('corrected unrelated symbol or weakness delta',t,sorted(set(D)^set(D0)),sorted(set(U)^set(want)),[k for k in set(U)&set(want) if U[k]!=want[k]])
   row.update(status='verified-geometry-availability-control' if phase=='control' else 'verified-old-geometry-availability-replacement',
     source=r['source'],source_blob_sha=r['source_blob_sha'],source_sha256=r['source_sha256'],
     raw_bytes=len(b),raw_sha256=sha(b),native_bytes=len(n),native_sha256=sha(n),native_platform=[[2,983040]],canonical_eligible=False,unique_slot_credit=0,raw_lto_link_verified=False,
-    removed_undefined=sorted(removed) if phase!='control' else [],added_undefined=[],removed_defined=[],added_defined=[],weak_imports_changed=sorted(weak) if phase!='control' else [],
+    removed_undefined=sorted(removed) if phase!='control' else [],added_undefined=sorted(added) if phase!='control' else [],removed_defined=[],added_defined=[],weak_imports_changed=sorted(weak) if phase!='control' else [],
     prior_native_sha256=r['native_sha256'],prior_raw_sha256=r['raw_sha256'],prior_artifact_id=artifact[spec[t][0]][0],prior_artifact_zip_sha256=artifact[spec[t][0]][2],
     actual_source_blob_sha=r.get('actual_source_blob_sha',r['source_blob_sha']),source_port_receipt=r.get('source_port_receipt'),
     old_native_symbols={'defined':D0,'undefined':U0},new_native_symbols={'defined':D,'undefined':U},
@@ -147,7 +149,7 @@ controls=compile_phase('control')
 # independent pinned open-source CoreGraphics.c. No external symbol definition.
 framework=sdk/'System/Library/Frameworks'
 geom=framework/'CoreGraphics.framework/Headers/CGGeometry.h';aff=framework/'CoreGraphics.framework/Headers/CGAffineTransform.h'
-wanted_names={s[1:] for t in wanted for s in spec[t][4]}
+wanted_names={s[1:] for t in wanted for s in spec[t][4] if s.startswith('_CG')}
 def patch_inline(path,names):
  old=path.read_text();new=old
  for name in sorted(names):
@@ -166,6 +168,32 @@ if group=='shell':
    needle='@interface '+name+' :';assert new.count(needle)==1
    new=new.replace(needle,'__attribute__((availability(ios,introduced=16.0)))\n'+needle)
   path.write_text(new);(proofdir/f'{group}-{file}.patch').write_text(''.join(difflib.unified_diff(old.splitlines(True),new.splitlines(True),fromfile=file,tofile=file)))
+ # Exact independently proven severity-specific header correction, same
+ # public-compatible pinned header and actual original old source format.
+ logproof=prior/'prior-geometry-error-log.zip';assert sha(logproof.read_bytes())=='70a8c73ce53ae57ee5cc2ddafb657f7e53a4cfd6a096a40e75b1b24efccea9a0'
+ with zipfile.ZipFile(logproof) as z:
+  assert z.testzip() is None
+  before=z.read('os-log.before.h');after=z.read('os-log.after.h')
+  assert sha(before)=='edc9c73d8a5a44069fcc4aa1f6ae461491ce1d318adb6c541f0c3757fc11975f'
+  assert sha(after)=='478880f64a461f17f6a21246aeceb902bc7531e9a2d7687cb5865723f78efce7'
+  assert sha(z.read('official-point-log-instruction-proof.json'))=='c96b94204d4ddda2b49e3e5f2d81b1a6d88e8280d83b5d02f9e22ec638465f0d'
+  (proofdir/'official-point-log-instruction-proof.json').write_bytes(z.read('official-point-log-instruction-proof.json'))
+  logsrc=proofdir/'log-error-fixture.m';logsrc.write_bytes(z.read('point-log-proof/log.m'))
+ oldlog=sdk/'usr/include/os/log.h'
+ assert oldlog.read_bytes()==before and gitblob(before)=='685fc6cfe982a3f68bcd9563a62249652a0722ea'
+ original_view=(checkout/'engine/src/flutter/shell/platform/darwin/ios/framework/Source/FlutterViewController.mm').read_text()
+ assert original_view.count('os_log_error(OS_LOG_DEFAULT,')==1 and original_view.count('"Failed to change device orientation: %@", error')==1
+ oldlog.write_bytes(after);(proofdir/'old-error-log-header.patch').write_text(''.join(difflib.unified_diff(before.decode().splitlines(True),after.decode().splitlines(True),fromfile='os/log.h',tofile='os/log.h.corrected')))
+ logir=proofdir/'log-error-fixture.ll';logobj=proofdir/'log-error-fixture.o'
+ subprocess.run([tools/'clang','-target','arm64-apple-ios15.0','-isysroot',sdk,'-fobjc-arc','-fblocks','-O2','-S','-emit-llvm',logsrc,'-o',logir],check=True)
+ ir=logir.read_text();assert 'arm64-apple-ios15.0.0' in ir
+ lines=ir.splitlines()
+ guard=[x for x in lines if 'call ' in x and '@os_log_type_enabled' in x]
+ calls=[x for x in lines if 'call ' in x and '@_os_log_error_impl' in x]
+ assert len(guard)==len(calls)==1 and '16' in guard[0] and '16' in calls[0] and '12' in calls[0] and 'br i1' in ir and '<i8 2, i8 1, i8 64, i8 8>' in ir and '@_os_log_impl(' not in ir
+ subprocess.run([tools/'clang','-target','arm64-apple-ios15.0','-isysroot',sdk,'-fobjc-arc','-fblocks','-O2','-c',logsrc,'-o',logobj],check=True)
+ ld,lu=symbols(logobj.read_bytes());assert '__os_log_error_impl' in lu and not any(lu['__os_log_error_impl']) and '__os_log_impl' not in lu
+ (proofdir/'log-error-fixture-symbols.json').write_text(json.dumps({'native_sha256':sha(logobj.read_bytes()),'source_sha256':sha(logsrc.read_bytes()),'severity':16,'buffer_bytes':12,'header_bytes':'02014008','actual_native_undefined':lu},indent=2)+'\n')
  # Actual public compatible headers compiled for iOS15 prove all three class weak.
  fixture=proofdir/'availability-fixture.mm';fixture.write_text('#import <UIKit/UIKit.h>\nvoid probe(void) { if (@available(iOS 16.0,*)) { (void)[UIEditMenuConfiguration configurationWithIdentifier:nil sourcePoint:CGPointZero]; (void)[[UIEditMenuInteraction alloc] initWithDelegate:nil]; (void)[[UIWindowSceneGeometryPreferencesIOS alloc] initWithInterfaceOrientations:UIInterfaceOrientationMaskAll]; } }\n')
  dest=proofdir/'availability-fixture.o'
