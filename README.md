@@ -1,5 +1,7 @@
 # iOS CI Linux Lab
 
+**Durable verified artifacts:** see the [experimental Release asset index](RELEASE_INDEX.md) for pinned version/route/stage tags and SHA-256 download receipts. Current detailed status is in [ENGINE_LINK_CHECKPOINT.md](ENGINE_LINK_CHECKPOINT.md).
+
 Independent research repository for iOS-compatible CI on GitHub-hosted Linux runners. This is not a production build or release pipeline.
 
 The experiment reports runner capacity, compiles a small original Objective-C native image test as an iOS-simulator-targeted Mach-O using the open-source [isim](https://github.com/kolabs-dev/isim) SDK, and runs it headlessly under isim's own runtime. The checks are intended to catch real compile and behavioral failures without claiming Apple Xcode or Simulator equivalence.
