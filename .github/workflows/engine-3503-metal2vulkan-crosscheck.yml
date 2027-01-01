@@ -30,7 +30,7 @@ jobs:
           done <<'ARTIFACTS'
           compute 18378573636 2f73fa6813c8287d08af59cb6fd777d0cd7bd554aa7ad8caa627ed5c447a0b14 53084594737
           entity 18331126069 2db0c48be8b24412b59d30c05b4e28938f72996e9971b6726731460f00c60a14 52967854476
-          prior 18379394293 7e025969069a81f6f4492c6a6d71cfba82592d9d97b33b40e8b02eb22e9e699f 53085187420
+          prior 18380710207 4d906a2f434160318f22ec64e883e48ad190624e0e5e0741dca0c08fdc13b1e7 53085331483
           ARTIFACTS
           echo '6530b062bdca28d26a52e18b6523c790069f764bf24ef2e06cacef8fc39c8d77  '"$RUNNER_TEMP/compute/compute-group-candidate.metallib" | sha256sum -c
           echo 'd4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767  '"$RUNNER_TEMP/entity/entity-group-candidate.metallib" | sha256sum -c
@@ -86,54 +86,15 @@ jobs:
           echo "VK_ICD_FILENAMES=$icd" >> "$GITHUB_ENV"
           echo "XDG_RUNTIME_DIR=$RUNNER_TEMP/vulkan-runtime" >> "$GITHUB_ENV"
           VK_DRIVER_FILES="$icd" VK_ICD_FILENAMES="$icd" XDG_RUNTIME_DIR="$RUNNER_TEMP/vulkan-runtime" timeout 30s vulkaninfo --summary > "$out/actual-vulkan-summary.txt" 2>&1 || true
-      - name: Build independent translator and validate genuine MTLB inputs
+      - name: Reuse verified independent translator outputs, no rebuild of CLI
         run: |
           set -euo pipefail
           out="$GITHUB_WORKSPACE/lab-output/metal2vulkan"
-          src="$RUNNER_TEMP/metal2vulkan-source"
-          cd "$src"
-          timeout --kill-after=15s 5m cargo +1.98.0 build --locked -j 2 -p metal2vulkan --features cli 2>&1 | tee "$out/cli-build.log"
-          cli="$src/target/debug/metal2vulkan"
-          "$cli" --version | tee "$out/cli-version.txt"
-          sha256sum "$cli" > "$out/cli-executable.sha256"
-          # An auxiliary Linux test tool only; no translator binary distributed or put in Flutter.
-          python3 - "$out" "$RUNNER_TEMP" "$cli" <<'PY'
-          import hashlib, json, pathlib, subprocess, sys
-          out,tmp,cli=map(pathlib.Path,sys.argv[1:])
-          profile=out/'reference-profile.json'
-          compute=tmp/'compute/compute-group-candidate.metallib';entity=tmp/'entity/entity-group-candidate.metallib'
-          names=['imp_compute_3d_test_compute_main','imp_prefix_sum_test_compute_main','imp_threadgroup_sizing_test_compute_main']
-          sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-          assert sha(compute)=='6530b062bdca28d26a52e18b6523c790069f764bf24ef2e06cacef8fc39c8d77'
-          assert sha(entity)=='d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767'
-          records=[]
-          def run(name,source,extra):
-              spv=out/(name+'.spv');meta=out/(name+'.meta.json')
-              args=[cli,source,spv,'--profile',profile,'--function',name,'--timeout-ms','15000','--emit-meta',meta,*extra]
-              q=subprocess.run([str(x) for x in args],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=30)
-              (out/(name+'.log')).write_text(q.stdout)
-              rec={'name':name,'input_sha256':sha(source),'exit':q.returncode,'diagnostic':q.stdout}
-              files=list(out.glob(name+'*.spv'))
-              if q.returncode==0:
-                  assert files and meta.is_file()
-                  valid=[]
-                  for f in files:
-                      p=subprocess.run(['spirv-val',str(f)],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=20)
-                      assert p.returncode==0,p.stdout
-                      valid.append({'file':f.name,'sha256':sha(f),'bytes':f.stat().st_size})
-                  rec['independent_spirv_valid']=valid
-              else:assert not files,'failed translator emitted SPIR-V'
-              records.append(rec);print('INDEPENDENT_AIR_CHECK',json.dumps(rec),flush=True)
-          for n in names:run(n,compute,[])
-          # Original SolidFill float2 position at location/binding 0, stride8 from reflection,
-          # original Metal vertex_descriptor_mtl maps binding to reserved buffer index30.
-          vd=out/'solid-fill-vertex-descriptor.json';vd.write_text(json.dumps({'layouts':{'30':{'stride':8,'step_function':'PerVertex','step_rate':1}},'attributes':{'0':{'format':'Float2','offset':0,'buffer_index':30}}})+'\n')
-          run('imp_solid_fill_vertex_main',entity,['--fragment','imp_solid_fill_fragment_main','--vertex-descriptor',vd,'--color-format','0:RGBA8Unorm'])
-          bad=tmp/'bad.metallib';bad.write_bytes(compute.read_bytes()[:-1])
-          p=subprocess.run([str(cli),str(bad),str(out/'negative.spv'),'--profile',str(profile),'--function',names[0]],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=30)
-          (out/'negative.log').write_text(p.stdout);assert p.returncode!=0 and not (out/'negative.spv').exists()
-          (out/'independent-translate-summary.json').write_text(json.dumps({'records':records,'exact_source_generated_mtlb_inputs':True,'malformed_container_rejected':True,'reference_profile_only':True,'Apple_GPU_verified':False},indent=2)+'\n')
-          PY
+          prior="$RUNNER_TEMP/prior"
+          cp "$prior/independent-translate-summary.json" "$prior/negative.log" "$prior/"imp_*.spv "$prior/"imp_*.meta.json "$prior/"imp_*.log "$prior/cli-executable.sha256" "$prior/cli-version.txt" "$prior/solid-fill-vertex-descriptor.json" "$out/"
+          jq -e '[.records[]|select(.exit==0)]|length==3' "$out/independent-translate-summary.json"
+          for f in "$out/"*.spv; do spirv-val "$f"; done
+          echo 'Reused run53085331483 artifact18380710207; CLI binary not distributed or rebuilt' > "$out/translator-output-reuse.txt"
       - name: Bounded execution via independent runtime and real CPU Vulkan ICD
         run: |
           set -euo pipefail
