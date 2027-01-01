@@ -1,0 +1,3 @@
+# Older 3.47.9 Impeller Metal backend native source isolation
+
+Select exactly the 23 original device Objective-C++ target identities from older retained graph 18380045030. Execute original path-rebased commands, old pinned engine and Clang, only actual old generated headers. Public Metal compatibility declaration recipe from prior test (commit f83f9a309b1fe5a69cefc0f050cad5772deee9d1) checked against old source calls. No implementation, fake shader payload, copied newer binary, proprietary SDK, GN regeneration, full framework, MTLB or GPU claim. Preserve independently validated native and raw objects; failed rows retain diagnostics only.

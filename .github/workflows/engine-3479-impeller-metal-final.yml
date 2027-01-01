@@ -1,0 +1,54 @@
+name: Flutter 3.47.9 original Impeller Metal backend native batch from retained graph
+on:
+  push:
+    branches: [engine-3479-impeller-metal-final]
+    paths:
+      - 'engine-3479-impeller-metal-final/**'
+      - '.github/workflows/engine-3479-impeller-metal-final.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  metal-final:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Hydrate exact older link graph artifact, verify and preserve command identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/engine-3479-verified-plan"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18380045030" > "$RUNNER_TEMP/older-plan-meta.json"
+          jq -e '.id==18380045030 and .expired==false and .workflow_run.id==53084315638 and .workflow_run.head_sha=="1773e3699783bef74948a31c28d8df2d2d4a85ce" and .size_in_bytes==707975 and .digest=="sha256:5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e"' "$RUNNER_TEMP/older-plan-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18380045030/zip" > "$RUNNER_TEMP/older-graph.zip"
+          echo "5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e  $RUNNER_TEMP/older-graph.zip" | sha256sum -c
+          unzip -tq "$RUNNER_TEMP/older-graph.zip"
+          unzip -q "$RUNNER_TEMP/older-graph.zip" -d "$RUNNER_TEMP/engine-3479-verified-plan"
+      - name: Fetch exact prior old MSL and runtime stage header artifacts only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18379513942" > "$RUNNER_TEMP/older-msl-meta.json"
+          jq -e '.id==18379513942 and .expired==false and .workflow_run.id==53085628772 and .workflow_run.head_sha=="3df8811b19dea1065a9adb28689dfa3282991915" and .digest=="sha256:095f8916b6df9979df5f238c8402573daa7557f642fb0edaf6654643c1d85aba" and .size_in_bytes==686335' "$RUNNER_TEMP/older-msl-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18379513942/zip" > "$RUNNER_TEMP/older-msl.zip"
+          echo "095f8916b6df9979df5f238c8402573daa7557f642fb0edaf6654643c1d85aba  $RUNNER_TEMP/older-msl.zip" | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18380371683" > "$RUNNER_TEMP/older-flatc-meta.json"
+          jq -e '.id==18380371683 and .expired==false and .workflow_run.id==53086769387 and .workflow_run.head_sha=="0ab310e9c71f687e5414ca622bc6976d2f4cee7f" and .digest=="sha256:1e54900e4c22825e8ece99281d8f19f422f991366a76ef5fe19fd18ea9160b27" and .size_in_bytes==1645903' "$RUNNER_TEMP/older-flatc-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18380371683/zip" > "$RUNNER_TEMP/older-flatc.zip"
+          echo "1e54900e4c22825e8ece99281d8f19f422f991366a76ef5fe19fd18ea9160b27  $RUNNER_TEMP/older-flatc.zip" | sha256sum -c
+      - name: Compile exact original Metal backend targets from pinned older source
+        run: |
+          python3 -m py_compile engine-3479-impeller-metal-final/{compile,fetch-deps,restore-generated}.py
+          bash engine-3479-impeller-metal-final/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: engine-3479-original-impeller-metal-final
+          path: lab-output/engine-3479-impeller-metal-final
+          retention-days: 90
+          if-no-files-found: error
