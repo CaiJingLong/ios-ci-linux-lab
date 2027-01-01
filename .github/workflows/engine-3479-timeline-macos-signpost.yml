@@ -1,0 +1,72 @@
+name: Flutter 3.47.9 exact timeline_macos TU / clean-room signpost ABI candidate
+on:
+  push:
+    branches: [engine-3479-timeline-macos-signpost]
+    paths:
+      - 'engine-3479-timeline-macos-signpost/**'
+      - '.github/workflows/engine-3479-timeline-macos-signpost.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  dart-platform-bin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Hydrate exact older link graph artifact, verify and preserve command identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/engine-3479-verified-plan"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18380045030" > "$RUNNER_TEMP/older-plan-meta.json"
+          jq -e '.id==18380045030 and .expired==false and .workflow_run.id==53084315638 and .digest=="sha256:5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e"' "$RUNNER_TEMP/older-plan-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18380045030/zip" > "$RUNNER_TEMP/older-graph.zip"
+          echo "5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e  $RUNNER_TEMP/older-graph.zip" | sha256sum -c
+          unzip -tq "$RUNNER_TEMP/older-graph.zip"
+          unzip -q "$RUNNER_TEMP/older-graph.zip" -d "$RUNNER_TEMP/engine-3479-verified-plan"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18380607173/zip" > "$RUNNER_TEMP/older-perfetto-config.zip"
+          echo "8f16da1093ea470d65e8be47bfd2d41b298411deb65a0cd9246d73d179ff5bc7  $RUNNER_TEMP/older-perfetto-config.zip" | sha256sum -c
+          unzip -p "$RUNNER_TEMP/older-perfetto-config.zip" 'retained-generated/gen/flutter/third_party/dart/third_party/perfetto/src/build_config/perfetto_build_flags.h' > "$RUNNER_TEMP/engine-3479-verified-plan/perfetto_build_flags.h"
+          unzip -p "$RUNNER_TEMP/older-perfetto-config.zip" perfetto-build-flags.exact.rsp > "$RUNNER_TEMP/engine-3479-verified-plan/perfetto-build-flags.exact.rsp"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18379498573/zip" > "$RUNNER_TEMP/engine-3479-stock-interface.zip"
+          echo "35b045b2c3e067a040d4086fde20bf9cb1441958696a22707e2d79a9423bd2e2  $RUNNER_TEMP/engine-3479-stock-interface.zip" | sha256sum -c
+          unzip -tq "$RUNNER_TEMP/engine-3479-stock-interface.zip"
+          python3 - <<'PY'
+          import os,pathlib,zipfile
+          t=pathlib.Path(os.environ["RUNNER_TEMP"])
+          with zipfile.ZipFile(t/"engine-3479-stock-interface.zip") as z:
+           names=[n for n in z.namelist() if n.endswith("llvm-nm-undefined.txt")];assert len(names)==1,names
+           s=z.read(names[0]).decode()
+           for name in ("__os_signpost_emit_with_name_impl","_os_signpost_enabled"):
+            assert name in s,name
+           (t/"engine-3479-verified-plan"/"signpost-stock-import-observation.txt").write_text("\n".join(l for l in s.splitlines() if "signpost" in l)+"\n")
+          PY
+      - name: Compile original timeline_macos TU, verify genuine signpost system imports and literal/typed buffer ABI
+        run: |
+          python3 -m py_compile engine-3479-timeline-macos-signpost/compile.py engine-3479-timeline-macos-signpost/verify-signpost.py engine-3479-dart-vm-root98-128-packed/fetch-deps.py
+          bash engine-3479-timeline-macos-signpost/build.sh
+      - name: Hard retained archive staging limit (all files)
+        id: cap
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib
+          out=pathlib.Path("lab-output/engine-3479-timeline-macos-signpost")
+          files=[p for p in out.rglob("*") if p.is_file()]
+          total=sum(p.stat().st_size for p in files)
+          print("Artifact staging bytes:",total,"files:",len(files))
+          assert total+len(files)*512<=4_000_000
+          PY
+          echo 'safe=true' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.cap.outputs.safe == 'true'
+        with:
+          name: engine-3479-timeline-macos-signpost-modified-header
+          path: lab-output/engine-3479-timeline-macos-signpost
+          retention-days: 90
+          if-no-files-found: error
