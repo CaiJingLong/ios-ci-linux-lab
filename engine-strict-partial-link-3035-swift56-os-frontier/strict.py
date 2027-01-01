@@ -136,12 +136,98 @@ for n in sorted(translation_overlap):
         assert not translation_undefined[n]["weak_ref"] and linked["weak_ref"] and all(not e["weak_reference"] for v,e in rows0)
     else:assert all(e["weak_reference"]==linked["weak_ref"] for v,e in rows0),n
 print("TRANSLATION_RELEASE_PROVIDER_PREFLIGHT",len(translation_overlap),flush=True)
+# Two independent source-profile corrections. Verify exact byte/host parity,
+# genuine generated header consumer and provider contract BEFORE large replay.
+cc_t="obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/ConnectionCollection.o"
+cc_h="dfa3458610dcc136a072963f4b2ac2b8ca00971d0790fbba3571fafab2a34ecd"
+cc_old="2f485f4e1f65ac7252c0e7842ea3c99f21429dd2001762e799183d5b3116ebdf"
+cc_aid=18379292020
+cc_zip=fetch(cc_aid,"988031a2f224dfdc79b52381b7d46ee90e80b0582b63891b50bbaf4d06268180",15988,53084517794,"e7e785389c0bcfd02a2f3e04aa8257d618d99a5e")
+with zipfile.ZipFile(cc_zip) as z:
+    cc_summary=json.loads(z.read("summary.json"));cc_body=z.read("FlutterConnectionCollection.o")
+    cc_source=z.read("ConnectionCollection.swift")
+    assert hashlib.sha1(b"blob "+str(len(cc_source)).encode()+b"\0"+cc_source).hexdigest()=="686bd7d8c278f765ba48854fc7b0e604c38ab3cf"
+    assert sha(z.read("FlutterConnectionCollection.candidate.m"))==cc_summary["source_sha256"]=="1bcc0ed1ffbeae35992b98284bc0d7fa14c8d5adedb4af67fb5dfb3810606ed2"
+    assert cc_summary["engine"]==translation_receipt["engine_pin"] and cc_summary["target"]==cc_t and cc_summary["artifact_only"]
+    assert cc_summary["host_parity_trace_rows"]==56 and len(cc_summary["host_prior_mismatches"])==10 and z.read("candidate.trace")==z.read("swift.trace") and len(z.read("swift.trace").splitlines())==56 and z.read("old.trace")!=z.read("swift.trace")
+    assert cc_summary["prior_artifact"]==18326316277 and cc_summary["previous"]["native_sha256"]==cc_old
+    assert cc_summary["candidate"]["native_sha256"]==cc_h==sha(cc_body) and cc_summary["candidate"]["native_bytes"]==len(cc_body)==8800
+    assert cc_summary["candidate"]["platform"]==2 and cc_summary["candidate"]["minimum"]=="15.0.0"
+    assert cc_summary["candidate"]["methods"]==cc_summary["previous"]["methods"]
+    assert set(cc_summary["candidate"]["external_defined"])-set(cc_summary["previous"]["external_defined"])=={"_OBJC_IVAR_$_FlutterConnectionCollection._originalSpellings"} and set(cc_summary["previous"]["external_defined"])<=set(cc_summary["candidate"]["external_defined"])
+    assert set(cc_summary["candidate"]["selector_refs"])-set(cc_summary["previous"]["selector_refs"])=={"copy","precomposedStringWithCanonicalMapping"} and set(cc_summary["previous"]["selector_refs"])<=set(cc_summary["candidate"]["selector_refs"])
+    assert cc_summary["removed_undefined"]==["_memset"] and cc_summary["new_undefined"]==[]
+    assert not cc_summary["physical_device_verified"] and cc_summary["canonical_credit"]==0
+    cc_raw_def,cc_raw_undef=translation_raw_nlist(cc_body)
+    assert {n:int(r["desc"],16) for n,r in cc_raw_def.items()}==cc_summary["candidate"]["external_defined"]
+    assert {n:int(r["desc"],16) for n,r in cc_raw_undef.items()}==cc_summary["candidate"]["external_undefined"]
+up_t="obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/UIPressProxy.o"
+up_h="b7859fc9c844e2af27b8f8a4b73c731c3df082080e85ca194760c4ada73ad5e9"
+up_old="87db32a1ea34e52d0a9312ffcdd4b37d5eb76eff6abf559b4dc484d124ffebaf"
+up_aid=18378289424
+up_zip=fetch(up_aid,"8299cc97bd717561e45c701715e49157b5776cd00684979115a647c0dfcd7c3b",55027,53084748572,"d04357da58c1c2fa38dbc311c1d1b09e9e9dade2")
+with zipfile.ZipFile(up_zip) as z:
+    up_summary=json.loads(z.read("summary.json"));up_body=z.read("UIPressProxy.o");up_header=z.read("InternalFlutterSwift.uipress-generated.h")
+    up_source=z.read("source/UIPressProxy.swift");up_port=z.read("port/UIPressProxy.swift")
+    assert hashlib.sha1(b"blob "+str(len(up_source)).encode()+b"\0"+up_source).hexdigest()=="b3c81d3171a4cc9ad0f7df1d293973c77623ae11"
+    assert up_source.count(b"import UIKit\n")==1 and up_source.replace(b"import UIKit\n",b"import FlutterUIPressPublicBridge\n")==up_port
+    assert up_summary["actual_original_body_native_exit"]==up_summary["actual_original_body_ir_exit"]==0 and up_summary["negative_typecheck_exit"]!=0 and up_summary["body_unchanged"]
+    assert up_summary["native_object"]["sha256"]==sha(up_body)==up_h and len(up_body)==up_summary["native_object"]["bytes"]==14680
+    assert up_summary["native_object"]["platform"]==2 and up_summary["native_object"]["minimum"]=="15.0.0" and up_summary["target"]=="arm64-apple-ios15.0"
+    assert up_summary["canonical_credit"]==0 and not up_summary["apple_sdk_used"] and not up_summary["device_runtime_verified"] and not up_summary["actor_isolation_equivalence_verified"]
+    assert sha(up_header)==up_summary["generated_header_sha256"]=="a5e7608dad2e9b71ce63a3cf0a7d31fad793456083a84a943d170dae92bd97dc"
+    up_raw_def,up_raw_undef=translation_raw_nlist(up_body)
+    assert set(up_raw_def)==set(up_summary["native_object"]["definitions"]) and set(up_raw_undef)==set(up_summary["native_object"]["undefined"])
+    assert len(up_raw_def)==39 and len(up_raw_undef)==15 and {"_OBJC_CLASS_$_FlutterUIPressProxy","_OBJC_METACLASS_$_FlutterUIPressProxy"}<=set(up_raw_def)
+up_cons_aid=18379287724
+up_cons_zip=fetch(up_cons_aid,"009c966639da3d2ef03fc8637257d37e1c3e4f6b6a349724f14a8baec1619ca7",9533,53085048193,"75339075113b66b42a78ca663c0f988eb55a32ac")
+with zipfile.ZipFile(up_cons_zip) as z:
+    up_cons=json.loads(z.read("consumer-summary.json"));up_cons_body=z.read("Consumer.o")
+    assert json.loads(z.read("summary.json"))==up_summary and z.read("InternalFlutterSwift.uipress-generated.h")==up_header
+    assert up_cons["consumer_exit"]==0 and up_cons["source_artifact"]==up_aid and up_cons["source_swift_object_sha256"]==up_h
+    assert up_cons["compiler_generated_header_unmodified"] and up_cons["consumer_uses_existing_public_compatible_headers"] and up_cons["eligible_for_independent_profile_review"]
+    assert not up_cons["original_swift_object_rebuilt"] and not up_cons["device_runtime_verified"] and up_cons["canonical_credit"]==0
+    assert sha(up_cons_body)==up_cons["consumer_sha256"]=="5612497402b66543099ea07b71aa8baf53c1278a3d1e68577b96a13600620756" and len(up_cons_body)==up_cons["consumer_bytes"]==2472
+    _,consumer_undefined=translation_raw_nlist(up_cons_body)
+    assert "_OBJC_CLASS_$_FlutterUIPressProxy" in consumer_undefined and set(consumer_undefined)==set(z.read("consumer-undefined.txt").decode().splitlines())
+    header=up_header.decode()
+    assert all(x in header for x in ("@interface FlutterUIPressProxy : NSObject","initWithPress:","event:","UIPressPhase phase","UIKey * _Nullable key","UIEventType type","NSTimeInterval timestamp"))
+# Only actual candidate strong raw references with exact same-pin observation.
+up_compat="__swift_FORCE_LOAD_$_swiftCompatibility56"
+assert up_raw_undef[up_compat]["weak_ref"]
+up_obs={}
+for n,row in up_raw_undef.items():
+    if n==up_compat:continue # genuine Compatibility56 archive validated later
+    assert not row["weak_ref"],n
+    rr=[(v,e) for v,r in p["records"].items() for e in r["observed_imports"].get(n,[])]
+    assert len({v for v,e in rr})==2 and all({e["source"] for v,e in rr if v==var}=={"LC_DYSYMTAB.nlist","LC_DYLD_CHAINED_FIXUPS.import"} for var in p["records"]),n
+    assert all(not e["weak_reference"] for v,e in rr) and len({e["install_name"] for v,e in rr})==1,n
+    up_obs[n]=rr
+assert len(up_obs)==14
+# Independent pinned-LLVM exact readback for the two new actual objects and
+# actual generated-header consumer, using the full-name POSIX parser.
+for label,b,defined,undefined in [("connection",cc_body,cc_raw_def,cc_raw_undef),("uipress",up_body,up_raw_def,up_raw_undef)]:
+    pp=ROOT/("preflight-"+label+".o")
+    pp.write_bytes(b);assert fh(pp)==sha(b)
+    ll=subprocess.check_output([str(TOOLS/"llvm-nm"),"--defined-only","--format=posix",str(pp)],text=True).splitlines()
+    uu=subprocess.check_output([str(TOOLS/"llvm-nm"),"--extern-only","--undefined-only","--format=posix",str(pp)],text=True).splitlines()
+    assert translation_nm_exact(ll,defined)==set(defined),(label,ll)
+    assert translation_nm_exact(uu,undefined)==set(undefined),(label,uu)
+    pp.unlink()
+write(OUT/"corrected-bridge-object-preflight.json",{"connection":cc_summary,"uipress":up_summary,"uipress_actual_consumer":up_cons,"uipress_actual_native_import_contract":up_obs,"canonical_credit":0,"changed_existing_slots_only":True,"native_only_in_both_profiles":True,"device_runtime_verified":False})
+print("CORRECTED_BRIDGE_PREFLIGHT",len(cc_raw_def),len(cc_raw_undef),len(up_raw_def),len(up_raw_undef),len(up_obs),flush=True)
 # Independent exact readback of the immediately preceding strict 3.50.3
 # result: both profiles had precisely one unresolved Translation class.
 hybrid_prior=fetch(18337320300,"598c39744d7494d9ea95e89ee8a96e1fe8ac0682f91a117bc5978114bf6a85e2",767590,52980983662,"d1b63e0ccef8269a1d54a09545c8a7165d3bc946")
 with zipfile.ZipFile(hybrid_prior) as z:
     hybrid_prior_names={label:set(z.read(label+".undefined.txt").decode().splitlines()) for label in ("native-batched-source-profile","raw-ir-batched-source-profile")}
 assert all(names=={"_OBJC_CLASS_$_FlutterTranslateViewController"} for names in hybrid_prior_names.values()),hybrid_prior_names
+successful_hybrid_baseline=fetch(18379682995,"3773fbc468fd693bce3ed65a6cbc0a12d9933a502818d07454e9e4524cb8944c",4349560,53085166721,"3a2ed787a5f1d1fe6ce7a8b2df40c295144033fa")
+with zipfile.ZipFile(successful_hybrid_baseline) as z:
+    successful_hybrid=json.loads(z.read("strict-partial-summary.json"))
+assert successful_hybrid["batched_profile_slots"]==3073 and successful_hybrid["canonical_original_targets_retained"]==3035 and successful_hybrid["hybrid_mac_translation_object_sha256"]==translation_h
+assert all(r["exit"]==0 and r["undefined_diagnostic_names"]==0 and r["duplicate_diagnostic_names"]==0 and r["output_binary_created"] for r in successful_hybrid["reports"])
+assert {r["partial_binary_sha256"] for r in successful_hybrid["reports"]}=={"44145089b4f49a75573a980dcb8c4414edd49dd8c789ac03e04699cea0730a27","dff8ffbaf32d9da3416fae4f506d4ce60f51694b108c5e07e9f82e1c7c6b7af4"}
 index=fetch(18295300536,"2913fa5480d02d408b36bed86c0d89fadd0857a37c0e85907af957e1accb782f",19651469,52880784419,"bde83e4c33dcdfd26c239a2a9c34faa13909e82c")
 with zipfile.ZipFile(index) as z:
     (ROOT/"index.sqlite").write_bytes(z.read("symbol-provider-index.sqlite"))
@@ -860,6 +946,25 @@ add_variant(translation_t,translation_h)
 assert translation_t not in batch_raw and len(native)+len(batch_add)==3073
 batch_variants.append({"target":translation_t,"native":translation_h,"canonical_original":False,"artifact":translation_aid,"hybrid_mac_source_profile":True,"source_receipt":translation_receipt})
 write(OUT/"hybrid-translation-source-object-evidence.json",{"receipt":translation_receipt,"native_sha256":translation_h,"native_symbols":translation_native,"isolated_real_sdk_link_metadata":translation_linked,"actual_raw_imports_not_in_isolated_dylib":sorted(translation_native_only),"selector_stubs_must_be_synthesized_by_actual_linker":sorted(translation_selector_stubs),"isolated_link_only_additional_imports_not_admitted":sorted(set(translation_linked_undefined)-translation_overlap),"same_native_both_profiles":True,"canonical_credit":0})
+# Replace only two already selected modified-source slots: the original
+# canonical count, proof exclusions, actual filelist order and source target
+# identities stay unchanged. Both real replacement objects are native in
+# both profiles; never synthesize or substitute a mismatched raw IR.
+assert batch_add[cc_t]==cc_old and batch_add[up_t]==up_old and cc_t not in batch_raw and up_t not in batch_raw
+cc_old_def,cc_old_undef=translation_raw_nlist(stored[cc_old].read_bytes())
+assert {n:int(r["desc"],16) for n,r in cc_old_def.items()}==cc_summary["previous"]["external_defined"] and {n:int(r["desc"],16) for n,r in cc_old_undef.items()}==cc_summary["previous"]["external_undefined"]
+up_old_def,up_old_undef=translation_raw_nlist(stored[up_old].read_bytes())
+assert {"_OBJC_CLASS_$_FlutterUIPressProxy","_OBJC_METACLASS_$_FlutterUIPressProxy"}<=set(up_old_def)
+save(cc_h,cc_body,cc_aid,"FlutterConnectionCollection.o","native")
+save(up_h,up_body,up_aid,"UIPressProxy.o","native")
+for slot,old,new,aid,evidence in [(cc_t,cc_old,cc_h,cc_aid,cc_summary),(up_t,up_old,up_h,up_aid,up_cons)]:
+    prev=[r for r in batch_variants if r.get("target")==slot and r.get("native")==old]
+    assert len(prev)==1
+    prev[0]["superseded_by_verified_native"]=new
+    batch_add[slot]=new
+    batch_variants.append({"target":slot,"native":new,"replaces":old,"verified_source_profile_correction":True,"artifact":aid,"evidence":evidence,"canonical_original":False,"native_both_profiles":True})
+assert len(native)+len(batch_add)==3073 and cc_t not in batch_raw and up_t not in batch_raw
+write(OUT/"corrected-selected-slot-evidence.json",{"connection":{"slot":cc_t,"old":cc_old,"new":cc_h,"host_parity_rows":56,"new_undefined":[],"new_objc_selectors":sorted(set(cc_summary["candidate"]["selector_refs"])-set(cc_summary["previous"]["selector_refs"]))},"uipress":{"slot":up_t,"old":up_old,"new":up_h,"actual_generated_header_consumer":up_cons,"native_external_contract":up_obs,"compatibility56_archive_reference":up_compat},"both_original_slots_replaced_only":True,"canonical_credit":0,"selected_target_slots_unchanged":3073,"body_or_behavior_evidence_not_device_runtime":True})
 write(OUT/"batch-variant-inputs.json",{"canonical_index":18328778246,"canonical_original_delta":sorted(orignew),"canonical_missing":3077-latest_canonical,"new_variants":batch_variants,"previous_profile_variants":[scene_t,category_t,texture_t,logger_t],"selected_target_count":len(native)+len(batch_add),"selected_remaining_without_original_or_port":57-len(batch_add)})
 # Expand observed metadata candidate names ONLY from actual compiled object
 # undefined symbol table, not from predicted names or arbitrary SDK exports.
@@ -992,6 +1097,7 @@ for s,rr in obs.items():
     if not install.startswith(("/usr/lib/","/System/Library/Frameworks/")):rejected[s]="not system install path";continue
     q=groups.setdefault((install,current,compat),{})
     q[s]=rr
+assert all(any(k[0]==rr[0][1]["install_name"] and n in syms for k,syms in groups.items()) for n,rr in up_obs.items()),"Actual UIPress original-body profile system imports must have exact observed strong contracts"
 # Confirm all six previously newly exposed system symbols are genuine
 # exact same-pin strong observed release imports, both variants and both
 # nlist+chained-fixups. Current added set broadens the query only for actual
@@ -1457,6 +1563,8 @@ summary["hybrid_mac_translation_object_sha256"]=translation_h
 summary["hybrid_mac_translation_artifact_id"]=translation_aid
 summary["hybrid_mac_translation_profile_only"]=True
 summary["hybrid_candidate_retained_bytes"]=candidate_bytes
+summary["corrected_existing_bridge_slots"]={cc_t:{"previous":cc_old,"selected":cc_h,"verified_artifact":cc_aid},up_t:{"previous":up_old,"selected":up_h,"verified_artifact":up_aid,"independent_consumer_artifact":up_cons_aid}}
+summary["prior_successful_hybrid_strict_artifact"]=18379682995
 summary["scope"]="Strict actual Linux ld64.lld hybrid partial original-order diagnostic, one Mac-built exact Translation source TU only, system provider contracts observed not SDK binaries, 3 proof-only and absent test-only compute targets omitted, no framework/runtime proof."
 if candidate_dir.exists():
     write(candidate_dir/"receipt.json",{"scope":"Experimental linked Mach-O diagnostic candidates only; not complete Flutter.framework, not signed or device validated.","mac_object_artifact":translation_aid,"linux_selected_profile_slots":3017+len(batch_add),"original_canonical_targets":latest_canonical,"candidate_bytes":candidate_bytes,"reports":reports})
