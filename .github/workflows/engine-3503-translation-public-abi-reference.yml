@@ -1,0 +1,23 @@
+name: Translation public call ABI reference (metadata only; not Linux build)
+on:
+  push:
+    branches: [engine-3503-translation-public-abi-reference]
+    paths: ['.github/workflows/engine-3503-translation-public-abi-reference.yml','engine-3503-translation-public-abi-reference/**']
+permissions:
+  contents: read
+jobs:
+  apple-reference:
+    runs-on: macos-26
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Measure original public API consumer with actual iPhoneOS SDK without exporting SDK or code
+        run: bash engine-3503-translation-public-abi-reference/probe.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: translation-public-abi-reference-factual-json
+          path: lab-output/translation-public-abi-reference/*.json
+          retention-days: 90
