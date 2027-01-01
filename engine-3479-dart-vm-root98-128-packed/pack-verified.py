@@ -11,6 +11,7 @@ provpath=out/(prefix+"-provenance.json");summarypath=out/(prefix+"-summary.json"
 rows=json.loads(provpath.read_text());summary=json.loads(summarypath.read_text())
 targets={r["target"]:r for r in rows}
 paths=[]
+# Native-only is explicit and accepted ONLY where deterministic raw regeneration matches.
 # Include all actually retained raw/native files, including withheld
 # diagnostic candidates. Only verified-native-and-raw rows count.
 for r in sorted(rows,key=lambda x:x["target"]):
@@ -23,6 +24,7 @@ for kind in ("raw","native"):
  physical={str(p.relative_to(out)) for p in (out/kind).rglob("*.o")}
  assert physical=={n for n,_,_,_,_ in paths if n.startswith(kind+"/")},kind
 assert all((out/"raw"/r["target"]).is_file() and (out/"native"/r["target"]).is_file() for r in rows if r["status"]=="verified-native-and-raw")
+assert all(not (out/"raw"/r["target"]).exists() and (out/"native"/r["target"]).is_file() and r["raw_regeneration_match"] and r["raw_sha256"]==r["raw_regenerated_sha256"] and r["raw_bytes"]==r["raw_regenerated_bytes"] and r["raw_retained"] is False and r["raw_lto_link_verified"] is False for r in rows if r["status"]=="verified-native-only-raw-regeneration-match")
 if not paths:
  print("No retained physical payloads to pack")
  sys.exit(0)
@@ -44,7 +46,7 @@ with tempfile.TemporaryDirectory(prefix="older-payload-packing-") as td:
   members=t.getmembers();assert [m.name for m in members]==[n for n,*_ in paths] and all(m.isfile() for m in members)
   for name,p,expected,n,_ in paths:
    m=t.getmember(name);assert m.size==n and hashlib.sha256(t.extractfile(m).read()).hexdigest()==expected
- summary.update(payload_layout="tar.zst",packed_payload_container=container.name,packed_payload_sha256=sha(container),packed_payload_bytes=container.stat().st_size,inner_tar_sha256=tarsha,inner_tar_bytes=tar.stat().st_size,pack_level=19,zstd_version=subprocess.check_output(["zstd","--version"],text=True).strip(),packed_members=len(paths),packed_accepted_members=sum(status=="verified-native-and-raw" for *_,status in paths),packed_withheld_members=sum(status!="verified-native-and-raw" for *_,status in paths),all_inner_members_roundtrip_verified=True)
+ summary.update(payload_layout="tar.zst",packed_payload_container=container.name,packed_payload_sha256=sha(container),packed_payload_bytes=container.stat().st_size,inner_tar_sha256=tarsha,inner_tar_bytes=tar.stat().st_size,pack_level=19,zstd_version=subprocess.check_output(["zstd","--version"],text=True).strip(),packed_members=len(paths),packed_accepted_members=sum(status in ("verified-native-and-raw","verified-native-only-raw-regeneration-match") for *_,status in paths),packed_native_only_members=sum(status=="verified-native-only-raw-regeneration-match" for *_,status in paths),packed_withheld_members=sum(status not in ("verified-native-and-raw","verified-native-only-raw-regeneration-match") for *_,status in paths),all_inner_members_roundtrip_verified=True)
  for r in rows:
   retained=[k for k in ("raw","native") if (out/k/r["target"]).is_file()]
   if retained:r.update(payload_layout="tar.zst",payload_container=container.name,retained_payload_kinds=retained)
