@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Restore only generated headers proved by the exact older source actions."""
 import pathlib,json,zipfile,hashlib,sys,subprocess,shlex
-build,out,msl,flat,plan,checkout=map(pathlib.Path,sys.argv[1:])
+build,out,msl,flat,plan,checkout,prior=map(pathlib.Path,sys.argv[1:])
 h=lambda b:hashlib.sha256(b).hexdigest()
 assert msl.stat().st_size==686335 and h(msl.read_bytes())=='095f8916b6df9979df5f238c8402573daa7557f642fb0edaf6654643c1d85aba'
 assert flat.stat().st_size==1645903 and h(flat.read_bytes())=='1e54900e4c22825e8ece99281d8f19f422f991366a76ef5fe19fd18ea9160b27'
@@ -32,25 +32,15 @@ with zipfile.ZipFile(flat) as z:
         assert x['exit']==0 and x['historical_command']==x['actual_command']
         restore(z,x['output_path'],x['output_sha256'],x['output_bytes'],18380371683)
 assert len(receipt)==70
-# Original runtime graph has a third actual shader_bundle flatc order-only input.
-# Reuse exact older source-built ELF tool from prior verified artifact; execute
-# the original third action unchanged, not a stub or newer generated header.
-with zipfile.ZipFile(flat) as z:
-    s=json.loads(z.read('flatc-runtime-stage-summary.json'))
-    tool=z.read('host-flatc')
-    assert len(tool)==s['tool_bytes']==4252080 and h(tool)==s['tool_sha256']=='de1746c666a6c0136e0672fa38459f8498a5bc092c225f491326d3ec070c2af6'
-    dest=build/'clang_x64/flatc';dest.parent.mkdir(exist_ok=True);dest.write_bytes(tool);dest.chmod(0o755)
-action=[shlex.split(l) for l in (plan/'ninja-commands.txt').read_text().splitlines() if 'shader_bundle.fbs' in l and '-o gen/flutter/impeller/shader_bundle ' in l]
-assert len(action)==1
-a=action[0]
-assert a==['/usr/bin/python3','../../build/gn_run_binary.py','clang_x64/flatc','--warnings-as-errors','--cpp','--cpp-std','c++17','--cpp-static-reflection','--gen-object-api','--filename-suffix','_flatbuffers','-o','gen/flutter/impeller/shader_bundle','../../flutter/impeller/shader_bundle/shader_bundle.fbs']
-source=(build/a[-1]).resolve()
-gitblob=subprocess.check_output(['git','-C',str(checkout),'rev-parse','HEAD:'+str(source.relative_to(checkout))],text=True).strip()
-assert gitblob==subprocess.check_output(['git','hash-object',str(source)],text=True).strip()
-q=subprocess.run(a,cwd=build,text=True,capture_output=True,timeout=120)
-assert q.returncode==0,q.stderr
-target='gen/flutter/impeller/shader_bundle/shader_bundle_flatbuffers.h';p=build/target
-data=p.read_bytes();assert data
-ret=out/'new-generated'/target;ret.parent.mkdir(parents=True,exist_ok=True);ret.write_bytes(data)
-receipt.append({'tool_artifact_id':18380371683,'generated_path':target,'sha256':h(data),'bytes':len(data),'historical_command':a,'actual_command':a,'schema_git_blob':gitblob,'schema_sha256':h(source.read_bytes()),'retained_member':str(ret.relative_to(out))})
-(out/'generated-inputs.json').write_text(json.dumps({'inputs':receipt,'materials':'68 exact older reflection headers + 2 retained runtime-stage FlatBuffers + 1 actual shader_bundle GN action from exact prior host flatc. No copied MTLB/embed header, no synthetic header.'},indent=2)+'\n')
+# Restore exactly generated third header from prior run; no repeat generation.
+assert prior.stat().st_size==6980626 and h(prior.read_bytes())=="c4a32f292386097f2ced78838d0c7130219390ccbf2636ca73dc2d6719b16d68"
+with zipfile.ZipFile(prior) as z:
+    assert z.testzip() is None
+    s=json.loads(z.read('flutter-runtime-native-summary.json'))
+    assert s['counts']=={'verified-native-and-raw':18,'source-compile-failed':1}
+    i=s['generated_input_receipt']['inputs'][-1]
+    assert i['sha256']=="c8a62b7de51c35d3ff276d70f4c040736ae14923cfce9e11486109f90885414c" and i['bytes']==74703 and i['actual_command']==i['historical_command']
+    data=z.read(i['retained_member']);assert h(data)==i['sha256'] and len(data)==i['bytes']
+    p=build/i['generated_path'];p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
+    i['artifact_id']=18381668426;receipt.append(i)
+(out/'generated-inputs.json').write_text(json.dumps({'inputs':receipt,'materials':'71 exact older generated headers retained from prior source actions, no repeat generation, no fabricated MTLB'},indent=2)+'\n')

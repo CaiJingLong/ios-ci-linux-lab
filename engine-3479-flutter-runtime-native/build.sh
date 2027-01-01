@@ -59,6 +59,10 @@ libkern/libkern/arm/OSByteOrder.h libkern/arm/OSByteOrder.h 4a6516a0d51b1d798ea1
 libkern/libkern/arm/_OSByteOrder.h libkern/arm/_OSByteOrder.h ad76091822d358124cb5eaffaec30d2826e6ddb5
 bsd/sys/_types/_os_inline.h sys/_types/_os_inline.h fd68cff47a57f2cfef94db5e7b4653c01b1f5e6e
 osfmk/arm/arch.h arm/arch.h bfa00910f9c051fe0a0d5665a09f4ec0129b2ad1
+bsd/sys/_types.h sys/_types.h 5aa02f270135bca45af4d073df9ca7279091ef6e
+bsd/machine/_types.h machine/_types.h 47dbe8c1889038382c618d54767f6e1eb459bf15
+bsd/arm/_types.h arm/_types.h 51cc23c7cf756e56652cdcf3c0149e22329f10dd
+EXTERNAL_HEADERS/sys/_pthread/_pthread_types.h sys/_pthread/_pthread_types.h d9d51b89eae3f13e8b2d55486d574256c1aa2e94
 HEADERS
 
 # Same proven C linkage only correction, re-evaluated against actual source
@@ -88,7 +92,7 @@ unzip -q "$work/clang.zip" -d "$clang_dir"
 "$clang_dir/bin/clang" --version | tee "$out/compiler-version.txt"
 grep -Fq "$clang_rev" "$out/compiler-version.txt"
 build="$src/out/ios_release";mkdir -p "$build/gen"
-python3 "$root/engine-3479-flutter-runtime-native/restore-generated.py" "$build" "$out" "$RUNNER_TEMP/older-msl.zip" "$RUNNER_TEMP/older-flatc.zip" "$plan" "$checkout"
+python3 "$root/engine-3479-flutter-runtime-native/restore-generated.py" "$build" "$out" "$RUNNER_TEMP/older-msl.zip" "$RUNNER_TEMP/older-flatc.zip" "$plan" "$checkout" "$RUNNER_TEMP/older-runtime18.zip"
 git -C "$checkout" diff --exit-code -- engine/src/flutter/runtime
 cp "$src/flutter/runtime/BUILD.gn" "$out/original-runtime-BUILD.gn"
 test "$(git -C "$checkout" rev-parse HEAD:engine/src/flutter/runtime/BUILD.gn)" = "$(git hash-object "$out/original-runtime-BUILD.gn")"

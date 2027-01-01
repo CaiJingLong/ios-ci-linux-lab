@@ -4,10 +4,10 @@ import pathlib,sys,hashlib,shlex,json,subprocess,struct,shutil,concurrent.future
 checkout,build,tools,plan,out=map(pathlib.Path,sys.argv[1:])
 src=checkout/"engine/src"
 rows=json.loads((plan/"ordered-link-object-census.json").read_text())
-desired={r["target"]:r for r in rows if r["scope"]=="device-object" and r["target"].startswith("obj/flutter/runtime/")}
-assert len(desired)==19
+desired={r["target"]:r for r in rows if r["scope"]=="device-object" and r["target"]=="obj/flutter/runtime/runtime.dart_vm.o"}
+assert len(desired)==1
 assert all(r["rule"]=="cxx" and not r["original_inputs"]["implicit"] and not r["original_inputs"]["validations"] for r in desired.values())
-assert collections.Counter(tuple(r["original_inputs"]["order_only"]) for r in desired.values())=={():1,("phony/flutter/runtime/runtime.inputdeps",):17,("phony/flutter/runtime/test_font.inputdeps",):1}
+assert collections.Counter(tuple(r["original_inputs"]["order_only"]) for r in desired.values())=={("phony/flutter/runtime/runtime.inputdeps",):1}
 actual_gn=(out/"original-runtime-BUILD.gn").read_text()
 assert 'source_set("test_font") {' in actual_gn and 'source_set("dart_plugin_registrant") {' in actual_gn and 'source_set("runtime") {' in actual_gn
 assert 'defines += [ "EMBED_TEST_FONT_DATA=1" ]' in actual_gn and 'flutter_runtime_mode == "debug" || current_toolchain == host_toolchain' in actual_gn
@@ -122,8 +122,8 @@ for r in results:
             if path.exists():path.unlink()
 total=sum(f.stat().st_size for label in ("raw","native") for f in (out/label).rglob("*.o"))
 # Emit summary even if a high-volume group exceeds its planned uncompressed threshold.
-planned_payload_cap=150_000_000
-summary={"engine":"89c39edfdfae2949f6806e4a315c0c08522238b7","source_changed":False,"target_count":len(desired),"original_groups":{"dart_plugin_registrant":1,"runtime":17,"test_font":1},"release_test_font_note":"production dependency with embedding disabled in original release device profile; test font data not embedded","source_gn_sha256":sha(out/"original-runtime-BUILD.gn"),"generated_input_receipt":json.loads((out/"generated-inputs.json").read_text()),"no_apple_mtlb_embed_fabricated":True,"shared_pack_helper_commit":"f195f509190f09fc07affea6d035c5784da340b8","graph_artifact_id":18380045030,"graph_artifact_sha256":"5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e","compiler_revision":"80743bd43fd5b38fedc503308e7a652e23d3ec93","compiler_bin_sha256":sha(tools/"clang"),"counts":counts,"retained_payload_bytes":total,"planned_payload_cap":planned_payload_cap,"payload_cap_exceeded":total>planned_payload_cap,"gn_regenerated":False,"actual_system_framework_link":False,"device_runtime_verified":False,"imports_unresolved":True,"profile":"actual original complete TUs, retained raw/native where verified, public compatibility headers with source-backed openat C linkage; this is compile proof, not official SDK or framework"}
+planned_payload_cap=20_000_000
+summary={"engine":"89c39edfdfae2949f6806e4a315c0c08522238b7","source_changed":False,"target_count":len(desired),"original_groups":{"dart_vm_only":1},"prior_18_artifact":18381668426,"prior_18_artifact_sha256":"c4a32f292386097f2ced78838d0c7130219390ccbf2636ca73dc2d6719b16d68","retry_only_measured_missing_sys_types":True,"source_gn_sha256":sha(out/"original-runtime-BUILD.gn"),"generated_input_receipt":json.loads((out/"generated-inputs.json").read_text()),"no_apple_mtlb_embed_fabricated":True,"shared_pack_helper_commit":"f195f509190f09fc07affea6d035c5784da340b8","graph_artifact_id":18380045030,"graph_artifact_sha256":"5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e","compiler_revision":"80743bd43fd5b38fedc503308e7a652e23d3ec93","compiler_bin_sha256":sha(tools/"clang"),"counts":counts,"retained_payload_bytes":total,"planned_payload_cap":planned_payload_cap,"payload_cap_exceeded":total>planned_payload_cap,"gn_regenerated":False,"actual_system_framework_link":False,"device_runtime_verified":False,"imports_unresolved":True,"profile":"actual original complete TUs, retained raw/native where verified, public compatibility headers with source-backed openat C linkage; this is compile proof, not official SDK or framework"}
 # Keep only exact individually attested payloads; no redundant re-archive of the
 # original direct link objects in this high-volume stage.
 verified={r["target"]:r for r in results if r.get("status")=="verified-native-and-raw"}

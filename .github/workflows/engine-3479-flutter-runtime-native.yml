@@ -1,4 +1,4 @@
-name: Flutter 3.47.9 original Flutter runtime19 native batch from retained graph
+name: Flutter 3.47.9 original Flutter runtime sole dart_vm missing public sys types retry from retained graph
 on:
   push:
     branches: [engine-3479-flutter-runtime-native]
@@ -41,7 +41,16 @@ jobs:
           jq -e '.id==18380371683 and .expired==false and .workflow_run.id==53086769387 and .workflow_run.head_sha=="0ab310e9c71f687e5414ca622bc6976d2f4cee7f" and .digest=="sha256:1e54900e4c22825e8ece99281d8f19f422f991366a76ef5fe19fd18ea9160b27" and .size_in_bytes==1645903' "$RUNNER_TEMP/older-flatc-meta.json"
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18380371683/zip" > "$RUNNER_TEMP/older-flatc.zip"
           echo "1e54900e4c22825e8ece99281d8f19f422f991366a76ef5fe19fd18ea9160b27  $RUNNER_TEMP/older-flatc.zip" | sha256sum -c
-      - name: Compile exact original Flutter runtime19 targets from pinned older source
+      - name: Restore actual prior old shader_bundle generated header (no prior object payload reuse or compilation)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18381668426" > "$RUNNER_TEMP/older-runtime18-meta.json"
+          jq -e '.id==18381668426 and .expired==false and .workflow_run.id==53090464317 and .workflow_run.head_sha=="bd7851194338571de8a748be091d6d55a963f1a0" and .digest=="sha256:c4a32f292386097f2ced78838d0c7130219390ccbf2636ca73dc2d6719b16d68" and .size_in_bytes==6980626' "$RUNNER_TEMP/older-runtime18-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18381668426/zip" > "$RUNNER_TEMP/older-runtime18.zip"
+          echo "c4a32f292386097f2ced78838d0c7130219390ccbf2636ca73dc2d6719b16d68  $RUNNER_TEMP/older-runtime18.zip" | sha256sum -c
+      - name: Compile sole failed Flutter runtime Dart VM original target from pinned older source
         run: |
           python3 -m py_compile engine-3479-flutter-runtime-native/{compile,fetch-deps,restore-generated}.py
           set +e
@@ -57,7 +66,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: engine-3479-original-flutter-runtime-native
+          name: engine-3479-original-flutter-runtime-dartvm-retry
           path: lab-output/engine-3479-flutter-runtime-native
           retention-days: 90
           if-no-files-found: error
