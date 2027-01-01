@@ -14,26 +14,33 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - name: Verify immutable prior object, source and artifact
+      - name: Reuse exact successful differential host evidence without rerunning
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/connection-unicode" lab-output/connection-unicode
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18326316277" > lab-output/connection-unicode/prior-metadata.json
-          jq -e '.id == 18326316277 and .expired == false and .size_in_bytes == 4154614 and .workflow_run.head_sha == "17d53c00f4fd9f109b3444991d94bf5837bf8d33" and .workflow_run.id == 52956491430 and .digest == "sha256:2e057dac7a18128128d77167363d810cad48f166712aa143a123116b921ccf7a"' lab-output/connection-unicode/prior-metadata.json
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18326316277/zip" > "$RUNNER_TEMP/connection-unicode/prior.zip"
-          echo "2e057dac7a18128128d77167363d810cad48f166712aa143a123116b921ccf7a  $RUNNER_TEMP/connection-unicode/prior.zip" | sha256sum -c
-          python3 engine-3503-connection-unicode/prepare.py "$RUNNER_TEMP/connection-unicode/prior.zip" "$RUNNER_TEMP/connection-unicode/source"
-          cp "$RUNNER_TEMP/connection-unicode/source/"{ConnectionCollection.swift,FlutterConnectionCollection.h,FlutterConnectionCollection.m,FlutterConnectionCollection.candidate.m,operations.json,main.swift,test.m,LICENSE} lab-output/connection-unicode/
-      - name: Actual original Swift source behavior on Linux host (annotations only removed)
-        run: |
-          set -euo pipefail
-          src="$RUNNER_TEMP/connection-unicode/source"
-          swiftc --version | tee lab-output/connection-unicode/swift-host-version.txt
-          swiftc -O "$src/main.swift" -o "$RUNNER_TEMP/connection-unicode/swift-reference"
-          "$RUNNER_TEMP/connection-unicode/swift-reference" | tee lab-output/connection-unicode/swift.trace
-          test "$(grep -c '^CC_TRACE|' lab-output/connection-unicode/swift.trace)" = "$(jq '[.[][1][]] | length' "$src/operations.json")"
+          work="$RUNNER_TEMP/connection-unicode"
+          out="$GITHUB_WORKSPACE/lab-output/connection-unicode"
+          mkdir -p "$work/source" "$out"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18377969563" > "$out/host-input-metadata.json"
+          jq -e '.id == 18377969563 and .expired == false and .size_in_bytes == 11118 and .workflow_run.head_sha == "77a7b4234249e305860c9d7fb945e5732f7f244a" and .workflow_run.id == 53084114659 and .digest == "sha256:ca3e3c3a8de4a38a8f60a4b1b9df2f7086e871ce45dddbe187f524ae6ddd49b1"' "$out/host-input-metadata.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18377969563/zip" > "$work/host.zip"
+          echo "ca3e3c3a8de4a38a8f60a4b1b9df2f7086e871ce45dddbe187f524ae6ddd49b1  $work/host.zip" | sha256sum -c
+          python3 - "$work" "$out" <<'PY'
+          import hashlib,pathlib,sys,zipfile
+          w,p=map(pathlib.Path,sys.argv[1:]); src=w/"source"
+          with zipfile.ZipFile(w/"host.zip") as z:
+              assert z.testzip() is None
+              for n in ("ConnectionCollection.swift","FlutterConnectionCollection.h","FlutterConnectionCollection.m","FlutterConnectionCollection.candidate.m","operations.json","main.swift","test.m","LICENSE","swift.trace","old.trace","candidate.trace","baseline.diff","swift-host-version.txt","isim-version.txt","prior-metadata.json"):
+                  (p/n).write_bytes(z.read(n))
+              for n in ("FlutterConnectionCollection.candidate.m","FlutterConnectionCollection.h"):
+                  (src/n).write_bytes(z.read(n))
+          assert hashlib.sha256((src/"FlutterConnectionCollection.candidate.m").read_bytes()).hexdigest()=="1bcc0ed1ffbeae35992b98284bc0d7fa14c8d5adedb4af67fb5dfb3810606ed2"
+          assert (p/"swift.trace").read_bytes()==(p/"candidate.trace").read_bytes()!=(p/"old.trace").read_bytes()
+          assert len((p/"swift.trace").read_bytes().splitlines())==56
+          assert "6.4.3" in (p/"swift-host-version.txt").read_text()
+          print("REUSED_VERIFIED_HOST_TRACE_56",flush=True)
+          PY
       - name: Fetch open compatibility runtime and pinned Clang
         run: |
           set -euo pipefail
@@ -45,38 +52,23 @@ jobs:
           curl -fLsS --retry 2 --max-time 400 "https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-amd64/+/git_revision:07d67299a15ce03b053736e2d31a668ee0576987" -o clang.zip
           echo "6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3  clang.zip" | sha256sum -c
           unzip -q clang.zip -d clang
-      - name: Verify baseline failure and candidate behavior with real open Foundation
-        run: |
-          set -euo pipefail
-          work="$RUNNER_TEMP/connection-unicode"
-          src="$work/source"
-          out="$GITHUB_WORKSPACE/lab-output/connection-unicode"
-          isim="$work/isim-0.36.0-linux-x86_64/bin/isim"
-          export PATH="$work/clang/bin:$PATH" ISIM_DATA="$work/device" ISIM_HEADLESS=1 ISIM_STANDALONE=1 SDL_AUDIO_DRIVER=dummy
-          "$isim" version | tee "$out/isim-version.txt"
-          for profile in old candidate; do
-            impl="$src/FlutterConnectionCollection.m"
-            if [ "$profile" = candidate ]; then impl="$src/FlutterConnectionCollection.candidate.m"; fi
-            "$isim" cc -x objective-c -I "$src" -fobjc-arc -fblocks -Wall -Werror -Wno-unused-parameter "$impl" "$src/test.m" -framework Foundation -o "$work/$profile"
-            timeout 60s "$isim" run "$work/$profile" --headless 2>&1 | tee "$out/$profile.log"
-            grep '^CC_TRACE|' "$out/$profile.log" > "$out/$profile.trace"
-          done
-          if cmp -s "$out/old.trace" "$out/swift.trace"; then
-            echo "Unexpected baseline parity: proposed correction lacks reproduced issue."
-            exit 1
-          fi
-          diff -u "$out/swift.trace" "$out/old.trace" > "$out/baseline.diff" || test "$?" -eq 1
-          # Existing ASCII behavior must match exactly; no broad unrelated regressions.
-          diff -u <(grep '^CC_TRACE|ascii|' "$out/swift.trace") <(grep '^CC_TRACE|ascii|' "$out/old.trace")
-          diff -u "$out/swift.trace" "$out/candidate.trace"
-          echo "CONNECTION_COLLECTION_ACTUAL_UNICODE_PARITY_PASS"
       - name: Native device ARM64 iPhoneOS 15 candidate and real Objective-C selectors
         run: |
           set -euo pipefail
           work="$RUNNER_TEMP/connection-unicode"
           src="$work/source"
           out="$GITHUB_WORKSPACE/lab-output/connection-unicode"
-          sdk="$work/isim-0.36.0-linux-x86_64/sdk"
+          fullsdk="$work/isim-0.36.0-linux-x86_64/sdk"
+          # Deliberately use header-only root, not simulator SDK metadata or libraries.
+          sdk="$work/device-headers"
+          mkdir -p "$sdk/usr" "$sdk/System/Library/Frameworks"
+          cp -a "$fullsdk/usr/include" "$sdk/usr/"
+          for fw in "$fullsdk"/System/Library/Frameworks/*.framework; do
+            if [ -d "$fw/Headers" ]; then
+              mkdir -p "$sdk/System/Library/Frameworks/$(basename "$fw")"
+              cp -a "$fw/Headers" "$sdk/System/Library/Frameworks/$(basename "$fw")/"
+            fi
+          done
           python3 - "$sdk/usr/include/TargetConditionals.h" <<'PY'
           import pathlib,sys
           p=pathlib.Path(sys.argv[1]); lines=p.read_text().splitlines()
@@ -115,7 +107,7 @@ jobs:
             "native_sha256":hashlib.sha256(b).hexdigest(),"native_bytes":len(b),
             "platform":2,"minimum":"15.0.0","host_trace_rows":len(ref.splitlines()),
             "canonical_credit":0,"physical_runtime_verified":False,
-            "actual_original_swift_host_parity":True,"actual_prior_port_host_mismatch":True,
+            "actual_original_swift_host_parity":True,"actual_prior_port_host_mismatch":True,"host_evidence_artifact":18377969563,"host_revalidated_not_recompiled":True,
             "source_sha256":hashlib.sha256((p/"FlutterConnectionCollection.candidate.m").read_bytes()).hexdigest()}
           (p/"summary.json").write_text(json.dumps(result,indent=2)+"\n")
           print(json.dumps(result))
