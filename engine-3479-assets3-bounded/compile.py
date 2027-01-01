@@ -4,9 +4,9 @@ import pathlib,sys,hashlib,shlex,json,subprocess,struct,shutil,concurrent.future
 checkout,build,tools,plan,out=map(pathlib.Path,sys.argv[1:])
 src=checkout/"engine/src"
 rows=json.loads((plan/"ordered-link-object-census.json").read_text())
-groups={"obj/flutter/assets":3}
-desired={r["target"]:r for r in rows if r["scope"]=="device-object" and str(pathlib.PurePosixPath(r["target"]).parent) in groups}
-assert len(desired)==3 and collections.Counter(str(pathlib.PurePosixPath(t).parent) for t in desired)==groups
+groups={"obj/flutter/assets":1}
+desired={r["target"]:r for r in rows if r["scope"]=="device-object" and r["target"]=="obj/flutter/assets/assets.directory_asset_bundle.o"}
+assert len(desired)==1 and collections.Counter(str(pathlib.PurePosixPath(t).parent) for t in desired)==groups
 assert all(r["rule"]=="cxx" and not r["original_inputs"]["implicit"] and not r["original_inputs"]["validations"] and not r["original_inputs"]["order_only"] for r in desired.values())
 actual_gn=(out/"original-assets-BUILD.gn").read_text()
 source_set=actual_gn.split('source_set("assets") {',1)[1].split('test_fixtures("assets_fixtures")',1)[0]
@@ -105,6 +105,13 @@ def one(item):
     if m and m.group(2)[:int(m.group(1))] in {"openat","open","close","gettimeofday","fstat","faccessat","mkdirat","renameat"}:suspicious.append(name)
  if suspicious:
     r["status"]="cabi-suspicious";r["suspicious_names"]=suspicious;save();return r
+ r["retention_replay_prior_artifact"]=18388566634
+ r["retention_replay_expected_raw_sha256"]="edeab8d94707c728e8e73f3eee933a267e94cd6d5dd1ec4994341b3949a2f6ae"
+ r["retention_replay_expected_native_sha256"]="e87246b70bb45ece84960fdff06218fe4dc0b782e1825203bbe398b4373d0b33"
+ assert r["source_blob_sha"]=="3401db12583a33d0f2d6e707a76d893a8450ca1d" and r["source_sha256"]=="455ddf5b7c4c5c91fc45b5ced97853e320da5b0d7d8f7cfecc5fd09c72ba2cde"
+ r["retention_replay_exact_match"]=r["raw_sha256"]==r["retention_replay_expected_raw_sha256"] and r["native_sha256"]==r["retention_replay_expected_native_sha256"] and r["raw_bytes"]==1248752 and r["native_bytes"]==1074312
+ if not r["retention_replay_exact_match"]:
+    r["status"]="replay-byte-mismatch";save();return r
  r["status"]="verified-native-and-raw"
  save();print("VERIFIED_ORIGINAL_ASSETS_NATIVE",target,r["native_sha256"],flush=True)
  return r
@@ -116,7 +123,7 @@ def safe_one(item):
     p.write_text(repr(e)+"\n")
     print("VERIFICATION_ERROR",target,repr(e),flush=True)
     return {"target":target,"status":"verification-error","error":repr(e)}
-with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:results=list(pool.map(safe_one,sorted(commands.items())))
+with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:results=list(pool.map(safe_one,sorted(commands.items())))
 counts=dict(collections.Counter(r["status"] for r in results))
 # Bound retained output before upload. Actual consumer providers take priority; no prior artifacts changed.
 planned_payload_cap=3_500_000
@@ -140,7 +147,7 @@ assert len(order)==len(verified) and len(set(order))==len(verified)
 for t in order:
     r=verified[t]
     assert sha(out/"raw"/t)==r["raw_sha256"] and sha(out/"native"/t)==r["native_sha256"]
-summary.update({"verified_original_order":order,"individual_payload_readback_count":len(order),"duplicate_retention_archive_created":False})
+summary.update({"retention_replay_only":True,"prior_capacity_withheld_artifact_id":18388566634,"verified_original_order":order,"individual_payload_readback_count":len(order),"duplicate_retention_archive_created":False})
 (out/"assets3-bounded-summary.json").write_text(json.dumps(summary,indent=2)+"\n")
 (out/"assets3-bounded-provenance.json").write_text(json.dumps(results,indent=2)+"\n")
 print("OLDER_ASSETS_BOUNDED_REAL_BATCH",json.dumps(summary),flush=True)
