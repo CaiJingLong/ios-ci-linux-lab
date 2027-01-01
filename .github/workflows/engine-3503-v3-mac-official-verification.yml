@@ -1,0 +1,30 @@
+name: Standard macOS ARM64 official SDK verification of unchanged hybrid v3 and host VM capability
+on:
+  push:
+    branches: [engine-3503-v3-mac-official-verification]
+    paths: ['.github/workflows/engine-3503-v3-mac-official-verification.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  mac-validation:
+    runs-on: xcode-27
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify exact Linux output, real official SDK consumer link and host capability
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -m py_compile engine-3503-v3-mac-official-verification/verify.py
+          python3 -u engine-3503-v3-mac-official-verification/verify.py "$RUNNER_TEMP/v3-mac-verification" lab-output/v3-mac-verification
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mac-official-sdk-and-vm-capability-v3-evidence-only
+          path: lab-output/v3-mac-verification
+          if-no-files-found: error
+          retention-days: 30
