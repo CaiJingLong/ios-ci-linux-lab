@@ -22,3 +22,7 @@ python3 audit_checkpoint.py --graph-zip /path/18380045030.zip \
 ```
 
 The explicit selection digest is computed from the exact original RSP ordering and candidate identities. Both audit outputs were tested in memory with real graph and receipts; corrupt gzip, duplicate candidate, duplicate explicit selection and unknown candidate all fail closed. No Apple SDK, fake provider, stock runtime, binary download or linker invocation is involved in this metadata plan; no earlier artifact is deleted.
+
+## Corrected AX/Splash sidecar extension
+
+`audit-3044-plus11.json` extends the frozen 3044 audit with two independently downloaded and verified actual native Objective-C equivalent Swift-port candidates, artifact 18414571785 corrected AX and 18414685818 Splash only. The old malformed AX provider from the second archive is excluded. Actual generated/port ABI consumer objects are byte-identical for both, and the corrected AX native selector matches the real generated header; no iPhone or original Swift proof. With `--include-corrected-ax-splash` and both additional verified ZIPs, the CLI reproduces 3044+11 sidecar representation and 15 unrepresented original slots. This does not change the original RSP selection digest, canonical eligibility, or link blocker.

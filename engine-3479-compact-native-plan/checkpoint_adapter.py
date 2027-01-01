@@ -179,3 +179,33 @@ def shader_alternate(d,z,graph,known,test_only=False):
     return {**d,"manifest":"manifest.json","manifest_sha256":sha(raw),"native_member":r["native_path"],"raw_member":r["raw_path"],
            "profile":"generated-compute-test-only" if test_only else "generated-production-shader-alternate",
            "canonical_credit":0,"test_only":test_only,"selected_for_original_rsp":False,"physical_gpu_verified":False}
+
+# New native Objective-C equivalents of Swift slots, explicit selection of only corrected members.
+ALT_PORTS=[
+ {"artifact_id":18414571785,"zip_bytes":22260,"zip_sha256":"f37ceead04c47dc7ef093149dde103bd20b013da089276c54b27b2d5e22318e9","target":"obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/AccessibilityFeatures.o","manifest":"ax-corrected-manifest.json","member":"FlutterAccessibilityFeatures.o","native_bytes":16480,"native_sha256":"263a214c1a0cc24082d3b2a48245a79beb70955336698ae86e2e9fd2fc170c36"},
+ {"artifact_id":18414685818,"zip_bytes":41940,"zip_sha256":"d52619d04b974b5c9c716214226881e4b041cbad5ae327066f487b576c4b8b5f","target":"obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/SplashScreenManager.o","manifest":"old-port-manifest.json","member":"FlutterSplashScreenManager.o","native_bytes":15320,"native_sha256":"4222d16887052581ef72d964ce01142b39de1dd2f1f0cddc3225837f4301c7ee"}
+]
+def corrected_port_alternate(d,z,missing):
+    require(d in ALT_PORTS and d["target"] in missing,"unreviewed corrected port alternate")
+    raw=z.read(d["manifest"]);m=json_data(raw)
+    require(m["canonical_credit"]==0 and m["physical_device_verified"] is False and m["apple_sdk_used"] is False,"port alternate credit mismatch")
+    member=z.read(d["member"]);require(len(member)==d["native_bytes"] and sha(member)==d["native_sha256"],"port native identity")
+    verify_native(member)
+    if d["artifact_id"]==18414571785:
+        r=m
+        require(r["original_source_body_exact_after_public_modifier"] is True and r["previous_artifact"]==18414685818,"AX source/previous mismatch")
+        require(b"onOffSwitchLabelsDidChangeNotification" in member and b"onOffSwitchLabelsStatusDidChangeNotification" not in member,"incorrect AX selector")
+        require(b"onOffSwitchLabelsDidChangeNotification" in z.read("LabOriginalAX-Swift.h"),"AX generated source interface")
+        a,b="ax-generated-header-abi.o","ax-port-header-abi.o"
+    else:
+        require(z.read("flutter-source-revision.txt").decode().strip()==ENGINE,"Splash engine pin")
+        # The old AX object in this archive is never selected or admitted.
+        r=m["objects"]["SplashScreenManager"]
+        require(r["exact_body_unchanged_except_public_modifier"] is True,"Splash source body mismatch")
+        require(b"SPLASH_SCREEN_MANAGER_COMPATIBILITY_TEST_PASS" in z.read("compatibility-tests.log"),"Splash behavioral proof")
+        a,b="generated-header-abi.o","port-header-abi.o"
+    require(r["target"]==d["target"] and r["native_path"]==d["member"] and r["native_sha256"]==d["native_sha256"] and r["native_bytes"]==d["native_bytes"],"port receipt identity")
+    x,y=z.read(a),z.read(b);verify_native(x);verify_native(y);require(x==y,"generated vs port ABI probe mismatch")
+    return {**d,"manifest_sha256":sha(raw),"profile":"source-equivalent-objc-port-alternate","canonical_credit":0,
+           "device_runtime_verified":False,"selected_for_original_rsp":False,"generated_port_abi_equal":True,
+           "source_sha256":digest(r["source_sha256"]),"abi_probe_sha256":sha(x)}

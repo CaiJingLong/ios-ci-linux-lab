@@ -18,6 +18,7 @@ def main():
     for key in ("graph-zip","v7-zip","prior-zip-dir","alternate-zip-dir","checkpoint-dir","audit-output"):
         p.add_argument("--"+key,type=pathlib.Path,required=True)
     p.add_argument("--selection-output",type=pathlib.Path)
+    p.add_argument("--include-corrected-ax-splash",action="store_true")
     args=p.parse_args()
     g=checked_zip(args.graph_zip,707975,"5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e")
     graph=m.parse_graph({x:g.read(x) for x in m.GRAPH_HASHES})
@@ -40,6 +41,11 @@ def main():
     for d in [*m.json_data((P/"shader_receipts.json").read_bytes()),a.COMPUTE]:
         z=checked_zip(args.alternate_zip_dir/(str(d["artifact_id"])+".zip"),d["zip_bytes"],d["zip_sha256"])
         alts.append(a.shader_alternate(d,z,graph,catalog,test_only=d==a.COMPUTE))
+    if args.include_corrected_ax_splash:
+        missing=[x["target"] for x in plan["issues"] if x["target"] not in {r["target"] for r in alts}]
+        for d in a.ALT_PORTS:
+            z=checked_zip(args.alternate_zip_dir/(str(d["artifact_id"])+".zip"),d["zip_bytes"],d["zip_sha256"])
+            alts.append(a.corrected_port_alternate(d,z,missing))
     m.require(len({x["target"] for x in alts})==len(alts),"alternate overlap")
     missing=[x["target"] for x in plan["issues"] if x["target"] not in {a["target"] for a in alts}]
     summary={k:v for k,v in plan.items() if k not in ("ordered_entries","archive_reconstruction","artifacts")}
