@@ -1,0 +1,32 @@
+name: Hybrid 3.50.3 diagnostic framework and actual public-consumer gate
+on:
+  push:
+    branches: [engine-3503-hybrid-framework-gate]
+    paths:
+      - 'hybrid-framework-gate/**'
+      - '.github/workflows/engine-3503-hybrid-framework-gate.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  static-framework-and-consumer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Reuse exact baseline hybrid binaries and package inputs; require actual public consumer strict link
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash -n hybrid-framework-gate/build.sh
+          python3 -m py_compile hybrid-framework-gate/gate.py
+          bash hybrid-framework-gate/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: hybrid-3503-framework-diagnostic-static-evidence
+          path: lab-output/engine-3503-hybrid-framework-gate
+          retention-days: 30
+          if-no-files-found: error
