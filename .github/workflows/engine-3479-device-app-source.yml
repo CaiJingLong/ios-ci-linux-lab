@@ -1,0 +1,38 @@
+name: Old Flutter 3.47.9 Linux source engine and matched old Dart AOT device probe
+on:
+  push:
+    branches: [engine-3479-device-app-source]
+    paths: ['.github/workflows/engine-3479-device-app-source.yml','engine-3479-device-app/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Build exact old source AOT and strict native Runner; package unsigned device probe
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine-3479-device-app/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: old-flutter-3.47.9-linux-source-engine-demo-unsigned-ios
+          path: lab-output/old-device-app
+          retention-days: 90
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: old-device-app-failed-diagnostics
+          path: |
+            lab-output/old-device-app-failure
+            lab-output/old-device-app/*.json
+            lab-output/old-device-app/*.txt
+            lab-output/old-device-app/*.log
+          retention-days: 90
+          if-no-files-found: ignore
