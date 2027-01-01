@@ -726,6 +726,59 @@ with zipfile.ZipFile(compat_art) as z:
     tasklocal=json.loads(z.read("TaskLocal-sourceport.json"))
     assert tasklocal["modified_source_port"] and not tasklocal["original_source_credit"] and tasklocal["removed_unused_include"]=="asl.h"
     write(OUT/"actual-swiftCompatibility56-archive-evidence.json",{"artifact":18335589246,"archive_sha256":compat_hash,"prior_archive_artifact":18333492502,"actor_actual_reference_strength_proof":arefs,"actor_upstream_compatibility_min_profile":ap,"actual_archive_members":members,"active_native_members":compat_active,"intentional_empty_members":15-compat_active,"all_actual_native_imports_external":sorted(all_imports-all_defined),"all_actual_native_definitions":sorted(all_defined),"profile":cp,"native_member_audit":cs,"tasklocal_only_source_edit":tasklocal,"link_strategy":"regular static archive after ordered original slots and genuine supplemental objects; actual force-load symbol triggers extraction; not -force_load or -all_load","canonical_credit":0,"device_runtime_verified":False})
+# Hybrid lane: actual Apple compiler object from one exact upstream source,
+# independently pinned source and artifact. Never copy SDK files or stock binary.
+translation_t="obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/TranslateViewController.o"
+translation_h="99f3ecd5375de6f7b940f18592975793c56817e11f0838645fe55fa260c09229"
+translation_aid=18379206379
+translation_zip=fetch(translation_aid,"8f91793b8e4b37470c72afb36d9bb1005eb8886181234625a233ce00655edc50",58714,53083865213,"5946d8da5e21dd974a591749b51b8cf514801b80")
+with zipfile.ZipFile(translation_zip) as z:
+    translation_receipt=json.loads(z.read("receipt.json"))
+    translation_native=json.loads(z.read("native-macho.json"))
+    translation_linked=json.loads(z.read("strict-link-macho.json"))
+    translation_body=z.read("TranslateViewController.o")
+    source=z.read("TranslateViewController.swift")
+    assert sha(source)==translation_receipt["source_sha256"]=="e10082e1e4b397e725a5c5d68c77737535e0ce578313981030f93aff45a06c7a"
+    assert hashlib.sha1(b"blob "+str(len(source)).encode()+b"\0"+source).hexdigest()=="5ff136c945ce321288096f07a7b1a796327bbf15"
+    assert translation_receipt["engine_pin"]=="95122026668d749d712dbdb069255e7385e5029f"
+    assert translation_receipt["historical_native_target"]==translation_t and translation_receipt["historical_module"]=="InternalFlutterSwift"
+    assert translation_receipt["historical_flags"]==["-target","arm64-apple-ios15.0","-swift-version","5","-Osize","-g"]
+    assert translation_receipt["modified_profile"] and translation_receipt["canonical_original_batch_credit"]==0
+    assert not translation_receipt["sdk_files_uploaded"] and not translation_receipt["full_flutter_engine_built"] and not translation_receipt["device_runtime_tested"]
+    assert translation_receipt["generated_bridge_consumer_success"] and translation_receipt["strict_isolated_sdk_link_success"]
+    assert len(translation_body)==83608==translation_receipt["native_object_size"] and sha(translation_body)==translation_h==translation_receipt["native_object_sha256"]==translation_native["sha256"]
+    assert translation_native["cpu"]=="0x100000c" and translation_native["filetype"]==1 and translation_native["platform"]==2 and translation_native["minos"]=="15.0.0"
+    assert translation_linked["filetype"]==6 and translation_linked["platform"]==2 and translation_linked["minos"]=="15.0.0"
+    assert len(translation_native["linker_options"])==65
+    translation_undefined={r["name"]:r for r in translation_native["undefined_external"]}
+    translation_defined={r["name"]:r for r in translation_native["defined_external"]}
+    translation_linked_undefined={r["name"]:r for r in translation_linked["undefined_external"]}
+    assert len(translation_undefined)==125 and len(translation_defined)==124 and len(translation_linked_undefined)==157
+    assert all(translation_defined[n]["private_external"] for n in ("_OBJC_CLASS_$_FlutterTranslateViewController","_OBJC_METACLASS_$_FlutterTranslateViewController"))
+    translation_opts=translation_native["linker_options"]
+    translation_dylibs={r["ordinal"]:r for r in translation_linked["dylibs"]}
+    for r in translation_linked_undefined.values():
+        if r["library_path"]:assert translation_dylibs[r["library_ordinal"]]["path"]==r["library_path"]
+    translation_load_text=z.read("strict-link-load-commands.txt").decode()
+    translation_bridge=z.read("bridge-interface.txt").decode()
+    assert "FlutterTranslateViewController" in translation_bridge and "initWithTerm:" in translation_bridge and "popoverSourceRect:" in translation_bridge
+save(translation_h,translation_body,translation_aid,"TranslateViewController.o","native")
+assert nit(translation_h,"--undefined-only")==set(translation_undefined)
+assert set(translation_defined)<=nit(translation_h,"--defined-only")
+translation_overlap=set(translation_undefined)&set(translation_linked_undefined)
+translation_native_only=set(translation_undefined)-translation_overlap
+translation_selector_stubs={n for n in translation_native_only if n.startswith("_objc_msgSend$")}
+assert len(translation_overlap)==105 and len(translation_selector_stubs)==18 and translation_native_only-translation_selector_stubs=={"___isPlatformVersionAtLeast","__swift_FORCE_LOAD_$_swiftCompatibility56"}
+translation_weak_native={n for n in translation_overlap if translation_undefined[n]["weak_ref"]}
+assert all(translation_linked_undefined[n]["weak_ref"] for n in translation_weak_native)
+translation_true_weak={n for n in translation_overlap if translation_linked_undefined[n]["library_path"]=="/System/Library/Frameworks/_Translation_SwiftUI.framework/_Translation_SwiftUI"}
+assert len(translation_true_weak)==2 and translation_true_weak<=translation_weak_native
+assert all(translation_dylibs[translation_linked_undefined[n]["library_ordinal"]]["load_command"]=="0x80000018" for n in translation_true_weak)
+assert len(native)+len(batch_add)==3072
+add_variant(translation_t,translation_h)
+assert translation_t not in batch_raw and len(native)+len(batch_add)==3073
+batch_variants.append({"target":translation_t,"native":translation_h,"canonical_original":False,"artifact":translation_aid,"hybrid_mac_source_profile":True,"source_receipt":translation_receipt})
+write(OUT/"hybrid-translation-source-object-evidence.json",{"receipt":translation_receipt,"native_sha256":translation_h,"native_symbols":translation_native,"isolated_real_sdk_link_metadata":translation_linked,"actual_raw_imports_not_in_isolated_dylib":sorted(translation_native_only),"selector_stubs_must_be_synthesized_by_actual_linker":sorted(translation_selector_stubs),"isolated_link_only_additional_imports_not_admitted":sorted(set(translation_linked_undefined)-translation_overlap),"same_native_both_profiles":True,"canonical_credit":0})
 write(OUT/"batch-variant-inputs.json",{"canonical_index":18328778246,"canonical_original_delta":sorted(orignew),"canonical_missing":3077-latest_canonical,"new_variants":batch_variants,"previous_profile_variants":[scene_t,category_t,texture_t,logger_t],"selected_target_count":len(native)+len(batch_add),"selected_remaining_without_original_or_port":57-len(batch_add)})
 # Expand observed metadata candidate names ONLY from actual compiled object
 # undefined symbol table, not from predicted names or arbitrary SDK exports.
@@ -784,6 +837,29 @@ for mode,aid,dg in [("release",18290682046,"eb84fb0878c4e34cdcae263d30619b37f1b5
                 libs=[l for l in r["load_dylibs"] if l["install_name"]==e["install_name"] and l["ordinal"]==e["ordinal"]]
                 obs[s].append({"mode":mode,"variant":variant,"binary":r["binary_sha256"],"observation":e,"library":libs[0] if len(libs)==1 else None})
 
+# For actual Translation object refs, independently cross-check the isolated real
+# Mac SDK link import contract against the exact pinned release's two variants.
+# Only actual Mach-O undefineds participate; no bulk SDK export or linked-only names.
+translation_check={}
+translation_isolated_only={"__swift_FORCE_LOAD_$_swiftCoreLocation"}
+translation_weak_strength_difference={"_$s12CoreGraphics7CGFloatVMn"}
+for n in sorted(translation_overlap):
+    linked=translation_linked_undefined[n]
+    rr=[r for r in obs.get(n,[]) if r["mode"]=="release"]
+    if n in translation_isolated_only:
+        assert not rr and translation_undefined[n]["weak_ref"] and linked["weak_ref"]
+        assert linked["library_path"]=="/usr/lib/swift/libswiftCoreLocation.dylib"
+        assert translation_dylibs[linked["library_ordinal"]]["load_command"]=="0x80000018"
+        translation_check[n]={"only_real_mac_sdk_link_observed":True,"native_reference":translation_undefined[n],"isolated_link":linked}
+        continue
+    assert len({r["variant"] for r in rr})==2,(n,rr)
+    assert all({r["observation"]["source"] for r in rr if r["variant"]==v}=={"LC_DYSYMTAB.nlist","LC_DYLD_CHAINED_FIXUPS.import"} for v in {r["variant"] for r in rr}),(n,rr)
+    assert all(r["observation"]["install_name"]==linked["library_path"] for r in rr),(n,rr,linked)
+    if n in translation_weak_strength_difference:
+        assert not translation_undefined[n]["weak_ref"] and linked["weak_ref"] and all(not r["observation"]["weak_reference"] for r in rr)
+    else:assert all(r["observation"]["weak_reference"]==linked["weak_ref"] for r in rr),(n,rr,linked)
+    translation_check[n]={"native_reference":translation_undefined[n],"isolated_real_mac_sdk_link":linked,"same_pin_both_release_observations":rr,"isolated_vs_official_strength_differs":n in translation_weak_strength_difference}
+write(OUT/"hybrid-translation-provider-crosscheck.json",{"actual_native_overlap":translation_check,"isolated_only":sorted(translation_isolated_only),"isolated_vs_official_strength_difference":sorted(translation_weak_strength_difference),"non_admitted_isolated_link_only":sorted(set(translation_linked_undefined)-translation_overlap)})
 # Independently cross-check the exact weak public Swift Getter imports against
 # the full same-pin official release metadata and actual native new refs.
 ax_off=fetch(18334385136,"83f3e630c6200aca8024ba2302561281cfccb714ead8b1e23d4cf5327533fac6",2909,52973907133,"aadb66b222f6671d11d1e3535d1500d8e9a1a89e")
@@ -950,7 +1026,7 @@ for n in cf_names:
     third_groups[cf_key][n]=[{"independent_public_binary_provider_only":True,"artifact":18322672848,"symbol":n,"older_current_version":129171456,"same_pin_library_observed_current_version":275316736,"not_same_pin_symbol_provider":True}]
 # Weak observed provider admission only when every actual selected native
 # reference is weak (N_WEAK_REF). No claim of provider definition strength.
-weak_candidates={"_AXPrefersNonBlinkingTextInsertionIndicatorDidChangeNotification","_OBJC_CLASS_$_UIWindowSceneGeometryPreferencesIOS","_OBJC_CLASS_$_UIEditMenuConfiguration","_OBJC_CLASS_$_UIEditMenuInteraction"}|ax_names|os_weak_names
+weak_candidates={"_AXPrefersNonBlinkingTextInsertionIndicatorDidChangeNotification","_OBJC_CLASS_$_UIWindowSceneGeometryPreferencesIOS","_OBJC_CLASS_$_UIEditMenuConfiguration","_OBJC_CLASS_$_UIEditMenuInteraction"}|ax_names|os_weak_names|translation_weak_native
 def actual_macho_refs(b,requested):
     hits={}
     if not any(n.encode()+b"\0" in b for n in requested):return hits
@@ -1004,6 +1080,7 @@ for n in sorted(weak_candidates):
         weak_rejected[n]="provider/version ambiguous";continue
     key=next(iter(contracts))
     expected_path="/usr/lib/libSystem.B.dylib" if n in os_weak_names else ("/System/Library/Frameworks/Accessibility.framework/Accessibility" if n.startswith("_AX") or n in ax_names else "/System/Library/Frameworks/UIKit.framework/UIKit")
+    if n in translation_weak_native:expected_path=translation_linked_undefined[n]["library_path"]
     assert key[0]==expected_path
     commands={r["library"]["load_command"] for r in rr}
     if len(commands)!=1:weak_rejected[n]="provider library load strength ambiguity";continue
@@ -1012,6 +1089,27 @@ for n in sorted(weak_candidates):
     if weak_library:weak_library_loads.add(key[0])
     third_groups.setdefault(key,{})[n]=[{"weak_reference_compatible_observed_only":True,"observations":rr,"actual_native_weak_refs":refs,"raw_weak_refs":raw_weak,"weak_library_load":weak_library,"provider_definition_strength_unverified":True}]
     weak_admitted[n]={"provider_contract":key,"actual_native_weak_refs":refs,"raw_weak_refs":raw_weak,"observations":rr,"weak_library_load":weak_library}
+# CoreLocation force-load is not observed in the same-pin release; the actual
+# one-TU object introduces the weak-only reference and its real Mac SDK link
+# proves the weak load. Use this narrow contract only when no other selected
+# native or raw profile references it. Do not infer a strong definition.
+n="__swift_FORCE_LOAD_$_swiftCoreLocation"
+refs=weak_actual.get(n,[])
+if refs and all(r["weak_reference"] and r["target"]==translation_t and r["native_sha256"]==translation_h for r in refs) and not obs.get(n):
+    linked=translation_linked_undefined[n]
+    path=linked["library_path"]
+    assert path=="/usr/lib/swift/libswiftCoreLocation.dylib" and linked["weak_ref"]
+    assert translation_dylibs[linked["library_ordinal"]]["load_command"]=="0x80000018"
+    ldblocks=[block for block in translation_load_text.split("Load command ") if re.search(r"(?m)^\s*name "+re.escape(path)+r" \(offset \d+\)$",block)]
+    assert len(ldblocks)==1
+    block=ldblocks[0];assert re.search(r"(?m)^\s*cmd LC_LOAD_WEAK_DYLIB$",block)
+    assert re.search(r"(?m)^\s*current version 57\.0\.0$",block) and re.search(r"(?m)^\s*compatibility version 1\.0\.0$",block)
+    key=(path,57<<16,1<<16)
+    assert not any(k[0]==path for k in third_groups)
+    third_groups[key]={n:[{"same_pin_symbol_observation":False,"isolated_real_sdk_link_only":True,"artifact":translation_aid,"actual_native_refs":refs,"isolated_load_command":block,"raw_lto_identical_native_object":True,"provider_definition_strength_unverified":True}]}
+    weak_library_loads.add(path)
+    weak_admitted[n]={"provider_contract":key,"actual_native_weak_refs":refs,"actual_mac_sdk_link":linked,"weak_library_load":True,"same_pin_symbol_observation":False}
+    weak_rejected.pop(n,None)
 write(OUT/"actual-weak-reference-provider-evidence.json",{"admitted":weak_admitted,"rejected":weak_rejected,"actual_refs":weak_actual,"scope":"Weak observed imports and weak actual references only, not proof of provider definition strength; no actual Apple SDK or device runtime."})
 # Separate real independent SDL public iOS binary provider evidence.
 # Same-name provider library contracts from actual Flutter metadata have
@@ -1221,6 +1319,14 @@ prior35zip=fetch(18328110220,"7153bd61f5e2bf99088b09511f9cc7e45fdfb9f70413ac3dad
 with zipfile.ZipFile(prior35zip) as z:
     prior35n=set(z.read("native-batched-source-profile.undefined.txt").decode().splitlines());prior35r=set(z.read("raw-ir-batched-source-profile.undefined.txt").decode().splitlines())
 assert len(prior35n)==35 and prior35n==prior35r
+# Independent exact readback of the immediately preceding strict 3.50.3
+# result: both profiles had precisely one unresolved Translation class.
+hybrid_prior=fetch(18337320300,"598c39744d7494d9ea95e89ee8a96e1fe8ac0682f91a117bc5978114bf6a85e2",767590,52980983662,"d1b63e0ccef8269a1d54a09545c8a7165d3bc946")
+with zipfile.ZipFile(hybrid_prior) as z:
+    hybrid_prior_names={label:set(z.read(label+".undefined.txt").decode().splitlines()) for label in ("native-batched-source-profile","raw-ir-batched-source-profile")}
+assert all(names=={"_OBJC_CLASS_$_FlutterTranslateViewController"} for names in hybrid_prior_names.values()),hybrid_prior_names
+candidate_dir=OUT.parent/"hybrid-linked-candidate"
+candidate_bytes=0
 reports=[]
 for label,rf,interfaces0 in [
     ("native-batched-source-profile",nfile,third_args),("raw-ir-batched-source-profile",lfile,third_args)]:
@@ -1232,7 +1338,7 @@ for label,rf,interfaces0 in [
         q=subprocess.run(cmd,capture_output=True,text=True,timeout=240);txt=q.stdout+q.stderr;rc=q.returncode
     except subprocess.TimeoutExpired as e:
         txt=(e.stdout or b"").decode(errors="replace")+(e.stderr or b"").decode(errors="replace");rc=124
-    # Keep diagnostic evidence only; never upload partial linked binary.
+    # Retain only successful real linker candidates, separately from diagnostic logs.
     (OUT/(label+".log")).write_text(txt)
     names=set(re.findall(r"undefined symbol: (.+)",txt));dups=set(re.findall(r"duplicate symbol: (.+)",txt))
     # LLD may strip Mach-O underscore/demangle; report exact diagnostic strings,
@@ -1252,10 +1358,33 @@ for label,rf,interfaces0 in [
         rec["partial_binary_sha256"]=fh(dest);rec["diagnostic_non_installable_unvalidated"]=True
         rec["partial_binary_platform"]=2;rec["partial_binary_minimum"]="15.0.0";rec["partial_binary_retained"]=False
         (OUT/(label+".partial-load-commands.txt")).write_text(subprocess.check_output([str(TOOLS/"llvm-objdump"),"--macho","--private-headers",str(dest)],text=True))
+        # Preserve successful experimental actual binaries only; this is not
+        # final framework, not canonical, not runtime/device proof.
+        if rc==0 and not names and not dups and not other and len(b)<=80_000_000 and candidate_bytes+len(b)<=120_000_000:
+            candidate_dir.mkdir(parents=True,exist_ok=True)
+            target=candidate_dir/(label+".diagnostic-unvalidated.dylib")
+            assert not target.exists()
+            target.write_bytes(b);assert fh(target)==rec["partial_binary_sha256"]
+            candidate_bytes+=len(b)
+            rec["partial_binary_retained"]=True
+            rec["partial_binary_retention_name"]=target.name
+            rec["partial_binary_bytes"]=len(b)
+            (OUT/(label+".actual-imports.txt")).write_text(subprocess.check_output([str(TOOLS/"llvm-nm"),"--extern-only","--undefined-only","--format=posix",str(dest)],text=True))
+            (OUT/(label+".actual-exports.txt")).write_text(subprocess.check_output([str(TOOLS/"llvm-nm"),"--extern-only","--defined-only","--format=posix",str(dest)],text=True))
         dest.unlink()
+    rec["before_hybrid_strict1"]=sorted(hybrid_prior_names[label])
+    rec["resolved_vs_hybrid_strict1"]=sorted(hybrid_prior_names[label]-names)
+    rec["introduced_vs_hybrid_strict1"]=sorted(names-hybrid_prior_names[label])
     rec["before_prior_5"]=sorted(prior5n);rec["resolved_vs_prior_5"]=sorted(prior5n-names);rec["introduced_vs_prior_5"]=sorted(names-prior5n);rec["before_prior_trace6"]=sorted(prior_trace6n);rec["resolved_vs_prior_trace6"]=sorted(prior_trace6n-names);rec["introduced_vs_prior_trace6"]=sorted(names-prior_trace6n);rec["before_prior_4"]=sorted(prior4n);rec["resolved_vs_prior_4"]=sorted(prior4n-names);rec["introduced_vs_prior_4"]=sorted(names-prior4n);rec["before_prior_6"]=sorted(prior6n);rec["resolved_vs_prior_6"]=sorted(prior6n-names);rec["introduced_vs_prior_6"]=sorted(names-prior6n);rec["before_prior_10"]=sorted(prior10n);rec["resolved_vs_prior_10"]=sorted(prior10n-names);rec["introduced_vs_prior_10"]=sorted(names-prior10n);rec["before_prior_14"]=sorted(prior14n);rec["resolved_vs_prior_14"]=sorted(prior14n-names);rec["introduced_vs_prior_14"]=sorted(names-prior14n);rec["before_prior_35"]=sorted(prior35n);rec["resolved_vs_prior_35"]=sorted(prior35n-names);rec["introduced_vs_prior_35"]=sorted(names-prior35n);rec["before_prior_19"]=sorted(prior19n);rec["resolved_vs_prior_19"]=sorted(prior19n-names);rec["introduced_vs_prior_19"]=sorted(names-prior19n);rec["supplemental_actual_object_count"]=2;rec["supplemental_actual_archive_count"]=1;rec["compatibility56_archive_load_evidence"]=[l for l in txt.splitlines() if "libswiftCompatibility56-candidate.a" in l];rec["before_prior_8"]=sorted(prior8);rec["resolved_vs_prior_8"]=sorted(prior8-names);rec["introduced_vs_prior_8"]=sorted(names-prior8);rec["before_prior_1"]=sorted(prior1["native-independent-corefoundation"]);rec["resolved_vs_prior_1"]=sorted(prior1["native-independent-corefoundation"]-names);rec["introduced_vs_prior_1"]=sorted(names-prior1["native-independent-corefoundation"]);rec["profile_object_slots"]=3017+len(batch_add);rec["profile_remains_without_original_or_port"]=57-len(batch_add);rec["canonical_missing"]=3077-latest_canonical;rec["before_prior_3"]=sorted(previous3["native-corrected-source-backed"]);rec["resolved_vs_prior_3"]=sorted(previous3["native-corrected-source-backed"]-names);rec["introduced_vs_prior_3"]=sorted(names-previous3["native-corrected-source-backed"]);rec["before_original_12"]=sorted(old_logs["native-observed-interfaces.log"]);rec["resolved_vs_previous"]=sorted(old_logs["native-observed-interfaces.log"]-names);rec["introduced_vs_previous"]=sorted(names-old_logs["native-observed-interfaces.log"]);reports.append(rec);print("STRICT_PARTIAL_PROFILE",json.dumps(rec),flush=True)
 summary={"canonical_original_targets_retained":latest_canonical,"actual_partial_selected_slots":latest_canonical-3,"canonical_selected_ordered_link_entries":2945+len(orignew),"batched_ordered_link_entries":2945+len(batch_add),"missing":3077-latest_canonical,"proof_excluded":3,"archive_count":6,"archive_member_count":78,"non_lto_native_variants":64,"lowered_modules_missing_some_ir_definitions":13,"observed_link_interface_names":sum(len(x["symbols"]) for x in provider_manifest),"observed_link_interface_provider_count":len(provider_manifest),"source_backed_only_names":sorted(names7|new_source_only|({"_isxdigit"} if isx_refs else set())),"independent_public_binary_provider_names":sorted(ind_admitted),"corrected_original_raw_ir_variants":len(overlay_ir),"same_pin_open_fcntl_confirmed":True,"new_six_exact_same_pin_confirmed":sorted(six),"batched_profile_slots":3017+len(batch_add),"supplemental_actual_object_count":2,"supplemental_actual_archive_count":1,"swiftCompatibility56_archive_member_count":15,"swiftCompatibility56_archive_sha256":compat_hash,"compatibility56_system_strong_admitted":sorted(os_strong_admitted),"compatibility56_system_weak_admitted":sorted(os_weak_names),"compatibility56_actor_source_profile_min7":True,"voucher_runtime_SPI_not_app_safe":True,"swiftCompatibility56_actual_extraction_per_profile":[r["compatibility56_archive_load_evidence"] for r in reports],"swift_trace_native_only_profile_slot":trace_t,"swift_trace_wrapper_supplementary":True,"swift_trace_actual_undefined":sorted(tu),"swift_standard_bridge_independent_provider_names":sorted(bridge_admitted),"swift_standard_bridge_runtime_identity_verified":False,"swift_trace_actual_wrapper_undefined":sorted(wu),"geometry_replacement_count":len(cg_overlays),"generated_shader_payload_variant_count":len(shader_payloads),"generated_payloads_no_original_canonical_credit":True,"generated_payload_gpu_runtime_verified":False,"canonical_target_identities_unchanged_by_profile_overlays":True,"weak_reference_compatible_observed_names":sorted(weak_admitted),"observed_weak_library_loads":sorted(weak_library_loads),"independent_sdl_provider_names":sorted(sdl_admitted),"modified_profile_count":len(batch_add)-len(orignew)-(0 if pub_accepted else 1),"verified_original_candidate_not_yet_canonical_count":0 if pub_accepted else 1,"independent_provider_only_cf_names":sorted(cf_names),"artifact_read_bytes":replay.downloaded,"original_unexported_list_used":exp.exists(),"reports":reports,
 "scope":"Strict real ld64.lld partial original-order diagnostics only. Missing/proof targets intentionally omitted. Native lowering separate from original IR LTO; observed interfaces are not SDK or runtime. No partial binary uploaded."}
+summary["hybrid_mac_translation_object_sha256"]=translation_h
+summary["hybrid_mac_translation_artifact_id"]=translation_aid
+summary["hybrid_mac_translation_profile_only"]=True
+summary["hybrid_candidate_retained_bytes"]=candidate_bytes
+summary["scope"]="Strict actual Linux ld64.lld hybrid partial original-order diagnostic, one Mac-built exact Translation source TU only, system provider contracts observed not SDK binaries, 3 proof-only and absent test-only compute targets omitted, no framework/runtime proof."
+if candidate_dir.exists():
+    write(candidate_dir/"receipt.json",{"scope":"Experimental linked Mach-O diagnostic candidates only; not complete Flutter.framework, not signed or device validated.","mac_object_artifact":translation_aid,"linux_selected_profile_slots":3017+len(batch_add),"original_canonical_targets":latest_canonical,"candidate_bytes":candidate_bytes,"reports":reports})
 write(OUT/"strict-partial-summary.json",summary)
 write(OUT/"verified-artifact-inputs.json",inputs)
 write(OUT/"verified-artifact-replay-sources.json",replay.sources)
