@@ -1,0 +1,26 @@
+name: Older exact Accessibility and Splash source ports with compiler interfaces
+on:
+  push:
+    branches: [engine-3479-accessibility-splash-sourceport]
+    paths: ['.github/workflows/engine-3479-accessibility-splash-sourceport.yml','engine-3479-accessibility-splash/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  ports:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Build old exact source-compatible AX and Splash ports
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine-3479-accessibility-splash/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: old-accessibility-splash-real-source-ports
+          path: lab-output/swift-splash-port
+          retention-days: 90
