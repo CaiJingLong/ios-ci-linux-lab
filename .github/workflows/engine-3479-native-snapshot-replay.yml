@@ -1,0 +1,69 @@
+name: Flutter 3.47.9 measured old snapshot replay with actual system and runtime evidence
+on:
+  push:
+    branches: [engine-3479-native-snapshot-replay]
+    paths:
+      - 'engine-3479-native-stage-planner/**'
+      - '.github/workflows/engine-3479-native-snapshot-replay.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  strict-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: e396e25939111bdf87079556eca5875321c95270
+          path: old-public-provider-proof
+          sparse-checkout: engine-3479-accessibility-splash
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: c5d04d824df7f2051d6356fc6b1aab8b211d7e33
+          path: old-swift-provider-proof
+          sparse-checkout: old-3479-swift-runtime-receipts
+          persist-credentials: false
+      - name: Validate actual stage syntax and existing fail-closed fixture tests
+        run: |
+          set -euo pipefail
+          cd engine-3479-native-stage-planner
+          python3 -m py_compile planner.py admission.py strict_native.py checkpoint_adapter.py strict_execute.py hydrate_link.py stage_snapshot.py restore_stage.py measured_overlays.py runtime_supplements.py provider_additions.py replay_verified_stage.py
+          python3 -m unittest -v test_planner.py test_admission.py test_strict_native.py
+      - name: Fetch exact old pinned public Linux LLVM and public old export list
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/old3479-llvm"
+          curl -fLsS --retry 2 --max-time 600 "https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-amd64/+/git_revision:80743bd43fd5b38fedc503308e7a652e23d3ec93" -o "$RUNNER_TEMP/old3479-clang.zip"
+          echo "2cb1c9337ce93fc48c245377e786975873b72684870c576109c2cc0830104b09  $RUNNER_TEMP/old3479-clang.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/old3479-clang.zip" -d "$RUNNER_TEMP/old3479-llvm"
+          curl -fLsS --retry 2 --max-time 120 "https://llvm.googlesource.com/llvm-project/libcxxabi/+/a4dda1589d37a7e4b4f7a81ebad01b1083f2e726/lib/new-delete.exp?format=TEXT" | base64 -d > "$RUNNER_TEMP/old3479-new-delete.exp"
+          echo "c91e6574491b8b45f003e85a18f201b4ad3df976b4294fd609295a5df67b1a11  $RUNNER_TEMP/old3479-new-delete.exp" | sha256sum -c
+          "$RUNNER_TEMP/old3479-llvm/bin/ld64.lld" --version
+          zstd --version
+      - name: Restore exact verified stage, validate seven measured overlays and explicit runtime/provider facts, execute strict link
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p lab-output "$RUNNER_TEMP/old3479-scratch"
+          python3 -u engine-3479-native-stage-planner/replay_verified_stage.py \
+            --toolchain-zip "$RUNNER_TEMP/old3479-clang.zip" \
+            --toolchain-root "$RUNNER_TEMP/old3479-llvm" \
+            --export-list "$RUNNER_TEMP/old3479-new-delete.exp" \
+            --scratch "$RUNNER_TEMP/old3479-scratch" \
+            --output "$GITHUB_WORKSPACE/lab-output/old3479-snapshot-replay-strict" \
+            --public-doc "$GITHUB_WORKSPACE/old-public-provider-proof/engine-3479-accessibility-splash/PUBLIC_SYSTEM_ABI_EVIDENCE.md" \
+            --swift-receipts "$GITHUB_WORKSPACE/old-swift-provider-proof/old-3479-swift-runtime-receipts" \
+            --execute-real-strict
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: old3479-snapshot-replay-measured-strict-diagnostic
+          path: lab-output/old3479-snapshot-replay-strict
+          if-no-files-found: warn
+          retention-days: 90
