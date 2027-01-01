@@ -1,0 +1,109 @@
+name: Publish verified old bounded LTO diagnostic prerelease
+on:
+  push:
+    branches: [engine-3479-bounded-lto-release-r1]
+    paths: [.github/workflows/engine-3479-bounded-lto-release-r1.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    if: github.repository == 'CaiJingLong/ios-ci-linux-lab'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify existing owner draft and publish independently verified assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os,pathlib,subprocess,json,hashlib,struct,re,urllib.request,zipfile,io
+          repo=os.environ['GITHUB_REPOSITORY'];assert repo=='CaiJingLong/ios-ci-linux-lab'
+          tag='lab-engine-v3.47.9-pure-linux-bounded-lto-r1';source_branch='engine-3479-release-only-bounded-lto';source_sha='5580248fac7e4d25926f53a8cecb7d5a43b1aa70'
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'old3479-bounded-lto-release-r1';root.mkdir()
+          assets=root/'assets';assets.mkdir()
+          def sh(*v):return subprocess.check_output(v)
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def hfile(p):
+           h=hashlib.sha256()
+           with p.open('rb') as f:
+            for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+           return h.hexdigest()
+          def check(b,n,h):assert len(b)==n and sha(b)==h;return b
+          def get(u):return urllib.request.urlopen(u,timeout=120).read()
+          def dump(v):return (json.dumps(v,sort_keys=True,indent=2)+'\n').encode()
+          def safe(n):assert n and not n.startswith('/') and '\\' not in n and '..' not in pathlib.PurePosixPath(n).parts
+          def draft_view():
+           return json.loads(sh('gh','release','view',tag,'--repo',repo,'--json','isDraft,isPrerelease,assets,tagName,targetCommitish,url'))
+          def checkdraft(expected):
+           r=draft_view();assert r['isDraft'] and r['isPrerelease'] and r['tagName']==tag and r['targetCommitish'] in (source_branch,source_sha) and {a['name'] for a in r['assets']}==set(expected)
+           return r
+          checkdraft([])
+          ref=json.loads(sh('gh','api',f'repos/{repo}/git/ref/heads/{source_branch}'));assert ref['object']['type']=='commit' and ref['object']['sha']==source_sha
+          print('EXISTING_OWNER_DRAFT_AND_EXACT_SOURCE_PREFLIGHT_PASS',flush=True)
+          # Small existing verified old notice write/readback BEFORE any large producer hydration.
+          notice=assets/'THIRD-PARTY-NOTICES.zip';notice.write_bytes(check(get('https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.47.9-pure-linux-build-cache-r1/THIRD-PARTY-NOTICES.zip'),140462,'ac2e6399fe537a03a9762ae41ed6b7bb17ecd4aa5da7a19f53a050ba9db8c4d4'))
+          with zipfile.ZipFile(notice) as z:
+           assert z.testzip() is None and 'NOTICE-SOURCES.json' in z.namelist()
+           s=z.read('licenses/Flutter-3.47.9-official-engine-aggregate-LICENSE').decode().lower()
+           assert all(x in s for x in ['perfetto','dart','boringssl','libcxx','skia','harfbuzz','freetype','rapidjson','flatbuffers','abseil','zlib','libwebp','wuffs','tonic'])
+          subprocess.run(['gh','release','upload',tag,'--repo',repo,str(notice)],check=True)
+          small=root/'early-notice';small.mkdir()
+          subprocess.run(['gh','release','download',tag,'--repo',repo,'--dir',str(small),'--pattern',notice.name],check=True)
+          assert (small/notice.name).stat().st_size==140462 and hfile(small/notice.name)==hfile(notice)
+          print('EXISTING_DRAFT_SMALL_NOTICE_UPLOAD_READBACK_PASS',flush=True)
+          # Publication is exact extraction only. No compilation or system bodies.
+          artifact=root/'source-artifact.zip'
+          with artifact.open('wb') as f:subprocess.run(['gh','api',f'repos/{repo}/actions/artifacts/18421334294/zip'],stdout=f,check=True)
+          check(artifact.read_bytes(),8888224,'edb4d78215104e2a4c9d2fb170f327d35e50c9083de1e0d8d37925c7fccc59a2')
+          def read_json(z,n):return json.loads(z.read(n))
+          with zipfile.ZipFile(artifact) as z:
+           assert z.testzip() is None and len(z.namelist())==28 and len(set(z.namelist()))==28
+           for n in z.namelist():safe(n)
+           m=read_json(z,'result.json');assert sha(z.read('result.json'))=='05990b51c5cfe7b1348fe0fe0c0659bbb68bd365ad5c117c7e945dde8c99cf2a'
+           assert m['actual_mixed_bitcode_slots']==317 and m['actual_mixed_native_slots']==2752 and m['mixed_structural_validation_pass'] and m['mixed_strict_link_exit_zero'] and m['no_source_recompile'] and m['no_ephemeral_actions_artifacts'] and not m['actual_SDK_used'] and not m['full_LTO_verified'] and not m['physical_device_runtime_verified']
+           for k in ('native_control','bounded_mixed'):
+            assert m[k]['exit_code']==0 and m[k]['actual_strict_undefined_error'] and not m[k]['actual_unique_undefined'] and not m[k]['actual_other_error_lines'] and m[k]['controlled_limit'] is None
+           receipt=read_json(z,'release-only-bounded-mixed-lto.candidate-macho.json')
+           assert not receipt['required_public_exports_missing'] and receipt['actual_export_count']==567 and receipt['actual_dynamic_import_count']==931 and receipt['actual_weak_dynamic_import_count']==9 and receipt['production_shader_exact_named_bytes_and_lengths'] and not receipt['dynamic_lookup_import_present'] and receipt['native_candidate_structural_core_ok']
+           assert receipt['native_baseline_import_delta']==receipt['native_baseline_export_delta']=={'added':[],'removed':[]}
+           name='release-only-bounded-mixed-lto.dylib';binary=check(z.read(name),16926848,'e8ecb045ceeb6e3d980e6a25ae08696c1c9d01f268273caed8202a5b476d9f46')
+           assert struct.unpack_from('<8I',binary)==(0xfeedfacf,0x100000c,0,6,32,5448,42991749,0)
+           (assets/'Flutter-3.47.9-ios-arm64-bounded-mixed-lto.dylib').write_bytes(binary)
+           # Preserve exact derived diagnostic facts, not duplicate native image, original RSP, SDK or provider definitions.
+           excluded={name,'production-without-compute-test.rsp','provider-projection-receipt.json'}; included=sorted(set(z.namelist())-excluded)
+           assert len(included)==25 and all(n.endswith(('.json','.map','.stdout','.stderr','.txt')) for n in included)
+           contents=[]
+           with zipfile.ZipFile(assets/'bounded-lto-comparison-receipts.zip','w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as oz:
+            for n in included:
+             b=z.read(n);s=b.decode('utf-8')
+             assert not re.search(r'(?i)gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----',s),'suspicious credential material'
+             i=zipfile.ZipInfo(n,(1980,1,1,0,0,0));i.compress_type=zipfile.ZIP_DEFLATED;i.external_attr=0o100644<<16;oz.writestr(i,b,compresslevel=9)
+             contents.append({'name':n,'bytes':len(b),'sha256':sha(b)})
+           with zipfile.ZipFile(assets/'bounded-lto-comparison-receipts.zip') as oz:
+            assert oz.testzip() is None and oz.namelist()==included
+            for r in contents:check(oz.read(r['name']),r['bytes'],r['sha256'])
+          summary={'schema':'lab-engine-release-provenance-v3','experimental':True,'tag':tag,'source_branch':source_branch,'target_commit_sha':source_sha,'flutter_version':'3.47.9','engine':'89c39edfdfae2949f6806e4a315c0c08522238b7','source_workflow_run':53189834673,'source_artifact':18421334294,'source_artifact_zip_sha256':'edb4d78215104e2a4c9d2fb170f327d35e50c9083de1e0d8d37925c7fccc59a2','exact_source_result_sha256':'05990b51c5cfe7b1348fe0fe0c0659bbb68bd365ad5c117c7e945dde8c99cf2a','production_slots':3069,'actual_bitcode_slots':317,'native_slots':2752,'strict_link_exit_zero':True,'public_ABI_57_of_57':True,'dynamic_imports_exact_931_including_9_weak':True,'all_three_production_shader_bytes_exact':True,'no_Apple_SDK_or_system_bodies':True,'no_full_LTO_claim':True,'no_runtime_claim':True,'comparison_receipt_members':contents,'underlying_native_release':'lab-engine-v3.47.9-pure-linux-framework-r1','underlying_raw_release':'lab-engine-v3.47.9-pure-linux-raw-ir-r1','full_notices_exact_from_prior_source_profile':True,'assets':[{'name':p.name,'bytes':p.stat().st_size,'sha256':hfile(p)} for p in sorted(assets.iterdir())]}
+          (assets/'PROVENANCE.json').write_bytes(dump(summary))
+          checkdraft([notice.name]);expected={p.name:(p.stat().st_size,hfile(p)) for p in assets.iterdir()}
+          subprocess.run(['gh','release','upload',tag,'--repo',repo]+[str(p) for p in sorted(assets.iterdir()) if p.name!=notice.name],check=True)
+          checkdraft(expected)
+          verify=root/'draft-readback';verify.mkdir();subprocess.run(['gh','release','download',tag,'--repo',repo,'--dir',str(verify),'--pattern','*'],check=True)
+          assert {p.name:(p.stat().st_size,hfile(p)) for p in verify.iterdir()}==expected
+          print('DRAFT_ALL_ASSETS_READBACK_PASS',tag,sorted(expected.items()),flush=True)
+          title='Flutter 3.47.9 pure-Linux bounded mixed LTO diagnostic r1'
+          body='Experimental source-profile optimization diagnostic, not an official Flutter release. Exact earlier published native/IR caches rehydrated on standard Linux and linked using 317 true iPhoneOS ARM64 LLVM bitcode + 2752 existing native graph slots, including all 78 original six archive members. Both same-run native and mixed strict links exited zero; actual mixed dylib 16,926,848 bytes vs 17,030,632 baseline, elapsed 15.587 s vs 0.634 s, peak RSS 1648928 KiB vs 978264 KiB. Exact 57/57 source-required public exports, all 567 exports and all 931 imports including 9 weak unchanged, 3 production shader bytes/lengths match. Download dylib for independent diagnostic inspection, comparison receipts, provenance and full notices. This does not replace the separately published native framework or IPA; no source recompilation, Apple SDK, system provider bodies, full LTO or actual device/runtime proof. The provider model is factual projected interface evidence only. See target source branch for the reproducible workflow.'
+          subprocess.run(['gh','release','edit',tag,'--repo',repo,'--draft=false','--prerelease','--latest=false','--title',title,'--notes',body],check=True)
+          pub=draft_view();assert not pub['isDraft'] and pub['isPrerelease'] and pub['targetCommitish'] in (source_branch,source_sha)
+          ref=json.loads(sh('gh','api',f'repos/{repo}/git/ref/tags/{tag}'))['object']
+          while ref['type']=='tag':ref=json.loads(sh('gh','api',f'repos/{repo}/git/tags/{ref["sha"]}'))['object']
+          assert ref['type']=='commit' and ref['sha']==source_sha
+          for name,(size,digest) in sorted(expected.items()):
+           p=verify/('public-'+name);subprocess.run(['curl','--fail','--silent','--show-error','--location','--retry','5','--retry-all-errors','--output',str(p),f'https://github.com/{repo}/releases/download/{tag}/{name}'],check=True)
+           assert p.stat().st_size==size and hfile(p)==digest
+           print('PUBLIC_READBACK',tag,name,size,digest,flush=True)
+          print('RELEASE_VERIFIED',pub['url'],source_sha,flush=True)
+          
+          PY
