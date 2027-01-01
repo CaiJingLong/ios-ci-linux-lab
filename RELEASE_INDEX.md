@@ -242,6 +242,8 @@ The validation archives contain selected factual metadata only, not SDK files, g
 
 ## Consumers
 
+For local iPhone testing, use the current [device acceptance guide](DEVICE_ACCEPTANCE.md): direct immutable IPA downloads, consistent registered bundle IDs for signing and launch, optional Personal Team preparation, and independent runtime gates. The historical signing readme assets are retained byte-identically.
+
 For a measured, executable reconstruction of both historic native and mixed current inputs using only public releases, see [RELEASE_REPLAY.md](RELEASE_REPLAY.md). It documents exact toolchain version and symlink, ordered RSP/archives, accepted/missing slots, and limitations. This is input restoration, not pure-current link success.
 
 Retrieve named assets using a pinned release tag and verify the byte count and SHA-256 before reuse. Never select a toolchain or framework merely by newest release, matching platform, or filename. A successful build or reference SDK link is not a physical-device runtime result. Runtime verification, signing, GPU checks and upstream source modifications are recorded separately.
