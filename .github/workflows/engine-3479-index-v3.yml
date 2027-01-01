@@ -1,0 +1,34 @@
+name: Flutter 3.47.9 incremental exact object artifact ledger and referenced compressed storage accounting
+on:
+  push:
+    branches: [engine-3479-index-v3]
+    paths:
+      - 'engine-3479-index-v3/**'
+      - '.github/workflows/engine-3479-index-v3.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Hydrate each exact artifact once (no build)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/older-ledger"
+          { echo '18381110571'; jq -r '.[][0]' engine-3479-index-v3/inputs.json; } | xargs -P 4 -I {} sh -c 'gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/{}/zip" > "$RUNNER_TEMP/older-ledger/{}.zip"'
+          printf '%s\n' 18380906229 18381006093 18381205670 18381021035 18381350552 18380278232 18380303349 18381152150 18380892030 18379779781 18381110571 18380607173 18381076084 | xargs -P 4 -I {} sh -c 'gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/{}" > "$RUNNER_TEMP/older-ledger/{}.meta.json"'
+          python3 engine-3479-index-v3/verify.py "$RUNNER_TEMP/older-ledger" lab-output/engine-3479-index-v3 engine-3479-index-v3/inputs.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: engine-3479-incremental-object-ledger-v3
+          path: lab-output/engine-3479-index-v3
+          retention-days: 90
+          if-no-files-found: error
