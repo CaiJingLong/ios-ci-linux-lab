@@ -1,0 +1,4683 @@
+{
+  "scope": "Actual retained 3.50.3 source-derived production MTLB structural ABI inventory; not device GPU acceptance",
+  "engine": "95122026668d749d712dbdb069255e7385e5029f",
+  "inputs": {
+    "entity": {
+      "id": 18331126069,
+      "sha": "2db0c48be8b24412b59d30c05b4e28938f72996e9971b6726731460f00c60a14"
+    },
+    "modern": {
+      "id": 18329339364,
+      "sha": "578637936d554c08c9cdc718687145445481f36cc1f23159db8f18dd90133009"
+    },
+    "framebuffer": {
+      "id": 18329193235,
+      "sha": "a7a983e262d388f0f547b5caeb1003cda6544ad3bb732e1bc3513896142de708"
+    },
+    "original-reflection": {
+      "id": 18292081518,
+      "sha": "3c67986e74ad28bb05a8c4fc194d11aee3508b7775987d81d4552d73f74ac24b"
+    }
+  },
+  "checks": {
+    "entries": 64,
+    "affected_entries": 62,
+    "all_81_buffer_metadata_match_measured_stock_exactly": true,
+    "typed_byte_pointer_struct_mismatches": 81,
+    "original_reflection_size_matching_ubos": 73,
+    "original_reflection_size_different_ubos": 3,
+    "dynamic_ssbo": 5,
+    "actual_gpu_verified": false,
+    "all_air_occurs_once_in_exact_mtlb": true
+  },
+  "rows": [
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 10721,
+      "air_bytes": 2912,
+      "shader": "advanced_blend.vert",
+      "entry": "imp_advanced_blend_vertex_main",
+      "sha": "3d8ad50d1ecb44f434792f3495583ca1cd571582ff87b1feea7cdc523113ead6",
+      "stock_air_sha": "e0b10918ae0df977481f230b326ff58e916b6816c21990cce6482cb52dcb4bb5",
+      "buffers": [
+        {
+          "arg": 3,
+          "slot": 0,
+          "size": 64,
+          "align": 16,
+          "bufsize": 64,
+          "typename": "FrameInfo",
+          "name": "frame_info",
+          "has_struct": true,
+          "meta": "!{i32 3, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 64,
+          "reflected_members": [
+            [
+              "mvp",
+              0,
+              64,
+              "Matrix"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "9508f813d50dcca1d9e977684fb291cce16d8da9017faa4635ebeba578e93cbd",
+      "original_spirv_sha": "6463f261cac6b13c41d2e1328052582189b0fde16e75b9b5870aaa63b7ac0bd7",
+      "original_msl_sha": "3747afe80ac135b1f60db26956b025a0385bf91348f6431005f981a787b14dab"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 20689,
+      "air_bytes": 7872,
+      "shader": "advanced_blend.frag",
+      "entry": "imp_advanced_blend_fragment_main",
+      "sha": "f96969e02061fdd5bf8ae91fa8dea7005d9e5598908e8af681340d1995a74362",
+      "stock_air_sha": "a6b6a9527be84d18c5838e9124897f3d99c7e6da521116fc4853cf2821eb4609",
+      "buffers": [
+        {
+          "arg": 2,
+          "slot": 0,
+          "size": 24,
+          "align": 8,
+          "bufsize": 24,
+          "typename": "BlendInfo",
+          "name": "blend_info",
+          "has_struct": true,
+          "meta": "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 24, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 2, i32 0, !\"half\", !\"dst_input_alpha\", i32 2, i32 2, i32 0, !\"half\", !\"src_input_alpha\", i32 4, i32 2, i32 0, !\"half\", !\"color_factor\", i32 8, i32 8, i32 0, !\"half4\", !\"color\", i32 16, i32 4, i32 0, !\"float\", !\"supports_decal_sampler_address_mode\"}, !\"air.arg_type_size\", i32 24, !\"air.arg_type_align_size\", i32 8, !\"air.arg_type_name\", !\"BlendInfo\", !\"air.arg_name\", !\"blend_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 24,
+          "reflected_members": [
+            [
+              "dst_input_alpha",
+              0,
+              2,
+              "Half"
+            ],
+            [
+              "src_input_alpha",
+              2,
+              2,
+              "Half"
+            ],
+            [
+              "color_factor",
+              4,
+              2,
+              "Half"
+            ],
+            [
+              "_PADDING_color_",
+              6,
+              2,
+              "Padding<2>"
+            ],
+            [
+              "color",
+              8,
+              8,
+              "HalfVector4"
+            ],
+            [
+              "supports_decal_sampler_address_mode",
+              16,
+              4,
+              "Scalar"
+            ],
+            [
+              "_PADDING_",
+              20,
+              4,
+              "Padding<4>"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "14df073f7444be45f99e34c49359f629f1f2793fc6c2c8023cd80fd68f3c397b",
+      "original_spirv_sha": "e0fdc9b1ac379222ce88d82f3ba0b6bee2163453d565d665ff02c9de2362c21f",
+      "original_msl_sha": "77b4f64f43a1d66948cb961d507380c9b1ad0ec4c679827ba6ddafa8b54e16c6"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 171825,
+      "air_bytes": 3664,
+      "shader": "border_mask_blur.frag",
+      "entry": "imp_border_mask_blur_fragment_main",
+      "sha": "9454aeeecdb9a52f8c8fdb7a34494d79d8ae2389b8b8a9c9faec53a776cc7f4d",
+      "stock_air_sha": "9f8d6365df5ec9909a2c8005f6504ba515f41adc583311de866744365978deeb",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 12,
+          "align": 4,
+          "bufsize": 12,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 12, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 2, i32 0, !\"half\", !\"src_factor\", i32 2, i32 2, i32 0, !\"half\", !\"inner_blur_factor\", i32 4, i32 2, i32 0, !\"half\", !\"outer_blur_factor\", i32 6, i32 2, i32 0, !\"half\", !\"alpha\", i32 8, i32 4, i32 0, !\"half2\", !\"sigma_uv\"}, !\"air.arg_type_size\", i32 12, !\"air.arg_type_align_size\", i32 4, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 12,
+          "reflected_members": [
+            [
+              "src_factor",
+              0,
+              2,
+              "Half"
+            ],
+            [
+              "inner_blur_factor",
+              2,
+              2,
+              "Half"
+            ],
+            [
+              "outer_blur_factor",
+              4,
+              2,
+              "Half"
+            ],
+            [
+              "alpha",
+              6,
+              2,
+              "Half"
+            ],
+            [
+              "sigma_uv",
+              8,
+              4,
+              "HalfVector2"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "8ee56748fc7373f31e09a8e450259a6a07b759fb8b45883d86f7199d9b880782",
+      "original_spirv_sha": "3dcfec8d83026d08057c218e8e2f3a4e4190280f5ca84e7fbba97a9066b8c731",
+      "original_msl_sha": "3a204e78bfa0cdc05858b6ad1444dcaa5222153705865be1e4c2c0884ec9256f"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 76193,
+      "air_bytes": 3648,
+      "shader": "circle.frag",
+      "entry": "imp_circle_fragment_main",
+      "sha": "ed352f481a0df1779b583798d9999cecba7a9129b49a31808244f5d3521d2e27",
+      "stock_air_sha": "915fa5aefafd62ed7466aea2aa41520b5f48a86bc9d0e0ffedaa7e8aa8f052a7",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 48,
+          "align": 16,
+          "bufsize": 48,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 48, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 0, !\"float4\", !\"color\", i32 16, i32 8, i32 0, !\"float2\", !\"center\", i32 24, i32 4, i32 0, !\"float\", !\"radius\", i32 28, i32 4, i32 0, !\"float\", !\"stroke_width\", i32 32, i32 4, i32 0, !\"float\", !\"aa_pixels\", i32 36, i32 4, i32 0, !\"float\", !\"stroked\"}, !\"air.arg_type_size\", i32 48, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 48,
+          "reflected_members": [
+            [
+              "color",
+              0,
+              16,
+              "Vector4"
+            ],
+            [
+              "center",
+              16,
+              8,
+              "Point"
+            ],
+            [
+              "radius",
+              24,
+              4,
+              "Scalar"
+            ],
+            [
+              "stroke_width",
+              28,
+              4,
+              "Scalar"
+            ],
+            [
+              "aa_pixels",
+              32,
+              4,
+              "Scalar"
+            ],
+            [
+              "stroked",
+              36,
+              4,
+              "Scalar"
+            ],
+            [
+              "_PADDING_",
+              40,
+              8,
+              "Padding<8>"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "8923b081b141e904cc91095ee90db81a7645c9e110d2b61b58dc750a1dcfbeac",
+      "original_spirv_sha": "c5a6e8e20d51afadbfac67561dd264f113b131fe72eaabb4ab7d6afb19b4e948",
+      "original_msl_sha": "02980dc3ae52d8c54a51253377120acc90ad581573214eca89aa5127e839eba1"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 48289,
+      "air_bytes": 2720,
+      "shader": "circle.vert",
+      "entry": "imp_circle_vertex_main",
+      "sha": "aff5fc9473f26aef17314432a436e4b597fb3e6d73d1788e124d4e299550e82e",
+      "stock_air_sha": "94c43a65cde2bc27aae856c8f96892ff8c4b525e12820c86c239235cae5eb2ab",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 64,
+          "align": 16,
+          "bufsize": 64,
+          "typename": "FrameInfo",
+          "name": "frame_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 64,
+          "reflected_members": [
+            [
+              "mvp",
+              0,
+              64,
+              "Matrix"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "d4380dab22407684f3ac36599274b88c36ca10c3f79025357beb416f60d22bb8",
+      "original_spirv_sha": "7b69c3e139afda39a567cbdbfc94819114b9cd679a9f649f752267de7004ac4e",
+      "original_msl_sha": "ced5073a7bfcf237d8ad354a516f458cbca1161d20479df93cffc02f42689f4c"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 18641,
+      "air_bytes": 2048,
+      "shader": "clip.frag",
+      "entry": "imp_clip_fragment_main",
+      "sha": "b15382a9ac0bb8a71d08ab5436ee00a360e0d0554555bf3e5c3935a6b1c40be5",
+      "stock_air_sha": "02f5f8418668c520f5a74938692644587215aa3836fcb24da1fb68059bb112ef",
+      "buffers": [],
+      "reflection_sha": "90b182fd41b598dffacb5bddadaed69f4748ec483c18a73b12df505eaa3ca108",
+      "original_spirv_sha": "ed8e7db3b242e54d7ff8898e9607f3294e2f9629eafe7e079beec175f36b6f6c",
+      "original_msl_sha": "4c69f99e684479813defd8cc44a838b2fc6b5618f4f79ae356b584851bc5a341"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 215137,
+      "air_bytes": 2672,
+      "shader": "clip.vert",
+      "entry": "imp_clip_vertex_main",
+      "sha": "0590f6b685a231e5c780094bfed86500fb42dbfec99dcfec90c5f6292ab9e8f8",
+      "stock_air_sha": "3c8100a120b19cf208b79d676f054673629b7ede20cc86ae5bab979a3600984f",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 80,
+          "align": 16,
+          "bufsize": 80,
+          "typename": "FrameInfo",
+          "name": "frame_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 80, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\", i32 64, i32 4, i32 0, !\"float\", !\"depth\"}, !\"air.arg_type_size\", i32 80, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 128,
+          "reflected_members": [
+            [
+              "mvp",
+              0,
+              64,
+              "Matrix"
+            ],
+            [
+              "depth",
+              64,
+              4,
+              "Scalar"
+            ],
+            [
+              "_PADDING_",
+              68,
+              60,
+              "Padding<60>"
+            ]
+          ],
+          "reflected_size_matches": false,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "28a9ed72c5486c3eb4855bf1d812d609c7b7364b4841c3a7aa91b9b0792f9845",
+      "original_spirv_sha": "fab26fb6cbee5756d89e254c9746a59a94b5994b3417f5712f1dd14a30867d9d",
+      "original_msl_sha": "8dc4cec707410c395d26a92f8399413f2a70d31ae4c73f5526dc363655e309ce"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 217809,
+      "air_bytes": 3600,
+      "shader": "color_matrix_color_filter.frag",
+      "entry": "imp_color_matrix_color_filter_fragment_main",
+      "sha": "24d7be8cedf9720a3d8a3aac0ff29c27dd0e8f643cc47684c22c695933cb7b65",
+      "stock_air_sha": "85056c3cd2203ee02a10933bfd330a35c4f844c112ca65ef42c2435d1af33c18",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 80,
+          "align": 16,
+          "bufsize": 80,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 80, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"color_m\", i32 64, i32 8, i32 0, !\"half4\", !\"color_v\", i32 72, i32 2, i32 0, !\"half\", !\"input_alpha\", i32 74, i32 2, i32 0, !\"half\", !\"output_alpha\"}, !\"air.arg_type_size\", i32 80, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 128,
+          "reflected_members": [
+            [
+              "color_m",
+              0,
+              64,
+              "Matrix"
+            ],
+            [
+              "color_v",
+              64,
+              8,
+              "HalfVector4"
+            ],
+            [
+              "input_alpha",
+              72,
+              2,
+              "Half"
+            ],
+            [
+              "output_alpha",
+              74,
+              2,
+              "Half"
+            ],
+            [
+              "_PADDING_",
+              76,
+              52,
+              "Padding<52>"
+            ]
+          ],
+          "reflected_size_matches": false,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "d243dc745907d091a302dabbe4c39cbe6ab11c1e8a84909181a37cbb31f9955c",
+      "original_spirv_sha": "fe8f7cf661103a254691056e2e2c941cd0cece998a1fb0dbe55fca6910b4bbdc",
+      "original_msl_sha": "57c87cb04be82b1c3476c65ea7dfd3df4a1b54a1828673f7f802d66e38221fff"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 51009,
+      "air_bytes": 6704,
+      "shader": "complex_rse.frag",
+      "entry": "imp_complex_rse_fragment_main",
+      "sha": "18cafe441b525951d8fe0aa201e6100a21d2b3d3ff56c6107958a1f9e1d430e2",
+      "stock_air_sha": "7bf8666e07d0a1284e45dbbd52af7c92a395421c6eabb853ee053951bc5fd24d",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 336,
+          "align": 16,
+          "bufsize": 336,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 336, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 0, !\"float4\", !\"color\", i32 16, i32 8, i32 0, !\"float2\", !\"center\", i32 24, i32 8, i32 0, !\"float2\", !\"size\", i32 32, i32 4, i32 0, !\"float\", !\"stroke_width\", i32 36, i32 4, i32 0, !\"float\", !\"stroked\", i32 48, i32 16, i32 0, !\"float4\", !\"superellipse_degrees_top\", i32 64, i32 16, i32 0, !\"float4\", !\"superellipse_degrees_right\", i32 80, i32 16, i32 0, !\"float4\", !\"superellipse_semi_axes_top\", i32 96, i32 16, i32 0, !\"float4\", !\"superellipse_semi_axes_right\", i32 112, i32 16, i32 0, !\"float4\", !\"angle_spans_top\", i32 128, i32 16, i32 0, !\"float4\", !\"angle_spans_right\", i32 144, i32 16, i32 0, !\"float4\", !\"octant_offsets_c\", i32 160, i32 16, i32 0, !\"float4\", !\"radii_width\", i32 176, i32 16, i32 0, !\"float4\", !\"radii_height\", i32 192, i32 16, i32 0, !\"float4\", !\"circle_centers_top_x\", i32 208, i32 16, i32 0, !\"float4\", !\"circle_centers_top_y\", i32 224, i32 16, i32 0, !\"float4\", !\"circle_centers_right_x\", i32 240, i32 16, i32 0, !\"float4\", !\"circle_centers_right_y\", i32 256, i32 16, i32 0, !\"float4\", !\"superellipse_scales_x\", i32 272, i32 16, i32 0, !\"float4\", !\"superellipse_scales_y\", i32 288, i32 16, i32 0, !\"float4\", !\"quadrant_centers_x\", i32 304, i32 16, i32 0, !\"float4\", !\"quadrant_centers_y\", i32 320, i32 16, i32 0, !\"float4\", !\"quadrant_splits\"}, !\"air.arg_type_size\", i32 336, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 336,
+          "reflected_members": [
+            [
+              "color",
+              0,
+              16,
+              "Vector4"
+            ],
+            [
+              "center",
+              16,
+              8,
+              "Point"
+            ],
+            [
+              "size",
+              24,
+              8,
+              "Point"
+            ],
+            [
+              "stroke_width",
+              32,
+              4,
+              "Scalar"
+            ],
+            [
+              "stroked",
+              36,
+              4,
+              "Scalar"
+            ],
+            [
+              "_PADDING_superellipse_degrees_top_",
+              40,
+              8,
+              "Padding<8>"
+            ],
+            [
+              "superellipse_degrees_top",
+              48,
+              16,
+              "Vector4"
+            ],
+            [
+              "superellipse_degrees_right",
+              64,
+              16,
+              "Vector4"
+            ],
+            [
+              "superellipse_semi_axes_top",
+              80,
+              16,
+              "Vector4"
+            ],
+            [
+              "superellipse_semi_axes_right",
+              96,
+              16,
+              "Vector4"
+            ],
+            [
+              "angle_spans_top",
+              112,
+              16,
+              "Vector4"
+            ],
+            [
+              "angle_spans_right",
+              128,
+              16,
+              "Vector4"
+            ],
+            [
+              "octant_offsets_c",
+              144,
+              16,
+              "Vector4"
+            ],
+            [
+              "radii_width",
+              160,
+              16,
+              "Vector4"
+            ],
+            [
+              "radii_height",
+              176,
+              16,
+              "Vector4"
+            ],
+            [
+              "circle_centers_top_x",
+              192,
+              16,
+              "Vector4"
+            ],
+            [
+              "circle_centers_top_y",
+              208,
+              16,
+              "Vector4"
+            ],
+            [
+              "circle_centers_right_x",
+              224,
+              16,
+              "Vector4"
+            ],
+            [
+              "circle_centers_right_y",
+              240,
+              16,
+              "Vector4"
+            ],
+            [
+              "superellipse_scales_x",
+              256,
+              16,
+              "Vector4"
+            ],
+            [
+              "superellipse_scales_y",
+              272,
+              16,
+              "Vector4"
+            ],
+            [
+              "quadrant_centers_x",
+              288,
+              16,
+              "Vector4"
+            ],
+            [
+              "quadrant_centers_y",
+              304,
+              16,
+              "Vector4"
+            ],
+            [
+              "quadrant_splits",
+              320,
+              16,
+              "Vector4"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "c44a539aa2c2cf1e54b5ae36ab5d88bd56a768787487ec57898d933b8d20b54e",
+      "original_spirv_sha": "ed2e921e036f0a86a7851bd2b76110744119023840bdd3f4aeb5a86cb832dc32",
+      "original_msl_sha": "806d8e09642438bc7aeeae5b95fe53036c2cc57b0082e174b643d4b9bf29b12a"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 191041,
+      "air_bytes": 5056,
+      "shader": "conical_gradient_fill_conical.frag",
+      "entry": "imp_conical_gradient_fill_conical_fragment_main",
+      "sha": "f441495f7ecb7c3b889003365df7f9e40dfc840fc39b4046f7fc49d7dcd1a0f0",
+      "stock_air_sha": "a7697ec0f08fb8cea7a48754d17d888153c558ba9a02023ee5a162e5e6923859",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 64,
+          "align": 16,
+          "bufsize": 64,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"center\", i32 8, i32 4, i32 0, !\"float\", !\"radius\", i32 12, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 16, i32 16, i32 0, !\"float4\", !\"decal_border_color\", i32 32, i32 4, i32 0, !\"float\", !\"alpha\", i32 40, i32 8, i32 0, !\"float2\", !\"half_texel\", i32 48, i32 8, i32 0, !\"float2\", !\"focus\", i32 56, i32 4, i32 0, !\"float\", !\"focus_radius\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 64,
+          "reflected_members": [
+            [
+              "center",
+              0,
+              8,
+              "Point"
+            ],
+            [
+              "radius",
+              8,
+              4,
+              "Scalar"
+            ],
+            [
+              "tile_mode",
+              12,
+              4,
+              "Scalar"
+            ],
+            [
+              "decal_border_color",
+              16,
+              16,
+              "Vector4"
+            ],
+            [
+              "alpha",
+              32,
+              4,
+              "Scalar"
+            ],
+            [
+              "_PADDING_half_texel_",
+              36,
+              4,
+              "Padding<4>"
+            ],
+            [
+              "half_texel",
+              40,
+              8,
+              "Point"
+            ],
+            [
+              "focus",
+              48,
+              8,
+              "Point"
+            ],
+            [
+              "focus_radius",
+              56,
+              4,
+              "Scalar"
+            ],
+            [
+              "_PADDING_",
+              60,
+              4,
+              "Padding<4>"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "2f681c7b3bda3e50cfa95e959c70a023266412c1e55afa130c31d8f0aadc078c",
+      "original_spirv_sha": "c099964fe9c4aedd7442fea9157f9ae59a9a5c78ae10fac1582f3b45cb6707af",
+      "original_msl_sha": "6f684ec84185c115f1262bd2dac552d223ad11981a2f72f6a914560171b25d67"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 88145,
+      "air_bytes": 4224,
+      "shader": "conical_gradient_fill_radial.frag",
+      "entry": "imp_conical_gradient_fill_radial_fragment_main",
+      "sha": "7584e658f8194cbeea6e20e3636b58d965c5abc580cfcb64a0f6782913381612",
+      "stock_air_sha": "e46890e2d9d7baee67063346337db244a72530debc070490fb8d88b2a79ac4ae",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 64,
+          "align": 16,
+          "bufsize": 64,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"center\", i32 8, i32 4, i32 0, !\"float\", !\"radius\", i32 12, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 16, i32 16, i32 0, !\"float4\", !\"decal_border_color\", i32 32, i32 4, i32 0, !\"float\", !\"alpha\", i32 40, i32 8, i32 0, !\"float2\", !\"half_texel\", i32 48, i32 8, i32 0, !\"float2\", !\"focus\", i32 56, i32 4, i32 0, !\"float\", !\"focus_radius\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 64,
+          "reflected_members": [
+            [
+              "center",
+              0,
+              8,
+              "Point"
+            ],
+            [
+              "radius",
+              8,
+              4,
+              "Scalar"
+            ],
+            [
+              "tile_mode",
+              12,
+              4,
+              "Scalar"
+            ],
+            [
+              "decal_border_color",
+              16,
+              16,
+              "Vector4"
+            ],
+            [
+              "alpha",
+              32,
+              4,
+              "Scalar"
+            ],
+            [
+              "_PADDING_half_texel_",
+              36,
+              4,
+              "Padding<4>"
+            ],
+            [
+              "half_texel",
+              40,
+              8,
+              "Point"
+            ],
+            [
+              "focus",
+              48,
+              8,
+              "Point"
+            ],
+            [
+              "focus_radius",
+              56,
+              4,
+              "Scalar"
+            ],
+            [
+              "_PADDING_",
+              60,
+              4,
+              "Padding<4>"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "821c985c9421b0ec647deabe280f130cae2c6ef1c85f19fb1a9779765b5a072b",
+      "original_spirv_sha": "4934b1c1fad1afb758cec7dede3ab10d4b2bb13015f16b4efc30b36b50ccdb5c",
+      "original_msl_sha": "7a6b55052f9b1f2bbb7556d0cadeb7e80a1bf4b1db79ffc3c6009fa00cdb5938"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 102273,
+      "air_bytes": 4480,
+      "shader": "conical_gradient_fill_strip.frag",
+      "entry": "imp_conical_gradient_fill_strip_fragment_main",
+      "sha": "866ead25501c0a69212e0916589da36234717b7dcfef195b183ddc4501db713a",
+      "stock_air_sha": "283aad23592adbb77256269e287fa3c27fa0c30b3a0d7f053c9e6e965cb1e546",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 64,
+          "align": 16,
+          "bufsize": 64,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"center\", i32 8, i32 4, i32 0, !\"float\", !\"radius\", i32 12, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 16, i32 16, i32 0, !\"float4\", !\"decal_border_color\", i32 32, i32 4, i32 0, !\"float\", !\"alpha\", i32 40, i32 8, i32 0, !\"float2\", !\"half_texel\", i32 48, i32 8, i32 0, !\"float2\", !\"focus\", i32 56, i32 4, i32 0, !\"float\", !\"focus_radius\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 64,
+          "reflected_members": [
+            [
+              "center",
+              0,
+              8,
+              "Point"
+            ],
+            [
+              "radius",
+              8,
+              4,
+              "Scalar"
+            ],
+            [
+              "tile_mode",
+              12,
+              4,
+              "Scalar"
+            ],
+            [
+              "decal_border_color",
+              16,
+              16,
+              "Vector4"
+            ],
+            [
+              "alpha",
+              32,
+              4,
+              "Scalar"
+            ],
+            [
+              "_PADDING_half_texel_",
+              36,
+              4,
+              "Padding<4>"
+            ],
+            [
+              "half_texel",
+              40,
+              8,
+              "Point"
+            ],
+            [
+              "focus",
+              48,
+              8,
+              "Point"
+            ],
+            [
+              "focus_radius",
+              56,
+              4,
+              "Scalar"
+            ],
+            [
+              "_PADDING_",
+              60,
+              4,
+              "Padding<4>"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "ea459a8f0f8147e447509c8ee17266817c6a4798af34f316cbca53c8cf79e663",
+      "original_spirv_sha": "c665e48102db6102ada076d62c6daf9fc65f52f06e17e7746c43c3b5f0ed2c2f",
+      "original_msl_sha": "b3939075343545a3337998e263063eed69962fe943552aacaa776688ee015416"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 64705,
+      "air_bytes": 2224,
+      "shader": "conical_gradient_fill_strip_radial.frag",
+      "entry": "imp_conical_gradient_fill_strip_radial_fragment_main",
+      "sha": "728bcc14f9447fe788f556f9419ff47e52088e6277812bfd0ad69a0301e08e67",
+      "stock_air_sha": "e210e67923082b3fe36696449065841771a2fc20b733cb9021f54c55fa137d7d",
+      "buffers": [],
+      "reflection_sha": "e2462b6b23cb9b511c892b0265a3cdeff4dea16dfd6082a6564dbfa1716ced1a",
+      "original_spirv_sha": "4110f3b7651f36786d92b85647466cb20245f6be1190fbcecb6f918d1c301443",
+      "original_msl_sha": "929a82ce9144b776f4cc3a81f85e058362f64bcfe0e9826e905b095929e94d9b"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 113585,
+      "air_bytes": 5056,
+      "shader": "conical_gradient_uniform_fill_conical.frag",
+      "entry": "imp_conical_gradient_uniform_fill_conical_fragment_main",
+      "sha": "e7cb304ad0e8d090647a221741015f22bbc9f6940b98892336e5726c92b7e9e0",
+      "stock_air_sha": "21bf772702f05c822112d05848051654a7f845e8cdaf3fec9c6594c1add0c5cd",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 64,
+          "align": 16,
+          "bufsize": 64,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"center\", i32 8, i32 8, i32 0, !\"float2\", !\"focus\", i32 16, i32 4, i32 0, !\"float\", !\"focus_radius\", i32 20, i32 4, i32 0, !\"float\", !\"radius\", i32 24, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 28, i32 4, i32 0, !\"float\", !\"alpha\", i32 32, i32 4, i32 0, !\"float\", !\"colors_length\", i32 48, i32 16, i32 0, !\"float4\", !\"decal_border_color\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 64,
+          "reflected_members": [
+            [
+              "center",
+              0,
+              8,
+              "Point"
+            ],
+            [
+              "focus",
+              8,
+              8,
+              "Point"
+            ],
+            [
+              "focus_radius",
+              16,
+              4,
+              "Scalar"
+            ],
+            [
+              "radius",
+              20,
+              4,
+              "Scalar"
+            ],
+            [
+              "tile_mode",
+              24,
+              4,
+              "Scalar"
+            ],
+            [
+              "alpha",
+              28,
+              4,
+              "Scalar"
+            ],
+            [
+              "colors_length",
+              32,
+              4,
+              "Scalar"
+            ],
+            [
+              "_PADDING_decal_border_color_",
+              36,
+              12,
+              "Padding<12>"
+            ],
+            [
+              "decal_border_color",
+              48,
+              16,
+              "Vector4"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        },
+        {
+          "arg": 2,
+          "slot": 1,
+          "size": 2048,
+          "align": 16,
+          "bufsize": 2048,
+          "typename": "StopPairsInfo",
+          "name": "stop_pairs_info",
+          "has_struct": true,
+          "meta": "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 2048, !\"air.location_index\", i32 1, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 128, !\"float4\", !\"stop_pairs\"}, !\"air.arg_type_size\", i32 2048, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"StopPairsInfo\", !\"air.arg_name\", !\"stop_pairs_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 2048,
+          "reflected_members": [
+            [
+              "stop_pairs",
+              0,
+              2048,
+              "Vector4"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        },
+        {
+          "arg": 3,
+          "slot": 2,
+          "size": 4096,
+          "align": 16,
+          "bufsize": 4096,
+          "typename": "ColorsInfo",
+          "name": "colors_info",
+          "has_struct": true,
+          "meta": "!{i32 3, !\"air.buffer\", !\"air.buffer_size\", i32 4096, !\"air.location_index\", i32 2, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 256, !\"float4\", !\"colors\"}, !\"air.arg_type_size\", i32 4096, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"ColorsInfo\", !\"air.arg_name\", !\"colors_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 4096,
+          "reflected_members": [
+            [
+              "colors",
+              0,
+              4096,
+              "Vector4"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "bb9f5f9c2704fd04ec440fca046022e5245e60f708f66d560ae64351d48b09e5",
+      "original_spirv_sha": "e6bf97f97b3e17e78ad4c2b9188078cf3647d5130ec9bca11f745bf3aa05f766",
+      "original_msl_sha": "fc64f69143100bc5f12d40005b31ed6d18e8aa209c21488f8cf43c01b6923e95"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 83905,
+      "air_bytes": 4240,
+      "shader": "conical_gradient_uniform_fill_radial.frag",
+      "entry": "imp_conical_gradient_uniform_fill_radial_fragment_main",
+      "sha": "c6f0b094a8742ba2d334d622fe31faed4ade8d412e558d33b66b955795cec19c",
+      "stock_air_sha": "c85e4da84465733fac4edd79b58756cf43dffef99011168ec3dee57111a1a591",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 64,
+          "align": 16,
+          "bufsize": 64,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"center\", i32 8, i32 8, i32 0, !\"float2\", !\"focus\", i32 16, i32 4, i32 0, !\"float\", !\"focus_radius\", i32 20, i32 4, i32 0, !\"float\", !\"radius\", i32 24, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 28, i32 4, i32 0, !\"float\", !\"alpha\", i32 32, i32 4, i32 0, !\"float\", !\"colors_length\", i32 48, i32 16, i32 0, !\"float4\", !\"decal_border_color\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 64,
+          "reflected_members": [
+            [
+              "center",
+              0,
+              8,
+              "Point"
+            ],
+            [
+              "focus",
+              8,
+              8,
+              "Point"
+            ],
+            [
+              "focus_radius",
+              16,
+              4,
+              "Scalar"
+            ],
+            [
+              "radius",
+              20,
+              4,
+              "Scalar"
+            ],
+            [
+              "tile_mode",
+              24,
+              4,
+              "Scalar"
+            ],
+            [
+              "alpha",
+              28,
+              4,
+              "Scalar"
+            ],
+            [
+              "colors_length",
+              32,
+              4,
+              "Scalar"
+            ],
+            [
+              "_PADDING_decal_border_color_",
+              36,
+              12,
+              "Padding<12>"
+            ],
+            [
+              "decal_border_color",
+              48,
+              16,
+              "Vector4"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        },
+        {
+          "arg": 2,
+          "slot": 1,
+          "size": 2048,
+          "align": 16,
+          "bufsize": 2048,
+          "typename": "StopPairsInfo",
+          "name": "stop_pairs_info",
+          "has_struct": true,
+          "meta": "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 2048, !\"air.location_index\", i32 1, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 128, !\"float4\", !\"stop_pairs\"}, !\"air.arg_type_size\", i32 2048, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"StopPairsInfo\", !\"air.arg_name\", !\"stop_pairs_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 2048,
+          "reflected_members": [
+            [
+              "stop_pairs",
+              0,
+              2048,
+              "Vector4"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        },
+        {
+          "arg": 3,
+          "slot": 2,
+          "size": 4096,
+          "align": 16,
+          "bufsize": 4096,
+          "typename": "ColorsInfo",
+          "name": "colors_info",
+          "has_struct": true,
+          "meta": "!{i32 3, !\"air.buffer\", !\"air.buffer_size\", i32 4096, !\"air.location_index\", i32 2, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 256, !\"float4\", !\"colors\"}, !\"air.arg_type_size\", i32 4096, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"ColorsInfo\", !\"air.arg_name\", !\"colors_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 4096,
+          "reflected_members": [
+            [
+              "colors",
+              0,
+              4096,
+              "Vector4"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "88dd265e7c17815acd61348ae05ac9b1871910ae5e2c965299cc37166dec259e",
+      "original_spirv_sha": "f8cef539e5d82ba3cd4652b0c23ffb3a5aad1befc464c9bcde6b0fe98ea21420",
+      "original_msl_sha": "9aec32667f8f5c015b79c3d214b49ada0281f3b976bb914b47efaa94b8cbaed1"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 167345,
+      "air_bytes": 4480,
+      "shader": "conical_gradient_uniform_fill_strip.frag",
+      "entry": "imp_conical_gradient_uniform_fill_strip_fragment_main",
+      "sha": "add024c327683cc75f526edcbba64fdd4e7896d10013ab0d9d2e79b34cbc4a72",
+      "stock_air_sha": "ebb77394d9dd5e1c58e3acb3a7bc549277890a4f9b3114ab745a6649f65ae579",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 64,
+          "align": 16,
+          "bufsize": 64,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"center\", i32 8, i32 8, i32 0, !\"float2\", !\"focus\", i32 16, i32 4, i32 0, !\"float\", !\"focus_radius\", i32 20, i32 4, i32 0, !\"float\", !\"radius\", i32 24, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 28, i32 4, i32 0, !\"float\", !\"alpha\", i32 32, i32 4, i32 0, !\"float\", !\"colors_length\", i32 48, i32 16, i32 0, !\"float4\", !\"decal_border_color\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 64,
+          "reflected_members": [
+            [
+              "center",
+              0,
+              8,
+              "Point"
+            ],
+            [
+              "focus",
+              8,
+              8,
+              "Point"
+            ],
+            [
+              "focus_radius",
+              16,
+              4,
+              "Scalar"
+            ],
+            [
+              "radius",
+              20,
+              4,
+              "Scalar"
+            ],
+            [
+              "tile_mode",
+              24,
+              4,
+              "Scalar"
+            ],
+            [
+              "alpha",
+              28,
+              4,
+              "Scalar"
+            ],
+            [
+              "colors_length",
+              32,
+              4,
+              "Scalar"
+            ],
+            [
+              "_PADDING_decal_border_color_",
+              36,
+              12,
+              "Padding<12>"
+            ],
+            [
+              "decal_border_color",
+              48,
+              16,
+              "Vector4"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        },
+        {
+          "arg": 2,
+          "slot": 1,
+          "size": 2048,
+          "align": 16,
+          "bufsize": 2048,
+          "typename": "StopPairsInfo",
+          "name": "stop_pairs_info",
+          "has_struct": true,
+          "meta": "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 2048, !\"air.location_index\", i32 1, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 128, !\"float4\", !\"stop_pairs\"}, !\"air.arg_type_size\", i32 2048, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"StopPairsInfo\", !\"air.arg_name\", !\"stop_pairs_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 2048,
+          "reflected_members": [
+            [
+              "stop_pairs",
+              0,
+              2048,
+              "Vector4"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        },
+        {
+          "arg": 3,
+          "slot": 2,
+          "size": 4096,
+          "align": 16,
+          "bufsize": 4096,
+          "typename": "ColorsInfo",
+          "name": "colors_info",
+          "has_struct": true,
+          "meta": "!{i32 3, !\"air.buffer\", !\"air.buffer_size\", i32 4096, !\"air.location_index\", i32 2, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 256, !\"float4\", !\"colors\"}, !\"air.arg_type_size\", i32 4096, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"ColorsInfo\", !\"air.arg_name\", !\"colors_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 4096,
+          "reflected_members": [
+            [
+              "colors",
+              0,
+              4096,
+              "Vector4"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "59c2a7f11f8fc6952a6faa004086df6902c82bb9cc1974bbc0ee165fcb8061f9",
+      "original_spirv_sha": "ea253a326fc6f1b145fde58e237679adb873a1634fe51007b56c24e2a8bfa5fe",
+      "original_msl_sha": "171e3158b88f06abd090608b8c461a81edb0fdf069e70d55f6de5256b067b736"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 199489,
+      "air_bytes": 2704,
+      "shader": "conical_gradient_uniform_fill_strip_radial.frag",
+      "entry": "imp_conical_gradient_uniform_fill_strip_radial_fragment_main",
+      "sha": "084b5169c62d692d1688306af1d8e0ba2806196fc290d1092ba4c3d6a82ab48d",
+      "stock_air_sha": "e82605549ece8772d1e13ebcec8571af07b9aeeb07847d97a7d4565970996b33",
+      "buffers": [
+        {
+          "arg": 0,
+          "slot": 0,
+          "size": 64,
+          "align": 16,
+          "bufsize": 64,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 0, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"center\", i32 8, i32 8, i32 0, !\"float2\", !\"focus\", i32 16, i32 4, i32 0, !\"float\", !\"focus_radius\", i32 20, i32 4, i32 0, !\"float\", !\"radius\", i32 24, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 28, i32 4, i32 0, !\"float\", !\"alpha\", i32 32, i32 4, i32 0, !\"float\", !\"colors_length\", i32 48, i32 16, i32 0, !\"float4\", !\"decal_border_color\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 64,
+          "reflected_members": [
+            [
+              "center",
+              0,
+              8,
+              "Point"
+            ],
+            [
+              "focus",
+              8,
+              8,
+              "Point"
+            ],
+            [
+              "focus_radius",
+              16,
+              4,
+              "Scalar"
+            ],
+            [
+              "radius",
+              20,
+              4,
+              "Scalar"
+            ],
+            [
+              "tile_mode",
+              24,
+              4,
+              "Scalar"
+            ],
+            [
+              "alpha",
+              28,
+              4,
+              "Scalar"
+            ],
+            [
+              "colors_length",
+              32,
+              4,
+              "Scalar"
+            ],
+            [
+              "_PADDING_decal_border_color_",
+              36,
+              12,
+              "Padding<12>"
+            ],
+            [
+              "decal_border_color",
+              48,
+              16,
+              "Vector4"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "545e003b79fe68b563a54746618f96114b2bb8f15f989630065309720f77c9dc",
+      "original_spirv_sha": "999f42d6f655cb00784ff496f01354a464b71dd1141031cd0e5cbdeb9c73838f",
+      "original_msl_sha": "cba09a5ddf812f545c57d72d15c95dc5f91caa57ce79a4da6649b2a422e60695"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 45345,
+      "air_bytes": 2944,
+      "shader": "fast_gradient.frag",
+      "entry": "imp_fast_gradient_fragment_main",
+      "sha": "f857595e8d04b1ed5128c0c352a37b4c2a1bc032adb72dd2d69f2546d3f777b9",
+      "stock_air_sha": "a6eaec95dde0dc9f1bceaba0afbdc1f454ce471a39ff84ff5ba32a196dada24f",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 4,
+          "align": 4,
+          "bufsize": 4,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 4, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 4, i32 0, !\"float\", !\"alpha\"}, !\"air.arg_type_size\", i32 4, !\"air.arg_type_align_size\", i32 4, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 4,
+          "reflected_members": [
+            [
+              "alpha",
+              0,
+              4,
+              "Scalar"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "8c6a54964a6ee5195dfda2b33bebd2e38d635b9b4edd558212a43ddc6b0cb2ff",
+      "original_spirv_sha": "82c7215290b1020a9ca87d797e9c5183a930016f980df299c4f26d85e0e95f6a",
+      "original_msl_sha": "9b5e68e423727a90b7b57b2a6d9632f95596375c322c582b8dce07363ee2b158"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 118641,
+      "air_bytes": 2752,
+      "shader": "fast_gradient.vert",
+      "entry": "imp_fast_gradient_vertex_main",
+      "sha": "ffbddbe351e60bf99ffd0d954b62e07133e55c85e4207ceec442c081615f0f91",
+      "stock_air_sha": "b893b0232e0e5679ebaab1c7096ffb85a415db1e2881a06d2e20b9d357fb4131",
+      "buffers": [
+        {
+          "arg": 2,
+          "slot": 0,
+          "size": 64,
+          "align": 16,
+          "bufsize": 64,
+          "typename": "FrameInfo",
+          "name": "frame_info",
+          "has_struct": true,
+          "meta": "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 64,
+          "reflected_members": [
+            [
+              "mvp",
+              0,
+              64,
+              "Matrix"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "ce8c6a3f30718c7758458f04a31412f46ca4791e754401a8f8d9c06ccd7d2033",
+      "original_spirv_sha": "56eb2ef8adfe1962138c3815193d0ff645684edb08f80fb3d38ac98f14195c03",
+      "original_msl_sha": "b9fc41a833f3480ca207473c160cefba72ec01fa45f9efb1e6c963c1ad0c166d"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 61969,
+      "air_bytes": 2736,
+      "shader": "filter_position.vert",
+      "entry": "imp_filter_position_vertex_main",
+      "sha": "22778ea79f40c540b0f4d4f7e5fff2cec8ba05af37bdf17105be35f4934afa36",
+      "stock_air_sha": "ba5f8e9a5beca4b0558a302119fe3466d58b7ad3a72bdb86032cd35e7269072e",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 64,
+          "align": 16,
+          "bufsize": 64,
+          "typename": "FrameInfo",
+          "name": "frame_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 64,
+          "reflected_members": [
+            [
+              "mvp",
+              0,
+              64,
+              "Matrix"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "1cb5b96456e3bce92d317f1d7ac31ad154618316da43e0febb31602c5e8e83e7",
+      "original_spirv_sha": "6f4f9a2141c904fe1e4a27484a1280e1a15d3ca25a785a4deeb871fb0161bff4",
+      "original_msl_sha": "9b41cbeee8823c9a17b956cdc5720e396aa9602281e26e4e9eb744ab752bdc06"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 212369,
+      "air_bytes": 2768,
+      "shader": "filter_position_uv.vert",
+      "entry": "imp_filter_position_uv_vertex_main",
+      "sha": "deb7dba66b721dcdb900b373da3a5c464d58ccb1b6cbcc617347f70b79aafe6d",
+      "stock_air_sha": "1ad4a350fc2ec97a12a5cec0743d5b316dab91f6630e9a14c4c3c200c48fd9b5",
+      "buffers": [
+        {
+          "arg": 2,
+          "slot": 0,
+          "size": 64,
+          "align": 16,
+          "bufsize": 64,
+          "typename": "FrameInfo",
+          "name": "frame_info",
+          "has_struct": true,
+          "meta": "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 64,
+          "reflected_members": [
+            [
+              "mvp",
+              0,
+              64,
+              "Matrix"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "55cba856ab9a12c57e5f8e2f73b6fc83c07c20fba332f66de54564db56f0a83a",
+      "original_spirv_sha": "71dbe5d79067e8a2c5a90d30fc0bf6819b8632445c839099f5837894312cf96c",
+      "original_msl_sha": "6d2d7dbb06cb57ed8a2c25afec4866a630fa55397d1ab3a6b1848b8b9fd00e7e"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 98353,
+      "air_bytes": 3920,
+      "shader": "gaussian.frag",
+      "entry": "imp_gaussian_fragment_main",
+      "sha": "2613d140f8395384a9953e4e550647bc1cc0d62294256ce0b9fc7f35ca1a80a2",
+      "stock_air_sha": "a8f576c952197837d101734c5f7787546a1a8e13943416bd9a7c0373ef8a5a7a",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 8,
+          "align": 4,
+          "bufsize": 8,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 8, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 4, i32 0, !\"float\", !\"unpremultiply\", i32 4, i32 4, i32 0, !\"float\", !\"sample_count\"}, !\"air.arg_type_size\", i32 8, !\"air.arg_type_align_size\", i32 4, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 8,
+          "reflected_members": [
+            [
+              "unpremultiply",
+              0,
+              4,
+              "Scalar"
+            ],
+            [
+              "sample_count",
+              4,
+              4,
+              "Scalar"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        },
+        {
+          "arg": 2,
+          "slot": 1,
+          "size": 800,
+          "align": 16,
+          "bufsize": 800,
+          "typename": "KernelSamples",
+          "name": "kernel_samples",
+          "has_struct": true,
+          "meta": "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 800, !\"air.location_index\", i32 1, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 50, !\"float4\", !\"sample_data\"}, !\"air.arg_type_size\", i32 800, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"KernelSamples\", !\"air.arg_name\", !\"kernel_samples\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 800,
+          "reflected_members": [
+            [
+              "sample_data",
+              0,
+              800,
+              "Vector4"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "04918c3b19fae1fd0cbd303f0141c651be3e6fd601e996e9a9e4df28094d9671",
+      "original_spirv_sha": "427557e77f852179d54feefbc0c3dd23935fec36cd4c0d11d76cb871de9e4efd",
+      "original_msl_sha": "d139bc23865209327842db454a0ba0812782420d855a53d3b85457e69990958d"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 161025,
+      "air_bytes": 3584,
+      "shader": "glyph_atlas.frag",
+      "entry": "imp_glyph_atlas_fragment_main",
+      "sha": "f99cc194ba81bdc1a2952f7fd55af2b562bb21cf2338c3179f8245845887bd4f",
+      "stock_air_sha": "3331e967dfa199415d14199bf7e9305a62bcbb23ad0b0eada47cd1e2931c8dbe",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 24,
+          "align": 8,
+          "bufsize": 24,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 24, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 4, i32 0, !\"float\", !\"is_color_glyph\", i32 4, i32 4, i32 0, !\"float\", !\"use_text_color\", i32 8, i32 8, i32 0, !\"half4\", !\"text_color\", i32 16, i32 4, i32 0, !\"float\", !\"text_contrast\"}, !\"air.arg_type_size\", i32 24, !\"air.arg_type_align_size\", i32 8, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 24,
+          "reflected_members": [
+            [
+              "is_color_glyph",
+              0,
+              4,
+              "Scalar"
+            ],
+            [
+              "use_text_color",
+              4,
+              4,
+              "Scalar"
+            ],
+            [
+              "text_color",
+              8,
+              8,
+              "HalfVector4"
+            ],
+            [
+              "text_contrast",
+              16,
+              4,
+              "Scalar"
+            ],
+            [
+              "_PADDING_",
+              20,
+              4,
+              "Padding<4>"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "e97252818fe7fbd2b7682849adf932e29e9e2cc0b0255b792c0947ba0dc34461",
+      "original_spirv_sha": "22588ba004541bb33127c62412ac17f731d7ed9aa65a310e1846f2d2d571fc43",
+      "original_msl_sha": "a0bf94c2d788f805cfb02bcfa75c4c7ab25919ea2008e7564c2475914b6c4dc2"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 110849,
+      "air_bytes": 2736,
+      "shader": "glyph_atlas.vert",
+      "entry": "imp_glyph_atlas_vertex_main",
+      "sha": "d33d31ed1bc82d153aeaec76133266c93c016fec67a677075163b8814ddc2ea8",
+      "stock_air_sha": "8ee9795e9bfd5c93ebfa568f293932cf9d19a6d0dd183028285aed31ded8a1d8",
+      "buffers": [
+        {
+          "arg": 2,
+          "slot": 0,
+          "size": 64,
+          "align": 16,
+          "bufsize": 64,
+          "typename": "FrameInfo",
+          "name": "frame_info",
+          "has_struct": true,
+          "meta": "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 64,
+          "reflected_members": [
+            [
+              "mvp",
+              0,
+              64,
+              "Matrix"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "27cd921d19e6d836f89858a6d0c75351ccb0aa7b5861d09ad4fb59170c12372d",
+      "original_spirv_sha": "164d63c7407cc52f8fcc5bf3994828ef81ed7faff035ebdff423162c8efa35c3",
+      "original_msl_sha": "a101fe69fe1ef82b2a585fb4c45ae363b2227c320177ece7b4f541884987497c"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 175489,
+      "air_bytes": 2944,
+      "shader": "gradient_fill.vert",
+      "entry": "imp_gradient_fill_vertex_main",
+      "sha": "6cb8d927dbe2994e229ba59f6f818950129c1d7f0cad3ad57725ba46cdd845e6",
+      "stock_air_sha": "54ad2b5a9d7dc8083eed8c2695fa313489d332fe8cdac241d35e195a55454770",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 128,
+          "align": 16,
+          "bufsize": 128,
+          "typename": "FrameInfo",
+          "name": "frame_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 128, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\", i32 64, i32 64, i32 0, !\"float4x4\", !\"matrix\"}, !\"air.arg_type_size\", i32 128, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 128,
+          "reflected_members": [
+            [
+              "mvp",
+              0,
+              64,
+              "Matrix"
+            ],
+            [
+              "matrix",
+              64,
+              64,
+              "Matrix"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "7b1a68670ca70183b1610223e113da154e9d56f116a8d185f430178d93a60dba",
+      "original_spirv_sha": "83739a3b222c901c2b614e44f7c567919e49daba70957130d81208a91316bc2e",
+      "original_msl_sha": "81ee7a1c3ac252c33d14593f2578969660f91184c19014b503be23caf212c75f"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 202193,
+      "air_bytes": 3968,
+      "shader": "linear_gradient_fill.frag",
+      "entry": "imp_linear_gradient_fill_fragment_main",
+      "sha": "6d260106f3204000d8bfc4a8701c287edebbfda07c3ff0f64e6c8520fe28431e",
+      "stock_air_sha": "b01d9cf92f4f261f4833aaeb11b3bd392073f3bd5f058107895d6db227e323e6",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 64,
+          "align": 16,
+          "bufsize": 64,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"start_point\", i32 8, i32 8, i32 0, !\"float2\", !\"end_point\", i32 16, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 32, i32 16, i32 0, !\"float4\", !\"decal_border_color\", i32 48, i32 4, i32 0, !\"float\", !\"alpha\", i32 56, i32 8, i32 0, !\"float2\", !\"half_texel\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 64,
+          "reflected_members": [
+            [
+              "start_point",
+              0,
+              8,
+              "Point"
+            ],
+            [
+              "end_point",
+              8,
+              8,
+              "Point"
+            ],
+            [
+              "tile_mode",
+              16,
+              4,
+              "Scalar"
+            ],
+            [
+              "_PADDING_decal_border_color_",
+              20,
+              12,
+              "Padding<12>"
+            ],
+            [
+              "decal_border_color",
+              32,
+              16,
+              "Vector4"
+            ],
+            [
+              "alpha",
+              48,
+              4,
+              "Scalar"
+            ],
+            [
+              "_PADDING_half_texel_",
+              52,
+              4,
+              "Padding<4>"
+            ],
+            [
+              "half_texel",
+              56,
+              8,
+              "Point"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "979e00cdf945745385cc1ad00921ce6fd12c167ca589ba608980df36a815b8de",
+      "original_spirv_sha": "88fa920884e19ccef736a8f818d5183cb38eb1da1f7bad6608e92ecfff0bd279",
+      "original_msl_sha": "b8811fea7338cfce6dadd347b57d8b6c881f783567b04f005dda45fed2be8388"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 139217,
+      "air_bytes": 4016,
+      "shader": "linear_gradient_uniform_fill.frag",
+      "entry": "imp_linear_gradient_uniform_fill_fragment_main",
+      "sha": "bedacc80bad4aa729788adc12e5614b25726984c8d3d98feadc5483a0179fda8",
+      "stock_air_sha": "b81d63bf2512f0a3166edceb55fddd74c78eb6c3cef4dc17f5295c6e9fc789da",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 48,
+          "align": 16,
+          "bufsize": 48,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 48, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"start_point\", i32 8, i32 8, i32 0, !\"float2\", !\"start_to_end\", i32 16, i32 4, i32 0, !\"float\", !\"alpha\", i32 20, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 24, i32 4, i32 0, !\"float\", !\"colors_length\", i32 28, i32 4, i32 0, !\"float\", !\"inverse_dot_start_to_end\", i32 32, i32 16, i32 0, !\"float4\", !\"decal_border_color\"}, !\"air.arg_type_size\", i32 48, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 48,
+          "reflected_members": [
+            [
+              "start_point",
+              0,
+              8,
+              "Point"
+            ],
+            [
+              "start_to_end",
+              8,
+              8,
+              "Point"
+            ],
+            [
+              "alpha",
+              16,
+              4,
+              "Scalar"
+            ],
+            [
+              "tile_mode",
+              20,
+              4,
+              "Scalar"
+            ],
+            [
+              "colors_length",
+              24,
+              4,
+              "Scalar"
+            ],
+            [
+              "inverse_dot_start_to_end",
+              28,
+              4,
+              "Scalar"
+            ],
+            [
+              "decal_border_color",
+              32,
+              16,
+              "Vector4"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        },
+        {
+          "arg": 2,
+          "slot": 1,
+          "size": 2048,
+          "align": 16,
+          "bufsize": 2048,
+          "typename": "StopPairsInfo",
+          "name": "stop_pairs_info",
+          "has_struct": true,
+          "meta": "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 2048, !\"air.location_index\", i32 1, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 128, !\"float4\", !\"stop_pairs\"}, !\"air.arg_type_size\", i32 2048, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"StopPairsInfo\", !\"air.arg_name\", !\"stop_pairs_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 2048,
+          "reflected_members": [
+            [
+              "stop_pairs",
+              0,
+              2048,
+              "Vector4"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        },
+        {
+          "arg": 3,
+          "slot": 2,
+          "size": 4096,
+          "align": 16,
+          "bufsize": 4096,
+          "typename": "ColorsInfo",
+          "name": "colors_info",
+          "has_struct": true,
+          "meta": "!{i32 3, !\"air.buffer\", !\"air.buffer_size\", i32 4096, !\"air.location_index\", i32 2, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 256, !\"float4\", !\"colors\"}, !\"air.arg_type_size\", i32 4096, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"ColorsInfo\", !\"air.arg_name\", !\"colors_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 4096,
+          "reflected_members": [
+            [
+              "colors",
+              0,
+              4096,
+              "Vector4"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "568605b87107cfe1221062df5974623ee00eb94e23a4f9a5c503d7fca2e3d8cc",
+      "original_spirv_sha": "d96018783e11adee1f436eb09a44ca42b0874a538fcbcc29f845e73ac2f4673a",
+      "original_msl_sha": "77e3ba882f304a11d084abc92dbe122e03325f7814efd2fb85033cf99c292758"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 73009,
+      "air_bytes": 3184,
+      "shader": "linear_to_srgb_filter.frag",
+      "entry": "imp_linear_to_srgb_filter_fragment_main",
+      "sha": "b01360007cf731824da33f5fa25c54835421b146f6388904c9b6b26f8d438950",
+      "stock_air_sha": "36987bc3948e82651c3a9982dd4a04e6c16e73d2e97cd5c0ff9909dadf415ce4",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 2,
+          "align": 2,
+          "bufsize": 2,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 2, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 2, i32 0, !\"half\", !\"input_alpha\"}, !\"air.arg_type_size\", i32 2, !\"air.arg_type_align_size\", i32 2, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 2,
+          "reflected_members": [
+            [
+              "input_alpha",
+              0,
+              2,
+              "Half"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "f3cd1a6340522f7fdd5b7edb8ed70da6e145833b4f2668548773893aa7116013",
+      "original_spirv_sha": "0f6dea2a62b087036d566e99a7ee356c02999666674ee8f747a72eab3599df5b",
+      "original_msl_sha": "2eaa2d948c1385d1dbeef29ba24528a812e29d162ab12983a35c9cb52a4a9f01"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 152929,
+      "air_bytes": 4048,
+      "shader": "morphology_filter.frag",
+      "entry": "imp_morphology_filter_fragment_main",
+      "sha": "4899a6adafb5a4c9ba1b4a20cb4b56603a3c50cca036e06abc6feabb1aefbb2f",
+      "stock_air_sha": "d5fc034934598c1c132ceb8b5f4952f1f0668d1c6762b270e5e35339b4a0c07f",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 16,
+          "align": 4,
+          "bufsize": 16,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 16, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 4, i32 0, !\"half2\", !\"uv_offset\", i32 4, i32 2, i32 0, !\"half\", !\"radius\", i32 8, i32 4, i32 0, !\"float\", !\"morph_type\", i32 12, i32 4, i32 0, !\"float\", !\"supports_decal_sampler_address_mode\"}, !\"air.arg_type_size\", i32 16, !\"air.arg_type_align_size\", i32 4, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 16,
+          "reflected_members": [
+            [
+              "uv_offset",
+              0,
+              4,
+              "HalfVector2"
+            ],
+            [
+              "radius",
+              4,
+              2,
+              "Half"
+            ],
+            [
+              "_PADDING_morph_type_",
+              6,
+              2,
+              "Padding<2>"
+            ],
+            [
+              "morph_type",
+              8,
+              4,
+              "Scalar"
+            ],
+            [
+              "supports_decal_sampler_address_mode",
+              12,
+              4,
+              "Scalar"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "81a09e7b817bb22e2bf382e174d674930ea7bd7035b236f421d64f1494a9874d",
+      "original_spirv_sha": "7309ff20d80ff5d31047a483c61f3ba5c0b19056a93dfac201f8b0250259b93f",
+      "original_msl_sha": "dcc44cc6e40ef6d68bd5b6aec38584c2a591833192ad130481c646051fc6bb60"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 13633,
+      "air_bytes": 5008,
+      "shader": "porter_duff_blend.frag",
+      "entry": "imp_porter_duff_blend_fragment_main",
+      "sha": "b00cd011e2e2c77e6de7d0a301c5b6d8126500576316e9b04fafc56a0652d516",
+      "stock_air_sha": "60f677ba47fda1810155cf081255bd43e9aa4ed0cfe6d6aba3a1a6bd79e5d293",
+      "buffers": [
+        {
+          "arg": 2,
+          "slot": 0,
+          "size": 48,
+          "align": 16,
+          "bufsize": 48,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 48, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 0, !\"float4\", !\"input_alpha_output_alpha_tmx_tmy\", i32 16, i32 16, i32 0, !\"float4\", !\"source_rect\", i32 32, i32 4, i32 0, !\"float\", !\"use_strict_source_rect\"}, !\"air.arg_type_size\", i32 48, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 48,
+          "reflected_members": [
+            [
+              "input_alpha_output_alpha_tmx_tmy",
+              0,
+              16,
+              "Vector4"
+            ],
+            [
+              "source_rect",
+              16,
+              16,
+              "Vector4"
+            ],
+            [
+              "use_strict_source_rect",
+              32,
+              4,
+              "Scalar"
+            ],
+            [
+              "_PADDING_",
+              36,
+              12,
+              "Padding<12>"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "e31382559427d511754d6c6edc4589d162eca502127524aa5dbc81bb861726fe",
+      "original_spirv_sha": "bf105ec7db7bacc2462c9082c0269093617b468e70e5a1c524ccb361bb59846c",
+      "original_msl_sha": "1c37dab44827e592d113328992370ff5f927d463b5f3df03ea36f9b7bd2ce16c"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 206161,
+      "air_bytes": 3024,
+      "shader": "porter_duff_blend.vert",
+      "entry": "imp_porter_duff_blend_vertex_main",
+      "sha": "b66fc9dfb531f1fad1fb31c7811ebcc71e7d052d95f0ce13f3db4f2ca19bb5b5",
+      "stock_air_sha": "a3241af72576ee970c7fdff3a6e21edafc7ba799204fdb77ca7eb745be504c46",
+      "buffers": [
+        {
+          "arg": 3,
+          "slot": 0,
+          "size": 64,
+          "align": 16,
+          "bufsize": 64,
+          "typename": "FrameInfo",
+          "name": "frame_info",
+          "has_struct": true,
+          "meta": "!{i32 3, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 64,
+          "reflected_members": [
+            [
+              "mvp",
+              0,
+              64,
+              "Matrix"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "43023da8d2bf59ade8ae9fd29021323e69b0722e3294d968a8f01699d5353598",
+      "original_spirv_sha": "9bd303d7c2aabc53f66cfea3b48af0eaefc58e38a7737123fb530b1ea77d6f1c",
+      "original_msl_sha": "fd1cf41b74c25e6cf9cd65fdc1309e985e9bf38ab959a4f5871d354d2889697b"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 178433,
+      "air_bytes": 4080,
+      "shader": "radial_gradient_fill.frag",
+      "entry": "imp_radial_gradient_fill_fragment_main",
+      "sha": "79efb4c1892807803c861620cddc8caa5f3fc720acd7e3009a2d5989902b3c34",
+      "stock_air_sha": "548413c1ae849d19c5f1c1d5106025254e90a5d79f72430eb49e7fabcc540f2c",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 48,
+          "align": 16,
+          "bufsize": 48,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 48, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"center\", i32 8, i32 4, i32 0, !\"float\", !\"radius\", i32 12, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 16, i32 16, i32 0, !\"float4\", !\"decal_border_color\", i32 32, i32 4, i32 0, !\"float\", !\"alpha\", i32 40, i32 8, i32 0, !\"float2\", !\"half_texel\"}, !\"air.arg_type_size\", i32 48, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 48,
+          "reflected_members": [
+            [
+              "center",
+              0,
+              8,
+              "Point"
+            ],
+            [
+              "radius",
+              8,
+              4,
+              "Scalar"
+            ],
+            [
+              "tile_mode",
+              12,
+              4,
+              "Scalar"
+            ],
+            [
+              "decal_border_color",
+              16,
+              16,
+              "Vector4"
+            ],
+            [
+              "alpha",
+              32,
+              4,
+              "Scalar"
+            ],
+            [
+              "_PADDING_half_texel_",
+              36,
+              4,
+              "Padding<4>"
+            ],
+            [
+              "half_texel",
+              40,
+              8,
+              "Point"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "0f7f435e6e034da3d544a4d82148894f3eee790439d4a89a17cdb481217b3d51",
+      "original_spirv_sha": "043be181969b496ea1dfb160845809cc6ab50c19aea0ed0196dabaf706274be4",
+      "original_msl_sha": "d4367bd2cd017c8ccb41e499768c875a1d18084b2bbaf3e6396768de210d8cd2"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 106753,
+      "air_bytes": 4096,
+      "shader": "radial_gradient_uniform_fill.frag",
+      "entry": "imp_radial_gradient_uniform_fill_fragment_main",
+      "sha": "cbe483d6b4d262e084b7fd1436ca746fc3102f8cce7356fe8c91ec5a026af64c",
+      "stock_air_sha": "51db26017e9e1aa769fb5ccf3317d27d54ea2a0b5989ffec0ac26797d3dcc9ca",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 48,
+          "align": 16,
+          "bufsize": 48,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 48, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"center\", i32 8, i32 4, i32 0, !\"float\", !\"radius\", i32 12, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 16, i32 4, i32 0, !\"float\", !\"alpha\", i32 20, i32 4, i32 0, !\"float\", !\"colors_length\", i32 32, i32 16, i32 0, !\"float4\", !\"decal_border_color\"}, !\"air.arg_type_size\", i32 48, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 48,
+          "reflected_members": [
+            [
+              "center",
+              0,
+              8,
+              "Point"
+            ],
+            [
+              "radius",
+              8,
+              4,
+              "Scalar"
+            ],
+            [
+              "tile_mode",
+              12,
+              4,
+              "Scalar"
+            ],
+            [
+              "alpha",
+              16,
+              4,
+              "Scalar"
+            ],
+            [
+              "colors_length",
+              20,
+              4,
+              "Scalar"
+            ],
+            [
+              "_PADDING_decal_border_color_",
+              24,
+              8,
+              "Padding<8>"
+            ],
+            [
+              "decal_border_color",
+              32,
+              16,
+              "Vector4"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        },
+        {
+          "arg": 2,
+          "slot": 1,
+          "size": 2048,
+          "align": 16,
+          "bufsize": 2048,
+          "typename": "StopPairsInfo",
+          "name": "stop_pairs_info",
+          "has_struct": true,
+          "meta": "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 2048, !\"air.location_index\", i32 1, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 128, !\"float4\", !\"stop_pairs\"}, !\"air.arg_type_size\", i32 2048, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"StopPairsInfo\", !\"air.arg_name\", !\"stop_pairs_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 2048,
+          "reflected_members": [
+            [
+              "stop_pairs",
+              0,
+              2048,
+              "Vector4"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        },
+        {
+          "arg": 3,
+          "slot": 2,
+          "size": 4096,
+          "align": 16,
+          "bufsize": 4096,
+          "typename": "ColorsInfo",
+          "name": "colors_info",
+          "has_struct": true,
+          "meta": "!{i32 3, !\"air.buffer\", !\"air.buffer_size\", i32 4096, !\"air.location_index\", i32 2, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 256, !\"float4\", !\"colors\"}, !\"air.arg_type_size\", i32 4096, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"ColorsInfo\", !\"air.arg_name\", !\"colors_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 4096,
+          "reflected_members": [
+            [
+              "colors",
+              0,
+              4096,
+              "Vector4"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "be241ac2c2763a1bdfa6eb6d2d1f32e3764985ec5d5678e4b8be5895a9dd2285",
+      "original_spirv_sha": "5517277153f02c3096144dfb881f5ac0923bebcde4c884c21c9941e51f0cfdb0",
+      "original_msl_sha": "d0daaba430d329352c03728a7b143bf2f7509d4ad0dd4764288481b95f56c329"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 149473,
+      "air_bytes": 3456,
+      "shader": "rrect_blur.frag",
+      "entry": "imp_rrect_blur_fragment_main",
+      "sha": "32dead0ec8b40d5a97b4ef5ad1bd3ad15a08996ea521d34996188d73269a8c13",
+      "stock_air_sha": "7c7507e4f76fb4a087fc82604379c6b893aefbcf587822fd1b5ce8967335e9a1",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 64,
+          "align": 16,
+          "bufsize": 64,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 0, !\"float4\", !\"color\", i32 16, i32 16, i32 0, !\"float4\", !\"center_adjust\", i32 32, i32 16, i32 0, !\"float3\", !\"r1_exponent_exponentInv\", i32 48, i32 16, i32 0, !\"float3\", !\"sInv_minEdge_scale\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 64,
+          "reflected_members": [
+            [
+              "color",
+              0,
+              16,
+              "Vector4"
+            ],
+            [
+              "center_adjust",
+              16,
+              16,
+              "Vector4"
+            ],
+            [
+              "r1_exponent_exponentInv",
+              32,
+              12,
+              "Vector3"
+            ],
+            [
+              "_PADDING_sInv_minEdge_scale_",
+              44,
+              4,
+              "Padding<4>"
+            ],
+            [
+              "sInv_minEdge_scale",
+              48,
+              12,
+              "Vector3"
+            ],
+            [
+              "_PADDING_",
+              60,
+              4,
+              "Padding<4>"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "c3add739074065d20230a76247085c8dbaa9861e97ebee811f230d49e0f5b6b8",
+      "original_spirv_sha": "478a041839ff404e91cbb15aede1ad577358aaa40c5b4cfca43174f12fa47f38",
+      "original_msl_sha": "3a1d0f48d44fc5aa0185b4390df6cc3491b53ecb6545e5ed05564f0d6be7215b"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 221409,
+      "air_bytes": 2736,
+      "shader": "rrect_like_blur.vert",
+      "entry": "imp_rrect_like_blur_vertex_main",
+      "sha": "b5f6a240c0f9c612b6e8e0b6e94a798e3a866a87f47eac219cac6cacc3db4052",
+      "stock_air_sha": "3fb71cb159856095394a53766541880bf3d4e548995cf6562f228e33daf20f82",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 64,
+          "align": 16,
+          "bufsize": 64,
+          "typename": "FrameInfo",
+          "name": "frame_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 64,
+          "reflected_members": [
+            [
+              "mvp",
+              0,
+              64,
+              "Matrix"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "4b0b350713be7bc4a29190589a3b4ce36ec59a16b444f8b5a39ff3bdbe4c1872",
+      "original_spirv_sha": "30fec0c206ae4d6b47fefc46a0ffd430795a1faaa42bb9be8ac320accf54fdbe",
+      "original_msl_sha": "9b1b215d9f823873ad5da180dbc97f50f64ac76f09c6fc63adb38d482036ec38"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 57713,
+      "air_bytes": 4256,
+      "shader": "rsuperellipse_blur.frag",
+      "entry": "imp_rsuperellipse_blur_fragment_main",
+      "sha": "0ff4f95d20993e6a0bd6d21168ec1068cf1fd49ef8d6f247fec296d2246b2a0e",
+      "stock_air_sha": "ffae6febee353ee13e8f283acbf4103d0f15c8200bf1d04936df41a4413a07df",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 144,
+          "align": 16,
+          "bufsize": 144,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 144, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 0, !\"float4\", !\"color\", i32 16, i32 16, i32 0, !\"float4\", !\"center_adjust\", i32 32, i32 16, i32 0, !\"float3\", !\"r1_exponent_exponentInv\", i32 48, i32 16, i32 0, !\"float3\", !\"sInv_minEdge_scale\", i32 64, i32 16, i32 0, !\"float4\", !\"halfAxes_retractionDepth\", i32 80, i32 16, i32 0, !\"float4\", !\"infoTop\", i32 96, i32 16, i32 0, !\"float4\", !\"infoRight\", i32 112, i32 16, i32 0, !\"float4\", !\"polyTop\", i32 128, i32 16, i32 0, !\"float4\", !\"polyRight\"}, !\"air.arg_type_size\", i32 144, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 144,
+          "reflected_members": [
+            [
+              "color",
+              0,
+              16,
+              "Vector4"
+            ],
+            [
+              "center_adjust",
+              16,
+              16,
+              "Vector4"
+            ],
+            [
+              "r1_exponent_exponentInv",
+              32,
+              12,
+              "Vector3"
+            ],
+            [
+              "_PADDING_sInv_minEdge_scale_",
+              44,
+              4,
+              "Padding<4>"
+            ],
+            [
+              "sInv_minEdge_scale",
+              48,
+              12,
+              "Vector3"
+            ],
+            [
+              "_PADDING_halfAxes_retractionDepth_",
+              60,
+              4,
+              "Padding<4>"
+            ],
+            [
+              "halfAxes_retractionDepth",
+              64,
+              16,
+              "Vector4"
+            ],
+            [
+              "infoTop",
+              80,
+              16,
+              "Vector4"
+            ],
+            [
+              "infoRight",
+              96,
+              16,
+              "Vector4"
+            ],
+            [
+              "polyTop",
+              112,
+              16,
+              "Vector4"
+            ],
+            [
+              "polyRight",
+              128,
+              16,
+              "Vector4"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "b1a3026959437329a1fb226cc7eca7fd3b109805375e334e8ef369f3c7ffca44",
+      "original_spirv_sha": "b48e9eedcd47f5f3d814a93773c42cea88676a025c102017799537eedaafa8c3",
+      "original_msl_sha": "ca45d2b4cfa50da8ce13d1ab78032d097c2491d61eb72a8fa937cd487501e088"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 164609,
+      "air_bytes": 2736,
+      "shader": "runtime_effect.vert",
+      "entry": "imp_runtime_effect_vertex_main",
+      "sha": "560baa02d05b237c9496047be38046edc4e606fb601220c1e69e1b61f9565055",
+      "stock_air_sha": "05293f00ca8596d57d46dbe47e660f9401044a9804b40780de3c7671d6bbc1db",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 64,
+          "align": 16,
+          "bufsize": 64,
+          "typename": "FrameInfo",
+          "name": "frame_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 64,
+          "reflected_members": [
+            [
+              "mvp",
+              0,
+              64,
+              "Matrix"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "2881ef7a4e2ae97f77df286244f33d6147cedf1bda033a79dc5e61a5818e96e8",
+      "original_spirv_sha": "7c582ae76ac9dcf66f4800ac796e3fbba4fa8687adffda13d60e9a169a792ba1",
+      "original_msl_sha": "8360633c8f21b8635f0ba460b404d65fa046bbe51623d1e8f4319d1c7c24b9aa"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 66929,
+      "air_bytes": 2768,
+      "shader": "shadow_vertices.frag",
+      "entry": "imp_shadow_vertices_fragment_main",
+      "sha": "7b9eb550d3abc6df5624a75cb1b7c9e9db9a9a10301bd695a9297340b7794df0",
+      "stock_air_sha": "f9f6a3f4692aa9a21ade830b3472e774acfaee2fda540889c42856c8f86174cd",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 8,
+          "align": 8,
+          "bufsize": 8,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 8, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"half4\", !\"shadow_color\"}, !\"air.arg_type_size\", i32 8, !\"air.arg_type_align_size\", i32 8, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 8,
+          "reflected_members": [
+            [
+              "shadow_color",
+              0,
+              8,
+              "HalfVector4"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "20fadc1fc27f8789e1a282557db8a56fac9cd6599ef60489af617209659f698a",
+      "original_spirv_sha": "cae596387c4029ca00c43cebff69961945f012fec9a3e2edce7165412249814d",
+      "original_msl_sha": "98f5bd1756fd8fed2e1632e55a6e644943850f56b830654a8248349b53420bbd"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 42561,
+      "air_bytes": 2784,
+      "shader": "shadow_vertices.vert",
+      "entry": "imp_shadow_vertices_vertex_main",
+      "sha": "cfb18fe1a64c6792fe973fff201bdc9010bae435e7704f73c333456697b0d5cc",
+      "stock_air_sha": "aedd90f7f3d548f52a84eb7033bdf8ed00c57711088bdaa194d30e3763fcac3f",
+      "buffers": [
+        {
+          "arg": 2,
+          "slot": 0,
+          "size": 64,
+          "align": 16,
+          "bufsize": 64,
+          "typename": "FrameInfo",
+          "name": "frame_info",
+          "has_struct": true,
+          "meta": "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 64,
+          "reflected_members": [
+            [
+              "mvp",
+              0,
+              64,
+              "Matrix"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "2412b074e397ccb615373fffd1f8f96d27ae908aeb880283ef07e50a7116370f",
+      "original_spirv_sha": "c006c6809490eeafab0f9f38cbe973ed9bdf5d004fa657ccf517d8c0b5b62de9",
+      "original_msl_sha": "9fc01fe97c685c5a96c1f356dd0acb897b63f16ad1efc5cd7915659093bb0666"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 182513,
+      "air_bytes": 2368,
+      "shader": "solid_fill.frag",
+      "entry": "imp_solid_fill_fragment_main",
+      "sha": "2e269af3a5a5f894725161e5bdeaa830d7e3144dc39e6c7860f9f5c3bd538054",
+      "stock_air_sha": "0687291abeaffe7a43585d061e910ae15e2335f1c3155a966ebcb1763d317518",
+      "buffers": [
+        {
+          "arg": 0,
+          "slot": 0,
+          "size": 16,
+          "align": 16,
+          "bufsize": 16,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 0, !\"air.buffer\", !\"air.buffer_size\", i32 16, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 0, !\"float4\", !\"color\"}, !\"air.arg_type_size\", i32 16, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 16,
+          "reflected_members": [
+            [
+              "color",
+              0,
+              16,
+              "Vector4"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "7770563bd5571c725741e3d6df25e61a5658b476aa1e6e5ecc771583949529ec",
+      "original_spirv_sha": "4b0264cb237c7d360f4b3de585dab7a9bb74e8d192eb058e9db40fe4de63d6fe",
+      "original_msl_sha": "8783f8bf5c92e96e0f22cc5df3ed5c156183787e98bc1c1723a14e82b5ed3598"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 32033,
+      "air_bytes": 2672,
+      "shader": "solid_fill.vert",
+      "entry": "imp_solid_fill_vertex_main",
+      "sha": "431f29c72ab568253e559b4d23df91a157c7e97d75c8781909feed0a7666c416",
+      "stock_air_sha": "a397b004929813636c83ca0a8258e1f55344da05faf95f13cddfd4a318eee9fe",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 64,
+          "align": 16,
+          "bufsize": 64,
+          "typename": "FrameInfo",
+          "name": "frame_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 64,
+          "reflected_members": [
+            [
+              "mvp",
+              0,
+              64,
+              "Matrix"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "32039f8a1aaa54d55eab034bc6f0c5df70c85fb28a1afd7fdf71323c07b6eb95",
+      "original_spirv_sha": "5ae4d82170d5a1668516db22548252b3b6464464f86bb74568b47ca80bca115e",
+      "original_msl_sha": "fedee351328acb2dcb27ebba6ef6a4a12864375ddc58af2c0e3b896c394ce613"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 209185,
+      "air_bytes": 3184,
+      "shader": "srgb_to_linear_filter.frag",
+      "entry": "imp_srgb_to_linear_filter_fragment_main",
+      "sha": "2f05f268db2d04c1f97fbc0c41f11415613e7eb5414c3ed342c5820789726f0f",
+      "stock_air_sha": "d8037c149d8f7d987d46bffef11a8772b15ecf6b58ac7a84e1317dc2ded34cb1",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 2,
+          "align": 2,
+          "bufsize": 2,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 2, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 2, i32 0, !\"half\", !\"input_alpha\"}, !\"air.arg_type_size\", i32 2, !\"air.arg_type_align_size\", i32 2, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 2,
+          "reflected_members": [
+            [
+              "input_alpha",
+              0,
+              2,
+              "Half"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "d1c116125de8cf8018a2dd171f1baee6c29fabea73e5b63dd2076449f8bd7aa1",
+      "original_spirv_sha": "e391caf1c1907875499e0d22ed863e3d2db942c1dd068bdb1cd43a7470ab4b39",
+      "original_msl_sha": "5512d7357c60e1530c4c443ffc91539b0d81ef228c357b602fc188aca745c81c"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 156977,
+      "air_bytes": 4048,
+      "shader": "sweep_gradient_fill.frag",
+      "entry": "imp_sweep_gradient_fill_fragment_main",
+      "sha": "b7ebcc83873f1a61dcbfe703eca15e227ddec0a27475827706fd5e9f5015b415",
+      "stock_air_sha": "5e7a89886eb6aa704f59a96992f431443ce8292192148c125fb955dce46c1ae7",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 64,
+          "align": 16,
+          "bufsize": 64,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"center\", i32 8, i32 4, i32 0, !\"float\", !\"bias0\", i32 12, i32 4, i32 0, !\"float\", !\"scale\", i32 16, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 32, i32 16, i32 0, !\"float4\", !\"decal_border_color\", i32 48, i32 4, i32 0, !\"float\", !\"alpha\", i32 56, i32 8, i32 0, !\"float2\", !\"half_texel\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 64,
+          "reflected_members": [
+            [
+              "center",
+              0,
+              8,
+              "Point"
+            ],
+            [
+              "bias",
+              8,
+              4,
+              "Scalar"
+            ],
+            [
+              "scale",
+              12,
+              4,
+              "Scalar"
+            ],
+            [
+              "tile_mode",
+              16,
+              4,
+              "Scalar"
+            ],
+            [
+              "_PADDING_decal_border_color_",
+              20,
+              12,
+              "Padding<12>"
+            ],
+            [
+              "decal_border_color",
+              32,
+              16,
+              "Vector4"
+            ],
+            [
+              "alpha",
+              48,
+              4,
+              "Scalar"
+            ],
+            [
+              "_PADDING_half_texel_",
+              52,
+              4,
+              "Padding<4>"
+            ],
+            [
+              "half_texel",
+              56,
+              8,
+              "Point"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "c82dedfdfa1430b884caf90099bd9c6e6c00ec103694399e9822bfc2e48bb9e0",
+      "original_spirv_sha": "3bd99ab3f3697ac1df9e5fee90a0c8e235edfc5b5cd335ca88c37af64850f422",
+      "original_msl_sha": "b5f8744cb9d795ead837fd5b6fa7e6e82d02c933ea3e7a69e1536ed47b51aac7"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 79841,
+      "air_bytes": 4064,
+      "shader": "sweep_gradient_uniform_fill.frag",
+      "entry": "imp_sweep_gradient_uniform_fill_fragment_main",
+      "sha": "d23763b94c88652e2f675f60545c5097d4dabb863df0293e04e630212f98665f",
+      "stock_air_sha": "ccc2700ee92a685fffae41e0e4b7de0382c5e8cd327b0b6eb0b7b8ee359f8f35",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 48,
+          "align": 16,
+          "bufsize": 48,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 48, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"center\", i32 8, i32 4, i32 0, !\"float\", !\"bias0\", i32 12, i32 4, i32 0, !\"float\", !\"scale\", i32 16, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 20, i32 4, i32 0, !\"float\", !\"alpha\", i32 24, i32 4, i32 0, !\"float\", !\"colors_length\", i32 32, i32 16, i32 0, !\"float4\", !\"decal_border_color\"}, !\"air.arg_type_size\", i32 48, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 48,
+          "reflected_members": [
+            [
+              "center",
+              0,
+              8,
+              "Point"
+            ],
+            [
+              "bias",
+              8,
+              4,
+              "Scalar"
+            ],
+            [
+              "scale",
+              12,
+              4,
+              "Scalar"
+            ],
+            [
+              "tile_mode",
+              16,
+              4,
+              "Scalar"
+            ],
+            [
+              "alpha",
+              20,
+              4,
+              "Scalar"
+            ],
+            [
+              "colors_length",
+              24,
+              4,
+              "Scalar"
+            ],
+            [
+              "_PADDING_decal_border_color_",
+              28,
+              4,
+              "Padding<4>"
+            ],
+            [
+              "decal_border_color",
+              32,
+              16,
+              "Vector4"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        },
+        {
+          "arg": 2,
+          "slot": 1,
+          "size": 2048,
+          "align": 16,
+          "bufsize": 2048,
+          "typename": "StopPairsInfo",
+          "name": "stop_pairs_info",
+          "has_struct": true,
+          "meta": "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 2048, !\"air.location_index\", i32 1, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 128, !\"float4\", !\"stop_pairs\"}, !\"air.arg_type_size\", i32 2048, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"StopPairsInfo\", !\"air.arg_name\", !\"stop_pairs_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 2048,
+          "reflected_members": [
+            [
+              "stop_pairs",
+              0,
+              2048,
+              "Vector4"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        },
+        {
+          "arg": 3,
+          "slot": 2,
+          "size": 4096,
+          "align": 16,
+          "bufsize": 4096,
+          "typename": "ColorsInfo",
+          "name": "colors_info",
+          "has_struct": true,
+          "meta": "!{i32 3, !\"air.buffer\", !\"air.buffer_size\", i32 4096, !\"air.location_index\", i32 2, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 256, !\"float4\", !\"colors\"}, !\"air.arg_type_size\", i32 4096, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"ColorsInfo\", !\"air.arg_name\", !\"colors_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 4096,
+          "reflected_members": [
+            [
+              "colors",
+              0,
+              4096,
+              "Vector4"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "2b617ae2e8e177289a297f5a755b241936f8909197416783a825112a5622f585",
+      "original_spirv_sha": "5dd14b57d81ebe751c951294b7e6451dad194f749a18f0efacd9bcbc8d1d3987",
+      "original_msl_sha": "2b42015d47742b9261fbfac871ae9154ee652ab9e8d3fd20542f4f453daab5dc"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 69697,
+      "air_bytes": 3312,
+      "shader": "texture_downsample.frag",
+      "entry": "imp_texture_downsample_fragment_main",
+      "sha": "c3111a5b90d9baced7b2945cf57cc85664292ddbcbf8437b72102a7f0c0254c7",
+      "stock_air_sha": "09bd221f24ebe64f59d9765eb79349610d6c48a930b1e4deb60c56d5f3581e9c",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 16,
+          "align": 8,
+          "bufsize": 16,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 16, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 4, i32 0, !\"float\", !\"edge\", i32 4, i32 4, i32 0, !\"float\", !\"ratio\", i32 8, i32 8, i32 0, !\"float2\", !\"pixel_size\"}, !\"air.arg_type_size\", i32 16, !\"air.arg_type_align_size\", i32 8, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 16,
+          "reflected_members": [
+            [
+              "edge",
+              0,
+              4,
+              "Scalar"
+            ],
+            [
+              "ratio",
+              4,
+              4,
+              "Scalar"
+            ],
+            [
+              "pixel_size",
+              8,
+              8,
+              "Point"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "ed5d23a05aa822caa30381d1ea6e5aeacb8aefa48273eba12845ca28b4a84567",
+      "original_spirv_sha": "f2c47e9444f4ba498b115718a71fa72b8f883a210044657bfa97c9bb603c4556",
+      "original_msl_sha": "abd5fa24b0498f8228cc795a4a23e9e2bc8666573f7c9a325eef7d9538fd4e9d"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 135425,
+      "air_bytes": 3792,
+      "shader": "texture_downsample_bounded.frag",
+      "entry": "imp_texture_downsample_bounded_fragment_main",
+      "sha": "92d3a435de1b9eeb4ef78f48fb9c9a542238c36fe8788a99e539b42fc6e82e57",
+      "stock_air_sha": "37b23243bb17b41d0df82b638bee7eee2336be21a2a9317eadc547e4766075b4",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 16,
+          "align": 8,
+          "bufsize": 16,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 16, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 4, i32 0, !\"float\", !\"edge\", i32 4, i32 4, i32 0, !\"float\", !\"ratio\", i32 8, i32 8, i32 0, !\"float2\", !\"pixel_size\"}, !\"air.arg_type_size\", i32 16, !\"air.arg_type_align_size\", i32 8, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 16,
+          "reflected_members": [
+            [
+              "edge",
+              0,
+              4,
+              "Scalar"
+            ],
+            [
+              "ratio",
+              4,
+              4,
+              "Scalar"
+            ],
+            [
+              "pixel_size",
+              8,
+              8,
+              "Point"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        },
+        {
+          "arg": 2,
+          "slot": 1,
+          "size": 64,
+          "align": 16,
+          "bufsize": 64,
+          "typename": "BoundInfo",
+          "name": "bound_info",
+          "has_struct": true,
+          "meta": "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 1, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"quad_line_params\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"BoundInfo\", !\"air.arg_name\", !\"bound_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 64,
+          "reflected_members": [
+            [
+              "quad_line_params",
+              0,
+              64,
+              "Matrix"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "f8bd60ea7fc22b47a03150387d330214936ca9659d050396bab11462230ca2f6",
+      "original_spirv_sha": "15737eb560e425f729566ce0486d97fbb5aac052bf83eb0beaa88d711332dce0",
+      "original_msl_sha": "4fcf158f280d8936f0f502ec27d5b0dbd33795dbbcfe868ee040524bcca29224"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 187633,
+      "air_bytes": 3408,
+      "shader": "texture_downsample_gles.frag",
+      "entry": "imp_texture_downsample_gles_fragment_main",
+      "sha": "ba0d1f442a9606e7d61aac7314d6ae2f5eb8f855893ecccd0c62eff4cbfeb2d1",
+      "stock_air_sha": "c4feea52971a92ae598094ac75ca9be85ab582104900958956cc1b36760a3692",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 16,
+          "align": 8,
+          "bufsize": 16,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 16, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 4, i32 0, !\"float\", !\"edge\", i32 4, i32 4, i32 0, !\"float\", !\"ratio\", i32 8, i32 8, i32 0, !\"float2\", !\"pixel_size\"}, !\"air.arg_type_size\", i32 16, !\"air.arg_type_align_size\", i32 8, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 16,
+          "reflected_members": [
+            [
+              "edge",
+              0,
+              4,
+              "Scalar"
+            ],
+            [
+              "ratio",
+              4,
+              4,
+              "Scalar"
+            ],
+            [
+              "pixel_size",
+              8,
+              8,
+              "Point"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "434e1bd61d113cd034b5dae09a760a4c4a258328dc031e577342c389618cc041",
+      "original_spirv_sha": "777a8e5d1d0a40e13a0f6b9cf55f621521f3b74796df90d0866c50daeb81eb33",
+      "original_msl_sha": "5f259ee4e7d6e5985849f6cc4f5e1863f06384a506e40b9fc9a73b09580920d9"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 95489,
+      "air_bytes": 2864,
+      "shader": "texture_fill.frag",
+      "entry": "imp_texture_fill_fragment_main",
+      "sha": "4b4d93ee47f59450291689fbe85d77c0f68a72010c5cb4293b645143957e467f",
+      "stock_air_sha": "9a3a4eaa0528e650525207b4f198012d24f6691d2701eafe4dd4a17625da6345",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 4,
+          "align": 4,
+          "bufsize": 4,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 4, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 4, i32 0, !\"float\", !\"alpha\"}, !\"air.arg_type_size\", i32 4, !\"air.arg_type_align_size\", i32 4, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 4,
+          "reflected_members": [
+            [
+              "alpha",
+              0,
+              4,
+              "Scalar"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "57948f22948e0aba405d92c9f0b4d4a781992467694669cd2018dbe65442ffbb",
+      "original_spirv_sha": "7e1393834d5ecb3fbee17802513573eae3b22aaeaff400771f91bf0298dc3231",
+      "original_msl_sha": "16758d59b7c6308f521ee2b59a10e4f40aa0ee3941b1e43bc4a607c5f235f57c"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 184881,
+      "air_bytes": 2752,
+      "shader": "texture_fill.vert",
+      "entry": "imp_texture_fill_vertex_main",
+      "sha": "4a45da5027ce834a2e44b374944c531ac5fa923cb87ce8b13fe4488244822d7c",
+      "stock_air_sha": "91be9f20d3ebe1d4c23503bde14dc70ffcea934c9976ff86558c295b49f079c3",
+      "buffers": [
+        {
+          "arg": 2,
+          "slot": 0,
+          "size": 64,
+          "align": 16,
+          "bufsize": 64,
+          "typename": "FrameInfo",
+          "name": "frame_info",
+          "has_struct": true,
+          "meta": "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 64,
+          "reflected_members": [
+            [
+              "mvp",
+              0,
+              64,
+              "Matrix"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "10b184bbd495b279dc512bb7f2ab0192a7100df31848a242c291bca34ff650e6",
+      "original_spirv_sha": "fb9f45d34ce345971028f30245f9b6d77955237908704c1d02bfc901ffbd4867",
+      "original_msl_sha": "8bb513685861b4e27488653f3764867bc71713dbf6e1263180f2986c7e2c17f3"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 92369,
+      "air_bytes": 3120,
+      "shader": "texture_fill_strict_src.frag",
+      "entry": "imp_texture_fill_strict_src_fragment_main",
+      "sha": "d400629b19deabb27e7c1306f2676945e9d458543037c727733677900edfe188",
+      "stock_air_sha": "834738d99d3d82083f7c3f68e3a99f89ae2b95114d3e21a8c14c02aa18ef6298",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 32,
+          "align": 16,
+          "bufsize": 32,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 32, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 0, !\"float4\", !\"source_rect\", i32 16, i32 4, i32 0, !\"float\", !\"alpha\"}, !\"air.arg_type_size\", i32 32, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 32,
+          "reflected_members": [
+            [
+              "source_rect",
+              0,
+              16,
+              "Vector4"
+            ],
+            [
+              "alpha",
+              16,
+              4,
+              "Scalar"
+            ],
+            [
+              "_PADDING_",
+              20,
+              12,
+              "Padding<12>"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "3993e1f68234d025ae92f9ecac1578bcc0f79a7ca5554b5ba34c02773ef4a519",
+      "original_spirv_sha": "227f48522616044eea38cb6949ac65160b5d0d703f7476b7e3f43d4093eb593f",
+      "original_msl_sha": "ae8698f1e0b2aecd8bd268cf2416883349f640fa00d207a97d8b6399630c1f2c"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 34705,
+      "air_bytes": 2912,
+      "shader": "texture_uv_fill.vert",
+      "entry": "imp_texture_uv_fill_vertex_main",
+      "sha": "0d8d4df19ad66c0e883c66a0bf026e8980c10807026193b7863d1e61d57fe8b3",
+      "stock_air_sha": "9b6076fc8b6970c480974383fde9078a9a11b9146ffc4f3e9fe0c3049fcdf82b",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 128,
+          "align": 16,
+          "bufsize": 128,
+          "typename": "FrameInfo",
+          "name": "frame_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 128, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\", i32 64, i32 64, i32 0, !\"float4x4\", !\"uv_transform\"}, !\"air.arg_type_size\", i32 128, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 128,
+          "reflected_members": [
+            [
+              "mvp",
+              0,
+              64,
+              "Matrix"
+            ],
+            [
+              "uv_transform",
+              64,
+              64,
+              "Matrix"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "38e8add806b7ca4649239701e67046305e6613d4f95d62dc852873c2fd7b63d6",
+      "original_spirv_sha": "af6cda3282f4f1e4b0729367a56484fce57a5be5aced009f61c57c3029b0d784",
+      "original_msl_sha": "4648f1b2fe8b80de4d5528ec0ffb598f04e2aaa9c085c9192581029dfc6f77ab"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 121393,
+      "air_bytes": 3520,
+      "shader": "tiled_texture_fill.frag",
+      "entry": "imp_tiled_texture_fill_fragment_main",
+      "sha": "0705b5c37eb0407840444035cace42ac694c1d0602a689f6f86d9296aae6a3c7",
+      "stock_air_sha": "f0f1227ff21dd7adc5cf0395fc07490e09a552dac7a8e63cf81bc4402ff8f38f",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 12,
+          "align": 4,
+          "bufsize": 12,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 12, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 4, i32 0, !\"float\", !\"x_tile_mode\", i32 4, i32 4, i32 0, !\"float\", !\"y_tile_mode\", i32 8, i32 4, i32 0, !\"float\", !\"alpha\"}, !\"air.arg_type_size\", i32 12, !\"air.arg_type_align_size\", i32 4, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 12,
+          "reflected_members": [
+            [
+              "x_tile_mode",
+              0,
+              4,
+              "Scalar"
+            ],
+            [
+              "y_tile_mode",
+              4,
+              4,
+              "Scalar"
+            ],
+            [
+              "alpha",
+              8,
+              4,
+              "Scalar"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "0ffb1595ac893ca2a7f304ff7caccd23aee77a46056030ed8720cdd9f2b5e157",
+      "original_spirv_sha": "aaa548124adc0e816d8ecb909555eb52475e51d4bb12e9652549abfd3c1655b4",
+      "original_msl_sha": "e8cb3410e1abf1841dfa98eca51f8cf31dfb69c48f7859587d8362dfd5a4b2b1"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 28561,
+      "air_bytes": 3472,
+      "shader": "tiled_texture_fill_external.frag",
+      "entry": "imp_tiled_texture_fill_external_fragment_main",
+      "sha": "e70e7dbc1c668a6f03eae941446b888934aba9eb7db0fc13c5ad4d441fb6c12c",
+      "stock_air_sha": "62b154ef8096c63d3f68b4c6609a5001515678435aeb0c657cc3d5110f5124f8",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 12,
+          "align": 4,
+          "bufsize": 12,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 12, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 4, i32 0, !\"float\", !\"x_tile_mode\", i32 4, i32 4, i32 0, !\"float\", !\"y_tile_mode\", i32 8, i32 4, i32 0, !\"float\", !\"alpha\"}, !\"air.arg_type_size\", i32 12, !\"air.arg_type_align_size\", i32 4, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 12,
+          "reflected_members": [
+            [
+              "x_tile_mode",
+              0,
+              4,
+              "Scalar"
+            ],
+            [
+              "y_tile_mode",
+              4,
+              4,
+              "Scalar"
+            ],
+            [
+              "alpha",
+              8,
+              4,
+              "Scalar"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "5a737b76f9dc021db9bcae76c1dd1d525119c98380fe8cfe107ce3405a4c0cfe",
+      "original_spirv_sha": "fb9f439c21badc3935f3a81818466555dcd537c447248a24a8e2b5729e67bdcc",
+      "original_msl_sha": "90ecaf5ff2f2aa7d1ce17c2e201ef16b6d5bb3ed775ac060eb94a56a620b6a2d"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 124913,
+      "air_bytes": 10512,
+      "shader": "uber_sdf.frag",
+      "entry": "imp_uber_sdf_fragment_main",
+      "sha": "92373230b061f3ac33ec50474f767d5bf0ba0b6e4adb2092c21fdc08eaeca597",
+      "stock_air_sha": "7c428f979dfb7dfd555683c632743566361f95f3dc49f0a5151e9d854fc29f1a",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 144,
+          "align": 16,
+          "bufsize": 144,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 144, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 0, !\"float4\", !\"color\", i32 16, i32 16, i32 0, !\"float4\", !\"radii\", i32 32, i32 16, i32 0, !\"float4\", !\"gradient_coords\", i32 48, i32 8, i32 0, !\"float2\", !\"center\", i32 56, i32 8, i32 0, !\"float2\", !\"size\", i32 64, i32 8, i32 0, !\"float2\", !\"pixel_size\", i32 72, i32 8, i32 0, !\"float2\", !\"superellipse_degree\", i32 80, i32 8, i32 0, !\"float2\", !\"angle_span\", i32 88, i32 8, i32 0, !\"float2\", !\"circle_center_top\", i32 96, i32 8, i32 0, !\"float2\", !\"circle_center_right\", i32 104, i32 4, i32 0, !\"float\", !\"type\", i32 108, i32 4, i32 0, !\"float\", !\"color_source_type\", i32 112, i32 4, i32 0, !\"float\", !\"aa_pixels\", i32 116, i32 4, i32 0, !\"float\", !\"stroked\", i32 120, i32 4, i32 0, !\"float\", !\"stroke_width\", i32 124, i32 4, i32 0, !\"float\", !\"stroke_join\", i32 128, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 132, i32 4, i32 0, !\"float\", !\"inv_gradient_length\", i32 136, i32 4, i32 0, !\"float\", !\"half_texel\", i32 140, i32 4, i32 0, !\"float\", !\"colors_length\"}, !\"air.arg_type_size\", i32 144, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 144,
+          "reflected_members": [
+            [
+              "color",
+              0,
+              16,
+              "Vector4"
+            ],
+            [
+              "radii",
+              16,
+              16,
+              "Vector4"
+            ],
+            [
+              "gradient_coords",
+              32,
+              16,
+              "Vector4"
+            ],
+            [
+              "center",
+              48,
+              8,
+              "Point"
+            ],
+            [
+              "size",
+              56,
+              8,
+              "Point"
+            ],
+            [
+              "pixel_size",
+              64,
+              8,
+              "Point"
+            ],
+            [
+              "superellipse_degree",
+              72,
+              8,
+              "Point"
+            ],
+            [
+              "angle_span",
+              80,
+              8,
+              "Point"
+            ],
+            [
+              "circle_center_top",
+              88,
+              8,
+              "Point"
+            ],
+            [
+              "circle_center_right",
+              96,
+              8,
+              "Point"
+            ],
+            [
+              "type",
+              104,
+              4,
+              "Scalar"
+            ],
+            [
+              "color_source_type",
+              108,
+              4,
+              "Scalar"
+            ],
+            [
+              "aa_pixels",
+              112,
+              4,
+              "Scalar"
+            ],
+            [
+              "stroked",
+              116,
+              4,
+              "Scalar"
+            ],
+            [
+              "stroke_width",
+              120,
+              4,
+              "Scalar"
+            ],
+            [
+              "stroke_join",
+              124,
+              4,
+              "Scalar"
+            ],
+            [
+              "tile_mode",
+              128,
+              4,
+              "Scalar"
+            ],
+            [
+              "inv_gradient_length",
+              132,
+              4,
+              "Scalar"
+            ],
+            [
+              "half_texel",
+              136,
+              4,
+              "Scalar"
+            ],
+            [
+              "colors_length",
+              140,
+              4,
+              "Scalar"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "df2608a015233681de6296e17a2b0eb9f0c46a12db2a3af492346bf60e18813a",
+      "original_spirv_sha": "687d7a26e753bd006ef120af0fe9c20e3e247515cb15bb272bc6ba1cc404d382",
+      "original_msl_sha": "fccf60dd77e97672782a28317185ccda9d235d56529d0d97c45eee65f7f10d93"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 37617,
+      "air_bytes": 4944,
+      "shader": "vertices_uber_1.frag",
+      "entry": "imp_vertices_uber_1_fragment_main",
+      "sha": "610f97152a90b69e88b05e21270d88946eb578d288400f0f5304ec765c41c014",
+      "stock_air_sha": "f5c122c5ac619753ae073646de906a7dd7030853b9e1f4762cb479cd0f72d5ea",
+      "buffers": [
+        {
+          "arg": 2,
+          "slot": 0,
+          "size": 12,
+          "align": 4,
+          "bufsize": 12,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 12, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 2, i32 0, !\"half\", !\"alpha\", i32 2, i32 2, i32 0, !\"half\", !\"blend_mode\", i32 4, i32 4, i32 0, !\"float\", !\"tmx\", i32 8, i32 4, i32 0, !\"float\", !\"tmy\"}, !\"air.arg_type_size\", i32 12, !\"air.arg_type_align_size\", i32 4, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 12,
+          "reflected_members": [
+            [
+              "alpha",
+              0,
+              2,
+              "Half"
+            ],
+            [
+              "blend_mode",
+              2,
+              2,
+              "Half"
+            ],
+            [
+              "tmx",
+              4,
+              4,
+              "Scalar"
+            ],
+            [
+              "tmy",
+              8,
+              4,
+              "Scalar"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "aac03a2f109bc5bf261867676903ea23c52b5542b0eff9300ccd28a22ad5915a",
+      "original_spirv_sha": "df36ae3aafb4debbe1afe92436ffcc1e4bf69cd583cf10d3af1f23f7c31a3f3e",
+      "original_msl_sha": "3eb7ea72f53d28d1776dbc2ddbb38baedcadb7bb2544836cc26221d64cc63c4b"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 143233,
+      "air_bytes": 6240,
+      "shader": "vertices_uber_2.frag",
+      "entry": "imp_vertices_uber_2_fragment_main",
+      "sha": "311ab41b62037e7e0b7438bce1596b9569aba7ee48b0e8fc63bb3f5f2a0c6b15",
+      "stock_air_sha": "b8a9d21db7feb7c62696f613c05e2c93b2d8fc92d3d29a972c188f44966bab6b",
+      "buffers": [
+        {
+          "arg": 2,
+          "slot": 0,
+          "size": 12,
+          "align": 4,
+          "bufsize": 12,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 12, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 2, i32 0, !\"half\", !\"alpha\", i32 2, i32 2, i32 0, !\"half\", !\"blend_mode\", i32 4, i32 4, i32 0, !\"float\", !\"tmx\", i32 8, i32 4, i32 0, !\"float\", !\"tmy\"}, !\"air.arg_type_size\", i32 12, !\"air.arg_type_align_size\", i32 4, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 12,
+          "reflected_members": [
+            [
+              "alpha",
+              0,
+              2,
+              "Half"
+            ],
+            [
+              "blend_mode",
+              2,
+              2,
+              "Half"
+            ],
+            [
+              "tmx",
+              4,
+              4,
+              "Scalar"
+            ],
+            [
+              "tmy",
+              8,
+              4,
+              "Scalar"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "9a79fcd592a5ffe62365a5196b3cfb4dcd8c49994c375e63596a970b542d9a77",
+      "original_spirv_sha": "763d066389e60c5b3cc41725fcaa23eaced7a3d2ffde64985cd3a65ea7aa8fdb",
+      "original_msl_sha": "9203943c595c55aaa07d20fbb42e7c93efa7ab59f293f830f6d4ba7de105459a"
+    },
+    {
+      "group": "Entity",
+      "group_sha": "d4b7676a2e8b4f3cd2b89e465015929873da5568dcf5479a120b2687e6660767",
+      "mtlb_air_offset": 196097,
+      "air_bytes": 3392,
+      "shader": "yuv_to_rgb_filter.frag",
+      "entry": "imp_yuv_to_rgb_filter_fragment_main",
+      "sha": "d858e5bc8aa3229b33c0c0b1684b9aa8130326a2b232d6975707d6a445a68227",
+      "stock_air_sha": "d5644449a91a62d5c29f5e4cd45a69220adc558e4e9c236935b68679bde0cb1f",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 80,
+          "align": 16,
+          "bufsize": 80,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 80, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"matrix\", i32 64, i32 4, i32 0, !\"float\", !\"yuv_color_space\"}, !\"air.arg_type_size\", i32 80, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 128,
+          "reflected_members": [
+            [
+              "matrix",
+              0,
+              64,
+              "Matrix"
+            ],
+            [
+              "yuv_color_space",
+              64,
+              4,
+              "Scalar"
+            ],
+            [
+              "_PADDING_",
+              68,
+              60,
+              "Padding<60>"
+            ]
+          ],
+          "reflected_size_matches": false,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "dbf1d60761f49733d2ed26ef4f242a527950355e98df80ed20bb51ba99cf387d",
+      "original_spirv_sha": "89db186c9ff4b4308fe9bf537b9120636e658c73f7a4d82b586de90ec8b5ffe4",
+      "original_msl_sha": "616215f078e69c1cf08c59c790cecf14c47d881edbbcebbf9a8cc0a7686dad19"
+    },
+    {
+      "group": "Modern",
+      "group_sha": "0316044e6d74dcffdd6e720eb55ff47260ac366fabc5a85aef6a444bef0e393b",
+      "mtlb_air_offset": 5342,
+      "air_bytes": 6080,
+      "shader": "conical_gradient_ssbo_fill.frag",
+      "entry": "imp_conical_gradient_ssbo_fill_fragment_main",
+      "sha": "904db357b158c0893618eceb7eb25ad37aed890d7192983b82ec4c3b07e98484",
+      "stock_air_sha": "f0ff60d81694c443278ff30ddfc2de74a88de3ff5a3a07c356de90ed9e494ca5",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 64,
+          "align": 16,
+          "bufsize": 64,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"center\", i32 8, i32 4, i32 0, !\"float\", !\"radius\", i32 12, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 16, i32 16, i32 0, !\"float4\", !\"decal_border_color\", i32 32, i32 4, i32 0, !\"float\", !\"alpha\", i32 36, i32 4, i32 0, !\"int\", !\"colors_length\", i32 40, i32 8, i32 0, !\"float2\", !\"focus\", i32 48, i32 4, i32 0, !\"float\", !\"focus_radius\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 64,
+          "reflected_members": [
+            [
+              "center",
+              0,
+              8,
+              "Point"
+            ],
+            [
+              "radius",
+              8,
+              4,
+              "Scalar"
+            ],
+            [
+              "tile_mode",
+              12,
+              4,
+              "Scalar"
+            ],
+            [
+              "decal_border_color",
+              16,
+              16,
+              "Vector4"
+            ],
+            [
+              "alpha",
+              32,
+              4,
+              "Scalar"
+            ],
+            [
+              "colors_length",
+              36,
+              4,
+              "int32_t"
+            ],
+            [
+              "focus",
+              40,
+              8,
+              "Point"
+            ],
+            [
+              "focus_radius",
+              48,
+              4,
+              "Scalar"
+            ],
+            [
+              "_PADDING_",
+              52,
+              12,
+              "Padding<12>"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        },
+        {
+          "arg": 2,
+          "slot": 1,
+          "size": 32,
+          "align": 16,
+          "bufsize": 32,
+          "typename": "ColorData",
+          "name": "color_data",
+          "has_struct": true,
+          "meta": "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 32, !\"air.location_index\", i32 1, i32 1, !\"air.read\", !\"air.struct_type_info\", !{!\"air.struct_type_info\", !{i32 0, i32 16, i32 0, !\"float4\", !\"color\", i32 16, i32 4, i32 0, !\"float\", !\"stop\", i32 20, i32 1, i32 12, !\"char\", !\"_m0_final_padding\"}, i32 0, i32 32, i32 1, !\"ColorPoint\", !\"colors\"}, !\"air.arg_type_size\", i32 32, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"ColorData\", !\"air.arg_name\", !\"color_data\"}",
+          "pointer": "AS1*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 0,
+          "reflected_members": [
+            [
+              "colors",
+              0,
+              0,
+              "ColorPoint"
+            ]
+          ],
+          "reflected_size_matches": false,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": false
+        }
+      ],
+      "reflection_sha": "d94c3a6244c36d95a47bf074fabdd401b20f0914dc595c4057cdc626d8ba7961",
+      "original_spirv_sha": "a5c7baf8a783fe73f32153d7eb263da744682243f4ee1cb4defb2c32e2ae3fa9",
+      "original_msl_sha": "0ff2931eaf2732a33860f44dcee17166e3ab9a8faa571d828fc931efb2d43dd5"
+    },
+    {
+      "group": "Modern",
+      "group_sha": "0316044e6d74dcffdd6e720eb55ff47260ac366fabc5a85aef6a444bef0e393b",
+      "mtlb_air_offset": 990,
+      "air_bytes": 4352,
+      "shader": "linear_gradient_ssbo_fill.frag",
+      "entry": "imp_linear_gradient_ssbo_fill_fragment_main",
+      "sha": "74221f8787fc703d1b09ec4fd8a510d2e0521b9ddc41e9026b1f1ec602135134",
+      "stock_air_sha": "b67b39147b845535fa7738fd02a36039e926206bca123ca0fcbeba30722c5ef6",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 80,
+          "align": 16,
+          "bufsize": 80,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 80, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"start_point\", i32 8, i32 8, i32 0, !\"float2\", !\"end_point\", i32 16, i32 4, i32 0, !\"float\", !\"alpha\", i32 20, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 32, i32 16, i32 0, !\"float4\", !\"decal_border_color\", i32 48, i32 4, i32 0, !\"int\", !\"colors_length\", i32 56, i32 8, i32 0, !\"float2\", !\"start_to_end\", i32 64, i32 4, i32 0, !\"float\", !\"inverse_dot_start_to_end\"}, !\"air.arg_type_size\", i32 80, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 80,
+          "reflected_members": [
+            [
+              "start_point",
+              0,
+              8,
+              "Point"
+            ],
+            [
+              "end_point",
+              8,
+              8,
+              "Point"
+            ],
+            [
+              "alpha",
+              16,
+              4,
+              "Scalar"
+            ],
+            [
+              "tile_mode",
+              20,
+              4,
+              "Scalar"
+            ],
+            [
+              "_PADDING_decal_border_color_",
+              24,
+              8,
+              "Padding<8>"
+            ],
+            [
+              "decal_border_color",
+              32,
+              16,
+              "Vector4"
+            ],
+            [
+              "colors_length",
+              48,
+              4,
+              "int32_t"
+            ],
+            [
+              "_PADDING_start_to_end_",
+              52,
+              4,
+              "Padding<4>"
+            ],
+            [
+              "start_to_end",
+              56,
+              8,
+              "Point"
+            ],
+            [
+              "inverse_dot_start_to_end",
+              64,
+              4,
+              "Scalar"
+            ],
+            [
+              "_PADDING_",
+              68,
+              12,
+              "Padding<12>"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        },
+        {
+          "arg": 2,
+          "slot": 1,
+          "size": 32,
+          "align": 16,
+          "bufsize": 32,
+          "typename": "ColorData",
+          "name": "color_data",
+          "has_struct": true,
+          "meta": "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 32, !\"air.location_index\", i32 1, i32 1, !\"air.read\", !\"air.struct_type_info\", !{!\"air.struct_type_info\", !{i32 0, i32 16, i32 0, !\"float4\", !\"color\", i32 16, i32 4, i32 0, !\"float\", !\"stop\", i32 20, i32 4, i32 0, !\"float\", !\"inverse_delta\", i32 24, i32 1, i32 8, !\"char\", !\"_m0_final_padding\"}, i32 0, i32 32, i32 1, !\"ColorPoint\", !\"colors\"}, !\"air.arg_type_size\", i32 32, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"ColorData\", !\"air.arg_name\", !\"color_data\"}",
+          "pointer": "AS1*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 0,
+          "reflected_members": [
+            [
+              "colors",
+              0,
+              0,
+              "ColorPoint"
+            ]
+          ],
+          "reflected_size_matches": false,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": false
+        }
+      ],
+      "reflection_sha": "58030779ee75bd875d0bbf9359d415b8c868ae54588e16c954d8693597046766",
+      "original_spirv_sha": "067732bd4bbd53748fbd6094e463a2621b1e653a65f9b2f193b770af5f1e2df3",
+      "original_msl_sha": "72141b159c06fd0257275becf2974968e443ed0d904423f4a9de440aaad48fdc"
+    },
+    {
+      "group": "Modern",
+      "group_sha": "0316044e6d74dcffdd6e720eb55ff47260ac366fabc5a85aef6a444bef0e393b",
+      "mtlb_air_offset": 11422,
+      "air_bytes": 4384,
+      "shader": "radial_gradient_ssbo_fill.frag",
+      "entry": "imp_radial_gradient_ssbo_fill_fragment_main",
+      "sha": "e5c9aa829a33afdc3f101cf72e305cf3cfd30e07592d5550d5b8fbd752899642",
+      "stock_air_sha": "c7b3862187b8e6c04e241455f52ad9e5aa0430b0f3b49cc22a89b18a0f518c00",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 48,
+          "align": 16,
+          "bufsize": 48,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 48, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"center\", i32 8, i32 4, i32 0, !\"float\", !\"radius\", i32 12, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 16, i32 16, i32 0, !\"float4\", !\"decal_border_color\", i32 32, i32 4, i32 0, !\"float\", !\"alpha\", i32 36, i32 4, i32 0, !\"int\", !\"colors_length\"}, !\"air.arg_type_size\", i32 48, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 48,
+          "reflected_members": [
+            [
+              "center",
+              0,
+              8,
+              "Point"
+            ],
+            [
+              "radius",
+              8,
+              4,
+              "Scalar"
+            ],
+            [
+              "tile_mode",
+              12,
+              4,
+              "Scalar"
+            ],
+            [
+              "decal_border_color",
+              16,
+              16,
+              "Vector4"
+            ],
+            [
+              "alpha",
+              32,
+              4,
+              "Scalar"
+            ],
+            [
+              "colors_length",
+              36,
+              4,
+              "int32_t"
+            ],
+            [
+              "_PADDING_",
+              40,
+              8,
+              "Padding<8>"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        },
+        {
+          "arg": 2,
+          "slot": 1,
+          "size": 32,
+          "align": 16,
+          "bufsize": 32,
+          "typename": "ColorData",
+          "name": "color_data",
+          "has_struct": true,
+          "meta": "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 32, !\"air.location_index\", i32 1, i32 1, !\"air.read\", !\"air.struct_type_info\", !{!\"air.struct_type_info\", !{i32 0, i32 16, i32 0, !\"float4\", !\"color\", i32 16, i32 4, i32 0, !\"float\", !\"stop\", i32 20, i32 1, i32 12, !\"char\", !\"_m0_final_padding\"}, i32 0, i32 32, i32 1, !\"ColorPoint\", !\"colors\"}, !\"air.arg_type_size\", i32 32, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"ColorData\", !\"air.arg_name\", !\"color_data\"}",
+          "pointer": "AS1*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 0,
+          "reflected_members": [
+            [
+              "colors",
+              0,
+              0,
+              "ColorPoint"
+            ]
+          ],
+          "reflected_size_matches": false,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": false
+        }
+      ],
+      "reflection_sha": "0453390bb5960b91d0ccf34b40f89cf236f08c4bd283a997a319d39b5f814e0c",
+      "original_spirv_sha": "1286de1014fe1b24b92bdb6cf0c6137b8f85c7a657d84bf05b7fd0694e80e530",
+      "original_msl_sha": "5cbeb7f6c5fe99c2c0e80f977a411c87790c3129686199db76cee2da963a1e90"
+    },
+    {
+      "group": "Modern",
+      "group_sha": "0316044e6d74dcffdd6e720eb55ff47260ac366fabc5a85aef6a444bef0e393b",
+      "mtlb_air_offset": 15806,
+      "air_bytes": 4352,
+      "shader": "sweep_gradient_ssbo_fill.frag",
+      "entry": "imp_sweep_gradient_ssbo_fill_fragment_main",
+      "sha": "c8622329f1e549bda1e92d0c288905fccbc10194fd8ac7483932747c06142d27",
+      "stock_air_sha": "2baea611e668b0920d3eeb353056635f05bfb656535ffb6b1c71a1a253b42352",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 64,
+          "align": 16,
+          "bufsize": 64,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 8, i32 0, !\"float2\", !\"center\", i32 8, i32 4, i32 0, !\"float\", !\"bias0\", i32 12, i32 4, i32 0, !\"float\", !\"scale\", i32 16, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 32, i32 16, i32 0, !\"float4\", !\"decal_border_color\", i32 48, i32 4, i32 0, !\"float\", !\"alpha\", i32 52, i32 4, i32 0, !\"int\", !\"colors_length\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 64,
+          "reflected_members": [
+            [
+              "center",
+              0,
+              8,
+              "Point"
+            ],
+            [
+              "bias",
+              8,
+              4,
+              "Scalar"
+            ],
+            [
+              "scale",
+              12,
+              4,
+              "Scalar"
+            ],
+            [
+              "tile_mode",
+              16,
+              4,
+              "Scalar"
+            ],
+            [
+              "_PADDING_decal_border_color_",
+              20,
+              12,
+              "Padding<12>"
+            ],
+            [
+              "decal_border_color",
+              32,
+              16,
+              "Vector4"
+            ],
+            [
+              "alpha",
+              48,
+              4,
+              "Scalar"
+            ],
+            [
+              "colors_length",
+              52,
+              4,
+              "int32_t"
+            ],
+            [
+              "_PADDING_",
+              56,
+              8,
+              "Padding<8>"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        },
+        {
+          "arg": 2,
+          "slot": 1,
+          "size": 32,
+          "align": 16,
+          "bufsize": 32,
+          "typename": "ColorData",
+          "name": "color_data",
+          "has_struct": true,
+          "meta": "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 32, !\"air.location_index\", i32 1, i32 1, !\"air.read\", !\"air.struct_type_info\", !{!\"air.struct_type_info\", !{i32 0, i32 16, i32 0, !\"float4\", !\"color\", i32 16, i32 4, i32 0, !\"float\", !\"stop\", i32 20, i32 1, i32 12, !\"char\", !\"_m0_final_padding\"}, i32 0, i32 32, i32 1, !\"ColorPoint\", !\"colors\"}, !\"air.arg_type_size\", i32 32, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"ColorData\", !\"air.arg_name\", !\"color_data\"}",
+          "pointer": "AS1*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 0,
+          "reflected_members": [
+            [
+              "colors",
+              0,
+              0,
+              "ColorPoint"
+            ]
+          ],
+          "reflected_size_matches": false,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": false
+        }
+      ],
+      "reflection_sha": "a63fba3107e1041aa34e5788467702ed3aa7dc2770797dd6beab87eeb5de1cc6",
+      "original_spirv_sha": "7dd2f67909980369e1a1cc04f5e5e9adf027dc3f3b8a5ea7cad7cead63d235a3",
+      "original_msl_sha": "0a9e835d0d02ca92806eaaaf1ca38ab40023613054dac8794f6df8717f0a6e9c"
+    },
+    {
+      "group": "Modern",
+      "group_sha": "0316044e6d74dcffdd6e720eb55ff47260ac366fabc5a85aef6a444bef0e393b",
+      "mtlb_air_offset": 20158,
+      "air_bytes": 10656,
+      "shader": "uber_sdf_ssbo.frag",
+      "entry": "imp_uber_sdf_ssbo_fragment_main",
+      "sha": "8070f28be324f240f4888dadf4df11647a50ccf2d4486afe97db91f13164e0c0",
+      "stock_air_sha": "e159daffc6a24acee3564a29b1423975599d52ea49c2d59d5c63c4208bd13f10",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 144,
+          "align": 16,
+          "bufsize": 144,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 144, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 16, i32 0, !\"float4\", !\"color\", i32 16, i32 16, i32 0, !\"float4\", !\"radii\", i32 32, i32 16, i32 0, !\"float4\", !\"gradient_coords\", i32 48, i32 8, i32 0, !\"float2\", !\"center\", i32 56, i32 8, i32 0, !\"float2\", !\"size\", i32 64, i32 8, i32 0, !\"float2\", !\"pixel_size\", i32 72, i32 8, i32 0, !\"float2\", !\"superellipse_degree\", i32 80, i32 8, i32 0, !\"float2\", !\"angle_span\", i32 88, i32 8, i32 0, !\"float2\", !\"circle_center_top\", i32 96, i32 8, i32 0, !\"float2\", !\"circle_center_right\", i32 104, i32 4, i32 0, !\"float\", !\"type\", i32 108, i32 4, i32 0, !\"float\", !\"color_source_type\", i32 112, i32 4, i32 0, !\"float\", !\"aa_pixels\", i32 116, i32 4, i32 0, !\"float\", !\"stroked\", i32 120, i32 4, i32 0, !\"float\", !\"stroke_width\", i32 124, i32 4, i32 0, !\"float\", !\"stroke_join\", i32 128, i32 4, i32 0, !\"float\", !\"tile_mode\", i32 132, i32 4, i32 0, !\"float\", !\"inv_gradient_length\", i32 136, i32 4, i32 0, !\"float\", !\"half_texel\", i32 140, i32 4, i32 0, !\"float\", !\"colors_length\"}, !\"air.arg_type_size\", i32 144, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 144,
+          "reflected_members": [
+            [
+              "color",
+              0,
+              16,
+              "Vector4"
+            ],
+            [
+              "radii",
+              16,
+              16,
+              "Vector4"
+            ],
+            [
+              "gradient_coords",
+              32,
+              16,
+              "Vector4"
+            ],
+            [
+              "center",
+              48,
+              8,
+              "Point"
+            ],
+            [
+              "size",
+              56,
+              8,
+              "Point"
+            ],
+            [
+              "pixel_size",
+              64,
+              8,
+              "Point"
+            ],
+            [
+              "superellipse_degree",
+              72,
+              8,
+              "Point"
+            ],
+            [
+              "angle_span",
+              80,
+              8,
+              "Point"
+            ],
+            [
+              "circle_center_top",
+              88,
+              8,
+              "Point"
+            ],
+            [
+              "circle_center_right",
+              96,
+              8,
+              "Point"
+            ],
+            [
+              "type",
+              104,
+              4,
+              "Scalar"
+            ],
+            [
+              "color_source_type",
+              108,
+              4,
+              "Scalar"
+            ],
+            [
+              "aa_pixels",
+              112,
+              4,
+              "Scalar"
+            ],
+            [
+              "stroked",
+              116,
+              4,
+              "Scalar"
+            ],
+            [
+              "stroke_width",
+              120,
+              4,
+              "Scalar"
+            ],
+            [
+              "stroke_join",
+              124,
+              4,
+              "Scalar"
+            ],
+            [
+              "tile_mode",
+              128,
+              4,
+              "Scalar"
+            ],
+            [
+              "inv_gradient_length",
+              132,
+              4,
+              "Scalar"
+            ],
+            [
+              "half_texel",
+              136,
+              4,
+              "Scalar"
+            ],
+            [
+              "colors_length",
+              140,
+              4,
+              "Scalar"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        },
+        {
+          "arg": 2,
+          "slot": 1,
+          "size": 32,
+          "align": 16,
+          "bufsize": 32,
+          "typename": "ColorData",
+          "name": "color_data",
+          "has_struct": true,
+          "meta": "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 32, !\"air.location_index\", i32 1, i32 1, !\"air.read\", !\"air.struct_type_info\", !{!\"air.struct_type_info\", !{i32 0, i32 16, i32 0, !\"float4\", !\"color\", i32 16, i32 4, i32 0, !\"float\", !\"stop\", i32 20, i32 4, i32 0, !\"float\", !\"inverse_delta\", i32 24, i32 1, i32 8, !\"char\", !\"_m0_final_padding\"}, i32 0, i32 32, i32 1, !\"ColorPoint\", !\"colors\"}, !\"air.arg_type_size\", i32 32, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"ColorData\", !\"air.arg_name\", !\"color_data\"}",
+          "pointer": "AS1*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 0,
+          "reflected_members": [
+            [
+              "colors",
+              0,
+              0,
+              "ColorPoint"
+            ]
+          ],
+          "reflected_size_matches": false,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": false
+        }
+      ],
+      "reflection_sha": "df1e10439eb1af6a80b435af703a6f0acb38736bc47ba083d7b033df162ed23b",
+      "original_spirv_sha": "d9d59653beceeee57015926cf6418777269ba3a8cc20f115b3e79d805ad5350d",
+      "original_msl_sha": "9d98a05c1ca7d56d41e0e2ad2f3ea7bc2e92a2f62dd429cda9978525a825a2fb"
+    },
+    {
+      "group": "Framebuffer",
+      "group_sha": "fc8398baaeca8880fb681d8bfdee945f52d222a399b1797e2937c74903116248",
+      "mtlb_air_offset": 532,
+      "air_bytes": 7648,
+      "shader": "framebuffer_blend.frag",
+      "entry": "imp_framebuffer_blend_fragment_main",
+      "sha": "c8b5dc3a6cdcaeed0bea181f28f48388332af8bed96a8adf26baa2942cc867a4",
+      "stock_air_sha": "d4933b90f4a7dad21b4523caed8fcb1035ef545c0b75b103681ea9675a13b4aa",
+      "buffers": [
+        {
+          "arg": 1,
+          "slot": 0,
+          "size": 4,
+          "align": 2,
+          "bufsize": 4,
+          "typename": "FragInfo",
+          "name": "frag_info",
+          "has_struct": true,
+          "meta": "!{i32 1, !\"air.buffer\", !\"air.buffer_size\", i32 4, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 2, i32 0, !\"half\", !\"src_input_alpha\", i32 2, i32 2, i32 0, !\"half\", !\"dst_input_alpha\"}, !\"air.arg_type_size\", i32 4, !\"air.arg_type_align_size\", i32 2, !\"air.arg_type_name\", !\"FragInfo\", !\"air.arg_name\", !\"frag_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 4,
+          "reflected_members": [
+            [
+              "src_input_alpha",
+              0,
+              2,
+              "Half"
+            ],
+            [
+              "dst_input_alpha",
+              2,
+              2,
+              "Half"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "bc15e810435587e091db3e734b2c234db9b007bb1dca9746c6b591452c058580",
+      "original_spirv_sha": "86c24671935d799a773c0de00de3a45f75d38763d49b8b035a48050ec89c32c7",
+      "original_msl_sha": "c912858502055b6c24e36ae7a24727f54077d8e005cfb4b1c18510a84d25e706"
+    },
+    {
+      "group": "Framebuffer",
+      "group_sha": "fc8398baaeca8880fb681d8bfdee945f52d222a399b1797e2937c74903116248",
+      "mtlb_air_offset": 8180,
+      "air_bytes": 2784,
+      "shader": "framebuffer_blend.vert",
+      "entry": "imp_framebuffer_blend_vertex_main",
+      "sha": "4bd0f037d85bf63c7fe63541794a539f0f205dc6787bf4a94125536e54ea6b5f",
+      "stock_air_sha": "0ccae078cb83e7bdf170ed77fb2fcaab870346e5657c48e7abd18ed4b77f989d",
+      "buffers": [
+        {
+          "arg": 2,
+          "slot": 0,
+          "size": 64,
+          "align": 16,
+          "bufsize": 64,
+          "typename": "FrameInfo",
+          "name": "frame_info",
+          "has_struct": true,
+          "meta": "!{i32 2, !\"air.buffer\", !\"air.buffer_size\", i32 64, !\"air.location_index\", i32 0, i32 1, !\"air.read\", !\"air.struct_type_info\", !{i32 0, i32 64, i32 0, !\"float4x4\", !\"mvp\"}, !\"air.arg_type_size\", i32 64, !\"air.arg_type_align_size\", i32 16, !\"air.arg_type_name\", !\"FrameInfo\", !\"air.arg_name\", !\"frame_info\"}",
+          "pointer": "AS2*i8",
+          "pointee_type": "i8",
+          "raw_typed_byte_struct_mismatch": true,
+          "reflected_size": 64,
+          "reflected_members": [
+            [
+              "mvp",
+              0,
+              64,
+              "Matrix"
+            ]
+          ],
+          "reflected_size_matches": true,
+          "exact_stock_buffer_metadata": true,
+          "source_uniform_buffer": true
+        }
+      ],
+      "reflection_sha": "f6968d18f0bc420ba0ba749adaa08f388021257e91194efd9f936848abdc3a14",
+      "original_spirv_sha": "9fda6da7e17fbf1e6403b5d704cc6b2c013f1dc9a77731cce194c78de510b196",
+      "original_msl_sha": "84495ef4688224f5d38a89144e0bf1973d2b09367b3cfb2e54f57ebc2eedb30e"
+    }
+  ]
+}
