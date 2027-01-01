@@ -1,0 +1,150 @@
+name: Preserve historical 3.50.3 shader and verification stages
+on:
+  push:
+    branches: [release-historical-3503-stage-evidence-r1]
+    paths: [.github/workflows/release-historical-3503-stage-evidence-r1.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'CaiJingLong/ios-ci-linux-lab'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify provenance, publish experimental releases and read public assets back
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib,subprocess,json,hashlib,zipfile,os,re,struct,tarfile,io,urllib.request
+          repo=os.environ['GITHUB_REPOSITORY'];assert repo=='CaiJingLong/ios-ci-linux-lab'
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'historical-release';root.mkdir()
+          def sh(*v):return subprocess.check_output(v)
+          def sha(v):return hashlib.sha256(v).hexdigest()
+          def blob(v):return hashlib.sha1(b'blob '+str(len(v)).encode()+b'\0'+v).hexdigest()
+          def grab(a,run,head,size,digest):
+           m=json.loads(sh('gh','api',f'repos/{repo}/actions/artifacts/{a}'))
+           assert m['workflow_run']['id']==run and m['workflow_run']['head_sha']==head and m['size_in_bytes']==size and m['digest']=='sha256:'+digest and not m['expired']
+           p=root/f'{a}.zip'
+           with p.open('wb') as out:subprocess.run(['gh','api',f'repos/{repo}/actions/artifacts/{a}/zip'],stdout=out,check=True)
+           b=p.read_bytes();assert len(b)==size and sha(b)==digest
+           z=zipfile.ZipFile(p);assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+           for i in z.infolist():assert not i.filename.startswith('/') and '..' not in pathlib.PurePosixPath(i.filename).parts
+           return z,{'artifact_id':a,'run_id':run,'head_sha':head,'zip_bytes':size,'zip_sha256':digest}
+          def verify_text(b):
+           s=b.decode('utf-8');assert not re.search(r'(?i)gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|https?://[^\\\s"<>]+[?&](?:sig|token|signature)=[^\\\s"<>]+',s)
+           return b
+          def notice(url,expected):
+           b=urllib.request.urlopen(url,timeout=90).read();assert blob(b)==expected
+           return b
+          engine='95122026668d749d712dbdb069255e7385e5029f'
+          framework='493b58a7f990b9f69491a0116208c713946ece77'
+          engine_license=notice(f'https://raw.githubusercontent.com/flutter/flutter/{engine}/engine/src/flutter/LICENSE','c6823b81eb845db89cee59cbbc7ee0b0b63d86ec')
+          engine_notices=notice(f'https://raw.githubusercontent.com/flutter/flutter/{engine}/engine/src/flutter/sky/packages/sky_engine/LICENSE','066397024bfc9260ef7d7bd13c9871273c54c30b')
+          flutter_license=notice(f'https://raw.githubusercontent.com/flutter/flutter/{framework}/LICENSE','aea51a336a305bd31e4e50af448679ed0c73b95e')
+          scion=notice('https://raw.githubusercontent.com/inigo99/scion/a15d5a9284a5c4598fb0d1c6e39a4837ab0e738f/LICENSE','401d876a853a59d773c3c98061e42e359743fa21')
+          dart_license=notice('https://raw.githubusercontent.com/dart-lang/sdk/a1c36d80a694895d4174b7229251261d7d524d2d/LICENSE','be5c7b45c38a54f9bde197ed254753167d61ad1b')
+          def records(z):return {n:{'bytes':len(z.read(n)),'sha256':sha(z.read(n))} for n in sorted(z.namelist())}
+          def putzip(path,files):
+           assert len(files)==len(set(files))
+           with zipfile.ZipFile(path,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as out:
+            for n,b in sorted(files.items()):
+             assert not n.startswith('/') and '..' not in pathlib.PurePosixPath(n).parts and isinstance(b,bytes)
+             i=zipfile.ZipInfo(n,(1980,1,1,0,0,0));i.compress_type=zipfile.ZIP_DEFLATED;i.create_system=3;i.external_attr=0o100644<<16;out.writestr(i,b,compresslevel=9)
+           with zipfile.ZipFile(path) as z:assert z.testzip() is None and records(z)=={n:dict(bytes=len(b),sha256=sha(b)) for n,b in sorted(files.items())}
+           return dict(name=path.name,bytes=path.stat().st_size,sha256=sha(path.read_bytes()),members={n:dict(bytes=len(b),sha256=sha(b)) for n,b in sorted(files.items())})
+          def group(stage,head,asset,files,sources,body):
+           tag=f'lab-engine-v3.50.3-pure-linux-{stage}-r1';d=root/tag;d.mkdir()
+           item=putzip(d/asset,files)
+           m={'schema':'lab-engine-release-provenance-v1','tag':tag,'target_commitish':head,'engine':engine,'framework':framework,'experimental':True,'no_sdk_or_os_payload':True,'no_device_runtime_claim':True,'source_artifacts':sources,'assets':[item]}
+           (d/'PROVENANCE.json').write_text(json.dumps(m,sort_keys=True,indent=2)+'\n');return d,tag,head,body
+          def j(o):return (json.dumps(o,sort_keys=True,indent=2)+'\n').encode()
+          # The original shader generation data are identical across Linux hosts; retain exactly one source payload set.
+          sx,rx=grab(18203268062,52662354306,'da65bc49155bb8f20461b3fe24621a8414139d6e',508572,'13572ada290eb2bc5f20d9e980c03776fea93b4af3a4f0c5b667d00364744420')
+          sa,ra=grab(18204470868,52662354306,'da65bc49155bb8f20461b3fe24621a8414139d6e',508575,'95c65a9c286f52fdb4e86a7720fcf34fd520f7da7c0bac37128b1a90f919457a')
+          assert set(sx.namelist())==set(sa.namelist()) and len(sx.namelist())==197
+          assert [n for n in sorted(sx.namelist()) if sx.read(n)!=sa.read(n)]==['probe.log']
+          data=[n for n in sx.namelist() if n.startswith('compiled/')]
+          assert len(data)==192 and all(sum(n.endswith(s) for n in data)==64 for s in ('.metal','.spv','.json'))
+          for n in data:
+           b=sx.read(n)
+           if n.endswith('.spv'):assert b[:4]==b'\x03\x02#\x07'
+           else:verify_text(b)
+          rows=json.loads(sx.read('shader-results.json'));assert len(rows)==64 and all(r['result']=='PASS' for r in rows)
+          assert sx.read('source-revision.txt').decode().strip()==engine and sx.read('metallib.exit').strip()==b'1'
+          assert b'only runs on Mac' in sx.read('metallib.log')
+          sfiles={n:sx.read(n) for n in data+['shader-results.json','source-revision.txt','metallib.exit','metallib.log']}
+          sfiles['evidence/x64-probe.log']=verify_text(sx.read('probe.log'));sfiles['evidence/arm64-probe.log']=verify_text(sa.read('probe.log'))
+          sfiles['evidence/dual-host-members.json']=j(dict(x64=records(sx),arm64=records(sa),different=['probe.log']))
+          sfiles.update({'licenses/Flutter-Engine-LICENSE':engine_license,'licenses/sky-engine-third-party-LICENSE':engine_notices})
+          groups=[group('shader-data',rx['head_sha'],'original-impeller-msl-spirv-reflection.zip',sfiles,[rx,ra],'Independent Linux x86_64 and ARM64 original Impeller shader generation: 64 MSL, 64 SPIR-V, 64 reflection JSON files byte-identical across hosts. One actual payload copy plus dual-host receipts/negative offline-Metal evidence and pinned upstream notices. Source data only; no Apple metallib, SDK, device/GPU execution or complete engine claim.')]
+          # Historical own native device probe: full binary/pair exactly read back from both archive formats before publish.
+          dev,rd=grab(18206270680,52666138087,'b2606768725bf144021eae8f14ee963b6e0a3c73',33496,'cfd97f20e2307e4a402187cea68cf101306055bd3d69634c0f5649413fccff08')
+          tar=dev.read('EngineSourceProbe.app.tar.gz');ipa=dev.read('EngineSourceProbe-unsigned.ipa')
+          assert sha(tar)=='d845445dd9478072a32693875c726cd5f5efa750a135911d9bfc30da8dfb260a' and sha(ipa)=='498422cde7c0adcf8c2182ab2226580d7014da188160edaf50bf31ca3c8a5425'
+          with tarfile.open(fileobj=io.BytesIO(tar)) as t:
+           assert all(m.isdir() or m.isfile() for m in t.getmembers())
+           tf={m.name:t.extractfile(m).read() for m in t.getmembers() if m.isfile()}
+          with zipfile.ZipFile(io.BytesIO(ipa)) as iz:
+           assert iz.testzip() is None
+           ip={n.removeprefix('Payload/'):iz.read(n) for n in iz.namelist() if not n.endswith('/')}
+          assert tf==ip
+          pref='EngineSourceProbe.app/'
+          assert set(tf)=={pref+n for n in ['EngineShader.metal','Info.plist','Runner','EngineCandidate.metallib','Frameworks/FlutterHourFormatProbe.framework/Info.plist','Frameworks/FlutterHourFormatProbe.framework/FlutterHourFormatProbe']}
+          def assertmach(b,t):
+           assert struct.unpack_from('<II',b)==(0xfeedfacf,0x0100000c) and struct.unpack_from('<I',b,12)[0]==t
+           off=32;plat=[]
+           for i in range(struct.unpack_from('<I',b,16)[0]):
+            c,n=struct.unpack_from('<II',b,off);assert n>=8
+            if c==0x32:plat.append(struct.unpack_from('<I',b,off+8)[0])
+            off+=n
+           assert plat==[2]
+          assertmach(tf[pref+'Runner'],2);assertmach(tf[pref+'Frameworks/FlutterHourFormatProbe.framework/FlutterHourFormatProbe'],6)
+          assert sha(tf[pref+'Runner'])=='24ce962f1fb6cef1dd4849127b5f71930c16c3b1fdb36ac19dd02e1b2119956d'
+          assert sha(tf[pref+'Frameworks/FlutterHourFormatProbe.framework/FlutterHourFormatProbe'])=='597407cf82b392dbdddcaedce953bb1dddb53896f13359b218c88efa0711f614'
+          p=json.loads(dev.read('shader-pair-provenance.json'));assert p['triple']=='spir64' and p['apple_device_compatibility']=='NOT VERIFIED'
+          assert sha(tf[pref+'EngineCandidate.metallib'])==p['sha256'] and sha(tf[pref+'EngineShader.metal'])==p['source_msl_sha256']
+          assert tf[pref+'EngineShader.metal']==sx.read('compiled/entity_shaders/shaders/solid_fill.vert.metal')
+          df={'EngineSourceProbe.app.tar.gz':tar,'EngineSourceProbe-unsigned.ipa':ipa}
+          for n in dev.namelist():
+           if n not in df:df[n]=verify_text(dev.read(n))
+          df.update({'licenses/Flutter-Engine-LICENSE':engine_license,'licenses/sky-engine-third-party-LICENSE':engine_notices,'licenses/Scion-MIT-LICENSE':scion,'evidence/inner-regular-members.json':j({n:{'bytes':len(b),'sha256':sha(b)} for n,b in tf.items()})})
+          groups.append(group('device-verifier',rd['head_sha'],'source-hour-format-gpu-probe-unsigned.zip',df,[rd],'Historical Linux-built standalone unsigned iPhoneOS source HourFormat and GPU test app. Contains own Runner, source-built FlutterHourFormat component, source MSL and genuine Scion v0.6.3 structural spir64 candidate (NOT Apple GPU validated). No stock Engine, SDK, signing material or device runtime claim. Early diagnostic explicitly not production security profile. Development signing required; source links and exact notices included.'))
+          # AOT comparison: metadata only, not compiler binaries or full executable, because complete package notices are not proven.
+          ax,rax=grab(18199122585,52649777547,'5a2760dee8e46b53b7b641652f96f3069a6c3957',6117803,'ace2abe713a7df6a858c876c19efeff08873c415cb7137704f380687f2443c32')
+          aa,raa=grab(18199246086,52649777465,'5a2760dee8e46b53b7b641652f96f3069a6c3957',6119715,'ba6db31280a0db885f47da4cb257d281a84ded775325247ddea99c0f7dffcbac')
+          assert set(ax.namelist())==set(aa.namelist())=={'App','app.o','app.dill','compiler-manifest.json','exports.txt','probe.log'}
+          assert ax.read('App')==aa.read('App') and ax.read('app.dill')==aa.read('app.dill') and ax.read('app.o')!=aa.read('app.o')
+          assertmach(ax.read('App'),6);assertmach(aa.read('App'),6)
+          assert sha(ax.read('App'))=='2633970f5bfc222222fb32c95533190600892b134558c1f3d11b9dd9e89c2a17' and sha(ax.read('app.dill'))=='348feda69a7960fb0cda74211e88ff504fd0ce9bf4168e27788039835e4d0896'
+          assert ax.read('compiler-manifest.json')==aa.read('compiler-manifest.json')
+          cm=json.loads(ax.read('compiler-manifest.json'));assert cm['flutter']=='3.50.3' and cm['engine']==engine and cm['dart']=='a1c36d80a694895d4174b7229251261d7d524d2d'
+          af={'compiler-manifest.json':verify_text(ax.read('compiler-manifest.json')),'evidence/dual-host-output-facts.json':j(dict(x64=records(ax),arm64=records(aa),actual_app_and_kernel_equal=True,relocatable_host_objects_differ=True,compiler_binaries_included=False,app_binaries_included=False,no_device_claim=True))}
+          for host,z in [('x64',ax),('arm64',aa)]:
+           log=verify_text(z.read('probe.log'));assert b'PINNED_AOT_COMPILER_ATTESTATION_VERIFIED' in log and b'UNIFIED_DART_AOT_DYNAMIC_EXPORTS_VERIFIED' in log
+           af[f'evidence/{host}-probe.log']=log;af[f'evidence/{host}-exports.txt']=verify_text(z.read('exports.txt'))
+          af.update({'licenses/Flutter-LICENSE':flutter_license,'licenses/Dart-LICENSE':dart_license})
+          groups.append(group('aot-validation',rax['head_sha'],'dual-host-aot-comparison-facts.zip',af,[rax,raa],'Actual 3.50.3 iOS ARM64 release AOT on Linux x64 and Linux ARM64: exact same App and kernel hashes; host-specific relocatable object hashes; original external attested compiler provenance and log evidence. No compiler binary, no SDK, no stock Engine, no app payload or runtime claim. Full original artifact bytes preserved separately; this release is evidence only, not a toolchain.'))
+          for d,tag,head,body in groups:
+           assert tag not in {r['tagName'] for r in json.loads(sh('gh','release','list','--repo',repo,'--limit','100','--json','tagName'))}
+           assert subprocess.run(['gh','api',f'repos/{repo}/git/ref/tags/{tag}'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode!=0
+           assets=sorted(d.iterdir());expected={p.name:(p.stat().st_size,sha(p.read_bytes())) for p in assets}
+           subprocess.run(['gh','release','create',tag,'--repo',repo,'--target',head,'--title',tag,'--notes',body,'--draft','--prerelease','--latest=false'],check=True)
+           subprocess.run(['gh','release','upload',tag,'--repo',repo]+[str(p) for p in assets],check=True)
+           r=json.loads(sh('gh','release','view',tag,'--repo',repo,'--json','isDraft,isPrerelease,assets,tagName,url,targetCommitish'));assert r['isDraft'] and r['isPrerelease'] and r['tagName']==tag and r['targetCommitish']==head
+           verify=d/'readback';verify.mkdir()
+           subprocess.run(['gh','release','download',tag,'--repo',repo,'--dir',str(verify),'--pattern','*'],check=True)
+           assert {p.name:(p.stat().st_size,sha(p.read_bytes())) for p in verify.iterdir()}==expected
+           subprocess.run(['gh','release','edit',tag,'--repo',repo,'--draft=false','--prerelease','--latest=false'],check=True)
+           published=json.loads(sh('gh','release','view',tag,'--repo',repo,'--json','isDraft,isPrerelease,tagName,url,targetCommitish'));assert not published['isDraft'] and published['isPrerelease'] and published['targetCommitish']==head
+           for name,(size,digest) in sorted(expected.items()):
+            f=verify/('public-'+name)
+            subprocess.run(['curl','--fail','--silent','--show-error','--location','--retry','5','--retry-all-errors','--output',str(f),f'https://github.com/{repo}/releases/download/{tag}/{name}'],check=True)
+            assert f.stat().st_size==size and sha(f.read_bytes())==digest
+            print('PUBLIC_READBACK',tag,name,size,digest,flush=True)
+           print('RELEASE_VERIFIED',published['url'],head,flush=True)
+          
+          PY
