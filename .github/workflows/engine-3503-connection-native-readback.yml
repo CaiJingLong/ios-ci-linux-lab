@@ -1,0 +1,44 @@
+name: Flutter ConnectionCollection verified artifact-only ABI readback
+on:
+  push:
+    branches: [engine-3503-darwin-bridge-audit]
+    paths: ['engine-3503-connection-native-readback/**', '.github/workflows/engine-3503-connection-native-readback.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Fetch exact two retained artifact ZIPs only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/connection-readback"
+          out=lab-output/connection-readback
+          mkdir -p "$work" "$out"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18326316277" > "$out/old-metadata.json"
+          jq -e '.id==18326316277 and .expired==false and .size_in_bytes==4154614 and .workflow_run.id==52956491430 and .workflow_run.head_sha=="17d53c00f4fd9f109b3444991d94bf5837bf8d33" and .digest=="sha256:2e057dac7a18128128d77167363d810cad48f166712aa143a123116b921ccf7a"' "$out/old-metadata.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18378962562" > "$out/new-metadata.json"
+          jq -e '.id==18378962562 and .expired==false and .size_in_bytes==17266 and .workflow_run.id==53084254165 and .workflow_run.head_sha=="b259313bdd2b931fd4a719008351a2b370fbfb67" and .digest=="sha256:f919b0f0f7e8241eb111dad0438d46e715313fafc15e19d9f992cece72433273"' "$out/new-metadata.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18326316277/zip" > "$work/old.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18378962562/zip" > "$work/new.zip"
+      - name: Verify actual native ABI, selector relocation and 56 host parity traces
+        run: |
+          set -euo pipefail
+          python3 engine-3503-connection-native-readback/verify.py "$RUNNER_TEMP/connection-readback/old.zip" "$RUNNER_TEMP/connection-readback/new.zip" lab-output/connection-readback
+          cd lab-output/connection-readback
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          cat SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: verified-connection-unicode-native-sourceport
+          path: lab-output/connection-readback
+          retention-days: 90
+          if-no-files-found: error
