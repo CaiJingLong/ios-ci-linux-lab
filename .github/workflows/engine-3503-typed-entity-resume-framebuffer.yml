@@ -1,0 +1,149 @@
+name: Complete nine historical Entity UBOs and separate Framebuffer pair
+on:
+  push:
+    branches: [engine-3503-compute-native]
+    paths: ['.github/workflows/engine-3503-typed-entity-resume-framebuffer.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  remaining-ubo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Restore accepted 48 and exact original historical compiler family inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          e="$GITHUB_WORKSPACE/lab-output/typed-entity";f="$GITHUB_WORKSPACE/lab-output/typed-framebuffer"
+          mkdir -p "$e" "$f"
+          while read -r name id sha; do
+            timeout 90s gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$name.zip"
+            echo "$sha  $RUNNER_TEMP/$name.zip" | sha256sum -c
+            unzip -q "$RUNNER_TEMP/$name.zip" -d "$RUNNER_TEMP/$name"
+            echo "$name $id $sha" | tee -a "$e/inputs.txt" "$f/inputs.txt"
+          done <<'PINS'
+          entityresume 18381556319 0045f3744d566d46a141559acb46386ac01186e23f272e20a56aaee1666b0ecb
+          entity 18331126069 2db0c48be8b24412b59d30c05b4e28938f72996e9971b6726731460f00c60a14
+          raw 18292081518 3c67986e74ad28bb05a8c4fc194d11aee3508b7775987d81d4552d73f74ac24b
+          representatives 18381251679 d6f7849027aa3326f006917b070657d3dc451666323b85015d02b1be685b04ae
+          family51 18329838595 6e4a0695b450d21bc97040b769d04a5a80fa46e6c7d313ab14ebcb8c50f47777
+          family54 18330294283 6353b4b21d6d605237e755d3fa4ad11fe536ceead59020dc3c1d79f7bf3df7ff
+          framebuffer 18329193235 a7a983e262d388f0f547b5caeb1003cda6544ad3bb732e1bc3513896142de708
+          position 18323220263 978b928fe857a0f2bbf6604a37969965c81fe0958acddb207fe959b156f4670d
+          prior 18380710207 4d906a2f434160318f22ec64e883e48ad190624e0e5e0741dca0c08fdc13b1e7
+          PINS
+          echo 'd68c36ab3cfec2a27c0fba0d2b72a279b35be2bfa123231628c75bd179775b62  '"$RUNNER_TEMP/family51/host-entrypoint-port.patch" | sha256sum -c
+          echo 'c7292e48a0958fe57f531a9ae1314532897e7f008a864a5dbac4d18357100d5b  '"$RUNNER_TEMP/family54/host-entrypoint-port.patch" | sha256sum -c
+          echo 'b4ab5776f152a9e88445371be8ba485a7f374cb9085c7d2f6270d7e173cb4b10  '"$RUNNER_TEMP/framebuffer/host-entrypoint-port.patch" | sha256sum -c
+          if ! command -v spirv-val; then timeout 90s sudo apt-get install -y --no-install-recommends spirv-tools; fi
+          for x in llvm-dis-20 llvm-dis-19 llvm-dis-18 llvm-dis; do if command -v "$x"; then echo "AIR_DIS=$(command -v "$x")" >> "$GITHUB_ENV"; break; fi; done
+      - name: Rebuild exact three historical generator source branches, no capability gate changes
+        run: |
+          set -euo pipefail
+          e="$GITHUB_WORKSPACE/lab-output/typed-entity";f="$GITHUB_WORKSPACE/lab-output/typed-framebuffer"
+          fetch_pin() {
+            git init -q "$1"
+            timeout 2m git -C "$1" fetch --depth 1 "$2" "$3"
+            git -C "$1" checkout --detach FETCH_HEAD
+            test "$(git -C "$1" rev-parse HEAD)" = "$3"
+          }
+          fetch_pin "$RUNNER_TEMP/base-converter" https://github.com/xenios-jp/spirv2air.git b8075d8e5ed43f5f0f4c2554629226daffb13370
+          fetch_pin "$RUNNER_TEMP/headers" https://github.com/KhronosGroup/SPIRV-Headers.git ce4f29cd5a7b810166292fcf2bb0f7fb9918c60e
+          for fam in family51 family54 framebuffer; do
+            if test "$fam" = framebuffer; then out="$f";work="$RUNNER_TEMP/typed-work"; else out="$e";work="$RUNNER_TEMP/typed-work${fam#family}"; fi
+            mkdir -p "$work"
+            git -C "$RUNNER_TEMP/base-converter" worktree add --detach "$work/converter" HEAD
+            cd "$work/converter"
+            git apply "$RUNNER_TEMP/$fam/host-entrypoint-port.patch"
+            git diff --check
+            cp LICENSE "$out/$fam-converter-LICENSE.txt"
+            cp src/spirv2air/translate.cpp "$RUNNER_TEMP/$fam-baseline-translate.cpp"
+            python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('src/spirv2air/translate.cpp');s=p.read_text()
+          f=s.index('void Translator::addDirectResourceArg(')
+          i=s.index('case spv::StorageClassUniform:',f);j=s.index('case spv::StorageClassPushConstant:',i)
+          region=s[i:j];assert region.count('m_.ptrTy(i8_,2)')>=7
+          region=region.replace('m_.ptrTy(i8_,2)','m_.ptrTy(options_.legacyEntityProfile ? llvmType(pt.elem) : i8_,2)')
+          region=region.replace('m_.ptrTy(i8_, 2)','m_.ptrTy(options_.legacyEntityProfile ? llvmType(pt.elem) : i8_,2)')
+          s=s[:i]+region+s[j:]
+          old='  Value* addr = p.ptr;\n  bool zero =';assert s.count(old)==1
+          s=s.replace(old,'  Value* addr = p.ptr;\n  if (addr->type != m_.ptrTy(i8_, p.addrSpace)) addr = b_->cast(BitCast, addr, m_.ptrTy(i8_, p.addrSpace));\n  bool zero =')
+          p.write_text(s)
+          PY
+            diff -u "$RUNNER_TEMP/$fam-baseline-translate.cpp" src/spirv2air/translate.cpp > "$out/$fam-typed-source-only.patch" || test "$?" = 1
+            git diff --check
+            timeout --kill-after=15s 3m g++ -O1 -std=c++17 -Isrc -Isrc/airbc -Isrc/spirv2air -I"$RUNNER_TEMP/headers/include" src/metallib/metallib.cpp src/airbc/airbc.cpp src/spirv2air/{translate,mem2reg,scalarize,cse,instsimplify,simplifycfg,jumpthread,cleanup,branchfold}.cpp tools/spirv2air_cli.cpp -lcrypto -o "$work/spirv2air_cli" 2>&1 | tee "$out/$fam-build.log"
+          done
+      - name: Generate only remaining 9 Entity and independent two Framebuffer candidates
+        run: |
+          set -euo pipefail
+          python3 engine-3503-compute-native/batch_typed_entity.py | tee lab-output/typed-entity/source-batch.log
+          python3 engine-3503-compute-native/batch_typed_framebuffer.py | tee lab-output/typed-framebuffer/source-batch.log
+      - name: Independent strict typed AIR decoder and actual MTLB public tag gate
+        run: |
+          set -euo pipefail
+          src="$RUNNER_TEMP/independent";e="$GITHUB_WORKSPACE/lab-output/typed-entity"
+          git init -q "$src"
+          timeout 2m git -C "$src" fetch --depth 1 https://github.com/steelbrain/metal2vulkan.git 1273da017d3c735e3e6041a058029a5c9190a8bc
+          git -C "$src" checkout --detach FETCH_HEAD
+          test "$(git -C "$src" rev-parse HEAD)" = 1273da017d3c735e3e6041a058029a5c9190a8bc
+          test "$(git hash-object "$src/LICENSE")" = 901f4f84be924ce533c04ea044bdf7c168b78c65
+          cp "$src/LICENSE" "$e/independent-LICENSE"
+          mkdir -p "$src/crates/metal2vulkan-air/examples"
+          cp engine-3503-compute-native/independent_air_entry_audit.rs "$src/crates/metal2vulkan-air/examples/dot_entry_audit.rs"
+          printf '\n[[example]]\nname = "dot_entry_audit"\npath = "examples/dot_entry_audit.rs"\n' >> "$src/crates/metal2vulkan-air/Cargo.toml"
+          rustup toolchain install 1.98.0 --profile minimal
+          cd "$src"
+          test "$(git hash-object .cargo/config.toml)" = a1c475ee4192c59f23046bf99eab8f080548cf6c
+          mv .cargo/config.toml "$e/omitted-workspace-host-config.toml"
+          echo '8b67588dac52d2aad8bfd8dff3a7b2e0f2b9db6760bb9a66ff8a4324c8a4bd76  '"$RUNNER_TEMP/prior/Cargo.lock" | sha256sum -c
+          cp "$RUNNER_TEMP/prior/Cargo.lock" Cargo.lock
+          timeout --kill-after=10s 5m cargo +1.98.0 build --locked -j 2 -p metal2vulkan-air --example dot_entry_audit 2>&1 | tee "$e/independent-build.log"
+          python3 - <<'PY'
+          import pathlib,os,json
+          t=pathlib.Path(os.environ['RUNNER_TEMP']);base=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'lab-output'
+          for group in ['entity','framebuffer']:
+              o=base/('typed-'+group);rows=json.loads((o/'candidate-manifest.json').read_text())['rows']
+              (o/'audit-input.tsv').write_text(''.join(r['entry']+'\t'+str(o/r['metallib_filename'])+'\t'+str(t/group/(r['shader']+'.legacy.metallib'))+'\n' for r in rows))
+          old=t/'entity/solid_fill.vert.legacy.metallib'
+          (base/'typed-entity/negative-input.tsv').write_text('imp_solid_fill_vertex_main\t'+str(old)+'\t'+str(old)+'\n')
+          PY
+          for group in entity framebuffer; do
+            o="$GITHUB_WORKSPACE/lab-output/typed-$group"
+            timeout 90s "$src/target/debug/examples/dot_entry_audit" "$o/audit-input.tsv" | tee "$o/independent-typed-audit.tsv"
+          done
+          "$src/target/debug/examples/dot_entry_audit" "$e/negative-input.tsv" | tee "$e/independent-negative.tsv"
+          grep -F 'Abi(TypeSizeMismatch)' "$e/independent-negative.tsv"
+          python3 - <<'PY'
+          import os,json,pathlib
+          base=pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'lab-output'
+          for group in ['entity','framebuffer']:
+              o=base/('typed-'+group);m=json.loads((o/'candidate-manifest.json').read_text())
+              lines=(o/'independent-typed-audit.tsv').read_text().splitlines()
+              verdict={x.split('\t')[1]:x.split('\t') for x in lines if x.startswith(('PASS\t','REFUSAL\t'))}
+              for r in m['rows']:
+                  v=verdict[r['entry']];r['independent_typed_abi_pass']=v[0]=='PASS';r['independent_diagnostic']='\t'.join(v[2:]) if len(v)>2 else ''
+              m['counts']={'entry_candidates':len(m['rows']),'source_blocked':len(m['blocked']),'independent_pass':sum(r['independent_typed_abi_pass'] for r in m['rows']),'typed_ubo_args':sum(len(r['raw_typed_layouts']) for r in m['rows'])}
+              m['global_group_repacked']=False;m['physical_gpu_verified']=False
+              (o/'candidate-manifest.json').write_text(json.dumps(m,indent=2)+'\n');print('TYPED_BATCH_SUMMARY',group,m['counts'],flush=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: entity-typed-ubo-complete-per-entry
+          path: lab-output/typed-entity
+          retention-days: 90
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: framebuffer-typed-ubo-per-entry
+          path: lab-output/typed-framebuffer
+          retention-days: 90
+          if-no-files-found: error
