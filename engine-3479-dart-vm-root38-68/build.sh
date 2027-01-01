@@ -163,7 +163,7 @@ p.write_text(new)
 PY
 "$clang_dir/bin/clang++" -target arm64-apple-ios15.0 -isysroot "$sdk" -nostdinc++ -std=c++20 -Werror -c "$perfout/open-public-cabi.cpp" -o "$perfout/open-public-cabi.o"
 "$clang_dir/bin/llvm-nm" --extern-only --undefined-only "$perfout/open-public-cabi.o" > "$perfout/open-public-cabi.imports.txt"
-grep -Eq '[[:space:]]_open$' "$perfout/open-public-cabi.imports.txt"
+grep -Fxq '_open' "$perfout/open-public-cabi.imports.txt"
 ! grep -q '__Z4open' "$perfout/open-public-cabi.imports.txt"
 git -C "$dart_dir" apply -R "$out/exact-byteorder-header-port.patch"
 git -C "$dart_dir" diff --exit-code -- .
