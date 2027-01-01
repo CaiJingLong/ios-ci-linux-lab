@@ -1,5 +1,7 @@
 # iOS CI Linux Lab
 
+**Research history and negative results:** [Research journal](RESEARCH_JOURNAL.md), including motivation, route changes, failed experiments and reproducibility.
+
 **Durable verified artifacts:** see the [experimental Release asset index](RELEASE_INDEX.md) for pinned version/route/stage tags and SHA-256 download receipts. Current detailed status is in [ENGINE_LINK_CHECKPOINT.md](ENGINE_LINK_CHECKPOINT.md).
 
 Independent research repository for iOS-compatible CI on GitHub-hosted Linux runners. This is not a production build or release pipeline.
