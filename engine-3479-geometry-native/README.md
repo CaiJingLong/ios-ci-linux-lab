@@ -1,0 +1,3 @@
+# Original Flutter 3.47.9 Impeller geometry stage
+
+Reuses actual original graph artifact 18380045030 (SHA256 5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e). Exactly 25 device-object original rows under obj/flutter/impeller/geometry. Uses same public compatibility header profile as the older FML stage, exact older Clang and dependency pins; independently replays exact GN driver commands with only runner path rebasing, not older/newer compiled objects. Verifies raw IR, native ARM64 Mach-O platform 2/minimum 15, source Git blob, symbol evidence and retention archive members individually. The archive is only an audit/retention aid, not an original GN link input. No full framework link, SDK acquisition, or GPU/device runtime claim.
