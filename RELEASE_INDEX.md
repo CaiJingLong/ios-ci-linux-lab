@@ -37,6 +37,7 @@ Only releases with verified public downloads appear here. Source-to-output prove
 | 3.50.3 | pure-linux | build-cache | r1 | [lab-engine-v3.50.3-pure-linux-build-cache-r1](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/tag/lab-engine-v3.50.3-pure-linux-build-cache-r1) | Exact canonical native/IR 4904 hashes / 3035 original target identities, 22 assets / 609,031,239 bytes; not a completed Engine |
 | 3.50.3 | pure-linux | native-objects | r1 | [lab-engine-v3.50.3-pure-linux-native-objects-r1](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/tag/lab-engine-v3.50.3-pure-linux-native-objects-r1) | Nonduplicate actual historic pure strict selected source-port replay companion; 151 hashes, 3072 target selection map, separate AX alternate, Translation still unresolved |
 | 3.47.9 | pure-linux | raw-ir | r1 | [lab-engine-v3.47.9-pure-linux-raw-ir-r1](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/tag/lab-engine-v3.47.9-pure-linux-raw-ir-r1) | 2914 actual unique iPhoneOS LLVM IR payloads, 3 shards; mixed-link research, not complete all-IR or tested LTO |
+| 3.50.3 | pure-linux | replay-validation | r1 | [lab-engine-v3.50.3-pure-linux-replay-validation-r1](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/tag/lab-engine-v3.50.3-pure-linux-replay-validation-r1) | Real Release-only recovery of historic native+mixed input stage, 3072 slots; no link claim |
 
 ### Asset receipts
 
@@ -199,6 +200,18 @@ The validation archives contain selected factual metadata only, not SDK files, g
 | [raw-shard-02.tar.zst](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.47.9-pure-linux-raw-ir-r1/raw-shard-02.tar.zst) | 126,357,561 | `1cc82afb990437668b757fe9d03e6d1626731a06a2d2ea9d9b90ae1f993b193d` | Old exact final-selected raw admission, 85 source producer ZIPs |
 | [raw-shard-03.tar.zst](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.47.9-pure-linux-raw-ir-r1/raw-shard-03.tar.zst) | 122,653,634 | `321dff831d041981ee9ee74b37ebdad95bfcbc3a9644f621a0db67b0a8adcc64` | Old exact final-selected raw admission, 85 source producer ZIPs |
 | [THIRD-PARTY-NOTICES.zip](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.47.9-pure-linux-raw-ir-r1/THIRD-PARTY-NOTICES.zip) | 140,462 | `ac2e6399fe537a03a9762ae41ed6b7bb17ecd4aa5da7a19f53a050ba9db8c4d4` | Old exact final-selected raw admission, 85 source producer ZIPs |
+
+### Current pure Linux Release-only reconstruction validation evidence
+
+[Publication continuation53189364024](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/53189364024) independently verifies five small public files, 261,325 B, containing actual native-mode completion and mixed-mode actual receipts. This is evidence-only, no duplicate engine files. [RELEASE_REPLAY.md](RELEASE_REPLAY.md) provides exact commands and byte/tool pins, including actual Fuchsia LLVM24 multicall layout. Native and mixed 3072 selected slots, exact 3000 ordered input entries, six symbol-indexed archives with78 member receipts, separate support and AX alternate restored using public Release engine assets only. No actual pure-current link or device runtime claim.
+
+| Asset | Bytes | SHA-256 | Provenance |
+|---|---:|---|---|
+| [Flutter-engine-BSD-LICENSE.txt](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-pure-linux-replay-validation-r1/Flutter-engine-BSD-LICENSE.txt) | 1,519 | `89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9` | Actual native and mixed reconstruction receipts |
+| [mixed-reconstruction-complete-receipt.zip](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-pure-linux-replay-validation-r1/mixed-reconstruction-complete-receipt.zip) | 209,880 | `7e43b8b20d69ccef3474a5b274a74452874ce515675731c8ca8b8685b17db268` | Actual native and mixed reconstruction receipts |
+| [native-reconstruction-partial-receipt.zip](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-pure-linux-replay-validation-r1/native-reconstruction-partial-receipt.zip) | 44,129 | `9aacce47e945937cfbacfb91875eabd941f454d4a78ef43c9e34df288621e4b4` | Actual native and mixed reconstruction receipts |
+| [release-manifest.json](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-pure-linux-replay-validation-r1/release-manifest.json) | 959 | `32919c1d5fa55570bb59336b893db4a4b02c16db79e9a646f45eab2b085a7832` | Actual native and mixed reconstruction receipts |
+| [release-only-reconstruction-validation-facts.json](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-pure-linux-replay-validation-r1/release-only-reconstruction-validation-facts.json) | 4,838 | `3fa19bbfd3fac3c6af7929fe054e5872a860d054bf52b8ff539d622572700f08` | Actual native and mixed reconstruction receipts |
 
 ## Consumers
 
