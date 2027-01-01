@@ -19,7 +19,7 @@ import pathlib,re,difflib
 p=pathlib.Path("textual/LabABI.swiftinterface");s=p.read_text()
 assert "@frozen public struct Frozen" in s
 # Deliberately incomplete *declaration-only* interface, not a second implementation.
-pat=r"(?m)^[ \t]*(?:@usableFromInline[ \t]*\n[ \t]*)?(?:@usableFromInline[ \t]+)?internal var hidden: Swift.Int[ \t]*\n"
+pat=r"(?m)^[ \t]*(?:@usableFromInline[ \t]*\n[ \t]*)?(?:@usableFromInline[ \t]+)?internal var hidden: Swift(?:::|\.)Int[ \t]*\n"
 t,n=re.subn(pat,"",s);assert n==1,s
 pathlib.Path("incomplete/LabABI.swiftinterface").write_text(t)
 PY
