@@ -1,0 +1,64 @@
+name: Exact Flutter3.47.9 Clang23 availability compiler runtime source build
+on:
+  push:
+    branches: [engine-3479-compiler-rt-availability-exact]
+    paths: ['.github/workflows/engine-3479-compiler-rt-availability-exact.yml','engine-3479-compiler-rt-availability/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compiler-runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Rebuild exact old public compiler-rt source and test actual old Clang consumer ABI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          w="$RUNNER_TEMP/old-compiler-rt"; out="$GITHUB_WORKSPACE/lab-output/old-compiler-rt"
+          mkdir -p "$w/clang" "$out/evidence"
+          while read -r id digest name; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$w/$name.zip"
+            echo "$digest  $w/$name.zip" | sha256sum -c
+          done <<'ARTIFACTS'
+          18380045030 5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e old-graph
+          18416255279 7a66a7be486d997b9c5ee4504a3d3c6d010487cc9c350471d60d6907d1a7b754 old-strict
+          18412949213 67f42b7d955098cf914e8230753c5babf478d8534c90b0ca26363e8aa924abf1 old-wrapper
+          18379498573 35b045b2c3e067a040d4086fde20bf9cb1441958696a22707e2d79a9423bd2e2 old-stock
+          ARTIFACTS
+          unset GH_TOKEN GITHUB_TOKEN
+          unzip -p "$w/old-wrapper.zip" verified-payloads.tar.zst | tar --zstd -xOf - native/obj/flutter/shell/platform/darwin/common/availability_version_check.availability_version_check.o > "$w/old-flutter-availability-wrapper.o"
+          echo '0d310e870b7fac689e43de58401745a60e3a3435f6c36a5c000cca0fb7b5f9a2  '"$w/old-flutter-availability-wrapper.o" | sha256sum -c
+          curl -fLsS --retry 2 --max-time 360 'https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-amd64/+/git_revision:80743bd43fd5b38fedc503308e7a652e23d3ec93' -o "$w/clang.zip"
+          echo '2cb1c9337ce93fc48c245377e786975873b72684870c576109c2cc0830104b09  '"$w/clang.zip" | sha256sum -c
+          unzip -q "$w/clang.zip" -d "$w/clang"
+          "$w/clang/bin/clang" --version
+          curl -fLsS --retry 2 --max-time 180 https://github.com/kolabs-dev/isim/releases/download/v0.36.0/isim-0.36.0-linux-x86_64.tar.gz -o "$w/isim.tar.gz"
+          echo 'd8c53a24daa9eddbad0bc8e51efe93d3854c9f2d868f3d7f452102aa34746520  '"$w/isim.tar.gz" | sha256sum -c
+          tar -xzf "$w/isim.tar.gz" -C "$w" --wildcards '*/sdk/usr/include/*' '*/sdk/System/Library/Frameworks/*/Headers/*'
+          sdk="$w/isim-0.36.0-linux-x86_64/sdk"
+          while read -r owner repo pin path blob name; do
+            curl -fLsS --retry 2 --max-time 120 "https://raw.githubusercontent.com/$owner/$repo/$pin/$path" -o "$out/evidence/$name"
+            test "$(git hash-object "$out/evidence/$name")" = "$blob"
+          done <<'PUBLIC'
+          llvm llvm-project 80743bd43fd5b38fedc503308e7a652e23d3ec93 compiler-rt/lib/builtins/os_version_check.c b10f23a81a9c6fa918dd7c2a08c7398686099765 os_version_check.c
+          llvm llvm-project 80743bd43fd5b38fedc503308e7a652e23d3ec93 compiler-rt/lib/builtins/CMakeLists.txt f43ef4743ff97537f85ebcf9976bc9b171daf695 builtins-CMakeLists.txt
+          llvm llvm-project 80743bd43fd5b38fedc503308e7a652e23d3ec93 clang/lib/CodeGen/CGObjC.cpp 10aad2e26938d9a951ebbeb08fd008a0a66d7f90 CGObjC.cpp
+          llvm llvm-project 80743bd43fd5b38fedc503308e7a652e23d3ec93 compiler-rt/LICENSE.TXT 5a79a1b9d5cb0af9a779751f07033e44ca3b14d8 LLVM-COMPILER-RT-LICENSE.txt
+          apple-oss-distributions libdispatch 2361ffb78a76f7ee488cd052eb0bc5c767118bf9 dispatch/once.h bad03f125ac340046e1ca53cdda7356f633bcf49 dispatch-once.h
+          apple-oss-distributions libdispatch 2361ffb78a76f7ee488cd052eb0bc5c767118bf9 dispatch/base.h ba4d9f1bee4e6191c547f8d42eedb5b0991872f8 dispatch-base.h
+          flutter flutter 89c39edfdfae2949f6806e4a315c0c08522238b7 engine/src/flutter/shell/platform/darwin/common/availability_version_check.cc 1564bec4335f0e93421633c52f518a1bb1ab04fc Flutter-old-availability-wrapper.cc
+          PUBLIC
+          python3 engine-3479-compiler-rt-availability/verify.py "$sdk" "$out" "$w/clang/bin"
+          python3 engine-3479-compiler-rt-availability/old-admission.py "$w" "$out" "$w/clang/bin" "$sdk"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: old-clang23-exact-compiler-rt-availability-native
+          path: lab-output/old-compiler-rt
+          retention-days: 90
+          if-no-files-found: error
