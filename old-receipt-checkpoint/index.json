@@ -1,0 +1,149 @@
+{
+  "schema": "old-flutter-engine-compact-receipt-index-v1",
+  "engine": "89c39edfdfae2949f6806e4a315c0c08522238b7",
+  "base_target_slots": 2729,
+  "new_unique_slots": 308,
+  "unique_total": 3037,
+  "unique_denominator": 3070,
+  "retained_old_counted_zip_bytes": 673639151,
+  "additional_replacement_zip_bytes": 986875,
+  "alternate_swift_slots_not_counted": [
+    "Logger",
+    "Tracing+TraceScope",
+    "ConnectionCollection",
+    "UIPressProxy",
+    "LaunchEngine"
+  ],
+  "files": [
+    {
+      "artifact_id": 18412991042,
+      "artifact_zip_bytes": 6023140,
+      "artifact_zip_sha256": "f1eea3dc58b3a1169d7ffe4189b1fc769226b6948ad438e1320775459b996097",
+      "manifest": "dart-vm-root98-128-packed-provenance.json",
+      "target_slots": 20,
+      "gzip_bytes": 16387,
+      "gzip_sha256": "7f42fbf21b4174db5ad57ae23d16dd2ce439481009a3465c6ba6148e012d35f0",
+      "path": "18412991042.json.gz"
+    },
+    {
+      "artifact_id": 18411879344,
+      "artifact_zip_bytes": 161498,
+      "artifact_zip_sha256": "716d367ebe1a1ddd4fe21f8bd43745008940dea9b449eab56ebc927b2453eb36",
+      "manifest": "dart-vm-root98-128-packed-provenance.json",
+      "target_slots": 18,
+      "gzip_bytes": 4397,
+      "gzip_sha256": "f86e0d70bbe1f1753ac2832d25da0a5563ca3ebd991bef6c25ef69a8f6b3f632",
+      "path": "18411879344.json.gz"
+    },
+    {
+      "artifact_id": 18412611795,
+      "artifact_zip_bytes": 5253961,
+      "artifact_zip_sha256": "c056fdfb0c4a24a24f2aea654adba4f42d2c370961a1018f4e729e9c094a2def",
+      "manifest": "tonic-flatbuffers26-provenance.json",
+      "target_slots": 25,
+      "gzip_bytes": 30472,
+      "gzip_sha256": "12e67225dba974c6d9c695e1ba877efe76da01e98192592f431b6b364731553f",
+      "path": "18412611795.json.gz"
+    },
+    {
+      "artifact_id": 18413022684,
+      "artifact_zip_bytes": 8993937,
+      "artifact_zip_sha256": "2d51e6ba9de48d23161c0a8bc294e76916ac8611afb706e9842ed95c96871f9d",
+      "manifest": "shell-ui-native-provenance.json",
+      "target_slots": 25,
+      "gzip_bytes": 28652,
+      "gzip_sha256": "385fd00d035eb46c83af96a92cbf537ec46013999e56cc27aafd6832f8f84e39",
+      "path": "18413022684.json.gz"
+    },
+    {
+      "artifact_id": 18413730106,
+      "artifact_zip_bytes": 146752,
+      "artifact_zip_sha256": "0d9483d970944cdd46a82a8dcc9fe44464ff38ac00754c76ea4a6d4dc4d8e06f",
+      "manifest": "dart-vm-root98-128-packed-provenance.json",
+      "target_slots": 2,
+      "gzip_bytes": 2436,
+      "gzip_sha256": "7e5684b295ca4e51308811c4f9bf75f650b289d6f92dc095794d9cfdc2276ba2",
+      "path": "18413730106.json.gz"
+    },
+    {
+      "artifact_id": 18412602734,
+      "artifact_zip_bytes": 30664554,
+      "artifact_zip_sha256": "1f5340e2ac1ff868399d724701f261269bd78953d898d095f0539dadb17cddd9",
+      "manifest": "shell-ui-native-provenance.json",
+      "target_slots": 80,
+      "gzip_bytes": 89690,
+      "gzip_sha256": "731408204498656630e0818428e7d72629e689d48cce8c1e7f4d323814ecc219",
+      "path": "18412602734.json.gz"
+    },
+    {
+      "artifact_id": 18413880256,
+      "artifact_zip_bytes": 15578539,
+      "artifact_zip_sha256": "9d10c7b6bcd48bc25dbd6d58014d91613d0cd1725708142cbf1d76bca4ec3e13",
+      "manifest": "flow-txt-common58-provenance.json",
+      "target_slots": 54,
+      "gzip_bytes": 33691,
+      "gzip_sha256": "937257b4f8b5e2521b6e6b94b7d974a00314d8825596ecc6ae65d5d51035162c",
+      "path": "18413880256.json.gz"
+    },
+    {
+      "artifact_id": 18412024828,
+      "artifact_zip_bytes": 12797868,
+      "artifact_zip_sha256": "793cb40c93c8dfe4ba732e954444dc869a6785adf51acdf8ff7a8f497af4a9b7",
+      "manifest": "embedder-gpu-native-provenance.json",
+      "target_slots": 29,
+      "gzip_bytes": 35320,
+      "gzip_sha256": "492f4f6ac4bf84d035a292ea14a3095658945535ff39cea2381f1133fd07cc9c",
+      "path": "18412024828.json.gz"
+    },
+    {
+      "artifact_id": 18413885883,
+      "artifact_zip_bytes": 1517220,
+      "artifact_zip_sha256": "df887078450e2ed2f04db0d82a9568ad5b89347e9289a159a16dc5d2aa1603bf",
+      "manifest": "txt4-residual-provenance.json",
+      "target_slots": 4,
+      "gzip_bytes": 5869,
+      "gzip_sha256": "15b0ced8fea32c1df05fd5bbede64d0cb1d6469e9d0a0b4c724e40a87ab8f7b0",
+      "path": "18413885883.json.gz"
+    },
+    {
+      "artifact_id": 18414170300,
+      "artifact_zip_bytes": 1930848,
+      "artifact_zip_sha256": "fbd3def5eabdb906f83f50317d181569a2e3826df538050ebd24f5c66ee8f907",
+      "manifest": "darwin-native-provenance.json",
+      "target_slots": 24,
+      "gzip_bytes": 12608,
+      "gzip_sha256": "5f50af3fe5784092be6cdf4d521925732c7892847b06545be9252f92dd57aebd",
+      "path": "18414170300.json.gz"
+    },
+    {
+      "artifact_id": 18413427111,
+      "artifact_zip_bytes": 5422672,
+      "artifact_zip_sha256": "e99b5fd3542f2a750ef7fff365b7f917724ae4394a7a223a58794b95c5915a75",
+      "manifest": "embedder-metal-retry-native-provenance.json",
+      "target_slots": 5,
+      "gzip_bytes": 12516,
+      "gzip_sha256": "e6f69d6f339e02ee04379894918c339237c33a1bfd9c6cec5e888727f8d7011a",
+      "path": "18413427111.json.gz"
+    },
+    {
+      "artifact_id": 18412949213,
+      "artifact_zip_bytes": 9026604,
+      "artifact_zip_sha256": "67f42b7d955098cf914e8230753c5babf478d8534c90b0ca26363e8aa924abf1",
+      "manifest": "darwin-retry-native-provenance.json",
+      "target_slots": 22,
+      "gzip_bytes": 20691,
+      "gzip_sha256": "b7ddd699d8815b1f4cc44942eca187beb2551bf4381d99bc92e6ece52c0f0b95",
+      "path": "18412949213.json.gz"
+    },
+    {
+      "artifact_id": 18413861245,
+      "artifact_zip_bytes": 986875,
+      "artifact_zip_sha256": "e09e5ccdf2312eb1a1edc6ab4ba07c9704b626b814bc8a62065a4e1f0209eaba",
+      "manifest": "*/abi-repair-provenance.json and */prior-row.json",
+      "target_slots": 0,
+      "gzip_bytes": 11853,
+      "gzip_sha256": "971730133fcf09da6d53b4dd7f35ae14fe583c39622b0f76472a132fe68573b9",
+      "path": "18413861245.json.gz"
+    }
+  ]
+}
