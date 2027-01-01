@@ -1,0 +1,3 @@
+# Original Flutter 3.47.9 Impeller base/core stage
+
+Actual retained graph 18380045030, 25 disjoint original device rows: 9 base, 16 core. No generated or order-only dependencies in these exact direct compile edges. Pinned old Clang and exact upstream source, original GN driver path-only rebase using verified public compatibility headers and source-backed C linkage correction; no repeated geometry or shader object compilation, no cross-version reuse. Retains raw and native Mach-O per target and a separate verified readback archive (not original GN archive). No system SDK or framework link/GPU/device proof.
