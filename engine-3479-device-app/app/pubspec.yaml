@@ -1,0 +1,12 @@
+name: old_flutter_ios_linux_lab
+description: Isolated old Flutter Engine diagnostic app
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: '>=3.13.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+flutter:
+  assets:
+    - assets/lab.txt
