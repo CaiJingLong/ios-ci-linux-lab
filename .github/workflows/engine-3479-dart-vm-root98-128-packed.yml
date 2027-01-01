@@ -1,7 +1,7 @@
-name: Flutter 3.47.9 remaining Dart VM exact driver two-lane proof
+name: Flutter 3.47.9 remaining two Dart include-only source ports
 on:
   push:
-    branches: [engine-3479-dart-remaining-dual-v1]
+    branches: [engine-3479-dart-two-include-ports-v1]
     paths:
       - 'engine-3479-dart-vm-root98-128-packed/**'
       - '.github/workflows/engine-3479-dart-vm-root98-128-packed.yml'
@@ -12,13 +12,6 @@ jobs:
   dart-platform-bin:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
-    strategy:
-      fail-fast: false
-      max-parallel: 2
-      matrix:
-        group: [active, guarded]
-    env:
-      DART_PROBE_GROUP: ${{ matrix.group }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -40,6 +33,12 @@ jobs:
           unzip -tq "$RUNNER_TEMP/older-v7-index.zip"
           unzip -p "$RUNNER_TEMP/older-v7-index.zip" ordered-target-ledger.json > "$RUNNER_TEMP/engine-3479-verified-plan/ordered-target-ledger.json"
           echo "826056b8196fa80d35b90e5a0a5308eef63dacd253b6d71ebcfd1a0516e871d5  $RUNNER_TEMP/engine-3479-verified-plan/ordered-target-ledger.json" | sha256sum -c
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18411879344/zip" > "$RUNNER_TEMP/prior-guarded.zip"
+          echo "716d367ebe1a1ddd4fe21f8bd43745008940dea9b449eab56ebc927b2453eb36  $RUNNER_TEMP/prior-guarded.zip" | sha256sum -c
+          unzip -p "$RUNNER_TEMP/prior-guarded.zip" dart-vm-root98-128-packed-provenance.json > "$RUNNER_TEMP/engine-3479-verified-plan/prior-guarded-provenance.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18412991042/zip" > "$RUNNER_TEMP/prior-active.zip"
+          echo "f1eea3dc58b3a1169d7ffe4189b1fc769226b6948ad438e1320775459b996097  $RUNNER_TEMP/prior-active.zip" | sha256sum -c
+          unzip -p "$RUNNER_TEMP/prior-active.zip" dart-vm-root98-128-packed-provenance.json > "$RUNNER_TEMP/engine-3479-verified-plan/prior-active-provenance.json"
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18380607173/zip" > "$RUNNER_TEMP/older-perfetto-config.zip"
           echo "8f16da1093ea470d65e8be47bfd2d41b298411deb65a0cd9246d73d179ff5bc7  $RUNNER_TEMP/older-perfetto-config.zip" | sha256sum -c
           unzip -p "$RUNNER_TEMP/older-perfetto-config.zip" 'retained-generated/gen/flutter/third_party/dart/third_party/perfetto/src/build_config/perfetto_build_flags.h' > "$RUNNER_TEMP/engine-3479-verified-plan/perfetto_build_flags.h"
@@ -59,13 +58,13 @@ jobs:
           files=[p for p in out.rglob("*") if p.is_file()]
           total=sum(p.stat().st_size for p in files)
           print("Artifact staging bytes:",total,"files:",len(files))
-          assert total+len(files)*512<=95_000_000
+          assert total+len(files)*512<=8_000_000
           PY
           echo 'safe=true' >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always() && steps.cap.outputs.safe == 'true'
         with:
-          name: engine-3479-dart-remaining-dual-v1-${{ matrix.group }}-modified-header
+          name: engine-3479-dart-two-include-ports-v1
           path: lab-output/engine-3479-dart-vm-root98-128-packed
           retention-days: 90
           if-no-files-found: error

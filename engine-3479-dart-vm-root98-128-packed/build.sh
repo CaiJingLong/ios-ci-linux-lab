@@ -131,7 +131,34 @@ cp "$plan/perfetto-build-flags.exact.rsp" "$build/$rsp"
 cmp "$build/$target" "$plan/perfetto_build_flags.h"
 cp "$build/$target" "$out/perfetto_build_flags.h"
 cp "$build/$rsp" "$out/perfetto-build-flags.exact.rsp"
-test "$(git -C "$dart_dir" diff --name-only)" = runtime/platform/utils_macos.h
+# Narrow source include-only changes from the existing pinned lab patch.
+# Original old exact blobs and new blobs independently computed and verified.
+test "$(git hash-object "$dart_dir/runtime/vm/os_thread_macos.cc")" = efc84b69d8ec406316f7050bcd5bdb41a514c46a
+test "$(git hash-object "$dart_dir/runtime/vm/virtual_memory_posix.cc")" = 823c44ce48aaa5c44ef6f462c9b33e479bd64211
+sed -n '/^--- a\/runtime\/vm\/os_thread_macos.cc$/,$p' "$root/patches/dart-runtime-ios-port.patch" > "$out/exact-source-include-port.patch"
+git -C "$dart_dir" apply --check "$out/exact-source-include-port.patch"
+git -C "$dart_dir" apply "$out/exact-source-include-port.patch"
+test "$(git hash-object "$dart_dir/runtime/vm/os_thread_macos.cc")" = ea81daddfb047c21a59ddb0401d8c277a42fc3de
+test "$(git hash-object "$dart_dir/runtime/vm/virtual_memory_posix.cc")" = 4b7ad7c94ab3e1365c6e04f5296e558dad119608
+python3 - "$dart_dir" "$out" <<'PY'
+import pathlib,subprocess,hashlib,json,re,sys
+base,out=map(pathlib.Path,sys.argv[1:]); receipts=[]
+expected={"os_thread_macos.cc":[(b"#include <mach/mach_traps.h>   // NOLINT\n",b""),(b"#include <sys/errno.h>         // NOLINT",b"#include <errno.h>             // NOLINT")],"virtual_memory_posix.cc":[(b"#include <sys/syscall.h>",b"#if !defined(DART_HOST_OS_MACOS)\n#include <sys/syscall.h>\n#endif")]}
+for name,edits in expected.items():
+ path="runtime/vm/"+name; original=subprocess.check_output(["git","-C",str(base),"show","HEAD:"+path]); rebuilt=original
+ for old,new in edits:
+  assert rebuilt.count(old)==1;rebuilt=rebuilt.replace(old,new)
+ actual=(base/path).read_bytes();assert rebuilt==actual
+ if name=="virtual_memory_posix.cc":
+  # No syscall invocation or syscall number is used in the original source.
+  body=re.sub(rb'/\*.*?\*/|//[^\n]*',b'',original,flags=re.S)
+  body=re.sub(rb'(?m)^\s*#include[^\n]*$',b'',body)
+  assert not re.search(rb'\bsyscall\s*\(|\bSYS_[A-Z_0-9]+\b',body)
+ receipts.append({"source":path,"original_sha256":hashlib.sha256(original).hexdigest(),"ported_sha256":hashlib.sha256(actual).hexdigest(),"only_exact_include_lines_changed":True})
+(out/"actual-source-include-port-receipt.json").write_text(json.dumps(receipts,indent=2)+"\n")
+PY
+test "$(git -C "$dart_dir" diff --name-only | sort)" = "$(printf '%s\n' runtime/platform/utils_macos.h runtime/vm/os_thread_macos.cc runtime/vm/virtual_memory_posix.cc)"
+git -C "$dart_dir" diff > "$out/source-header-and-include-port.diff"
 rc=0
 python3 "$root/engine-3479-dart-vm-root98-128-packed/compile.py" "$checkout" "$build" "$clang_dir/bin" "$plan" "$out" || rc=$?
 if test -s "$out/dart-vm-root98-128-packed-provenance.json"; then
