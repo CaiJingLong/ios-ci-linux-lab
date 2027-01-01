@@ -89,6 +89,30 @@ for i in $(seq 1 45); do
   probe "gn-$i" "$work/gn" gen out/ios_release --script-executable="$(command -v python3)" --check --args="$args"
   if [ "$(cat "$out/gn-$i.exit")" = 0 ]; then break; fi
   python3 "$root/scripts/gn-port-fetch-deps.py" "$src" "$out/gn-$i.log" "$checkout/DEPS" | tee "$out/gn-fetch-$i.log"
+  # This older Dart pin reads Flutter's generated gclient argument file.
+  # Recreate precisely the DEPS-declared defaults (gclient's normal generated
+  # output), only once the pinned Dart checkout exists. No guessed GN args.
+  if [ -d "$src/flutter/third_party/dart/.git" ] && [ ! -e "$src/flutter/third_party/dart/build/config/gclient_args.gni" ]; then
+    python3 - "$checkout" "$out" <<'PY'
+import ast,pathlib,sys,subprocess
+root,out=map(pathlib.Path,sys.argv[1:]);dep=root/"DEPS"
+tree=ast.parse(dep.read_text())
+a={n.targets[0].id:n.value for n in tree.body if isinstance(n,ast.Assign) and len(n.targets)==1 and isinstance(n.targets[0],ast.Name)}
+names=ast.literal_eval(a["gclient_gn_args"])
+path=ast.literal_eval(a["gclient_gn_args_file"])
+vals={k.value:v.value for k,v in zip(a["vars"].keys,a["vars"].values) if isinstance(k,ast.Constant) and isinstance(v,ast.Constant)}
+assert path=="engine/src/flutter/third_party/dart/build/config/gclient_args.gni"
+assert names==["checkout_llvm","build_devtools_from_sources"] and all(vals[name] is False for name in names)
+dart=root/"engine/src/flutter/third_party/dart"
+assert subprocess.check_output(["git","-C",str(dart),"rev-parse","HEAD"],text=True).strip()=="416e33b0ffaef062a60ec966bb8c82ed2b83f128"
+dest=root/path
+assert not dest.exists() and not subprocess.run(["git","-C",str(dart),"ls-files","--error-unmatch","build/config/gclient_args.gni"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode==0
+body="# Generated from the exact Flutter DEPS gclient_gn_args defaults.\n"+"".join(name+" = "+str(vals[name]).lower()+"\n" for name in names)
+dest.write_text(body)
+(out/"gclient_args.generated.gni").write_text(body)
+print("GENERATED_EXACT_GCLIENT_DEFAULTS",path,flush=True)
+PY
+  fi
 done
 test "$(cat "$out/gn-$i.exit")" = 0
 echo GN_HOST_PORT_GRAPH_GENERATED_NO_BUILD > "$out/status.txt"
