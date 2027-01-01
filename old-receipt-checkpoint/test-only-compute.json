@@ -1,0 +1,43 @@
+{
+  "schema": "old-flutter-engine-test-only-compute-receipt-v1",
+  "artifact_id": 18412673187,
+  "zip_bytes": 41949,
+  "zip_sha256": "ac79462921e0c08c9070ff084ddc58976ae9bd296f8556e9792d34b8b776434d",
+  "target": "obj/BUILD_DIR/gen/flutter/impeller/renderer/mtl/embed_mtl_compute_shaders.compute_shaders.o",
+  "raw_bytes": 12544,
+  "raw_sha256": "9277f287100bf7f43ed8bd2652c3a17152d2b7d84f3a82d7fe5739c068b5a534",
+  "native_bytes": 11864,
+  "native_sha256": "402a46d55c2077209d935e28913d014479ed902adc70a32e1e6ceb5bcba9779d",
+  "profile": "Test-only compute payload alternative; explicitly excluded for production profile selection, include only dedicated test-inclusive diagnostic",
+  "unique_original_slot_credit": 0,
+  "canonical_credit": 0,
+  "native": {
+    "path": "generated-profile-native/obj/BUILD_DIR/gen/flutter/impeller/renderer/mtl/embed_mtl_compute_shaders.compute_shaders.o",
+    "bytes": 11864,
+    "sha256": "402a46d55c2077209d935e28913d014479ed902adc70a32e1e6ceb5bcba9779d",
+    "platform": 2,
+    "min_os": "15.0.0"
+  },
+  "raw": {
+    "path": "generated-profile-raw/obj/BUILD_DIR/gen/flutter/impeller/renderer/mtl/embed_mtl_compute_shaders.compute_shaders.o",
+    "bytes": 12544,
+    "sha256": "9277f287100bf7f43ed8bd2652c3a17152d2b7d84f3a82d7fe5739c068b5a534"
+  },
+  "proof": [
+    {
+      "path": "manifest.json",
+      "bytes": 4864,
+      "sha256": "770e97b98bc10e5f12fad89137374b13234aad4217ade842a948cf6fa082331b"
+    },
+    {
+      "path": "old-compute-admission.json",
+      "bytes": 5793,
+      "sha256": "5939ba2e4ddd17fb91f57134ddc2e8830b1279fe7302ea06269ff5d91afe36e4"
+    }
+  ],
+  "defined_symbols": [
+    "_impeller_compute_shaders_data S 0 0",
+    "_impeller_compute_shaders_length S 24f0 0"
+  ],
+  "undefined_symbols": []
+}

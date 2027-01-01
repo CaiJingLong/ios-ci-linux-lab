@@ -200,5 +200,8 @@
       "gzip_sha256": "f7c44b2d96402f4acb076ead5eba7946d99e203788a3537e180f7fd3107c5e29",
       "path": "18414895982.json.gz"
     }
-  ]
+  ],
+  "test_only_compute_receipt": "test-only-compute.json",
+  "test_inclusive_explicit_profile_slots": 3070,
+  "test_only_extra_zip_bytes": 41949
 }
