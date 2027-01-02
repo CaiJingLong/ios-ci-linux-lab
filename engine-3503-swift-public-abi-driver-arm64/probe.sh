@@ -8,7 +8,26 @@ exec > >(tee "$out/probe.log") 2>&1
 test "$(uname -m)" = aarch64
 swiftc --version | tee "$out/swift-version.txt"
 clang --version | tee "$out/clang-version.txt"
-ld.lld --version | tee "$out/linker-version.txt"
+# Ephemeral runner: use already-installed matched LLVM18 linker; install only the official Ubuntu matched package if absent.
+if command -v ld.lld-18 >/dev/null 2>&1; then
+  lld_path="$(command -v ld.lld-18)"
+elif command -v ld.lld >/dev/null 2>&1 && ld.lld --version | grep -Eq 'LLD 18[.]'; then
+  lld_path="$(command -v ld.lld)"
+else
+  sudo apt-get update -qq
+  candidate="$(apt-cache policy lld-18 | awk '/Candidate:/ {print $2}')"
+  case "$candidate" in *18.1.3*) ;; *) echo "UNMATCHED_LLD18_CANDIDATE=$candidate"; exit 1;; esac
+  sudo apt-get install -y --no-install-recommends "lld-18=$candidate"
+  lld_path="$(command -v ld.lld-18)"
+fi
+test -x "$lld_path"
+"$lld_path" --version | tee "$out/linker-version.txt"
+grep -Eq 'LLD 18[.]' "$out/linker-version.txt"
+mkdir -p "$w/toolbin"
+ln -s "$lld_path" "$w/toolbin/ld.lld"
+export PATH="$w/toolbin:$PATH"
+# Swift driver finds the versioned matching linker through this ephemeral PATH alias.
+ld.lld --version
 # Own provider compiles with library evolution, no interface/module is emitted or supplied to driver.
 swiftc -language-mode 5 -Osize -parse-as-library -module-name LabOpaquePublic -enable-library-evolution -emit-library "$src/Provider.swift" -o libLabOpaquePublic.so
 swiftc -language-mode 5 -Osize -parse-as-library -module-name LabOpaquePublic -enable-library-evolution -emit-ir "$src/Provider.swift" -o provider.ll
