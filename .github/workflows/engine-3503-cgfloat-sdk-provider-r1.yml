@@ -1,4 +1,4 @@
-name: Exact CGFloat metadata provider in actual Xcode SDK
+name: Exact CGFloat Swift driver deployment-minimum and reexport facts
 on:
   push:
     branches: [engine-3503-cgfloat-sdk-provider-r1]
@@ -14,14 +14,14 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - name: Exact one retained official-equivalent strong symbol diagnosis
+      - name: Actual Swift driver minimum 15 vs 27, exact one symbol and reexport paths
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -u engine-3503-cgfloat-sdk-provider-r1/probe.py "$RUNNER_TEMP/cgfloat-sdk" lab-output/cgfloat-sdk
+        run: python3 -u engine-3503-cgfloat-sdk-provider-r1/driver.py "$RUNNER_TEMP/cgfloat-sdk" lab-output/cgfloat-sdk
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: exact-CGFloat-provider-diagnosis-no-sdk-export
+          name: exact-CGFloat-driver-minimum-no-sdk-export
           path: lab-output/cgfloat-sdk/
           retention-days: 30
           if-no-files-found: warn
