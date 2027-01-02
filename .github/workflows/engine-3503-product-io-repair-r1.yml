@@ -1,0 +1,33 @@
+name: Flutter 3.50.3 PRODUCT IO eight public-header repairs
+on:
+  push:
+    branches: [engine-3503-product-io-repair-r1]
+    paths: ['.github/workflows/engine-3503-product-io-repair-r1.yml']
+permissions:
+  contents: read
+jobs:
+  product-io:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Reproduce exact PRODUCT GN graph and compile eight exact failed IO targets
+        run: |
+          bash -n scripts/linux-engine-gn-product-io-repair.sh
+          python3 -m py_compile engine-3503-product-io-repair-r1/repair_receipt.py
+          bash scripts/linux-engine-gn-product-io-repair.sh
+      - name: Retain actual object/archives, graph and failure diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: flutter3503-product-io-eight-repairs
+          path: lab-output/engine-3503-product-io-repair-r1/
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 0
+
+# Retry after exact two Swift timestamp fields were identified as variable.
+
+# Keep isolated object proof independent of ancillary RSP evidence gate.

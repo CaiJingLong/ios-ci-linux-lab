@@ -1,0 +1,34 @@
+{
+  "obj/flutter/third_party/dart/runtime/bin/common_embedder_dart_io.eventhandler_macos.o": {
+    "command_sha256": "55881d321a906b079710906965f5c558b739591079e066a56d0adb8e4563f73b",
+    "source_sha256": "bd53c0ab5abdd1ed851f5b3653af34558e21464d8a28fe6c353ed7c81bf84b8d"
+  },
+  "obj/flutter/third_party/dart/runtime/bin/common_embedder_dart_io.platform_macos.o": {
+    "command_sha256": "b99180f67dd5eac1e6a371644a2b9dd63897aa91e150eddae4230bf2fc375e9d",
+    "source_sha256": "51e0aeaf3a38b8ba42b1df843634b0fedf67858b43841536d7e3cd2dbdd69ae9"
+  },
+  "obj/flutter/third_party/dart/runtime/bin/common_embedder_dart_io.socket.o": {
+    "command_sha256": "0c8c231f91f0bda57bc7f33120049bb29ecdfbcf0008c58882ec3f916111029f",
+    "source_sha256": "85b82fcd2c4ea76b21ecffefa3db5cba7a1b1ed85fc9fa04a0ed6e5565c39496"
+  },
+  "obj/flutter/third_party/dart/runtime/bin/common_embedder_dart_io.socket_base_macos.o": {
+    "command_sha256": "63e600f7007dca86883ddc0e35a58dff86f65963071e9a4c731fe022ea2d8665",
+    "source_sha256": "b24d6c741c8af0176ebf1e77244f3832721046b00461a0f2085ca7d020f1502f"
+  },
+  "obj/flutter/third_party/dart/runtime/bin/common_embedder_dart_io.socket_base_posix.o": {
+    "command_sha256": "1be6294a46cd12a34f8cce323f6b54bb496d491466255950f3de7009e8c38dd9",
+    "source_sha256": "a355f5ece36a37698d600ec12ddd52319dc40fc9fd36eef5f2df5ad2f17a166b"
+  },
+  "obj/flutter/third_party/dart/runtime/bin/common_embedder_dart_io.stdio_macos.o": {
+    "command_sha256": "aaf5e5fd060ad5212339bb2765c5d79153361237eeaa9e0bfa68a9c4dca5488d",
+    "source_sha256": "049210e887c3f0fa5009281ab48884d5284b993bce48825cda9bd115664b84ca"
+  },
+  "obj/flutter/third_party/dart/runtime/bin/libdart_builtin.fdutils_macos.o": {
+    "command_sha256": "1b7675dcfdb47976a5d4057e43ed40c79a67053704a572e3e3561b2a71aa13ff",
+    "source_sha256": "51fdfea6aa05ab4a806d71e9c0fa708edd1a9dcfb2d24a68b33d2cbd3ed79291"
+  },
+  "obj/flutter/third_party/dart/runtime/bin/libdart_builtin.file_macos.o": {
+    "command_sha256": "165841227a6436d48e709ea95446568b5adbd4bda89aa52ca3ba56213752ef43",
+    "source_sha256": "a14b15b3e82d5ebdfeeb8a7ee367bfce3ad1bcdc3a7e8b708008e53d93826153"
+  }
+}
