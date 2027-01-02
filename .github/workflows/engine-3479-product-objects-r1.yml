@@ -1,0 +1,45 @@
+name: Flutter 3.47.9 PRODUCT source objects using retained corrected graph
+on:
+  push:
+    branches: [engine-3479-product-objects-r1]
+    paths: ['.github/workflows/engine-3479-product-objects-r1.yml', 'engine-3479-product-objects/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  product-objects:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Hydrate two exact graph receipts only (no VM object)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/engine-3479-verified-plan" "$RUNNER_TEMP/engine-3479-product-plan"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18380045030" > "$RUNNER_TEMP/old-graph-meta.json"
+          jq -e '.id==18380045030 and .workflow_run.id==53084315638 and .workflow_run.head_sha=="1773e3699783bef74948a31c28d8df2d2d4a85ce" and .size_in_bytes==707975 and .digest=="sha256:5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e" and .expired==false' "$RUNNER_TEMP/old-graph-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18380045030/zip" > "$RUNNER_TEMP/old-graph.zip"
+          echo "5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e  $RUNNER_TEMP/old-graph.zip" | sha256sum -c
+          unzip -tq "$RUNNER_TEMP/old-graph.zip"
+          unzip -q "$RUNNER_TEMP/old-graph.zip" -d "$RUNNER_TEMP/engine-3479-verified-plan"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18446345175" > "$RUNNER_TEMP/product-graph-meta.json"
+          jq -e '.id==18446345175 and .workflow_run.id==53248317688 and .workflow_run.head_sha=="db73f7580af80e596a78a3d8f4a3d2d42401a1cc" and .digest=="sha256:16f2554e1f6e006f1af91ef144abf3fa53d99eff7468ac464889ceb4e2b1e595" and .size_in_bytes==1449757 and .expired==false' "$RUNNER_TEMP/product-graph-meta.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18446345175/zip" > "$RUNNER_TEMP/product-graph.zip"
+          echo "16f2554e1f6e006f1af91ef144abf3fa53d99eff7468ac464889ceb4e2b1e595  $RUNNER_TEMP/product-graph.zip" | sha256sum -c
+          unzip -tq "$RUNNER_TEMP/product-graph.zip"
+          unzip -q "$RUNNER_TEMP/product-graph.zip" 'product-graph-delta.json' 'class_table.product-command.txt' 'class_table.source.sha256' 'dart.product-command.txt' 'dart.source.sha256' -d "$RUNNER_TEMP/engine-3479-product-plan"
+      - name: Compile only two genuine PRODUCT VM TUs through exact retained argv
+        run: bash engine-3479-product-objects/build.sh
+      - name: Preserve source receipts and actual corrected objects or failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: engine-3479-product-objects-r1
+          path: lab-output/engine-3479-product-objects/
+          if-no-files-found: warn
+          retention-days: 30
