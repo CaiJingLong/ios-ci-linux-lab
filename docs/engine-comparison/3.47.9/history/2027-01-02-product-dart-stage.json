@@ -252,6 +252,61 @@
       "negative_jit_kind1_different": true,
       "trace_sha256": "e4e5abac9bf310bd2d35290320b337072d3d21b45547c37c724e454678af6114",
       "limits": "Instrumented actual immutable Mach-O instructions and TextBuffer call boundaries with null isolate group/default flags; not execution of full engine, runtime flag mutation or device"
+    },
+    {
+      "run": 53255034268,
+      "kind": "first package candidate",
+      "conclusion": "failed after real package gates due provenance variable shadowing",
+      "resolved_in": "fc0a2aff4840bce50777a78caaa5c7935a2262d4"
+    },
+    {
+      "run": 53255109934,
+      "job": 164921068695,
+      "artifact": 18448188516,
+      "artifact_bytes": 14307898,
+      "artifact_sha256": "504fcf29b16973ba00b84a9fd4ecb4561bbdb74fae08ac816f878c42c81c9b28",
+      "kind": "final candidate packages",
+      "conclusion": "success",
+      "verified_assets": 28,
+      "publication_manifest_sha256": "fc1a74675f602552bcc4652aac835f23e862a9851be65ad2b40a3eb3a7eb5893",
+      "ipa_only_engine_changed": true,
+      "ipa_members": 16,
+      "ipa_bytes": 6417266,
+      "ipa_sha256": "6d0c42942cf5c146dd082883d58f7c7ea717ddaaf6744f2efa0f024fb85c7351",
+      "sign_helper_sha256": "0e12ce0b1a601808675358d6e3c681821fb1acf3c327817ecef3924e2a0c844e"
+    },
+    {
+      "run": 53255562066,
+      "kind": "owner drafts publish exact validated candidate assets",
+      "conclusion": "success",
+      "verified_public_assets": 28,
+      "release_target": "fc0a2aff4840bce50777a78caaa5c7935a2262d4",
+      "releases": [
+        {
+          "tag": "lab-engine-v3.47.9-pure-linux-product-framework-r2",
+          "release_id": 507283295,
+          "assets": 8,
+          "job": 164922514853,
+          "receipt": 18448716228,
+          "receipt_sha256": "eb3ae41c5f8a288590d0e1e01eea00355e14cb7d004080bc38925b2bca705d12"
+        },
+        {
+          "tag": "lab-engine-v3.47.9-pure-linux-product-device-app-r2",
+          "release_id": 507283764,
+          "assets": 13,
+          "job": 164922514602,
+          "receipt": 18448069680,
+          "receipt_sha256": "89923d99188735231736050b8cf3f2b1ddc2303f29cac65113d497168b42f873"
+        },
+        {
+          "tag": "lab-engine-v3.47.9-pure-linux-product-cabi-overlay-r1",
+          "release_id": 507284070,
+          "assets": 7,
+          "job": 164922514805,
+          "receipt": 18448870641,
+          "receipt_sha256": "edc002816e921495d9629b94d40e71083dd6ee1ca719acbbc045147c62f76c23"
+        }
+      ]
     }
   ],
   "release": {
@@ -264,9 +319,9 @@
     "public_download_verification": true
   },
   "limitations": [
-    "Actual full linked PRODUCT static AOT feature-path diagnostic passes exact string match under default null-isolate flags, not physical proof",
-    "Same-pin official comparative audit findings need preserve as new subprofile; final Framework/IPA package validation in progress",
-    "No physical device runtime or Metal GPU result",
-    "Historical r1 remains immutable"
+    "New coherent PRODUCT r2 Framework and unsigned IPA are public verified prereleases; local signing and physical device acceptance pending",
+    "Actual default-path AOT feature diagnostic is not full VM execution",
+    "Physical GPU/Swift implementation parity and real iPhone behavior remain unverified",
+    "All original r1 artifacts remain immutable historical controls"
   ]
 }
