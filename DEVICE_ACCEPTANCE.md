@@ -1,4 +1,47 @@
 # Local iPhone acceptance: use PRODUCT r2 candidates, retain r1 as historical controls
+
+## 3.50.3 pure Linux PRODUCT Native r2 — published 2027-01-02 18:08 UTC+8
+
+**Preferred current candidate**: all Engine objects were generated on Linux (zero Mac Engine objects), full strict link and separate AOT feature gates passed, all924/924 actual Xcode27.1 SDK provider/strength checks passed. Both IPA files remain unsigned. Actual iPhone first-frame/Metal/runtime/Translation UI are not established. The source-derived controller is not stock; strong-import availability on earlier OS is not proven. Compare Hybrid r2 below if diagnosing a real failure.
+
+### Ordinary pure-Linux app (test first)
+
+[Release](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/tag/lab-engine-v3.50.3-pure-linux-product-device-app-r2) · [IPA](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-pure-linux-product-device-app-r2/PureLinuxFlutter-PRODUCT-native-unsigned.ipa) · [matching signing helper](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-pure-linux-product-device-app-r2/sign-device-app.sh) · [README](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-pure-linux-product-device-app-r2/README-RELEASE.md).
+
+In a fresh directory manually verify the selected Apple Development certificate and actual iPhone UDID are covered by a valid development profile as described below. Only local credentials. Do not overwrite an important app or upload the profile/private keys.
+
+```sh
+printf '%s  %s\n' accc5d15eeee67b4d3293680905a44c7d1f52b48483d506877479d22d5a32ca6 PureLinuxFlutter-PRODUCT-native-unsigned.ipa | shasum -a 256 -c
+printf '%s  %s\n' dff3bfa584c843bf108b51b705770a705961aa4118e684a04fe3a00d1dd3d71f sign-device-app.sh | shasum -a 256 -c
+unzip PureLinuxFlutter-PRODUCT-native-unsigned.ipa -d probe
+BUNDLE_ID='your.registered.pure.test.id'
+PROFILE='/path/dev.mobileprovision'
+CERT_SHA1='YOUR_40_HEX_LOCAL_DEVELOPMENT_IDENTITY'
+DEVICE_ID='YOUR_DEVICECTL_DEVICE_ID'
+bash sign-device-app.sh probe/Payload/HybridFlutter.app "$PROFILE" "$CERT_SHA1" "$BUNDLE_ID"
+xcrun devicectl device install app --device "$DEVICE_ID" probe/Payload/HybridFlutter.app
+xcrun devicectl device process launch --device "$DEVICE_ID" --console "$BUNDLE_ID"
+```
+
+Actual ordinary Runner UUID `4C4C4430-5555-3144-A124-F15AD6F2ADC9`, Flutter `4C4C44D7-5555-3144-A117-CBA8D10E189F`, App AOT `4E625F26-D364-571B-7FBF-2A7B99702B84`. First frame, fixture text, touch counter 0→2 and resume, actual Metal errors or crash logs. These are distinct from the older and Hybrid UUIDs.
+
+### Optional independent pure-Linux Translation probe
+
+[Release](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/tag/lab-engine-v3.50.3-pure-linux-product-translation-probe-r2) · [IPA](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-pure-linux-product-translation-probe-r2/PureLinuxTranslationProbe-PRODUCT-native-unsigned.ipa) · [its own matching helper](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-pure-linux-product-translation-probe-r2/sign-device-app.sh) · [README](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-pure-linux-product-translation-probe-r2/README-RELEASE.md). Use separate directory and registered bundle ID. The same helper filename has a different checksum.
+
+```sh
+printf '%s  %s\n' be7f08566a3487eaf528c3b3f9c269a12f2db68d9581ad8eaf9e9cb9e748082c PureLinuxTranslationProbe-PRODUCT-native-unsigned.ipa | shasum -a 256 -c
+printf '%s  %s\n' 33a4342a15c59766a22a0dae78bb55d3ba8a08d0b5de795beabf0525d275ccfb sign-device-app.sh | shasum -a 256 -c
+unzip PureLinuxTranslationProbe-PRODUCT-native-unsigned.ipa -d translation-probe
+BUNDLE_ID='your.registered.pure.translation.test.id'
+PROFILE='/path/translation-dev.mobileprovision'
+bash sign-device-app.sh translation-probe/Payload/HybridFlutter.app "$PROFILE" "$CERT_SHA1" "$BUNDLE_ID"
+xcrun devicectl device install app --device "$DEVICE_ID" translation-probe/Payload/HybridFlutter.app
+xcrun devicectl device process launch --device "$DEVICE_ID" --console "$BUNDLE_ID"
+```
+
+Same Runner/Flutter UUIDs, separate AOT `A2734A8F-718A-3382-37E8-050C6DC21B02`. Check real system sheet opening, actual dismiss and reopen, touch counter; a responsive counter does NOT prove host removal because stock disables host hit testing. Diagnostic containment/weak-release checks separate; actual translation language availability/conversion and iPad anchor/selected-text geometry separate. Stock Dart default menu does not map Translate; do not treat its absence as regression. Physical results not yet recorded.
+
 **2027-01-02 13:42 UTC+8 — 3.47.9 corrected PRODUCT r2 is ready for local signing and physical acceptance.** [Release](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/tag/lab-engine-v3.47.9-pure-linux-product-device-app-r2), [unsigned IPA](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.47.9-pure-linux-product-device-app-r2/OldFlutterEngineProbe-product-unsigned-r2.ipa), [signing helper](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.47.9-pure-linux-product-device-app-r2/sign-old3479-product-device-app.sh), [README](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.47.9-pure-linux-product-device-app-r2/README-SIGN-AND-TEST.md). Verified publication, exact complete Framework strict link and full linked AOT default feature-path match. Only Flutter Engine executable changed compared to r1 IPA; Runner/App AOT are identical. No physical device or GPU result is claimed. The unsigned r2 package requires your development signing and a profile covering your certificate, bundle ID and iPhone. Do not use r1 for physical acceptance. 3.50.3 hybrid r1 remains blocked by its historical snapshot mismatch; a separate corrected r2 is now documented below.
 
 ### Current r2 test procedure (Mac/Xcode, your local credentials only)
