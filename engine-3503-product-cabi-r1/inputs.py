@@ -77,27 +77,9 @@ def scan(v):
 rows={n:x for n,v in product.items() if (x:=scan(v))}
 write('product-cabi-raw-scan.json',rows)
 print('EXACT_WRONG_PRODUCT_ROWS',rows,flush=True)
-# Retrieve one prior ICU exact selected object from canonical cache.
-c=json.loads(get(cache,'current-cache-canonical-target-map.json',3579437,'effe7dcdb92872aafb3d3e32c31eee9443091bd7e3a55611aed30fb1cdbf9d1d'))
-icu='obj/flutter/third_party/icu/source/common/icuuc.umapfile.o';h='421ea6191d3b5a1f2e83c611062c64c5cc8d4c374597e14c722e2550e6ed3f5f'
-for item in c['original_shards']:
- if not item['essential']:continue
- z=zipfile.ZipFile(io.BytesIO(get(cache,item['asset'],item['zip_bytes'],item['zip_sha256'])))
- with tarfile.open(fileobj=io.BytesIO(check(z.read('verified-retained-link-inputs.tar.gz'),item['inner_sha256']))) as t:
-  for x in t:
-   if x.isfile() and pathlib.PurePosixPath(x.name).name.split('.')[0]==h:
-    materialize(icu,check(t.extractfile(x).read(),h),product,'exact previous ICU selected');break
- if icu in product:break
-if icu not in product:
- for name,size,digest in [('current-cache-canonical-fallback-objects.tar.gz',37051872,'7886650af461c8ca26cad0ac32bdacb35972d2cfcb7e3280f3bb2756cd85ddf2'),('pure-linux-selected-native-objects.tar.gz',22540616,'95fcec3d94cd95ce78f177b7394cb42e6e86629e1fee6d3bd6d05a5bcdd6831d')]:
-  b=get(cache if name.startswith('current') else native,name,size,digest)
-  with tarfile.open(fileobj=io.BytesIO(b)) as t:
-   for x in t:
-    if x.isfile() and pathlib.PurePosixPath(x.name).name.split('.')[0]==h:
-     materialize(icu,check(t.extractfile(x).read(),h),product,'exact previous ICU selected '+name);break
-  if icu in product:break
-assert icu in product
-rows[icu]=scan(product[icu]);assert rows[icu]
+# ICU is already included in the actual 495 source closure; verify exact prior raw.
+icu='obj/flutter/third_party/icu/source/common/icuuc.umapfile.o'
+assert product[icu]['sha256']=='3f5bac8b41e60b420b3fbbd20c470552bbb48e7b0bb3539c495513da346df390' and product[icu]['kind']=='ir' and rows[icu]
 expected={icu,'obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.os_macos.o','obj/flutter/third_party/dart/runtime/bin/libdart_builtin.file_macos.o','obj/flutter/third_party/dart/runtime/bin/libdart_builtin.fdutils_macos.o'}
 write('product-cabi-raw-scan.json',rows);assert expected<=set(rows),rows
 receipt={n:{k:v for k,v in product[n].items() if k!='path'}|{'path':str(product[n]['path']),'bad_symbols':rows[n]} for n in sorted(expected)}

@@ -6,6 +6,9 @@ on:
 permissions:
   contents: read
   actions: read
+concurrency:
+  group: current-product-exact-cabi
+  cancel-in-progress: true
 jobs:
   exact-cabi:
     runs-on: ubuntu-24.04
