@@ -30,3 +30,12 @@ int lab_verify(uint64_t value,uint64_t lifecycle) {
     }
     puts("ABI_ONLY_VALUE=85 CALLBACK=1 CREATED=1 DESTROYED=1"); return 0;
 }
+
+void lab_check_witness(const void *compilerSeed,const void *querySeed,const void *queryLayer,
+                       const void *symbolicHost,const void *canonicalHost,uint64_t state) {
+    assert(compilerSeed && querySeed && queryLayer && symbolicHost && canonicalHost);
+    assert(compilerSeed == querySeed);
+    assert(symbolicHost == canonicalHost && state==0);
+    puts("ACTUAL_SEED_WITNESS_EQUAL=1 NESTED_LAYER_WITNESS_NONNULL=1 CANONICAL_HOST_METADATA_EQUAL=1");
+    fflush(stdout);
+}

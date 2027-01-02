@@ -86,16 +86,19 @@ def invoke(k,values):
     v=d[k];assert len(values)==len(v['args'])
     return 'call swiftcc '+v['ret']+' '+q(symbols[k])+'('+', '.join(callarg(t,a)+' '+x for t,a,x in zip(v['args'],v['attrs'],values))+')'
 assert decorate_owner=='borrowed' and hosting_owner=='consumed'
-seed_desc=q(seed);layer_desc=q(layer);host_desc=q(host)
+seed_desc=q(seed);layer_desc=q(layer);host_desc=q(host);node_desc=q('$s15LabOpaquePublic4NodeMp')
 lines=['target triple = "aarch64-unknown-linux-gnu"',
-       seed_desc+' = external constant i8',layer_desc+' = external constant i8',host_desc+' = external constant i8',
-       '@lab_got_seed = private unnamed_addr constant ptr '+seed_desc,
-       '@lab_got_layer = private unnamed_addr constant ptr '+layer_desc,
-       '@lab_got_host = private unnamed_addr constant ptr '+host_desc,
+       seed_desc+' = external constant i8',layer_desc+' = external constant i8',host_desc+' = external constant i8',node_desc+' = external constant i8',
+       '@lab_got_seed = private global ptr '+seed_desc,
+       '@lab_got_layer = private global ptr '+layer_desc,
+       '@lab_got_host = private global ptr '+host_desc,
        'declare swiftcc ptr @swift_getTypeByMangledNameInContext2(ptr,i64,ptr,ptr)',
        'declare swiftcc ptr @swift_getOpaqueTypeConformance2(ptr,ptr,i64)',
+       'declare ptr @swift_conformsToProtocol(ptr,ptr)',
+       'declare swiftcc {ptr,i64} @swift_getGenericMetadata(i64,ptr,ptr)',
        'declare void @swift_release(ptr)',
-       'declare ptr @lab_allocate(ptr)','declare void @free(ptr)','declare i64 @lab_callback(i64)','declare i32 @lab_verify(i64,i64)']
+       'declare ptr @lab_allocate(ptr)','declare void @free(ptr)','declare i64 @lab_callback(i64)','declare i32 @lab_verify(i64,i64)',
+       'declare void @lab_check_witness(ptr,ptr,ptr,ptr,ptr,i64)']
 # Independently assemble the self-owned symbolic reference using open Swift relative
 # context-descriptor reference opcode 2 and the compiler-measured public opaque grammar.
 # No fake metadata, no copied provider or Apple implementation.
@@ -134,13 +137,23 @@ lines += ['define swiftcc i64 @lab_transform(i64 %v, ptr swiftself %ctx) {',
           f"  %layerMeta = call swiftcc ptr @swift_getTypeByMangledNameInContext2(ptr @lab_type_layer, i64 {lengths['layer']}, ptr null, ptr null)",
           f"  %hostMeta = call swiftcc ptr @swift_getTypeByMangledNameInContext2(ptr @lab_type_host, i64 {lengths['host']}, ptr null, ptr null)",
           f'  %seedWitness = call swiftcc ptr @swift_getOpaqueTypeConformance2(ptr null, ptr {seed_desc}, i64 {seed_idx})',
+          f'  %seedQuery = call ptr @swift_conformsToProtocol(ptr %seedMeta, ptr {node_desc})',
+          f'  %layerQuery = call ptr @swift_conformsToProtocol(ptr %layerMeta, ptr {node_desc})',
+          '  %hostArgs = alloca [2 x ptr], align 8',
+          '  %hostArgs1 = getelementptr ptr, ptr %hostArgs, i64 1',
+          '  store ptr %layerMeta, ptr %hostArgs, align 8',
+          '  store ptr %layerQuery, ptr %hostArgs1, align 8',
+          f'  %canonical = call swiftcc {{ptr,i64}} @swift_getGenericMetadata(i64 0, ptr %hostArgs, ptr {host_desc})',
+          '  %canonicalMeta = extractvalue {ptr,i64} %canonical, 0',
+          '  %canonicalState = extractvalue {ptr,i64} %canonical, 1',
+          '  call void @lab_check_witness(ptr %seedWitness, ptr %seedQuery, ptr %layerQuery, ptr %hostMeta, ptr %canonicalMeta, i64 %canonicalState)',
           '  %seedBuf = call ptr @lab_allocate(ptr %seedMeta)',
           '  %layerBuf = call ptr @lab_allocate(ptr %layerMeta)',
           '  '+invoke('make',['%seedBuf','41'])]
 if d['decorate']['args'][2]=='i64':
     lines+=['  %fnword = ptrtoint ptr @lab_transform to i64']; closure=['%fnword','0']
 else:closure=['@lab_transform','null']
-lines+=['  '+invoke('decorate',['%layerBuf','%seedBuf']+closure+['%seedMeta','%seedWitness']),
+lines+=['  '+invoke('decorate',['%layerBuf','%seedBuf']+closure+['%seedMeta','%seedQuery']),
          '  %hostBuf = call ptr @lab_allocate(ptr %layerMeta)',
          '  call void @copyValue(ptr %layerMeta, ptr %hostBuf, ptr %layerBuf)',
          '  %host = '+invoke('hosting',['%hostBuf','%hostMeta']),
