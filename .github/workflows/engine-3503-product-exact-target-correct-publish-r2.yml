@@ -1,0 +1,29 @@
+name: Correct only three exact owner-draft targets then publish four verified releases
+on:
+  push:
+    branches: [engine-3503-product-exact-target-correct-publish-r2]
+    paths: ['.github/workflows/engine-3503-product-exact-target-correct-publish-r2.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  exact-existing-four-drafts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Preflight four; correct three targets only; verify all; upload exact38; publish prerelease and anonymous readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m py_compile engine-3503-product-exact-target-correct-publish-r2/publish.py
+          python3 -u engine-3503-product-exact-target-correct-publish-r2/publish.py "$RUNNER_TEMP/four-product-draft-publication" lab-output/four-product-draft-publication
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: four-product-target-correction-and-publication-receipts
+          path: lab-output/four-product-draft-publication/
+          retention-days: 30
+          if-no-files-found: warn
