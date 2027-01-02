@@ -31,18 +31,33 @@ def signature(symbol):
     own_sil=[l for l in sil.splitlines() if re.match(r'^sil\b',l) and ('@'+symbol+' :' in l)]
     return {'ret':t(m[1]),'args':[t(v) for v in args],'attrs':[a(v) for v in args],'own_sil_signature_lines':own_sil,'own_ir_signature_line':line}
 d={k:signature(v) for k,v in symbols.items()}
-# A separate ordinary Swift reference client proves the compiler's actual underlying
-# descriptor argument index. It is not linked into and supplies no interface to the ABI driver.
+# Separate actual compiler reference verifies the public symbolic type grammar and one real witness index.
+# No reference module is available to the ABI-only driver.
 reference=(w/'reference.ll').read_text()
-indices={}
-for a in ('make','decorate'):
-    sym=symbols[a]+'QOMQ'
-    lines=[line for line in reference.splitlines() if 'call swiftcc ptr @swift_getOpaqueTypeConformance2(' in line and sym in line]
-    nums={int(m.group(1)) for l in lines if (m:=re.search(r'i64\s+(\d+)\)',l))}
-    assert len(nums)==1 and min(nums)>0,(a,lines,nums)
-    indices[a]=nums.pop()
-(out/'reference-witness-index.json').write_text(json.dumps({'compiler_measured_conformance_argument_indices':indices,'metadata_argument_index':0,'separate_reference_compiler_only':True},indent=2))
-
+seed=symbols['make']+'QOMQ'; layer=symbols['decorate']+'QOMQ'; host='$s15LabOpaquePublic7HostingCMn'
+ref_lines=[l for l in reference.splitlines() if l.startswith('@"symbolic ') and 'section "swift5_typeref"' in l]
+seed_line=next(l for l in ref_lines if seed in l and layer not in l and host not in l)
+layer_line=next(l for l in ref_lines if seed in l and layer in l and host not in l)
+host_line=next(l for l in ref_lines if seed in l and layer in l and host in l)
+assert all(x in seed_line for x in ('i8 2','[4 x i8] c"yQo_"'))
+assert all(x in layer_line for x in ('i8 2','[1 x i8] c"y"','[7 x i8] c"yQo_Qo_"'))
+assert all(x in host_line for x in ('i8 2','[1 x i8] c"y"','[8 x i8] c"yQo_Qo_G"'))
+def actual_length(l):
+    ref=l.split(' = ',1)[0]
+    mr=next(x for x in reference.splitlines() if ' hidden constant { i32, i32 }' in x and ref in x)
+    m=re.search(r', i32 (\d+) }, align',mr);assert m,mr
+    return int(m.group(1))
+lengths={'seed':actual_length(seed_line),'layer':actual_length(layer_line),'host':actual_length(host_line)}
+assert lengths=={'seed':9,'layer':18,'host':25},lengths
+calls=[l for l in reference.splitlines() if 'call swiftcc ptr @swift_getOpaqueTypeConformance2(' in l and seed in l]
+indices={int(m.group(1)) for l in calls if (m:=re.search(r'i64\s+(\d+)\)',l))}
+assert len(indices)==1 and min(indices)>0,(calls,indices)
+seed_idx=indices.pop()
+assert any('call swiftcc ptr @swift_getTypeByMangledNameInContext2' in l for l in reference.splitlines())
+assert not any('call swiftcc ptr @swift_getOpaqueTypeConformance2(' in l and layer in l for l in reference.splitlines())
+assert any('call ptr %InitializeWithCopy(' in l for l in reference.splitlines())
+assert any('call void %Destroy(' in l for l in reference.splitlines())
+(out/'reference-witness-index.json').write_text(json.dumps({'seed_conformance_argument_index':seed_idx,'layer_conformance_no_direct_lookup':True,'actual_symbolic_type_lengths':lengths,'type_lookup':'swift_getTypeByMangledNameInContext2','actual_vwt_initializeWithCopy_destroy_calling_convention':'C','separate_reference_compiler_only':True},indent=2))
 (out/'provider-abi-facts.json').write_text(json.dumps(d,indent=2)+'\n')
 # Exact public shapes and ownership from our actual provider, no assumptions about Apple.
 assert d['make']['ret']=='void' and d['make']['args']==['ptr','i64'] and d['make']['attrs'][0]==['sret']
@@ -70,15 +85,33 @@ def declaration(k):
 def invoke(k,values): 
     v=d[k];assert len(values)==len(v['args'])
     return 'call swiftcc '+v['ret']+' '+q(symbols[k])+'('+', '.join(callarg(t,a)+' '+x for t,a,x in zip(v['args'],v['attrs'],values))+')'
-seed_desc=q(symbols['make']+'QOMQ');layer_desc=q(symbols['decorate']+'QOMQ');host_desc=q('$s15LabOpaquePublic7HostingCMn')
+assert decorate_owner=='borrowed' and hosting_owner=='consumed'
+seed_desc=q(seed);layer_desc=q(layer);host_desc=q(host)
 lines=['target triple = "aarch64-unknown-linux-gnu"',
        seed_desc+' = external constant i8',layer_desc+' = external constant i8',host_desc+' = external constant i8',
-       'declare swiftcc {ptr,i64} @swift_getOpaqueTypeMetadata2(i64,ptr,ptr,i64)',
+       '@lab_got_seed = private unnamed_addr constant ptr '+seed_desc,
+       '@lab_got_layer = private unnamed_addr constant ptr '+layer_desc,
+       '@lab_got_host = private unnamed_addr constant ptr '+host_desc,
+       'declare swiftcc ptr @swift_getTypeByMangledNameInContext2(ptr,i64,ptr,ptr)',
        'declare swiftcc ptr @swift_getOpaqueTypeConformance2(ptr,ptr,i64)',
-       'declare swiftcc {ptr,i64} @swift_getGenericMetadata(i64,ptr,ptr)',
        'declare void @swift_release(ptr)',
-       'declare ptr @lab_allocate(ptr)','declare void @free(ptr)','declare i64 @lab_callback(i64)','declare i32 @lab_verify(i64,i64)',
-       'declare void @llvm.trap()']
+       'declare ptr @lab_allocate(ptr)','declare void @free(ptr)','declare i64 @lab_callback(i64)','declare i32 @lab_verify(i64,i64)']
+# Independently assemble the self-owned symbolic reference using open Swift relative
+# context-descriptor reference opcode 2 and the compiler-measured public opaque grammar.
+# No fake metadata, no copied provider or Apple implementation.
+def typeref(name,descs,tail):
+    fields=[];values=[]
+    for i,x in enumerate(descs):
+        fields += ['i8','i32']
+        values += ['i8 2',None]
+        if i+1<len(descs): fields+=['[1 x i8]'];values+=['[1 x i8] c"y"']
+    fields += [f'[{len(tail)} x i8]','i8'];values += [f'[{len(tail)} x i8] c"{tail}"','i8 0']
+    typ='<{ '+', '.join(fields)+' }>'
+    for i,x in enumerate(descs):
+        idx=3*i+1
+        values[idx]=f'i32 trunc (i64 sub (i64 ptrtoint (ptr @lab_got_{x} to i64), i64 ptrtoint (ptr getelementptr inbounds ({typ}, ptr @lab_type_{name}, i32 0, i32 {idx}) to i64)) to i32)'
+    return f'@lab_type_{name} = private constant {typ} <{{ '+', '.join(values)+' }>, section "swift5_typeref", align 2'
+lines += [typeref('seed',['seed'],'yQo_'),typeref('layer',['layer','seed'],'yQo_Qo_'),typeref('host',['host','layer','seed'],'yQo_Qo_G')]
 lines += [declaration(k) for k in symbols]
 lines += ['define swiftcc i64 @lab_transform(i64 %v, ptr swiftself %ctx) {',
           '  %r = call i64 @lab_callback(i64 %v)','  ret i64 %r','}',
@@ -87,38 +120,38 @@ lines += ['define swiftcc i64 @lab_transform(i64 %v, ptr swiftself %ctx) {',
           '  %table = load ptr, ptr %before, align 8',
           '  %slot = getelementptr ptr, ptr %table, i64 1',
           '  %destroy = load ptr, ptr %slot, align 8',
-          '  call swiftcc void %destroy(ptr %value, ptr %metadata)',
+          '  call void %destroy(ptr %value, ptr %metadata)',
           '  ret void','}',
-          'define void @checkComplete(i64 %state) {',
-          '  %ok = icmp eq i64 %state, 0','  br i1 %ok, label %good, label %bad',
-          'bad:','  call void @llvm.trap()','  unreachable','good:','  ret void','}',
+          'define void @copyValue(ptr %metadata, ptr %dest, ptr %src) {',
+          '  %before = getelementptr ptr, ptr %metadata, i64 -1',
+          '  %table = load ptr, ptr %before, align 8',
+          '  %slot = getelementptr ptr, ptr %table, i64 2',
+          '  %copy = load ptr, ptr %slot, align 8',
+          '  %result = call ptr %copy(ptr %dest, ptr %src, ptr %metadata)',
+          '  ret void','}',
           'define i32 @main() {',
-          f'  %m0 = call swiftcc {{ptr,i64}} @swift_getOpaqueTypeMetadata2(i64 0, ptr null, ptr {seed_desc}, i64 0)',
-          '  %seedMeta = extractvalue {ptr,i64} %m0, 0','  %state0 = extractvalue {ptr,i64} %m0, 1','  call void @checkComplete(i64 %state0)',
-          f"  %seedWitness = call swiftcc ptr @swift_getOpaqueTypeConformance2(ptr null, ptr {seed_desc}, i64 {indices['make']})",
+          f"  %seedMeta = call swiftcc ptr @swift_getTypeByMangledNameInContext2(ptr @lab_type_seed, i64 {lengths['seed']}, ptr null, ptr null)",
+          f"  %layerMeta = call swiftcc ptr @swift_getTypeByMangledNameInContext2(ptr @lab_type_layer, i64 {lengths['layer']}, ptr null, ptr null)",
+          f"  %hostMeta = call swiftcc ptr @swift_getTypeByMangledNameInContext2(ptr @lab_type_host, i64 {lengths['host']}, ptr null, ptr null)",
+          f'  %seedWitness = call swiftcc ptr @swift_getOpaqueTypeConformance2(ptr null, ptr {seed_desc}, i64 {seed_idx})',
           '  %seedBuf = call ptr @lab_allocate(ptr %seedMeta)',
-          '  '+invoke('make',['%seedBuf','41']),
-          '  %args1 = alloca [2 x ptr], align 8','  %args1b = getelementptr ptr, ptr %args1, i64 1',
-          '  store ptr %seedMeta, ptr %args1, align 8','  store ptr %seedWitness, ptr %args1b, align 8',
-          f'  %m1 = call swiftcc {{ptr,i64}} @swift_getOpaqueTypeMetadata2(i64 0, ptr %args1, ptr {layer_desc}, i64 0)',
-          '  %layerMeta = extractvalue {ptr,i64} %m1, 0','  %state1 = extractvalue {ptr,i64} %m1, 1','  call void @checkComplete(i64 %state1)',
-          f"  %layerWitness = call swiftcc ptr @swift_getOpaqueTypeConformance2(ptr %args1, ptr {layer_desc}, i64 {indices['decorate']})",
-          '  %layerBuf = call ptr @lab_allocate(ptr %layerMeta)']
+          '  %layerBuf = call ptr @lab_allocate(ptr %layerMeta)',
+          '  '+invoke('make',['%seedBuf','41'])]
 if d['decorate']['args'][2]=='i64':
     lines+=['  %fnword = ptrtoint ptr @lab_transform to i64']; closure=['%fnword','0']
 else:closure=['@lab_transform','null']
-lines+=['  '+invoke('decorate',['%layerBuf','%seedBuf']+closure+['%seedMeta','%seedWitness'])]
-if decorate_owner=='borrowed':lines+=['  call void @destroyValue(ptr %seedMeta, ptr %seedBuf)']
-lines+=['  call void @free(ptr %seedBuf)',
-         '  %args2 = alloca [2 x ptr], align 8','  %args2b = getelementptr ptr, ptr %args2, i64 1',
-         '  store ptr %layerMeta, ptr %args2, align 8','  store ptr %layerWitness, ptr %args2b, align 8',
-         f'  %hm = call swiftcc {{ptr,i64}} @swift_getGenericMetadata(i64 0, ptr %args2, ptr {host_desc})',
-         '  %hostMeta = extractvalue {ptr,i64} %hm, 0','  %state2 = extractvalue {ptr,i64} %hm, 1','  call void @checkComplete(i64 %state2)',
-         '  %host = '+invoke('hosting',['%layerBuf','%hostMeta'])]
-if hosting_owner=='borrowed':lines+=['  call void @destroyValue(ptr %layerMeta, ptr %layerBuf)']
-lines+=['  call void @free(ptr %layerBuf)','  %answer = '+invoke('read',['%host']),
-         '  call void @swift_release(ptr %host)','  %life = '+invoke('counts',[]),
+lines+=['  '+invoke('decorate',['%layerBuf','%seedBuf']+closure+['%seedMeta','%seedWitness']),
+         '  %hostBuf = call ptr @lab_allocate(ptr %layerMeta)',
+         '  call void @copyValue(ptr %layerMeta, ptr %hostBuf, ptr %layerBuf)',
+         '  %host = '+invoke('hosting',['%hostBuf','%hostMeta']),
+         '  call void @free(ptr %hostBuf)','  %answer = '+invoke('read',['%host']),
+         '  call void @swift_release(ptr %host)',
+         '  call void @destroyValue(ptr %layerMeta, ptr %layerBuf)',
+         '  call void @free(ptr %layerBuf)',
+         '  call void @destroyValue(ptr %seedMeta, ptr %seedBuf)',
+         '  call void @free(ptr %seedBuf)',
+         '  %life = '+invoke('counts',[]),
          '  %r = call i32 @lab_verify(i64 %answer,i64 %life)','  ret i32 %r','}']
 (w/'driver.ll').write_text('\n'.join(lines)+'\n')
 (out/'driver.ll').write_text((w/'driver.ll').read_text())
-print('OWN_PROVIDER_EXACT_PUBLIC_ABI_AND_OWNERSHIP_MEASURED')
+print('OWN_COMPILER_SYMBOLIC_CHAIN_AND_ACTUAL_PUBLIC_ABI_OWNERSHIP_MEASURED')
