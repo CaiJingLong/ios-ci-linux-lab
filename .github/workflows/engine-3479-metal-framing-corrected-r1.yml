@@ -462,7 +462,12 @@ jobs:
              req(0<=delta<sec['size'] and pos+names[n]<=len(b) and delta+names[n]<=sec['size'],'data symbol extent')
              found[n]={'type':t,'desc':d,'value':v,'position':pos,'section':sec}
             req(set(found)==set(names),'actual selected symbol set')
-            if strict:req(extern_defs==set(names) and not undef and not any(s['relocations'] for s in sections),'non-data-only generated native object')
+            if strict:
+             req(extern_defs==set(names) and not undef,'non-data-only external symbol surface')
+             req(all(s['name']=='__const' or s['size']==0 or s['segment']=='__DWARF' for s in sections),'unexpected executable/data section')
+             if strict=='historical':
+              req([(s['segment'],s['name'],s['relocations']) for s in sections if s['relocations']]==[('__DWARF','__debug_info',2)],'historical debug-only relocation contract')
+             else:req(not any(s['relocations'] for s in sections),'new data object must not have relocations')
             return found
            def framing_proof(a,expected):
             total,fo,fs,po,ps,qo,qs,bo,bs=struct.unpack_from('<9Q',a,16)
@@ -497,27 +502,27 @@ jobs:
             target='obj/BUILD_DIR/gen/flutter/impeller/entity/mtl/embed_mtl_'+('entity' if stem=='entity' else stem+'_entity')+'_shaders.'+stem+'_shaders.o'
             req(target in production and target not in a_members,'exact existing production data slot')
             oldobj=native/target;old=oldobj.read_bytes()
-            found=symbol_layout(old,{dn:olds,ln:8},1,True);d=found[dn];l=found[ln]
+            found=symbol_layout(old,{dn:olds,ln:8},1,'historical');d=found[dn];l=found[ln]
             a=check(old[d['position']:d['position']+olds],olds,oldh);req(struct.unpack_from('<Q',old,l['position'])[0]==olds,'old 64-bit length')
             rows=framing.parse_group(a);req(len(rows)==count and framing.rebuild_group(rows,{})==a,'old exact readback')
             corrected=framing.rebuild_group(rows,{},framing='vendor_observed');check(corrected,news,newh)
             req(framing_proof(a,'historical')==framing_proof(corrected,'vendor_observed'),'actual function tags/metadata/AIR bytes changed')
             # Data-only assembler input using actual prior object's section and symbol visibility. No fabricated function/provider bodies.
             req(d['section']['name']=='__const' and l['section']['name']=='__const' and d['section']['segment']=='__TEXT' and l['section']['segment']=='__TEXT','prior data-only const layout')
-            req(d['position']<l['position'] and d['value']%16==0 and l['value']%8==0,'prior data ordering/alignment')
-            req(d['section']['alignment']>=4 and l['section']['alignment']>=3 and not (d['desc']&0x80) and not (l['desc']&0x80),'prior strong aligned symbols')
+            req(d['position']<l['position'] and d['value']%8==0 and l['value']%8==0,'prior data ordering/alignment')
+            req(d['section']['alignment']==3 and l['section']['alignment']==3 and not (d['desc']&0x80) and not (l['desc']&0x80),'prior strong aligned symbols')
             dest=correction_dir/(stem+'.metallib');dest.write_bytes(corrected)
             asm=correction_dir/(stem+'.s');native_out=correction_dir/(stem+'.o')
             def vis(n,entry):return '.globl '+n+'\n'+('.private_extern '+n+'\n' if entry['type']&0x10 else '')
-            asm.write_text('.section __TEXT,__const\n.p2align 4\n'+vis(dn,d)+dn+':\n.incbin '+json.dumps(str(dest))+'\n.p2align 3\n'+vis(ln,l)+ln+':\n.quad '+str(news)+'\n')
+            asm.write_text('.subsections_via_symbols\n.section __TEXT,__const\n.p2align 3\n'+vis(dn,d)+dn+':\n.incbin '+json.dumps(str(dest))+'\n.p2align 3\n'+vis(ln,l)+ln+':\n.quad '+str(news)+'\n')
             argv=[tools['clang'],'-target','arm64-apple-ios15.0','-c','-x','assembler',str(asm),'-o',str(native_out)]
             cp=subprocess.run(argv,capture_output=True,text=True,timeout=60);(correction_dir/(stem+'.compile.log')).write_text(cp.stdout+cp.stderr);req(cp.returncode==0,'pinned clang data-only compile')
-            b=native_out.read_bytes();new=symbol_layout(b,{dn:news,ln:8},1,True)
-            req(all(new[n]['type']==found[n]['type'] and new[n]['desc']==found[n]['desc'] and new[n]['section']['name']==found[n]['section']['name'] and new[n]['section']['segment']==found[n]['section']['segment'] for n in (dn,ln)),'exact strong/private visibility and section contract')
-            req(new[dn]['value']%16==0 and new[ln]['value']%8==0,'new alignment')
+            b=native_out.read_bytes();new=symbol_layout(b,{dn:news,ln:8},1,'generated')
+            req(all(new[n]['type']==found[n]['type'] and new[n]['desc']==found[n]['desc'] and new[n]['section']['name']==found[n]['section']['name'] and new[n]['section']['segment']==found[n]['section']['segment'] and new[n]['section']['alignment']==found[n]['section']['alignment'] and new[n]['section']['flags']==found[n]['section']['flags'] for n in (dn,ln)),'exact strong/private visibility and section contract')
+            req(new[dn]['value']%8==0 and new[ln]['value']%8==0,'new alignment')
             req(b[new[dn]['position']:new[dn]['position']+news]==corrected and struct.unpack_from('<Q',b,new[ln]['position'])[0]==news,'actual object bytes and uint64 length')
             oldobj.write_bytes(b)
-            changed[target]={'old_native_sha256':sha(old),'new_native_sha256':sha(b),'old_payload_sha256':oldh,'new_payload_sha256':newh,'old_payload_bytes':olds,'new_payload_bytes':news,'old_layout':found,'new_layout':new,'entries':count,'compile_argv':argv,'actual_data_only':True,'actual_metadata_TLV_and_AIR_unchanged':True,'physical_runtime_verified':False}
+            changed[target]={'old_native_sha256':sha(old),'new_native_sha256':sha(b),'old_payload_sha256':oldh,'new_payload_sha256':newh,'old_payload_bytes':olds,'new_payload_bytes':news,'old_layout':found,'new_layout':new,'entries':count,'compile_argv':argv,'actual_data_only':True,'historical_debug_relocation_count':2,'historical_debug_section_only':True,'actual_metadata_TLV_and_AIR_unchanged':True,'physical_runtime_verified':False}
            req(len(changed)==3,'exactly production shader groups')
            for t,r in production.items():
             req(hfile(native/t)[0]==(changed[t]['new_native_sha256'] if t in changed else r['native_sha256']),'unexpected native slot difference')
