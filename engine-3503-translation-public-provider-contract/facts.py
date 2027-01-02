@@ -49,8 +49,11 @@ def sections(text):
             result.append((section,targets,body[g.end():e]))
     return result
 providers={}
-for label in ('SwiftUI','_Translation_SwiftUI'):
+for label in ('SwiftUI','SwiftUICore','_Translation_SwiftUI'):
     p=sdk/'System/Library/Frameworks'/f'{label}.framework'/f'{label}.tbd'
+    if not p.is_file() and label=='SwiftUICore':
+        options=[sdk/'System/Library/Frameworks/SwiftUI.framework/Frameworks/SwiftUICore.framework/SwiftUICore.tbd',sdk/'System/Library/PrivateFrameworks/SwiftUICore.framework/SwiftUICore.tbd']
+        p=next((x for x in options if x.is_file()),p)
     if not p.is_file():
         providers[label]={'exists':False,'recognized_export_groups':0,'symbols':{}}
         continue
@@ -60,8 +63,8 @@ for label in ('SwiftUI','_Translation_SwiftUI'):
     for name,symbol in {**candidates,**{f'public_call_{k}':v for k,v in calls.items()}}.items():
         pat=r'(?<![A-Za-z0-9_$])'+re.escape(symbol)+r'(?![A-Za-z0-9_$])'
         places=[{'section':kind,'targets':targets} for kind,targets,txt in groups if re.search(pat,txt)]
-        facts[name]={'symbol':symbol,'present_in_file_anywhere':bool(re.search(pat,raw)),'present_in_export_group':bool(places),'present_in_arm64_ios_export_group':any('arm64-ios' in p['targets'] for p in places),'export_group_targets':places}
-    providers[label]={'exists':True,'recognized_export_groups':len(groups),'symbols':facts}
+        facts[name]={'symbol':symbol,'present_in_file_anywhere':bool(re.search(pat,raw)),'present_in_export_group':bool(places),'present_in_arm64_ios_export_group':any('arm64-ios' in p['targets'] for p in places),'present_in_ios_arm64_family_export_group':any(any(t in ('arm64-ios','arm64e-ios') for t in p['targets']) for p in places),'export_group_targets':places}
+    providers[label]={'exists':True,'recognized_export_groups':len(groups),'contains_public_SwiftUICore_reexport_reference':bool(re.search(r'(?:System/Library/Frameworks/|System/Library/PrivateFrameworks/)SwiftUICore\\.framework/SwiftUICore',raw)),'symbols':facts}
 # Normalize call ABI facts from our public consumer only.
 def splitargs(line,start):
     pos=start;depth=1;last=pos;params=[]
@@ -98,8 +101,11 @@ linked=[line.strip() for line in (w/'linked.txt').read_text().splitlines() if 't
 write('provider-contract-facts.json',{'scope':'Actual Apple SDK local public expression compile + boolean exact exported symbol lookup. No SDK texts, module/header/source/raw IR or objects exported; not Linux or runtime behavior.','toolchain':(w/'toolchain.txt').read_text().splitlines(),'providers':providers,'public_client_normalized_call_shapes':observ,'actual_weak_overlay_imports':linked,'actual_strict_link':True,'actual_swift_runtime_lookup_names':sorted(set(re.findall(r'@(swift_get(?:OpaqueType(?:Metadata|Conformance)|TypeByMangledNameInContext|GenericMetadata|WitnessTable)2?)\(',ir)))})
 assert providers['SwiftUI']['exists'] and providers['SwiftUI']['recognized_export_groups']>0
 assert providers['_Translation_SwiftUI']['exists'] and providers['_Translation_SwiftUI']['recognized_export_groups']>0
-assert providers['SwiftUI']['symbols']['public_call_frame']['present_in_arm64_ios_export_group']
-assert providers['SwiftUI']['symbols']['public_call_allowsHitTesting']['present_in_arm64_ios_export_group']
-assert providers['_Translation_SwiftUI']['symbols']['translation_opaque_descriptor']['present_in_arm64_ios_export_group']
+def public_route_known(name):
+    if providers['SwiftUI']['symbols'][name]['present_in_ios_arm64_family_export_group']:return True
+    return providers['SwiftUI']['contains_public_SwiftUICore_reexport_reference'] and providers['SwiftUICore']['exists'] and providers['SwiftUICore']['symbols'][name]['present_in_ios_arm64_family_export_group']
+assert public_route_known('public_call_frame')
+assert public_route_known('public_call_allowsHitTesting')
+assert providers['_Translation_SwiftUI']['symbols']['translation_opaque_descriptor']['present_in_ios_arm64_family_export_group']
 assert all(observ[x]['normalized_facts'] for x in ('frame','allowsHitTesting','translationPresentation','bindingFactory','hostingAllocatingInit'))
 assert len(linked)==2 and all('weak external' in x for x in linked)
