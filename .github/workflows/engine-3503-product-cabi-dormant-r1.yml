@@ -1,0 +1,28 @@
+name: Flutter 3.50.3 exact two dormant PRODUCT public C ABI repairs
+on:
+  push:
+    branches: [engine-3503-product-cabi-dormant-r1]
+    paths: ['.github/workflows/engine-3503-product-cabi-dormant-r1.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-dormant-cabi:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Actual two measured dormant source targets only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/linux-engine-gn-product-cabi-dormant.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: flutter3503-product-cabi-exact-dormant-objects
+          path: lab-output/engine-3503-product-cabi-dormant-r1/
+          retention-days: 30
+          if-no-files-found: warn
+          compression-level: 6
