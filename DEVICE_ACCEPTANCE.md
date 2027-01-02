@@ -1,17 +1,17 @@
-# Local iPhone acceptance: use the immutable r1 IPA releases
+# Local iPhone acceptance: wait for coherent PRODUCT candidates
 
-**2027-01-02 12:22 UTC+8 — IMPORTANT static acceptance correction:** [official-vs-lab differential audit](docs/engine-comparison/README.md) directly compared both published Frameworks against exact version-matched official ARM64 iPhoneOS release and UUID-matched dSYM. Both existing IPA controls statically FAIL the Dart snapshot configuration check: actual ARM64 FeaturesString instructions load `release` and call AddString while actual App AOT snapshots require `product` ([3.47.9 proof](docs/engine-comparison/3.47.9/methods/snapshot-mode.json), [3.50.3 proof](docs/engine-comparison/3.50.3/methods/snapshot-mode.json)). Existing Frameworks are strict-link successes but not runtime-ready; defer signing/physical tests until corrected PRODUCT candidates. Both also contain a measured MTLB framing divergence (130/130 old,128/128 current shader metadata record length words; extra ENDT), local corrected source-derived containers validated, actual independent relink pending. Original artifacts/notes are unchanged as historical controls; no physical failure observed. Current pure-Linux Translation ABI remains separate.
+**2027-01-02 12:22 UTC+8 — IMPORTANT static acceptance correction:** [official-vs-lab differential audit](docs/engine-comparison/README.md) directly compared both published Frameworks against exact version-matched official ARM64 iPhoneOS release and UUID-matched dSYM. Both existing IPA controls statically FAIL the Dart snapshot configuration check: actual ARM64 FeaturesString instructions load `release` and call AddString while actual App AOT snapshots require `product` ([3.47.9 proof](docs/engine-comparison/3.47.9/methods/snapshot-mode.json), [3.50.3 proof](docs/engine-comparison/3.50.3/methods/snapshot-mode.json)). Existing Frameworks are strict-link successes but not runtime-ready; defer signing/physical tests until corrected PRODUCT candidates. Both also contain a measured MTLB framing divergence (130/130 old,128/128 current shader metadata record length words; extra ENDT), both corrected source-derived framing-only strict relinks subsequently succeeded, but neither resolves the PRODUCT mismatch or supplies a corrected IPA. Original artifacts/notes are unchanged as historical controls; no physical failure observed. Current pure-Linux Translation ABI remains separate.
 
 Updated 2027-01-02 (UTC+8). This is a documentation correction and local procedure, not a new Engine build or verified iPhone result. Preserve the original unsigned files and their published checksums. The published signing readmes are historical immutable attachments; use this page as the current guide instead of an expiring Actions ZIP.
 
-## 1. Choose the exact candidate
+## 1. Historical controls only — do not sign/install for acceptance
 
 | Candidate | Intended test | Original IPA SHA-256 |
 |---|---|---|
 | [3.47.9 pure Linux r1](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/tag/lab-engine-v3.47.9-pure-linux-device-app-r1) | First frame, asset, input, GPU; complete selected source profile built on Linux | `95548ca47b30b76498fe260213c783c758ca91cb2b48f4896dd03968af4362b4` |
 | [3.50.3 hybrid v3 r1](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/tag/lab-engine-v3.50.3-hybrid-device-app-r1) | Current Engine with one actual Mac-compiled Translation TU; not pure Linux | `229e6b7a3eb1cf5cb7b62e2f8e1e247a03016248d71a1ff6b19ed8956255d346` |
 
-Download the IPA and its matching signing script directly from the named Release. Do not mix versions or overwrite the clean IPA. The r1 assets remain byte-identical; no signing secrets are included.
+The links below identify immutable historical controls for reproducibility only. **Do not execute the r1 signing/install commands as device acceptance.** Wait for a coherent PRODUCT Framework and matching AOT IPA passing the exact snapshot feature gate. Do not mix versions or overwrite the clean IPA. The r1 assets remain byte-identical; no signing secrets are included.
 
 - Old: [IPA](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.47.9-pure-linux-device-app-r1/OldFlutterEngineProbe-unsigned.ipa), [sign-old3479-device-app.sh](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.47.9-pure-linux-device-app-r1/sign-old3479-device-app.sh).
 - Hybrid: [IPA](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-hybrid-device-app-r1/HybridFlutter-unsigned.ipa), [sign-device-app.sh](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-hybrid-device-app-r1/sign-device-app.sh).
@@ -49,7 +49,7 @@ print("Development certificate and target iPhone coverage: OK")
 ' "$CERT_SHA1" "$IPHONE_UDID"
 ```
 
-## 3. Old 3.47.9 pure-Linux test
+## 3. Historical old 3.47.9 signing recipe (do not run against r1 for acceptance)
 
 Use a fresh output directory; the helper refuses to overwrite it. Keep exactly the same `BUNDLE_ID` from signing through launch. It can be the default `com.example.ioscilinuxlab.old3479` only if your own profile covers it.
 
@@ -62,7 +62,7 @@ xcrun devicectl device process launch --device "$DEVICE_ID" --console "$BUNDLE_I
 
 The helper also prints the actual signed bundle ID and corresponding install/launch commands. A custom bundle ID must **not** be followed by launching the original default ID, which can create a misleading failure or launch the wrong app. Verify the unsigned IPA first; signatures alter the file bytes normally.
 
-## 4. Current 3.50.3 hybrid test
+## 4. Historical 3.50.3 hybrid signing recipe (do not run against r1 for acceptance)
 
 Choose a separate covered test bundle ID, profile, and fresh output directory. The hybrid helper modifies the extracted app in place, not its original IPA. Use the same chosen bundle ID for the launch.
 
@@ -76,7 +76,7 @@ xcrun devicectl device process launch --device "$DEVICE_ID" --console "$BUNDLE_I
 
 ## 5. Separate acceptance gates
 
-Record (1) checksum, (2) development signing and installation, (3) actual native launch/crash, (4) candidate-specific first visible Flutter frame, (5) bundled asset content, (6) tap counter, (7) background/foreground resume, and (8) observed Metal rendering or shader/pipeline errors. For the two published r1 IPAs, the first-frame expectations are different:
+After a corrected PRODUCT candidate is published and has passed the exact static gate, record (1) checksum, (2) development signing and installation, (3) actual native launch/crash, (4) candidate-specific first visible Flutter frame, (5) bundled asset content, (6) tap counter, (7) background/foreground resume, and (8) observed Metal rendering or shader/pipeline errors. For the two published r1 IPAs, the first-frame expectations are different:
 
 | Candidate | First visible screen | Exact successful asset text | Interaction |
 |---|---|---|---|
