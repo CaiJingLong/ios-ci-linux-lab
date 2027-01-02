@@ -36,6 +36,51 @@ for name in ('expression.o','allocator.o','bridge.o','adapter.o','controller.o')
   assert set(required)<=set(names),set(required)-set(names)
   rec['required_selectors']=required;rec['actual_selector_names']=names
   rec['method_type_encodings']=[x.decode(errors='replace') for seg,sect,off,size in sects if sect=='__objc_methtype' for x in b[off:off+size].strip(b'\0').split(b'\0')]
+# Actual own native Objective-C instance method-list entries, following exact
+# relocation symbol indices rather than relying on mere selector-string presence.
+def actual_method_list(b):
+ n=struct.unpack_from('<I',b,16)[0];o=32;sections=[];table=None
+ for _ in range(n):
+  cmd,size=struct.unpack_from('<II',b,o)
+  if cmd==0x19:
+   ns=struct.unpack_from('<I',b,o+64)[0]
+   for k in range(ns):
+    p=o+72+k*80
+    name=b[p:p+16].split(b'\0')[0].decode()
+    addr,length,offset,align,reloff,nrel=struct.unpack_from('<QQIIII',b,p+32)
+    sections.append((name,addr,length,offset,reloff,nrel))
+  if cmd==2:table=struct.unpack_from('<IIII',b,o+8)
+  o+=size
+ so,num,st,sz=table;symbols=[]
+ for i in range(num):
+  idx,typ,sect,desc,val=struct.unpack_from('<IBBHQ',b,so+16*i)
+  name=b[st+idx:b.index(b'\0',st+idx,st+sz)].decode(errors='replace')
+  symbols.append((name,sect,val))
+ def getstr(sym):
+  name,sect,val=sym;_,addr,length,off,_,_=sections[sect-1]
+  p=off+val-addr
+  return b[p:b.index(b'\0',p,off+length)].decode()
+ _,sect,val=next(x for x in symbols if x[0]=='__OBJC_$_INSTANCE_METHODS_FlutterTranslateViewController')
+ _,addr,length,off,reloff,nrel=sections[sect-1]
+ p=off+val-addr;stride,count=struct.unpack_from('<II',b,p)
+ assert stride==24
+ relocs={}
+ for i in range(nrel):
+  ro,word=struct.unpack_from('<II',b,reloff+i*8)
+  if (word>>27)&1 and (word>>28)&15==0:
+   relocs[ro]=symbols[word&0xffffff]
+ methods={}
+ for i in range(count):
+  a=val-addr+8+i*stride
+  selector=getstr(relocs[a]);encoding=getstr(relocs[a+8]);imp=relocs[a+16][0]
+  assert imp=='-[FlutterTranslateViewController '+selector+']'
+  methods[selector]=encoding
+ return methods
+expected_methods={"initWithTerm:":"@24@0:8@16","initWithTerm:popoverSourceRect:":"@56@0:8@16{CGRect={CGPoint=dd}{CGSize=dd}}24","initWithCoder:":"@24@0:8@16","viewDidLoad":"v16@0:8","initWithNibName:bundle:":"@32@0:8@16@24",".cxx_destruct":"v16@0:8"}
+actual=actual_method_list((p/'controller.o').read_bytes())
+files['controller.o']['actual_class_method_list']=actual
+files['controller.o']['same_pin_official_method_list_expected']=expected_methods
+assert actual==expected_methods,(actual,expected_methods)
 facts={'scope':'Actual own Linux native Mach-O objects; no Apple SDK or runtime execution','objects':files,'actual_class_and_public_selectors':True,'metadata_checks':True}
 (p/'wrapper-object-facts.json').write_text(json.dumps(facts,indent=2)+'\n')
 print('ACTUAL_LINUX_FLUTTER_TRANSLATE_OBJC_CLASS_AND_REAL_EXTERNAL_PROVIDER_REFERENCES')

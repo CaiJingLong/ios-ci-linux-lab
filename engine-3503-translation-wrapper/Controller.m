@@ -67,6 +67,7 @@ typedef void (*ContextAction)(void *);
 extern void *lab_translation_host_from_utf16(const unichar *, long, _Bool, double,double,double,double,void *,ContextRetain,ContextAction,ContextAction);
 
 __attribute__((availability(ios,introduced=17.4)))
+__attribute__((objc_subclassing_restricted))
 @interface FlutterTranslateViewController : UIViewController {
 @private
     NSString *_term;
@@ -76,6 +77,7 @@ __attribute__((availability(ios,introduced=17.4)))
 - (instancetype)initWithTerm:(NSString *)term;
 - (instancetype)initWithTerm:(NSString *)term popoverSourceRect:(CGRect)rect;
 - (instancetype)initWithCoder:(NSCoder *)coder __attribute__((unavailable));
+- (instancetype)initWithNibName:(NSString *)name bundle:(NSBundle *)bundle __attribute__((unavailable));
 @end
 
 @interface LabTranslationDismissalBox : NSObject
@@ -113,6 +115,11 @@ static void dismissContext(void *context) {
 }
 - (instancetype)initWithCoder:(NSCoder *)coder {
     (void)coder;
+    abort();
+}
+- (instancetype)initWithNibName:(NSString *)name bundle:(NSBundle *)bundle {
+    // Official Swift compiler emits an unavailable trapping override (actual stock IMP0xa5ac ->0xa580 -> BRK).
+    (void)name; (void)bundle;
     abort();
 }
 - (void)viewDidLoad {
