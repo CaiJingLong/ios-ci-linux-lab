@@ -77,9 +77,13 @@ assert u==normal['actual_binary_uuids'] and tu==tr['actual_binary_uuids']
 sign=check(read('normal','sign-device-app.sh'),'dff3bfa584c843bf108b51b705770a705961aa4118e684a04fe3a00d1dd3d71f',2317)
 tsign=check(read('translation','sign-device-app.sh'),'33a4342a15c59766a22a0dae78bb55d3ba8a08d0b5de795beabf0525d275ccfb',2250)
 oldnot=check(read('normal','THIRD-PARTY-NOTICES-prior-v3.zip'),'06369d9d224571ec2509010bce99a0e4010679428677590332455de0843684b6',149531)
-prodnot=check(read('normal','PRODUCT-source-notices.zip'),'d92497f8dc9a521704236d5f920e1cd1718880cfe1c297cc8283f429524decb0',88822)
+generated_prodnot=check(read('normal','PRODUCT-source-notices.zip'),'ebe1fe7f4f6ce810e262c30297bc9c0f84c2d6829a4d50fb8ad2f1c37bf6e5b3',88822)
 def get(url,h,size=None):
  return check(subprocess.check_output(['curl','-fLsS','--retry','2','--max-time','180',url]),h,size)
+prodnot=get('https://github.com/'+repo+'/releases/download/lab-engine-v3.50.3-hybrid-product-framework-r2/PRODUCT-source-notices.zip','d92497f8dc9a521704236d5f920e1cd1718880cfe1c297cc8283f429524decb0',88822)
+# Independently measured exact 38 nested member bytes equal; only regenerated ZIP timestamp headers differ.
+with zipfile.ZipFile(io.BytesIO(prodnot)) as a,zipfile.ZipFile(io.BytesIO(generated_prodnot)) as b:
+ assert a.testzip()==b.testzip()==None and len(a.namelist())==len(b.namelist())==38 and set(a.namelist())==set(b.namelist()) and all(a.read(n)==b.read(n) for n in a.namelist())
 cabinot=get('https://github.com/'+repo+'/releases/download/lab-engine-v3.50.3-hybrid-product-framework-r2/CABI-public-source-notices.zip','a96cb087331df5ca166cac247b361bddd0b8d628be7fbb3d424e428992103d55',44746)
 swiftlic=get('https://raw.githubusercontent.com/swiftlang/swift/51bb1b87378c36f0b1dc9cfbb5491d6bb4af3ac2/LICENSE.txt','770af8291f708538d8ff885a0bbc4e045cd700531741c4f99528d435c14d7f55')
 for b in (oldnot,prodnot,cabinot):assert zipfile.ZipFile(io.BytesIO(b)).testzip() is None

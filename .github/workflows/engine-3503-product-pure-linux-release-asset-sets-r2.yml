@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - name: Verify three exact candidate packages, SDK receipts and source notices (no publishing)
+      - name: Verify three exact candidates, SDK receipts and immutable 38-member notice archive (no publishing)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
