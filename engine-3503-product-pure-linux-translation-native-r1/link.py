@@ -255,7 +255,7 @@ for sym in sorted(fresh):
  v=actual[sym];path=v['mapped_existing_install_name'];assert path is not None and not v['weak'],(sym,v)
  q=numfacts[sym];p=next(x for x in providers if x['install_name']==path);assert q['install_name']==path and not q['weak_reference'] and q['compatibility_version']==ver(p['compatibility_version'])
  new_by_provider.setdefault(path,set()).add(sym);newrows.append({'symbol':sym,**v,'actual_genuine_sdk_provider':q,'prior_preserved_provider_current_version':ver(p['current_version']),'prior_preserved_provider_compatibility_version':ver(p['compatibility_version']),'actual_sdk_current_version_differs':q['current_version']!=ver(p['current_version'])})
-assert set(new_by_provider)=={'/usr/lib/libswiftCore.dylib','/usr/lib/libSystem.B.dylib','/System/Library/Frameworks/SwiftUI.framework/SwiftUI'}
+assert {k:len(v) for k,v in new_by_provider.items()}=={'/usr/lib/swift/libswiftCore.dylib':14,'/usr/lib/libSystem.B.dylib':1,'/System/Library/Frameworks/SwiftUI.framework/SwiftUI':7},new_by_provider
 # Existing shared references must match genuine Mac provider when actually
 # referenced; no changes to prior provider assignments or weakness.
 for sym in sorted(wrapper_external-local_expected-fresh):
