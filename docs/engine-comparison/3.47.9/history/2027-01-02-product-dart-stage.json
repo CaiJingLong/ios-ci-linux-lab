@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "recorded_pht": "2027-01-02T13:10:00+08:00",
+  "recorded_pht": "2027-01-02T13:12:00+08:00",
   "version": "3.47.9",
   "engine_revision": "89c39edfdfae2949f6806e4a315c0c08522238b7",
   "profile": "pure-linux-product",
@@ -11,12 +11,13 @@
     "product_aot_targets": 282,
     "recompiled_additional_dart": 116,
     "affected_non_dart_clang": 227,
-    "affected_non_dart_clang_verified": 184,
-    "affected_non_dart_clang_retry": 43,
+    "affected_non_dart_clang_verified": 227,
+    "affected_non_dart_clang_retry": 0,
     "swift_users_under_review": 7,
     "graph_run": 53248317688,
     "graph_artifact": 18446345175,
-    "rsp_sha256": "485333d6c92dab20f86cacdba9265aaecf1ce907b184324356415424385173e1"
+    "rsp_sha256": "485333d6c92dab20f86cacdba9265aaecf1ce907b184324356415424385173e1",
+    "retry_native_byte_equivalent_to_prior_strict_profile": 43
   },
   "runs": [
     {
@@ -64,6 +65,51 @@
       "job": 164909745837,
       "kind": "scoped publication",
       "conclusion": "success"
+    },
+    {
+      "run": 53252067483,
+      "artifact": 18447003287,
+      "sha256": "13120cc8f9eba8e9ef248fe156a0cb34256930273482b75b972b3d8ff82ab54d",
+      "verified_targets": 10,
+      "kind": "narrow affected consumer retry",
+      "conclusion": "success",
+      "native_sha_equal_prior_strict_profile": true
+    },
+    {
+      "run": 53252067504,
+      "artifact": 18447296419,
+      "sha256": "878fcb3ac83adeb0bf7d6528252eec16b56d09577b1dd88ece74633685b14f85",
+      "verified_targets": 6,
+      "kind": "narrow affected consumer retry",
+      "conclusion": "success",
+      "native_sha_equal_prior_strict_profile": true
+    },
+    {
+      "run": 53252067472,
+      "artifact": 18447156879,
+      "sha256": "11160fb31b94d8182e84b9bf28ae476bd31a3096c380af0a76d38f589d451f81",
+      "verified_targets": 18,
+      "kind": "narrow affected consumer retry",
+      "conclusion": "success",
+      "native_sha_equal_prior_strict_profile": true
+    },
+    {
+      "run": 53252067426,
+      "artifact": 18446764430,
+      "sha256": "ee7ce83fa1f708c405a00add4f72ea2aa054ae1b2de0413400ac7a96f0cea6b3",
+      "verified_targets": 5,
+      "kind": "narrow affected consumer retry",
+      "conclusion": "success",
+      "native_sha_equal_prior_strict_profile": true
+    },
+    {
+      "run": 53252067446,
+      "artifact": 18446997304,
+      "sha256": "957e18c71f50cfadbc05bbf98277633dacf049b5d74c0447fe2916d5962a72e3",
+      "verified_targets": 4,
+      "kind": "narrow affected consumer retry",
+      "conclusion": "success",
+      "native_sha_equal_prior_strict_profile": true
     }
   ],
   "release": {
@@ -79,6 +125,6 @@
     "Not a complete Flutter.framework or IPA",
     "No physical runtime or Metal result",
     "Do not mix non-PRODUCT VM input with new objects",
-    "Remaining consumer compilation, Swift bridge and coherent full link pending"
+    "Seven Swift bridge users and independent conservative unused-candidate dependency/ABI audit, followed by coherent full link, still pending"
   ]
 }
