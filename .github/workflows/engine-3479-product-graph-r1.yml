@@ -1,0 +1,36 @@
+name: Flutter 3.47.9 corrected Dart PRODUCT graph and object probe (isolated)
+on:
+  push:
+    branches: [engine-3479-product-graph-r1]
+    paths: ['.github/workflows/engine-3479-product-graph-r1.yml', 'engine-3479-product-graph/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  product-graph:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify pinned historical graph artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/"$GITHUB_REPOSITORY"/actions/artifacts/18380045030 > "$RUNNER_TEMP/old-census-meta.json"
+          jq -e '.id==18380045030 and .workflow_run.id==53084315638 and .workflow_run.head_sha=="1773e3699783bef74948a31c28d8df2d2d4a85ce" and .size_in_bytes==707975 and .digest=="sha256:5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e" and .expired==false' "$RUNNER_TEMP/old-census-meta.json"
+          gh api repos/"$GITHUB_REPOSITORY"/actions/artifacts/18380045030/zip > "$RUNNER_TEMP/old-census.zip"
+          echo "5708e18ade9d45dad911082521e3e2fc838a7766d9c77b837a7763b86f5f395e  $RUNNER_TEMP/old-census.zip" | sha256sum -c
+      - name: Regenerate old graph then corrected PRODUCT graph and bounded objects
+        run: bash engine-3479-product-graph/graph.sh
+      - name: Preserve actual graph, object and diagnostic receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: engine-3479-product-graph-r1
+          path: lab-output/engine-3479-product-graph/
+          if-no-files-found: warn
+          retention-days: 30
