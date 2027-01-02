@@ -1,0 +1,45 @@
+name: Flutter 3.50.3 coherent PRODUCT pure-Linux Translation Native strict diagnostic and actual AOT feature proof
+on:
+  push:
+    branches: [engine-3503-product-pure-linux-translation-native-r1]
+    paths: ['.github/workflows/engine-3503-product-pure-linux-translation-native-r1.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pure-linux-product-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Exact pinned Linux LLVM24 only (no Apple SDK)
+        run: |
+          mkdir -p "$RUNNER_TEMP/llvm"
+          curl -fLsS --retry 2 --max-time 600 https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-amd64/+/git_revision:07d67299a15ce03b053736e2d31a668ee0576987 -o "$RUNNER_TEMP/clang.zip"
+          echo "6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3  $RUNNER_TEMP/clang.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/clang.zip" -d "$RUNNER_TEMP/llvm"
+          "$RUNNER_TEMP/llvm/bin/ld64.lld" --version
+      - name: Exact prior 3033 native bytes plus five verified Linux Translation objects; strict Native link
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m py_compile engine-3503-product-pure-linux-translation-native-r1/*.py engine-3503-product-hybrid-strict-r1/*.py
+          python3 -u engine-3503-product-pure-linux-translation-native-r1/link.py engine-3503-product-pure-linux-translation-native-r1/config.json "$RUNNER_TEMP/coherent" lab-output/pure-linux-product-native "$RUNNER_TEMP/llvm/bin"
+      - name: Actual native ARM64 snapshot call chain and bounded full AOT arguments
+        run: |
+          printf '%s\n' 'unicorn==2.1.4 --hash=sha256:9d6e6dea140560de4ebd8446661f7ef84a357d428c14a3ef09dacd306ec8c239' > "$RUNNER_TEMP/feature-proof-requirements.txt"
+          python3 -m pip install --disable-pip-version-check --require-hashes --target "$RUNNER_TEMP/proof-python" -r "$RUNNER_TEMP/feature-proof-requirements.txt"
+          curl -fLsS --retry 2 --max-time 120 https://raw.githubusercontent.com/dart-lang/sdk/a1c36d80a694895d4174b7229251261d7d524d2d/runtime/vm/snapshot.h -o "$RUNNER_TEMP/pinned-snapshot.h"
+          curl -fLsS --retry 2 --max-time 120 https://raw.githubusercontent.com/dart-lang/sdk/a1c36d80a694895d4174b7229251261d7d524d2d/runtime/vm/app_snapshot.cc -o "$RUNNER_TEMP/pinned-app-snapshot.cc"
+          python3 engine-3503-product-hybrid-strict-r1/call-proof.py lab-output/pure-linux-product-native/native-PRODUCT-pure-linux-diagnostic.dylib lab-output/pure-linux-product-native/native-link-receipt.json "$RUNNER_TEMP/pinned-app-snapshot.cc" lab-output/pure-linux-product-native/native-snapshot-call-proof.json
+          PYTHONPATH="$RUNNER_TEMP/proof-python" python3 engine-3503-product-hybrid-strict-r1/feature-proof.py lab-output/pure-linux-product-native/native-PRODUCT-pure-linux-diagnostic.dylib lab-output/pure-linux-product-native/native-link-receipt.json "$RUNNER_TEMP/coherent/HybridFlutter-unsigned.ipa" "$RUNNER_TEMP/pinned-snapshot.h" lab-output/pure-linux-product-native/native-feature-proof
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: flutter3503-product-pure-linux-translation-native-strict-no-device-claim
+          path: lab-output/pure-linux-product-native/
+          retention-days: 30
+          if-no-files-found: warn
+          compression-level: 6
