@@ -1,0 +1,361 @@
+{
+  "scope": "Official Apple-local strict link of two exact Linux objects; Mac did not compile them. Dylib/SDK not uploaded; no runtime/device verification.",
+  "linux_input_hashes": {
+    "expression.o": "dda376c5efd0e007919112f46548136cc09ce3673aef88eb3002c913d20d38ed",
+    "allocator.o": "f0709f982ae3e8ec7109676d76e906d0bd31e68221cc8c7e797f95c480616637"
+  },
+  "actual_strict_link": true,
+  "linked": {
+    "name": "validated.dylib",
+    "bytes": 80432,
+    "sha256": "993175f019914d59c77be434827d0c39e21b37148610adc3f09a148517dad592",
+    "file_type": 6,
+    "versions": [
+      [
+        2,
+        983040,
+        983040
+      ]
+    ],
+    "loads": [
+      {
+        "command": "0xd",
+        "name": "@rpath/LinuxPublicTranslationProbe.dylib",
+        "weak": false
+      },
+      {
+        "command": "0xc",
+        "name": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      {
+        "command": "0xc",
+        "name": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      {
+        "command": "0x80000018",
+        "name": "/System/Library/Frameworks/_Translation_SwiftUI.framework/_Translation_SwiftUI",
+        "weak": true
+      },
+      {
+        "command": "0xc",
+        "name": "/usr/lib/libSystem.B.dylib",
+        "weak": false
+      },
+      {
+        "command": "0xc",
+        "name": "/usr/lib/libc++.1.dylib",
+        "weak": false
+      }
+    ],
+    "undefined": {
+      "_$s7SwiftUI19UIHostingControllerC8rootViewACyxGx_tcfC": {
+        "weak_ref": false
+      },
+      "_$s7SwiftUI19UIHostingControllerCMn": {
+        "weak_ref": false
+      },
+      "_$s7SwiftUI23PopoverAttachmentAnchorO4rectyAcA0E0V6SourceVySo6CGRectV_GcACmFWC": {
+        "weak_ref": false
+      },
+      "_$s7SwiftUI23PopoverAttachmentAnchorOMa": {
+        "weak_ref": false
+      },
+      "_$s7SwiftUI4ViewMp": {
+        "weak_ref": false
+      },
+      "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtF": {
+        "weak_ref": true
+      },
+      "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtFQOMQ": {
+        "weak_ref": true
+      },
+      "_$s7SwiftUI4ViewPAAE16allowsHitTestingyQrSbF": {
+        "weak_ref": false
+      },
+      "_$s7SwiftUI4ViewPAAE16allowsHitTestingyQrSbFQOMQ": {
+        "weak_ref": false
+      },
+      "_$s7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtF": {
+        "weak_ref": false
+      },
+      "_$s7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtFQOMQ": {
+        "weak_ref": false
+      },
+      "_$s7SwiftUI5ColorV5clearACvgZ": {
+        "weak_ref": false
+      },
+      "_$s7SwiftUI5ColorVN": {
+        "weak_ref": false
+      },
+      "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE4rectyAEyAG_GAGFZ": {
+        "weak_ref": false
+      },
+      "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE6boundsAEyAG_GvgZ": {
+        "weak_ref": false
+      },
+      "_$s7SwiftUI7BindingV3get3setACyxGxyc_yxctcfC": {
+        "weak_ref": false
+      },
+      "_$s7SwiftUI7BindingVMn": {
+        "weak_ref": false
+      },
+      "_$s7SwiftUI9AlignmentV6centerACvgZ": {
+        "weak_ref": false
+      },
+      "_$sSbN": {
+        "weak_ref": false
+      },
+      "__ZdlPv": {
+        "weak_ref": false
+      },
+      "__Znwm": {
+        "weak_ref": false
+      },
+      "___cxa_atexit": {
+        "weak_ref": false
+      },
+      "___cxa_guard_acquire": {
+        "weak_ref": false
+      },
+      "___cxa_guard_release": {
+        "weak_ref": false
+      },
+      "__swift_stdlib_operatingSystemVersion": {
+        "weak_ref": false
+      },
+      "_abort": {
+        "weak_ref": false
+      },
+      "_dispatch_once_f": {
+        "weak_ref": false
+      },
+      "_dlsym": {
+        "weak_ref": false
+      },
+      "_free": {
+        "weak_ref": false
+      },
+      "_malloc": {
+        "weak_ref": false
+      },
+      "_memset_s": {
+        "weak_ref": false
+      },
+      "_os_release": {
+        "weak_ref": true
+      },
+      "_os_unfair_lock_lock": {
+        "weak_ref": true
+      },
+      "_os_unfair_lock_trylock": {
+        "weak_ref": true
+      },
+      "_os_unfair_lock_unlock": {
+        "weak_ref": true
+      },
+      "_posix_memalign": {
+        "weak_ref": false
+      },
+      "_pthread_cond_broadcast": {
+        "weak_ref": false
+      },
+      "_pthread_cond_destroy": {
+        "weak_ref": false
+      },
+      "_pthread_cond_init": {
+        "weak_ref": false
+      },
+      "_pthread_cond_signal": {
+        "weak_ref": false
+      },
+      "_pthread_cond_wait": {
+        "weak_ref": false
+      },
+      "_pthread_getspecific": {
+        "weak_ref": false
+      },
+      "_pthread_mutex_destroy": {
+        "weak_ref": false
+      },
+      "_pthread_mutex_init": {
+        "weak_ref": false
+      },
+      "_pthread_mutex_lock": {
+        "weak_ref": false
+      },
+      "_pthread_mutex_trylock": {
+        "weak_ref": false
+      },
+      "_pthread_mutex_unlock": {
+        "weak_ref": false
+      },
+      "_pthread_mutexattr_destroy": {
+        "weak_ref": false
+      },
+      "_pthread_mutexattr_init": {
+        "weak_ref": false
+      },
+      "_pthread_mutexattr_settype": {
+        "weak_ref": false
+      },
+      "_pthread_rwlock_destroy": {
+        "weak_ref": false
+      },
+      "_pthread_rwlock_init": {
+        "weak_ref": false
+      },
+      "_pthread_rwlock_rdlock": {
+        "weak_ref": false
+      },
+      "_pthread_rwlock_tryrdlock": {
+        "weak_ref": false
+      },
+      "_pthread_rwlock_trywrlock": {
+        "weak_ref": false
+      },
+      "_pthread_rwlock_unlock": {
+        "weak_ref": false
+      },
+      "_pthread_rwlock_wrlock": {
+        "weak_ref": false
+      },
+      "_pthread_setspecific": {
+        "weak_ref": false
+      },
+      "_swift_conformsToProtocol": {
+        "weak_ref": false
+      },
+      "_swift_errorRetain": {
+        "weak_ref": false
+      },
+      "_swift_getGenericMetadata": {
+        "weak_ref": false
+      },
+      "_swift_getOpaqueTypeMetadata": {
+        "weak_ref": false
+      },
+      "_swift_once": {
+        "weak_ref": false
+      },
+      "_voucher_adopt": {
+        "weak_ref": true
+      }
+    },
+    "defined": [
+      "_lab_translation_alloc",
+      "_lab_translation_check_enum",
+      "_lab_translation_check_metadata",
+      "_lab_translation_check_pointer",
+      "_lab_translation_destroy_binding",
+      "_lab_translation_make_host",
+      "_lab_translation_prepare_binding",
+      "_lab_translation_vwt"
+    ],
+    "external_relocations": [],
+    "sections": [
+      {
+        "segment": "__TEXT",
+        "section": "__text",
+        "size": 10160,
+        "reloc_offset": 0,
+        "reloc_count": 0
+      },
+      {
+        "segment": "__TEXT",
+        "section": "__stubs",
+        "size": 660,
+        "reloc_offset": 0,
+        "reloc_count": 0
+      },
+      {
+        "segment": "__TEXT",
+        "section": "__cstring",
+        "size": 1024,
+        "reloc_offset": 0,
+        "reloc_count": 0
+      },
+      {
+        "segment": "__TEXT",
+        "section": "__unwind_info",
+        "size": 336,
+        "reloc_offset": 0,
+        "reloc_count": 0
+      },
+      {
+        "segment": "__TEXT",
+        "section": "__eh_frame",
+        "size": 320,
+        "reloc_offset": 0,
+        "reloc_count": 0
+      },
+      {
+        "segment": "__DATA_CONST",
+        "section": "__got",
+        "size": 512,
+        "reloc_offset": 0,
+        "reloc_count": 0
+      },
+      {
+        "segment": "__DATA",
+        "section": "__s_async_hook",
+        "size": 400,
+        "reloc_offset": 0,
+        "reloc_count": 0
+      },
+      {
+        "segment": "__DATA",
+        "section": "__swift56_hooks",
+        "size": 176,
+        "reloc_offset": 0,
+        "reloc_count": 0
+      },
+      {
+        "segment": "__DATA",
+        "section": "__data",
+        "size": 1,
+        "reloc_offset": 0,
+        "reloc_count": 0
+      },
+      {
+        "segment": "__DATA",
+        "section": "__common",
+        "size": 9,
+        "reloc_offset": 0,
+        "reloc_count": 0
+      },
+      {
+        "segment": "__DATA",
+        "section": "__bss",
+        "size": 664,
+        "reloc_offset": 0,
+        "reloc_count": 0
+      }
+    ]
+  },
+  "actual_provider_symbol_observations": [
+    "                 (undefined) external _$s7SwiftUI19UIHostingControllerC8rootViewACyxGx_tcfC (from SwiftUI)",
+    "                 (undefined) external _$s7SwiftUI19UIHostingControllerCMn (from SwiftUI)",
+    "                 (undefined) external _$s7SwiftUI23PopoverAttachmentAnchorO4rectyAcA0E0V6SourceVySo6CGRectV_GcACmFWC (from SwiftUI)",
+    "                 (undefined) external _$s7SwiftUI23PopoverAttachmentAnchorOMa (from SwiftUI)",
+    "                 (undefined) external _$s7SwiftUI4ViewMp (from SwiftUI)",
+    "                 (undefined) weak external _$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtF (from _Translation_SwiftUI)",
+    "                 (undefined) weak external _$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtFQOMQ (from _Translation_SwiftUI)",
+    "                 (undefined) external _$s7SwiftUI4ViewPAAE16allowsHitTestingyQrSbF (from SwiftUI)",
+    "                 (undefined) external _$s7SwiftUI4ViewPAAE16allowsHitTestingyQrSbFQOMQ (from SwiftUI)",
+    "                 (undefined) external _$s7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtF (from SwiftUI)",
+    "                 (undefined) external _$s7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtFQOMQ (from SwiftUI)",
+    "                 (undefined) external _$s7SwiftUI5ColorV5clearACvgZ (from SwiftUI)",
+    "                 (undefined) external _$s7SwiftUI5ColorVN (from SwiftUI)",
+    "                 (undefined) external _$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE4rectyAEyAG_GAGFZ (from SwiftUI)",
+    "                 (undefined) external _$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE6boundsAEyAG_GvgZ (from SwiftUI)",
+    "                 (undefined) external _$s7SwiftUI7BindingV3get3setACyxGxyc_yxctcfC (from SwiftUI)",
+    "                 (undefined) external _$s7SwiftUI7BindingVMn (from SwiftUI)",
+    "                 (undefined) external _$s7SwiftUI9AlignmentV6centerACvgZ (from SwiftUI)",
+    "                 (undefined) external _$sSbN (from libswiftCore)",
+    "                 (undefined) external _swift_conformsToProtocol (from libswiftCore)",
+    "                 (undefined) external _swift_getGenericMetadata (from libswiftCore)",
+    "                 (undefined) external _swift_getOpaqueTypeMetadata (from libswiftCore)"
+  ]
+}

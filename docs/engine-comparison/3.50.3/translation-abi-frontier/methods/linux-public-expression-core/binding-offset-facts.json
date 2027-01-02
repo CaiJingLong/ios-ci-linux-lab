@@ -1,0 +1,59 @@
+{
+  "profiles": {
+    "Onone": {
+      "direct_aggregate_shape_in_signature": true,
+      "public_buffer_numeric_loads": [
+        {
+          "byte_offset": 0,
+          "type": "i64"
+        },
+        {
+          "byte_offset": 8,
+          "type": "ptr"
+        },
+        {
+          "byte_offset": 16,
+          "type": "i1"
+        }
+      ],
+      "return_operand_mapping": [
+        {
+          "load": {
+            "byte_offset": 0,
+            "type": "i64"
+          },
+          "return_index": 0,
+          "return_type": "i64"
+        },
+        {
+          "load": {
+            "byte_offset": 8,
+            "type": "ptr"
+          },
+          "return_index": 1,
+          "return_type": "ptr"
+        },
+        {
+          "load": {
+            "byte_offset": 16,
+            "type": "i1"
+          },
+          "return_index": 2,
+          "return_type": "i1"
+        }
+      ]
+    },
+    "Osize": {
+      "numeric_mapping_unresolved": "AssertionError"
+    }
+  },
+  "scope": "Public Apple-local own Binding pointer consumer; numeric load offsets only, no raw Apple SDK/module/type declarations/IR/object output",
+  "toolchain": [
+    "Xcode 26.6",
+    "Build version 17F113",
+    "26.5",
+    "Apple Swift version 6.3.3 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)",
+    "Target: arm64-apple-macosx26.0",
+    "arm64"
+  ]
+}

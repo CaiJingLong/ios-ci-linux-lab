@@ -2,8 +2,8 @@
   "schema": 1,
   "files": {
     "README.md": {
-      "bytes": 9143,
-      "sha256": "ff23cbb397476a900f02965b34072bf1bca34ca36048952454e88aa3dd51e6f4"
+      "bytes": 9985,
+      "sha256": "b4d8d1c95afaede8ae52c114f430ef8b5f7cb8812198c9db89b0fcac0da47d54"
     },
     "components/README.md": {
       "bytes": 2586,
@@ -18,8 +18,8 @@
       "sha256": "aba4ff185d8b7e3110960a5f7f2a89541df48f25b9556ad52dc11791ae1219ec"
     },
     "config.json": {
-      "bytes": 4578,
-      "sha256": "b1079f5636859c2499b5725663099ba1f4ca515e87e5af42ff38ef923ab9f614"
+      "bytes": 6134,
+      "sha256": "66e4817afd4f850c4925fd0524f642b25a531c3ce9d1f2563e7d67d0e6917b0b"
     },
     "history/2027-01-02.md": {
       "bytes": 4740,
@@ -236,6 +236,38 @@
     "methods/public-provider-contract/reexport-provider-facts.json": {
       "bytes": 51683,
       "sha256": "48659eb396b5f04c19dcb78eb2e77f7f52513c64eaca6f1d81fb02605d43d9eb"
+    },
+    "history/2027-01-02-linux-public-expression-core.md": {
+      "bytes": 907,
+      "sha256": "c8aec8d84d8eb15f5ca0d25f064357374ffa1915c27679a48d6772039045b9f9"
+    },
+    "methods/linux-public-expression-core/README.md": {
+      "bytes": 5508,
+      "sha256": "68c334bedec6090234eabd7257bda577d4e027f87c340e12a2677fd64e998294"
+    },
+    "methods/linux-public-expression-core/binding-offset-facts.json": {
+      "bytes": 1340,
+      "sha256": "e6447a355f3476c0c2539c976b233f7811477690531a255e6d1e820c205520dc"
+    },
+    "methods/linux-public-expression-core/linux-object-facts.json": {
+      "bytes": 23160,
+      "sha256": "99032db0fce4b5583acba1b1cfba52579907278dbc822a0161f29cabce893e86"
+    },
+    "methods/linux-public-expression-core/linux.log": {
+      "bytes": 451,
+      "sha256": "b0a9d95f6833298986dcd598bd93c51abeeba2d39d071692a920ac2f0b2d801f"
+    },
+    "methods/linux-public-expression-core/mac-link-facts.json": {
+      "bytes": 11306,
+      "sha256": "838f0e313e5f9060f3553cfe346ba62c8652c29319adf7ff2ecc32c0915044e0"
+    },
+    "methods/linux-public-expression-core/mac-toolchain.txt": {
+      "bytes": 37,
+      "sha256": "d509f7e4757a27f561dd8a82781f14a86652989ac35b3a9a61fb16fce70dc1a9"
+    },
+    "methods/linux-public-expression-core/public-semantics-facts.json": {
+      "bytes": 17761,
+      "sha256": "1bfb92057c5198d4839c8ea7a0aa7650516bcf4e184fcc51e5f8c55a4eb1ba8d"
     }
   }
 }

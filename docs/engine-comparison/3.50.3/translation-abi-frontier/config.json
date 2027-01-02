@@ -123,5 +123,52 @@
       53260695580
     ],
     "actual_apple_object": false
+  },
+  "linux_public_expression_core": {
+    "source_sha": "56bc8d33bc2b777f82ac28708fa131b27e4c1a1a",
+    "run": 53262589192,
+    "linux_job": 164944760170,
+    "linux_artifact": 18450319716,
+    "linux_zip_sha256": "6d4db2dd82fd9b9d12ceddbc479fcabee9201b42f7673d13296877cc269d855e",
+    "expression_sha256": "dda376c5efd0e007919112f46548136cc09ce3673aef88eb3002c913d20d38ed",
+    "allocator_sha256": "f0709f982ae3e8ec7109676d76e906d0bd31e68221cc8c7e797f95c480616637",
+    "mac_job": 164944839880,
+    "mac_artifact": 18451581909,
+    "mac_zip_sha256": "5a6790fe9ccac78c377459e3f29088baf47699ddb6415b0329c0ad1db60cc60e",
+    "strict_sdk_link": true,
+    "mac_object_substitution": false,
+    "diagnostic_core_native_linux": true,
+    "full_flutter_class": false,
+    "device_execution": false,
+    "public_provider_imports": 19,
+    "swift_runtime_metadata_imports": 3,
+    "weak_overlay_imports": 2
+  },
+  "public_semantics_reference": {
+    "run": 53261898996,
+    "artifact": 18450799401,
+    "zip_sha256": "05a2959f17d5bc1dfce45f2f969c1b59ac0a2cb8ac47b6219e885614cfc19076"
+  },
+  "binding_offset_reference": {
+    "run": 53263407996,
+    "source_sha": "a0af1b0873eb8bd33bac3670e5505eb1160b5fdb",
+    "job": 164947333874,
+    "artifact": 18451197808,
+    "zip_sha256": "95bcebed3b0c1669734774de9a618602f21e85edf468e4cb3f1466f8493cf544",
+    "actual_Onone_return_operand_mapping": [
+      [
+        "i64",
+        0
+      ],
+      [
+        "ptr",
+        8
+      ],
+      [
+        "i1",
+        16
+      ]
+    ],
+    "Osize_parser_gate": "unresolved"
   }
 }
