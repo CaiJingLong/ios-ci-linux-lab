@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "recorded_pht": "2027-01-02T13:10:00+08:00",
+  "version": "3.47.9",
+  "engine_revision": "89c39edfdfae2949f6806e4a315c0c08522238b7",
+  "profile": "pure-linux-product",
+  "purpose": "Restore exact product snapshot ABI; preserve independent baseline, shader-only control and staged inputs.",
+  "graph": {
+    "target_count": 3031,
+    "removed_perfetto_targets": 39,
+    "product_aot_targets": 282,
+    "recompiled_additional_dart": 116,
+    "affected_non_dart_clang": 227,
+    "affected_non_dart_clang_verified": 184,
+    "affected_non_dart_clang_retry": 43,
+    "swift_users_under_review": 7,
+    "graph_run": 53248317688,
+    "graph_artifact": 18446345175,
+    "rsp_sha256": "485333d6c92dab20f86cacdba9265aaecf1ce907b184324356415424385173e1"
+  },
+  "runs": [
+    {
+      "run": 53248878993,
+      "kind": "real two-object control",
+      "conclusion": "success",
+      "artifact": 18444444823
+    },
+    {
+      "run": 53249277593,
+      "kind": "four disjoint core lanes + two controls",
+      "verified_targets": 282
+    },
+    {
+      "run": 53250134080,
+      "kind": "additional Dart",
+      "verified_targets": 105,
+      "failed_targets": 11
+    },
+    {
+      "run": 53250460594,
+      "kind": "narrow retry",
+      "verified_targets": 11
+    },
+    {
+      "run": 53251130909,
+      "kind": "remaining affected clang",
+      "verified_targets": 184,
+      "failed_targets": 43,
+      "artifacts": [
+        18447100818,
+        18445944008,
+        18446718282,
+        18446607339
+      ]
+    },
+    {
+      "run": 53250905984,
+      "kind": "stage package",
+      "artifact": 18447190486,
+      "sha256": "db285c98f1f507e43799d24f7c756edf94bfeb48dabb81b6ef379f8d70f0b0d7"
+    },
+    {
+      "run": 53251548591,
+      "job": 164909745837,
+      "kind": "scoped publication",
+      "conclusion": "success"
+    }
+  ],
+  "release": {
+    "tag": "lab-engine-v3.47.9-pure-linux-product-dart-aot-r1",
+    "id": 507257088,
+    "producer_commit": "e401a961bb99a93b14b373bc84cac911f870caf8",
+    "asset_count": 13,
+    "total_bytes": 143718955,
+    "manifest_sha256": "1067460c78941c95abe1322fb0bf5fec6979d04c9647abd70bab2664ecd70e81",
+    "public_download_verification": true
+  },
+  "limitations": [
+    "Not a complete Flutter.framework or IPA",
+    "No physical runtime or Metal result",
+    "Do not mix non-PRODUCT VM input with new objects",
+    "Remaining consumer compilation, Swift bridge and coherent full link pending"
+  ]
+}
