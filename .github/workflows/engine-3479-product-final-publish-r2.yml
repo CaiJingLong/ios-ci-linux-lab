@@ -1,0 +1,35 @@
+name: Publish only owner-created verified final PRODUCT candidate drafts
+on:
+  push:
+    branches: [engine-3479-product-final-publish-r2]
+    paths: ['.github/workflows/engine-3479-product-final-publish-r2.yml','engine-3479-product-final-publish/**']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  distinct-existing-drafts:
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        kind: [framework, ipa, cabi]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      KIND: ${{ matrix.kind }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Validate only the exact owner draft, upload and verify all bytes before publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine-3479-product-final-publish/publish.sh
+      - name: Preserve actual publication and independent anonymous readback receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: product-final-publication-${{ matrix.kind }}
+          path: lab-output/product-final-publication-${{ matrix.kind }}/
+          if-no-files-found: warn
+          retention-days: 30
