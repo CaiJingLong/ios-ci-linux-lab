@@ -1,0 +1,76 @@
+name: Mark two historical IPA release notes as non-acceptance controls
+on:
+  push:
+    branches: [lab-device-r1-release-note-warning]
+    paths: ['.github/workflows/lab-device-r1-release-note-warning.yml']
+permissions:
+  contents: write
+jobs:
+  correct-historical-release-notes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify exact immutable r1 assets, prepend warning, verify public readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, hashlib
+          repo = "CaiJingLong/ios-ci-linux-lab"
+          api = "https://api.github.com/repos/" + repo
+          token = os.environ["GH_TOKEN"]
+          specs = [
+              ("lab-engine-v3.47.9-pure-linux-device-app-r1", "6697b84e792f511c0a95dcf1ad262796a919116e", "OldFlutterEngineProbe-unsigned.ipa", "95548ca47b30b76498fe260213c783c758ca91cb2b48f4896dd03968af4362b4", "Static verification passed"),
+              ("lab-engine-v3.50.3-hybrid-device-app-r1", "354daed1b31bb0edaa13691742cb11054ad99606", "HybridFlutter-unsigned.ipa", "229e6b7a3eb1cf5cb7b62e2f8e1e247a03016248d71a1ff6b19ed8956255d346", "sign locally with a valid development profile"),
+          ]
+          marker = "Historical r1 control — do not sign/install for device acceptance"
+          warning = """## Historical r1 control — do not sign/install for device acceptance
+
+          **Correction (2027-01-02 UTC+8):** The original Engine is a strict-link experimental success, but its actual Dart VM feature string contains `release` while this App AOT snapshot requires `product`. This is a confirmed static incompatibility, not a physical-device test outcome. The original embedded Metal records also had a framing divergence; separate framing-only links have passed, but neither is a complete corrected PRODUCT IPA. Preserve these original assets as historical evidence. Wait for a coherent PRODUCT Framework and a matching IPA passing the exact snapshot-feature gate before signing/installing for acceptance. The commands below are historical, not current instructions. See [device acceptance status](https://github.com/CaiJingLong/ios-ci-linux-lab/blob/main/DEVICE_ACCEPTANCE.md) and [reproducible comparison](https://github.com/CaiJingLong/ios-ci-linux-lab/tree/main/docs/engine-comparison). 原始 r1 工件仅供复现历史实验；请等待通过 PRODUCT 静态验收的新 IPA，勿将下面历史签名步骤用于当前真机验收。
+
+          ---
+
+          """
+          def req(url, auth=False, method="GET", data=None):
+              headers = {"Accept":"application/vnd.github+json","User-Agent":"ios-ci-linux-lab-note-correction","X-GitHub-Api-Version":"2022-11-28"}
+              if auth: headers["Authorization"]="Bearer "+token
+              if data is not None: headers["Content-Type"]="application/json"
+              with urllib.request.urlopen(urllib.request.Request(url, headers=headers, method=method, data=None if data is None else json.dumps(data).encode()), timeout=75) as response:
+                  return json.load(response)
+          def stable(r):
+              return {k:r[k] for k in ("id","tag_name","target_commitish","name","draft","prerelease","created_at","published_at")}, sorted((a["id"],a["name"],a["size"],a.get("digest"),a["browser_download_url"]) for a in r["assets"])
+          def resolve(tag):
+              obj=req(api+"/git/ref/tags/"+tag)["object"]
+              while obj["type"]=="tag": obj=req(api+"/git/tags/"+obj["sha"])["object"]
+              assert obj["type"]=="commit"
+              return obj["sha"]
+          preflight=[]
+          for tag,commit,name,digest,fragment in specs:
+              r=req(api+"/releases/tags/"+tag)
+              assert r["tag_name"]==tag and not r["draft"] and r["prerelease"]
+              assert resolve(tag)==commit
+              body=r["body"]
+              assert isinstance(body,str) and (fragment in body or marker in body)
+              assets=[a for a in r["assets"] if a["name"]==name]
+              assert len(assets)==1
+              a=assets[0]
+              assert a.get("digest") in (None,"sha256:"+digest)
+              h=hashlib.sha256(); size=0
+              with urllib.request.urlopen(urllib.request.Request(a["browser_download_url"],headers={"User-Agent":"ios-ci-linux-lab-note-correction"}),timeout=75) as f:
+                  for b in iter(lambda:f.read(1048576),b""): h.update(b);size+=len(b)
+              assert h.hexdigest()==digest and size==a["size"]
+              preflight.append((tag,commit,r,body))
+              print("Preflight verified",tag,r["id"],len(r["assets"]),digest,flush=True)
+          for tag,commit,r,body in preflight:
+              current=req(api+"/releases/"+str(r["id"]),True)
+              assert stable(current)==stable(r) and current["body"]==body
+              future=body if marker in body else warning+body
+              if future!=body:
+                  updated=req(api+"/releases/"+str(r["id"]),True,"PATCH",{"body":future})
+                  assert stable(updated)==stable(r) and updated["body"]==future
+              public=req(api+"/releases/tags/"+tag)
+              assert stable(public)==stable(r) and public["body"]==future and public["body"].startswith("## "+marker)
+              assert resolve(tag)==commit
+              print("Public note confirmed; original tag, assets, names and digests unchanged",tag,r["id"],flush=True)
+          PY
