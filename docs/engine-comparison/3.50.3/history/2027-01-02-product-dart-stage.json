@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "recorded_pht": "2027-01-02T13:10:00+08:00",
+  "version": "3.50.3",
+  "engine_revision": "95122026668d749d712dbdb069255e7385e5029f",
+  "profile": "pure-linux-product-dart-stage",
+  "purpose": "Restore product runtime feature compatibility without including Mac Translation in this intermediate.",
+  "graph": {
+    "run": 53247863334,
+    "artifact": 18444992716,
+    "framework_targets_before": 4949,
+    "framework_targets_after": 4910,
+    "commands_changed": 401,
+    "perfetto_removed": 39,
+    "dart_closure_before": 534,
+    "dart_closure_after": 495,
+    "dart_commands_changed": 292,
+    "expanded_link_slots": 3038,
+    "ordered_rsp_sha256": "1110718fc92542ab767e3270c63e6470f8834eaeeebd56af126bdb0fbad80c2a",
+    "additional_io_targets": 109,
+    "scoped_verified": 604,
+    "remaining": 2434,
+    "dependency_audit_run": 53251902490
+  },
+  "runs": [
+    {
+      "run": 53248750978,
+      "kind": "first full closure",
+      "result": "stopped on nondeterministic Swift driver timestamps"
+    },
+    {
+      "run": 53249353230,
+      "kind": "second graph gate",
+      "result": "normalized graph passed; auxiliary RSP target spelling failed"
+    },
+    {
+      "run": 53249791335,
+      "job": 164904183821,
+      "kind": "actual full core",
+      "verified_targets": 495,
+      "artifact": 18446980606,
+      "sha256": "b5dee5f6c12a775de7ec41850c47678bc278f6bbd17149b69c25382202ffcc8d",
+      "runtime_archive_sha256": "7b558394fb621eab97ddcab1e2e5433643e6226f59cc8369236ecb9dc85cbba2"
+    },
+    {
+      "run": 53249833777,
+      "kind": "initial additional IO",
+      "verified_targets": 99,
+      "failed_targets": 10
+    },
+    {
+      "run": 53250650752,
+      "kind": "eight-target retry",
+      "verified_targets": 8,
+      "artifact": 18447026410
+    },
+    {
+      "run": 53250857601,
+      "kind": "two separate security/thread repairs",
+      "verified_targets": 2,
+      "artifacts": [
+        18446122755,
+        18447280614
+      ]
+    },
+    {
+      "run": 53251333041,
+      "job": 164909110052,
+      "kind": "stage package",
+      "artifact": 18446412294,
+      "sha256": "dafa2a18be135caf54255089b63e76366cec36c5a1d032720ed2ad72269d4ffb"
+    },
+    {
+      "run": 53252049134,
+      "job": 164911349348,
+      "kind": "existing draft publication",
+      "conclusion": "success",
+      "artifact": 18446547711,
+      "sha256": "ac319984c439df9c0d28c048dbece251ac81690842900808db9ac68275fdf14e"
+    }
+  ],
+  "release": {
+    "tag": "lab-engine-v3.50.3-pure-linux-product-dart-aot-r1",
+    "release_id": 507260171,
+    "producer_commit": "d6d71405c201c86faa28fbbea8f0a347576d3e22",
+    "published_pht": "2027-01-02T13:07:14+08:00",
+    "prerelease": true,
+    "latest": false,
+    "anonymous_download_verification_count": 2,
+    "assets": [
+      {
+        "id": 987759198,
+        "name": "asset-sha256.json",
+        "bytes": 348,
+        "sha256": "dc70c4fa5df02b8855a4a1715dd452c161913f20ff55762d18cffb9b8cacd3ca"
+      },
+      {
+        "id": 987759303,
+        "name": "stage-manifest.json",
+        "bytes": 9847,
+        "sha256": "15052e8cb87a4bb01337f4693d14ef4574bb4cdfc60d9d819b32a5c9a7113bb6"
+      },
+      {
+        "id": 987759396,
+        "name": "flutter3503-product-dart-aot-stage-r1.tar",
+        "bytes": 110643200,
+        "sha256": "92f223fc6a0ee32939ab294bbec0ea30604e267e33e7125519ad1f097771f66e"
+      }
+    ]
+  },
+  "limitations": [
+    "Not a completed Engine/Framework/IPA",
+    "No genuine Mac Translation object in this stage",
+    "Authentic Translation still blocks fully pure-Linux current route",
+    "Full graph consumer closure and coherent PRODUCT link require independent validation",
+    "No real device or GPU runtime result"
+  ]
+}
