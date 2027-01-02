@@ -1,0 +1,33 @@
+name: Flutter 3.50.3 minimal exact PRODUCT pure Linux release-only input stage
+on:
+  push:
+    branches: [engine-3503-product-pure-linux-release-replay-r1]
+    paths: ['.github/workflows/engine-3503-product-pure-linux-release-replay-stage-r1.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify-build-input-delta:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Independently regenerate exact consumed-member projection, no source compile
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -u engine-3503-product-pure-linux-release-replay-r1/audit.py "$RUNNER_TEMP/replay-audit" lab-output/replay-stage
+          cd lab-output/replay-stage
+          echo 'b4b3b1dfa493cfb7b6eedcc81ede83e59bf4e203b307562b2621a56ecb6fc8b5  flutter3503-product-pure-linux-replay-delta-r1.tar.gz' | sha256sum -c
+          echo '402431d5e37a9654c74fcd015c9b8ea6ccbe1047b97a1510072cd7493879b909  release-only-input-inventory.json' | sha256sum -c
+          echo '3c08876db272e2bb1e9409fe560bc6d425620873a15bd2878bc27250b71c0cf2  asset-sha256.json' | sha256sum -c
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: verified-minimal-product-pure-linux-release-replay-inputs-r1
+          path: lab-output/replay-stage/
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 6
