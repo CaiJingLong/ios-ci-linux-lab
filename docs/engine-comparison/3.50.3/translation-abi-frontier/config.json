@@ -204,7 +204,22 @@
     "full_coherent_framework_link": false,
     "actual_apple_device_runtime": false,
     "failed_gate_run": 53264326487,
-    "incomplete_control_run": 53264537596
+    "incomplete_control_run": 53264537596,
+    "actual_sdk_provider_fact_check": {
+      "initial_parser_failure_run": 53265309799,
+      "initial_failure_artifact": 18453080402,
+      "initial_failure_zip_sha256": "aaeb8db32fda8c3940bec6f05e3f994de36075e3a740868cda8b2dbfd9ab5a9c",
+      "actual_run": 53265441743,
+      "source_sha": "60e305184fc30919c029cdb6a524156be01325b9",
+      "job": 164953726541,
+      "artifact": 18451619324,
+      "zip_sha256": "21e16a0f33839b25f541efb33d61ac08d2091ccc06a1514e0469605297eaea74",
+      "symbols": 116,
+      "weak_references": 8,
+      "load_commands": 9,
+      "new_direct_external_symbols_all_strong": 22,
+      "mac_compilation": false
+    }
   },
   "actual_translation_full_flutter_framework_linked_with_linux_component": false
 }

@@ -18,8 +18,8 @@
       "sha256": "aba4ff185d8b7e3110960a5f7f2a89541df48f25b9556ad52dc11791ae1219ec"
     },
     "config.json": {
-      "bytes": 7907,
-      "sha256": "ce2fecdff035137c9a0c7fffdca76edc4d8c0e7f050da2fca95ad6b526f73b8c"
+      "bytes": 8556,
+      "sha256": "b233cf676c6e14f0ec6f5eb54127f559931a416106359d7f4eb8f3e3218d728e"
     },
     "history/2027-01-02.md": {
       "bytes": 4740,
@@ -278,8 +278,8 @@
       "sha256": "a33df9a4681d3e0aff3daf0aee4491a03fd100e18f62c612112b65f9d574233c"
     },
     "methods/controller-wrapper/README.md": {
-      "bytes": 4738,
-      "sha256": "580c7d7e2dab41e015a389da17712e54e9b5352aaab7d14aafb0a3fd53bded1e"
+      "bytes": 5097,
+      "sha256": "d3e5af0079bd17e09722b96e9390a941aab056413fc0a498180ace17cc70f000"
     },
     "methods/controller-wrapper/final-linux-object-facts.json": {
       "bytes": 13355,
@@ -360,6 +360,18 @@
     "methods/source-swift-bridge/own-compiler-exact-abi.txt": {
       "bytes": 620,
       "sha256": "e436b1aab5558f27112d79a174094ae572bb5ab37fe3afd41e49d130f3fdbaf7"
+    },
+    "methods/controller-wrapper/actual-provider-facts.json": {
+      "bytes": 40478,
+      "sha256": "fcc4a2a09ef4e6a906c94509baadfb61200bb3426c453604ffe480c44fbffe5d"
+    },
+    "methods/controller-wrapper/actual-provider-load-commands.json": {
+      "bytes": 2213,
+      "sha256": "e59ce7328a9a2a20f3861be129ad14947b7a0c5c80f8925d6a79d331e3090b6a"
+    },
+    "methods/controller-wrapper/provider-facts-history.md": {
+      "bytes": 1568,
+      "sha256": "f973ace7a203eade44e48b51734fdc15a12950d449213e068c122962b1f555bb"
     }
   }
 }
