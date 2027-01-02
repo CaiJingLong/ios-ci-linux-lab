@@ -17,7 +17,9 @@
     "graph_run": 53248317688,
     "graph_artifact": 18446345175,
     "rsp_sha256": "485333d6c92dab20f86cacdba9265aaecf1ce907b184324356415424385173e1",
-    "retry_native_byte_equivalent_to_prior_strict_profile": 43
+    "retry_native_byte_equivalent_to_prior_strict_profile": 43,
+    "extra_indirect_dart_targets_recompiled": 2,
+    "swift_objects_verified": 9
   },
   "runs": [
     {
@@ -110,6 +112,37 @@
       "kind": "narrow affected consumer retry",
       "conclusion": "success",
       "native_sha_equal_prior_strict_profile": true
+    },
+    {
+      "run": 53252454109,
+      "job": 164912634878,
+      "artifact": 18447641321,
+      "sha256": "5c228efe29b3621c96150f139c8d1faf7b36334cab6d6a45df13461519f84110",
+      "kind": "artifact-only conservative reuse audit",
+      "unchanged_candidates_scanned": 2394,
+      "additional_dart_references": 2,
+      "swift_native_objects_verified": 9,
+      "recursive_pinned_bridge_headers": 24,
+      "swift_source_blobs": 9
+    },
+    {
+      "run": 53252732893,
+      "artifact": 18446009703,
+      "sha256": "1af4ffe88d62fb685d0b25e3d8d1db804021086a7552149daf4d4150a8e42456",
+      "kind": "two actual hidden Dart dependency target rebuilds",
+      "conclusion": "success",
+      "verified_targets": 2,
+      "native_sha_equal_prior_strict_profile": true,
+      "objects": [
+        {
+          "name": "fml.trace_event.o",
+          "sha256": "bec299ef73d18da276ab3787135035e35a54033c521def8c79fcf3b6cf98906e"
+        },
+        {
+          "name": "profiling.sampling_profiler.o",
+          "sha256": "fd21884d906a7836fed3669518d8230894283799bead8615c2d564a91e49102b"
+        }
+      ]
     }
   ],
   "release": {
@@ -125,6 +158,6 @@
     "Not a complete Flutter.framework or IPA",
     "No physical runtime or Metal result",
     "Do not mix non-PRODUCT VM input with new objects",
-    "Seven Swift bridge users and independent conservative unused-candidate dependency/ABI audit, followed by coherent full link, still pending"
+    "Coherent full link with corrected shader inputs; exact full AOT feature compatibility and physical iPhone runtime pending."
   ]
 }
