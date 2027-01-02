@@ -1,0 +1,28 @@
+name: PRODUCT AOT stage candidate with source notices and release asset layout (no publication)
+on:
+  push:
+    branches: [engine-3479-product-stage-notices-r1]
+    paths: ['.github/workflows/engine-3479-product-stage-notices-r1.yml','engine-3479-product-stage-notices/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage-notices:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify exact candidate and arrange release payload, no publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine-3479-product-stage-notices/build.sh
+      - name: Preserve candidate payload and source notice digest map
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: engine-3479-product-aot-publication-candidate-r1
+          path: lab-output/product-stage-notices/
+          if-no-files-found: warn
+          retention-days: 30
