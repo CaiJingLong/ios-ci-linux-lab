@@ -273,6 +273,46 @@
         "full_feature_emulated": false
       },
       "gate_false_negative_resolution": "Actual SnapshotHeaderReader::VerifyFeatures symbol not incorrectly named FullSnapshotReader::VerifyFeatures; actual linked version/snapshot pointer proof and exact source-backed ReadProgramSnapshot call-chain; retain earlier failure"
+    },
+    {
+      "run": 53258211580,
+      "kind": "first Native candidate package/SDK reference attempt",
+      "conclusion": "both gates stopped on resource count off-by-one; actual 22 source resources plus generated Info.plist",
+      "next": "correct exact-name/hash gate only"
+    },
+    {
+      "run": 53258566855,
+      "job": 164932066536,
+      "artifact": 18449088193,
+      "artifact_bytes": 13179523,
+      "artifact_sha256": "6fb0ee10ea1a156b04ab54e55d65d9a8ce093df694c5ff700cbc8b03b072d29a",
+      "kind": "actual Linux native Framework and unsigned regular IPA package",
+      "conclusion": "success",
+      "ipa_bytes": 7001258,
+      "ipa_sha256": "7dbdfc58177b7d2ed3935cb3e137e4e34e33703c42167c3c7c30e79aae49e0fb",
+      "framework_tar_bytes": 5996084,
+      "framework_tar_sha256": "868b147f81d67181339b761476291cb04a3a9f3c2ed15fb1337d69c7ba13a75b",
+      "ipa_members": 16,
+      "ipa_only_runtime_changed": true,
+      "actual_uuid": {
+        "Runner": "4C4C4430-5555-3144-A124-F15AD6F2ADC9",
+        "Flutter": "4C4C44D0-5555-3144-A155-0D47C56C04DC",
+        "App": "4E625F26-D364-571B-7FBF-2A7B99702B84"
+      }
+    },
+    {
+      "run": 53258566855,
+      "job": 164932066392,
+      "artifact": 18448559419,
+      "artifact_sha256": "4006ccb9821f7c6926483b56552bba242249d6be1040015661c0838fe6150555",
+      "kind": "actual unchanged candidate Xcode27.1 SDK static provider reference",
+      "conclusion": "966/967 matching, one actual import unconfirmed",
+      "compiled_and_strict_linked_public_refs": 30,
+      "required_public_exports": 57,
+      "single_unconfirmed_symbol": "_$s12CoreGraphics7CGFloatVMn",
+      "actual_provider": "libswiftCoreGraphics",
+      "actual_same_pin_official_normal_and_extension_import_same_true": true,
+      "next": "investigate genuine Swift toolchain provider path; no fake symbol or full static acceptance claim"
     }
   ],
   "release": {
@@ -305,7 +345,7 @@
     ]
   },
   "limitations": [
-    "Actual final hybrid Native strict and full default AOT argument diagnostic passed; new Framework/IPA and genuine SDK static reference verification in progress",
+    "Actual final Native strict and AOT diagnostic passed; actual Linux unsigned candidate package verified. Genuine Mac reference 966/967 provider checks pending exact one CGFloat metadata import despite official binary same import; no current published r2 release.",
     "Mixed strict success, actual inlined comparator observed only; no full feature emulation or runtime claim",
     "Sole genuine Mac Translation TU remains separate authentic pure-Linux boundary",
     "No physical device or GPU acceptance"
