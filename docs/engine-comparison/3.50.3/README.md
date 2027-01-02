@@ -11,3 +11,7 @@ The lab hybrid contains a genuine Mac-compiled Translation TU and remaining Linu
 ## Pure Linux Translation research frontier
 
 [Independent actual symbolic call path, Apple-local numerical ABI reference and self-owned Linux x86/ARM64 adapter controls](translation-abi-frontier/README.md). [Flattened/AnyView public expression static reference](translation-abi-frontier/methods/mac-flattened-public-reference-facts.json) eliminates ten custom View witness dependencies; [remaining exact contract](translation-abi-frontier/components/minimum-contract.md) is not yet satisfied. No authentic pure-Linux Translation target or device compatibility claim.
+
+## Coherent PRODUCT native hybrid differential
+
+[New measured profile](coherent-product-native-differential/README.md): corrected Dart PRODUCT runtime and exact default AOT feature diagnostic, independent same-pin official comparison, Linux-generated unsigned package and one genuine Mac-compiled Translation TU. Historical v3 baseline and pure-Linux Translation frontier remain separate; no physical-device or GPU acceptance is claimed. See the profile's versioned SDK verification history for the exact outstanding check.

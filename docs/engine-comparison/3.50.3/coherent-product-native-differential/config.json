@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "version": "3.50.3",
+  "engine_revision": "95122026668d749d712dbdb069255e7385e5029f",
+  "target": "arm64-apple-ios15.0 device",
+  "official": {
+    "url": "https://storage.googleapis.com/flutter_infra_release/flutter/95122026668d749d712dbdb069255e7385e5029f/ios-release/artifacts.zip",
+    "archive_name": "official-3.50.3.zip",
+    "archive_bytes": 133043966,
+    "archive_sha256": "5abf16a0a11c722414637b7e0bf448c4bb81cbe648f041786b99a4eec9ce1bed",
+    "framework_prefix": "Flutter.xcframework/ios-arm64/Flutter.framework/",
+    "members": {
+      "framework": "Flutter.xcframework/ios-arm64/Flutter.framework/Flutter",
+      "extension": "extension_safe/Flutter.xcframework/ios-arm64/Flutter.framework/Flutter",
+      "dsym": "Flutter.xcframework/ios-arm64/dSYMs/Flutter.framework.dSYM/Contents/Resources/DWARF/Flutter"
+    },
+    "framework_sha256": "7edde2cb037cba41063dbcb0713b7c092b06d9e4c75341ac16c8d2e728e31619",
+    "extension_sha256": "bc621bba42eae12a9c1364b00f090799a934e31213bb33c2de011492074281e3",
+    "dsym_sha256": "30849bc29e9cf0ecf96d315b731f922b7470752b81c7da0cc51a21bad9cf05db"
+  },
+  "lab": {
+    "url": "https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/53257517592/artifacts/18449730809",
+    "archive_name": "local-final-comparison.tar.gz",
+    "archive_bytes": 5997076,
+    "archive_sha256": "94e92390b5b874f2b5f48f6c36af5497622142b636e89300e23fb1f049ba8449",
+    "framework_prefix": "Flutter.framework/",
+    "members": {
+      "framework": "Flutter.framework/Flutter"
+    },
+    "framework_sha256": "8ecca2ce00c7da4734078ae9dc56964042fcaf273402983a1d80c7687aff9025",
+    "producer_run": 53257517592,
+    "producer_job": 164928689988,
+    "profile": "actual final native PRODUCT hybrid candidate; local comparison-only tar built with exact prior resources",
+    "local_archive_is_comparison_only": true,
+    "producer_artifact": 18449730809,
+    "producer_artifact_zip_bytes": 14575970,
+    "producer_artifact_zip_sha256": "53a8f55bdfd01eace62fc76954a4db4a1db44480a93635cf3be14b5aa0a39d8c",
+    "producer_artifact_member": "native-PRODUCT-hybrid-diagnostic.dylib",
+    "archive_note": "Historical local comparison container hash, not the producer ZIP. Use commands/reproduce.py to generate a local archive and matching temporary config from verified inputs.",
+    "previous_resources": {
+      "url": "https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-hybrid-framework-r1/hybrid-flutter-3.50.3-ios-arm64-typed-shader-ax-v3-diagnostic.tar.gz",
+      "sha256": "5ad3311f9555bca78375bdbbf6dddc2b87ae254dc599aca409c67cc99a6056fe",
+      "bytes": 6400615
+    }
+  },
+  "app_control": {
+    "url": "https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-hybrid-device-app-r1/HybridFlutter-unsigned.ipa",
+    "sha256": "229e6b7a3eb1cf5cb7b62e2f8e1e247a03016248d71a1ff6b19ed8956255d346",
+    "tag": "lab-engine-v3.50.3-hybrid-device-app-r1"
+  }
+}

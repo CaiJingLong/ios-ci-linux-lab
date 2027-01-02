@@ -1,0 +1,28 @@
+{
+  "category": "Dart VM",
+  "scope": "Only official-only __TEXT code names; exact name intersection with baseline actual DWARF CU rows, not newly measured CU coverage or proof of absent behavior.",
+  "names": [
+    {
+      "name": "__GLOBAL__sub_I_log.cc.41755",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x6c8354",
+          "cu_path": "../../../flutter/third_party/dart/runtime/vm/log.cc",
+          "category": "Dart VM"
+        }
+      ]
+    },
+    {
+      "name": "__ZN4dart3binL12DeleteFilterEPvS1_.37125",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x4ed33c",
+          "cu_path": "../../../flutter/third_party/dart/runtime/bin/secure_socket_filter.cc",
+          "category": "Dart VM"
+        }
+      ]
+    }
+  ]
+}

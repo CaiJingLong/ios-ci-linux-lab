@@ -1,0 +1,17 @@
+{
+  "category": "FML",
+  "scope": "Only official-only __TEXT code names; exact name intersection with baseline actual DWARF CU rows, not newly measured CU coverage or proof of absent behavior.",
+  "names": [
+    {
+      "name": "__GLOBAL__sub_I_backtrace_stub.cc",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x6bb17c",
+          "cu_path": "../../../flutter/fml/backtrace_stub.cc",
+          "category": "FML"
+        }
+      ]
+    }
+  ]
+}

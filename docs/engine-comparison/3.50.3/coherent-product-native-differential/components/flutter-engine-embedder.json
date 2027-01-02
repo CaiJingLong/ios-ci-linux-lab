@@ -1,0 +1,237 @@
+{
+  "category": "Flutter engine/embedder",
+  "scope": "Only official-only __TEXT code names; exact name intersection with baseline actual DWARF CU rows, not newly measured CU coverage or proof of absent behavior.",
+  "names": [
+    {
+      "name": "__GLOBAL__sub_I_canvas.cc.36012",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x6c697c",
+          "cu_path": "../../../flutter/lib/ui/painting/canvas.cc",
+          "category": "Flutter engine/embedder"
+        }
+      ]
+    },
+    {
+      "name": "__GLOBAL__sub_I_color_filter.cc.36112",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x6c69d4",
+          "cu_path": "../../../flutter/lib/ui/painting/color_filter.cc",
+          "category": "Flutter engine/embedder"
+        }
+      ]
+    },
+    {
+      "name": "__GLOBAL__sub_I_image_filter.cc.36279",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x6c6b38",
+          "cu_path": "../../../flutter/lib/ui/painting/image_filter.cc",
+          "category": "Flutter engine/embedder"
+        }
+      ]
+    },
+    {
+      "name": "__GLOBAL__sub_I_paint.cc.36370",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x6c6bdc",
+          "cu_path": "../../../flutter/lib/ui/painting/paint.cc",
+          "category": "Flutter engine/embedder"
+        }
+      ]
+    },
+    {
+      "name": "__ZN12_GLOBAL__N_118getEventCharactersEP8NSString18UIKeyboardHIDUsage.299",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x23618",
+          "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterEmbedderKeyResponder.mm",
+          "category": "Flutter engine/embedder"
+        }
+      ]
+    },
+    {
+      "name": "__ZNSt4__fl16__variant_detail6__ctorINS0_8__traitsIJ5sk_spIN7flutter11DisplayListEENS_10unique_ptrINS4_9LayerTreeENS_14default_deleteIS8_EEEEEEEE19__generic_constructB8nn210000INS0_18__move_constructorISC_LNS0_6_TraitE1EEEEEvRSD_OT_",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x4dafb8",
+          "cu_path": "../../../flutter/lib/ui/painting/display_list_deferred_image_gpu_impeller.cc",
+          "category": "Flutter engine/embedder"
+        }
+      ]
+    },
+    {
+      "name": "___30-[FlutterEngine setUpChannels]_block_invoke.394",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x2f7dc",
+          "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterEngine.mm",
+          "category": "Flutter engine/embedder"
+        }
+      ]
+    },
+    {
+      "name": "___42-[FlutterTextInputPlugin handlePointerUp:]_block_invoke.1152",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5fad0",
+          "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterTextInputPlugin.mm",
+          "category": "Flutter engine/embedder"
+        }
+      ]
+    },
+    {
+      "name": "___44-[FlutterEngine waitForFirstFrame:callback:]_block_invoke.704",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x2df90",
+          "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterEngine.mm",
+          "category": "Flutter engine/embedder"
+        }
+      ]
+    },
+    {
+      "name": "___44-[FlutterEngine waitForFirstFrame:callback:]_block_invoke.705",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x2dfa0",
+          "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterEngine.mm",
+          "category": "Flutter engine/embedder"
+        }
+      ]
+    },
+    {
+      "name": "___49-[FlutterKeyboardManager handlePress:nextAction:]_block_invoke.17",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x31540",
+          "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterKeyboardManager.mm",
+          "category": "Flutter engine/embedder"
+        }
+      ]
+    },
+    {
+      "name": "___Block_byref_object_copy_.39075",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5482c0",
+          "cu_path": "../../../flutter/shell/platform/darwin/common/framework/Source/FlutterChannels.mm",
+          "category": "Flutter engine/embedder"
+        }
+      ]
+    },
+    {
+      "name": "___Block_byref_object_copy_.599",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x3152c",
+          "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterKeyboardManager.mm",
+          "category": "Flutter engine/embedder"
+        }
+      ]
+    },
+    {
+      "name": "___Block_byref_object_copy_.701",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x2ded4",
+          "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterEngine.mm",
+          "category": "Flutter engine/embedder"
+        }
+      ]
+    },
+    {
+      "name": "___Block_byref_object_dispose_.39076",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5482e8",
+          "cu_path": "../../../flutter/shell/platform/darwin/common/framework/Source/FlutterChannels.mm",
+          "category": "Flutter engine/embedder"
+        }
+      ]
+    },
+    {
+      "name": "___Block_byref_object_dispose_.600",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x31538",
+          "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterKeyboardManager.mm",
+          "category": "Flutter engine/embedder"
+        }
+      ]
+    },
+    {
+      "name": "___Block_byref_object_dispose_.702",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x2defc",
+          "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterEngine.mm",
+          "category": "Flutter engine/embedder"
+        }
+      ]
+    },
+    {
+      "name": "____ZL39SetStreamHandlerMessageHandlerOnChannelPU31objcproto20FlutterStreamHandler8NSObjectP8NSStringPU33objcproto22FlutterBinaryMessengerS_PU29objcproto18FlutterMethodCodecS_PU27objcproto16FlutterTaskQueueS__block_invoke.185",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5488b8",
+          "cu_path": "../../../flutter/shell/platform/darwin/common/framework/Source/FlutterChannels.mm",
+          "category": "Flutter engine/embedder"
+        }
+      ]
+    },
+    {
+      "name": "___copy_helper_block_ea8_32s40s48b56r64r72r",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x31620",
+          "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterKeyboardManager.mm",
+          "category": "Flutter engine/embedder"
+        }
+      ]
+    },
+    {
+      "name": "___cxx_global_array_dtor.16065",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x6bb358",
+          "cu_path": "../../../flutter/shell/common/switches.cc",
+          "category": "Flutter engine/embedder"
+        }
+      ]
+    },
+    {
+      "name": "___destroy_helper_block_ea8_32s40s48s56r64r72r",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x3168c",
+          "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterKeyboardManager.mm",
+          "category": "Flutter engine/embedder"
+        }
+      ]
+    }
+  ]
+}

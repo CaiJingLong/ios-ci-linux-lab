@@ -1,0 +1,710 @@
+{
+  "category": "Skia",
+  "scope": "Only official-only __TEXT code names; exact name intersection with baseline actual DWARF CU rows, not newly measured CU coverage or proof of absent behavior.",
+  "names": [
+    {
+      "name": "__ZL11sk_error_fnP14png_struct_defPKc.25732",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x2a5a64",
+          "cu_path": "../../../flutter/third_party/skia/src/codec/SkPngCodec.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL13dline_xy_at_tPK7SkPointfd.23598",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x25e8ec",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL13dquad_xy_at_tPK7SkPointfd.23570",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x25d3c8",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL13fline_xy_at_tPK7SkPointfd.23860",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x268980",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL13fquad_xy_at_tPK7SkPointfd.23861",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x2689c4",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL14compute_normalRK7SkPointS1_fPS_",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x1ef744",
+          "cu_path": "../../../flutter/third_party/skia/src/utils/SkShadowTessellator.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL14dconic_xy_at_tPK7SkPointfd.23569",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x25d344",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL14dcubic_xy_at_tPK7SkPointfd.23568",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x25d2c8",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL14fconic_xy_at_tPK7SkPointfd.23862",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x268a24",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL14fcubic_xy_at_tPK7SkPointfd.23863",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x268aac",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL15dline_dxdy_at_tPK7SkPointfd.23548",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x258a0c",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpCoincidence.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL15dline_dxdy_at_tPK7SkPointfd.23594",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x25e7a4",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL15dline_dxdy_at_tPK7SkPointfd.23856",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x268838",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL15dquad_dxdy_at_tPK7SkPointfd.23549",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x258a24",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpCoincidence.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL15dquad_dxdy_at_tPK7SkPointfd.23595",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x25e7bc",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL15dquad_dxdy_at_tPK7SkPointfd.23857",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x268850",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL16dconic_dxdy_at_tPK7SkPointfd.23550",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x258a64",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpCoincidence.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL16dconic_dxdy_at_tPK7SkPointfd.23596",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x25e7fc",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL16dconic_dxdy_at_tPK7SkPointfd.23858",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x268890",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL16dcubic_dxdy_at_tPK7SkPointfd.23551",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x258b10",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpCoincidence.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL16dcubic_dxdy_at_tPK7SkPointfd.23597",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x25e8a8",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL16dcubic_dxdy_at_tPK7SkPointfd.23859",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x26893c",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL16line_intercept_hPK7SkPointffPd.23864",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x268b28",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL16line_intercept_vPK7SkPointffPd.23865",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x268b9c",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL16quad_intercept_hPK7SkPointffPd.23866",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x268c10",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL16quad_intercept_vPK7SkPointffPd.23867",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x268cac",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL17conic_intercept_hPK7SkPointffPd.23868",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x268d44",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL17conic_intercept_vPK7SkPointffPd.23869",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x268d88",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL17cubic_intercept_hPK7SkPointffPd.23870",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x268dcc",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL17cubic_intercept_vPK7SkPointffPd.23871",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x268e10",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL18SkPackARGB_as_BGRAjjjj.21378",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x203a10",
+          "cu_path": "../../../flutter/third_party/skia/src/codec/SkBmpStandardCodec.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL18SkPackARGB_as_BGRAjjjj.25716",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x2a3000",
+          "cu_path": "../../../flutter/third_party/skia/src/codec/SkPngCodecBase.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL18SkPackARGB_as_RGBAjjjj.21377",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x203a00",
+          "cu_path": "../../../flutter/third_party/skia/src/codec/SkBmpStandardCodec.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL18SkPackARGB_as_RGBAjjjj.25717",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x2a3014",
+          "cu_path": "../../../flutter/third_party/skia/src/codec/SkPngCodecBase.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL18line_intersect_rayPK7SkPointfRK7SkDLineP15SkIntersections.23544",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x2588f0",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpCoincidence.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL18line_intersect_rayPK7SkPointfRK7SkDLineP15SkIntersections.23590",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x25e688",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL18quad_intersect_rayPK7SkPointfRK7SkDLineP15SkIntersections.23545",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x25892c",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpCoincidence.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL18quad_intersect_rayPK7SkPointfRK7SkDLineP15SkIntersections.23591",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x25e6c4",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL19conic_intersect_rayPK7SkPointfRK7SkDLineP15SkIntersections.23546",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x258974",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpCoincidence.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL19conic_intersect_rayPK7SkPointfRK7SkDLineP15SkIntersections.23592",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x25e70c",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL19cubic_intersect_rayPK7SkPointfRK7SkDLineP15SkIntersections.23547",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x2589c0",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpCoincidence.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL19cubic_intersect_rayPK7SkPointfRK7SkDLineP15SkIntersections.23593",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x25e758",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL19dline_intersect_rayRK8SkDCurveRK7SkDLineP15SkIntersections.23700",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x262478",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsCurve.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL19dquad_intersect_rayRK8SkDCurveRK7SkDLineP15SkIntersections.23701",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x26248c",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsCurve.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL20dconic_intersect_rayRK8SkDCurveRK7SkDLineP15SkIntersections.23702",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x2624a0",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsCurve.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZL20dcubic_intersect_rayRK8SkDCurveRK7SkDLineP15SkIntersections.23703",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x2624b4",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsCurve.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZN15SkIntersections12lineVerticalEPK7SkPointfffb",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x2514b8",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZN15SkIntersections12quadVerticalEPK7SkPointfffb",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x25185c",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZN15SkIntersections13conicVerticalEPK7SkPointffffb",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x251b54",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZN15SkIntersections13cubicVerticalEPK7SkPointfffb",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x251ddc",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZN15SkIntersections14lineHorizontalEPK7SkPointfffb",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x250948",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZN15SkIntersections14quadHorizontalEPK7SkPointfffb",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x250cb4",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZN15SkIntersections15conicHorizontalEPK7SkPointffffb",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x250fa8",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZN15SkIntersections15cubicHorizontalEPK7SkPointfffb",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x251230",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZN15SkIntersections8quadLineEPK7SkPointS2_",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x252068",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZN15SkIntersections9conicLineEPK7SkPointfS2_",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x25233c",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZN15SkIntersections9cubicLineEPK7SkPointS2_",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x2525d0",
+          "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZN6SkRect13BoundsOrEmptyE6SkSpanIK7SkPointE",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x192eb8",
+          "cu_path": "../../../flutter/third_party/skia/src/core/SkDraw_vertices.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZNK12_GLOBAL__N_117SkBlurImageFilter8mapSigmaERKN4skif7MappingE",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x1f9900",
+          "cu_path": "../../../flutter/third_party/skia/src/effects/imagefilters/SkBlurImageFilter.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZNSt4__fl10unique_ptrIN4SkSL2RP18DynamicIndexLValueENS_14default_deleteIS3_EEE5resetB8nn210000EPS3_",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x226ee4",
+          "cu_path": "../../../flutter/third_party/skia/src/sksl/codegen/SkSLRasterPipelineCodeGenerator.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZZN4SkSLL22simplify_componentwiseERKNS_7ContextENS_8PositionERKNS_10ExpressionENS_8OperatorES6_EN3$_08__invokeEdd",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x20c94c",
+          "cu_path": "../../../flutter/third_party/skia/src/sksl/SkSLConstantFolder.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZZN4SkSLL22simplify_componentwiseERKNS_7ContextENS_8PositionERKNS_10ExpressionENS_8OperatorES6_EN3$_18__invokeEdd",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x20c954",
+          "cu_path": "../../../flutter/third_party/skia/src/sksl/SkSLConstantFolder.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZZN4SkSLL22simplify_componentwiseERKNS_7ContextENS_8PositionERKNS_10ExpressionENS_8OperatorES6_EN3$_28__invokeEdd",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x20c95c",
+          "cu_path": "../../../flutter/third_party/skia/src/sksl/SkSLConstantFolder.cpp",
+          "category": "Skia"
+        }
+      ]
+    },
+    {
+      "name": "__ZZN4SkSLL22simplify_componentwiseERKNS_7ContextENS_8PositionERKNS_10ExpressionENS_8OperatorES6_EN3$_38__invokeEdd",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x20c964",
+          "cu_path": "../../../flutter/third_party/skia/src/sksl/SkSLConstantFolder.cpp",
+          "category": "Skia"
+        }
+      ]
+    }
+  ]
+}

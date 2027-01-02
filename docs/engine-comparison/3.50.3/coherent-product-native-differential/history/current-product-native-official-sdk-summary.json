@@ -1,0 +1,38 @@
+{
+  "actual_30_all_verified": true,
+  "actual_30_flutter_imports": 30,
+  "actual_apple_sdk_version": "27.1",
+  "actual_import_count": 967,
+  "actual_import_provider_matches": 966,
+  "actual_import_strength_matches": 966,
+  "actual_swift_core_found": true,
+  "actual_unmatched_imports": [
+    {
+      "actual_reference": null,
+      "compile_exit": 0,
+      "compile_stderr": "",
+      "exact_provider": false,
+      "group_size": 1,
+      "link_exit": 1,
+      "link_stderr": "ld: warning: -undefined error is deprecated\nUndefined symbols for architecture arm64:\n  \"_$s12CoreGraphics7CGFloatVMn\", referenced from:\n      _lab_sdk_reference in actual-imports-0.o\nld: symbol(s) not found for architecture arm64\n",
+      "requested_provider": "/usr/lib/swift/libswiftCoreGraphics.dylib",
+      "requested_weak": false,
+      "symbol": "_$s12CoreGraphics7CGFloatVMn"
+    }
+  ],
+  "artifact": {
+    "artifact_id": 18449730809,
+    "crc_verified": true,
+    "head": "1ab99cb9b3e2e995a479a40908e9402c268aa722",
+    "workflow_run": 53257517592,
+    "zip_bytes": 14575970,
+    "zip_sha256": "53a8f55bdfd01eace62fc76954a4db4a1db44480a93635cf3be14b5aa0a39d8c"
+  },
+  "device_runtime_verified": false,
+  "framework_sha256": "8ecca2ce00c7da4734078ae9dc56964042fcaf273402983a1d80c7687aff9025",
+  "mac_engine_recompiled": false,
+  "public_consumer_compile_exit": 0,
+  "public_consumer_strict_link_exit": 0,
+  "scope": "Actual Xcode official iPhoneOS SDK static verification of unchanged Linux-linked PRODUCT hybrid native Framework; no Mac Engine compilation, no SDK or binary export, no device runtime.",
+  "sdk_files_exported": false
+}

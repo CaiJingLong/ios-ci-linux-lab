@@ -1,0 +1,39 @@
+{
+  "category": "DisplayList",
+  "scope": "Only official-only __TEXT code names; exact name intersection with baseline actual DWARF CU rows, not newly measured CU coverage or proof of absent behavior.",
+  "names": [
+    {
+      "name": "__ZN7flutter26DisplayListMatrixClipState17transform2DAffineEffffff",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x153914",
+          "cu_path": "../../../flutter/display_list/dl_builder.cc",
+          "category": "DisplayList"
+        }
+      ]
+    },
+    {
+      "name": "__ZNK6SkPath10makeOffsetEff",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x15c680",
+          "cu_path": "../../../flutter/display_list/geometry/dl_path.cc",
+          "category": "DisplayList"
+        }
+      ]
+    },
+    {
+      "name": "__ZNK8impeller5TRectIfE19IntersectionOrEmptyERKS1_",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x149598",
+          "cu_path": "../../../flutter/display_list/dl_builder.cc",
+          "category": "DisplayList"
+        }
+      ]
+    }
+  ]
+}
