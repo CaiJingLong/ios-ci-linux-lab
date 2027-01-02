@@ -1,0 +1,784 @@
+{
+  "scope": "Linux-produced iPhoneOS ARM64 real public provider diagnostic object; NOT runtime, NOT full Flutter class; source-supplied genuine ABI values required",
+  "files": [
+    {
+      "name": "expression.o",
+      "bytes": 5192,
+      "sha256": "dda376c5efd0e007919112f46548136cc09ce3673aef88eb3002c913d20d38ed",
+      "file_type": 1,
+      "versions": [
+        [
+          2,
+          983040,
+          0
+        ]
+      ],
+      "loads": [],
+      "undefined": {
+        "_$s7SwiftUI19UIHostingControllerC8rootViewACyxGx_tcfC": {
+          "weak_ref": false
+        },
+        "_$s7SwiftUI19UIHostingControllerCMn": {
+          "weak_ref": false
+        },
+        "_$s7SwiftUI23PopoverAttachmentAnchorO4rectyAcA0E0V6SourceVySo6CGRectV_GcACmFWC": {
+          "weak_ref": false
+        },
+        "_$s7SwiftUI23PopoverAttachmentAnchorOMa": {
+          "weak_ref": false
+        },
+        "_$s7SwiftUI4ViewMp": {
+          "weak_ref": false
+        },
+        "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtF": {
+          "weak_ref": true
+        },
+        "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtFQOMQ": {
+          "weak_ref": true
+        },
+        "_$s7SwiftUI4ViewPAAE16allowsHitTestingyQrSbF": {
+          "weak_ref": false
+        },
+        "_$s7SwiftUI4ViewPAAE16allowsHitTestingyQrSbFQOMQ": {
+          "weak_ref": false
+        },
+        "_$s7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtF": {
+          "weak_ref": false
+        },
+        "_$s7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtFQOMQ": {
+          "weak_ref": false
+        },
+        "_$s7SwiftUI5ColorV5clearACvgZ": {
+          "weak_ref": false
+        },
+        "_$s7SwiftUI5ColorVN": {
+          "weak_ref": false
+        },
+        "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE4rectyAEyAG_GAGFZ": {
+          "weak_ref": false
+        },
+        "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE6boundsAEyAG_GvgZ": {
+          "weak_ref": false
+        },
+        "_$s7SwiftUI7BindingV3get3setACyxGxyc_yxctcfC": {
+          "weak_ref": false
+        },
+        "_$s7SwiftUI7BindingVMn": {
+          "weak_ref": false
+        },
+        "_$s7SwiftUI9AlignmentV6centerACvgZ": {
+          "weak_ref": false
+        },
+        "_$sSbN": {
+          "weak_ref": false
+        },
+        "_free": {
+          "weak_ref": false
+        },
+        "_lab_translation_alloc": {
+          "weak_ref": false
+        },
+        "_lab_translation_check_enum": {
+          "weak_ref": false
+        },
+        "_lab_translation_check_metadata": {
+          "weak_ref": false
+        },
+        "_lab_translation_check_pointer": {
+          "weak_ref": false
+        },
+        "_lab_translation_vwt": {
+          "weak_ref": false
+        },
+        "_swift_conformsToProtocol": {
+          "weak_ref": false
+        },
+        "_swift_getGenericMetadata": {
+          "weak_ref": false
+        },
+        "_swift_getOpaqueTypeMetadata": {
+          "weak_ref": false
+        }
+      },
+      "defined": [
+        "_lab_translation_destroy_binding",
+        "_lab_translation_make_host",
+        "_lab_translation_prepare_binding"
+      ],
+      "external_relocations": [
+        {
+          "section": "__text",
+          "offset": 1356,
+          "type": 2,
+          "external_symbol": "_lab_destroy"
+        },
+        {
+          "section": "__text",
+          "offset": 1320,
+          "type": 2,
+          "external_symbol": "_$s7SwiftUI7BindingV3get3setACyxGxyc_yxctcfC"
+        },
+        {
+          "section": "__text",
+          "offset": 1292,
+          "type": 2,
+          "external_symbol": "_lab_translation_alloc"
+        },
+        {
+          "section": "__text",
+          "offset": 1256,
+          "type": 2,
+          "external_symbol": "_lab_translation_check_metadata"
+        },
+        {
+          "section": "__text",
+          "offset": 1248,
+          "type": 2,
+          "external_symbol": "_swift_getGenericMetadata"
+        },
+        {
+          "section": "__text",
+          "offset": 1244,
+          "type": 6,
+          "external_symbol": "_$s7SwiftUI7BindingVMn"
+        },
+        {
+          "section": "__text",
+          "offset": 1240,
+          "type": 5,
+          "external_symbol": "_$s7SwiftUI7BindingVMn"
+        },
+        {
+          "section": "__text",
+          "offset": 1228,
+          "type": 6,
+          "external_symbol": "_$sSbN"
+        },
+        {
+          "section": "__text",
+          "offset": 1224,
+          "type": 5,
+          "external_symbol": "_$sSbN"
+        },
+        {
+          "section": "__text",
+          "offset": 1168,
+          "type": 2,
+          "external_symbol": "_free"
+        },
+        {
+          "section": "__text",
+          "offset": 1152,
+          "type": 2,
+          "external_symbol": "_$s7SwiftUI19UIHostingControllerC8rootViewACyxGx_tcfC"
+        },
+        {
+          "section": "__text",
+          "offset": 1144,
+          "type": 2,
+          "external_symbol": "_lab_translation_check_metadata"
+        },
+        {
+          "section": "__text",
+          "offset": 1132,
+          "type": 2,
+          "external_symbol": "_swift_getGenericMetadata"
+        },
+        {
+          "section": "__text",
+          "offset": 1128,
+          "type": 6,
+          "external_symbol": "_$s7SwiftUI19UIHostingControllerCMn"
+        },
+        {
+          "section": "__text",
+          "offset": 1124,
+          "type": 5,
+          "external_symbol": "_$s7SwiftUI19UIHostingControllerCMn"
+        },
+        {
+          "section": "__text",
+          "offset": 1072,
+          "type": 2,
+          "external_symbol": "_lab_view_witness"
+        },
+        {
+          "section": "__text",
+          "offset": 1064,
+          "type": 2,
+          "external_symbol": "_lab_destroy"
+        },
+        {
+          "section": "__text",
+          "offset": 1052,
+          "type": 2,
+          "external_symbol": "_lab_destroy"
+        },
+        {
+          "section": "__text",
+          "offset": 1036,
+          "type": 2,
+          "external_symbol": "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtF"
+        },
+        {
+          "section": "__text",
+          "offset": 960,
+          "type": 2,
+          "external_symbol": "_lab_translation_alloc"
+        },
+        {
+          "section": "__text",
+          "offset": 936,
+          "type": 2,
+          "external_symbol": "_lab_opaque_meta"
+        },
+        {
+          "section": "__text",
+          "offset": 932,
+          "type": 6,
+          "external_symbol": "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtFQOMQ"
+        },
+        {
+          "section": "__text",
+          "offset": 928,
+          "type": 5,
+          "external_symbol": "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtFQOMQ"
+        },
+        {
+          "section": "__text",
+          "offset": 912,
+          "type": 2,
+          "external_symbol": "_lab_anchor"
+        },
+        {
+          "section": "__text",
+          "offset": 880,
+          "type": 2,
+          "external_symbol": "_lab_translation_check_metadata"
+        },
+        {
+          "section": "__text",
+          "offset": 872,
+          "type": 2,
+          "external_symbol": "_$s7SwiftUI23PopoverAttachmentAnchorOMa"
+        },
+        {
+          "section": "__text",
+          "offset": 856,
+          "type": 2,
+          "external_symbol": "_lab_view_witness"
+        },
+        {
+          "section": "__text",
+          "offset": 848,
+          "type": 2,
+          "external_symbol": "_lab_destroy"
+        },
+        {
+          "section": "__text",
+          "offset": 832,
+          "type": 2,
+          "external_symbol": "_$s7SwiftUI4ViewPAAE16allowsHitTestingyQrSbF"
+        },
+        {
+          "section": "__text",
+          "offset": 804,
+          "type": 2,
+          "external_symbol": "_lab_translation_alloc"
+        },
+        {
+          "section": "__text",
+          "offset": 780,
+          "type": 2,
+          "external_symbol": "_lab_opaque_meta"
+        },
+        {
+          "section": "__text",
+          "offset": 776,
+          "type": 6,
+          "external_symbol": "_$s7SwiftUI4ViewPAAE16allowsHitTestingyQrSbFQOMQ"
+        },
+        {
+          "section": "__text",
+          "offset": 772,
+          "type": 5,
+          "external_symbol": "_$s7SwiftUI4ViewPAAE16allowsHitTestingyQrSbFQOMQ"
+        },
+        {
+          "section": "__text",
+          "offset": 756,
+          "type": 2,
+          "external_symbol": "_lab_view_witness"
+        },
+        {
+          "section": "__text",
+          "offset": 748,
+          "type": 2,
+          "external_symbol": "_lab_destroy"
+        },
+        {
+          "section": "__text",
+          "offset": 728,
+          "type": 2,
+          "external_symbol": "_$s7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtF"
+        },
+        {
+          "section": "__text",
+          "offset": 620,
+          "type": 2,
+          "external_symbol": "_lab_translation_alloc"
+        },
+        {
+          "section": "__text",
+          "offset": 596,
+          "type": 2,
+          "external_symbol": "_lab_opaque_meta"
+        },
+        {
+          "section": "__text",
+          "offset": 592,
+          "type": 6,
+          "external_symbol": "_$s7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtFQOMQ"
+        },
+        {
+          "section": "__text",
+          "offset": 588,
+          "type": 5,
+          "external_symbol": "_$s7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtFQOMQ"
+        },
+        {
+          "section": "__text",
+          "offset": 564,
+          "type": 2,
+          "external_symbol": "_$s7SwiftUI9AlignmentV6centerACvgZ"
+        },
+        {
+          "section": "__text",
+          "offset": 544,
+          "type": 2,
+          "external_symbol": "_lab_translation_alloc"
+        },
+        {
+          "section": "__text",
+          "offset": 504,
+          "type": 2,
+          "external_symbol": "_$s7SwiftUI5ColorV5clearACvgZ"
+        },
+        {
+          "section": "__text",
+          "offset": 496,
+          "type": 2,
+          "external_symbol": "_lab_view_witness"
+        },
+        {
+          "section": "__text",
+          "offset": 488,
+          "type": 6,
+          "external_symbol": "_$s7SwiftUI5ColorVN"
+        },
+        {
+          "section": "__text",
+          "offset": 484,
+          "type": 5,
+          "external_symbol": "_$s7SwiftUI5ColorVN"
+        },
+        {
+          "section": "__text",
+          "offset": 452,
+          "type": 6,
+          "external_symbol": "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtFQOMQ"
+        },
+        {
+          "section": "__text",
+          "offset": 448,
+          "type": 5,
+          "external_symbol": "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtFQOMQ"
+        },
+        {
+          "section": "__text",
+          "offset": 436,
+          "type": 6,
+          "external_symbol": "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtF"
+        },
+        {
+          "section": "__text",
+          "offset": 432,
+          "type": 5,
+          "external_symbol": "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtF"
+        },
+        {
+          "section": "__text",
+          "offset": 332,
+          "type": 2,
+          "external_symbol": "_lab_translation_vwt"
+        },
+        {
+          "section": "__text",
+          "offset": 320,
+          "type": 6,
+          "external_symbol": "_$s7SwiftUI23PopoverAttachmentAnchorO4rectyAcA0E0V6SourceVySo6CGRectV_GcACmFWC"
+        },
+        {
+          "section": "__text",
+          "offset": 316,
+          "type": 5,
+          "external_symbol": "_$s7SwiftUI23PopoverAttachmentAnchorO4rectyAcA0E0V6SourceVySo6CGRectV_GcACmFWC"
+        },
+        {
+          "section": "__text",
+          "offset": 308,
+          "type": 2,
+          "external_symbol": "_lab_translation_check_enum"
+        },
+        {
+          "section": "__text",
+          "offset": 284,
+          "type": 2,
+          "external_symbol": "_lab_translation_alloc"
+        },
+        {
+          "section": "__text",
+          "offset": 240,
+          "type": 2,
+          "external_symbol": "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE6boundsAEyAG_GvgZ"
+        },
+        {
+          "section": "__text",
+          "offset": 228,
+          "type": 2,
+          "external_symbol": "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE4rectyAEyAG_GAGFZ"
+        },
+        {
+          "section": "__text",
+          "offset": 156,
+          "type": 2,
+          "external_symbol": "_lab_translation_check_metadata"
+        },
+        {
+          "section": "__text",
+          "offset": 148,
+          "type": 2,
+          "external_symbol": "_swift_getOpaqueTypeMetadata"
+        },
+        {
+          "section": "__text",
+          "offset": 84,
+          "type": 2,
+          "external_symbol": "_lab_translation_check_pointer"
+        },
+        {
+          "section": "__text",
+          "offset": 76,
+          "type": 2,
+          "external_symbol": "_swift_conformsToProtocol"
+        },
+        {
+          "section": "__text",
+          "offset": 72,
+          "type": 6,
+          "external_symbol": "_$s7SwiftUI4ViewMp"
+        },
+        {
+          "section": "__text",
+          "offset": 68,
+          "type": 5,
+          "external_symbol": "_$s7SwiftUI4ViewMp"
+        },
+        {
+          "section": "__text",
+          "offset": 44,
+          "type": 2,
+          "external_symbol": "_free"
+        },
+        {
+          "section": "__text",
+          "offset": 16,
+          "type": 2,
+          "external_symbol": "_lab_translation_vwt"
+        },
+        {
+          "section": "__eh_frame",
+          "offset": 192,
+          "type": 1,
+          "external_symbol": "ltmp2"
+        },
+        {
+          "section": "__eh_frame",
+          "offset": 192,
+          "type": 0,
+          "external_symbol": "_lab_translation_destroy_binding"
+        },
+        {
+          "section": "__eh_frame",
+          "offset": 160,
+          "type": 1,
+          "external_symbol": "ltmp2"
+        },
+        {
+          "section": "__eh_frame",
+          "offset": 160,
+          "type": 0,
+          "external_symbol": "_lab_translation_prepare_binding"
+        },
+        {
+          "section": "__eh_frame",
+          "offset": 128,
+          "type": 1,
+          "external_symbol": "ltmp2"
+        },
+        {
+          "section": "__eh_frame",
+          "offset": 128,
+          "type": 0,
+          "external_symbol": "_lab_anchor"
+        },
+        {
+          "section": "__eh_frame",
+          "offset": 96,
+          "type": 1,
+          "external_symbol": "ltmp2"
+        },
+        {
+          "section": "__eh_frame",
+          "offset": 96,
+          "type": 0,
+          "external_symbol": "_lab_opaque_meta"
+        },
+        {
+          "section": "__eh_frame",
+          "offset": 64,
+          "type": 1,
+          "external_symbol": "ltmp2"
+        },
+        {
+          "section": "__eh_frame",
+          "offset": 64,
+          "type": 0,
+          "external_symbol": "_lab_view_witness"
+        },
+        {
+          "section": "__eh_frame",
+          "offset": 28,
+          "type": 1,
+          "external_symbol": "ltmp2"
+        },
+        {
+          "section": "__eh_frame",
+          "offset": 28,
+          "type": 0,
+          "external_symbol": "_lab_destroy"
+        }
+      ],
+      "sections": [
+        {
+          "segment": "__TEXT",
+          "section": "__text",
+          "size": 1368,
+          "reloc_offset": 2280,
+          "reloc_count": 65
+        },
+        {
+          "segment": "__LD",
+          "section": "__compact_unwind",
+          "size": 224,
+          "reloc_offset": 2800,
+          "reloc_count": 7
+        },
+        {
+          "segment": "__TEXT",
+          "section": "__eh_frame",
+          "size": 216,
+          "reloc_offset": 2856,
+          "reloc_count": 12
+        }
+      ]
+    },
+    {
+      "name": "allocator.o",
+      "bytes": 1232,
+      "sha256": "f0709f982ae3e8ec7109676d76e906d0bd31e68221cc8c7e797f95c480616637",
+      "file_type": 1,
+      "versions": [
+        [
+          2,
+          983040,
+          0
+        ]
+      ],
+      "loads": [],
+      "undefined": {
+        "_abort": {
+          "weak_ref": false
+        },
+        "_posix_memalign": {
+          "weak_ref": false
+        }
+      },
+      "defined": [
+        "_lab_translation_alloc",
+        "_lab_translation_check_enum",
+        "_lab_translation_check_metadata",
+        "_lab_translation_check_pointer",
+        "_lab_translation_vwt"
+      ],
+      "external_relocations": [
+        {
+          "section": "__text",
+          "offset": 452,
+          "type": 2,
+          "external_symbol": "_demand"
+        },
+        {
+          "section": "__text",
+          "offset": 432,
+          "type": 2,
+          "external_symbol": "_demand"
+        },
+        {
+          "section": "__text",
+          "offset": 416,
+          "type": 2,
+          "external_symbol": "_demand"
+        },
+        {
+          "section": "__text",
+          "offset": 356,
+          "type": 2,
+          "external_symbol": "_demand"
+        },
+        {
+          "section": "__text",
+          "offset": 336,
+          "type": 2,
+          "external_symbol": "_posix_memalign"
+        },
+        {
+          "section": "__text",
+          "offset": 312,
+          "type": 2,
+          "external_symbol": "_demand"
+        },
+        {
+          "section": "__text",
+          "offset": 284,
+          "type": 2,
+          "external_symbol": "_demand"
+        },
+        {
+          "section": "__text",
+          "offset": 268,
+          "type": 2,
+          "external_symbol": "_demand"
+        },
+        {
+          "section": "__text",
+          "offset": 252,
+          "type": 2,
+          "external_symbol": "_demand"
+        },
+        {
+          "section": "__text",
+          "offset": 236,
+          "type": 2,
+          "external_symbol": "_demand"
+        },
+        {
+          "section": "__text",
+          "offset": 208,
+          "type": 2,
+          "external_symbol": "_demand"
+        },
+        {
+          "section": "__text",
+          "offset": 180,
+          "type": 2,
+          "external_symbol": "_demand"
+        },
+        {
+          "section": "__text",
+          "offset": 164,
+          "type": 2,
+          "external_symbol": "_demand"
+        },
+        {
+          "section": "__text",
+          "offset": 88,
+          "type": 2,
+          "external_symbol": "_demand"
+        },
+        {
+          "section": "__text",
+          "offset": 72,
+          "type": 2,
+          "external_symbol": "_demand"
+        },
+        {
+          "section": "__text",
+          "offset": 44,
+          "type": 2,
+          "external_symbol": "_demand"
+        },
+        {
+          "section": "__text",
+          "offset": 28,
+          "type": 2,
+          "external_symbol": "_abort"
+        },
+        {
+          "section": "__text",
+          "offset": 8,
+          "type": 2,
+          "external_symbol": "_demand"
+        }
+      ],
+      "sections": [
+        {
+          "segment": "__TEXT",
+          "section": "__text",
+          "size": 456,
+          "reloc_offset": 768,
+          "reloc_count": 18
+        }
+      ]
+    }
+  ],
+  "public_required_imports": [
+    "_$s7SwiftUI19UIHostingControllerC8rootViewACyxGx_tcfC",
+    "_$s7SwiftUI19UIHostingControllerCMn",
+    "_$s7SwiftUI23PopoverAttachmentAnchorO4rectyAcA0E0V6SourceVySo6CGRectV_GcACmFWC",
+    "_$s7SwiftUI23PopoverAttachmentAnchorOMa",
+    "_$s7SwiftUI4ViewMp",
+    "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtF",
+    "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtFQOMQ",
+    "_$s7SwiftUI4ViewPAAE16allowsHitTestingyQrSbF",
+    "_$s7SwiftUI4ViewPAAE16allowsHitTestingyQrSbFQOMQ",
+    "_$s7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtF",
+    "_$s7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtFQOMQ",
+    "_$s7SwiftUI5ColorV5clearACvgZ",
+    "_$s7SwiftUI5ColorVN",
+    "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE4rectyAEyAG_GAGFZ",
+    "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE6boundsAEyAG_GvgZ",
+    "_$s7SwiftUI7BindingV3get3setACyxGxyc_yxctcfC",
+    "_$s7SwiftUI7BindingVMn",
+    "_$s7SwiftUI9AlignmentV6centerACvgZ",
+    "_$sSbN"
+  ],
+  "public_imports_verified": true,
+  "runtime_imports_verified": true,
+  "exact_weak_imports": [
+    "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtF",
+    "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtFQOMQ"
+  ],
+  "public_provider_implementation_defined": false,
+  "actual_public_expression_source_sequence": [
+    "Color.clear",
+    "Alignment.center",
+    "frame",
+    "allowsHitTesting(false)",
+    "Anchor.Source.rect or bounds",
+    "PopoverAttachmentAnchor actual enum tag+VWT",
+    "translationPresentation",
+    "UIHostingController allocating root init"
+  ],
+  "physical_runtime_verified": false
+}
