@@ -137,8 +137,8 @@ for path in ['Info.plist','Frameworks/Flutter.framework/Info.plist','Frameworks/
 ipa_sha=sha(new.read_bytes())
 # Copy exact previous helper with only new IPA/engine hash and name changes.
 sign=(work/'device-app-r1/sign-old3479-device-app.sh').read_text()
-for old,newv in [('95548ca47b30b76498fe260213c783c758ca91cb2b48f4896dd03968af4362b4',ipa_sha),('cd95f7da464d5a08b16739f5b9ed3ed0d536fce88cd68dd102aa2b05f837b53c',sha(native)),('sign-old3479-device-app.sh','sign-old3479-product-device-app.sh')]:
- assert sign.count(old)==1;sign=sign.replace(old,newv)
+for oldtext,newv in [('95548ca47b30b76498fe260213c783c758ca91cb2b48f4896dd03968af4362b4',ipa_sha),('cd95f7da464d5a08b16739f5b9ed3ed0d536fce88cd68dd102aa2b05f837b53c',sha(native)),('sign-old3479-device-app.sh','sign-old3479-product-device-app.sh')]:
+ assert sign.count(oldtext)==1;sign=sign.replace(oldtext,newv)
 signpath=ipa/'sign-old3479-product-device-app.sh';signpath.write_text(sign)
 subprocess.run(['bash','-n',str(signpath)],check=True)
 for n in ['App-NOTICES.Z','LICENSE','LICENSE.flutter-source','LICENSE.icu-source']:shutil.copyfile(work/'device-app-r1'/n,ipa/n)
