@@ -1,0 +1,4 @@
+expression.o: OK
+allocator.o: OK
+bridge.o: OK
+adapter.o: OK

@@ -1,0 +1,16 @@
+000000000000742c (__TEXT,__text) non-external -[FlutterTranslateViewController .cxx_destruct]
+0000000000006dd0 (__TEXT,__text) non-external -[FlutterTranslateViewController initWithCoder:]
+0000000000006de4 (__TEXT,__text) non-external -[FlutterTranslateViewController initWithNibName:bundle:]
+0000000000006c60 (__TEXT,__text) non-external -[FlutterTranslateViewController initWithTerm:]
+0000000000006cfc (__TEXT,__text) non-external -[FlutterTranslateViewController initWithTerm:popoverSourceRect:]
+0000000000006e08 (__TEXT,__text) non-external -[FlutterTranslateViewController viewDidLoad]
+0000000000010428 (__DATA,__objc_data) non-external (was a private external) _OBJC_CLASS_$_FlutterTranslateViewController
+00000000000103d0 (__DATA,__objc_ivar) non-external (was a private external) _OBJC_IVAR_$_FlutterTranslateViewController._hasRect
+00000000000103d4 (__DATA,__objc_ivar) non-external (was a private external) _OBJC_IVAR_$_FlutterTranslateViewController._popoverSourceRect
+00000000000103cc (__DATA,__objc_ivar) non-external (was a private external) _OBJC_IVAR_$_FlutterTranslateViewController._term
+0000000000010450 (__DATA,__objc_data) non-external (was a private external) _OBJC_METACLASS_$_FlutterTranslateViewController
+0000000000007ea8 (__TEXT,__objc_methlist) non-external __OBJC_$_INSTANCE_METHODS_FlutterTranslateViewController
+0000000000010210 (__DATA,__objc_const) non-external __OBJC_$_INSTANCE_VARIABLES_FlutterTranslateViewController
+0000000000010278 (__DATA,__objc_const) non-external __OBJC_CLASS_RO_$_FlutterTranslateViewController
+00000000000101c8 (__DATA,__objc_const) non-external __OBJC_METACLASS_RO_$_FlutterTranslateViewController
+00000000000067cc (__TEXT,__text) external _lab_translation_host_from_utf16
