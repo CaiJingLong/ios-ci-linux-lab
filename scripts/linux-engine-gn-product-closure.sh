@@ -123,8 +123,14 @@ for i in $(seq 1 35); do
     echo "effe7dcdb92872aafb3d3e32c31eee9443091bd7e3a55611aed30fb1cdbf9d1d  $out/historical-canonical-map.json" | sha256sum -c
     # Fresh actual Ninja solink edge, RSP expansion and all six archive
     # member orders; no link or shader work is performed.
-    python3 "$proof/fresh_rsp.py" out/ios_release "$out" "$out/historical-canonical-map.json" "$config"
-    echo PRODUCT_FRESH_GN_RSP_VERIFIED_NO_LINK > "$out/status.txt"
+    probe product-rsp python3 "$proof/fresh_rsp.py" out/ios_release "$out" "$out/historical-canonical-map.json" "$config"
+    # The scoped compiler proof remains independently useful even if link-order
+    # introspection fails. Never accept a final framework without a green RSP gate.
+    if [ "$(cat "$out/product-rsp.exit")" = 0 ]; then
+      echo PRODUCT_FRESH_GN_RSP_VERIFIED_NO_LINK > "$out/status.txt"
+    else
+      echo PRODUCT_FRESH_GN_RSP_DIAGNOSTIC_FAILED_NO_LINK > "$out/status.txt"
+    fi
     python3 "$root/scripts/adapt-dart-device-headers.py" "$sdk" "$out/dart-public-headers.patch"
     "$clang_dir/bin/clang++" -target arm64-apple-ios15.0 -isysroot "$sdk" -nostdinc++ -Werror -std=c++20 -c "$root/scripts/verify-dart-device-header-abi.cpp" -o "$out/dart-public-header-probe.o"
     dart_dir="$src/flutter/third_party/dart"
@@ -171,6 +177,7 @@ for i in $(seq 1 35); do
     # Raw copies of these two targets already included in full tar.
     rm "$out/two-objects/"*.ll "$out/two-objects/"*.o
     echo PRODUCT_DART_AOT_CLOSURE_BUILD_VERIFIED_NO_ENGINE_LINK_OR_DEVICE > "$out/status.txt"
+    test "$(cat "$out/product-rsp.exit")" = 0
     exit 0
   fi
   # Resolve only actual missing GN input repositories, using exact DEPS URLs
