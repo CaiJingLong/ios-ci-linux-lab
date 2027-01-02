@@ -1,0 +1,25 @@
+name: Read-only exact four owner draft fields
+on:
+  push:
+    branches: [engine-3503-product-draft-preflight-readonly-r2]
+    paths: ['.github/workflows/engine-3503-product-draft-preflight-readonly-r2.yml']
+permissions:
+  contents: read
+jobs:
+  read-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Read only exact current draft and asset fields
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u engine-3503-product-draft-preflight-readonly-r2/read.py lab-output/four-draft-readonly
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: four-owner-draft-actual-readonly-fields
+          path: lab-output/four-draft-readonly/
+          retention-days: 30
