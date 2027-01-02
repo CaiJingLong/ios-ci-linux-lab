@@ -225,6 +225,33 @@
       "framework_tar_bytes": 5429678,
       "framework_tar_sha256": "ee04da6d24fa3a244919d448a6eb4687e5daa50003063e974a7d8f7198256f63",
       "full_aot_feature_match_pending": true
+    },
+    {
+      "run": 53254463111,
+      "job": 164919027485,
+      "artifact": 18447878547,
+      "artifact_bytes": 7295,
+      "artifact_sha256": "07d9d7ee163ee1f4af1bb4c1a7bf7e19436c4e5710f21cd6b07075f04bc276e3",
+      "kind": "actual linked ARM64 feature-path diagnostic",
+      "conclusion": "success",
+      "actual_instruction_count": 86,
+      "actual_aot_snapshot_kind": 2,
+      "add_string_arguments": 10,
+      "feature_string": "product no-asan no-msan no-tsan no-shared_data no-code_comments no-dwarf_stack_traces arm64 ios no-compressed-pointers",
+      "exact_feature_bytes_match": true,
+      "observed_zero_fill_flag_vas": {
+        "experimental_shared_data": "0x907876",
+        "code_comments": "0x9077f2",
+        "dwarf_stack_traces_mode": "0x9077f3"
+      },
+      "observed_flag_values": [
+        0,
+        0,
+        0
+      ],
+      "negative_jit_kind1_different": true,
+      "trace_sha256": "e4e5abac9bf310bd2d35290320b337072d3d21b45547c37c724e454678af6114",
+      "limits": "Instrumented actual immutable Mach-O instructions and TextBuffer call boundaries with null isolate group/default flags; not execution of full engine, runtime flag mutation or device"
     }
   ],
   "release": {
@@ -237,9 +264,9 @@
     "public_download_verification": true
   },
   "limitations": [
-    "Complete strict-linked PRODUCT Framework now verified; no new IPA or public final candidate yet",
-    "Full conditional AOT feature string matching still pending; first product literal alone insufficient",
+    "Actual full linked PRODUCT static AOT feature-path diagnostic passes exact string match under default null-isolate flags, not physical proof",
+    "Same-pin official comparative audit findings need preserve as new subprofile; final Framework/IPA package validation in progress",
     "No physical device runtime or Metal GPU result",
-    "Original non-PRODUCT r1 controls and AOT stage remain unchanged; updated os_macos object is an independently tracked direct VM input"
+    "Historical r1 remains immutable"
   ]
 }
