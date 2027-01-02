@@ -1,0 +1,25 @@
+{
+  "actual_30_all_verified": true,
+  "actual_30_flutter_imports": 30,
+  "actual_apple_sdk_version": "27.1",
+  "actual_import_count": 924,
+  "actual_import_provider_matches": 924,
+  "actual_import_strength_matches": 924,
+  "actual_swift_core_found": true,
+  "actual_unmatched_imports": [],
+  "artifact": {
+    "artifact_id": 18452412813,
+    "crc_verified": true,
+    "head": "de6d84993e269b5079d1f3e46008ca6efc3d5081",
+    "workflow_run": 53265928285,
+    "zip_bytes": 7569884,
+    "zip_sha256": "30334f786adb6844c52fa5423c3bc291822f527749bc5f8dde8e8e5ebd320350"
+  },
+  "device_runtime_verified": false,
+  "framework_sha256": "ac1655f69c661e9b468ef26912249a548aebacaeb98b6dcd535d2739eb6f0fe9",
+  "mac_engine_recompiled": false,
+  "public_consumer_compile_exit": 0,
+  "public_consumer_strict_link_exit": 0,
+  "scope": "Actual Xcode official iPhoneOS SDK static verification of unchanged Linux-linked PRODUCT pure-Linux native Framework; no Mac Engine compilation, no SDK or binary export, no device runtime.",
+  "sdk_files_exported": false
+}

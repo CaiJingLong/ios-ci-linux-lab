@@ -1,0 +1,352 @@
+{
+  "live": {
+    "verified": 4,
+    "objects": [
+      {
+        "target": "obj/flutter/third_party/dart/runtime/bin/libdart_builtin.fdutils_macos.o",
+        "old_raw_sha256": "fdf86cafb7d010fb91877cfe49fae8910af6c26cca0fa3050dae08c7caa7ec8d",
+        "new_raw_sha256": "550653a9edcf8c0da7fd69ebfdacdcd5de302aff2764ff197b625e8a6ff079f7",
+        "new_raw_bytes": 22128,
+        "old_native_sha256": "f9df4e17bace5618baaca1a77dd90633e62ccc2eaf31533775111a7e7399c2c8",
+        "new_native_sha256": "a29cb5534fbf78db9017162f4a128da86dd165224e92c6b0d2540dfd68d05c5c",
+        "native_delta": {
+          "removed": [
+            "__Z5fcntliiz"
+          ],
+          "added": [
+            "_fcntl"
+          ],
+          "common_type_changed": [],
+          "all_other_external_symbols_same": true
+        },
+        "raw_delta": {
+          "removed": [
+            "__Z5fcntliiz"
+          ],
+          "added": [
+            "_fcntl"
+          ],
+          "common_type_changed": [],
+          "all_other_external_symbols_same": true
+        },
+        "native_member": "native/obj/flutter/third_party/dart/runtime/bin/libdart_builtin.fdutils_macos.o",
+        "source_sha256": "51fdfea6aa05ab4a806d71e9c0fa708edd1a9dcfb2d24a68b33d2cbd3ed79291",
+        "source_pin": "a1c36d80a694895d4174b7229251261d7d524d2d",
+        "source": "runtime/bin/fdutils_macos.cc",
+        "command_sha256": "1b7675dcfdb47976a5d4057e43ed40c79a67053704a572e3e3561b2a71aa13ff",
+        "defines": [
+          "-D__STDC_CONSTANT_MACROS",
+          "-D__STDC_FORMAT_MACROS",
+          "-D_FORTIFY_SOURCE=2",
+          "-D_LIBCPP_DISABLE_AVAILABILITY=1",
+          "-D_LIBCPP_DISABLE_VISIBILITY_ANNOTATIONS",
+          "-D_LIBCPP_ENABLE_THREAD_SAFETY_ANNOTATIONS",
+          "-DNDEBUG",
+          "-DNVALGRIND",
+          "-DDYNAMIC_ANNOTATIONS_ENABLED=0",
+          "-DEXPERIMENTAL_VM_SERVICE",
+          "-DPRODUCT",
+          "-DDART_TARGET_OS_MACOS",
+          "-DDART_TARGET_OS_MACOS_IOS",
+          "-DTARGET_ARCH_ARM64"
+        ]
+      },
+      {
+        "target": "obj/flutter/third_party/dart/runtime/bin/libdart_builtin.file_macos.o",
+        "old_raw_sha256": "09a10633d88baac792d55b7f98c28d76d148b80a9ea8f1037524a3d0ab957fcf",
+        "new_raw_sha256": "dac7cfa033f1bf8173a0fa685dce6ad15f762e4dabde76df793a211d188d4b87",
+        "new_raw_bytes": 147216,
+        "old_native_sha256": "65edff2b4c895bd61faaec17e3aa3bb912b5df1dde1b04ea3a93560cb7216f32",
+        "new_native_sha256": "88b8e42aedfe13ab78ede3dfe06110b306d3a8420beee4a7f8c259bcce8bf2b8",
+        "native_delta": {
+          "removed": [
+            "__Z4openPKciz",
+            "__Z5fcntliiz",
+            "__Z6utimesPKcPK7timeval",
+            "_realpath"
+          ],
+          "added": [
+            "_fcntl",
+            "_open",
+            "_realpath$DARWIN_EXTSN",
+            "_utimes"
+          ],
+          "common_type_changed": [],
+          "all_other_external_symbols_same": true
+        },
+        "raw_delta": {
+          "removed": [
+            "__Z4openPKciz",
+            "__Z5fcntliiz",
+            "__Z6utimesPKcPK7timeval",
+            "_realpath"
+          ],
+          "added": [
+            "_fcntl",
+            "_open",
+            "_realpath$DARWIN_EXTSN",
+            "_utimes"
+          ],
+          "common_type_changed": [],
+          "all_other_external_symbols_same": true
+        },
+        "native_member": "native/obj/flutter/third_party/dart/runtime/bin/libdart_builtin.file_macos.o",
+        "source_sha256": "a14b15b3e82d5ebdfeeb8a7ee367bfce3ad1bcdc3a7e8b708008e53d93826153",
+        "source_pin": "a1c36d80a694895d4174b7229251261d7d524d2d",
+        "source": "runtime/bin/file_macos.cc",
+        "command_sha256": "165841227a6436d48e709ea95446568b5adbd4bda89aa52ca3ba56213752ef43",
+        "defines": [
+          "-D__STDC_CONSTANT_MACROS",
+          "-D__STDC_FORMAT_MACROS",
+          "-D_FORTIFY_SOURCE=2",
+          "-D_LIBCPP_DISABLE_AVAILABILITY=1",
+          "-D_LIBCPP_DISABLE_VISIBILITY_ANNOTATIONS",
+          "-D_LIBCPP_ENABLE_THREAD_SAFETY_ANNOTATIONS",
+          "-DNDEBUG",
+          "-DNVALGRIND",
+          "-DDYNAMIC_ANNOTATIONS_ENABLED=0",
+          "-DEXPERIMENTAL_VM_SERVICE",
+          "-DPRODUCT",
+          "-DDART_TARGET_OS_MACOS",
+          "-DDART_TARGET_OS_MACOS_IOS",
+          "-DTARGET_ARCH_ARM64"
+        ]
+      },
+      {
+        "target": "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.os_macos.o",
+        "old_raw_sha256": "f10febfe6c10f02e7a92b1175c761125572f4cca7853270f79e0d8ef92314116",
+        "new_raw_sha256": "8d45d20bfc94e5ae8ab87ceaf2442a99cdcd55581f14a1debb6d66f5e7bfef0f",
+        "new_raw_bytes": 1602096,
+        "old_native_sha256": "7866bf986e4512725bb6d8eb15ed9819cdea87854076eafd70fcba0565e93045",
+        "new_native_sha256": "a5fe650ec8bd01f8da697fb9f327cd26cbc68d36030e8cad5bc299da14e0b554",
+        "native_delta": {
+          "removed": [
+            "__Z12gettimeofdayP7timevalPv"
+          ],
+          "added": [
+            "_gettimeofday"
+          ],
+          "common_type_changed": [],
+          "all_other_external_symbols_same": true
+        },
+        "raw_delta": {
+          "removed": [
+            "__Z12gettimeofdayP7timevalPv"
+          ],
+          "added": [
+            "_gettimeofday"
+          ],
+          "common_type_changed": [],
+          "all_other_external_symbols_same": true
+        },
+        "native_member": "native/obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.os_macos.o",
+        "source_sha256": "b00b433807036d0cd523c02e7660077c978380478f9db0ac1d9339853f85ca93",
+        "source_pin": "a1c36d80a694895d4174b7229251261d7d524d2d",
+        "source": "runtime/vm/os_macos.cc",
+        "command_sha256": "a285438fb31cfa1e0edd2a34d16ad1d1d7d5701855d2579acf1a61804cfb7c1d",
+        "defines": [
+          "-D__STDC_CONSTANT_MACROS",
+          "-D__STDC_FORMAT_MACROS",
+          "-D_FORTIFY_SOURCE=2",
+          "-D_LIBCPP_DISABLE_AVAILABILITY=1",
+          "-D_LIBCPP_DISABLE_VISIBILITY_ANNOTATIONS",
+          "-D_LIBCPP_ENABLE_THREAD_SAFETY_ANNOTATIONS",
+          "-DNDEBUG",
+          "-DNVALGRIND",
+          "-DDYNAMIC_ANNOTATIONS_ENABLED=0",
+          "-DTARGET_ARCH_ARM64",
+          "-DEXPERIMENTAL_VM_SERVICE",
+          "-DDART_TARGET_OS_MACOS",
+          "-DDART_TARGET_OS_MACOS_IOS",
+          "-DPRODUCT",
+          "-DDART_PRECOMPILED_RUNTIME",
+          "-DEXCLUDE_CFE_AND_KERNEL_PLATFORM",
+          "-DU_USING_ICU_NAMESPACE=0",
+          "-DU_ENABLE_DYLOAD=0",
+          "-DUSE_CHROMIUM_ICU=1",
+          "-DU_ENABLE_TRACING=1",
+          "-DU_ENABLE_RESOURCE_TRACING=0",
+          "-DU_STATIC_IMPLEMENTATION",
+          "-DICU_UTIL_DATA_IMPL=ICU_UTIL_DATA_FILE"
+        ]
+      },
+      {
+        "target": "obj/flutter/third_party/icu/source/common/icuuc.umapfile.o",
+        "old_raw_sha256": "3f5bac8b41e60b420b3fbbd20c470552bbb48e7b0bb3539c495513da346df390",
+        "new_raw_sha256": "37d20db64aefe1f75cb744f36b06a2d91473f8bb37510e618429d5936f3ec8b4",
+        "new_raw_bytes": 20752,
+        "old_native_sha256": "a8845b0b143f549bfbbe2fe7ea202f417496858dcb3c811ef0285cc904947193",
+        "new_native_sha256": "4aae4ad23a4155d281eef02da7895da7cd6378a62422883a811ebf19f172ddaa",
+        "native_delta": {
+          "removed": [
+            "__Z4openPKciz"
+          ],
+          "added": [
+            "_open"
+          ],
+          "common_type_changed": [],
+          "all_other_external_symbols_same": true
+        },
+        "raw_delta": {
+          "removed": [
+            "__Z4openPKciz"
+          ],
+          "added": [
+            "_open"
+          ],
+          "common_type_changed": [],
+          "all_other_external_symbols_same": true
+        },
+        "native_member": "native/obj/flutter/third_party/icu/source/common/icuuc.umapfile.o",
+        "source_sha256": "27361dc36eda6eae60e3196cdbd2775b8ffff5d4bacdf0119f5c3422e5387694",
+        "source_pin": "5aa526207171ecadf31597f0980a7b7ad8872f33",
+        "source": "source/common/umapfile.cpp",
+        "command_sha256": "483c95c77b655de3fa8e404d7614464c14ac6dc40462ac11670c084bd8bc6d0c",
+        "defines": [
+          "-DU_COMMON_IMPLEMENTATION",
+          "-DU_ICUDATAENTRY_IN_COMMON",
+          "-D_LIBCPP_DISABLE_AVAILABILITY=1",
+          "-D_LIBCPP_DISABLE_VISIBILITY_ANNOTATIONS",
+          "-D_LIBCPP_ENABLE_THREAD_SAFETY_ANNOTATIONS",
+          "-DNDEBUG",
+          "-DNVALGRIND",
+          "-DDYNAMIC_ANNOTATIONS_ENABLED=0",
+          "-DHAVE_DLOPEN=0",
+          "-DUCONFIG_ONLY_HTML_CONVERSION=1",
+          "-DUCONFIG_USE_ML_PHRASE_BREAKING=1",
+          "-DUCONFIG_USE_WINDOWS_LCID_MAPPING_API=0",
+          "-DU_CHARSET_IS_UTF8=1",
+          "-DU_USING_ICU_NAMESPACE=0",
+          "-DU_ENABLE_DYLOAD=0",
+          "-DUSE_CHROMIUM_ICU=1",
+          "-DU_ENABLE_TRACING=1",
+          "-DU_ENABLE_RESOURCE_TRACING=0",
+          "-DU_STATIC_IMPLEMENTATION",
+          "-DICU_UTIL_DATA_IMPL=ICU_UTIL_DATA_FILE"
+        ]
+      }
+    ],
+    "scope": "four exact source TUs; public declaration-only corrections; no Engine link or SDK files",
+    "all_other_external_symbols_same": true
+  },
+  "dormant": {
+    "verified": 2,
+    "objects": [
+      {
+        "target": "obj/flutter/third_party/dart/runtime/bin/common_embedder_dart_io.platform_macos.o",
+        "old_raw_sha256": "99f74f7e44f277e7e3d04fc790ca681226f81601fd90c74b1d7662a25239e9cf",
+        "new_raw_sha256": "96e6196e20a4933fd90f502bd0df7ed97739d219bc22ecf33fa4ac1ae89de1b6",
+        "new_raw_bytes": 126784,
+        "old_native_sha256": "d03a55d4c89ebc8837ef9ae0a4aea5ea8a9bd8b565c77c9e1d67a3156cc26dca",
+        "new_native_sha256": "e0b9fc4537355c82465a12773957863f55f311566f680ec95d056a7bb06b0d68",
+        "native_delta": {
+          "removed": [
+            "_realpath"
+          ],
+          "added": [
+            "_realpath$DARWIN_EXTSN"
+          ],
+          "common_type_changed": [],
+          "all_other_external_symbols_same": true
+        },
+        "raw_delta": {
+          "removed": [
+            "_realpath"
+          ],
+          "added": [
+            "_realpath$DARWIN_EXTSN"
+          ],
+          "common_type_changed": [],
+          "all_other_external_symbols_same": true
+        },
+        "native_member": "native/obj/flutter/third_party/dart/runtime/bin/common_embedder_dart_io.platform_macos.o",
+        "source_sha256": "51e0aeaf3a38b8ba42b1df843634b0fedf67858b43841536d7e3cd2dbdd69ae9",
+        "source_pin": "a1c36d80a694895d4174b7229251261d7d524d2d",
+        "source": "runtime/bin/platform_macos.cc",
+        "command_sha256": "b99180f67dd5eac1e6a371644a2b9dd63897aa91e150eddae4230bf2fc375e9d",
+        "defines": [
+          "-DDART_IO_ROOT_CERTS_DISABLED",
+          "-D__STDC_CONSTANT_MACROS",
+          "-D__STDC_FORMAT_MACROS",
+          "-D_FORTIFY_SOURCE=2",
+          "-D_LIBCPP_DISABLE_AVAILABILITY=1",
+          "-D_LIBCPP_DISABLE_VISIBILITY_ANNOTATIONS",
+          "-D_LIBCPP_ENABLE_THREAD_SAFETY_ANNOTATIONS",
+          "-DNDEBUG",
+          "-DNVALGRIND",
+          "-DDYNAMIC_ANNOTATIONS_ENABLED=0",
+          "-DTARGET_ARCH_ARM64",
+          "-DEXPERIMENTAL_VM_SERVICE",
+          "-DDART_TARGET_OS_MACOS",
+          "-DDART_TARGET_OS_MACOS_IOS",
+          "-DPRODUCT"
+        ]
+      },
+      {
+        "target": "obj/flutter/third_party/icu/source/common/icuuc.putil.o",
+        "old_raw_sha256": "930855b86b7d85e68a89ca119ffe6c549f8de4b0ace503597536d7187357a30f",
+        "new_raw_sha256": "08b1177f36ca79f6ebb3c4a891170b8137c4665573d601073c7601d0128d9f54",
+        "new_raw_bytes": 254016,
+        "old_native_sha256": "8c19a27aab55fd79a500a4347f85a2ff05e6b85ad2c3c1284ac869ad3b990614",
+        "new_native_sha256": "2aeb2de517c9410d96e87f548a68a0c9a80d0094b5c6b011e78d5985537f6cf1",
+        "native_delta": {
+          "removed": [
+            "__Z12gettimeofdayP7timevalPv"
+          ],
+          "added": [
+            "_gettimeofday"
+          ],
+          "common_type_changed": [],
+          "all_other_external_symbols_same": true
+        },
+        "raw_delta": {
+          "removed": [
+            "__Z12gettimeofdayP7timevalPv"
+          ],
+          "added": [
+            "_gettimeofday"
+          ],
+          "common_type_changed": [],
+          "all_other_external_symbols_same": true
+        },
+        "native_member": "native/obj/flutter/third_party/icu/source/common/icuuc.putil.o",
+        "source_sha256": "273b2d51249908744815a91004751ab81ac852eeadbdaee0de59c29cf14cb032",
+        "source_pin": "5aa526207171ecadf31597f0980a7b7ad8872f33",
+        "source": "source/common/putil.cpp",
+        "command_sha256": "a8e1211abb32c485f7aa1867cad9fce4672bdcc1912f153b26386d3ea520fedd",
+        "defines": [
+          "-DU_COMMON_IMPLEMENTATION",
+          "-DU_ICUDATAENTRY_IN_COMMON",
+          "-D_LIBCPP_DISABLE_AVAILABILITY=1",
+          "-D_LIBCPP_DISABLE_VISIBILITY_ANNOTATIONS",
+          "-D_LIBCPP_ENABLE_THREAD_SAFETY_ANNOTATIONS",
+          "-DNDEBUG",
+          "-DNVALGRIND",
+          "-DDYNAMIC_ANNOTATIONS_ENABLED=0",
+          "-DHAVE_DLOPEN=0",
+          "-DUCONFIG_ONLY_HTML_CONVERSION=1",
+          "-DUCONFIG_USE_ML_PHRASE_BREAKING=1",
+          "-DUCONFIG_USE_WINDOWS_LCID_MAPPING_API=0",
+          "-DU_CHARSET_IS_UTF8=1",
+          "-DU_USING_ICU_NAMESPACE=0",
+          "-DU_ENABLE_DYLOAD=0",
+          "-DUSE_CHROMIUM_ICU=1",
+          "-DU_ENABLE_TRACING=1",
+          "-DU_ENABLE_RESOURCE_TRACING=0",
+          "-DU_STATIC_IMPLEMENTATION",
+          "-DICU_UTIL_DATA_IMPL=ICU_UTIL_DATA_FILE"
+        ]
+      }
+    ],
+    "scope": "two exact dormant source TUs; public declaration-only corrections; no Engine link or SDK files",
+    "all_other_external_symbols_same": true
+  },
+  "all_604_final_raw_bad_symbol_scan_empty": true,
+  "measured_bad_symbols": [
+    "__Z12gettimeofdayP7timevalPv",
+    "__Z4openPKciz",
+    "__Z5fcntliiz",
+    "__Z6utimesPKcPK7timeval",
+    "_realpath"
+  ]
+}

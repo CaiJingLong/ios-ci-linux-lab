@@ -1,0 +1,649 @@
+{
+  "actual_flutter_import_count": 30,
+  "all_30_expected_flutter_imports": true,
+  "compile_exit": 0,
+  "exact_source_sha256": "6a21e2e43989dc219cba22f13694d3c25a49d7ce3a6baeab37a6c21009cd89d5",
+  "linked_binary": {
+    "bytes": 69024,
+    "defined": {
+      "_FlutterPureLinuxChannelProbe": {
+        "n_desc": 0,
+        "section": 1
+      },
+      "_FlutterPureLinuxEngineProbe": {
+        "n_desc": 0,
+        "section": 1
+      },
+      "_FlutterPureLinuxPublicProbe": {
+        "n_desc": 0,
+        "section": 1
+      }
+    },
+    "filetype": 6,
+    "install_name": [
+      "@rpath/LabSDKReference.dylib"
+    ],
+    "loads": [
+      {
+        "install_name": "@rpath/Flutter.framework/Flutter",
+        "load_command": "0xc",
+        "weak_load": false
+      },
+      {
+        "install_name": "/System/Library/Frameworks/UIKit.framework/UIKit",
+        "load_command": "0xc",
+        "weak_load": false
+      },
+      {
+        "install_name": "/System/Library/Frameworks/Foundation.framework/Foundation",
+        "load_command": "0xc",
+        "weak_load": false
+      },
+      {
+        "install_name": "/usr/lib/libobjc.A.dylib",
+        "load_command": "0xc",
+        "weak_load": false
+      },
+      {
+        "install_name": "/usr/lib/libSystem.B.dylib",
+        "load_command": "0xc",
+        "weak_load": false
+      },
+      {
+        "install_name": "/usr/lib/swift/libswiftCore.dylib",
+        "load_command": "0xc",
+        "weak_load": false
+      }
+    ],
+    "platform": [
+      2,
+      983040,
+      1769728
+    ],
+    "sha256": "e3d3b80b104d05491e320d447d9fb30155c4a1815ad2afd5ff349a674779ebe0",
+    "undefined": {
+      "_FlutterEndOfEventStream": {
+        "n_desc": 256,
+        "ordinal": 1,
+        "provider": "@rpath/Flutter.framework/Flutter",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_FlutterMethodNotImplemented": {
+        "n_desc": 256,
+        "ordinal": 1,
+        "provider": "@rpath/Flutter.framework/Flutter",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_FlutterSemanticsUpdateNotification": {
+        "n_desc": 256,
+        "ordinal": 1,
+        "provider": "@rpath/Flutter.framework/Flutter",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterAppDelegate": {
+        "n_desc": 256,
+        "ordinal": 1,
+        "provider": "@rpath/Flutter.framework/Flutter",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterBasicMessageChannel": {
+        "n_desc": 256,
+        "ordinal": 1,
+        "provider": "@rpath/Flutter.framework/Flutter",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterBinaryCodec": {
+        "n_desc": 256,
+        "ordinal": 1,
+        "provider": "@rpath/Flutter.framework/Flutter",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterCallbackCache": {
+        "n_desc": 256,
+        "ordinal": 1,
+        "provider": "@rpath/Flutter.framework/Flutter",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterCallbackInformation": {
+        "n_desc": 256,
+        "ordinal": 1,
+        "provider": "@rpath/Flutter.framework/Flutter",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterDartProject": {
+        "n_desc": 256,
+        "ordinal": 1,
+        "provider": "@rpath/Flutter.framework/Flutter",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterEngine": {
+        "n_desc": 256,
+        "ordinal": 1,
+        "provider": "@rpath/Flutter.framework/Flutter",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterEngineGroup": {
+        "n_desc": 256,
+        "ordinal": 1,
+        "provider": "@rpath/Flutter.framework/Flutter",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterEngineGroupOptions": {
+        "n_desc": 256,
+        "ordinal": 1,
+        "provider": "@rpath/Flutter.framework/Flutter",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterError": {
+        "n_desc": 256,
+        "ordinal": 1,
+        "provider": "@rpath/Flutter.framework/Flutter",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterEventChannel": {
+        "n_desc": 256,
+        "ordinal": 1,
+        "provider": "@rpath/Flutter.framework/Flutter",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterHeadlessDartRunner": {
+        "n_desc": 256,
+        "ordinal": 1,
+        "provider": "@rpath/Flutter.framework/Flutter",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterJSONMessageCodec": {
+        "n_desc": 256,
+        "ordinal": 1,
+        "provider": "@rpath/Flutter.framework/Flutter",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterJSONMethodCodec": {
+        "n_desc": 256,
+        "ordinal": 1,
+        "provider": "@rpath/Flutter.framework/Flutter",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterMethodCall": {
+        "n_desc": 256,
+        "ordinal": 1,
+        "provider": "@rpath/Flutter.framework/Flutter",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterMethodChannel": {
+        "n_desc": 256,
+        "ordinal": 1,
+        "provider": "@rpath/Flutter.framework/Flutter",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterPluginAppLifeCycleDelegate": {
+        "n_desc": 256,
+        "ordinal": 1,
+        "provider": "@rpath/Flutter.framework/Flutter",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterPluginSceneLifeCycleDelegate": {
+        "n_desc": 256,
+        "ordinal": 1,
+        "provider": "@rpath/Flutter.framework/Flutter",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterSceneDelegate": {
+        "n_desc": 256,
+        "ordinal": 1,
+        "provider": "@rpath/Flutter.framework/Flutter",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterStandardMessageCodec": {
+        "n_desc": 256,
+        "ordinal": 1,
+        "provider": "@rpath/Flutter.framework/Flutter",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterStandardMethodCodec": {
+        "n_desc": 256,
+        "ordinal": 1,
+        "provider": "@rpath/Flutter.framework/Flutter",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterStandardReader": {
+        "n_desc": 256,
+        "ordinal": 1,
+        "provider": "@rpath/Flutter.framework/Flutter",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterStandardReaderWriter": {
+        "n_desc": 256,
+        "ordinal": 1,
+        "provider": "@rpath/Flutter.framework/Flutter",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterStandardTypedData": {
+        "n_desc": 256,
+        "ordinal": 1,
+        "provider": "@rpath/Flutter.framework/Flutter",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterStandardWriter": {
+        "n_desc": 256,
+        "ordinal": 1,
+        "provider": "@rpath/Flutter.framework/Flutter",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterStringCodec": {
+        "n_desc": 256,
+        "ordinal": 1,
+        "provider": "@rpath/Flutter.framework/Flutter",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterViewController": {
+        "n_desc": 256,
+        "ordinal": 1,
+        "provider": "@rpath/Flutter.framework/Flutter",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_objc_alloc": {
+        "n_desc": 1024,
+        "ordinal": 4,
+        "provider": "/usr/lib/libobjc.A.dylib",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_objc_msgSend": {
+        "n_desc": 1024,
+        "ordinal": 4,
+        "provider": "/usr/lib/libobjc.A.dylib",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_objc_opt_class": {
+        "n_desc": 1024,
+        "ordinal": 4,
+        "provider": "/usr/lib/libobjc.A.dylib",
+        "provider_weak_load": false,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      }
+    }
+  },
+  "native_object": {
+    "bytes": 6248,
+    "defined": {
+      "_FlutterPureLinuxChannelProbe": {
+        "n_desc": 0,
+        "section": 1
+      },
+      "_FlutterPureLinuxEngineProbe": {
+        "n_desc": 0,
+        "section": 1
+      },
+      "_FlutterPureLinuxPublicProbe": {
+        "n_desc": 0,
+        "section": 1
+      }
+    },
+    "filetype": 1,
+    "install_name": [],
+    "loads": [],
+    "platform": [
+      2,
+      983040,
+      1769728
+    ],
+    "sha256": "f8ee94629dd22e3f732926673c4f8998c769986b58fae80eab357f54c106cbe0",
+    "undefined": {
+      "_FlutterEndOfEventStream": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_FlutterMethodNotImplemented": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_FlutterSemanticsUpdateNotification": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterAppDelegate": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterBasicMessageChannel": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterBinaryCodec": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterCallbackCache": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterCallbackInformation": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterDartProject": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterEngine": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterEngineGroup": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterEngineGroupOptions": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterError": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterEventChannel": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterHeadlessDartRunner": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterJSONMessageCodec": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterJSONMethodCodec": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterMethodCall": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterMethodChannel": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterPluginAppLifeCycleDelegate": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterPluginSceneLifeCycleDelegate": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterSceneDelegate": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterStandardMessageCodec": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterStandardMethodCodec": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterStandardReader": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterStandardReaderWriter": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterStandardTypedData": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterStandardWriter": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterStringCodec": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_OBJC_CLASS_$_FlutterViewController": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_objc_alloc": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_objc_msgSend$binaryMessenger": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_objc_msgSend$initWithName:": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_objc_msgSend$methodChannelWithName:binaryMessenger:": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_objc_msgSend$run": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      },
+      "_objc_opt_class": {
+        "n_desc": 0,
+        "ordinal": 0,
+        "provider": null,
+        "provider_weak_load": null,
+        "reference_to_weak_definition": false,
+        "weak_reference": false
+      }
+    }
+  },
+  "strict_exit": 0,
+  "verified_all_57_public_framework_exports": true
+}

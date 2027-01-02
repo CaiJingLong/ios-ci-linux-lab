@@ -15,3 +15,7 @@ The lab hybrid contains a genuine Mac-compiled Translation TU and remaining Linu
 ## Coherent PRODUCT native hybrid differential
 
 [New measured profile](coherent-product-native-differential/README.md): corrected Dart PRODUCT runtime and exact default AOT feature diagnostic, independent same-pin official comparison, Linux-generated unsigned package and one genuine Mac-compiled Translation TU. Historical v3 baseline and pure-Linux Translation frontier remain separate; no physical-device or GPU acceptance is claimed. See the profile's versioned SDK verification history for the exact outstanding check.
+
+## Coherent PRODUCT pure-Linux native differential
+
+[New measured 3-way pure-Linux profile](pure-linux-product-translation-native-differential/README.md) compares exact pinned stock, corrected native hybrid, and current pure-Linux source-derived Translation wrapper. All 3038 actual selected objects produced on Linux, strict link zero undefined/duplicate symbols, all 135 official exports present; genuine Apple SDK validation (Mac validation only) matched 924/924 actual provider names and strength. Both exact original App AOT default-path probes and unsigned IPA packages passed [separate static acceptance](pure-linux-product-translation-native-differential/history/acceptance/README.md). The source-derived wrapper is not the original stock Swift TU; physical iPhone/iPad, Translation and Metal GPU behavior remain untested. Earlier baseline/frontier/hybrid profiles are retained as historical evidence.

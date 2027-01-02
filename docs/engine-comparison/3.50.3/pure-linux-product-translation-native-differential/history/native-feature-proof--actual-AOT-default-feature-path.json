@@ -1,0 +1,568 @@
+{
+  "actual_function_instructions_executed": 102,
+  "actual_function_va": "0x6c5c44",
+  "actual_image_reads": [
+    {
+      "actual_bytes_hex": "00",
+      "function_instruction_va": "0x6c5cd0",
+      "image_va": "0xa77eab",
+      "source_mapping": "zero-fill Mach-O segment",
+      "symbol": "__ZN4dart29FLAG_experimental_shared_dataE"
+    },
+    {
+      "actual_bytes_hex": "00",
+      "function_instruction_va": "0x6c5e58",
+      "image_va": "0xa77e22",
+      "source_mapping": "zero-fill Mach-O segment",
+      "symbol": "__ZN4dart18FLAG_code_commentsE"
+    },
+    {
+      "actual_bytes_hex": "00",
+      "function_instruction_va": "0x6c5e88",
+      "image_va": "0xa77e23",
+      "source_mapping": "zero-fill Mach-O segment",
+      "symbol": "__ZN4dart28FLAG_dwarf_stack_traces_modeE"
+    }
+  ],
+  "actual_instruction_trace": [
+    {
+      "bytes": "ff0302d1",
+      "va": "0x6c5c44"
+    },
+    {
+      "bytes": "fd7b07a9",
+      "va": "0x6c5c48"
+    },
+    {
+      "bytes": "fdc30191",
+      "va": "0x6c5c4c"
+    },
+    {
+      "bytes": "e01f00f9",
+      "va": "0x6c5c50"
+    },
+    {
+      "bytes": "a1c31db8",
+      "va": "0x6c5c54"
+    },
+    {
+      "bytes": "a08300d1",
+      "va": "0x6c5c58"
+    },
+    {
+      "bytes": "a0031df8",
+      "va": "0x6c5c5c"
+    },
+    {
+      "bytes": "08088052",
+      "va": "0x6c5c60"
+    },
+    {
+      "bytes": "e10308aa",
+      "va": "0x6c5c64"
+    },
+    {
+      "bytes": "e0e5fe97",
+      "va": "0x6c5c68"
+    },
+    {
+      "bytes": "a0035df8",
+      "va": "0x6c5c6c"
+    },
+    {
+      "bytes": "211000f0",
+      "va": "0x6c5c70"
+    },
+    {
+      "bytes": "214c2d91",
+      "va": "0x6c5c74"
+    },
+    {
+      "bytes": "ace5fe97",
+      "va": "0x6c5c78"
+    },
+    {
+      "bytes": "a1c35db8",
+      "va": "0x6c5c7c"
+    },
+    {
+      "bytes": "28040071",
+      "va": "0x6c5c80"
+    },
+    {
+      "bytes": "080d0071",
+      "va": "0x6c5c84"
+    },
+    {
+      "bytes": "43000054",
+      "va": "0x6c5c88"
+    },
+    {
+      "bytes": "a08300d1",
+      "va": "0x6c5c90"
+    },
+    {
+      "bytes": "e01b00f9",
+      "va": "0x6c5c94"
+    },
+    {
+      "bytes": "211000f0",
+      "va": "0x6c5c98"
+    },
+    {
+      "bytes": "216c2d91",
+      "va": "0x6c5c9c"
+    },
+    {
+      "bytes": "a2e5fe97",
+      "va": "0x6c5ca0"
+    },
+    {
+      "bytes": "e01b40f9",
+      "va": "0x6c5ca4"
+    },
+    {
+      "bytes": "211000f0",
+      "va": "0x6c5ca8"
+    },
+    {
+      "bytes": "21902d91",
+      "va": "0x6c5cac"
+    },
+    {
+      "bytes": "9ee5fe97",
+      "va": "0x6c5cb0"
+    },
+    {
+      "bytes": "e01b40f9",
+      "va": "0x6c5cb4"
+    },
+    {
+      "bytes": "211000f0",
+      "va": "0x6c5cb8"
+    },
+    {
+      "bytes": "21b42d91",
+      "va": "0x6c5cbc"
+    },
+    {
+      "bytes": "9ae5fe97",
+      "va": "0x6c5cc0"
+    },
+    {
+      "bytes": "e01b40f9",
+      "va": "0x6c5cc4"
+    },
+    {
+      "bytes": "881d00d0",
+      "va": "0x6c5cc8"
+    },
+    {
+      "bytes": "08ad3a91",
+      "va": "0x6c5ccc"
+    },
+    {
+      "bytes": "0a014039",
+      "va": "0x6c5cd0"
+    },
+    {
+      "bytes": "291000f0",
+      "va": "0x6c5cd4"
+    },
+    {
+      "bytes": "290d2e91",
+      "va": "0x6c5cd8"
+    },
+    {
+      "bytes": "281000f0",
+      "va": "0x6c5cdc"
+    },
+    {
+      "bytes": "08d92d91",
+      "va": "0x6c5ce0"
+    },
+    {
+      "bytes": "4a010012",
+      "va": "0x6c5ce4"
+    },
+    {
+      "bytes": "4a010072",
+      "va": "0x6c5ce8"
+    },
+    {
+      "bytes": "0111899a",
+      "va": "0x6c5cec"
+    },
+    {
+      "bytes": "8ee5fe97",
+      "va": "0x6c5cf0"
+    },
+    {
+      "bytes": "a8c35db8",
+      "va": "0x6c5cf4"
+    },
+    {
+      "bytes": "08050071",
+      "va": "0x6c5cf8"
+    },
+    {
+      "bytes": "40000054",
+      "va": "0x6c5cfc"
+    },
+    {
+      "bytes": "41000014",
+      "va": "0x6c5d00"
+    },
+    {
+      "bytes": "e81f40f9",
+      "va": "0x6c5e04"
+    },
+    {
+      "bytes": "480200b4",
+      "va": "0x6c5e08"
+    },
+    {
+      "bytes": "881d00d0",
+      "va": "0x6c5e50"
+    },
+    {
+      "bytes": "08893891",
+      "va": "0x6c5e54"
+    },
+    {
+      "bytes": "0a014039",
+      "va": "0x6c5e58"
+    },
+    {
+      "bytes": "281000f0",
+      "va": "0x6c5e5c"
+    },
+    {
+      "bytes": "08153091",
+      "va": "0x6c5e60"
+    },
+    {
+      "bytes": "291000f0",
+      "va": "0x6c5e64"
+    },
+    {
+      "bytes": "29513091",
+      "va": "0x6c5e68"
+    },
+    {
+      "bytes": "4a010012",
+      "va": "0x6c5e6c"
+    },
+    {
+      "bytes": "4a010072",
+      "va": "0x6c5e70"
+    },
+    {
+      "bytes": "0111899a",
+      "va": "0x6c5e74"
+    },
+    {
+      "bytes": "a08300d1",
+      "va": "0x6c5e78"
+    },
+    {
+      "bytes": "2be5fe97",
+      "va": "0x6c5e7c"
+    },
+    {
+      "bytes": "881d00d0",
+      "va": "0x6c5e80"
+    },
+    {
+      "bytes": "088d3891",
+      "va": "0x6c5e84"
+    },
+    {
+      "bytes": "08014039",
+      "va": "0x6c5e88"
+    },
+    {
+      "bytes": "e81f00b9",
+      "va": "0x6c5e8c"
+    },
+    {
+      "bytes": "01000014",
+      "va": "0x6c5e90"
+    },
+    {
+      "bytes": "ea1f40b9",
+      "va": "0x6c5e94"
+    },
+    {
+      "bytes": "291000f0",
+      "va": "0x6c5e98"
+    },
+    {
+      "bytes": "29e93091",
+      "va": "0x6c5e9c"
+    },
+    {
+      "bytes": "281000f0",
+      "va": "0x6c5ea0"
+    },
+    {
+      "bytes": "08993091",
+      "va": "0x6c5ea4"
+    },
+    {
+      "bytes": "4a010012",
+      "va": "0x6c5ea8"
+    },
+    {
+      "bytes": "4a010072",
+      "va": "0x6c5eac"
+    },
+    {
+      "bytes": "0111899a",
+      "va": "0x6c5eb0"
+    },
+    {
+      "bytes": "a08300d1",
+      "va": "0x6c5eb4"
+    },
+    {
+      "bytes": "1ce5fe97",
+      "va": "0x6c5eb8"
+    },
+    {
+      "bytes": "05000014",
+      "va": "0x6c5ebc"
+    },
+    {
+      "bytes": "a08300d1",
+      "va": "0x6c5ed0"
+    },
+    {
+      "bytes": "e00b00f9",
+      "va": "0x6c5ed4"
+    },
+    {
+      "bytes": "211000f0",
+      "va": "0x6c5ed8"
+    },
+    {
+      "bytes": "21443191",
+      "va": "0x6c5edc"
+    },
+    {
+      "bytes": "12e5fe97",
+      "va": "0x6c5ee0"
+    },
+    {
+      "bytes": "e00b40f9",
+      "va": "0x6c5ee4"
+    },
+    {
+      "bytes": "211000f0",
+      "va": "0x6c5ee8"
+    },
+    {
+      "bytes": "21603191",
+      "va": "0x6c5eec"
+    },
+    {
+      "bytes": "0ee5fe97",
+      "va": "0x6c5ef0"
+    },
+    {
+      "bytes": "e00b40f9",
+      "va": "0x6c5ef4"
+    },
+    {
+      "bytes": "211000f0",
+      "va": "0x6c5ef8"
+    },
+    {
+      "bytes": "21743191",
+      "va": "0x6c5efc"
+    },
+    {
+      "bytes": "0ae5fe97",
+      "va": "0x6c5f00"
+    },
+    {
+      "bytes": "01000014",
+      "va": "0x6c5f04"
+    },
+    {
+      "bytes": "a08300d1",
+      "va": "0x6c5f08"
+    },
+    {
+      "bytes": "e00300f9",
+      "va": "0x6c5f0c"
+    },
+    {
+      "bytes": "5fe5fe97",
+      "va": "0x6c5f10"
+    },
+    {
+      "bytes": "e10300aa",
+      "va": "0x6c5f14"
+    },
+    {
+      "bytes": "e00340f9",
+      "va": "0x6c5f18"
+    },
+    {
+      "bytes": "e10700f9",
+      "va": "0x6c5f1c"
+    },
+    {
+      "bytes": "4de5fe97",
+      "va": "0x6c5f20"
+    },
+    {
+      "bytes": "e00740f9",
+      "va": "0x6c5f24"
+    },
+    {
+      "bytes": "fd7b47a9",
+      "va": "0x6c5f28"
+    },
+    {
+      "bytes": "ff030291",
+      "va": "0x6c5f2c"
+    },
+    {
+      "bytes": "c0035fd6",
+      "va": "0x6c5f30"
+    }
+  ],
+  "actual_text_buffer_call_arguments": [
+    {
+      "actual_instruction": "0x97fee5e0",
+      "call_va": "0x6c5c68",
+      "callee": "__ZN4dart10TextBufferC1El",
+      "callee_va": "0x67f3e8",
+      "hook_scope": "text-buffer management only; no feature or flag substitution"
+    },
+    {
+      "actual_argument_bytes": "product",
+      "actual_argument_va": "0x8ccb53",
+      "actual_instruction": "0x97fee5ac",
+      "call_va": "0x6c5c78",
+      "callee": "__ZN4dart14BaseTextBuffer9AddStringEPKc",
+      "callee_va": "0x67f328",
+      "hook_scope": "text-buffer management only; no feature or flag substitution"
+    },
+    {
+      "actual_argument_bytes": " no-asan",
+      "actual_argument_va": "0x8ccb5b",
+      "actual_instruction": "0x97fee5a2",
+      "call_va": "0x6c5ca0",
+      "callee": "__ZN4dart14BaseTextBuffer9AddStringEPKc",
+      "callee_va": "0x67f328",
+      "hook_scope": "text-buffer management only; no feature or flag substitution"
+    },
+    {
+      "actual_argument_bytes": " no-msan",
+      "actual_argument_va": "0x8ccb64",
+      "actual_instruction": "0x97fee59e",
+      "call_va": "0x6c5cb0",
+      "callee": "__ZN4dart14BaseTextBuffer9AddStringEPKc",
+      "callee_va": "0x67f328",
+      "hook_scope": "text-buffer management only; no feature or flag substitution"
+    },
+    {
+      "actual_argument_bytes": " no-tsan",
+      "actual_argument_va": "0x8ccb6d",
+      "actual_instruction": "0x97fee59a",
+      "call_va": "0x6c5cc0",
+      "callee": "__ZN4dart14BaseTextBuffer9AddStringEPKc",
+      "callee_va": "0x67f328",
+      "hook_scope": "text-buffer management only; no feature or flag substitution"
+    },
+    {
+      "actual_argument_bytes": " no-shared_data",
+      "actual_argument_va": "0x8ccb83",
+      "actual_instruction": "0x97fee58e",
+      "call_va": "0x6c5cf0",
+      "callee": "__ZN4dart14BaseTextBuffer9AddStringEPKc",
+      "callee_va": "0x67f328",
+      "hook_scope": "text-buffer management only; no feature or flag substitution"
+    },
+    {
+      "actual_argument_bytes": " no-code_comments",
+      "actual_argument_va": "0x8ccc14",
+      "actual_instruction": "0x97fee52b",
+      "call_va": "0x6c5e7c",
+      "callee": "__ZN4dart14BaseTextBuffer9AddStringEPKc",
+      "callee_va": "0x67f328",
+      "hook_scope": "text-buffer management only; no feature or flag substitution"
+    },
+    {
+      "actual_argument_bytes": " no-dwarf_stack_traces",
+      "actual_argument_va": "0x8ccc3a",
+      "actual_instruction": "0x97fee51c",
+      "call_va": "0x6c5eb8",
+      "callee": "__ZN4dart14BaseTextBuffer9AddStringEPKc",
+      "callee_va": "0x67f328",
+      "hook_scope": "text-buffer management only; no feature or flag substitution"
+    },
+    {
+      "actual_argument_bytes": " arm64",
+      "actual_argument_va": "0x8ccc51",
+      "actual_instruction": "0x97fee512",
+      "call_va": "0x6c5ee0",
+      "callee": "__ZN4dart14BaseTextBuffer9AddStringEPKc",
+      "callee_va": "0x67f328",
+      "hook_scope": "text-buffer management only; no feature or flag substitution"
+    },
+    {
+      "actual_argument_bytes": " ios",
+      "actual_argument_va": "0x8ccc58",
+      "actual_instruction": "0x97fee50e",
+      "call_va": "0x6c5ef0",
+      "callee": "__ZN4dart14BaseTextBuffer9AddStringEPKc",
+      "callee_va": "0x67f328",
+      "hook_scope": "text-buffer management only; no feature or flag substitution"
+    },
+    {
+      "actual_argument_bytes": " no-compressed-pointers",
+      "actual_argument_va": "0x8ccc5d",
+      "actual_instruction": "0x97fee50a",
+      "call_va": "0x6c5f00",
+      "callee": "__ZN4dart14BaseTextBuffer9AddStringEPKc",
+      "callee_va": "0x67f328",
+      "hook_scope": "text-buffer management only; no feature or flag substitution"
+    },
+    {
+      "actual_instruction": "0x97fee55f",
+      "call_va": "0x6c5f10",
+      "callee": "__ZN4dart10TextBuffer5StealEv",
+      "callee_va": "0x67f48c",
+      "hook_scope": "text-buffer management only; no feature or flag substitution"
+    },
+    {
+      "actual_instruction": "0x97fee54d",
+      "call_va": "0x6c5f20",
+      "callee": "__ZN4dart10TextBufferD1Ev",
+      "callee_va": "0x67f454",
+      "hook_scope": "text-buffer management only; no feature or flag substitution"
+    }
+  ],
+  "image_flags_never_overwritten": true,
+  "isolate_group_pointer": 0,
+  "observed_feature_string": "product no-asan no-msan no-tsan no-shared_data no-code_comments no-dwarf_stack_traces arm64 ios no-compressed-pointers",
+  "observed_feature_tokens": [
+    "product",
+    " no-asan",
+    " no-msan",
+    " no-tsan",
+    " no-shared_data",
+    " no-code_comments",
+    " no-dwarf_stack_traces",
+    " arm64",
+    " ios",
+    " no-compressed-pointers"
+  ],
+  "returned_to_original_caller_sentinel": true,
+  "snapshot_kind": 2,
+  "writes_only_scratch_stack": true
+}

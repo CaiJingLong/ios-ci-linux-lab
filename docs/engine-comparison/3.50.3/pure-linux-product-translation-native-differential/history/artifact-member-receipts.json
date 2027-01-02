@@ -1,0 +1,82 @@
+{
+  "actual-mac-wrapper-numeric-provider-facts.json": {
+    "bytes": 40478,
+    "sha256": "fcc4a2a09ef4e6a906c94509baadfb61200bb3426c453604ffe480c44fbffe5d"
+  },
+  "diagnostic-provider-contracts.json": {
+    "bytes": 35152,
+    "sha256": "8c825cea9cedc9a5af2288e768eadf1f9e54e7d720577da6d2637112ac94d6a3"
+  },
+  "coherent-product-summary.json": {
+    "bytes": 13649,
+    "sha256": "c74816f6cb79e4e35822222f4259beadfa10ff36cc797e8070558181533a41d9"
+  },
+  "exact-cabi-replacements.json": {
+    "bytes": 13862,
+    "sha256": "80a07b33e8c506d84764d894b453e5fbde2bcf8100bb97c20cbf1224922cd7c4"
+  },
+  "native-PRODUCT-pure-linux-diagnostic.dylib": {
+    "bytes": 17586744,
+    "sha256": "ac1655f69c661e9b468ef26912249a548aebacaeb98b6dcd535d2739eb6f0fe9"
+  },
+  "native-actual-macho.json": {
+    "bytes": 82131,
+    "sha256": "2cefe8e24c865ab08ef2e819c796c8ceb51e803d9219477a1b349a3213ccb706"
+  },
+  "native-command.json": {
+    "bytes": 3742,
+    "sha256": "6df0edbfa47b482969f026b3ffb3c7706742d24aaba3c5e1039e9622978285c9"
+  },
+  "native-feature-proof/actual-AOT-default-feature-path.json": {
+    "bytes": 12041,
+    "sha256": "ec14360e67fd241b641c5d0b0614950f753049ee1cad9b12899ba6419dc7de90"
+  },
+  "native-feature-proof/actual-app-snapshot-feature-header.json": {
+    "bytes": 1034,
+    "sha256": "c0045d0532ecf07d75fbc94e8597ba20d4c94cb01699ec4a303f19d6ae670fb3"
+  },
+  "native-feature-proof/negative-JIT-feature-path.json": {
+    "bytes": 17052,
+    "sha256": "2675d38e0edc9d2fb0b131cd0e9226002e1ce083860356b9efc33c34ffa46708"
+  },
+  "native-feature-proof/result.json": {
+    "bytes": 1936,
+    "sha256": "328c817ca08e2705f660d5662f58b71bb269376e4f5fc3b8f22a78255c44a191"
+  },
+  "native-link-receipt.json": {
+    "bytes": 9973,
+    "sha256": "677230c5d0f67f0c35ecc1b1415857e3ab54208615d9bc45339889f7c8075f5e"
+  },
+  "native-selection-receipt.json": {
+    "bytes": 1021444,
+    "sha256": "2c5a6e19a55700ceb74660a4afea9c5142d2e8f4768986eed7e3892dfed788dc"
+  },
+  "native-snapshot-call-proof.json": {
+    "bytes": 14092,
+    "sha256": "f796e75695a63e34622414f32d2be61ab0c030237cc4ebc72bbf9c32c4938092"
+  },
+  "native.link.log": {
+    "bytes": 9484,
+    "sha256": "f421df3654cb0c312f2fff2974d429118e0d75da8bfaaf66de8c90907cd5566c"
+  },
+  "native.map": {
+    "bytes": 11425255,
+    "sha256": "4e7d1cc85bd3c412ba9bd560222898024deb1ed622038c02a925b9d516ed9e22"
+  },
+  "production-ordered-filelist.rsp": {
+    "bytes": 200411,
+    "sha256": "7ef695e8fb7e6e253bb91d3a764931e275cd4e774894269321bc190d5ea2ac14"
+  },
+  "pure-linux-translation-objects.json": {
+    "bytes": 18331,
+    "sha256": "67a2fac48fb3cb40dde89513784eab0a959fcab91c877ef0a91637db846f6216"
+  },
+  "pure-production-ordered-filelist.rsp": {
+    "bytes": 200599,
+    "sha256": "77f75b5d0e35fb2bb23402b94e5399e9812e0fcd88b24e0196627ebc28988899"
+  },
+  "raw-product-features-proof.json": {
+    "bytes": 633,
+    "sha256": "fb1f612225391f171fe1ddd057d41c059da7c17d7a154983eff48484356fea78"
+  }
+}

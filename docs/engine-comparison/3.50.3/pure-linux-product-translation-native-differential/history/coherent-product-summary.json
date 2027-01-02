@@ -1,0 +1,412 @@
+{
+  "status": "pure-Linux native source-derived diagnostic; no full runtime acceptance",
+  "exact_product_objects": 604,
+  "fresh_graph_slots": 3038,
+  "production_slots": 3034,
+  "actual_selected_with_wrapper_support": 3038,
+  "actual_mac_object_slots": 0,
+  "excluded_compute_test_slots": [
+    "obj/BUILD_DIR/gen/flutter/impeller/renderer/mtl/embed_mtl_compute_shaders.compute_shaders.o",
+    "obj/BUILD_DIR/gen/flutter/impeller/renderer/reflect_mtl_compute_shaders.compute_3d_test.comp.o",
+    "obj/BUILD_DIR/gen/flutter/impeller/renderer/reflect_mtl_compute_shaders.prefix_sum_test.comp.o",
+    "obj/BUILD_DIR/gen/flutter/impeller/renderer/reflect_mtl_compute_shaders.threadgroup_sizing_test.comp.o"
+  ],
+  "latest_port_overlays": [
+    "obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/ConnectionCollection.o",
+    "obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/UIPressProxy.o",
+    "obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/TranslateViewController.o",
+    "obj/BUILD_DIR/gen/flutter/impeller/entity/mtl/embed_mtl_entity_shaders.entity_shaders.o",
+    "obj/BUILD_DIR/gen/flutter/impeller/entity/mtl/embed_mtl_modern_entity_shaders.modern_shaders.o",
+    "obj/BUILD_DIR/gen/flutter/impeller/entity/mtl/embed_mtl_framebuffer_blend_entity_shaders.framebuffer_blend_shaders.o",
+    "obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/AccessibilityFeatures.o"
+  ],
+  "exact_cabi_replacements": [
+    "obj/flutter/third_party/dart/runtime/bin/common_embedder_dart_io.platform_macos.o",
+    "obj/flutter/third_party/dart/runtime/bin/libdart_builtin.fdutils_macos.o",
+    "obj/flutter/third_party/dart/runtime/bin/libdart_builtin.file_macos.o",
+    "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.os_macos.o",
+    "obj/flutter/third_party/icu/source/common/icuuc.putil.o",
+    "obj/flutter/third_party/icu/source/common/icuuc.umapfile.o"
+  ],
+  "source_audit_caveat": {
+    "strict_users": 182,
+    "unknown_MG": 40,
+    "actual_native_audit": 337,
+    "actual_vm_core_debug_hits": 0,
+    "actual_dart_core_cpp_undefined_candidates": 0,
+    "source_port_artifacts": 24
+  },
+  "profile_reports": [
+    {
+      "mode": "native",
+      "exit": 0,
+      "undefined": [],
+      "duplicates": [],
+      "other_errors": [],
+      "scope": "actual pure-Linux source-derived PRODUCT strict diagnostic; genuine Apple SDK validation of wrapper only; no device runtime",
+      "bytes": 17586744,
+      "sha256": "ac1655f69c661e9b468ef26912249a548aebacaeb98b6dcd535d2739eb6f0fe9",
+      "required_official_exports_count": 135,
+      "missing_official_exports": [],
+      "actual_exports": 174,
+      "actual_Dart_C_exports": [],
+      "actual_system_imports": 924,
+      "unexpected_observed_provider_imports": {},
+      "shader": {
+        "entity": {
+          "sha256": "a7110ca7d3d6ab0b4a5b9dc0263a631a0f666b69b8bee96ac97c2bf7d82170b2",
+          "bytes": 225117,
+          "entries": 57,
+          "data_symbol": "0x999aa8",
+          "length_symbol": "0x9d0a08"
+        },
+        "modern": {
+          "sha256": "61eca254c9bf3724eb414085af92ad848a8bb8a5ce18d136d6127a73de7d5ee4",
+          "bytes": 30954,
+          "entries": 5,
+          "data_symbol": "0x9d3508",
+          "length_symbol": "0x9dadf8"
+        },
+        "framebuffer_blend": {
+          "sha256": "262a6a329a15ee95c29dedf0f8426db8fce4d4b9ce09f88570674a11e9fd3381",
+          "bytes": 10992,
+          "entries": 2,
+          "data_symbol": "0x9d0a10",
+          "length_symbol": "0x9d3500"
+        }
+      },
+      "features": {
+        "actual_features_product_reference": true,
+        "actual_features_release_reference": false,
+        "actual_verify_features_calls_features": true,
+        "actual_read_program_calls_verify": true,
+        "actual_features_calls_add_string": true,
+        "actual_snapshot_hash_offsets": [
+          9278404
+        ],
+        "actual_app_full_features_header": "6b959e9909a17b8e29b0663a6d99e646product no-asan no-msan no-tsan no-shared_data no-code_comments no-dwarf_stack_traces arm64 ios no-compressed-pointers",
+        "details": {
+          "features": [
+            {
+              "name": "__ZN4dart4Dart14FeaturesStringEPNS_12IsolateGroupENS_8Snapshot4KindE",
+              "start": "0x6c5c44",
+              "calls": [
+                {
+                  "pc": "0x6c5c68",
+                  "target": "0x67f3e8",
+                  "word": "97fee5e0"
+                },
+                {
+                  "pc": "0x6c5c78",
+                  "target": "0x67f328",
+                  "word": "97fee5ac"
+                },
+                {
+                  "pc": "0x6c5ca0",
+                  "target": "0x67f328",
+                  "word": "97fee5a2"
+                },
+                {
+                  "pc": "0x6c5cb0",
+                  "target": "0x67f328",
+                  "word": "97fee59e"
+                },
+                {
+                  "pc": "0x6c5cc0",
+                  "target": "0x67f328",
+                  "word": "97fee59a"
+                },
+                {
+                  "pc": "0x6c5cf0",
+                  "target": "0x67f328",
+                  "word": "97fee58e"
+                },
+                {
+                  "pc": "0x6c5d30",
+                  "target": "0x67f328",
+                  "word": "97fee57e"
+                },
+                {
+                  "pc": "0x6c5d6c",
+                  "target": "0x67f328",
+                  "word": "97fee56f"
+                },
+                {
+                  "pc": "0x6c5da4",
+                  "target": "0x67f328",
+                  "word": "97fee561"
+                },
+                {
+                  "pc": "0x6c5ddc",
+                  "target": "0x67f328",
+                  "word": "97fee553"
+                },
+                {
+                  "pc": "0x6c5dec",
+                  "target": "0x67f328",
+                  "word": "97fee54f"
+                },
+                {
+                  "pc": "0x6c5dfc",
+                  "target": "0x67f328",
+                  "word": "97fee54b"
+                },
+                {
+                  "pc": "0x6c5e34",
+                  "target": "0x67f328",
+                  "word": "97fee53d"
+                },
+                {
+                  "pc": "0x6c5e7c",
+                  "target": "0x67f328",
+                  "word": "97fee52b"
+                },
+                {
+                  "pc": "0x6c5eb8",
+                  "target": "0x67f328",
+                  "word": "97fee51c"
+                },
+                {
+                  "pc": "0x6c5ee0",
+                  "target": "0x67f328",
+                  "word": "97fee512"
+                },
+                {
+                  "pc": "0x6c5ef0",
+                  "target": "0x67f328",
+                  "word": "97fee50e"
+                },
+                {
+                  "pc": "0x6c5f00",
+                  "target": "0x67f328",
+                  "word": "97fee50a"
+                },
+                {
+                  "pc": "0x6c5f10",
+                  "target": "0x67f48c",
+                  "word": "97fee55f"
+                },
+                {
+                  "pc": "0x6c5f20",
+                  "target": "0x67f454",
+                  "word": "97fee54d"
+                }
+              ],
+              "literals": [
+                {
+                  "pc": "0x6c5c70",
+                  "add_pc": "0x6c5c74",
+                  "literal_va": "0x8ccb53",
+                  "literal": "product",
+                  "instruction_words": [
+                    "f0001021",
+                    "912d4c21"
+                  ]
+                }
+              ]
+            }
+          ],
+          "verify": [
+            {
+              "name": "__ZN4dart20SnapshotHeaderReader14VerifyFeaturesEPNS_12IsolateGroupE",
+              "start": "0x6a4ed8",
+              "calls": [
+                {
+                  "pc": "0x6a4f08",
+                  "target": "0x6c5c44",
+                  "word": "9400834f"
+                },
+                {
+                  "pc": "0x6a4f10",
+                  "target": "0x880030",
+                  "word": "94076c48"
+                },
+                {
+                  "pc": "0x6a4f2c",
+                  "target": "0x680a24",
+                  "word": "97ff6ebe"
+                },
+                {
+                  "pc": "0x6a4f84",
+                  "target": "0x680a20",
+                  "word": "97ff6ea7"
+                },
+                {
+                  "pc": "0x6a4fd4",
+                  "target": "0x880bdc",
+                  "word": "94076f02"
+                },
+                {
+                  "pc": "0x6a4ff8",
+                  "target": "0x68098c",
+                  "word": "97ff6e65"
+                },
+                {
+                  "pc": "0x6a5024",
+                  "target": "0x680ac0",
+                  "word": "97ff6ea7"
+                },
+                {
+                  "pc": "0x6a502c",
+                  "target": "0x880504",
+                  "word": "94076d36"
+                },
+                {
+                  "pc": "0x6a5034",
+                  "target": "0x880504",
+                  "word": "94076d34"
+                },
+                {
+                  "pc": "0x6a503c",
+                  "target": "0x680a20",
+                  "word": "97ff6e79"
+                },
+                {
+                  "pc": "0x6a5050",
+                  "target": "0x880504",
+                  "word": "94076d2d"
+                },
+                {
+                  "pc": "0x6a5084",
+                  "target": "0x88003c",
+                  "word": "94076bee"
+                }
+              ],
+              "literals": []
+            }
+          ],
+          "read": [
+            {
+              "name": "__ZN4dart18FullSnapshotReader19ReadProgramSnapshotEv",
+              "start": "0x6a6630",
+              "calls": [
+                {
+                  "pc": "0x6a66a0",
+                  "target": "0x6a4d60",
+                  "word": "97fff9b0"
+                },
+                {
+                  "pc": "0x6a66bc",
+                  "target": "0x6a4ed8",
+                  "word": "97fffa07"
+                },
+                {
+                  "pc": "0x6a6710",
+                  "target": "0x6a26d4",
+                  "word": "97ffeff1"
+                },
+                {
+                  "pc": "0x6a672c",
+                  "target": "0x6e045c",
+                  "word": "9400e74c"
+                },
+                {
+                  "pc": "0x6a6764",
+                  "target": "0x6a29b4",
+                  "word": "97fff094"
+                },
+                {
+                  "pc": "0x6a677c",
+                  "target": "0x6d2578",
+                  "word": "9400af7f"
+                },
+                {
+                  "pc": "0x6a67c8",
+                  "target": "0x6dab24",
+                  "word": "9400d0d7"
+                },
+                {
+                  "pc": "0x6a67e4",
+                  "target": "0x6dab24",
+                  "word": "9400d0d0"
+                },
+                {
+                  "pc": "0x6a6818",
+                  "target": "0x6a5484",
+                  "word": "97fffb1b"
+                },
+                {
+                  "pc": "0x6a6848",
+                  "target": "0x68266c",
+                  "word": "97ff6f89"
+                },
+                {
+                  "pc": "0x6a6878",
+                  "target": "0x6a6a90",
+                  "word": "94000086"
+                },
+                {
+                  "pc": "0x6a69bc",
+                  "target": "0x6d2214",
+                  "word": "9400ae16"
+                },
+                {
+                  "pc": "0x6a69dc",
+                  "target": "0x6d2230",
+                  "word": "9400ae15"
+                },
+                {
+                  "pc": "0x6a69f8",
+                  "target": "0x6c1150",
+                  "word": "940069d6"
+                },
+                {
+                  "pc": "0x6a6a38",
+                  "target": "0x87cb8",
+                  "word": "97e784a0"
+                },
+                {
+                  "pc": "0x6a6a44",
+                  "target": "0x7a3560",
+                  "word": "9403f2c7"
+                },
+                {
+                  "pc": "0x6a6a64",
+                  "target": "0x6e0c28",
+                  "word": "9400e871"
+                },
+                {
+                  "pc": "0x6a6a6c",
+                  "target": "0x6a2604",
+                  "word": "97ffeee6"
+                }
+              ],
+              "literals": []
+            }
+          ],
+          "add": [
+            {
+              "name": "__ZN4dart14BaseTextBuffer9AddStringEPKc",
+              "start": "0x67f328",
+              "calls": [
+                {
+                  "pc": "0x67f340",
+                  "target": "0x880030",
+                  "word": "9408033c"
+                },
+                {
+                  "pc": "0x67f3b8",
+                  "target": "0x880024",
+                  "word": "9408031b"
+                }
+              ],
+              "literals": []
+            }
+          ],
+          "version": [
+            {
+              "name": "__ZN4dart7Version14SnapshotStringEv",
+              "start": "0x853910",
+              "calls": [],
+              "literals": []
+            }
+          ]
+        },
+        "runtime_features_suffix_not_executed": true
+      },
+      "class_table_six_columns_observed": false,
+      "static_product_gate": true
+    }
+  ],
+  "no_real_device_test": true
+}
