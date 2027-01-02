@@ -1,0 +1,23 @@
+name: Translation exact public call ownership and numeric values (Apple-local facts)
+on:
+  push:
+    branches: [engine-3503-translation-public-semantics-facts]
+    paths: [".github/workflows/engine-3503-translation-public-semantics-facts.yml", "engine-3503-translation-public-semantics-facts/**"]
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: macos-26
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Measure numeric optional values, own callback ABI and public call ownership
+        run: bash engine-3503-translation-public-semantics-facts/probe.sh
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: translation-public-semantics-factual-json
+          path: lab-output/translation-public-semantics-facts/*.json
+          retention-days: 90
