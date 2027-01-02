@@ -1,0 +1,39 @@
+name: Flutter 3.50.3 corrected PRODUCT graph dependency followup only
+on:
+  push:
+    branches: [engine-3503-product-dependency-followup-r1]
+    paths: ['.github/workflows/engine-3503-product-dependency-followup-r1.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  dependency-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Restore exact original generated schema headers only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18241619862/zip" > "$RUNNER_TEMP/actual-schema.zip"
+          echo "bc7d3e08be0a46db4045ceffc35c48ee1849fef4497ea1d59f719731124cd95e  $RUNNER_TEMP/actual-schema.zip" | sha256sum -c
+          mkdir -p "$RUNNER_TEMP/actual-schema"
+          for n in runtime_stage_flatbuffers.h runtime_stage_types_flatbuffers.h; do
+            unzip -p "$RUNNER_TEMP/actual-schema.zip" "generated-schema-headers/$n" > "$RUNNER_TEMP/actual-schema/$n"
+          done
+      - name: Exact corrected graph, public source scan and dependency-only clang
+        run: |
+          bash -n scripts/linux-engine-gn-product-dependency-followup.sh
+          python3 -m py_compile engine-3503-product-dependency-followup-r1/audit.py
+          bash scripts/linux-engine-gn-product-dependency-followup.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: flutter3503-product-dependency-followup-no-object-compilation
+          path: lab-output/engine-3503-product-dependency-followup-r1/
+          retention-days: 30
+          if-no-files-found: warn
+          compression-level: 6
