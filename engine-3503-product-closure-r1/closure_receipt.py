@@ -18,7 +18,19 @@ def commands(p):
   d[path]={'sha256':sha(line.encode()),'defines':[x for x in a if x.startswith('-D')]}
  return d,sha(raw)
 d,dh=commands(out/'product-dart-commands.txt');f,fh=commands(out/'product-framework-commands.txt')
-assert dh==cfg['expected_product_dart_commands_sha256'] and fh==cfg['expected_product_framework_commands_sha256'],(dh,fh)
+# GN injects wall-clock values into exactly two Swift commands.
+# Preserve raw evidence and reconstruct only the known prior prefix for exact
+# reference hash comparison; do not normalize source paths or any compiler flag.
+import re
+raw=(out/'product-framework-commands.txt').read_bytes()
+pattern=rb'(?m)^TOOL_VERSION=(\d+) JSON_VERSION=(\d+) (?=/usr/bin/python3 ../../build/toolchain/darwin/swiftc\.py -module-name InternalFlutterSwift(?:Common)? )'
+matches=list(re.finditer(pattern,raw))
+assert len(matches)==2 and all(m[1]==m[2] for m in matches)
+assert len({m[1] for m in matches})==1
+canonical,count=re.subn(pattern,b'TOOL_VERSION=1798863907 JSON_VERSION=1798863907 ',raw)
+canonical_hash=sha(canonical)
+assert count==2 and dh==cfg['expected_product_dart_commands_sha256'] and canonical_hash==cfg['expected_product_framework_commands_sha256'],(dh,fh,canonical_hash)
+(out/'product-command-hash-equivalence.json').write_text(json.dumps({'raw_framework_sha256':fh,'reference_reconstructed_sha256':canonical_hash,'raw_dart_sha256':dh,'normalized_version_fields':2*count,'matched_swift_rows':count,'actual_tool_json_version':matches[0][1].decode(),'prior_tool_json_version':'1798863907','prior_failed_run':53248750978},indent=2)+'\n')
 changed=cfg['changed_dart_commands'];unchanged=set(cfg['unchanged_dart_commands']);removed=set(cfg['removed_dart_targets'])
 assert len(d)==495 and set(d)==set(changed)|unchanged and not removed&set(d)
 assert all(d[k]['sha256']==v for k,v in changed.items())
