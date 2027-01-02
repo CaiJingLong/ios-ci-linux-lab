@@ -1,0 +1,27 @@
+name: Older PRODUCT artifact-only unaffected object and Swift bridge reuse audit
+on:
+  push:
+    branches: [engine-3479-product-reuse-audit-r1]
+    paths: ['.github/workflows/engine-3479-product-reuse-audit-r1.yml','engine-3479-product-reuse-audit/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reuse-proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify old release payload and corrected graph; audit only (no compilation/link)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine-3479-product-reuse-audit/audit.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: engine-3479-product-reuse-audit-r1
+          path: lab-output/product-reuse-audit/
+          if-no-files-found: warn
+          retention-days: 30
