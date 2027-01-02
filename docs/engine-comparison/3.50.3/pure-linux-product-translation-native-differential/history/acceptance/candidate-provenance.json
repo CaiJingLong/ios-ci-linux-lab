@@ -1,0 +1,214 @@
+{
+  "15_other_ipa_files_byte_and_mode_identical": true,
+  "actual_AOT_default_features_exact_match": true,
+  "actual_AOT_sha256": "f69e82684bd9f9fbddae55b86f3cda1f1e7d480a4043ea83b873770cc424f4b2",
+  "actual_binary_uuids": {
+    "Frameworks/App.framework/App": {
+      "sha256": "f69e82684bd9f9fbddae55b86f3cda1f1e7d480a4043ea83b873770cc424f4b2",
+      "uuid": "4E625F26-D364-571B-7FBF-2A7B99702B84"
+    },
+    "Frameworks/Flutter.framework/Flutter": {
+      "sha256": "ac1655f69c661e9b468ef26912249a548aebacaeb98b6dcd535d2739eb6f0fe9",
+      "uuid": "4C4C44D7-5555-3144-A117-CBA8D10E189F"
+    },
+    "Runner": {
+      "sha256": "25c11f00ef93ad964e3d9a74cf514649fa4e1fa727e22ccc931559cba0f3998d",
+      "uuid": "4C4C4430-5555-3144-A124-F15AD6F2ADC9"
+    }
+  },
+  "actual_final_link_artifact": 18452412813,
+  "actual_final_link_run": 53265928285,
+  "actual_runner_imports_resolved_by_new_public_exports": [
+    "_OBJC_CLASS_$_FlutterAppDelegate",
+    "_OBJC_CLASS_$_FlutterSceneDelegate",
+    "_OBJC_CLASS_$_FlutterViewController",
+    "_OBJC_METACLASS_$_FlutterSceneDelegate"
+  ],
+  "actual_runner_sha256": "25c11f00ef93ad964e3d9a74cf514649fa4e1fa727e22ccc931559cba0f3998d",
+  "archives": {
+    "PureLinuxFlutter-PRODUCT-native-unsigned.ipa": {
+      "bytes": 6996803,
+      "sha256": "accc5d15eeee67b4d3293680905a44c7d1f52b48483d506877479d22d5a32ca6"
+    },
+    "pure-linux-flutter-3.50.3-ios-arm64-product-native-diagnostic.tar.gz": {
+      "bytes": 5991161,
+      "sha256": "2c56eeebd29ccdd3afe105d7bb867af0c2354b43404181f093a1201e93844875"
+    }
+  },
+  "engine_revision": "95122026668d749d712dbdb069255e7385e5029f",
+  "exact_previous_source_resources_unchanged": [
+    "Flutter.framework/Headers/Flutter.h",
+    "Flutter.framework/Headers/FlutterAppDelegate.h",
+    "Flutter.framework/Headers/FlutterBinaryMessenger.h",
+    "Flutter.framework/Headers/FlutterCallbackCache.h",
+    "Flutter.framework/Headers/FlutterChannels.h",
+    "Flutter.framework/Headers/FlutterCodecs.h",
+    "Flutter.framework/Headers/FlutterDartProject.h",
+    "Flutter.framework/Headers/FlutterEngine.h",
+    "Flutter.framework/Headers/FlutterEngineGroup.h",
+    "Flutter.framework/Headers/FlutterHeadlessDartRunner.h",
+    "Flutter.framework/Headers/FlutterHourFormat.h",
+    "Flutter.framework/Headers/FlutterMacros.h",
+    "Flutter.framework/Headers/FlutterPlatformViews.h",
+    "Flutter.framework/Headers/FlutterPlugin.h",
+    "Flutter.framework/Headers/FlutterPluginAppLifeCycleDelegate.h",
+    "Flutter.framework/Headers/FlutterSceneDelegate.h",
+    "Flutter.framework/Headers/FlutterSceneLifeCycle.h",
+    "Flutter.framework/Headers/FlutterTexture.h",
+    "Flutter.framework/Headers/FlutterViewController.h",
+    "Flutter.framework/Info.plist",
+    "Flutter.framework/Modules/module.modulemap",
+    "Flutter.framework/PrivacyInfo.xcprivacy",
+    "Flutter.framework/icudtl.dat"
+  ],
+  "framework_sha256": "ac1655f69c661e9b468ef26912249a548aebacaeb98b6dcd535d2739eb6f0fe9",
+  "ipa_files": {
+    "Frameworks/App.framework/App": {
+      "bytes": 2508304,
+      "mode": "0o755",
+      "sha256": "f69e82684bd9f9fbddae55b86f3cda1f1e7d480a4043ea83b873770cc424f4b2"
+    },
+    "Frameworks/App.framework/Info.plist": {
+      "bytes": 733,
+      "mode": "0o644",
+      "sha256": "ef037b913ba401138ca431f61e31de9a45a9fc9f650adf1d88ca76464d65f65f"
+    },
+    "Frameworks/App.framework/flutter_assets/.last_build_id": {
+      "bytes": 32,
+      "mode": "0o644",
+      "sha256": "37b7ba13668e8e083ad89dfb0910e251a8fc1667c30fee6425d57ba2bd3ffe6e"
+    },
+    "Frameworks/App.framework/flutter_assets/AssetManifest.bin": {
+      "bytes": 45,
+      "mode": "0o644",
+      "sha256": "b32ce1ebcefacb6d2f74cd20ee5fef418b3dee3a1b4f28e57cb1ff9cdadcd88a"
+    },
+    "Frameworks/App.framework/flutter_assets/FontManifest.json": {
+      "bytes": 2,
+      "mode": "0o644",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Frameworks/App.framework/flutter_assets/NOTICES.Z": {
+      "bytes": 101845,
+      "mode": "0o644",
+      "sha256": "f3c6cee8e40b306df9e58ffa2bfae0abe34f0cd93c5cb7c1d0f0d23bfd808ca5"
+    },
+    "Frameworks/App.framework/flutter_assets/NativeAssetsManifest.json": {
+      "bytes": 45,
+      "mode": "0o644",
+      "sha256": "9548a31e4a048135c1d94f919328bfb62ae2c7bb3cab96557c7941daa97776cb"
+    },
+    "Frameworks/App.framework/flutter_assets/assets/lab.txt": {
+      "bytes": 62,
+      "mode": "0o644",
+      "sha256": "4d56a5293d8c4f16ee8e30edbde8ae47c04a202b42d19ab93743c6ec5e128df2"
+    },
+    "Frameworks/App.framework/flutter_assets/shaders/ink_sparkle.frag": {
+      "bytes": 21784,
+      "mode": "0o644",
+      "sha256": "21975d71de6c4a6ef89eee193565b8d5583136ba5810565dbea3b4556fd70274"
+    },
+    "Frameworks/App.framework/flutter_assets/shaders/stretch_effect.frag": {
+      "bytes": 17616,
+      "mode": "0o644",
+      "sha256": "bc7599dbbbaab310efe41520574138d21fb18a88c8fe4495ed79315309336f6f"
+    },
+    "Frameworks/Flutter.framework/Flutter": {
+      "bytes": 17586744,
+      "mode": "0o755",
+      "sha256": "ac1655f69c661e9b468ef26912249a548aebacaeb98b6dcd535d2739eb6f0fe9"
+    },
+    "Frameworks/Flutter.framework/Info.plist": {
+      "bytes": 1078,
+      "mode": "0o644",
+      "sha256": "e64bd27aaeb54344362900cf943e2626d2bd03601ba32570c156935ad6583105"
+    },
+    "Frameworks/Flutter.framework/PrivacyInfo.xcprivacy": {
+      "bytes": 845,
+      "mode": "0o644",
+      "sha256": "9f95d7e7862a4b56b66ed926bd6d622d2a6545a827d19847278b438d571d4212"
+    },
+    "Frameworks/Flutter.framework/icudtl.dat": {
+      "bytes": 864880,
+      "mode": "0o644",
+      "sha256": "325a86063d26334c2eabe1743cea073b612540fbf3d8fc2ef0b5708e3763a8c7"
+    },
+    "Info.plist": {
+      "bytes": 1514,
+      "mode": "0o644",
+      "sha256": "ba8719622b099eb05fb524c6c1f9fa1cee081936ce22ada3ddbf7340584d494a"
+    },
+    "Runner": {
+      "bytes": 67704,
+      "mode": "0o755",
+      "sha256": "25c11f00ef93ad964e3d9a74cf514649fa4e1fa727e22ccc931559cba0f3998d"
+    }
+  },
+  "mac_SDK_validation_separate_job": true,
+  "mac_Translation_only": false,
+  "only_changed_ipa_path": "Frameworks/Flutter.framework/Flutter",
+  "physical_runtime_verified": false,
+  "prior_runner_verified_strict_link": true,
+  "public_57_exports_verified": [
+    "_FlutterEndOfEventStream",
+    "_FlutterMethodNotImplemented",
+    "_FlutterSemanticsUpdateNotification",
+    "_OBJC_CLASS_$_FlutterAppDelegate",
+    "_OBJC_CLASS_$_FlutterBasicMessageChannel",
+    "_OBJC_CLASS_$_FlutterBinaryCodec",
+    "_OBJC_CLASS_$_FlutterCallbackCache",
+    "_OBJC_CLASS_$_FlutterCallbackInformation",
+    "_OBJC_CLASS_$_FlutterDartProject",
+    "_OBJC_CLASS_$_FlutterEngine",
+    "_OBJC_CLASS_$_FlutterEngineGroup",
+    "_OBJC_CLASS_$_FlutterEngineGroupOptions",
+    "_OBJC_CLASS_$_FlutterError",
+    "_OBJC_CLASS_$_FlutterEventChannel",
+    "_OBJC_CLASS_$_FlutterHeadlessDartRunner",
+    "_OBJC_CLASS_$_FlutterJSONMessageCodec",
+    "_OBJC_CLASS_$_FlutterJSONMethodCodec",
+    "_OBJC_CLASS_$_FlutterMethodCall",
+    "_OBJC_CLASS_$_FlutterMethodChannel",
+    "_OBJC_CLASS_$_FlutterPluginAppLifeCycleDelegate",
+    "_OBJC_CLASS_$_FlutterPluginSceneLifeCycleDelegate",
+    "_OBJC_CLASS_$_FlutterSceneDelegate",
+    "_OBJC_CLASS_$_FlutterStandardMessageCodec",
+    "_OBJC_CLASS_$_FlutterStandardMethodCodec",
+    "_OBJC_CLASS_$_FlutterStandardReader",
+    "_OBJC_CLASS_$_FlutterStandardReaderWriter",
+    "_OBJC_CLASS_$_FlutterStandardTypedData",
+    "_OBJC_CLASS_$_FlutterStandardWriter",
+    "_OBJC_CLASS_$_FlutterStringCodec",
+    "_OBJC_CLASS_$_FlutterViewController",
+    "_OBJC_METACLASS_$_FlutterAppDelegate",
+    "_OBJC_METACLASS_$_FlutterBasicMessageChannel",
+    "_OBJC_METACLASS_$_FlutterBinaryCodec",
+    "_OBJC_METACLASS_$_FlutterCallbackCache",
+    "_OBJC_METACLASS_$_FlutterCallbackInformation",
+    "_OBJC_METACLASS_$_FlutterDartProject",
+    "_OBJC_METACLASS_$_FlutterEngine",
+    "_OBJC_METACLASS_$_FlutterEngineGroup",
+    "_OBJC_METACLASS_$_FlutterEngineGroupOptions",
+    "_OBJC_METACLASS_$_FlutterError",
+    "_OBJC_METACLASS_$_FlutterEventChannel",
+    "_OBJC_METACLASS_$_FlutterHeadlessDartRunner",
+    "_OBJC_METACLASS_$_FlutterJSONMessageCodec",
+    "_OBJC_METACLASS_$_FlutterJSONMethodCodec",
+    "_OBJC_METACLASS_$_FlutterMethodCall",
+    "_OBJC_METACLASS_$_FlutterMethodChannel",
+    "_OBJC_METACLASS_$_FlutterPluginAppLifeCycleDelegate",
+    "_OBJC_METACLASS_$_FlutterPluginSceneLifeCycleDelegate",
+    "_OBJC_METACLASS_$_FlutterSceneDelegate",
+    "_OBJC_METACLASS_$_FlutterStandardMessageCodec",
+    "_OBJC_METACLASS_$_FlutterStandardMethodCodec",
+    "_OBJC_METACLASS_$_FlutterStandardReader",
+    "_OBJC_METACLASS_$_FlutterStandardReaderWriter",
+    "_OBJC_METACLASS_$_FlutterStandardTypedData",
+    "_OBJC_METACLASS_$_FlutterStandardWriter",
+    "_OBJC_METACLASS_$_FlutterStringCodec",
+    "_OBJC_METACLASS_$_FlutterViewController"
+  ],
+  "pure_linux_source_derived_translation_wrapper": true,
+  "runner_not_rebuilt_or_relinked_in_this_lane": true,
+  "scope": "native PRODUCT pure-Linux unsigned candidate layout; no publish or signing/device claim"
+}

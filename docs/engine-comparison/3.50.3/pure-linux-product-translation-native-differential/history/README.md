@@ -15,3 +15,7 @@ Linux and Mac-reference runs were in the same [workflow run53264792585](https://
 [Result](native-feature-proof--result.json), [actual App snapshot header](native-feature-proof--actual-app-snapshot-feature-header.json), [default AOT path](native-feature-proof--actual-AOT-default-feature-path.json), [negative JIT control](native-feature-proof--negative-JIT-feature-path.json), [source-backed snapshot call chain](native-snapshot-call-proof.json), [raw feature proof](raw-product-features-proof.json). Original App AOT snapshot version `6b959e9909a17b8e29b0663a6d99e646`, exact ten tokens. 102 actual linked ARM64 instructions executed at default null-isolate-group path; TextBuffer management intercepted only for argument observation. Original BSS memory reads three zero flags. JIT path produces different feature string. No nonnull-isolate or mutated runtime flag testing, no Apple system/runtime behavior, no physical device test.
 
 All later packaging or actual full SDK validation is a separate stage and should be appended, not retroactively marked passed.
+
+## Later validated static/packaging acceptance
+
+[Separate acceptance record](acceptance/README.md): run53266684230 all three jobs pass, 924/924 actual provider and strength matches, both independently verified unsigned packages. No physical runtime. Original historical stages above remain unchanged.

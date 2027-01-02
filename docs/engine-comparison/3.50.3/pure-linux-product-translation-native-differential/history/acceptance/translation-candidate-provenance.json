@@ -1,0 +1,205 @@
+{
+  "actual_app_AOT_independent_full_feature_proof_passed": true,
+  "actual_apple_sdk_full_gate_not_claimed": true,
+  "actual_binary_uuids": {
+    "Frameworks/App.framework/App": {
+      "sha256": "d76be34a2eef5a70590f29be72184b5d574766550f686b1c77ffc62f092a7b22",
+      "uuid": "A2734A8F-718A-3382-37E8-050C6DC21B02"
+    },
+    "Frameworks/Flutter.framework/Flutter": {
+      "sha256": "ac1655f69c661e9b468ef26912249a548aebacaeb98b6dcd535d2739eb6f0fe9",
+      "uuid": "4C4C44D7-5555-3144-A117-CBA8D10E189F"
+    },
+    "Runner": {
+      "sha256": "25c11f00ef93ad964e3d9a74cf514649fa4e1fa727e22ccc931559cba0f3998d",
+      "uuid": "4C4C4430-5555-3144-A124-F15AD6F2ADC9"
+    }
+  },
+  "actual_final_native_artifact": 18452412813,
+  "actual_runner_framework_imports_all_present": [
+    "_OBJC_CLASS_$_FlutterAppDelegate",
+    "_OBJC_CLASS_$_FlutterSceneDelegate",
+    "_OBJC_CLASS_$_FlutterViewController",
+    "_OBJC_METACLASS_$_FlutterSceneDelegate"
+  ],
+  "all_15_other_members_identical_bytes_and_modes": true,
+  "bundle_identifier": "com.example.ioscilinuxlab.translationprobe",
+  "candidate_ipa_bytes": 7093846,
+  "candidate_ipa_sha256": "be7f08566a3487eaf528c3b3f9c269a12f2db68d9581ad8eaf9e9cb9e748082c",
+  "engine_revision": "95122026668d749d712dbdb069255e7385e5029f",
+  "exact_unchanged_signing_helper_sha256": "33a4342a15c59766a22a0dae78bb55d3ba8a08d0b5de795beabf0525d275ccfb",
+  "mac_only_translation": false,
+  "new_ipa_members": {
+    "Frameworks/App.framework/App": {
+      "bytes": 2771792,
+      "mode": "0o755",
+      "sha256": "d76be34a2eef5a70590f29be72184b5d574766550f686b1c77ffc62f092a7b22"
+    },
+    "Frameworks/App.framework/Info.plist": {
+      "bytes": 733,
+      "mode": "0o644",
+      "sha256": "ef037b913ba401138ca431f61e31de9a45a9fc9f650adf1d88ca76464d65f65f"
+    },
+    "Frameworks/App.framework/flutter_assets/.last_build_id": {
+      "bytes": 32,
+      "mode": "0o644",
+      "sha256": "fb4151f7424807b757eb62d29ff00e896042b2972643ac4dbff1545b84b1104a"
+    },
+    "Frameworks/App.framework/flutter_assets/AssetManifest.bin": {
+      "bytes": 45,
+      "mode": "0o644",
+      "sha256": "b32ce1ebcefacb6d2f74cd20ee5fef418b3dee3a1b4f28e57cb1ff9cdadcd88a"
+    },
+    "Frameworks/App.framework/flutter_assets/FontManifest.json": {
+      "bytes": 2,
+      "mode": "0o644",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Frameworks/App.framework/flutter_assets/NOTICES.Z": {
+      "bytes": 101845,
+      "mode": "0o644",
+      "sha256": "f3c6cee8e40b306df9e58ffa2bfae0abe34f0cd93c5cb7c1d0f0d23bfd808ca5"
+    },
+    "Frameworks/App.framework/flutter_assets/NativeAssetsManifest.json": {
+      "bytes": 45,
+      "mode": "0o644",
+      "sha256": "9548a31e4a048135c1d94f919328bfb62ae2c7bb3cab96557c7941daa97776cb"
+    },
+    "Frameworks/App.framework/flutter_assets/assets/lab.txt": {
+      "bytes": 62,
+      "mode": "0o644",
+      "sha256": "4d56a5293d8c4f16ee8e30edbde8ae47c04a202b42d19ab93743c6ec5e128df2"
+    },
+    "Frameworks/App.framework/flutter_assets/shaders/ink_sparkle.frag": {
+      "bytes": 21784,
+      "mode": "0o644",
+      "sha256": "21975d71de6c4a6ef89eee193565b8d5583136ba5810565dbea3b4556fd70274"
+    },
+    "Frameworks/App.framework/flutter_assets/shaders/stretch_effect.frag": {
+      "bytes": 17616,
+      "mode": "0o644",
+      "sha256": "bc7599dbbbaab310efe41520574138d21fb18a88c8fe4495ed79315309336f6f"
+    },
+    "Frameworks/Flutter.framework/Flutter": {
+      "bytes": 17586744,
+      "mode": "0o755",
+      "sha256": "ac1655f69c661e9b468ef26912249a548aebacaeb98b6dcd535d2739eb6f0fe9"
+    },
+    "Frameworks/Flutter.framework/Info.plist": {
+      "bytes": 1078,
+      "mode": "0o644",
+      "sha256": "e64bd27aaeb54344362900cf943e2626d2bd03601ba32570c156935ad6583105"
+    },
+    "Frameworks/Flutter.framework/PrivacyInfo.xcprivacy": {
+      "bytes": 845,
+      "mode": "0o644",
+      "sha256": "9f95d7e7862a4b56b66ed926bd6d622d2a6545a827d19847278b438d571d4212"
+    },
+    "Frameworks/Flutter.framework/icudtl.dat": {
+      "bytes": 864880,
+      "mode": "0o644",
+      "sha256": "325a86063d26334c2eabe1743cea073b612540fbf3d8fc2ef0b5708e3763a8c7"
+    },
+    "Info.plist": {
+      "bytes": 1538,
+      "mode": "0o644",
+      "sha256": "34ae364343bf97878b379fc36961f1a40cb1233e4c7db6060546ef00649893b0"
+    },
+    "Runner": {
+      "bytes": 67704,
+      "mode": "0o755",
+      "sha256": "25c11f00ef93ad964e3d9a74cf514649fa4e1fa727e22ccc931559cba0f3998d"
+    }
+  },
+  "old_ipa_members": {
+    "Frameworks/App.framework/App": {
+      "bytes": 2771792,
+      "mode": "0o755",
+      "sha256": "d76be34a2eef5a70590f29be72184b5d574766550f686b1c77ffc62f092a7b22"
+    },
+    "Frameworks/App.framework/Info.plist": {
+      "bytes": 733,
+      "mode": "0o644",
+      "sha256": "ef037b913ba401138ca431f61e31de9a45a9fc9f650adf1d88ca76464d65f65f"
+    },
+    "Frameworks/App.framework/flutter_assets/.last_build_id": {
+      "bytes": 32,
+      "mode": "0o644",
+      "sha256": "fb4151f7424807b757eb62d29ff00e896042b2972643ac4dbff1545b84b1104a"
+    },
+    "Frameworks/App.framework/flutter_assets/AssetManifest.bin": {
+      "bytes": 45,
+      "mode": "0o644",
+      "sha256": "b32ce1ebcefacb6d2f74cd20ee5fef418b3dee3a1b4f28e57cb1ff9cdadcd88a"
+    },
+    "Frameworks/App.framework/flutter_assets/FontManifest.json": {
+      "bytes": 2,
+      "mode": "0o644",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Frameworks/App.framework/flutter_assets/NOTICES.Z": {
+      "bytes": 101845,
+      "mode": "0o644",
+      "sha256": "f3c6cee8e40b306df9e58ffa2bfae0abe34f0cd93c5cb7c1d0f0d23bfd808ca5"
+    },
+    "Frameworks/App.framework/flutter_assets/NativeAssetsManifest.json": {
+      "bytes": 45,
+      "mode": "0o644",
+      "sha256": "9548a31e4a048135c1d94f919328bfb62ae2c7bb3cab96557c7941daa97776cb"
+    },
+    "Frameworks/App.framework/flutter_assets/assets/lab.txt": {
+      "bytes": 62,
+      "mode": "0o644",
+      "sha256": "4d56a5293d8c4f16ee8e30edbde8ae47c04a202b42d19ab93743c6ec5e128df2"
+    },
+    "Frameworks/App.framework/flutter_assets/shaders/ink_sparkle.frag": {
+      "bytes": 21784,
+      "mode": "0o644",
+      "sha256": "21975d71de6c4a6ef89eee193565b8d5583136ba5810565dbea3b4556fd70274"
+    },
+    "Frameworks/App.framework/flutter_assets/shaders/stretch_effect.frag": {
+      "bytes": 17616,
+      "mode": "0o644",
+      "sha256": "bc7599dbbbaab310efe41520574138d21fb18a88c8fe4495ed79315309336f6f"
+    },
+    "Frameworks/Flutter.framework/Flutter": {
+      "bytes": 18881520,
+      "mode": "0o755",
+      "sha256": "607ae7e4f16e2b14c48b788c1127b8cd6617fe2784d612383170d0a65ca3168e"
+    },
+    "Frameworks/Flutter.framework/Info.plist": {
+      "bytes": 1078,
+      "mode": "0o644",
+      "sha256": "e64bd27aaeb54344362900cf943e2626d2bd03601ba32570c156935ad6583105"
+    },
+    "Frameworks/Flutter.framework/PrivacyInfo.xcprivacy": {
+      "bytes": 845,
+      "mode": "0o644",
+      "sha256": "9f95d7e7862a4b56b66ed926bd6d622d2a6545a827d19847278b438d571d4212"
+    },
+    "Frameworks/Flutter.framework/icudtl.dat": {
+      "bytes": 864880,
+      "mode": "0o644",
+      "sha256": "325a86063d26334c2eabe1743cea073b612540fbf3d8fc2ef0b5708e3763a8c7"
+    },
+    "Info.plist": {
+      "bytes": 1538,
+      "mode": "0o644",
+      "sha256": "34ae364343bf97878b379fc36961f1a40cb1233e4c7db6060546ef00649893b0"
+    },
+    "Runner": {
+      "bytes": 67704,
+      "mode": "0o755",
+      "sha256": "25c11f00ef93ad964e3d9a74cf514649fa4e1fa727e22ccc931559cba0f3998d"
+    }
+  },
+  "only_changed_runtime_file": "Frameworks/Flutter.framework/Flutter",
+  "ordinary_bundle_identifier": "com.example.ioscilinuxlab",
+  "original_translation_ipa_sha256": "9c7fea9115d522224a1529c3be20b73e3fd81607aa4c32dc25e09d7871c7e534",
+  "original_translation_probe_artifact": 18444314766,
+  "physical_iPad_popover_verified": false,
+  "physical_language_conversion_verified": false,
+  "physical_sheet_opening_verified": false,
+  "pure_linux_source_derived_translation_wrapper": true,
+  "scope": "separate unsigned Translation-specific PRODUCT pure-Linux candidate; no public release or device proof"
+}

@@ -39,3 +39,7 @@ Verified source at [wrapper producer commit](https://github.com/CaiJingLong/ios-
 Final [run 53265928285](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/53265928285), job 164955260125, artifact [18452412813](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/53265928285/artifacts/18452412813), ZIP 7,569,884 bytes, SHA-256 `30334f786adb6844c52fa5423c3bc291822f527749bc5f8dde8e8e5ebd320350`, native Engine SHA-256 `ac1655f69c661e9b468ef26912249a548aebacaeb98b6dcd535d2739eb6f0fe9`. Strict native link passed, zero undefined or duplicate symbols. Bounded actual ARM64 AOT default feature comparison passed (102 instructions, exact ten App tokens, original-image BSS zero reads, JIT negative control differs). This is not full runtime proof. No package/SDK/device acceptance is inferred; downstream jobs get separate evidence.
 
 [Exact receipts and historical stops](history/README.md), [reproducible local commands](commands/README.md). Only measured metadata, name sets and receipts are committed; no official image, dSYM, SDK or candidate binary is included.
+
+## Follow-up static acceptance and package evidence
+
+[Acceptance record](history/acceptance/README.md): Apple-local Xcode 27.1 actual 924/924 provider **and** strength matches and 30/30 actual consumer imports/57 exports, plus both independently verified unsigned IPA packages/Framework. Neither signed device install nor physical Translation/GPU behavior is validated.
