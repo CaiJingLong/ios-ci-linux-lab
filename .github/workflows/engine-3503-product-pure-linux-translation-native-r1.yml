@@ -21,7 +21,7 @@ jobs:
           echo "6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3  $RUNNER_TEMP/clang.zip" | sha256sum -c
           unzip -q "$RUNNER_TEMP/clang.zip" -d "$RUNNER_TEMP/llvm"
           "$RUNNER_TEMP/llvm/bin/ld64.lld" --version
-      - name: Exact prior 3033 native bytes plus five verified Linux Translation objects; strict Native link
+      - name: Exact prior 3033 native bytes plus five exact nlist-verified Linux Translation objects; strict Native link
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

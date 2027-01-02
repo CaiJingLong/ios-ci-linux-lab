@@ -131,6 +131,22 @@ assert macref.read('input-verification.txt').decode().splitlines()==[n+': OK' fo
 assert macref.read('linked-digest.txt').decode().strip()=='a7b6319ba3991ac8e9c1be3835121139b7303fdeabca5ea0883f4f0d4d0d4ab7'
 wrapper_order=['expression.o','allocator.o','bridge.o','adapter.o','controller.o'];assert set(wrfacts['objects'])==set(wrapper_order)
 wrmap={};extra={}
+def native_exact_symbols(b):
+ # Mach-O nlist names can contain spaces (Swift symbolic typeref); parse bytes
+ # losslessly rather than splitting llvm-nm's human-readable representation.
+ off=32;h=struct.unpack_from('<8I',b);sy=None
+ for _ in range(h[4]):
+  c,sz=struct.unpack_from('<II',b,off);assert sz>=8 and off+sz<=32+h[5]
+  if c==2:assert sy is None;sy=struct.unpack_from('<4I',b,off+8)
+  off+=sz
+ assert off==32+h[5] and sy
+ so,ns,st,ss=sy;assert so+ns*16<=len(b) and st+ss<=len(b);defined=set();undefined=set()
+ for i in range(ns):
+  ni,t,se,d,a=struct.unpack_from('<IBBHQ',b,so+i*16)
+  if not ni or not (t&1) or t&0xe0:continue
+  k=b[st+ni:b.index(b'\0',st+ni,st+ss)].decode()
+  (undefined if t&0xe==0 and not a else defined).add(k)
+ return sorted(defined),sorted(undefined)
 def ext_symbols(p,flag):
  raw=subprocess.check_output([str(tools/'llvm-nm'),'--format=posix','--extern-only',flag,str(p)],text=True)
  return sorted(set(l.split()[0] for l in raw.splitlines() if l.strip()))
@@ -146,8 +162,7 @@ for stem in wrapper_order:
   if cmd==0x32:plat.append(list(struct.unpack_from('<III',b,off+8)))
   off+=sz
  assert plat==v['platform']
- assert ext_symbols(o['path'],'--defined-only')==sorted(v['defined']),stem
- assert ext_symbols(o['path'],'--undefined-only')==sorted(v['undefined']),stem
+ d,u=native_exact_symbols(b);assert d==sorted(v['defined']) and u==sorted(v['undefined']),(stem,sorted(set(d)^set(v['defined'])),sorted(set(u)^set(v['undefined'])))
  wrmap[stem]=n
 assert len(extra)==4 and len(overlays)==3
 wrapper_external=set.union(*(set(v['undefined']) for v in wrfacts['objects'].values()))-set.union(*(set(v['defined']) for v in wrfacts['objects'].values()))
@@ -219,6 +234,13 @@ for l in macref.read('linked-undefined.txt').decode().splitlines():
   w,sym,name=m.groups();assert sym not in actual
   actual[sym]={'weak':bool(w),'observed_provider_basename':name,'mapped_existing_install_name':bybasename.get(name)}
 assert len(actual)==116
+fullref=art(*cfg['translation_mac_full_provider_artifact']);fullfacts=json.loads(fullref.read('provider-facts.json'))
+assert fullfacts['input_artifact']==cfg['linux_translation_artifact'][0] and fullfacts['input_zip_sha256']==cfg['linux_translation_artifact'][2] and fullfacts['linked_sha256']==macref.read('linked-digest.txt').decode().strip()
+numfacts={v['symbol']:v for v in fullfacts['symbols']};assert len(numfacts)==116 and set(numfacts)==set(actual) and sum(v['weak_reference'] for v in numfacts.values())==8
+for sym,v in actual.items():
+ q=numfacts[sym];assert q['weak_reference']==v['weak'] and q['provider_basename']==v['observed_provider_basename']
+ if v['mapped_existing_install_name'] is not None:assert q['install_name']==v['mapped_existing_install_name']
+write('actual-mac-wrapper-numeric-provider-facts.json',fullfacts)
 local_expected={'___isPlatformVersionAtLeast','__swift_FORCE_LOAD_$_swiftCompatibility56'}
 # Actual local supplemental definitions must come from retained Linux objects/
 # source archive, not synthesized provider declarations.
@@ -231,7 +253,8 @@ fresh=wrapper_external-set(allowed)-local_expected;assert len(fresh)==22
 new_by_provider={};newrows=[]
 for sym in sorted(fresh):
  v=actual[sym];path=v['mapped_existing_install_name'];assert path is not None and not v['weak'],(sym,v)
- new_by_provider.setdefault(path,set()).add(sym);newrows.append({'symbol':sym,**v})
+ q=numfacts[sym];p=next(x for x in providers if x['install_name']==path);assert q['install_name']==path and not q['weak_reference'] and q['compatibility_version']==ver(p['compatibility_version'])
+ new_by_provider.setdefault(path,set()).add(sym);newrows.append({'symbol':sym,**v,'actual_genuine_sdk_provider':q,'prior_preserved_provider_current_version':ver(p['current_version']),'prior_preserved_provider_compatibility_version':ver(p['compatibility_version']),'actual_sdk_current_version_differs':q['current_version']!=ver(p['current_version'])})
 assert set(new_by_provider)=={'/usr/lib/libswiftCore.dylib','/usr/lib/libSystem.B.dylib','/System/Library/Frameworks/SwiftUI.framework/SwiftUI'}
 # Existing shared references must match genuine Mac provider when actually
 # referenced; no changes to prior provider assignments or weakness.
@@ -243,7 +266,7 @@ for i,v in enumerate(providers):
  for sym in more:allowed.setdefault(sym,set()).add(path)
  if path in weak:args.extend(['-weak_library',str(p)])
  else:args.append(str(p))
-write('diagnostic-provider-contracts.json',{'provider_artifact':cfg['frame_artifact'][0],'actual_wrapper_Apple_SDK_reference_artifact':cfg['translation_mac_provider_artifact'][0],'providers':[{k:v[k] for k in ('install_name','interface_sha256','current_version','compatibility_version')}|{'symbol_count_prior':len(v['symbols']),'symbol_count_new':len(set(v['symbols'])|new_by_provider.get(v['install_name'],set())),'actual_extended_interface_sha256':sha(render(v,set(v['symbols'])|new_by_provider.get(v['install_name'],set())).encode())} for v in providers],'actual_22_new_provider_references':newrows,'actual_two_existing_Linux_local_definitions':sorted(local_expected),'weak_libraries':sorted(weak),'exact_prior_interface_bytes_verified_before_extension':True,'scope':'actual observed genuine SDK wrapper references plus prior provider versions; diagnostic link only, no SDK files or provider implementation.'})
+write('diagnostic-provider-contracts.json',{'provider_artifact':cfg['frame_artifact'][0],'actual_wrapper_Apple_SDK_reference_artifact':cfg['translation_mac_provider_artifact'][0],'actual_full_numeric_Apple_SDK_reference_artifact':cfg['translation_mac_full_provider_artifact'][0],'providers':[{k:v[k] for k in ('install_name','interface_sha256','current_version','compatibility_version')}|{'symbol_count_prior':len(v['symbols']),'symbol_count_new':len(set(v['symbols'])|new_by_provider.get(v['install_name'],set())),'actual_extended_interface_sha256':sha(render(v,set(v['symbols'])|new_by_provider.get(v['install_name'],set())).encode())} for v in providers],'actual_22_new_provider_references':newrows,'actual_two_existing_Linux_local_definitions':sorted(local_expected),'weak_libraries':sorted(weak),'exact_prior_interface_bytes_verified_before_extension':True,'scope':'actual observed genuine SDK wrapper references plus prior provider versions; diagnostic link only, no SDK files or provider implementation.'})
 # Source-pinned original unexported list exact historical bytes.
 url='https://llvm.googlesource.com/llvm-project/libcxxabi/+/a4dda1589d37a7e4b4f7a81ebad01b1083f2e726/lib/new-delete.exp?format=TEXT'
 exp=work/'new-delete.exp';exp.write_bytes(check(base64.b64decode(subprocess.check_output(['curl','-fLsS','--retry','2','--max-time','60',url])),'c91e6574491b8b45f003e85a18f201b4ad3df976b4294fd609295a5df67b1a11'))
