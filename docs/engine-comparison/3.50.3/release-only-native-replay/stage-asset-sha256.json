@@ -1,0 +1,30 @@
+{
+  "CABI-public-source-notices.zip": {
+    "bytes": 44746,
+    "sha256": "a96cb087331df5ca166cac247b361bddd0b8d628be7fbb3d424e428992103d55"
+  },
+  "PRODUCT-source-notices.zip": {
+    "bytes": 88822,
+    "sha256": "d92497f8dc9a521704236d5f920e1cd1718880cfe1c297cc8283f429524decb0"
+  },
+  "README-RELEASE.md": {
+    "bytes": 2559,
+    "sha256": "cfd81a41370a3b88971c988ad4701d47420c46b051afaa2498386c917e0d3c1c"
+  },
+  "THIRD-PARTY-NOTICES-prior-v3.zip": {
+    "bytes": 149531,
+    "sha256": "06369d9d224571ec2509010bce99a0e4010679428677590332455de0843684b6"
+  },
+  "TRANSLATION-wrapper-source-notices.zip": {
+    "bytes": 6206,
+    "sha256": "61c27fee0ef3098341f7e09a7449ab8211951daac034e382a333492b08f2c624"
+  },
+  "flutter3503-product-pure-linux-replay-delta-r1.tar.gz": {
+    "bytes": 2494642,
+    "sha256": "b4b3b1dfa493cfb7b6eedcc81ede83e59bf4e203b307562b2621a56ecb6fc8b5"
+  },
+  "release-only-input-inventory.json": {
+    "bytes": 39926,
+    "sha256": "402431d5e37a9654c74fcd015c9b8ea6ccbe1047b97a1510072cd7493879b909"
+  }
+}

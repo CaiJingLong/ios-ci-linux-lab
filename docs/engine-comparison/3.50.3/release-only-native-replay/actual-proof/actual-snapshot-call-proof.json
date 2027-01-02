@@ -1,0 +1,538 @@
+{
+  "actual_calls": {
+    "features": {
+      "calls": [
+        {
+          "actual_symbols": [
+            "__ZN4dart10TextBufferC1El"
+          ],
+          "destination": "0x67f3e8",
+          "pc": "0x6c5c68",
+          "word": "0x97fee5e0"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart14BaseTextBuffer9AddStringEPKc"
+          ],
+          "destination": "0x67f328",
+          "pc": "0x6c5c78",
+          "word": "0x97fee5ac"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart14BaseTextBuffer9AddStringEPKc"
+          ],
+          "destination": "0x67f328",
+          "pc": "0x6c5ca0",
+          "word": "0x97fee5a2"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart14BaseTextBuffer9AddStringEPKc"
+          ],
+          "destination": "0x67f328",
+          "pc": "0x6c5cb0",
+          "word": "0x97fee59e"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart14BaseTextBuffer9AddStringEPKc"
+          ],
+          "destination": "0x67f328",
+          "pc": "0x6c5cc0",
+          "word": "0x97fee59a"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart14BaseTextBuffer9AddStringEPKc"
+          ],
+          "destination": "0x67f328",
+          "pc": "0x6c5cf0",
+          "word": "0x97fee58e"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart14BaseTextBuffer9AddStringEPKc"
+          ],
+          "destination": "0x67f328",
+          "pc": "0x6c5d30",
+          "word": "0x97fee57e"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart14BaseTextBuffer9AddStringEPKc"
+          ],
+          "destination": "0x67f328",
+          "pc": "0x6c5d6c",
+          "word": "0x97fee56f"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart14BaseTextBuffer9AddStringEPKc"
+          ],
+          "destination": "0x67f328",
+          "pc": "0x6c5da4",
+          "word": "0x97fee561"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart14BaseTextBuffer9AddStringEPKc"
+          ],
+          "destination": "0x67f328",
+          "pc": "0x6c5ddc",
+          "word": "0x97fee553"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart14BaseTextBuffer9AddStringEPKc"
+          ],
+          "destination": "0x67f328",
+          "pc": "0x6c5dec",
+          "word": "0x97fee54f"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart14BaseTextBuffer9AddStringEPKc"
+          ],
+          "destination": "0x67f328",
+          "pc": "0x6c5dfc",
+          "word": "0x97fee54b"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart14BaseTextBuffer9AddStringEPKc"
+          ],
+          "destination": "0x67f328",
+          "pc": "0x6c5e34",
+          "word": "0x97fee53d"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart14BaseTextBuffer9AddStringEPKc"
+          ],
+          "destination": "0x67f328",
+          "pc": "0x6c5e7c",
+          "word": "0x97fee52b"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart14BaseTextBuffer9AddStringEPKc"
+          ],
+          "destination": "0x67f328",
+          "pc": "0x6c5eb8",
+          "word": "0x97fee51c"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart14BaseTextBuffer9AddStringEPKc"
+          ],
+          "destination": "0x67f328",
+          "pc": "0x6c5ee0",
+          "word": "0x97fee512"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart14BaseTextBuffer9AddStringEPKc"
+          ],
+          "destination": "0x67f328",
+          "pc": "0x6c5ef0",
+          "word": "0x97fee50e"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart14BaseTextBuffer9AddStringEPKc"
+          ],
+          "destination": "0x67f328",
+          "pc": "0x6c5f00",
+          "word": "0x97fee50a"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart10TextBuffer5StealEv"
+          ],
+          "destination": "0x67f48c",
+          "pc": "0x6c5f10",
+          "word": "0x97fee55f"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart10TextBufferD1Ev"
+          ],
+          "destination": "0x67f454",
+          "pc": "0x6c5f20",
+          "word": "0x97fee54d"
+        }
+      ],
+      "end": "0x6c5f34",
+      "start": "0x6c5c44",
+      "symbol": "__ZN4dart4Dart14FeaturesStringEPNS_12IsolateGroupENS_8Snapshot4KindE"
+    },
+    "read": {
+      "calls": [
+        {
+          "actual_symbols": [
+            "__ZN4dart20SnapshotHeaderReader13VerifyVersionEv"
+          ],
+          "destination": "0x6a4d60",
+          "pc": "0x6a66a0",
+          "word": "0x97fff9b0"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart20SnapshotHeaderReader14VerifyFeaturesEPNS_12IsolateGroupE"
+          ],
+          "destination": "0x6a4ed8",
+          "pc": "0x6a66bc",
+          "word": "0x97fffa07"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart13StackResource4InitEPNS_11ThreadStateE"
+          ],
+          "destination": "0x6a26d4",
+          "pc": "0x6a6710",
+          "word": "0x97ffeff1"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart15SafepointRwLock10EnterWriteEv"
+          ],
+          "destination": "0x6e045c",
+          "pc": "0x6a672c",
+          "word": "0x9400e74c"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart12DeserializerC2EPNS_6ThreadENS_8Snapshot4KindEPKhlS6_S6_bl"
+          ],
+          "destination": "0x6a29b4",
+          "pc": "0x6a6764",
+          "word": "0x97fff094"
+        },
+        {
+          "actual_symbols": [
+            "__ZNK4dart11ImageReader15VerifyAlignmentEv"
+          ],
+          "destination": "0x6d2578",
+          "pc": "0x6a677c",
+          "word": "0x9400af7f"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart12IsolateGroup14SetupImagePageEPKhb"
+          ],
+          "destination": "0x6dab24",
+          "pc": "0x6a67c8",
+          "word": "0x9400d0d7"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart12IsolateGroup14SetupImagePageEPKhb"
+          ],
+          "destination": "0x6dab24",
+          "pc": "0x6a67e4",
+          "word": "0x9400d0d0"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart12Deserializer11DeserializeEPNS_20DeserializationRootsE"
+          ],
+          "destination": "0x6a5484",
+          "pc": "0x6a6818",
+          "word": "0x97fffb1b"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart5Array6HandleENS_8ArrayPtrE"
+          ],
+          "destination": "0x68266c",
+          "pc": "0x6a6848",
+          "word": "0x97ff6f89"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart11LoadingUnit6HandleENS_14LoadingUnitPtrE"
+          ],
+          "destination": "0x6a6a90",
+          "pc": "0x6a6878",
+          "word": "0x94000086"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart5Image9ExtraInfoEmm"
+          ],
+          "destination": "0x6d2214",
+          "pc": "0x6a69bc",
+          "word": "0x9400ae16"
+        },
+        {
+          "actual_symbols": [
+            "__ZNK4dart5Image3bssEv"
+          ],
+          "destination": "0x6d2230",
+          "pc": "0x6a69dc",
+          "word": "0x9400ae15"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart3BSS10InitializeEPNS_6ThreadEPm"
+          ],
+          "destination": "0x6c1150",
+          "pc": "0x6a69f8",
+          "word": "0x940069d6"
+        },
+        {
+          "actual_symbols": [
+            "__ZdaPv"
+          ],
+          "destination": "0x87cb8",
+          "pc": "0x6a6a38",
+          "word": "0x97e784a0"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart19ThreadStackResourceD2Ev"
+          ],
+          "destination": "0x7a3560",
+          "pc": "0x6a6a44",
+          "word": "0x9403f2c7"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart15SafepointRwLock10LeaveWriteEv"
+          ],
+          "destination": "0x6e0c28",
+          "pc": "0x6a6a64",
+          "word": "0x9400e871"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart13StackResourceD2Ev"
+          ],
+          "destination": "0x6a2604",
+          "pc": "0x6a6a6c",
+          "word": "0x97ffeee6"
+        }
+      ],
+      "end": "0x6a6a90",
+      "start": "0x6a6630",
+      "symbol": "__ZN4dart18FullSnapshotReader19ReadProgramSnapshotEv"
+    },
+    "verify_features": {
+      "calls": [
+        {
+          "actual_symbols": [
+            "__ZN4dart4Dart14FeaturesStringEPNS_12IsolateGroupENS_8Snapshot4KindE"
+          ],
+          "destination": "0x6c5c44",
+          "pc": "0x6a4f08",
+          "word": "0x9400834f"
+        },
+        {
+          "actual_symbols": [
+            "_strlen"
+          ],
+          "destination": "0x880030",
+          "pc": "0x6a4f10",
+          "word": "0x94076c48"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart5Utils7StrNLenEPKcl"
+          ],
+          "destination": "0x680a24",
+          "pc": "0x6a4f2c",
+          "word": "0x97ff6ebe"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart5Utils6StrDupEPKc"
+          ],
+          "destination": "0x680a20",
+          "pc": "0x6a4f84",
+          "word": "0x97ff6ea7"
+        },
+        {
+          "actual_symbols": [
+            "_strncmp"
+          ],
+          "destination": "0x880bdc",
+          "pc": "0x6a4fd4",
+          "word": "0x94076f02"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart5Utils7StrNDupEPKcl"
+          ],
+          "destination": "0x68098c",
+          "pc": "0x6a4ff8",
+          "word": "0x97ff6e65"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart5Utils7SNPrintEPcmPKcz"
+          ],
+          "destination": "0x680ac0",
+          "pc": "0x6a5024",
+          "word": "0x97ff6ea7"
+        },
+        {
+          "actual_symbols": [
+            "_free"
+          ],
+          "destination": "0x880504",
+          "pc": "0x6a502c",
+          "word": "0x94076d36"
+        },
+        {
+          "actual_symbols": [
+            "_free"
+          ],
+          "destination": "0x880504",
+          "pc": "0x6a5034",
+          "word": "0x94076d34"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart5Utils6StrDupEPKc"
+          ],
+          "destination": "0x680a20",
+          "pc": "0x6a503c",
+          "word": "0x97ff6e79"
+        },
+        {
+          "actual_symbols": [
+            "_free"
+          ],
+          "destination": "0x880504",
+          "pc": "0x6a5050",
+          "word": "0x94076d2d"
+        },
+        {
+          "actual_symbols": [
+            "___stack_chk_fail"
+          ],
+          "destination": "0x88003c",
+          "pc": "0x6a5084",
+          "word": "0x94076bee"
+        }
+      ],
+      "end": "0x6a509c",
+      "start": "0x6a4ed8",
+      "symbol": "__ZN4dart20SnapshotHeaderReader14VerifyFeaturesEPNS_12IsolateGroupE"
+    },
+    "verify_version": {
+      "calls": [
+        {
+          "actual_symbols": [
+            "__ZN4dart7Version14SnapshotStringEv"
+          ],
+          "destination": "0x853910",
+          "pc": "0x6a4d84",
+          "word": "0x9406bae3"
+        },
+        {
+          "actual_symbols": [
+            "_strlen"
+          ],
+          "destination": "0x880030",
+          "pc": "0x6a4d8c",
+          "word": "0x94076ca9"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart5Utils7SNPrintEPcmPKcz"
+          ],
+          "destination": "0x680ac0",
+          "pc": "0x6a4dd8",
+          "word": "0x97ff6f3a"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart5Utils6StrDupEPKc"
+          ],
+          "destination": "0x680a20",
+          "pc": "0x6a4de0",
+          "word": "0x97ff6f10"
+        },
+        {
+          "actual_symbols": [
+            "_strncmp"
+          ],
+          "destination": "0x880bdc",
+          "pc": "0x6a4df8",
+          "word": "0x94076f79"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart5Utils7StrNDupEPKcl"
+          ],
+          "destination": "0x68098c",
+          "pc": "0x6a4e0c",
+          "word": "0x97ff6ee0"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart5Utils7SNPrintEPcmPKcz"
+          ],
+          "destination": "0x680ac0",
+          "pc": "0x6a4e60",
+          "word": "0x97ff6f18"
+        },
+        {
+          "actual_symbols": [
+            "_free"
+          ],
+          "destination": "0x880504",
+          "pc": "0x6a4e68",
+          "word": "0x94076da7"
+        },
+        {
+          "actual_symbols": [
+            "__ZN4dart5Utils6StrDupEPKc"
+          ],
+          "destination": "0x680a20",
+          "pc": "0x6a4e70",
+          "word": "0x97ff6eec"
+        },
+        {
+          "actual_symbols": [
+            "___stack_chk_fail"
+          ],
+          "destination": "0x88003c",
+          "pc": "0x6a4ec0",
+          "word": "0x94076c5f"
+        }
+      ],
+      "end": "0x6a4ed8",
+      "start": "0x6a4d60",
+      "symbol": "__ZN4dart20SnapshotHeaderReader13VerifyVersionEv"
+    },
+    "version": {
+      "calls": [],
+      "end": "0x85391c",
+      "start": "0x853910",
+      "symbol": "__ZN4dart7Version14SnapshotStringEv"
+    }
+  },
+  "actual_chained_version_rebase": {
+    "chain_page_index": 7,
+    "chain_steps": 499,
+    "encoded_pointer": "0x100000008d93c4",
+    "format": 2,
+    "pointer_va": "0xa6ae08",
+    "segment": "__DATA",
+    "target_va": "0x8d93c4"
+  },
+  "actual_version_and_feature_compare_imports_verified": true,
+  "actual_version_bytes": "6b959e9909a17b8e29b0663a6d99e646",
+  "actual_version_getter_arm64_words": [
+    "0xf00010a8",
+    "0xf9470500",
+    "0xd65f03c0"
+  ],
+  "candidate_sha256": "ac1655f69c661e9b468ef26912249a548aebacaeb98b6dcd535d2739eb6f0fe9",
+  "physical_runtime_verified": false,
+  "pinned_app_snapshot_source_blob": "aabf63d70192bfd510bf52ab5ec64a97ad4d179f",
+  "source_backed_correct_SnapshotHeaderReader_class": true
+}

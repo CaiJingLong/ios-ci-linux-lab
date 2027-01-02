@@ -1,0 +1,153 @@
+{
+  "scope": "Public Release assets original exact members only; never Actions download or cache",
+  "source_manifest_sha256": "402431d5e37a9654c74fcd015c9b8ea6ccbe1047b97a1510072cd7493879b909",
+  "delta_sha256": "b4b3b1dfa493cfb7b6eedcc81ede83e59bf4e203b307562b2621a56ecb6fc8b5",
+  "fetched_assets": [
+    {
+      "tag": "lab-engine-v3.50.3-pure-linux-product-native-replay-inputs-r1",
+      "asset": "release-only-input-inventory.json",
+      "sha256": "402431d5e37a9654c74fcd015c9b8ea6ccbe1047b97a1510072cd7493879b909",
+      "bytes": 39926
+    },
+    {
+      "tag": "lab-engine-v3.50.3-pure-linux-product-native-replay-inputs-r1",
+      "asset": "flutter3503-product-pure-linux-replay-delta-r1.tar.gz",
+      "sha256": "b4b3b1dfa493cfb7b6eedcc81ede83e59bf4e203b307562b2621a56ecb6fc8b5",
+      "bytes": 2494642
+    },
+    {
+      "tag": "lab-engine-v3.50.3-pure-linux-product-framework-r2",
+      "asset": "pure-linux-flutter-3.50.3-ios-arm64-product-native-diagnostic.tar.gz",
+      "sha256": "2c56eeebd29ccdd3afe105d7bb867af0c2354b43404181f093a1201e93844875",
+      "bytes": 5991161
+    },
+    {
+      "tag": "lab-engine-v3.50.3-hybrid-framework-r1",
+      "asset": "hybrid-flutter-3.50.3-ios-arm64-typed-shader-ax-v3-diagnostic.tar.gz",
+      "sha256": "5ad3311f9555bca78375bdbbf6dddc2b87ae254dc599aca409c67cc99a6056fe",
+      "bytes": 6400615
+    },
+    {
+      "tag": "lab-engine-v3.50.3-hybrid-device-app-r1",
+      "asset": "HybridFlutter-unsigned.ipa",
+      "sha256": "229e6b7a3eb1cf5cb7b62e2f8e1e247a03016248d71a1ff6b19ed8956255d346",
+      "bytes": 7406839
+    },
+    {
+      "tag": "lab-engine-v3.50.3-pure-linux-product-device-app-r2",
+      "asset": "PureLinuxFlutter-PRODUCT-native-unsigned.ipa",
+      "sha256": "accc5d15eeee67b4d3293680905a44c7d1f52b48483d506877479d22d5a32ca6",
+      "bytes": 6996803
+    },
+    {
+      "tag": "lab-engine-v3.50.3-pure-linux-product-translation-probe-r2",
+      "asset": "PureLinuxTranslationProbe-PRODUCT-native-unsigned.ipa",
+      "sha256": "be7f08566a3487eaf528c3b3f9c269a12f2db68d9581ad8eaf9e9cb9e748082c",
+      "bytes": 7093846
+    },
+    {
+      "tag": "lab-engine-v3.50.3-pure-linux-product-translation-probe-r2",
+      "asset": "translation-specific-aot-receipts.zip",
+      "sha256": "f0bae83ba23f36aaad214caa141d29b571d172338aab250f6ede289b427c4fab",
+      "bytes": 8960
+    },
+    {
+      "tag": "lab-engine-v3.50.3-pure-linux-product-translation-probe-r2",
+      "asset": "main.dart",
+      "sha256": "95a47f1cd588fb63c6b59b1911ecdb9fd941ab70981743823c2c1555ce0e9613",
+      "bytes": 3099
+    },
+    {
+      "tag": "lab-engine-v3.50.3-pure-linux-product-translation-probe-r2",
+      "asset": "sign-device-app.sh",
+      "sha256": "33a4342a15c59766a22a0dae78bb55d3ba8a08d0b5de795beabf0525d275ccfb",
+      "bytes": 2250
+    },
+    {
+      "tag": "lab-engine-v3.50.3-pure-linux-product-framework-r2",
+      "asset": "THIRD-PARTY-NOTICES-prior-v3.zip",
+      "sha256": "06369d9d224571ec2509010bce99a0e4010679428677590332455de0843684b6",
+      "bytes": 149531
+    },
+    {
+      "tag": "lab-engine-v3.50.3-pure-linux-product-framework-r2",
+      "asset": "PRODUCT-source-notices.zip",
+      "sha256": "d92497f8dc9a521704236d5f920e1cd1718880cfe1c297cc8283f429524decb0",
+      "bytes": 88822
+    },
+    {
+      "tag": "lab-engine-v3.50.3-pure-linux-product-framework-r2",
+      "asset": "CABI-public-source-notices.zip",
+      "sha256": "a96cb087331df5ca166cac247b361bddd0b8d628be7fbb3d424e428992103d55",
+      "bytes": 44746
+    },
+    {
+      "tag": "lab-engine-v3.50.3-pure-linux-product-framework-r2",
+      "asset": "TRANSLATION-wrapper-source-notices.zip",
+      "sha256": "61c27fee0ef3098341f7e09a7449ab8211951daac034e382a333492b08f2c624",
+      "bytes": 6206
+    }
+  ],
+  "actual_member_reads": [
+    {
+      "logical_member": "18444314766:proof.json",
+      "sha256": "0f8ca4e3c08023b923e1d952ac46ee1dc8aeffcb20274d80500eaeea3afc71ef",
+      "bytes": 1817,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18444314766/proof.json"
+      }
+    },
+    {
+      "logical_member": "18444314766:README.md",
+      "sha256": "6a153b6ef5005ff5100a42bdea0350f0d28b1147babcae8cc441fb080fcb1a1f",
+      "bytes": 1618,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18444314766/README.md"
+      }
+    },
+    {
+      "logical_member": "18444314766:compiler-manifest.json",
+      "sha256": "d83878eb3ad8ef2ed3d6ee69c9f425b88a10d768380370d6259b8cfe1e9e2fca",
+      "bytes": 2550,
+      "source": {
+        "asset": "translation-specific-aot-receipts.zip",
+        "asset_bytes": 8960,
+        "asset_sha256": "f0bae83ba23f36aaad214caa141d29b571d172338aab250f6ede289b427c4fab",
+        "format": "zip",
+        "kind": "release",
+        "member": "compiler-manifest.json",
+        "tag": "lab-engine-v3.50.3-pure-linux-product-translation-probe-r2"
+      }
+    },
+    {
+      "logical_member": "18444314766:main.dart",
+      "sha256": "95a47f1cd588fb63c6b59b1911ecdb9fd941ab70981743823c2c1555ce0e9613",
+      "bytes": 3099,
+      "source": {
+        "asset": "main.dart",
+        "asset_bytes": 3099,
+        "asset_sha256": "95a47f1cd588fb63c6b59b1911ecdb9fd941ab70981743823c2c1555ce0e9613",
+        "format": "direct",
+        "kind": "release",
+        "tag": "lab-engine-v3.50.3-pure-linux-product-translation-probe-r2"
+      }
+    },
+    {
+      "logical_member": "18444314766:sign-device-app.sh",
+      "sha256": "33a4342a15c59766a22a0dae78bb55d3ba8a08d0b5de795beabf0525d275ccfb",
+      "bytes": 2250,
+      "source": {
+        "asset": "sign-device-app.sh",
+        "asset_bytes": 2250,
+        "asset_sha256": "33a4342a15c59766a22a0dae78bb55d3ba8a08d0b5de795beabf0525d275ccfb",
+        "format": "direct",
+        "kind": "release",
+        "tag": "lab-engine-v3.50.3-pure-linux-product-translation-probe-r2"
+      }
+    }
+  ],
+  "no_actions_artifact_downloads": true,
+  "no_cache": true
+}
