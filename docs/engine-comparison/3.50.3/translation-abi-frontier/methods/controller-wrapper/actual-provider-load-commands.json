@@ -1,0 +1,74 @@
+[
+  {
+    "command": "LC_LOAD_DYLIB",
+    "install_name": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+    "provider_basename": "SwiftUI",
+    "current_version": "7.5.3",
+    "compatibility_version": "1.0.0",
+    "weak_load": false
+  },
+  {
+    "command": "LC_LOAD_DYLIB",
+    "install_name": "/System/Library/Frameworks/UIKit.framework/UIKit",
+    "provider_basename": "UIKit",
+    "current_version": "9126.5.5",
+    "compatibility_version": "1.0.0",
+    "weak_load": false
+  },
+  {
+    "command": "LC_LOAD_DYLIB",
+    "install_name": "/System/Library/Frameworks/Foundation.framework/Foundation",
+    "provider_basename": "Foundation",
+    "current_version": "5026.5.4",
+    "compatibility_version": "300.0.0",
+    "weak_load": false
+  },
+  {
+    "command": "LC_LOAD_DYLIB",
+    "install_name": "/usr/lib/swift/libswiftCore.dylib",
+    "provider_basename": "libswiftCore",
+    "current_version": "0.0.0",
+    "compatibility_version": "0.0.0",
+    "weak_load": false
+  },
+  {
+    "command": "LC_LOAD_DYLIB",
+    "install_name": "/usr/lib/libobjc.A.dylib",
+    "provider_basename": "libobjc",
+    "current_version": "228.0.0",
+    "compatibility_version": "1.0.0",
+    "weak_load": false
+  },
+  {
+    "command": "LC_LOAD_WEAK_DYLIB",
+    "install_name": "/System/Library/Frameworks/_Translation_SwiftUI.framework/_Translation_SwiftUI",
+    "provider_basename": "_Translation_SwiftUI",
+    "current_version": "365.13.0",
+    "compatibility_version": "0.0.0",
+    "weak_load": true
+  },
+  {
+    "command": "LC_LOAD_DYLIB",
+    "install_name": "/usr/lib/libSystem.B.dylib",
+    "provider_basename": "libSystem",
+    "current_version": "1356.0.0",
+    "compatibility_version": "1.0.0",
+    "weak_load": false
+  },
+  {
+    "command": "LC_LOAD_DYLIB",
+    "install_name": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+    "provider_basename": "CoreFoundation",
+    "current_version": "5026.5.4",
+    "compatibility_version": "150.0.0",
+    "weak_load": false
+  },
+  {
+    "command": "LC_LOAD_DYLIB",
+    "install_name": "/usr/lib/libc++.1.dylib",
+    "provider_basename": "libc++",
+    "current_version": "2100.43.0",
+    "compatibility_version": "1.0.0",
+    "weak_load": false
+  }
+]
