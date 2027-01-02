@@ -1,0 +1,68 @@
+name: Flutter 3.50.3 hybrid Translation device acceptance app
+on:
+  push:
+    branches: [engine-3503-hybrid-translation-probe]
+    paths: ['.github/workflows/engine-3503-hybrid-translation-probe.yml']
+permissions:
+  contents: read
+  attestations: read
+jobs:
+  build-translation-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Prepare exact pinned AOT build and verify compiler attestation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/translation-stage"
+          mkdir -p "$stage/scripts" "$stage/flutter-app/lib"
+          test "$(git hash-object scripts/flutter-arm64-aot.sh)" = b3862b20daa54342a247a7760731812a35eb20a0
+          cp scripts/flutter-arm64-aot.sh "$stage/scripts/"
+          cp -a flutter-app/. "$stage/flutter-app/"
+          cp engine-3503-translation-probe/main.dart "$stage/flutter-app/lib/main.dart"
+          bash "$stage/scripts/flutter-arm64-aot.sh" verify
+      - name: Build only new Dart AOT and asset bundle
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          stage="$RUNNER_TEMP/translation-stage"
+          bash "$stage/scripts/flutter-arm64-aot.sh" build
+          export FLUTTER_ROOT="$RUNNER_TEMP/arm64-aot-probe/flutter" PATH="$RUNNER_TEMP/arm64-aot-probe/flutter/bin:$PATH"
+          cd "$RUNNER_TEMP/arm64-aot-probe/project"
+          cmp lib/main.dart "$GITHUB_WORKSPACE/engine-3503-translation-probe/main.dart"
+          flutter build bundle --release --target-platform=ios --no-tree-shake-icons --asset-dir="$RUNNER_TEMP/translation-assets"
+      - name: Reuse verified existing runtime and assemble new unsigned probe
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          out="$GITHUB_WORKSPACE/lab-output/translation-probe"
+          mkdir -p "$out"
+          curl -fLsS --retry 2 --max-time 120 'https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-hybrid-device-app-r1/HybridFlutter-unsigned.ipa' -o "$RUNNER_TEMP/base.ipa"
+          python3 -B engine-3503-translation-probe/assemble.py "$RUNNER_TEMP/base.ipa" "$RUNNER_TEMP/translation-stage/lab-output/arm64-aot-x64/App" "$RUNNER_TEMP/translation-assets" "$out"
+          cp "$RUNNER_TEMP/translation-stage/lab-output/arm64-aot-x64/"{compiler-manifest.json,exports.txt,probe.log} "$out/"
+          cp engine-3503-translation-probe/{main.dart,README.md} "$out/"
+          cp scripts/sign-device-app.sh "$out/"
+      - name: Preserve verified probe and evidence
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hybrid-3503-translation-probe-unsigned
+          path: lab-output/translation-probe/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Preserve logs even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hybrid-3503-translation-probe-diagnostics
+          path: |
+            lab-output/translation-probe/*.json
+            ${{ runner.temp }}/translation-stage/lab-output/arm64-aot-x64/probe.log
+            ${{ runner.temp }}/translation-stage/lab-output/arm64-aot-x64/exports.txt
+          if-no-files-found: warn
+          retention-days: 30
