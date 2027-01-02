@@ -10,7 +10,7 @@ cfg=json.loads(pathlib.Path(sys.argv[1]).read_text());work,out,tools=map(pathlib
 sha=lambda b:hashlib.sha256(b).hexdigest()
 def write(name,v):(out/name).write_text(json.dumps(v,indent=2)+'\n')
 def check(b,digest,size=None):
- assert re.fullmatch(r'[0-9a-f]{64}',digest) and sha(b)==digest and (size is None or len(b)==size)
+ assert re.fullmatch(r'[0-9a-f]{64}',digest) and sha(b)==digest and (size is None or len(b)==size),(digest,sha(b),size,len(b))
  return b
 base='https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/'
 cache='lab-engine-v3.50.3-pure-linux-build-cache-r1';native='lab-engine-v3.50.3-pure-linux-native-objects-r1'
@@ -87,7 +87,9 @@ frame=art(*cfg['frame_artifact'])
 for stem,(n,h,size,digest,count) in cfg['shader'].items():
  materialize(n,check(frame.read('generated-shader-framing-data/'+stem+'.o'),h),overlays,'verified prior current MTLB framing artifact')
  assert len(parse_mtlb(check(frame.read('generated-shader-framing-data/'+stem+'.metallib'),digest,size)))==count
-assert len(overlays)==7 and not set(overlays)&set(product) and set(overlays)<=set(production)
+ax=cfg['ax_public_companion'];axproof=json.loads(frame.read(ax['prior_exact_native_proof_member']));assert axproof['target']==ax['target'] and axproof['native']==ax['sha256'] and axproof['source_profile_selector_correction_only']
+overlay_targets=set(overlays)|{ax['target']}
+assert len(overlays)==6 and len(overlay_targets)==7 and not overlay_targets&set(product) and overlay_targets<=set(production)
 # Reuse only unaffected historical selections; excluded old non-PRODUCT objects
 # are never staged into any final profile or archive.
 c=json.loads(get(cache,'current-cache-canonical-target-map.json',3579437,'effe7dcdb92872aafb3d3e32c31eee9443091bd7e3a55611aed30fb1cdbf9d1d'))
@@ -95,8 +97,8 @@ n=json.loads(get(native,'pure-linux-native-replay-selection.json',910361,'29f04c
 prior=n['all_selection'];assert len(prior)==3072 and set(prior)-set(production)==set(rsp['removed_expanded']) and len(rsp['removed_expanded'])==39
 assert set(production)-set(prior)=={t for t in overlays if t.endswith('TranslateViewController.o')}
 for a in archives:assert archives[a]['ordered_members']==c['original_archives'][a]['ordered_members']
-unchanged={t:prior[t] for t in production if t not in product and t not in overlays};assert len(unchanged)==2423
-needed={v[k] for v in unchanged.values() for k in ('native','mixed')}|set(n['supplemental'].values())|{n['archive']}
+unchanged={t:prior[t] for t in production if t not in product and t not in overlay_targets};assert len(unchanged)==2423
+needed={v[k] for v in unchanged.values() for k in ('native','mixed')}|set(n['supplemental'].values())|{n['archive'],ax['sha256']}
 stored={};pidx=c['payload_index'];fidx=c['fallback']['objects'];comp=n['selected']
 assert needed<=set(pidx)|set(fidx)|set(comp)
 def scan_tar(b,asset):
@@ -116,6 +118,9 @@ for item in c['original_shards']:
 scan_tar(get(cache,'current-cache-canonical-fallback-objects.tar.gz',37051872,'7886650af461c8ca26cad0ac32bdacb35972d2cfcb7e3280f3bb2756cd85ddf2'),'canonical fallback')
 scan_tar(get(native,'pure-linux-selected-native-objects.tar.gz',22540616,'95fcec3d94cd95ce78f177b7394cb42e6e86629e1fee6d3bd6d05a5bcdd6831d'),'native companion')
 assert set(stored)==needed,(len(stored),len(needed),sorted(needed-set(stored)))
+assert stored[ax['sha256']]['origin'].startswith('native companion')
+materialize(ax['target'],check(stored[ax['sha256']]['path'].read_bytes(),ax['sha256'],ax['bytes']),overlays,'public native companion exact AX selector correction, cross-verified previous framing receipt')
+assert len(overlays)==7
 print('PRODUCT_INPUT_UNION',len(production),len(product),len(overlays),len(unchanged),'distinct unaffected content',len(stored),flush=True)
 # Render exact prior observed source-backed link interfaces ONLY with identical
 # serialized SHA. This is not Apple SDK/real system library validation.

@@ -43,13 +43,6 @@
     "d54862bc788fdaff917583a150d3500e39a60405c80227dbf49e1dffe653607b"
   ],
   "overlay": {
-    "obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/AccessibilityFeatures.o": [
-      18415165317,
-      48979,
-      "eb3faa7c3318ff56514833ff03f3e2a31c3366d3fbf39d6deb349fa96fe",
-      "FlutterAccessibilityFeatures.o",
-      "2a0b4da8b0fc48ce95ae6e5d885433b1849fe4769579122122710654a07184c7"
-    ],
     "obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/ConnectionCollection.o": [
       18379292020,
       15988,
@@ -464,5 +457,12 @@
     "obj/BUILD_DIR/gen/flutter/impeller/renderer/reflect_mtl_compute_shaders.compute_3d_test.comp.o",
     "obj/BUILD_DIR/gen/flutter/impeller/renderer/reflect_mtl_compute_shaders.prefix_sum_test.comp.o",
     "obj/BUILD_DIR/gen/flutter/impeller/renderer/reflect_mtl_compute_shaders.threadgroup_sizing_test.comp.o"
-  ]
+  ],
+  "ax_public_companion": {
+    "target": "obj/flutter/shell/platform/darwin/ios/InternalFlutterSwift/AccessibilityFeatures.o",
+    "sha256": "2a0b4da8b0fc48ce95ae6e5d885433b1849fe4769579122122710654a07184c7",
+    "bytes": 16616,
+    "prior_exact_native_proof_member": "actual-selected-ax-selector-only-replacement.json",
+    "reason": "Use public release companion exact outer SHA and exact selected native object; previous direct artifact outer digest string has invalid length and was rejected."
+  }
 }

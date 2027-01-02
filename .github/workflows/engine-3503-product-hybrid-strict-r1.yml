@@ -35,3 +35,5 @@ jobs:
           retention-days: 30
           if-no-files-found: warn
           compression-level: 6
+
+# Restore the exact published AX alternate, not an anomalous prior outer ZIP digest.
