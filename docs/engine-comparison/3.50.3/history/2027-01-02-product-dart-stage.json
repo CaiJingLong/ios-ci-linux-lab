@@ -166,6 +166,51 @@
       "duplicates": 0,
       "other_errors": 0,
       "next": "exact target-specific public C ABI and realpath/provider provenance repairs; no fabricated aliases"
+    },
+    {
+      "run": 53256088437,
+      "job": 164924191629,
+      "artifact": 18449241637,
+      "artifact_bytes": 2064791,
+      "artifact_sha256": "8149d0aeb053b79e798f48ae7989392ef1edfb33b50852f1ce79d88f2f93676f",
+      "kind": "four exact measured live-target C ABI repairs",
+      "conclusion": "success",
+      "source_targets": [
+        "ICU umapfile",
+        "Dart VM os_macos",
+        "Dart IO file_macos",
+        "Dart IO fdutils_macos"
+      ],
+      "actual_raw_native_deltas_only": true,
+      "all_within_original_product604": true
+    },
+    {
+      "run": 53256515569,
+      "job": 164925547791,
+      "artifact": 18447904099,
+      "artifact_bytes": 14566198,
+      "artifact_sha256": "cc0f9f3966cf22ca0c6d8f899a5a5ae7a4fa0fd9ad4a49b81489b7f4cd846647",
+      "kind": "four live replacements coherent PRODUCT hybrid actual strict link",
+      "conclusion": "workflow failed stricter linked machine-code features gate; both actual strict links passed",
+      "native": {
+        "bytes": 17604864,
+        "undefined": 0,
+        "duplicate": 0,
+        "exports": 162,
+        "official_exports_present": 135,
+        "imports": 967
+      },
+      "mixed": {
+        "bytes": 16243904,
+        "undefined": 0,
+        "duplicate": 0,
+        "exports": 162,
+        "official_exports_present": 135,
+        "imports": 963
+      },
+      "unexpected_provider": 0,
+      "six_column_class_table": 0,
+      "next": "independently inspect actual machine-code feature path; preserve failed acceptance and separate dormant two-source repairs"
     }
   ],
   "release": {
@@ -198,7 +243,7 @@
     ]
   },
   "limitations": [
-    "Actual hybrid diagnostic both native/mixed links reached, five unresolved imports, no complete current PRODUCT linked binary yet",
+    "Actual native/mixed hybrid strict links both zero unresolved, all135 official exports; actual full linked AOT machine-code gate remains failed under investigation. No completed runtime-ready Framework.",
     "Genuine Translation compiled on Mac remains independent pure-current boundary",
     "40 source dependency-only probes incomplete; actual 337 native candidate evidence retained",
     "No physical device or GPU result"
