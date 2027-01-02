@@ -1,0 +1,23 @@
+name: Translation flattened public expression reference (Apple-local metadata only)
+on:
+  push:
+    branches: [engine-3503-translation-flattened-public-reference]
+    paths: [".github/workflows/engine-3503-translation-flattened-public-reference.yml", "engine-3503-translation-flattened-public-reference/**"]
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: macos-26
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Compare public expression construction with original View conformance
+        run: bash engine-3503-translation-flattened-public-reference/probe.sh
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: translation-flattened-public-reference-factual-json
+          path: lab-output/translation-flattened-public-reference/*.json
+          retention-days: 90
