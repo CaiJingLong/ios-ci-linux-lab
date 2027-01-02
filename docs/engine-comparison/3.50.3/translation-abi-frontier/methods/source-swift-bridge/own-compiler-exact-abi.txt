@@ -1,0 +1,4 @@
+  %21 = call swiftcc { i64, i64, i8 } @"$sSS14_fromCodeUnits_8encoding6repairSS_Sb11repairsMadetSgx_q_mSbtSlRzs16_UnicodeEncodingR_0B4UnitQy_7ElementRtzr0_lFZ"(ptr noalias nonnull %11, ptr nonnull @"$ss7UnicodeO5UTF16ON", i1 true, ptr %18, ptr nonnull @"$ss7UnicodeO5UTF16ON", ptr %19, ptr %20)
+declare swiftcc i64 @lab_translation_prepare_binding_source(ptr, ptr, ptr, ptr, ptr, ptr) local_unnamed_addr #0
+declare swiftcc i64 @lab_translation_make_host_source(ptr, i64, ptr, i1, double, double, double, double) local_unnamed_addr #0
+declare swiftcc void @lab_translation_destroy_binding(ptr, ptr) local_unnamed_addr #0

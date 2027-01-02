@@ -1,0 +1,44 @@
+{
+  "scope": "Derived stock release and same-UUID dSYM metadata and call/trap facts only, no binary redistributed",
+  "uuid": "4c4c443d55553144a18add06ad36c783",
+  "binary_sha256": "7edde2cb037cba41063dbcb0713b7c092b06d9e4c75341ac16c8d2e728e31619",
+  "dsym_sha256": "30849bc29e9cf0ecf96d315b731f922b7470752b81c7da0cc51a21bad9cf05db",
+  "class_method_list_address": "0x8b1350",
+  "actual_methods": [
+    {
+      "selector": "initWithTerm:",
+      "encoding": "@24@0:8@16",
+      "imp_address": "0x9c00"
+    },
+    {
+      "selector": "initWithTerm:popoverSourceRect:",
+      "encoding": "@56@0:8@16{CGRect={CGPoint=dd}{CGSize=dd}}24",
+      "imp_address": "0x9cb4"
+    },
+    {
+      "selector": "initWithCoder:",
+      "encoding": "@24@0:8@16",
+      "imp_address": "0x9d64"
+    },
+    {
+      "selector": "viewDidLoad",
+      "encoding": "v16@0:8",
+      "imp_address": "0xa2ac"
+    },
+    {
+      "selector": "initWithNibName:bundle:",
+      "encoding": "@32@0:8@16@24",
+      "imp_address": "0xa5ac"
+    },
+    {
+      "selector": ".cxx_destruct",
+      "encoding": "v16@0:8",
+      "imp_address": "0xa604"
+    }
+  ],
+  "generated_nib_initializer_thunk": "0xa5ac",
+  "generated_nib_initializer_stub": "0xa580",
+  "thunk_calls_stub": true,
+  "stub_terminal_brk_address": "0xa5a8",
+  "stub_terminal_brk": true
+}

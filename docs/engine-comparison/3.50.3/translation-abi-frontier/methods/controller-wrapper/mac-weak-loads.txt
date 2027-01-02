@@ -1,0 +1,5 @@
+          cmd LC_LOAD_WEAK_DYLIB
+      cmdsize 104
+         name /System/Library/Frameworks/_Translation_SwiftUI.framework/_Translation_SwiftUI (offset 24)
+   time stamp 2 Thu Jan  1 00:00:02 1970
+      current version 365.13.0

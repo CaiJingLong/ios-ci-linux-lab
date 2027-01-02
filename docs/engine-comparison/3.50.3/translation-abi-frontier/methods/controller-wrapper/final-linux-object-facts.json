@@ -1,0 +1,474 @@
+{
+  "scope": "Actual own Linux native Mach-O objects; no Apple SDK or runtime execution",
+  "objects": {
+    "expression.o": {
+      "bytes": 5192,
+      "sha256": "dda376c5efd0e007919112f46548136cc09ce3673aef88eb3002c913d20d38ed",
+      "platform": [
+        [
+          2,
+          983040,
+          0
+        ]
+      ],
+      "defined": [
+        "_lab_translation_destroy_binding",
+        "_lab_translation_make_host",
+        "_lab_translation_prepare_binding"
+      ],
+      "undefined": [
+        "_$s7SwiftUI19UIHostingControllerC8rootViewACyxGx_tcfC",
+        "_$s7SwiftUI19UIHostingControllerCMn",
+        "_$s7SwiftUI23PopoverAttachmentAnchorO4rectyAcA0E0V6SourceVySo6CGRectV_GcACmFWC",
+        "_$s7SwiftUI23PopoverAttachmentAnchorOMa",
+        "_$s7SwiftUI4ViewMp",
+        "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtF",
+        "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtFQOMQ",
+        "_$s7SwiftUI4ViewPAAE16allowsHitTestingyQrSbF",
+        "_$s7SwiftUI4ViewPAAE16allowsHitTestingyQrSbFQOMQ",
+        "_$s7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtF",
+        "_$s7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtFQOMQ",
+        "_$s7SwiftUI5ColorV5clearACvgZ",
+        "_$s7SwiftUI5ColorVN",
+        "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE4rectyAEyAG_GAGFZ",
+        "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE6boundsAEyAG_GvgZ",
+        "_$s7SwiftUI7BindingV3get3setACyxGxyc_yxctcfC",
+        "_$s7SwiftUI7BindingVMn",
+        "_$s7SwiftUI9AlignmentV6centerACvgZ",
+        "_$sSbN",
+        "_free",
+        "_lab_translation_alloc",
+        "_lab_translation_check_enum",
+        "_lab_translation_check_metadata",
+        "_lab_translation_check_pointer",
+        "_lab_translation_vwt",
+        "_swift_conformsToProtocol",
+        "_swift_getGenericMetadata",
+        "_swift_getOpaqueTypeMetadata"
+      ],
+      "sections": [
+        [
+          "__TEXT",
+          "__text"
+        ],
+        [
+          "__LD",
+          "__compact_unwind"
+        ],
+        [
+          "__TEXT",
+          "__eh_frame"
+        ]
+      ]
+    },
+    "allocator.o": {
+      "bytes": 1232,
+      "sha256": "f0709f982ae3e8ec7109676d76e906d0bd31e68221cc8c7e797f95c480616637",
+      "platform": [
+        [
+          2,
+          983040,
+          0
+        ]
+      ],
+      "defined": [
+        "_lab_translation_alloc",
+        "_lab_translation_check_enum",
+        "_lab_translation_check_metadata",
+        "_lab_translation_check_pointer",
+        "_lab_translation_vwt"
+      ],
+      "undefined": [
+        "_abort",
+        "_posix_memalign"
+      ],
+      "sections": [
+        [
+          "__TEXT",
+          "__text"
+        ]
+      ]
+    },
+    "bridge.o": {
+      "bytes": 10336,
+      "sha256": "5affd8a1f06b5af0240d41324478f6a115a81a78734be1ba8d0863d7aa0f6ff6",
+      "platform": [
+        [
+          2,
+          983040,
+          0
+        ]
+      ],
+      "defined": [
+        "_$s26LabTranslationSourceBridge10createHostySvSgSPys6UInt16VGSg_SiSbS4dA3CXCyACXCyACXCtF",
+        "_$s26LabTranslationSourceBridge13CallbackOwner33_4CA91E497CDF2E3E802082850DDE31A6LLCMXX",
+        "_$s26LabTranslationSourceBridgeMXM",
+        "_$sSRys6UInt16VGMR",
+        "_$sSRys6UInt16VGMd",
+        "_$sSRys6UInt16VGSRyxGSlsWL",
+        "_$sSRys6UInt16VGSRyxGSlsWl",
+        "_$sSbIegd_SbIegr_TR94$s26LabTranslationSourceBridge10createHostySvSgSPys6UInt16VGSg_SiSbS4dA3CXCyACXCyACXCtFSbycfU_Tf3npf_n",
+        "_$ss7UnicodeO5UTF16OADs01_A8EncodingsWL",
+        "_$ss7UnicodeO5UTF16OADs01_A8EncodingsWl",
+        "___swift_instantiateConcreteTypeFromMangledNameAbstractV2",
+        "___swift_instantiateConcreteTypeFromMangledNameV2",
+        "___swift_reflection_version",
+        "__swift_FORCE_LOAD_$_swiftCompatibility56_$_LabTranslationSourceBridge",
+        "_lab_translation_host_from_utf16",
+        "_symbolic SRy_____G s6UInt16V",
+        "_symbolic SbIegy_",
+        "_symbolic SvSg",
+        "_symbolic _____ 26LabTranslationSourceBridge13CallbackOwner33_4CA91E497CDF2E3E802082850DDE31A6LLC",
+        "_symbolic ySvSgXC"
+      ],
+      "undefined": [
+        "_$sBoWV",
+        "_$sSRyxGSlsMc",
+        "_$sSS14_fromCodeUnits_8encoding6repairSS_Sb11repairsMadetSgx_q_mSbtSlRzs16_UnicodeEncodingR_0B4UnitQy_7ElementRtzr0_lFZ",
+        "_$sSbN",
+        "_$ss6UInt16VMn",
+        "_$ss7UnicodeO5UTF16ON",
+        "_$ss7UnicodeO5UTF16Os01_A8EncodingsMc",
+        "_OBJC_CLASS_$__TtCs12_SwiftObject",
+        "_OBJC_METACLASS_$__TtCs12_SwiftObject",
+        "___stack_chk_fail",
+        "___stack_chk_guard",
+        "__objc_empty_cache",
+        "__swift_FORCE_LOAD_$_swiftCompatibility56",
+        "_lab_translation_destroy_binding",
+        "_lab_translation_make_host_source",
+        "_lab_translation_prepare_binding_source",
+        "_objc_opt_self",
+        "_swift_allocObject",
+        "_swift_bridgeObjectRelease",
+        "_swift_deallocClassInstance",
+        "_swift_deallocObject",
+        "_swift_deletedMethodError",
+        "_swift_getTypeByMangledNameInContext",
+        "_swift_getTypeByMangledNameInContextInMetadataState",
+        "_swift_getWitnessTable",
+        "_swift_release",
+        "_swift_release_n",
+        "_swift_retain_n"
+      ],
+      "sections": [
+        [
+          "__TEXT",
+          "__text"
+        ],
+        [
+          "__TEXT",
+          "__swift5_typeref"
+        ],
+        [
+          "__DATA",
+          "__data"
+        ],
+        [
+          "__TEXT",
+          "__const"
+        ],
+        [
+          "__TEXT",
+          "__swift5_capture"
+        ],
+        [
+          "__DATA",
+          "__const"
+        ],
+        [
+          "__TEXT",
+          "__objc_classname"
+        ],
+        [
+          "__DATA",
+          "__objc_const"
+        ],
+        [
+          "__TEXT",
+          "__objc_methname"
+        ],
+        [
+          "__TEXT",
+          "__objc_methtype"
+        ],
+        [
+          "__TEXT",
+          "__constg_swiftt"
+        ],
+        [
+          "__TEXT",
+          "__swift5_reflstr"
+        ],
+        [
+          "__TEXT",
+          "__swift5_fieldmd"
+        ],
+        [
+          "__TEXT",
+          "__swift5_types"
+        ],
+        [
+          "__LLVM",
+          "__swift_modhash"
+        ],
+        [
+          "__DATA",
+          "__objc_classlist"
+        ],
+        [
+          "__DATA",
+          "__objc_imageinfo"
+        ],
+        [
+          "__LD",
+          "__compact_unwind"
+        ]
+      ]
+    },
+    "adapter.o": {
+      "bytes": 1232,
+      "sha256": "3258cacefd40aff5b2e9cf2f46bcf29167bdf95c1ecec1d249a2dd54d1011d1a",
+      "platform": [
+        [
+          2,
+          983040,
+          0
+        ]
+      ],
+      "defined": [
+        "_lab_translation_make_host_source",
+        "_lab_translation_prepare_binding_source"
+      ],
+      "undefined": [
+        "_$sSbN",
+        "_lab_translation_make_host",
+        "_lab_translation_prepare_binding",
+        "_swift_release"
+      ],
+      "sections": [
+        [
+          "__TEXT",
+          "__text"
+        ],
+        [
+          "__LD",
+          "__compact_unwind"
+        ],
+        [
+          "__TEXT",
+          "__eh_frame"
+        ]
+      ]
+    },
+    "controller.o": {
+      "bytes": 16048,
+      "sha256": "4454568fe0e3901b38236d14483815cd3d64d61930f6f3641d4f0b61230a466a",
+      "platform": [
+        [
+          2,
+          983040,
+          0
+        ]
+      ],
+      "defined": [
+        "_OBJC_CLASS_$_FlutterTranslateViewController",
+        "_OBJC_CLASS_$_LabTranslationDismissalBox",
+        "_OBJC_IVAR_$_FlutterTranslateViewController._hasRect",
+        "_OBJC_IVAR_$_FlutterTranslateViewController._popoverSourceRect",
+        "_OBJC_IVAR_$_FlutterTranslateViewController._term",
+        "_OBJC_IVAR_$_LabTranslationDismissalBox._owner",
+        "_OBJC_METACLASS_$_FlutterTranslateViewController",
+        "_OBJC_METACLASS_$_LabTranslationDismissalBox",
+        "___block_descriptor_40_e8_32s_e5_v8\u0001?0l",
+        "___copy_helper_block_e8_32s",
+        "___destroy_helper_block_e8_32s"
+      ],
+      "undefined": [
+        "_OBJC_CLASS_$_NSArray",
+        "_OBJC_CLASS_$_NSLayoutConstraint",
+        "_OBJC_CLASS_$_NSObject",
+        "_OBJC_CLASS_$_UIColor",
+        "_OBJC_CLASS_$_UIViewController",
+        "_OBJC_METACLASS_$_NSObject",
+        "_OBJC_METACLASS_$_UIViewController",
+        "__NSConcreteStackBlock",
+        "___isPlatformVersionAtLeast",
+        "___stack_chk_fail",
+        "___stack_chk_guard",
+        "__dispatch_main_q",
+        "__objc_empty_cache",
+        "_abort",
+        "_dispatch_async",
+        "_free",
+        "_lab_translation_host_from_utf16",
+        "_malloc",
+        "_objc_alloc_init",
+        "_objc_autoreleaseReturnValue",
+        "_objc_destroyWeak",
+        "_objc_loadWeakRetained",
+        "_objc_msgSend",
+        "_objc_msgSendSuper2",
+        "_objc_release",
+        "_objc_retain",
+        "_objc_retainAutoreleasedReturnValue",
+        "_objc_storeStrong",
+        "_objc_storeWeak"
+      ],
+      "sections": [
+        [
+          "__TEXT",
+          "__text"
+        ],
+        [
+          "__TEXT",
+          "__literal8"
+        ],
+        [
+          "__TEXT",
+          "__objc_classname"
+        ],
+        [
+          "__DATA",
+          "__objc_const"
+        ],
+        [
+          "__DATA",
+          "__objc_data"
+        ],
+        [
+          "__TEXT",
+          "__objc_methname"
+        ],
+        [
+          "__TEXT",
+          "__objc_methtype"
+        ],
+        [
+          "__DATA",
+          "__objc_ivar"
+        ],
+        [
+          "__DATA",
+          "__objc_superrefs"
+        ],
+        [
+          "__DATA",
+          "__objc_selrefs"
+        ],
+        [
+          "__DATA",
+          "__objc_classrefs"
+        ],
+        [
+          "__TEXT",
+          "__cstring"
+        ],
+        [
+          "__DATA",
+          "__const"
+        ],
+        [
+          "__DATA",
+          "__objc_classlist"
+        ],
+        [
+          "__DATA",
+          "__objc_imageinfo"
+        ],
+        [
+          "__LD",
+          "__compact_unwind"
+        ]
+      ],
+      "required_selectors": [
+        "initWithTerm:",
+        "initWithTerm:popoverSourceRect:",
+        "initWithCoder:",
+        "viewDidLoad",
+        "addChildViewController:",
+        "addSubview:",
+        "setTranslatesAutoresizingMaskIntoConstraints:",
+        "constraintEqualToAnchor:",
+        "activateConstraints:",
+        "didMoveToParentViewController:",
+        "willMoveToParentViewController:",
+        "removeFromSuperview",
+        "removeFromParentViewController",
+        "getCharacters:range:",
+        "clearColor",
+        "setBackgroundColor:",
+        "topAnchor",
+        "bottomAnchor",
+        "leadingAnchor",
+        "trailingAnchor"
+      ],
+      "actual_selector_names": [
+        "owner",
+        "setOwner:",
+        ".cxx_destruct",
+        "_owner",
+        "owner",
+        "T@\"FlutterTranslateViewController\",W,N,V_owner",
+        "initWithNibName:bundle:",
+        "copy",
+        "viewDidLoad",
+        "length",
+        "getCharacters:range:",
+        "clearColor",
+        "view",
+        "setBackgroundColor:",
+        "addChildViewController:",
+        "addSubview:",
+        "setTranslatesAutoresizingMaskIntoConstraints:",
+        "topAnchor",
+        "constraintEqualToAnchor:",
+        "bottomAnchor",
+        "leadingAnchor",
+        "trailingAnchor",
+        "arrayWithObjects:count:",
+        "activateConstraints:",
+        "didMoveToParentViewController:",
+        "initWithTerm:",
+        "initWithTerm:popoverSourceRect:",
+        "initWithCoder:",
+        "_term",
+        "_popoverSourceRect",
+        "_hasRect",
+        "willMoveToParentViewController:",
+        "removeFromSuperview",
+        "removeFromParentViewController"
+      ],
+      "method_type_encodings": [
+        "@16@0:8",
+        "v24@0:8@16",
+        "v16@0:8",
+        "@\"FlutterTranslateViewController\"",
+        "@24@0:8@16",
+        "@56@0:8@16{CGRect={CGPoint=dd}{CGSize=dd}}24",
+        "@32@0:8@16@24",
+        "@\"NSString\"",
+        "{CGRect=\"origin\"{CGPoint=\"x\"d\"y\"d}\"size\"{CGSize=\"width\"d\"height\"d}}",
+        "B"
+      ],
+      "actual_class_method_list": {
+        "initWithTerm:": "@24@0:8@16",
+        "initWithTerm:popoverSourceRect:": "@56@0:8@16{CGRect={CGPoint=dd}{CGSize=dd}}24",
+        "initWithCoder:": "@24@0:8@16",
+        "initWithNibName:bundle:": "@32@0:8@16@24",
+        "viewDidLoad": "v16@0:8",
+        ".cxx_destruct": "v16@0:8"
+      },
+      "same_pin_official_method_list_expected": {
+        "initWithTerm:": "@24@0:8@16",
+        "initWithTerm:popoverSourceRect:": "@56@0:8@16{CGRect={CGPoint=dd}{CGSize=dd}}24",
+        "initWithCoder:": "@24@0:8@16",
+        "viewDidLoad": "v16@0:8",
+        "initWithNibName:bundle:": "@32@0:8@16@24",
+        ".cxx_destruct": "v16@0:8"
+      }
+    }
+  },
+  "actual_class_and_public_selectors": true,
+  "metadata_checks": true
+}

@@ -2,8 +2,8 @@
   "schema": 1,
   "files": {
     "README.md": {
-      "bytes": 9985,
-      "sha256": "b4d8d1c95afaede8ae52c114f430ef8b5f7cb8812198c9db89b0fcac0da47d54"
+      "bytes": 10948,
+      "sha256": "829a260df32956ffcf926b799a044754ed4c3b03c0ac26023454b1a3f1bcda5d"
     },
     "components/README.md": {
       "bytes": 2586,
@@ -18,8 +18,8 @@
       "sha256": "aba4ff185d8b7e3110960a5f7f2a89541df48f25b9556ad52dc11791ae1219ec"
     },
     "config.json": {
-      "bytes": 6134,
-      "sha256": "66e4817afd4f850c4925fd0524f642b25a531c3ce9d1f2563e7d67d0e6917b0b"
+      "bytes": 7907,
+      "sha256": "ce2fecdff035137c9a0c7fffdca76edc4d8c0e7f050da2fca95ad6b526f73b8c"
     },
     "history/2027-01-02.md": {
       "bytes": 4740,
@@ -268,6 +268,98 @@
     "methods/linux-public-expression-core/public-semantics-facts.json": {
       "bytes": 17761,
       "sha256": "1bfb92057c5198d4839c8ea7a0aa7650516bcf4e184fcc51e5f8c55a4eb1ba8d"
+    },
+    "history/2027-01-02-controller-wrapper.md": {
+      "bytes": 712,
+      "sha256": "ea0fe95a7dce67059bf28e12ed58be1fd89d2ae6e93fa6b9d993f280ecd78e8d"
+    },
+    "history/2027-01-02-source-swift-bridge.md": {
+      "bytes": 629,
+      "sha256": "a33df9a4681d3e0aff3daf0aee4491a03fd100e18f62c612112b65f9d574233c"
+    },
+    "methods/controller-wrapper/README.md": {
+      "bytes": 4738,
+      "sha256": "580c7d7e2dab41e015a389da17712e54e9b5352aaab7d14aafb0a3fd53bded1e"
+    },
+    "methods/controller-wrapper/final-linux-object-facts.json": {
+      "bytes": 13355,
+      "sha256": "90df6e29e54816a8966f5714064890359ff620b6a927a29af9b2c6a06c7ba1a4"
+    },
+    "methods/controller-wrapper/final-linux.log": {
+      "bytes": 722,
+      "sha256": "8217d67fa55bc6ab4d2b6889a03810c0734c0e492559ded5df1e0b698ab75e51"
+    },
+    "methods/controller-wrapper/final-objects.sha256": {
+      "bytes": 387,
+      "sha256": "efeb5a5a9fbd498c03de9292e06c9fc342f2b42ee6c8273b7d4191c66c0fc798"
+    },
+    "methods/controller-wrapper/initial-gate-failure.log": {
+      "bytes": 840,
+      "sha256": "c26566f0b04acf43c3a81f1618e7000e18d5789a6c522ab3d3c47ff4cf6ef560"
+    },
+    "methods/controller-wrapper/mac-class-symbols.txt": {
+      "bytes": 1735,
+      "sha256": "8a9f7ae02ba1ba0702ed23ffcb4504676017e05eb5b5e21864314c3465a0e0a1"
+    },
+    "methods/controller-wrapper/mac-input-verification.txt": {
+      "bytes": 77,
+      "sha256": "3f585d25714bb425dabdc174a7caec01e0092a7927ab84033fb22c8bae9ba706"
+    },
+    "methods/controller-wrapper/mac-linked-digest.txt": {
+      "bytes": 65,
+      "sha256": "781d778897a213b54dc8d3a1dad54cfb1c6c5976385dac5bbbf8c5ebf67f96b3"
+    },
+    "methods/controller-wrapper/mac-negative-link.txt": {
+      "bytes": 35,
+      "sha256": "f02e74f7255a8c4421b44fa840b386a4fc6f99b846ab99999eb85b7f50b1f601"
+    },
+    "methods/controller-wrapper/mac-result.txt": {
+      "bytes": 87,
+      "sha256": "d045898bc3079fba9a5a8bc77af53c44c9e19f8dcbc1747d0ca28b73f0e2bfa1"
+    },
+    "methods/controller-wrapper/mac-toolchain.txt": {
+      "bytes": 37,
+      "sha256": "d509f7e4757a27f561dd8a82781f14a86652989ac35b3a9a61fb16fce70dc1a9"
+    },
+    "methods/controller-wrapper/mac-weak-loads.txt": {
+      "bytes": 228,
+      "sha256": "35c21b27bc8cec6aa98eff36e7f54de1377fbf063356994199c529c65ee28344"
+    },
+    "methods/controller-wrapper/official-controller-method-facts.json": {
+      "bytes": 1313,
+      "sha256": "c409ff02a94c4f725869139abebf417ca7b1c279920eafd9f3e5181e20f47347"
+    },
+    "methods/source-swift-bridge/README.md": {
+      "bytes": 2818,
+      "sha256": "80f3767e8a85b6eef6e646e945a6fd50559e59c380219b4c97cc05dc0b1210bf"
+    },
+    "methods/source-swift-bridge/compiler-call-facts.json": {
+      "bytes": 1427,
+      "sha256": "a88ca758452f738ce6b6d69bfaf597df5314a86d3c350fbd113feed02873ce15"
+    },
+    "methods/source-swift-bridge/mac-input-verification.txt": {
+      "bytes": 60,
+      "sha256": "b04f21b53d441fd2884d795cb397947a09e2bc3b34aeb355c4ef704bbb575d83"
+    },
+    "methods/source-swift-bridge/mac-link-digest.txt": {
+      "bytes": 65,
+      "sha256": "2229e2b939f20a46f6c801be620ecf4f2e1a7e69ebf41f12b282a392a3fe18d8"
+    },
+    "methods/source-swift-bridge/mac-weak-loads.txt": {
+      "bytes": 228,
+      "sha256": "35c21b27bc8cec6aa98eff36e7f54de1377fbf063356994199c529c65ee28344"
+    },
+    "methods/source-swift-bridge/native-control.log": {
+      "bytes": 109,
+      "sha256": "f9e4ca6cc50af89ca77b50ac949a3d0d6a23c6dfc468f042bd375e0a38af4749"
+    },
+    "methods/source-swift-bridge/objects.sha256": {
+      "bytes": 308,
+      "sha256": "ae71e2bca8ab5a292cf571a712384b21d92552d8bbc7fba22d24d29603c6632c"
+    },
+    "methods/source-swift-bridge/own-compiler-exact-abi.txt": {
+      "bytes": 620,
+      "sha256": "e436b1aab5558f27112d79a174094ae572bb5ab37fe3afd41e49d130f3fdbaf7"
     }
   }
 }

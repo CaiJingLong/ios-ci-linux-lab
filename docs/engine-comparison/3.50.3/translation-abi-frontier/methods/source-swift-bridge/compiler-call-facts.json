@@ -1,0 +1,69 @@
+{
+  "scope": "Own Linux Swift compiler IR only",
+  "actual": {
+    "prepare": [
+      [
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr",
+        "ptr"
+      ]
+    ],
+    "host": [
+      [
+        "ptr",
+        "i64",
+        "ptr",
+        "i1",
+        "double",
+        "double",
+        "double",
+        "double"
+      ]
+    ],
+    "destroy": [
+      [
+        "ptr",
+        "ptr"
+      ]
+    ]
+  },
+  "expected": {
+    "prepare": [
+      "ptr",
+      "ptr",
+      "ptr",
+      "ptr",
+      "ptr",
+      "ptr"
+    ],
+    "host": [
+      "ptr",
+      "i64",
+      "ptr",
+      "i1",
+      "double",
+      "double",
+      "double",
+      "double"
+    ],
+    "destroy": [
+      "ptr",
+      "ptr"
+    ]
+  },
+  "native_string_decode": false,
+  "actual_calls": {
+    "prepare": [
+      "%39 = call swiftcc i64 @lab_translation_prepare_binding_source(ptr nonnull @\"$sSbIegd_SbIegr_TR94$s26LabTranslationSourceBridge10createHostySvSgSPys6UInt16VGSg_SiSbS4dA3CXCyACXCyACXCtFSbycfU_Tf3npf_n\", ptr null, ptr nonnull @\"$sSbIegy_SbIegn_TRTA\", ptr %36, ptr nonnull %12, ptr nonnull @\"$sSbN\")"
+    ],
+    "host": [
+      "%47 = call swiftcc i64 @lab_translation_make_host_source(ptr nonnull %45, i64 %22, ptr nonnull %26, i1 %2, double %3, double %4, double %5, double %6)"
+    ],
+    "destroy": [
+      "call swiftcc void @lab_translation_destroy_binding(ptr nonnull %46, ptr nonnull %45)"
+    ]
+  }
+}
