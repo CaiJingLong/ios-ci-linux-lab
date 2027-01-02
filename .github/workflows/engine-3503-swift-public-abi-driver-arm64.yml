@@ -1,0 +1,23 @@
+name: Self-owned public opaque ABI-only driver (ARM64 synthetic)
+on:
+  push:
+    branches: [engine-3503-swift-public-abi-driver-arm64]
+    paths: [".github/workflows/engine-3503-swift-public-abi-driver-arm64.yml", "engine-3503-swift-public-abi-driver-arm64/**"]
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Drive actual opaque values using public Swift runtime ABI without an interface
+        run: bash engine-3503-swift-public-abi-driver-arm64/probe.sh
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: swift-public-abi-driver-arm64-synthetic
+          path: lab-output/swift-public-abi-driver-arm64
+          retention-days: 90
