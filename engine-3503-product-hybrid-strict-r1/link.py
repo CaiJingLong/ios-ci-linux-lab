@@ -65,6 +65,19 @@ for aid,size,digest,inner_digest,count in cfg['io']:
    n=x['target'];materialize(n,check(t.extractfile(n).read(),x['sha256'],x['bytes']),product,'verified PRODUCT IO artifact '+str(aid))
 assert len(product)==604 and set(product)-{x['target'] for x in aot['all_object_receipts']}==set(aot['remaining_changed_framework_targets'])
 assert sum(v['kind']=='ir' for v in product.values())==603 and sum(v['kind']=='native' for v in product.values())==1
+# Exact separate source-derived C ABI repair receipts; stage r1 historical remains immutable.
+cabi=art(*cfg['cabi_artifact'][:3]);cabirec=json.loads(cabi.read('cabi-receipt.json'));assert cabirec['verified']==4 and cabirec['all_other_external_symbols_same']
+cabi_tar=check(cabi.read('cabi-objects.tar.gz'),cfg['cabi_artifact'][3])
+repair_targets=set();icu_rep={}
+with tarfile.open(fileobj=io.BytesIO(cabi_tar)) as t:
+ assert len(t.getmembers())==9
+ for x in cabirec['objects']:
+  n=x['target'];repair_targets.add(n);assert x['native_delta']['all_other_external_symbols_same']
+  b=check(t.extractfile(n).read(),x['new_raw_sha256'],x['new_raw_bytes']);nb=check(t.extractfile(x['native_member']).read(),x['new_native_sha256'])
+  assert n in product and product[n]['sha256']==x['old_raw_sha256'] and x['raw_delta']['all_other_external_symbols_same']
+  del product[n];materialize(n,b,product,'exact PRODUCT graph public C ABI repair artifact')
+assert len(repair_targets)==4 and len(product)==604
+write('exact-cabi-replacements.json',cabirec)
 # Same actual 3038 expanded graph minus four measured test-only compute rows.
 expanded=rsp['ordered_expanded'];test=set(cfg['test_only']);assert len(expanded)==3038 and len(test)==4 and test<=set(expanded)
 production=[n for n in expanded if n not in test];assert len(production)==len(set(production))==3034 and set(product)<=set(production)
@@ -97,7 +110,7 @@ n=json.loads(get(native,'pure-linux-native-replay-selection.json',910361,'29f04c
 prior=n['all_selection'];assert len(prior)==3072 and set(prior)-set(production)==set(rsp['removed_expanded']) and len(rsp['removed_expanded'])==39
 assert set(production)-set(prior)=={t for t in overlays if t.endswith('TranslateViewController.o')}
 for a in archives:assert archives[a]['ordered_members']==c['original_archives'][a]['ordered_members']
-unchanged={t:prior[t] for t in production if t not in product and t not in overlay_targets};assert len(unchanged)==2423
+unchanged={t:prior[t] for t in production if t not in product and t not in overlay_targets };assert len(unchanged)==2423
 needed={v[k] for v in unchanged.values() for k in ('native','mixed')}|set(n['supplemental'].values())|{n['archive'],ax['sha256']}
 stored={};pidx=c['payload_index'];fidx=c['fallback']['objects'];comp=n['selected']
 assert needed<=set(pidx)|set(fidx)|set(comp)
@@ -248,7 +261,7 @@ def layout(mode):
  ar=str(tools/'llvm-ar')
  for a,key in archive_keys.items():
   ms=list(map(norm,archives[key]['ordered_members']));p=root/safe(a);p.parent.mkdir(parents=True,exist_ok=True)
-  if mode=='mixed' and a==aot_archive['path']:p.write_bytes(aot_archive_bytes)
+  if mode=='mixed' and a==aot_archive['path'] and not (set(ms)&repair_targets):p.write_bytes(aot_archive_bytes)
   else:subprocess.run([ar,'--format=darwin','rcsD',str(p),*[str(root/m) for m in ms]],check=True,timeout=120)
   listing=subprocess.check_output([ar,'t',str(p)],text=True).splitlines();assert listing==[pathlib.Path(m).name for m in ms]
   for m,name in zip(ms,listing):check(subprocess.check_output([ar,'p',str(p),name]),chosen[m]['sha256'],chosen[m]['bytes'])
@@ -258,7 +271,7 @@ def layout(mode):
  for path,h in supplemental:
   p=root/path;p.parent.mkdir(exist_ok=True);os.link(stored[h]['path'],p);check(p.read_bytes(),h)
  filelist=root/'ordered-filelist.txt';filelist.write_text('\n'.join([str(root/x) for x in direct]+[str(root/x[0]) for x in supplemental])+'\n')
- write(mode+'-selection-receipt.json',{'actual_slots':3034,'actual_product_slots':604,'actual_linux_overlays':6,'actual_mac_translation_slots':1,'archived_members':78,'direct_ordered_entries':2962,'supplemental':supplemental,'archives':receipt,'selection':chosen,'actual_relative_production_rsp_sha256':sha(relrsp)})
+ write(mode+'-selection-receipt.json',{'actual_slots':3034,'actual_product_slots':604,'actual_linux_overlays':6,'exact_product_cabi_repairs':sorted(repair_targets),'actual_mac_translation_slots':1,'archived_members':78,'direct_ordered_entries':2962,'supplemental':supplemental,'archives':receipt,'selection':chosen,'actual_relative_production_rsp_sha256':sha(relrsp)})
  return filelist
 def link(mode):
  rf=layout(mode);dest=work/(mode+'.dylib');mapfile=out/(mode+'.map')
@@ -291,5 +304,5 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
   if len(lowered)%100==0:print('PRODUCT_NATIVE_LOWERING',len(lowered),'/',len(product),flush=True)
 assert len(lowered)==604
 reports.append(link('native'))
-write('coherent-product-summary.json',{'status':'hybrid diagnostic; no full runtime acceptance','exact_product_objects':604,'fresh_graph_slots':3038,'production_slots':3034,'excluded_compute_test_slots':sorted(test),'latest_port_overlays':list(overlays),'source_audit_caveat':cfg['source_audit'],'profile_reports':reports,'no_real_device_test':True})
+write('coherent-product-summary.json',{'status':'hybrid diagnostic; no full runtime acceptance','exact_product_objects':604,'fresh_graph_slots':3038,'production_slots':3034,'excluded_compute_test_slots':sorted(test),'latest_port_overlays':list(overlays),'exact_cabi_replacements':sorted(repair_targets),'source_audit_caveat':cfg['source_audit'],'profile_reports':reports,'no_real_device_test':True})
 assert any(x.get('exit')==0 and x.get('static_product_gate') for x in reports),'no complete static product guard: inspect retained diagnostics'

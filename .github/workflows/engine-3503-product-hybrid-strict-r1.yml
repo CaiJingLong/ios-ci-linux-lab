@@ -1,4 +1,4 @@
-name: Flutter 3.50.3 coherent PRODUCT hybrid strict diagnostic
+name: Flutter 3.50.3 coherent PRODUCT hybrid strict diagnostic after C ABI repair
 on:
   push:
     branches: [engine-3503-product-hybrid-strict-r1]
@@ -35,5 +35,3 @@ jobs:
           retention-days: 30
           if-no-files-found: warn
           compression-level: 6
-
-# Restore the exact published AX alternate, not an anomalous prior outer ZIP digest.

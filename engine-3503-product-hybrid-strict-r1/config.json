@@ -464,5 +464,11 @@
     "bytes": 16616,
     "prior_exact_native_proof_member": "actual-selected-ax-selector-only-replacement.json",
     "reason": "Use public release companion exact outer SHA and exact selected native object; previous direct artifact outer digest string has invalid length and was rejected."
-  }
+  },
+  "cabi_artifact": [
+    18449241637,
+    2064791,
+    "8149d0aeb053b79e798f48ae7989392ef1edfb33b50852f1ce79d88f2f93676f",
+    "6cd67588c9c6f3486eb4dc3bff14791de7332531e90ca6a29ed0429a01c2e428"
+  ]
 }
