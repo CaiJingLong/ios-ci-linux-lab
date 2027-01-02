@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "version": "3.47.9",
+  "profile": "coherent-product-differential",
+  "engine_revision": "89c39edfdfae2949f6806e4a315c0c08522238b7",
+  "target": "arm64-apple-ios15.0 device",
+  "official": {
+    "url": "https://storage.googleapis.com/flutter_infra_release/flutter/89c39edfdfae2949f6806e4a315c0c08522238b7/ios-release/artifacts.zip",
+    "archive_sha256": "74ae4aafa7dcef5a96d0a7bddd727fb8c2bf73617d45cb01440c5820952cbf43",
+    "binary_sha256": "6ea9b99400feb60dd0638c92a4375955d0e02b5ce22be4b4147cc00cf1af6fff",
+    "dsym_sha256": "4d10206dd151873c066b695715db56a74abc4d91f062cdd249f19db87ea2efd6",
+    "uuid": "4C4C445B55553144A197ADB2A127B333"
+  },
+  "candidate": {
+    "producer_run": 53254020897,
+    "producer_source_sha": "7ff6006aa001704a5e9646a83b21280d743d4786",
+    "artifact": 18447848141,
+    "artifact_zip_sha256": "7becfa4bf9b459b98b566176c92de48dd40c79b00128323dc64d36643fe39d37",
+    "binary_member": "coherent-product-native.dylib",
+    "binary_sha256": "7a0ec59704ff455ed056fb935dc6ed07a24f14cd3ec19d9a506661de285dfad3",
+    "uuid": "4C4C442F55553144A1B1E7A85333DCC8",
+    "framework_tar_sha256": "ee04da6d24fa3a244919d448a6eb4687e5daa50003063e974a7d8f7198256f63",
+    "linked_feature_validation": {
+      "run": 53254463111,
+      "artifact": 18447878547,
+      "scope": "actual linked default AOT feature path matched old App header (producer validation)"
+    }
+  },
+  "tools": {
+    "lief": "0.17.1",
+    "pyelftools": "0.32"
+  }
+}
