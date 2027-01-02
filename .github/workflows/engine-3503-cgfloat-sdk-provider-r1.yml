@@ -1,0 +1,27 @@
+name: Exact CGFloat metadata provider in actual Xcode SDK
+on:
+  push:
+    branches: [engine-3503-cgfloat-sdk-provider-r1]
+    paths: ['.github/workflows/engine-3503-cgfloat-sdk-provider-r1.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  actual-cgfloat-provider:
+    runs-on: xcode-27
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Exact one retained official-equivalent strong symbol diagnosis
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u engine-3503-cgfloat-sdk-provider-r1/probe.py "$RUNNER_TEMP/cgfloat-sdk" lab-output/cgfloat-sdk
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exact-CGFloat-provider-diagnosis-no-sdk-export
+          path: lab-output/cgfloat-sdk/
+          retention-days: 30
+          if-no-files-found: warn
