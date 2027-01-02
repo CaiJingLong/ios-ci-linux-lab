@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "recorded_pht": "2027-01-02T13:10:00+08:00",
+  "recorded_pht": "2027-01-02T14:47:00+08:00",
   "version": "3.50.3",
   "engine_revision": "95122026668d749d712dbdb069255e7385e5029f",
   "profile": "pure-linux-product-dart-stage",
@@ -366,6 +366,54 @@
       "own_app_aot_sha256": "d76be34a2eef5a70590f29be72184b5d574766550f686b1c77ffc62f092a7b22",
       "actual_native_own_aot_feature_gate": "PASS 102 instructions/10 exact tokens, default BSS flags zero, JIT negative",
       "physical_translation_or_ipad_proven": false
+    },
+    {
+      "run": 53259891861,
+      "job": 164936266855,
+      "artifact": 18450511160,
+      "artifact_bytes": 23547813,
+      "artifact_sha256": "ba01bd201c7eb022e516684e66b17ba21b96fcd0da770be22d91c9c65bf50c31",
+      "kind": "four independently grouped verified release asset packages",
+      "conclusion": "success",
+      "assets": 38,
+      "manifest_sha256": "09127736c6e455ec395e3eb477c2dd19a9305c60e5faa1406a697fa8f0bbe9ee",
+      "producer_commit": "9541fe189c8575e1d23a1fab5660cafabcbd2830"
+    },
+    {
+      "run": 53260546671,
+      "kind": "owner draft verification prior to asset upload",
+      "conclusion": "failed closed: three draft target fields persisted as main instead of the intended immutable producer SHA",
+      "next": "fix target metadata only; retain draft IDs"
+    },
+    {
+      "run": 53261112474,
+      "kind": "target-only draft correction",
+      "conclusion": "failed closed: server reset draft tag on target-only patch",
+      "next": "verify/tag and target together"
+    },
+    {
+      "run": 53261449648,
+      "kind": "combined draft tag and target correction",
+      "conclusion": "failed closed: API legitimately regenerated draft slug; old-slug assertion failed before remaining mutations",
+      "next": "use stable numeric ID, exact body/title, allowed same-repository slug regeneration, no asset replacement"
+    },
+    {
+      "run": 53261698044,
+      "job": 164941981603,
+      "artifact": 18451166596,
+      "artifact_bytes": 113002,
+      "artifact_sha256": "e2c8591f91bd503ff2dee8c370c673e420f46e237f4169cedde4a41984f668ee",
+      "kind": "final scoped release publication and anonymous public verification",
+      "conclusion": "success",
+      "assets": 38,
+      "independent_second_anonymous_download": {
+        "assets": 38,
+        "bytes": 23805900,
+        "receipt_sha256": "435ce262b4e77119eab8e7e48d0254969ebce2a964359eab939f8c3236990763"
+      },
+      "prerelease": true,
+      "latest": false,
+      "historical_assets_unchanged": true
     }
   ],
   "release": {
@@ -398,9 +446,39 @@
     ]
   },
   "limitations": [
-    "Actual final Native strict and AOT diagnostic passed; actual regular and separate Translation unsigned candidates verified. Actual Mac reference 966/967 strong; shared official strong CGFloat old provider not verified by SDK stubs, public Swift driver deployment15 emits weak libswiftCoreGraphics vs deployment27 strong libswiftCoreFoundation. No fake alias/strength conversion; physical device validation required. No current public final candidate yet.",
+    "Actual final Native strict and AOT diagnostic passed; actual regular and separate Translation unsigned candidates verified. Actual Mac reference 966/967 strong; shared official strong CGFloat old provider not verified by SDK stubs, public Swift driver deployment15 emits weak libswiftCoreGraphics vs deployment27 strong libswiftCoreFoundation. No fake alias/strength conversion; physical device validation required. Four verified experimental prereleases now available; unsigned candidates await physical device testing.",
     "Mixed strict success, actual inlined comparator observed only; no full feature emulation or runtime claim",
     "Sole genuine Mac Translation TU remains separate authentic pure-Linux boundary",
     "No physical device or GPU acceptance"
-  ]
+  ],
+  "final_releases": {
+    "producer_commit": "9541fe189c8575e1d23a1fab5660cafabcbd2830",
+    "published_pht": "2027-01-02T14:44:15+08:00",
+    "publication_run": 53261698044,
+    "receipt_artifact": 18451166596,
+    "asset_count": 38,
+    "all_public_digests_verified_twice": true,
+    "releases": [
+      {
+        "tag": "lab-engine-v3.50.3-hybrid-product-framework-r2",
+        "id": 507315046,
+        "assets": 8
+      },
+      {
+        "tag": "lab-engine-v3.50.3-hybrid-product-device-app-r2",
+        "id": 507315973,
+        "assets": 10
+      },
+      {
+        "tag": "lab-engine-v3.50.3-hybrid-product-translation-probe-r2",
+        "id": 507316153,
+        "assets": 12
+      },
+      {
+        "tag": "lab-engine-v3.50.3-pure-linux-product-cabi-overlay-r1",
+        "id": 507316285,
+        "assets": 8
+      }
+    ]
+  }
 }
