@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "counts": {
+    "official": {
+      "exports": 348,
+      "imports_nlist": 1032,
+      "dylibs": 39,
+      "sections": 43,
+      "defined_dsym_symbols": 38300,
+      "code_dsym_symbols": 27114,
+      "bindings": 2252,
+      "distinct_bound_symbols": 1031,
+      "weak_binding_records": 37,
+      "text_bytes": 7114732
+    },
+    "candidate": {
+      "exports": 254,
+      "imports_nlist": 924,
+      "dylibs": 18,
+      "sections": 42,
+      "defined_symbols": 47504,
+      "code_symbols": 39303,
+      "bindings": 2129,
+      "distinct_bound_symbols": 924,
+      "weak_binding_records": 9,
+      "text_bytes": 7292184
+    },
+    "shared": {
+      "exports": 228,
+      "imports": 882,
+      "defined_symbols": 33798,
+      "code_symbols": 26609,
+      "objc_classes": 104,
+      "objc_instance_methods": 1736,
+      "objc_class_methods": 96,
+      "objc_protocols": 49,
+      "objc_categories": 7,
+      "metal_metadata_sections": 6,
+      "metal_function_name_type_version_order": 65
+    },
+    "candidate_only": {
+      "exports": 26,
+      "imports": 42,
+      "defined_symbols": 13706,
+      "code_symbols": 12694
+    },
+    "official_only": {
+      "exports": 120,
+      "imports": 150,
+      "defined_symbols": 4502,
+      "code_symbols": 505
+    }
+  },
+  "prior_candidate": {
+    "exports": 567,
+    "imports_nlist": 931,
+    "defined_symbols": 50657,
+    "code_symbols": 41771,
+    "common_code_symbols": 26606
+  },
+  "official_only_actual_dsym_cu": {
+    "Swift": 388,
+    "Skia": 60,
+    "Flutter engine/embedder": 22,
+    "Third-party": 21,
+    "unclassified/no arange": 7,
+    "Impeller": 3,
+    "Dart VM": 3,
+    "DisplayList": 2,
+    "FML": 1
+  },
+  "all_313_prior_extra_dart_exports_removed": true,
+  "lab_four_column_ClassTable_present": true,
+  "lab_six_column_ClassTable_present": false,
+  "lab_AllocationProfilePrintJSON_present": false,
+  "metal_source_air_hash_overlap": 0,
+  "physical_validation": false
+}
