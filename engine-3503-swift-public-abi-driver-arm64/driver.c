@@ -19,6 +19,7 @@ void *lab_allocate(const void *metadata) {
     void *v=NULL;
     assert(posix_memalign(&v,align,stride?stride:align)==0 && v);
     printf("ACTUAL_VWT_SIZE=%llu STRIDE=%llu ALIGN=%zu\n",(unsigned long long)size,(unsigned long long)stride,align);
+    fflush(stdout);
     return v;
 }
 uint64_t lab_callback(uint64_t input) {callbacks++;return input*2+3;}

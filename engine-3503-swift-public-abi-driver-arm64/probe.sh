@@ -13,6 +13,12 @@ swiftc -language-mode 5 -Osize -parse-as-library -module-name LabOpaquePublic -e
 swiftc -language-mode 5 -Osize -parse-as-library -module-name LabOpaquePublic -enable-library-evolution -emit-ir "$src/Provider.swift" -o provider.ll
 swiftc -language-mode 5 -Onone -parse-as-library -module-name LabOpaquePublic -enable-library-evolution -emit-sil "$src/Provider.swift" -o provider.sil
 test "$(find . -name '*.swiftinterface' -o -name '*.swiftmodule' | wc -l)" = 0
+# Separate genuine ordinary compiler reference: only its call-index facts are consumed.
+# It never supplies a module/interface to or links into the C/LLVM ABI-only client.
+reference_dir="$RUNNER_TEMP/swift-public-abi-driver-reference"
+mkdir -p "$reference_dir"
+swiftc -language-mode 5 -Osize -parse-as-library -module-name LabOpaquePublic -enable-library-evolution -emit-module -emit-module-path "$reference_dir/LabOpaquePublic.swiftmodule" "$src/Provider.swift"
+swiftc -language-mode 5 -Onone -parse-as-library -module-name LabClient -I "$reference_dir" -emit-ir "$GITHUB_WORKSPACE/engine-3503-swift-public-opaque-client-arm64/Client.swift" -o "$w/reference.ll"
 nm -D --defined-only libLabOpaquePublic.so > "$out/actual-provider-exports.txt"
 python3 "$src/generate.py" "$w" "$out"
 clang -c -x ir driver.ll -o driver.o

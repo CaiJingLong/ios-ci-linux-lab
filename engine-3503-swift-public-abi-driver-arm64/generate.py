@@ -31,6 +31,18 @@ def signature(symbol):
     own_sil=[l for l in sil.splitlines() if re.match(r'^sil\b',l) and ('@'+symbol+' :' in l)]
     return {'ret':t(m[1]),'args':[t(v) for v in args],'attrs':[a(v) for v in args],'own_sil_signature_lines':own_sil,'own_ir_signature_line':line}
 d={k:signature(v) for k,v in symbols.items()}
+# A separate ordinary Swift reference client proves the compiler's actual underlying
+# descriptor argument index. It is not linked into and supplies no interface to the ABI driver.
+reference=(w/'reference.ll').read_text()
+indices={}
+for a in ('make','decorate'):
+    sym=symbols[a]+'QOMQ'
+    lines=[line for line in reference.splitlines() if 'call swiftcc ptr @swift_getOpaqueTypeConformance2(' in line and sym in line]
+    nums={int(m.group(1)) for l in lines if (m:=re.search(r'i64\s+(\d+)\)',l))}
+    assert len(nums)==1 and min(nums)>0,(a,lines,nums)
+    indices[a]=nums.pop()
+(out/'reference-witness-index.json').write_text(json.dumps({'compiler_measured_conformance_argument_indices':indices,'metadata_argument_index':0,'separate_reference_compiler_only':True},indent=2))
+
 (out/'provider-abi-facts.json').write_text(json.dumps(d,indent=2)+'\n')
 # Exact public shapes and ownership from our actual provider, no assumptions about Apple.
 assert d['make']['ret']=='void' and d['make']['args']==['ptr','i64'] and d['make']['attrs'][0]==['sret']
@@ -83,14 +95,14 @@ lines += ['define swiftcc i64 @lab_transform(i64 %v, ptr swiftself %ctx) {',
           'define i32 @main() {',
           f'  %m0 = call swiftcc {{ptr,i64}} @swift_getOpaqueTypeMetadata2(i64 0, ptr null, ptr {seed_desc}, i64 0)',
           '  %seedMeta = extractvalue {ptr,i64} %m0, 0','  %state0 = extractvalue {ptr,i64} %m0, 1','  call void @checkComplete(i64 %state0)',
-          f'  %seedWitness = call swiftcc ptr @swift_getOpaqueTypeConformance2(ptr null, ptr {seed_desc}, i64 0)',
+          f"  %seedWitness = call swiftcc ptr @swift_getOpaqueTypeConformance2(ptr null, ptr {seed_desc}, i64 {indices['make']})",
           '  %seedBuf = call ptr @lab_allocate(ptr %seedMeta)',
           '  '+invoke('make',['%seedBuf','41']),
           '  %args1 = alloca [2 x ptr], align 8','  %args1b = getelementptr ptr, ptr %args1, i64 1',
           '  store ptr %seedMeta, ptr %args1, align 8','  store ptr %seedWitness, ptr %args1b, align 8',
           f'  %m1 = call swiftcc {{ptr,i64}} @swift_getOpaqueTypeMetadata2(i64 0, ptr %args1, ptr {layer_desc}, i64 0)',
           '  %layerMeta = extractvalue {ptr,i64} %m1, 0','  %state1 = extractvalue {ptr,i64} %m1, 1','  call void @checkComplete(i64 %state1)',
-          f'  %layerWitness = call swiftcc ptr @swift_getOpaqueTypeConformance2(ptr %args1, ptr {layer_desc}, i64 0)',
+          f"  %layerWitness = call swiftcc ptr @swift_getOpaqueTypeConformance2(ptr %args1, ptr {layer_desc}, i64 {indices['decorate']})",
           '  %layerBuf = call ptr @lab_allocate(ptr %layerMeta)']
 if d['decorate']['args'][2]=='i64':
     lines+=['  %fnword = ptrtoint ptr @lab_transform to i64']; closure=['%fnword','0']
