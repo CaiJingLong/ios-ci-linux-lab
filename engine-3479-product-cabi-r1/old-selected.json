@@ -1,0 +1,23 @@
+[
+  {
+    "fresh_or_exact_source_port": true,
+    "native_bytes": 65648,
+    "native_sha256": "3b5dbf1b3e9807ad8c0069d89de251bbfb714f86b90bfb429feff25119f0fe54",
+    "origin": "affected actual source object 18447100818",
+    "target": "obj/flutter/third_party/tonic/filesystem/filesystem/tonic.file.o"
+  },
+  {
+    "fresh_or_exact_source_port": true,
+    "native_bytes": 132288,
+    "native_sha256": "caeba5e2e17b862b7016f5069871454adad7462e4f24fd8db37e14e4d1488f98",
+    "origin": "nonvm actual source object 18446103739",
+    "target": "obj/flutter/third_party/dart/runtime/bin/libdart_builtin.file_macos.o"
+  },
+  {
+    "fresh_or_exact_source_port": true,
+    "native_bytes": 1174392,
+    "native_sha256": "664d559d20194bf67d20609bbb1ca65b064a30e65c132dbd780001b53168ce40",
+    "origin": "published PRODUCT AOT shard 1",
+    "target": "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.os_macos.o"
+  }
+]
