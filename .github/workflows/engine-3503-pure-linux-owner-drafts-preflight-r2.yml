@@ -1,0 +1,26 @@
+name: Read three exact owner draft identities before pure-Linux product publication
+on:
+  push:
+    branches: [engine-3503-pure-linux-owner-drafts-preflight-r2]
+    paths: ['.github/workflows/engine-3503-pure-linux-owner-drafts-preflight-r2.yml']
+permissions:
+  contents: read
+jobs:
+  owner-draft-readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Exact owner draft identity and metadata (read-only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 engine-3503-pure-linux-owner-drafts-preflight-r2/preflight.py lab-output/pure-owner-draft-preflight
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pure-linux-three-exact-owner-drafts-readback
+          path: lab-output/pure-owner-draft-preflight/
+          retention-days: 30
+          if-no-files-found: warn
