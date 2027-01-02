@@ -1,0 +1,1242 @@
+{
+  "scope": "Actual linked exact Linux source objects, Apple-local SDK link numeric and public import facts only",
+  "input_artifact": 18451814297,
+  "input_zip_sha256": "ab9946e02d4d36dbe93ecd171e72ad9609cb56b9dc6850baa6f234030e11b511",
+  "linked_sha256": "a7b6319ba3991ac8e9c1be3835121139b7303fdeabca5ea0883f4f0d4d0d4ab7",
+  "load_commands": [
+    {
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "provider_basename": "SwiftUI",
+      "current_version": "7.5.3",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/System/Library/Frameworks/UIKit.framework/UIKit",
+      "provider_basename": "UIKit",
+      "current_version": "9126.5.5",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/System/Library/Frameworks/Foundation.framework/Foundation",
+      "provider_basename": "Foundation",
+      "current_version": "5026.5.4",
+      "compatibility_version": "300.0.0",
+      "weak_load": false
+    },
+    {
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/swift/libswiftCore.dylib",
+      "provider_basename": "libswiftCore",
+      "current_version": "0.0.0",
+      "compatibility_version": "0.0.0",
+      "weak_load": false
+    },
+    {
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libobjc.A.dylib",
+      "provider_basename": "libobjc",
+      "current_version": "228.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "command": "LC_LOAD_WEAK_DYLIB",
+      "install_name": "/System/Library/Frameworks/_Translation_SwiftUI.framework/_Translation_SwiftUI",
+      "provider_basename": "_Translation_SwiftUI",
+      "current_version": "365.13.0",
+      "compatibility_version": "0.0.0",
+      "weak_load": true
+    },
+    {
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+      "provider_basename": "CoreFoundation",
+      "current_version": "5026.5.4",
+      "compatibility_version": "150.0.0",
+      "weak_load": false
+    },
+    {
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libc++.1.dylib",
+      "provider_basename": "libc++",
+      "current_version": "2100.43.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    }
+  ],
+  "symbols": [
+    {
+      "symbol": "_$s7SwiftUI19UIHostingControllerC8rootViewACyxGx_tcfC",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "provider_basename": "SwiftUI",
+      "current_version": "7.5.3",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_$s7SwiftUI19UIHostingControllerCMn",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "provider_basename": "SwiftUI",
+      "current_version": "7.5.3",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_$s7SwiftUI23PopoverAttachmentAnchorO4rectyAcA0E0V6SourceVySo6CGRectV_GcACmFWC",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "provider_basename": "SwiftUI",
+      "current_version": "7.5.3",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_$s7SwiftUI23PopoverAttachmentAnchorOMa",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "provider_basename": "SwiftUI",
+      "current_version": "7.5.3",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_$s7SwiftUI4ViewMp",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "provider_basename": "SwiftUI",
+      "current_version": "7.5.3",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtF",
+      "weak_reference": true,
+      "command": "LC_LOAD_WEAK_DYLIB",
+      "install_name": "/System/Library/Frameworks/_Translation_SwiftUI.framework/_Translation_SwiftUI",
+      "provider_basename": "_Translation_SwiftUI",
+      "current_version": "365.13.0",
+      "compatibility_version": "0.0.0",
+      "weak_load": true
+    },
+    {
+      "symbol": "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtFQOMQ",
+      "weak_reference": true,
+      "command": "LC_LOAD_WEAK_DYLIB",
+      "install_name": "/System/Library/Frameworks/_Translation_SwiftUI.framework/_Translation_SwiftUI",
+      "provider_basename": "_Translation_SwiftUI",
+      "current_version": "365.13.0",
+      "compatibility_version": "0.0.0",
+      "weak_load": true
+    },
+    {
+      "symbol": "_$s7SwiftUI4ViewPAAE16allowsHitTestingyQrSbF",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "provider_basename": "SwiftUI",
+      "current_version": "7.5.3",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_$s7SwiftUI4ViewPAAE16allowsHitTestingyQrSbFQOMQ",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "provider_basename": "SwiftUI",
+      "current_version": "7.5.3",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_$s7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtF",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "provider_basename": "SwiftUI",
+      "current_version": "7.5.3",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_$s7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtFQOMQ",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "provider_basename": "SwiftUI",
+      "current_version": "7.5.3",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_$s7SwiftUI5ColorV5clearACvgZ",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "provider_basename": "SwiftUI",
+      "current_version": "7.5.3",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_$s7SwiftUI5ColorVN",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "provider_basename": "SwiftUI",
+      "current_version": "7.5.3",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE4rectyAEyAG_GAGFZ",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "provider_basename": "SwiftUI",
+      "current_version": "7.5.3",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE6boundsAEyAG_GvgZ",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "provider_basename": "SwiftUI",
+      "current_version": "7.5.3",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_$s7SwiftUI7BindingV3get3setACyxGxyc_yxctcfC",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "provider_basename": "SwiftUI",
+      "current_version": "7.5.3",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_$s7SwiftUI7BindingVMn",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "provider_basename": "SwiftUI",
+      "current_version": "7.5.3",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_$s7SwiftUI9AlignmentV6centerACvgZ",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "provider_basename": "SwiftUI",
+      "current_version": "7.5.3",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_$sBoWV",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/swift/libswiftCore.dylib",
+      "provider_basename": "libswiftCore",
+      "current_version": "0.0.0",
+      "compatibility_version": "0.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_$sSRyxGSlsMc",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/swift/libswiftCore.dylib",
+      "provider_basename": "libswiftCore",
+      "current_version": "0.0.0",
+      "compatibility_version": "0.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_$sSS14_fromCodeUnits_8encoding6repairSS_Sb11repairsMadetSgx_q_mSbtSlRzs16_UnicodeEncodingR_0B4UnitQy_7ElementRtzr0_lFZ",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/swift/libswiftCore.dylib",
+      "provider_basename": "libswiftCore",
+      "current_version": "0.0.0",
+      "compatibility_version": "0.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_$sSbN",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/swift/libswiftCore.dylib",
+      "provider_basename": "libswiftCore",
+      "current_version": "0.0.0",
+      "compatibility_version": "0.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_$ss6UInt16VMn",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/swift/libswiftCore.dylib",
+      "provider_basename": "libswiftCore",
+      "current_version": "0.0.0",
+      "compatibility_version": "0.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_$ss7UnicodeO5UTF16ON",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/swift/libswiftCore.dylib",
+      "provider_basename": "libswiftCore",
+      "current_version": "0.0.0",
+      "compatibility_version": "0.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_$ss7UnicodeO5UTF16Os01_A8EncodingsMc",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/swift/libswiftCore.dylib",
+      "provider_basename": "libswiftCore",
+      "current_version": "0.0.0",
+      "compatibility_version": "0.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_OBJC_CLASS_$_NSArray",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation",
+      "provider_basename": "CoreFoundation",
+      "current_version": "5026.5.4",
+      "compatibility_version": "150.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_OBJC_CLASS_$_NSLayoutConstraint",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/System/Library/Frameworks/Foundation.framework/Foundation",
+      "provider_basename": "Foundation",
+      "current_version": "5026.5.4",
+      "compatibility_version": "300.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_OBJC_CLASS_$_NSObject",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libobjc.A.dylib",
+      "provider_basename": "libobjc",
+      "current_version": "228.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_OBJC_CLASS_$_UIColor",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/System/Library/Frameworks/UIKit.framework/UIKit",
+      "provider_basename": "UIKit",
+      "current_version": "9126.5.5",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_OBJC_CLASS_$_UIViewController",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/System/Library/Frameworks/UIKit.framework/UIKit",
+      "provider_basename": "UIKit",
+      "current_version": "9126.5.5",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_OBJC_CLASS_$__TtCs12_SwiftObject",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/swift/libswiftCore.dylib",
+      "provider_basename": "libswiftCore",
+      "current_version": "0.0.0",
+      "compatibility_version": "0.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_OBJC_METACLASS_$_NSObject",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libobjc.A.dylib",
+      "provider_basename": "libobjc",
+      "current_version": "228.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_OBJC_METACLASS_$_UIViewController",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/System/Library/Frameworks/UIKit.framework/UIKit",
+      "provider_basename": "UIKit",
+      "current_version": "9126.5.5",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_OBJC_METACLASS_$__TtCs12_SwiftObject",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/swift/libswiftCore.dylib",
+      "provider_basename": "libswiftCore",
+      "current_version": "0.0.0",
+      "compatibility_version": "0.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "__NSConcreteStackBlock",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "__ZdlPv",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libc++.1.dylib",
+      "provider_basename": "libc++",
+      "current_version": "2100.43.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "__Znwm",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libc++.1.dylib",
+      "provider_basename": "libc++",
+      "current_version": "2100.43.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "___cxa_atexit",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "___cxa_guard_acquire",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libc++.1.dylib",
+      "provider_basename": "libc++",
+      "current_version": "2100.43.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "___cxa_guard_release",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libc++.1.dylib",
+      "provider_basename": "libc++",
+      "current_version": "2100.43.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "___stack_chk_fail",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "___stack_chk_guard",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "__availability_version_check",
+      "weak_reference": true,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "__dispatch_main_q",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "__objc_empty_cache",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libobjc.A.dylib",
+      "provider_basename": "libobjc",
+      "current_version": "228.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "__swift_stdlib_operatingSystemVersion",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/swift/libswiftCore.dylib",
+      "provider_basename": "libswiftCore",
+      "current_version": "0.0.0",
+      "compatibility_version": "0.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_abort",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_dispatch_async",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_dispatch_once_f",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_dlsym",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_fclose",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_fopen",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_fread",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_free",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_fseek",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_ftell",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_malloc",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_memset_s",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_objc_alloc_init",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libobjc.A.dylib",
+      "provider_basename": "libobjc",
+      "current_version": "228.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_objc_autoreleaseReturnValue",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libobjc.A.dylib",
+      "provider_basename": "libobjc",
+      "current_version": "228.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_objc_destroyWeak",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libobjc.A.dylib",
+      "provider_basename": "libobjc",
+      "current_version": "228.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_objc_loadWeakRetained",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libobjc.A.dylib",
+      "provider_basename": "libobjc",
+      "current_version": "228.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_objc_msgSend",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libobjc.A.dylib",
+      "provider_basename": "libobjc",
+      "current_version": "228.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_objc_msgSendSuper2",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libobjc.A.dylib",
+      "provider_basename": "libobjc",
+      "current_version": "228.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_objc_opt_self",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libobjc.A.dylib",
+      "provider_basename": "libobjc",
+      "current_version": "228.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_objc_release",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libobjc.A.dylib",
+      "provider_basename": "libobjc",
+      "current_version": "228.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_objc_retain",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libobjc.A.dylib",
+      "provider_basename": "libobjc",
+      "current_version": "228.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_objc_retainAutoreleasedReturnValue",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libobjc.A.dylib",
+      "provider_basename": "libobjc",
+      "current_version": "228.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_objc_storeStrong",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libobjc.A.dylib",
+      "provider_basename": "libobjc",
+      "current_version": "228.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_objc_storeWeak",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libobjc.A.dylib",
+      "provider_basename": "libobjc",
+      "current_version": "228.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_os_release",
+      "weak_reference": true,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_os_unfair_lock_lock",
+      "weak_reference": true,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_os_unfair_lock_trylock",
+      "weak_reference": true,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_os_unfair_lock_unlock",
+      "weak_reference": true,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_posix_memalign",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_pthread_cond_broadcast",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_pthread_cond_destroy",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_pthread_cond_init",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_pthread_cond_signal",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_pthread_cond_wait",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_pthread_getspecific",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_pthread_mutex_destroy",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_pthread_mutex_init",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_pthread_mutex_lock",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_pthread_mutex_trylock",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_pthread_mutex_unlock",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_pthread_mutexattr_destroy",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_pthread_mutexattr_init",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_pthread_mutexattr_settype",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_pthread_rwlock_destroy",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_pthread_rwlock_init",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_pthread_rwlock_rdlock",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_pthread_rwlock_tryrdlock",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_pthread_rwlock_trywrlock",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_pthread_rwlock_unlock",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_pthread_rwlock_wrlock",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_pthread_setspecific",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_rewind",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_sscanf",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_swift_allocObject",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/swift/libswiftCore.dylib",
+      "provider_basename": "libswiftCore",
+      "current_version": "0.0.0",
+      "compatibility_version": "0.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_swift_bridgeObjectRelease",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/swift/libswiftCore.dylib",
+      "provider_basename": "libswiftCore",
+      "current_version": "0.0.0",
+      "compatibility_version": "0.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_swift_conformsToProtocol",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/swift/libswiftCore.dylib",
+      "provider_basename": "libswiftCore",
+      "current_version": "0.0.0",
+      "compatibility_version": "0.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_swift_deallocClassInstance",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/swift/libswiftCore.dylib",
+      "provider_basename": "libswiftCore",
+      "current_version": "0.0.0",
+      "compatibility_version": "0.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_swift_deallocObject",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/swift/libswiftCore.dylib",
+      "provider_basename": "libswiftCore",
+      "current_version": "0.0.0",
+      "compatibility_version": "0.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_swift_deletedMethodError",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/swift/libswiftCore.dylib",
+      "provider_basename": "libswiftCore",
+      "current_version": "0.0.0",
+      "compatibility_version": "0.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_swift_errorRetain",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/swift/libswiftCore.dylib",
+      "provider_basename": "libswiftCore",
+      "current_version": "0.0.0",
+      "compatibility_version": "0.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_swift_getGenericMetadata",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/swift/libswiftCore.dylib",
+      "provider_basename": "libswiftCore",
+      "current_version": "0.0.0",
+      "compatibility_version": "0.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_swift_getOpaqueTypeMetadata",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/swift/libswiftCore.dylib",
+      "provider_basename": "libswiftCore",
+      "current_version": "0.0.0",
+      "compatibility_version": "0.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_swift_getTypeByMangledNameInContext",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/swift/libswiftCore.dylib",
+      "provider_basename": "libswiftCore",
+      "current_version": "0.0.0",
+      "compatibility_version": "0.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_swift_getTypeByMangledNameInContextInMetadataState",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/swift/libswiftCore.dylib",
+      "provider_basename": "libswiftCore",
+      "current_version": "0.0.0",
+      "compatibility_version": "0.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_swift_getWitnessTable",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/swift/libswiftCore.dylib",
+      "provider_basename": "libswiftCore",
+      "current_version": "0.0.0",
+      "compatibility_version": "0.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_swift_once",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/swift/libswiftCore.dylib",
+      "provider_basename": "libswiftCore",
+      "current_version": "0.0.0",
+      "compatibility_version": "0.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_swift_release",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/swift/libswiftCore.dylib",
+      "provider_basename": "libswiftCore",
+      "current_version": "0.0.0",
+      "compatibility_version": "0.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_swift_release_n",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/swift/libswiftCore.dylib",
+      "provider_basename": "libswiftCore",
+      "current_version": "0.0.0",
+      "compatibility_version": "0.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_swift_retain_n",
+      "weak_reference": false,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/swift/libswiftCore.dylib",
+      "provider_basename": "libswiftCore",
+      "current_version": "0.0.0",
+      "compatibility_version": "0.0.0",
+      "weak_load": false
+    },
+    {
+      "symbol": "_voucher_adopt",
+      "weak_reference": true,
+      "command": "LC_LOAD_DYLIB",
+      "install_name": "/usr/lib/libSystem.B.dylib",
+      "provider_basename": "libSystem",
+      "current_version": "1356.0.0",
+      "compatibility_version": "1.0.0",
+      "weak_load": false
+    }
+  ]
+}

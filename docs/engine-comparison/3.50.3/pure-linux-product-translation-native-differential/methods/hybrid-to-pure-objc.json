@@ -1,0 +1,383 @@
+{
+  "categories": {
+    "common_count": 6,
+    "lab_count": 6,
+    "lab_only": [],
+    "labels": {
+      "lab": "pure candidate (second input)",
+      "official": "hybrid candidate (first input)"
+    },
+    "method_changes": {},
+    "official_count": 6,
+    "official_only": [],
+    "totals_by_method_kind": {
+      "+": {
+        "lab_records": 0,
+        "lab_unique": 0,
+        "official_records": 0,
+        "official_unique": 0
+      },
+      "-": {
+        "lab_records": 24,
+        "lab_unique": 24,
+        "official_records": 24,
+        "official_unique": 24
+      }
+    }
+  },
+  "class_counts": {
+    "hybrid": 105,
+    "official": 105,
+    "pure": 107
+  },
+  "classes": {
+    "common_count": 105,
+    "lab_count": 107,
+    "lab_only": [
+      "LabTranslationDismissalBox",
+      "_TtC26LabTranslationSourceBridgeP33_4CA91E497CDF2E3E802082850DDE31A613CallbackOwner"
+    ],
+    "labels": {
+      "lab": "pure candidate (second input)",
+      "official": "hybrid candidate (first input)"
+    },
+    "method_changes": {},
+    "official_count": 105,
+    "official_only": [],
+    "totals_by_method_kind": {
+      "+": {
+        "lab_records": 95,
+        "lab_unique": 95,
+        "official_records": 95,
+        "official_unique": 95
+      },
+      "-": {
+        "lab_records": 1762,
+        "lab_unique": 1762,
+        "official_records": 1759,
+        "official_unique": 1759
+      }
+    }
+  },
+  "layout_changes": {
+    "FlutterTranslateViewController": {
+      "instance_size": [
+        57,
+        41
+      ],
+      "instance_start": [
+        8,
+        0
+      ],
+      "ivars": [
+        {
+          "popoverSourceRect": {
+            "alignment": 3,
+            "offset": 24,
+            "size": 33,
+            "type": ""
+          },
+          "termToTranslate": {
+            "alignment": 3,
+            "offset": 8,
+            "size": 16,
+            "type": ""
+          }
+        },
+        {
+          "_hasRect": {
+            "alignment": 0,
+            "offset": 40,
+            "size": 1,
+            "type": "B"
+          },
+          "_popoverSourceRect": {
+            "alignment": 3,
+            "offset": 8,
+            "size": 32,
+            "type": "{CGRect=\"origin\"{CGPoint=\"x\"d\"y\"d}\"size\"{CGSize=\"width\"d\"height\"d}}"
+          },
+          "_term": {
+            "alignment": 3,
+            "offset": 0,
+            "size": 8,
+            "type": "@\"NSString\""
+          }
+        }
+      ]
+    }
+  },
+  "protocols": {
+    "common_count": 50,
+    "lab_count": 50,
+    "lab_only": [],
+    "labels": {
+      "lab": "pure candidate (second input)",
+      "official": "hybrid candidate (first input)"
+    },
+    "method_changes": {},
+    "official_count": 50,
+    "official_only": [],
+    "totals_by_method_kind": {
+      "optional_class": {
+        "lab_records": 0,
+        "lab_unique": 0,
+        "official_records": 0,
+        "official_unique": 0
+      },
+      "optional_instance": {
+        "lab_records": 187,
+        "lab_unique": 187,
+        "official_records": 187,
+        "official_unique": 187
+      },
+      "required_class": {
+        "lab_records": 2,
+        "lab_unique": 2,
+        "official_records": 2,
+        "official_unique": 2
+      },
+      "required_instance": {
+        "lab_records": 226,
+        "lab_unique": 226,
+        "official_records": 226,
+        "official_unique": 226
+      }
+    }
+  },
+  "scope": "Actual Objective-C metadata/type encodings and ivar layout, not source identity or runtime behavior. No implementation addresses retained.",
+  "translation_class_inventories": {
+    "FlutterTranslateViewController": {
+      "hybrid": {
+        "+": {},
+        "-": {
+          ".cxx_destruct": [
+            {
+              "type": "v16@0:8"
+            }
+          ],
+          "initWithCoder:": [
+            {
+              "type": "@24@0:8@16"
+            }
+          ],
+          "initWithNibName:bundle:": [
+            {
+              "type": "@32@0:8@16@24"
+            }
+          ],
+          "initWithTerm:": [
+            {
+              "type": "@24@0:8@16"
+            }
+          ],
+          "initWithTerm:popoverSourceRect:": [
+            {
+              "type": "@56@0:8@16{CGRect={CGPoint=dd}{CGSize=dd}}24"
+            }
+          ],
+          "viewDidLoad": [
+            {
+              "type": "v16@0:8"
+            }
+          ]
+        },
+        "instance_size": 57,
+        "instance_start": 8,
+        "ivars": {
+          "popoverSourceRect": {
+            "alignment": 3,
+            "offset": 24,
+            "size": 33,
+            "type": ""
+          },
+          "termToTranslate": {
+            "alignment": 3,
+            "offset": 8,
+            "size": 16,
+            "type": ""
+          }
+        },
+        "properties": {}
+      },
+      "official": {
+        "+": {},
+        "-": {
+          ".cxx_destruct": [
+            {
+              "type": "v16@0:8"
+            }
+          ],
+          "initWithCoder:": [
+            {
+              "type": "@24@0:8@16"
+            }
+          ],
+          "initWithNibName:bundle:": [
+            {
+              "type": "@32@0:8@16@24"
+            }
+          ],
+          "initWithTerm:": [
+            {
+              "type": "@24@0:8@16"
+            }
+          ],
+          "initWithTerm:popoverSourceRect:": [
+            {
+              "type": "@56@0:8@16{CGRect={CGPoint=dd}{CGSize=dd}}24"
+            }
+          ],
+          "viewDidLoad": [
+            {
+              "type": "v16@0:8"
+            }
+          ]
+        },
+        "instance_size": 57,
+        "instance_start": 8,
+        "ivars": {
+          "popoverSourceRect": {
+            "alignment": 3,
+            "offset": 24,
+            "size": 33,
+            "type": ""
+          },
+          "termToTranslate": {
+            "alignment": 3,
+            "offset": 8,
+            "size": 16,
+            "type": ""
+          }
+        },
+        "properties": {}
+      },
+      "pure": {
+        "+": {},
+        "-": {
+          ".cxx_destruct": [
+            {
+              "type": "v16@0:8"
+            }
+          ],
+          "initWithCoder:": [
+            {
+              "type": "@24@0:8@16"
+            }
+          ],
+          "initWithNibName:bundle:": [
+            {
+              "type": "@32@0:8@16@24"
+            }
+          ],
+          "initWithTerm:": [
+            {
+              "type": "@24@0:8@16"
+            }
+          ],
+          "initWithTerm:popoverSourceRect:": [
+            {
+              "type": "@56@0:8@16{CGRect={CGPoint=dd}{CGSize=dd}}24"
+            }
+          ],
+          "viewDidLoad": [
+            {
+              "type": "v16@0:8"
+            }
+          ]
+        },
+        "instance_size": 41,
+        "instance_start": 0,
+        "ivars": {
+          "_hasRect": {
+            "alignment": 0,
+            "offset": 40,
+            "size": 1,
+            "type": "B"
+          },
+          "_popoverSourceRect": {
+            "alignment": 3,
+            "offset": 8,
+            "size": 32,
+            "type": "{CGRect=\"origin\"{CGPoint=\"x\"d\"y\"d}\"size\"{CGSize=\"width\"d\"height\"d}}"
+          },
+          "_term": {
+            "alignment": 3,
+            "offset": 0,
+            "size": 8,
+            "type": "@\"NSString\""
+          }
+        },
+        "properties": {}
+      }
+    },
+    "LabTranslationDismissalBox": {
+      "hybrid": null,
+      "official": null,
+      "pure": {
+        "+": {},
+        "-": {
+          ".cxx_destruct": [
+            {
+              "type": "v16@0:8"
+            }
+          ],
+          "owner": [
+            {
+              "type": "@16@0:8"
+            }
+          ],
+          "setOwner:": [
+            {
+              "type": "v24@0:8@16"
+            }
+          ]
+        },
+        "instance_size": 8,
+        "instance_start": 0,
+        "ivars": {
+          "_owner": {
+            "alignment": 3,
+            "offset": 0,
+            "size": 8,
+            "type": "@\"FlutterTranslateViewController\""
+          }
+        },
+        "properties": {
+          "owner": "T@\"FlutterTranslateViewController\",W,N,V_owner"
+        }
+      }
+    },
+    "_TtC26LabTranslationSourceBridgeP33_4CA91E497CDF2E3E802082850DDE31A613CallbackOwner": {
+      "hybrid": null,
+      "official": null,
+      "pure": {
+        "+": {},
+        "-": {},
+        "instance_size": 40,
+        "instance_start": 16,
+        "ivars": {
+          "context": {
+            "alignment": 3,
+            "offset": 16,
+            "size": 8,
+            "type": ""
+          },
+          "dismiss": {
+            "alignment": 3,
+            "offset": 24,
+            "size": 8,
+            "type": ""
+          },
+          "release": {
+            "alignment": 3,
+            "offset": 32,
+            "size": 8,
+            "type": ""
+          }
+        },
+        "properties": {}
+      }
+    }
+  }
+}

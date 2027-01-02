@@ -1,0 +1,2235 @@
+{
+  "chain_imports": {
+    "changed_provider_or_weak": {},
+    "common_count": 902,
+    "hybrid_count": 967,
+    "hybrid_only": [
+      "_$s12CoreGraphics7CGFloatVMn",
+      "_$s4Body7SwiftUI4ViewPTl",
+      "_$s7SwiftUI15ModifiedContentVMn",
+      "_$s7SwiftUI15ModifiedContentVyxq_GAA4ViewA2aERzAA0E8ModifierR_rlMc",
+      "_$s7SwiftUI16_FlexFrameLayoutV8minWidth05idealG003maxG00F6Height0hJ00iJ09alignmentAC12CoreGraphics7CGFloatVSg_A5nA9AlignmentVtcfC",
+      "_$s7SwiftUI16_FlexFrameLayoutVAA12ViewModifierAAWP",
+      "_$s7SwiftUI16_FlexFrameLayoutVMn",
+      "_$s7SwiftUI19UIHostingControllerC8rootViewACyxGx_tcfc",
+      "_$s7SwiftUI25_AllowsHitTestingModifierVAA04ViewF0AAWP",
+      "_$s7SwiftUI25_AllowsHitTestingModifierVMn",
+      "_$s7SwiftUI4ViewP05_makeC04view6inputsAA01_C7OutputsVAA11_GraphValueVyxG_AA01_C6InputsVtFZTq",
+      "_$s7SwiftUI4ViewP05_makeC4List4view6inputsAA01_cE7OutputsVAA11_GraphValueVyxG_AA01_cE6InputsVtFZTq",
+      "_$s7SwiftUI4ViewP14_viewListCount6inputsSiSgAA01_ceF6InputsV_tFZTq",
+      "_$s7SwiftUI4ViewP4BodyAC_AaBTn",
+      "_$s7SwiftUI4ViewP4body4BodyQzvgTq",
+      "_$s7SwiftUI4ViewPAAE05_makeC04view6inputsAA01_C7OutputsVAA11_GraphValueVyxG_AA01_C6InputsVtFZ",
+      "_$s7SwiftUI4ViewPAAE05_makeC4List4view6inputsAA01_cE7OutputsVAA11_GraphValueVyxG_AA01_cE6InputsVtFZ",
+      "_$s7SwiftUI4ViewPAAE14_viewListCount6inputsSiSgAA01_ceF6InputsV_tFZ",
+      "_$s7SwiftUI5ColorVAA4ViewAAWP",
+      "_$s7SwiftUI5ColorVMn",
+      "_$s8Dispatch0A13WorkItemFlagsVMa",
+      "_$s8Dispatch0A13WorkItemFlagsVMn",
+      "_$s8Dispatch0A13WorkItemFlagsVs10SetAlgebraAAMc",
+      "_$s8Dispatch0A3QoSV11unspecifiedACvgZ",
+      "_$s8Dispatch0A3QoSVMa",
+      "_$sSS10FoundationE36_unconditionallyBridgeFromObjectiveCySSSo8NSStringCSgFZ",
+      "_$sSa10FoundationE19_bridgeToObjectiveCSo7NSArrayCyF",
+      "_$sSayxGSTsMc",
+      "_$sScM6sharedScMvgZ",
+      "_$sScMMa",
+      "_$sScMScAsMc",
+      "_$sSo17OS_dispatch_queueC8DispatchE4mainABvgZ",
+      "_$sSo17OS_dispatch_queueC8DispatchE5async5group3qos5flags7executeySo0a1_b1_F0CSg_AC0D3QoSVAC0D13WorkItemFlagsVyyXBtF",
+      "_$ss10SetAlgebraPyxqd__ncSTRd__7ElementQyd__ACRtzlufCTj",
+      "_$ss23_ContiguousArrayStorageCMn",
+      "_OBJC_CLASS_$_OS_dispatch_queue",
+      "__Block_copy",
+      "__Block_release",
+      "___chkstk_darwin",
+      "__swiftEmptyArrayStorage",
+      "__swift_FORCE_LOAD_$_swiftCoreAudio",
+      "__swift_FORCE_LOAD_$_swiftCoreFoundation",
+      "__swift_FORCE_LOAD_$_swiftCoreImage",
+      "__swift_FORCE_LOAD_$_swiftCoreLocation",
+      "__swift_FORCE_LOAD_$_swiftDispatch",
+      "__swift_FORCE_LOAD_$_swiftFoundation",
+      "__swift_FORCE_LOAD_$_swiftMetal",
+      "__swift_FORCE_LOAD_$_swiftOSLog",
+      "__swift_FORCE_LOAD_$_swiftObjectiveC",
+      "__swift_FORCE_LOAD_$_swiftQuartzCore",
+      "__swift_FORCE_LOAD_$_swiftSpatial",
+      "__swift_FORCE_LOAD_$_swiftUIKit",
+      "__swift_FORCE_LOAD_$_swiftUniformTypeIdentifiers",
+      "__swift_FORCE_LOAD_$_swiftXPC",
+      "__swift_FORCE_LOAD_$_swift_Builtin_float",
+      "__swift_FORCE_LOAD_$_swiftos",
+      "__swift_FORCE_LOAD_$_swiftsimd",
+      "_swift_beginAccess",
+      "_swift_getForeignTypeMetadata",
+      "_swift_getObjCClassMetadata",
+      "_swift_getOpaqueTypeConformance",
+      "_swift_retain",
+      "_swift_unknownObjectWeakDestroy",
+      "_swift_unknownObjectWeakInit",
+      "_swift_unknownObjectWeakLoadStrong"
+    ],
+    "hybrid_only_provider": {
+      "_$s12CoreGraphics7CGFloatVMn": {
+        "provider": "/usr/lib/swift/libswiftCoreGraphics.dylib",
+        "weak": false
+      },
+      "_$s4Body7SwiftUI4ViewPTl": {
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI15ModifiedContentVMn": {
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI15ModifiedContentVyxq_GAA4ViewA2aERzAA0E8ModifierR_rlMc": {
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI16_FlexFrameLayoutV8minWidth05idealG003maxG00F6Height0hJ00iJ09alignmentAC12CoreGraphics7CGFloatVSg_A5nA9AlignmentVtcfC": {
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI16_FlexFrameLayoutVAA12ViewModifierAAWP": {
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI16_FlexFrameLayoutVMn": {
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI19UIHostingControllerC8rootViewACyxGx_tcfc": {
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI25_AllowsHitTestingModifierVAA04ViewF0AAWP": {
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI25_AllowsHitTestingModifierVMn": {
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI4ViewP05_makeC04view6inputsAA01_C7OutputsVAA11_GraphValueVyxG_AA01_C6InputsVtFZTq": {
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI4ViewP05_makeC4List4view6inputsAA01_cE7OutputsVAA11_GraphValueVyxG_AA01_cE6InputsVtFZTq": {
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI4ViewP14_viewListCount6inputsSiSgAA01_ceF6InputsV_tFZTq": {
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI4ViewP4BodyAC_AaBTn": {
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI4ViewP4body4BodyQzvgTq": {
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI4ViewPAAE05_makeC04view6inputsAA01_C7OutputsVAA11_GraphValueVyxG_AA01_C6InputsVtFZ": {
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI4ViewPAAE05_makeC4List4view6inputsAA01_cE7OutputsVAA11_GraphValueVyxG_AA01_cE6InputsVtFZ": {
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI4ViewPAAE14_viewListCount6inputsSiSgAA01_ceF6InputsV_tFZ": {
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI5ColorVAA4ViewAAWP": {
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI5ColorVMn": {
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s8Dispatch0A13WorkItemFlagsVMa": {
+        "provider": "/usr/lib/swift/libswiftDispatch.dylib",
+        "weak": false
+      },
+      "_$s8Dispatch0A13WorkItemFlagsVMn": {
+        "provider": "/usr/lib/swift/libswiftDispatch.dylib",
+        "weak": false
+      },
+      "_$s8Dispatch0A13WorkItemFlagsVs10SetAlgebraAAMc": {
+        "provider": "/usr/lib/swift/libswiftDispatch.dylib",
+        "weak": false
+      },
+      "_$s8Dispatch0A3QoSV11unspecifiedACvgZ": {
+        "provider": "/usr/lib/swift/libswiftDispatch.dylib",
+        "weak": false
+      },
+      "_$s8Dispatch0A3QoSVMa": {
+        "provider": "/usr/lib/swift/libswiftDispatch.dylib",
+        "weak": false
+      },
+      "_$sSS10FoundationE36_unconditionallyBridgeFromObjectiveCySSSo8NSStringCSgFZ": {
+        "provider": "/usr/lib/swift/libswiftFoundation.dylib",
+        "weak": false
+      },
+      "_$sSa10FoundationE19_bridgeToObjectiveCSo7NSArrayCyF": {
+        "provider": "/usr/lib/swift/libswiftFoundation.dylib",
+        "weak": false
+      },
+      "_$sSayxGSTsMc": {
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_$sScM6sharedScMvgZ": {
+        "provider": "/usr/lib/swift/libswift_Concurrency.dylib",
+        "weak": false
+      },
+      "_$sScMMa": {
+        "provider": "/usr/lib/swift/libswift_Concurrency.dylib",
+        "weak": false
+      },
+      "_$sScMScAsMc": {
+        "provider": "/usr/lib/swift/libswift_Concurrency.dylib",
+        "weak": false
+      },
+      "_$sSo17OS_dispatch_queueC8DispatchE4mainABvgZ": {
+        "provider": "/usr/lib/swift/libswiftDispatch.dylib",
+        "weak": false
+      },
+      "_$sSo17OS_dispatch_queueC8DispatchE5async5group3qos5flags7executeySo0a1_b1_F0CSg_AC0D3QoSVAC0D13WorkItemFlagsVyyXBtF": {
+        "provider": "/usr/lib/swift/libswiftDispatch.dylib",
+        "weak": false
+      },
+      "_$ss10SetAlgebraPyxqd__ncSTRd__7ElementQyd__ACRtzlufCTj": {
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_$ss23_ContiguousArrayStorageCMn": {
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_OBJC_CLASS_$_OS_dispatch_queue": {
+        "provider": "/usr/lib/libSystem.B.dylib",
+        "weak": false
+      },
+      "__Block_copy": {
+        "provider": "/usr/lib/libSystem.B.dylib",
+        "weak": false
+      },
+      "__Block_release": {
+        "provider": "/usr/lib/libSystem.B.dylib",
+        "weak": false
+      },
+      "___chkstk_darwin": {
+        "provider": "/usr/lib/libSystem.B.dylib",
+        "weak": false
+      },
+      "__swiftEmptyArrayStorage": {
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "__swift_FORCE_LOAD_$_swiftCoreAudio": {
+        "provider": "/usr/lib/swift/libswiftCoreAudio.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swiftCoreFoundation": {
+        "provider": "/usr/lib/swift/libswiftCoreFoundation.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swiftCoreImage": {
+        "provider": "/usr/lib/swift/libswiftCoreImage.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swiftCoreLocation": {
+        "provider": "/usr/lib/swift/libswiftCoreLocation.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swiftDispatch": {
+        "provider": "/usr/lib/swift/libswiftDispatch.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swiftFoundation": {
+        "provider": "/usr/lib/swift/libswiftFoundation.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swiftMetal": {
+        "provider": "/usr/lib/swift/libswiftMetal.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swiftOSLog": {
+        "provider": "/usr/lib/swift/libswiftOSLog.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swiftObjectiveC": {
+        "provider": "/usr/lib/swift/libswiftObjectiveC.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swiftQuartzCore": {
+        "provider": "/usr/lib/swift/libswiftQuartzCore.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swiftSpatial": {
+        "provider": "/usr/lib/swift/libswiftSpatial.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swiftUIKit": {
+        "provider": "/usr/lib/swift/libswiftUIKit.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swiftUniformTypeIdentifiers": {
+        "provider": "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swiftXPC": {
+        "provider": "/usr/lib/swift/libswiftXPC.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swift_Builtin_float": {
+        "provider": "/usr/lib/swift/libswiftDarwin.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swiftos": {
+        "provider": "/usr/lib/swift/libswiftos.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swiftsimd": {
+        "provider": "/usr/lib/swift/libswiftsimd.dylib",
+        "weak": true
+      },
+      "_swift_beginAccess": {
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_swift_getForeignTypeMetadata": {
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_swift_getObjCClassMetadata": {
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_swift_getOpaqueTypeConformance": {
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_swift_retain": {
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_swift_unknownObjectWeakDestroy": {
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_swift_unknownObjectWeakInit": {
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_swift_unknownObjectWeakLoadStrong": {
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      }
+    },
+    "pure_count": 924,
+    "pure_only": [
+      "_$s7SwiftUI19UIHostingControllerC8rootViewACyxGx_tcfC",
+      "_$s7SwiftUI4ViewPAAE16allowsHitTestingyQrSbF",
+      "_$s7SwiftUI4ViewPAAE16allowsHitTestingyQrSbFQOMQ",
+      "_$s7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtF",
+      "_$s7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtFQOMQ",
+      "_$s7SwiftUI5ColorVN",
+      "_$s7SwiftUI7BindingVMn",
+      "_$sBoWV",
+      "_$sSRyxGSlsMc",
+      "_$sSS14_fromCodeUnits_8encoding6repairSS_Sb11repairsMadetSgx_q_mSbtSlRzs16_UnicodeEncodingR_0B4UnitQy_7ElementRtzr0_lFZ",
+      "_$ss6UInt16VMn",
+      "_$ss7UnicodeO5UTF16ON",
+      "_$ss7UnicodeO5UTF16Os01_A8EncodingsMc",
+      "_OBJC_CLASS_$__TtCs12_SwiftObject",
+      "_OBJC_METACLASS_$__TtCs12_SwiftObject",
+      "_posix_memalign",
+      "_swift_conformsToProtocol",
+      "_swift_deallocClassInstance",
+      "_swift_getGenericMetadata",
+      "_swift_getOpaqueTypeMetadata",
+      "_swift_release_n",
+      "_swift_retain_n"
+    ],
+    "pure_only_provider": {
+      "_$s7SwiftUI19UIHostingControllerC8rootViewACyxGx_tcfC": {
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI4ViewPAAE16allowsHitTestingyQrSbF": {
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI4ViewPAAE16allowsHitTestingyQrSbFQOMQ": {
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtF": {
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtFQOMQ": {
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI5ColorVN": {
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI7BindingVMn": {
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$sBoWV": {
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_$sSRyxGSlsMc": {
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_$sSS14_fromCodeUnits_8encoding6repairSS_Sb11repairsMadetSgx_q_mSbtSlRzs16_UnicodeEncodingR_0B4UnitQy_7ElementRtzr0_lFZ": {
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_$ss6UInt16VMn": {
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_$ss7UnicodeO5UTF16ON": {
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_$ss7UnicodeO5UTF16Os01_A8EncodingsMc": {
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_OBJC_CLASS_$__TtCs12_SwiftObject": {
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_OBJC_METACLASS_$__TtCs12_SwiftObject": {
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_posix_memalign": {
+        "provider": "/usr/lib/libSystem.B.dylib",
+        "weak": false
+      },
+      "_swift_conformsToProtocol": {
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_swift_deallocClassInstance": {
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_swift_getGenericMetadata": {
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_swift_getOpaqueTypeMetadata": {
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_swift_release_n": {
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_swift_retain_n": {
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      }
+    }
+  },
+  "defined": {
+    "common_count": 47511,
+    "common_names_sha256": "6a021318e9b48ba8bf074c04efab2076f67187b05e5ed52730e4972217e64cff",
+    "hybrid_count": 47705,
+    "hybrid_only": [
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLV0C2UI0F0AA4BodyAeFP_AHWT",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLV0C2UI0F0AAMA",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLV0C2UI0F0AAMc",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLV0C2UI0F0AAMcMK",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLV0C2UI0F0AaeFP05_makeF04view6inputsAE01_F7OutputsVAE11_GraphValueVyxG_AE01_F6InputsVtFZTW",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLV0C2UI0F0AaeFP05_makeF4List4view6inputsAE01_fR7OutputsVAE11_GraphValueVyxG_AE01_fR6InputsVtFZTW",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLV0C2UI0F0AaeFP14_viewListCount6inputsSiSgAE01_frS6InputsV_tFZTW",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLV0C2UI0F0AaeFP4body4BodyQzvgTW",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLV4bodyQrvg",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLV4bodyQrvgSbyYbcfU_TA",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLV4bodyQrvgySbYbcfU0_TA",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLV4bodyQrvpQOMQ",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLVMF",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLVMXX",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLVMa",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLVMf",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLVMn",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLVWOc",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLVWOh",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLVWV",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLVwCP",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLVwca",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLVwcp",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLVwet",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLVwst",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLVwta",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLVwxx",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC04maked7HostingF033_F1C3048F74F4B47354D8C7308A07E04DLL06termToD0So06UIViewF0CSS_tFyycfU_",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC04maked7HostingF033_F1C3048F74F4B47354D8C7308A07E04DLL06termToD0So06UIViewF0CSS_tFyycfU_TA",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC04maked7HostingF033_F1C3048F74F4B47354D8C7308A07E04DLL06termToD0So06UIViewF0CSS_tFyycfU_yyScMYccfU_TA",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC11viewDidLoadyyF",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC11viewDidLoadyyFTo",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC4term17popoverSourceRectACSS_So6CGRectVtcfC",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC4term17popoverSourceRectACSS_So6CGRectVtcfCTq",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC4term17popoverSourceRectACSS_So6CGRectVtcfc",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC4term17popoverSourceRectACSS_So6CGRectVtcfcTo",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC4termACSS_tcfC",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC4termACSS_tcfCTq",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC4termACSS_tcfc",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC4termACSS_tcfcTo",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC5coderACSgSo7NSCoderC_tcfc",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC5coderACSgSo7NSCoderC_tcfcTo",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC7nibName6bundleACSSSg_So8NSBundleCSgtcfc",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC7nibName6bundleACSSSg_So8NSBundleCSgtcfcTo",
+      "_$s20InternalFlutterSwift23TranslateViewControllerCMF",
+      "_$s20InternalFlutterSwift23TranslateViewControllerCMa",
+      "_$s20InternalFlutterSwift23TranslateViewControllerCMf",
+      "_$s20InternalFlutterSwift23TranslateViewControllerCMn",
+      "_$s20InternalFlutterSwift23TranslateViewControllerCN",
+      "_$s20InternalFlutterSwift23TranslateViewControllerCfD",
+      "_$s20InternalFlutterSwift23TranslateViewControllerCfETo",
+      "_$s7SwiftUI15ModifiedContentVyAA5ColorVAA16_FlexFrameLayoutVGACyxq_GAA4ViewA2aJRzAA0I8ModifierR_rlWL",
+      "_$s7SwiftUI15ModifiedContentVyAA5ColorVAA16_FlexFrameLayoutVGACyxq_GAA4ViewA2aJRzAA0I8ModifierR_rlWl",
+      "_$s7SwiftUI15ModifiedContentVyAA5ColorVAA16_FlexFrameLayoutVGMR",
+      "_$s7SwiftUI15ModifiedContentVyAA5ColorVAA16_FlexFrameLayoutVGMd",
+      "_$s7SwiftUI15ModifiedContentVyAA5ColorVAA16_FlexFrameLayoutVGWOc",
+      "_$s7SwiftUI15ModifiedContentVyAA5ColorVAA16_FlexFrameLayoutVGWOhTm",
+      "_$s7SwiftUI15ModifiedContentVyACyAA5ColorVAA16_FlexFrameLayoutVGAA25_AllowsHitTestingModifierVGACyxq_GAA4ViewA2aMRzAA0mL0R_rlWL",
+      "_$s7SwiftUI15ModifiedContentVyACyAA5ColorVAA16_FlexFrameLayoutVGAA25_AllowsHitTestingModifierVGACyxq_GAA4ViewA2aMRzAA0mL0R_rlWl",
+      "_$s7SwiftUI15ModifiedContentVyACyAA5ColorVAA16_FlexFrameLayoutVGAA25_AllowsHitTestingModifierVGMR",
+      "_$s7SwiftUI15ModifiedContentVyACyAA5ColorVAA16_FlexFrameLayoutVGAA25_AllowsHitTestingModifierVGMd",
+      "_$s7SwiftUI19UIHostingControllerCy015InternalFlutterA020TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLVGMR",
+      "_$s7SwiftUI19UIHostingControllerCy015InternalFlutterA020TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLVGMd",
+      "_$s8Dispatch0A13WorkItemFlagsVACs10SetAlgebraAAWL",
+      "_$s8Dispatch0A13WorkItemFlagsVACs10SetAlgebraAAWlTm",
+      "_$sIeg_IeyB_TR",
+      "_$sS2cMScAsWL",
+      "_$sSay8Dispatch0A13WorkItemFlagsVGMR",
+      "_$sSay8Dispatch0A13WorkItemFlagsVGMd",
+      "_$sSay8Dispatch0A13WorkItemFlagsVGSayxGSTsWL",
+      "_$sSay8Dispatch0A13WorkItemFlagsVGSayxGSTsWl",
+      "_$sSo17OS_dispatch_queueCML",
+      "_$sSo18NSLayoutConstraintCML",
+      "_$sSo18NSLayoutConstraintCMaTm",
+      "_$sSo6CGRectVMB",
+      "_$sSo6CGRectVMF",
+      "_$sSo6CGRectVML",
+      "_$sSo6CGRectVMa",
+      "_$sSo6CGRectVMaTm",
+      "_$sSo6CGRectVMf",
+      "_$sSo6CGRectVMn",
+      "_$sSo6CGRectVWV",
+      "_$sSo6CGRectVwCP",
+      "_$sSo6CGRectVwet",
+      "_$sSo6CGRectVwst",
+      "_$sSo6CGSizeVMB",
+      "_$sSo6CGSizeVMF",
+      "_$sSo6CGSizeVML",
+      "_$sSo6CGSizeVMa",
+      "_$sSo6CGSizeVMf",
+      "_$sSo6CGSizeVMn",
+      "_$sSo6CGSizeVWV",
+      "_$sSo6CGSizeVwet",
+      "_$sSo6CGSizeVwst",
+      "_$sSo7CGPointVMB",
+      "_$sSo7CGPointVMF",
+      "_$sSo7CGPointVML",
+      "_$sSo7CGPointVMa",
+      "_$sSo7CGPointVMf",
+      "_$sSo7CGPointVMn",
+      "_$sSo7CGPointVWV",
+      "_$sSo7CGPointVwet",
+      "_$sSo7CGPointVwst",
+      "_$sSoMXM",
+      "_$ss23_ContiguousArrayStorageCySo18NSLayoutConstraintCGMR",
+      "_$ss23_ContiguousArrayStorageCySo18NSLayoutConstraintCGMd",
+      "_$ss23_ContiguousArrayStorageCyyXlGMR",
+      "_$ss23_ContiguousArrayStorageCyyXlGMd",
+      "_$ss29getContiguousArrayStorageType3fors01_bcD0CyxGmxm_tlFSo18NSLayoutConstraintC_Ttg5",
+      "_OUTLINED_FUNCTION_10",
+      "_OUTLINED_FUNCTION_11",
+      "_OUTLINED_FUNCTION_12",
+      "_OUTLINED_FUNCTION_13",
+      "_OUTLINED_FUNCTION_14",
+      "_OUTLINED_FUNCTION_15",
+      "_OUTLINED_FUNCTION_16",
+      "_OUTLINED_FUNCTION_17",
+      "_OUTLINED_FUNCTION_18",
+      "_OUTLINED_FUNCTION_19",
+      "_OUTLINED_FUNCTION_20",
+      "_OUTLINED_FUNCTION_21",
+      "_OUTLINED_FUNCTION_22",
+      "_OUTLINED_FUNCTION_23",
+      "_OUTLINED_FUNCTION_24",
+      "_OUTLINED_FUNCTION_25",
+      "__DATA_FlutterTranslateViewController",
+      "__INSTANCE_METHODS_FlutterTranslateViewController",
+      "__IVARS_FlutterTranslateViewController",
+      "__METACLASS_DATA_FlutterTranslateViewController",
+      "___swift__destructor",
+      "___swift_closure_destructor.4",
+      "___swift_memcpy16_8",
+      "___swift_memcpy32_8",
+      "___swift_memcpy72_8",
+      "___swift_noop_void_return",
+      "__swift_FORCE_LOAD_$_swiftCoreAudio_$_InternalFlutterSwift",
+      "__swift_FORCE_LOAD_$_swiftCoreFoundation_$_InternalFlutterSwift",
+      "__swift_FORCE_LOAD_$_swiftCoreImage_$_InternalFlutterSwift",
+      "__swift_FORCE_LOAD_$_swiftCoreLocation_$_InternalFlutterSwift",
+      "__swift_FORCE_LOAD_$_swiftDispatch_$_InternalFlutterSwift",
+      "__swift_FORCE_LOAD_$_swiftFoundation_$_InternalFlutterSwift",
+      "__swift_FORCE_LOAD_$_swiftMetal_$_InternalFlutterSwift",
+      "__swift_FORCE_LOAD_$_swiftOSLog_$_InternalFlutterSwift",
+      "__swift_FORCE_LOAD_$_swiftObjectiveC_$_InternalFlutterSwift",
+      "__swift_FORCE_LOAD_$_swiftQuartzCore_$_InternalFlutterSwift",
+      "__swift_FORCE_LOAD_$_swiftSpatial_$_InternalFlutterSwift",
+      "__swift_FORCE_LOAD_$_swiftUIKit_$_InternalFlutterSwift",
+      "__swift_FORCE_LOAD_$_swiftUniformTypeIdentifiers_$_InternalFlutterSwift",
+      "__swift_FORCE_LOAD_$_swiftXPC_$_InternalFlutterSwift",
+      "__swift_FORCE_LOAD_$_swift_Builtin_float_$_InternalFlutterSwift",
+      "__swift_FORCE_LOAD_$_swiftos_$_InternalFlutterSwift",
+      "__swift_FORCE_LOAD_$_swiftsimd_$_InternalFlutterSwift",
+      "_associated conformance 20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLV0C2UI0F0AA4BodyAeFP_AeF",
+      "_block_copy_helper",
+      "_block_descriptor",
+      "_block_destroy_helper",
+      "_get_witness_table qd__7SwiftUI4ViewHD2_AaBP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtFQOyAA15ModifiedContentVyATyAA5ColorVAA16_FlexFrameLayoutVGAA25_AllowsHitTestingModifierVG_Qo_HO.6",
+      "_objc_classes_$s20InternalFlutterSwift23TranslateViewControllerCN",
+      "_objc_msgSend$activateConstraints:",
+      "_objc_msgSend$addChildViewController:",
+      "_objc_msgSend$addSubview:",
+      "_objc_msgSend$bottomAnchor",
+      "_objc_msgSend$clearColor",
+      "_objc_msgSend$constraintEqualToAnchor:",
+      "_objc_msgSend$didMoveToParentViewController:",
+      "_objc_msgSend$leadingAnchor",
+      "_objc_msgSend$removeFromParentViewController",
+      "_objc_msgSend$removeFromSuperview",
+      "_objc_msgSend$setBackgroundColor:",
+      "_objc_msgSend$setTranslatesAutoresizingMaskIntoConstraints:",
+      "_objc_msgSend$topAnchor",
+      "_objc_msgSend$trailingAnchor",
+      "_objc_msgSend$view",
+      "_objc_msgSend$willMoveToParentViewController:",
+      "_symbolic $s7SwiftUI4ViewP",
+      "_symbolic Say_____G 8Dispatch0A13WorkItemFlagsV",
+      "_symbolic ScA_pSg",
+      "_symbolic So16UIViewControllerC",
+      "_symbolic _____ 12CoreGraphics7CGFloatV",
+      "_symbolic _____ 20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLV",
+      "_symbolic _____ 20InternalFlutterSwift23TranslateViewControllerC",
+      "_symbolic _____ So6CGRectV",
+      "_symbolic _____ So6CGSizeV",
+      "_symbolic _____ So7CGPointV",
+      "_symbolic _____Sg So6CGRectV",
+      "_symbolic _____SgXw 20InternalFlutterSwift23TranslateViewControllerC",
+      "_symbolic _____yAAy__________G_____G 7SwiftUI15ModifiedContentV AA5ColorV AA16_FlexFrameLayoutV AA25_AllowsHitTestingModifierV",
+      "_symbolic _____ySo18NSLayoutConstraintCG s23_ContiguousArrayStorageC",
+      "_symbolic _____y_____G 7SwiftUI19UIHostingControllerC 015InternalFlutterA020TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLV",
+      "_symbolic _____y__________G 7SwiftUI15ModifiedContentV AA5ColorV AA16_FlexFrameLayoutV",
+      "_symbolic _____y_____yAAy__________G_____G_Qo_ 7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtFQO AA15ModifiedContentV AA5ColorV AA16_FlexFrameLayoutV AA25_AllowsHitTestingModifierV",
+      "_symbolic _____yyXlG s23_ContiguousArrayStorageC",
+      "_symbolic x",
+      "_symbolic yycSg"
+    ],
+    "hybrid_only_names_sha256": "db766272a63d6fea4c3d914fa21fffedda540c7bea94f02a34dfd3356d2f3613",
+    "pure_count": 47587,
+    "pure_only": [
+      "-[FlutterTranslateViewController .cxx_destruct]",
+      "-[FlutterTranslateViewController initWithCoder:]",
+      "-[FlutterTranslateViewController initWithNibName:bundle:]",
+      "-[FlutterTranslateViewController initWithTerm:]",
+      "-[FlutterTranslateViewController initWithTerm:popoverSourceRect:]",
+      "-[FlutterTranslateViewController viewDidLoad]",
+      "-[LabTranslationDismissalBox .cxx_destruct]",
+      "-[LabTranslationDismissalBox owner]",
+      "-[LabTranslationDismissalBox setOwner:]",
+      "_$s26LabTranslationSourceBridge10createHostySvSgSPys6UInt16VGSg_SiSbS4dA3CXCyACXCyACXCtF",
+      "_$s26LabTranslationSourceBridge10createHostySvSgSPys6UInt16VGSg_SiSbS4dA3CXCyACXCyACXCtFySbcfU0_TA",
+      "_$s26LabTranslationSourceBridge13CallbackOwner33_4CA91E497CDF2E3E802082850DDE31A6LLC7contextSvSgvpWvd",
+      "_$s26LabTranslationSourceBridge13CallbackOwner33_4CA91E497CDF2E3E802082850DDE31A6LLC7dismissyySvSgXCvpWvd",
+      "_$s26LabTranslationSourceBridge13CallbackOwner33_4CA91E497CDF2E3E802082850DDE31A6LLC7releaseyySvSgXCvpWvd",
+      "_$s26LabTranslationSourceBridge13CallbackOwner33_4CA91E497CDF2E3E802082850DDE31A6LLCMF",
+      "_$s26LabTranslationSourceBridge13CallbackOwner33_4CA91E497CDF2E3E802082850DDE31A6LLCMXX",
+      "_$s26LabTranslationSourceBridge13CallbackOwner33_4CA91E497CDF2E3E802082850DDE31A6LLCMa",
+      "_$s26LabTranslationSourceBridge13CallbackOwner33_4CA91E497CDF2E3E802082850DDE31A6LLCMf",
+      "_$s26LabTranslationSourceBridge13CallbackOwner33_4CA91E497CDF2E3E802082850DDE31A6LLCMm",
+      "_$s26LabTranslationSourceBridge13CallbackOwner33_4CA91E497CDF2E3E802082850DDE31A6LLCMn",
+      "_$s26LabTranslationSourceBridge13CallbackOwner33_4CA91E497CDF2E3E802082850DDE31A6LLCN",
+      "_$s26LabTranslationSourceBridge13CallbackOwner33_4CA91E497CDF2E3E802082850DDE31A6LLCfD",
+      "_$s26LabTranslationSourceBridgeMXM",
+      "_$sSRys6UInt16VGMR",
+      "_$sSRys6UInt16VGMd",
+      "_$sSRys6UInt16VGSRyxGSlsWL",
+      "_$sSRys6UInt16VGSRyxGSlsWl",
+      "_$sSbIegd_SbIegr_TR94$s26LabTranslationSourceBridge10createHostySvSgSPys6UInt16VGSg_SiSbS4dA3CXCyACXCyACXCtFSbycfU_Tf3npf_n",
+      "_$sSbIegy_SbIegn_TRTA",
+      "_$ss7UnicodeO5UTF16OADs01_A8EncodingsWL",
+      "_$ss7UnicodeO5UTF16OADs01_A8EncodingsWl",
+      "_OBJC_CLASS_$_LabTranslationDismissalBox",
+      "_OBJC_IVAR_$_FlutterTranslateViewController._hasRect",
+      "_OBJC_IVAR_$_FlutterTranslateViewController._popoverSourceRect",
+      "_OBJC_IVAR_$_FlutterTranslateViewController._term",
+      "_OBJC_IVAR_$_LabTranslationDismissalBox._owner",
+      "_OBJC_METACLASS_$_LabTranslationDismissalBox",
+      "__DATA__TtC26LabTranslationSourceBridgeP33_4CA91E497CDF2E3E802082850DDE31A613CallbackOwner",
+      "__IVARS__TtC26LabTranslationSourceBridgeP33_4CA91E497CDF2E3E802082850DDE31A613CallbackOwner",
+      "__METACLASS_DATA__TtC26LabTranslationSourceBridgeP33_4CA91E497CDF2E3E802082850DDE31A613CallbackOwner",
+      "__OBJC_$_INSTANCE_METHODS_FlutterTranslateViewController",
+      "__OBJC_$_INSTANCE_METHODS_LabTranslationDismissalBox",
+      "__OBJC_$_INSTANCE_VARIABLES_FlutterTranslateViewController",
+      "__OBJC_$_INSTANCE_VARIABLES_LabTranslationDismissalBox",
+      "__OBJC_$_PROP_LIST_LabTranslationDismissalBox",
+      "__OBJC_CLASS_RO_$_FlutterTranslateViewController",
+      "__OBJC_CLASS_RO_$_LabTranslationDismissalBox",
+      "__OBJC_METACLASS_RO_$_FlutterTranslateViewController",
+      "__OBJC_METACLASS_RO_$_LabTranslationDismissalBox",
+      "___dismissContext_block_invoke",
+      "__swift_FORCE_LOAD_$_swiftCompatibility56_$_LabTranslationSourceBridge",
+      "_demand",
+      "_dismissContext",
+      "_lab_anchor",
+      "_lab_destroy",
+      "_lab_opaque_meta",
+      "_lab_translation_alloc",
+      "_lab_translation_check_enum",
+      "_lab_translation_check_metadata",
+      "_lab_translation_check_pointer",
+      "_lab_translation_destroy_binding",
+      "_lab_translation_host_from_utf16",
+      "_lab_translation_make_host",
+      "_lab_translation_make_host_source",
+      "_lab_translation_prepare_binding",
+      "_lab_translation_prepare_binding_source",
+      "_lab_translation_vwt",
+      "_lab_view_witness",
+      "_objc_classes_$s26LabTranslationSourceBridge13CallbackOwner33_4CA91E497CDF2E3E802082850DDE31A6LLCN",
+      "_releaseContext",
+      "_retainContext",
+      "_symbolic SRy_____G s6UInt16V",
+      "_symbolic SbIegy_",
+      "_symbolic SvSg",
+      "_symbolic _____ 26LabTranslationSourceBridge13CallbackOwner33_4CA91E497CDF2E3E802082850DDE31A6LLC",
+      "_symbolic ySvSgXC"
+    ],
+    "pure_only_names_sha256": "ac36a2b2e253bef5365cc5fa6e8434c61b680411d8c77af92584c1bad4b230c6"
+  },
+  "dylibs": {
+    "common_count": 39,
+    "hybrid_count": 39,
+    "hybrid_only": [],
+    "pure_count": 39,
+    "pure_only": []
+  },
+  "exports": {
+    "changed_export_flags": {},
+    "common_count": 162,
+    "hybrid_count": 162,
+    "hybrid_only": [],
+    "pure_count": 174,
+    "pure_only": [
+      "_$s26LabTranslationSourceBridge10createHostySvSgSPys6UInt16VGSg_SiSbS4dA3CXCyACXCyACXCtF",
+      "_lab_translation_alloc",
+      "_lab_translation_check_enum",
+      "_lab_translation_check_metadata",
+      "_lab_translation_check_pointer",
+      "_lab_translation_destroy_binding",
+      "_lab_translation_host_from_utf16",
+      "_lab_translation_make_host",
+      "_lab_translation_make_host_source",
+      "_lab_translation_prepare_binding",
+      "_lab_translation_prepare_binding_source",
+      "_lab_translation_vwt"
+    ]
+  },
+  "inputs": {
+    "hybrid": {
+      "UUID": "4C4C44D0-5555-3144-A155-0D47C56C04DC",
+      "build_version": [
+        [
+          2,
+          983040,
+          983040
+        ]
+      ],
+      "bytes": 17604864,
+      "install_name": [
+        "@rpath/Flutter.framework/Flutter"
+      ],
+      "sha": "8ecca2ce00c7da4734078ae9dc56964042fcaf273402983a1d80c7687aff9025"
+    },
+    "official": {
+      "UUID": "4C4C443D-5555-3144-A18A-DD06AD36C783",
+      "build_version": [
+        [
+          2,
+          983040,
+          1704448
+        ]
+      ],
+      "bytes": 9442672,
+      "install_name": [
+        "@rpath/Flutter.framework/Flutter"
+      ],
+      "sha": "7edde2cb037cba41063dbcb0713b7c092b06d9e4c75341ac16c8d2e728e31619"
+    },
+    "pure": {
+      "UUID": "4C4C44D7-5555-3144-A117-CBA8D10E189F",
+      "build_version": [
+        [
+          2,
+          983040,
+          983040
+        ]
+      ],
+      "bytes": 17586744,
+      "install_name": [
+        "@rpath/Flutter.framework/Flutter"
+      ],
+      "sha": "ac1655f69c661e9b468ef26912249a548aebacaeb98b6dcd535d2739eb6f0fe9"
+    }
+  },
+  "metadata_name_deltas": {
+    "__objc_classname": {
+      "common_count": 0,
+      "hybrid_count": 0,
+      "hybrid_only": [],
+      "pure_count": 0,
+      "pure_only": []
+    },
+    "__objc_methname": {
+      "common_count": 2843,
+      "hybrid_count": 2845,
+      "hybrid_only": [
+        "popoverSourceRect",
+        "termToTranslate"
+      ],
+      "pure_count": 2852,
+      "pure_only": [
+        "T@\"FlutterTranslateViewController\",W,N,V_owner",
+        "_hasRect",
+        "_owner",
+        "_popoverSourceRect",
+        "_term",
+        "dismiss",
+        "getCharacters:range:",
+        "owner",
+        "setOwner:"
+      ]
+    },
+    "__objc_methtype": {
+      "common_count": 0,
+      "hybrid_count": 0,
+      "hybrid_only": [],
+      "pure_count": 0,
+      "pure_only": []
+    },
+    "__swift5_reflstr": {
+      "common_count": 4,
+      "hybrid_count": 14,
+      "hybrid_only": [
+        "Body",
+        "height",
+        "onDismiss",
+        "origin",
+        "popoverSourceRect",
+        "size",
+        "termToTranslate",
+        "width",
+        "x",
+        "y"
+      ],
+      "pure_count": 7,
+      "pure_only": [
+        "context",
+        "dismiss",
+        "release"
+      ]
+    },
+    "__swift5_typeref": {
+      "common_count": 6,
+      "hybrid_count": 37,
+      "hybrid_only": [
+        "\u0001\u0011\ufffd\ufffd\ufffd",
+        "\u0001O\ufffd\ufffd\ufffd",
+        "\u0001W\ufffd\ufffd\ufffdSg",
+        "\u0001y\ufffd\ufffd\ufffd",
+        "\u0001\ufffd\ufffd\ufffd\ufffd",
+        "\u0001\ufffd\ufffd\ufffd\ufffdSgXw",
+        "\u0002\u0003\ufffd",
+        "\u0002\u000b\ufffd",
+        "\u0002\u0019\ufffd",
+        "\u00029\ufffd",
+        "\u0002\u0459",
+        "\u0002\ufffd",
+        "\u0002\ufffd\ufffd",
+        "$s7SwiftUI4ViewP",
+        "G\u0002\u05d9",
+        "G\u0002\ufffd\ufffd",
+        "G_Qo_",
+        "Say\u0002\u0002\ufffd",
+        "ScA_pSg",
+        "So16UIViewControllerC",
+        "x",
+        "y\u0001)\ufffd\ufffd\ufffdG",
+        "y\u0002\u0003\ufffd",
+        "y\u0002\u00d9",
+        "yAAy\u0002\ufffd",
+        "yAAy\u0002\ufffd\ufffd",
+        "ySo18NSLayoutConstraintCG",
+        "yyXlG",
+        "yycSg",
+        "\ufffd\u0007\ufffdDj\ufffd",
+        "\ufffd\txFj\ufffd"
+      ],
+      "pure_count": 13,
+      "pure_only": [
+        "\u0001\u001b\u0001",
+        "\u0001w",
+        "\u0001\ufffd",
+        "SRy\u00026\ufffd",
+        "SbIegy_",
+        "SvSg",
+        "ySvSgXC"
+      ]
+    }
+  },
+  "metal_groups": {
+    "2": {
+      "exact_equal": true,
+      "hybrid_sha256": "262a6a329a15ee95c29dedf0f8426db8fce4d4b9ce09f88570674a11e9fd3381",
+      "pure_sha256": "262a6a329a15ee95c29dedf0f8426db8fce4d4b9ce09f88570674a11e9fd3381"
+    },
+    "5": {
+      "exact_equal": true,
+      "hybrid_sha256": "61eca254c9bf3724eb414085af92ad848a8bb8a5ce18d136d6127a73de7d5ee4",
+      "pure_sha256": "61eca254c9bf3724eb414085af92ad848a8bb8a5ce18d136d6127a73de7d5ee4"
+    },
+    "57": {
+      "exact_equal": true,
+      "hybrid_sha256": "a7110ca7d3d6ab0b4a5b9dc0263a631a0f666b69b8bee96ac97c2bf7d82170b2",
+      "pure_sha256": "a7110ca7d3d6ab0b4a5b9dc0263a631a0f666b69b8bee96ac97c2bf7d82170b2"
+    }
+  },
+  "sections": {
+    "__DATA:__bss": [
+      {
+        "address": 10925696,
+        "flags": 1,
+        "offset": 0,
+        "size": 39328
+      },
+      {
+        "address": 10926144,
+        "flags": 1,
+        "offset": 0,
+        "size": 39200
+      }
+    ],
+    "__DATA:__common": [
+      {
+        "address": 10965024,
+        "flags": 1,
+        "offset": 0,
+        "size": 19707
+      },
+      {
+        "address": 10965344,
+        "flags": 1,
+        "offset": 0,
+        "size": 19707
+      }
+    ],
+    "__DATA:__data": [
+      {
+        "address": 10901800,
+        "flags": 0,
+        "offset": 10901800,
+        "size": 21265
+      },
+      {
+        "address": 10902264,
+        "flags": 0,
+        "offset": 10902264,
+        "size": 21281
+      }
+    ],
+    "__DATA:__objc_arraydata": [
+      {
+        "address": 10923136,
+        "flags": 268435456,
+        "offset": 10923136,
+        "size": 448
+      },
+      {
+        "address": 10923616,
+        "flags": 268435456,
+        "offset": 10923616,
+        "size": 448
+      }
+    ],
+    "__DATA:__objc_classrefs": [
+      {
+        "address": 10840376,
+        "flags": 268435456,
+        "offset": 10840376,
+        "size": 3600
+      },
+      {
+        "address": 10840256,
+        "flags": 268435456,
+        "offset": 10840256,
+        "size": 3608
+      }
+    ],
+    "__DATA:__objc_const": [
+      {
+        "address": 10845624,
+        "flags": 0,
+        "offset": 10845624,
+        "size": 56176
+      },
+      {
+        "address": 10845528,
+        "flags": 0,
+        "offset": 10845528,
+        "size": 56736
+      }
+    ],
+    "__DATA:__objc_data": [
+      {
+        "address": 10797056,
+        "flags": 0,
+        "offset": 10797056,
+        "size": 9312
+      },
+      {
+        "address": 10797056,
+        "flags": 0,
+        "offset": 10797056,
+        "size": 9112
+      }
+    ],
+    "__DATA:__objc_dictobj": [
+      {
+        "address": 10923584,
+        "flags": 268435456,
+        "offset": 10923584,
+        "size": 240
+      },
+      {
+        "address": 10924064,
+        "flags": 268435456,
+        "offset": 10924064,
+        "size": 240
+      }
+    ],
+    "__DATA:__objc_intobj": [
+      {
+        "address": 10923824,
+        "flags": 268435456,
+        "offset": 10923824,
+        "size": 648
+      },
+      {
+        "address": 10924304,
+        "flags": 268435456,
+        "offset": 10924304,
+        "size": 648
+      }
+    ],
+    "__DATA:__objc_ivar": [
+      {
+        "address": 10843976,
+        "flags": 0,
+        "offset": 10843976,
+        "size": 1644
+      },
+      {
+        "address": 10843864,
+        "flags": 0,
+        "offset": 10843864,
+        "size": 1660
+      }
+    ],
+    "__DATA:__objc_protorefs": [
+      {
+        "address": 10923072,
+        "flags": 268435467,
+        "offset": 10923072,
+        "size": 64
+      },
+      {
+        "address": 10923552,
+        "flags": 268435467,
+        "offset": 10923552,
+        "size": 64
+      }
+    ],
+    "__DATA:__objc_selrefs": [
+      {
+        "address": 10806976,
+        "flags": 268435461,
+        "offset": 10806976,
+        "size": 33400
+      },
+      {
+        "address": 10806784,
+        "flags": 268435461,
+        "offset": 10806784,
+        "size": 33472
+      }
+    ],
+    "__DATA:__objc_superrefs": [
+      {
+        "address": 10806368,
+        "flags": 268435456,
+        "offset": 10806368,
+        "size": 608
+      },
+      {
+        "address": 10806168,
+        "flags": 268435456,
+        "offset": 10806168,
+        "size": 616
+      }
+    ],
+    "__DATA:__s_async_hook": [
+      {
+        "address": 10924880,
+        "flags": 0,
+        "offset": 10924880,
+        "size": 416
+      },
+      {
+        "address": 10925360,
+        "flags": 0,
+        "offset": 10925360,
+        "size": 416
+      }
+    ],
+    "__DATA:__swift56_hooks": [
+      {
+        "address": 10925296,
+        "flags": 0,
+        "offset": 10925296,
+        "size": 176
+      },
+      {
+        "address": 10925776,
+        "flags": 0,
+        "offset": 10925776,
+        "size": 176
+      }
+    ],
+    "__DATA:__thread_bss": [
+      {
+        "address": 10925472,
+        "flags": 18,
+        "offset": 0,
+        "size": 168
+      },
+      {
+        "address": 10925952,
+        "flags": 18,
+        "offset": 0,
+        "size": 168
+      }
+    ],
+    "__DATA:__thread_vars": [
+      {
+        "address": 10924472,
+        "flags": 19,
+        "offset": 10924472,
+        "size": 408
+      },
+      {
+        "address": 10924952,
+        "flags": 19,
+        "offset": 10924952,
+        "size": 408
+      }
+    ],
+    "__DATA_CONST:__cfstring": [
+      {
+        "address": 10768896,
+        "flags": 0,
+        "offset": 10768896,
+        "size": 15808
+      },
+      {
+        "address": 10767920,
+        "flags": 0,
+        "offset": 10767920,
+        "size": 15808
+      }
+    ],
+    "__DATA_CONST:__const": [
+      {
+        "address": 10459552,
+        "flags": 0,
+        "offset": 10459552,
+        "size": 309344
+      },
+      {
+        "address": 10459392,
+        "flags": 0,
+        "offset": 10459392,
+        "size": 308528
+      }
+    ],
+    "__DATA_CONST:__got": [
+      {
+        "address": 10452992,
+        "flags": 6,
+        "offset": 10452992,
+        "size": 6560
+      },
+      {
+        "address": 10452992,
+        "flags": 6,
+        "offset": 10452992,
+        "size": 6392
+      }
+    ],
+    "__DATA_CONST:__objc_catlist": [
+      {
+        "address": 10785944,
+        "flags": 268435456,
+        "offset": 10785944,
+        "size": 48
+      },
+      {
+        "address": 10784984,
+        "flags": 268435456,
+        "offset": 10784984,
+        "size": 48
+      }
+    ],
+    "__DATA_CONST:__objc_classlist": [
+      {
+        "address": 10785104,
+        "flags": 268435456,
+        "offset": 10785104,
+        "size": 840
+      },
+      {
+        "address": 10784128,
+        "flags": 268435456,
+        "offset": 10784128,
+        "size": 856
+      }
+    ],
+    "__DATA_CONST:__objc_imageinfo": [
+      {
+        "address": 10785992,
+        "flags": 0,
+        "offset": 10785992,
+        "size": 8
+      },
+      {
+        "address": 10785032,
+        "flags": 0,
+        "offset": 10785032,
+        "size": 8
+      }
+    ],
+    "__DATA_CONST:__objc_protolist": [
+      {
+        "address": 10784704,
+        "flags": 268435467,
+        "offset": 10784704,
+        "size": 400
+      },
+      {
+        "address": 10783728,
+        "flags": 268435467,
+        "offset": 10783728,
+        "size": 400
+      }
+    ],
+    "__TEXT:__const": [
+      {
+        "address": 9392512,
+        "flags": 0,
+        "offset": 9392512,
+        "size": 1023542
+      },
+      {
+        "address": 9391488,
+        "flags": 0,
+        "offset": 9391488,
+        "size": 1023414
+      }
+    ],
+    "__TEXT:__constg_swiftt": [
+      {
+        "address": 10416056,
+        "flags": 0,
+        "offset": 10416056,
+        "size": 484
+      },
+      {
+        "address": 10415020,
+        "flags": 0,
+        "offset": 10415020,
+        "size": 312
+      }
+    ],
+    "__TEXT:__cstring": [
+      {
+        "address": 8976608,
+        "flags": 2,
+        "offset": 8976608,
+        "size": 311223
+      },
+      {
+        "address": 8975376,
+        "flags": 2,
+        "offset": 8975376,
+        "size": 311159
+      }
+    ],
+    "__TEXT:__eh_frame": [
+      {
+        "address": 10446672,
+        "flags": 1610612747,
+        "offset": 10446672,
+        "size": 400
+      },
+      {
+        "address": 10444792,
+        "flags": 1610612747,
+        "offset": 10444792,
+        "size": 704
+      }
+    ],
+    "__TEXT:__gcc_except_tab": [
+      {
+        "address": 8922656,
+        "flags": 0,
+        "offset": 8922656,
+        "size": 53952
+      },
+      {
+        "address": 8921412,
+        "flags": 0,
+        "offset": 8921412,
+        "size": 53952
+      }
+    ],
+    "__TEXT:__init_offsets": [
+      {
+        "address": 8921280,
+        "flags": 22,
+        "offset": 8921280,
+        "size": 1376
+      },
+      {
+        "address": 8920036,
+        "flags": 22,
+        "offset": 8920036,
+        "size": 1376
+      }
+    ],
+    "__TEXT:__lcxx_override": [
+      {
+        "address": 8913216,
+        "flags": 2147484672,
+        "offset": 8913216,
+        "size": 32
+      },
+      {
+        "address": 8912660,
+        "flags": 2147484672,
+        "offset": 8912660,
+        "size": 32
+      }
+    ],
+    "__TEXT:__literals": [
+      {
+        "address": 9383440,
+        "flags": 0,
+        "offset": 9383440,
+        "size": 9064
+      },
+      {
+        "address": 9382336,
+        "flags": 0,
+        "offset": 9382336,
+        "size": 9048
+      }
+    ],
+    "__TEXT:__objc_methlist": [
+      {
+        "address": 9360028,
+        "flags": 268435456,
+        "offset": 9360028,
+        "size": 23400
+      },
+      {
+        "address": 9358800,
+        "flags": 268435456,
+        "offset": 9358800,
+        "size": 23524
+      }
+    ],
+    "__TEXT:__objc_methname": [
+      {
+        "address": 9287840,
+        "flags": 2,
+        "offset": 9287840,
+        "size": 72186
+      },
+      {
+        "address": 9286535,
+        "flags": 2,
+        "offset": 9286535,
+        "size": 72265
+      }
+    ],
+    "__TEXT:__objc_stubs": [
+      {
+        "address": 8920768,
+        "flags": 2147484672,
+        "offset": 8920768,
+        "size": 512
+      },
+      null
+    ],
+    "__TEXT:__stubs": [
+      {
+        "address": 8913248,
+        "flags": 2147484680,
+        "offset": 8913248,
+        "size": 7512
+      },
+      {
+        "address": 8912692,
+        "flags": 2147484680,
+        "offset": 8912692,
+        "size": 7344
+      }
+    ],
+    "__TEXT:__swift5_assocty": [
+      {
+        "address": 10417388,
+        "flags": 0,
+        "offset": 10417388,
+        "size": 24
+      },
+      null
+    ],
+    "__TEXT:__swift5_builtin": [
+      {
+        "address": 10417276,
+        "flags": 0,
+        "offset": 10417276,
+        "size": 60
+      },
+      null
+    ],
+    "__TEXT:__swift5_capture": [
+      {
+        "address": 10417336,
+        "flags": 0,
+        "offset": 10417336,
+        "size": 52
+      },
+      {
+        "address": 10415004,
+        "flags": 0,
+        "offset": 10415004,
+        "size": 16
+      }
+    ],
+    "__TEXT:__swift5_fieldmd": [
+      {
+        "address": 10416984,
+        "flags": 0,
+        "offset": 10416984,
+        "size": 292
+      },
+      {
+        "address": 10415384,
+        "flags": 0,
+        "offset": 10415384,
+        "size": 132
+      }
+    ],
+    "__TEXT:__swift5_proto": [
+      {
+        "address": 10417412,
+        "flags": 0,
+        "offset": 10417412,
+        "size": 4
+      },
+      null
+    ],
+    "__TEXT:__swift5_reflstr": [
+      {
+        "address": 10416880,
+        "flags": 0,
+        "offset": 10416880,
+        "size": 103
+      },
+      {
+        "address": 10415332,
+        "flags": 0,
+        "offset": 10415332,
+        "size": 49
+      }
+    ],
+    "__TEXT:__swift5_typeref": [
+      {
+        "address": 10416540,
+        "flags": 0,
+        "offset": 10416540,
+        "size": 339
+      },
+      {
+        "address": 10414902,
+        "flags": 0,
+        "offset": 10414902,
+        "size": 99
+      }
+    ],
+    "__TEXT:__swift5_types": [
+      {
+        "address": 10417416,
+        "flags": 0,
+        "offset": 10417416,
+        "size": 28
+      },
+      {
+        "address": 10415516,
+        "flags": 0,
+        "offset": 10415516,
+        "size": 12
+      }
+    ],
+    "__TEXT:__text": [
+      {
+        "address": 16384,
+        "flags": 2147484672,
+        "offset": 16384,
+        "size": 8896832
+      },
+      {
+        "address": 16384,
+        "flags": 2147484672,
+        "offset": 16384,
+        "size": 8896276
+      }
+    ],
+    "__TEXT:__unwind_info": [
+      {
+        "address": 10419816,
+        "flags": 0,
+        "offset": 10419816,
+        "size": 26856
+      },
+      {
+        "address": 10417900,
+        "flags": 0,
+        "offset": 10417900,
+        "size": 26892
+      }
+    ],
+    "__TEXT:__ustring": [
+      {
+        "address": 10417444,
+        "flags": 0,
+        "offset": 10417444,
+        "size": 2372
+      },
+      {
+        "address": 10415528,
+        "flags": 0,
+        "offset": 10415528,
+        "size": 2372
+      }
+    ]
+  },
+  "text": {
+    "common_count": 39384,
+    "common_names_sha256": "f6e3dc410dfa42a680673e1b82e4cde8c0b91fcc3f0b7d9e3340a246b243deb7",
+    "hybrid_count": 39464,
+    "hybrid_only": [
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLV0C2UI0F0AA4BodyAeFP_AHWT",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLV0C2UI0F0AaeFP05_makeF04view6inputsAE01_F7OutputsVAE11_GraphValueVyxG_AE01_F6InputsVtFZTW",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLV0C2UI0F0AaeFP05_makeF4List4view6inputsAE01_fR7OutputsVAE11_GraphValueVyxG_AE01_fR6InputsVtFZTW",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLV0C2UI0F0AaeFP14_viewListCount6inputsSiSgAE01_frS6InputsV_tFZTW",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLV0C2UI0F0AaeFP4body4BodyQzvgTW",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLV4bodyQrvg",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLV4bodyQrvgSbyYbcfU_TA",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLV4bodyQrvgySbYbcfU0_TA",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLVMa",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLVWOc",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLVWOh",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLVwCP",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLVwca",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLVwcp",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLVwet",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLVwst",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLVwta",
+      "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLVwxx",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC04maked7HostingF033_F1C3048F74F4B47354D8C7308A07E04DLL06termToD0So06UIViewF0CSS_tFyycfU_",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC04maked7HostingF033_F1C3048F74F4B47354D8C7308A07E04DLL06termToD0So06UIViewF0CSS_tFyycfU_TA",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC04maked7HostingF033_F1C3048F74F4B47354D8C7308A07E04DLL06termToD0So06UIViewF0CSS_tFyycfU_yyScMYccfU_TA",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC11viewDidLoadyyF",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC11viewDidLoadyyFTo",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC4term17popoverSourceRectACSS_So6CGRectVtcfC",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC4term17popoverSourceRectACSS_So6CGRectVtcfc",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC4term17popoverSourceRectACSS_So6CGRectVtcfcTo",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC4termACSS_tcfC",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC4termACSS_tcfc",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC4termACSS_tcfcTo",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC5coderACSgSo7NSCoderC_tcfc",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC5coderACSgSo7NSCoderC_tcfcTo",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC7nibName6bundleACSSSg_So8NSBundleCSgtcfc",
+      "_$s20InternalFlutterSwift23TranslateViewControllerC7nibName6bundleACSSSg_So8NSBundleCSgtcfcTo",
+      "_$s20InternalFlutterSwift23TranslateViewControllerCMa",
+      "_$s20InternalFlutterSwift23TranslateViewControllerCfD",
+      "_$s20InternalFlutterSwift23TranslateViewControllerCfETo",
+      "_$s7SwiftUI15ModifiedContentVyAA5ColorVAA16_FlexFrameLayoutVGACyxq_GAA4ViewA2aJRzAA0I8ModifierR_rlWl",
+      "_$s7SwiftUI15ModifiedContentVyAA5ColorVAA16_FlexFrameLayoutVGWOc",
+      "_$s7SwiftUI15ModifiedContentVyAA5ColorVAA16_FlexFrameLayoutVGWOhTm",
+      "_$s7SwiftUI15ModifiedContentVyACyAA5ColorVAA16_FlexFrameLayoutVGAA25_AllowsHitTestingModifierVGACyxq_GAA4ViewA2aMRzAA0mL0R_rlWl",
+      "_$s8Dispatch0A13WorkItemFlagsVACs10SetAlgebraAAWlTm",
+      "_$sIeg_IeyB_TR",
+      "_$sSay8Dispatch0A13WorkItemFlagsVGSayxGSTsWl",
+      "_$sSo18NSLayoutConstraintCMaTm",
+      "_$sSo6CGRectVMa",
+      "_$sSo6CGRectVMaTm",
+      "_$sSo6CGRectVwCP",
+      "_$sSo6CGRectVwet",
+      "_$sSo6CGRectVwst",
+      "_$sSo6CGSizeVMa",
+      "_$sSo6CGSizeVwet",
+      "_$sSo6CGSizeVwst",
+      "_$sSo7CGPointVMa",
+      "_$sSo7CGPointVwet",
+      "_$sSo7CGPointVwst",
+      "_$ss29getContiguousArrayStorageType3fors01_bcD0CyxGmxm_tlFSo18NSLayoutConstraintC_Ttg5",
+      "_OUTLINED_FUNCTION_10",
+      "_OUTLINED_FUNCTION_11",
+      "_OUTLINED_FUNCTION_12",
+      "_OUTLINED_FUNCTION_13",
+      "_OUTLINED_FUNCTION_14",
+      "_OUTLINED_FUNCTION_15",
+      "_OUTLINED_FUNCTION_16",
+      "_OUTLINED_FUNCTION_17",
+      "_OUTLINED_FUNCTION_18",
+      "_OUTLINED_FUNCTION_19",
+      "_OUTLINED_FUNCTION_20",
+      "_OUTLINED_FUNCTION_21",
+      "_OUTLINED_FUNCTION_22",
+      "_OUTLINED_FUNCTION_23",
+      "_OUTLINED_FUNCTION_24",
+      "_OUTLINED_FUNCTION_25",
+      "___swift__destructor",
+      "___swift_closure_destructor.4",
+      "___swift_memcpy16_8",
+      "___swift_memcpy32_8",
+      "___swift_memcpy72_8",
+      "___swift_noop_void_return",
+      "_block_copy_helper",
+      "_block_destroy_helper"
+    ],
+    "hybrid_only_names_sha256": "5ef1c944a8f85c5ed3c9ee8708a696206702dc38cba319574dea2f2f80c8105d",
+    "pure_count": 39421,
+    "pure_only": [
+      "-[FlutterTranslateViewController .cxx_destruct]",
+      "-[FlutterTranslateViewController initWithCoder:]",
+      "-[FlutterTranslateViewController initWithNibName:bundle:]",
+      "-[FlutterTranslateViewController initWithTerm:]",
+      "-[FlutterTranslateViewController initWithTerm:popoverSourceRect:]",
+      "-[FlutterTranslateViewController viewDidLoad]",
+      "-[LabTranslationDismissalBox .cxx_destruct]",
+      "-[LabTranslationDismissalBox owner]",
+      "-[LabTranslationDismissalBox setOwner:]",
+      "_$s26LabTranslationSourceBridge10createHostySvSgSPys6UInt16VGSg_SiSbS4dA3CXCyACXCyACXCtF",
+      "_$s26LabTranslationSourceBridge10createHostySvSgSPys6UInt16VGSg_SiSbS4dA3CXCyACXCyACXCtFySbcfU0_TA",
+      "_$s26LabTranslationSourceBridge13CallbackOwner33_4CA91E497CDF2E3E802082850DDE31A6LLCMa",
+      "_$s26LabTranslationSourceBridge13CallbackOwner33_4CA91E497CDF2E3E802082850DDE31A6LLCfD",
+      "_$sSRys6UInt16VGSRyxGSlsWl",
+      "_$sSbIegd_SbIegr_TR94$s26LabTranslationSourceBridge10createHostySvSgSPys6UInt16VGSg_SiSbS4dA3CXCyACXCyACXCtFSbycfU_Tf3npf_n",
+      "_$sSbIegy_SbIegn_TRTA",
+      "_$ss7UnicodeO5UTF16OADs01_A8EncodingsWl",
+      "___dismissContext_block_invoke",
+      "_demand",
+      "_dismissContext",
+      "_lab_anchor",
+      "_lab_destroy",
+      "_lab_opaque_meta",
+      "_lab_translation_alloc",
+      "_lab_translation_check_enum",
+      "_lab_translation_check_metadata",
+      "_lab_translation_check_pointer",
+      "_lab_translation_destroy_binding",
+      "_lab_translation_host_from_utf16",
+      "_lab_translation_make_host",
+      "_lab_translation_make_host_source",
+      "_lab_translation_prepare_binding",
+      "_lab_translation_prepare_binding_source",
+      "_lab_translation_vwt",
+      "_lab_view_witness",
+      "_releaseContext",
+      "_retainContext"
+    ],
+    "pure_only_names_sha256": "19b6156c0b0e247d71d14e1a8ac885b144830fe45d79b8ec31938ecb17c4f20c"
+  },
+  "undefs": {
+    "changed_provider_or_weak": {},
+    "common_count": 902,
+    "hybrid_count": 967,
+    "hybrid_only": [
+      "_$s12CoreGraphics7CGFloatVMn",
+      "_$s4Body7SwiftUI4ViewPTl",
+      "_$s7SwiftUI15ModifiedContentVMn",
+      "_$s7SwiftUI15ModifiedContentVyxq_GAA4ViewA2aERzAA0E8ModifierR_rlMc",
+      "_$s7SwiftUI16_FlexFrameLayoutV8minWidth05idealG003maxG00F6Height0hJ00iJ09alignmentAC12CoreGraphics7CGFloatVSg_A5nA9AlignmentVtcfC",
+      "_$s7SwiftUI16_FlexFrameLayoutVAA12ViewModifierAAWP",
+      "_$s7SwiftUI16_FlexFrameLayoutVMn",
+      "_$s7SwiftUI19UIHostingControllerC8rootViewACyxGx_tcfc",
+      "_$s7SwiftUI25_AllowsHitTestingModifierVAA04ViewF0AAWP",
+      "_$s7SwiftUI25_AllowsHitTestingModifierVMn",
+      "_$s7SwiftUI4ViewP05_makeC04view6inputsAA01_C7OutputsVAA11_GraphValueVyxG_AA01_C6InputsVtFZTq",
+      "_$s7SwiftUI4ViewP05_makeC4List4view6inputsAA01_cE7OutputsVAA11_GraphValueVyxG_AA01_cE6InputsVtFZTq",
+      "_$s7SwiftUI4ViewP14_viewListCount6inputsSiSgAA01_ceF6InputsV_tFZTq",
+      "_$s7SwiftUI4ViewP4BodyAC_AaBTn",
+      "_$s7SwiftUI4ViewP4body4BodyQzvgTq",
+      "_$s7SwiftUI4ViewPAAE05_makeC04view6inputsAA01_C7OutputsVAA11_GraphValueVyxG_AA01_C6InputsVtFZ",
+      "_$s7SwiftUI4ViewPAAE05_makeC4List4view6inputsAA01_cE7OutputsVAA11_GraphValueVyxG_AA01_cE6InputsVtFZ",
+      "_$s7SwiftUI4ViewPAAE14_viewListCount6inputsSiSgAA01_ceF6InputsV_tFZ",
+      "_$s7SwiftUI5ColorVAA4ViewAAWP",
+      "_$s7SwiftUI5ColorVMn",
+      "_$s8Dispatch0A13WorkItemFlagsVMa",
+      "_$s8Dispatch0A13WorkItemFlagsVMn",
+      "_$s8Dispatch0A13WorkItemFlagsVs10SetAlgebraAAMc",
+      "_$s8Dispatch0A3QoSV11unspecifiedACvgZ",
+      "_$s8Dispatch0A3QoSVMa",
+      "_$sSS10FoundationE36_unconditionallyBridgeFromObjectiveCySSSo8NSStringCSgFZ",
+      "_$sSa10FoundationE19_bridgeToObjectiveCSo7NSArrayCyF",
+      "_$sSayxGSTsMc",
+      "_$sScM6sharedScMvgZ",
+      "_$sScMMa",
+      "_$sScMScAsMc",
+      "_$sSo17OS_dispatch_queueC8DispatchE4mainABvgZ",
+      "_$sSo17OS_dispatch_queueC8DispatchE5async5group3qos5flags7executeySo0a1_b1_F0CSg_AC0D3QoSVAC0D13WorkItemFlagsVyyXBtF",
+      "_$ss10SetAlgebraPyxqd__ncSTRd__7ElementQyd__ACRtzlufCTj",
+      "_$ss23_ContiguousArrayStorageCMn",
+      "_OBJC_CLASS_$_OS_dispatch_queue",
+      "__Block_copy",
+      "__Block_release",
+      "___chkstk_darwin",
+      "__swiftEmptyArrayStorage",
+      "__swift_FORCE_LOAD_$_swiftCoreAudio",
+      "__swift_FORCE_LOAD_$_swiftCoreFoundation",
+      "__swift_FORCE_LOAD_$_swiftCoreImage",
+      "__swift_FORCE_LOAD_$_swiftCoreLocation",
+      "__swift_FORCE_LOAD_$_swiftDispatch",
+      "__swift_FORCE_LOAD_$_swiftFoundation",
+      "__swift_FORCE_LOAD_$_swiftMetal",
+      "__swift_FORCE_LOAD_$_swiftOSLog",
+      "__swift_FORCE_LOAD_$_swiftObjectiveC",
+      "__swift_FORCE_LOAD_$_swiftQuartzCore",
+      "__swift_FORCE_LOAD_$_swiftSpatial",
+      "__swift_FORCE_LOAD_$_swiftUIKit",
+      "__swift_FORCE_LOAD_$_swiftUniformTypeIdentifiers",
+      "__swift_FORCE_LOAD_$_swiftXPC",
+      "__swift_FORCE_LOAD_$_swift_Builtin_float",
+      "__swift_FORCE_LOAD_$_swiftos",
+      "__swift_FORCE_LOAD_$_swiftsimd",
+      "_swift_beginAccess",
+      "_swift_getForeignTypeMetadata",
+      "_swift_getObjCClassMetadata",
+      "_swift_getOpaqueTypeConformance",
+      "_swift_retain",
+      "_swift_unknownObjectWeakDestroy",
+      "_swift_unknownObjectWeakInit",
+      "_swift_unknownObjectWeakLoadStrong"
+    ],
+    "hybrid_only_provider": {
+      "_$s12CoreGraphics7CGFloatVMn": {
+        "desc": 5888,
+        "provider": "/usr/lib/swift/libswiftCoreGraphics.dylib",
+        "weak": false
+      },
+      "_$s4Body7SwiftUI4ViewPTl": {
+        "desc": 3584,
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI15ModifiedContentVMn": {
+        "desc": 3584,
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI15ModifiedContentVyxq_GAA4ViewA2aERzAA0E8ModifierR_rlMc": {
+        "desc": 3584,
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI16_FlexFrameLayoutV8minWidth05idealG003maxG00F6Height0hJ00iJ09alignmentAC12CoreGraphics7CGFloatVSg_A5nA9AlignmentVtcfC": {
+        "desc": 3584,
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI16_FlexFrameLayoutVAA12ViewModifierAAWP": {
+        "desc": 3584,
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI16_FlexFrameLayoutVMn": {
+        "desc": 3584,
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI19UIHostingControllerC8rootViewACyxGx_tcfc": {
+        "desc": 3584,
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI25_AllowsHitTestingModifierVAA04ViewF0AAWP": {
+        "desc": 3584,
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI25_AllowsHitTestingModifierVMn": {
+        "desc": 3584,
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI4ViewP05_makeC04view6inputsAA01_C7OutputsVAA11_GraphValueVyxG_AA01_C6InputsVtFZTq": {
+        "desc": 3584,
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI4ViewP05_makeC4List4view6inputsAA01_cE7OutputsVAA11_GraphValueVyxG_AA01_cE6InputsVtFZTq": {
+        "desc": 3584,
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI4ViewP14_viewListCount6inputsSiSgAA01_ceF6InputsV_tFZTq": {
+        "desc": 3584,
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI4ViewP4BodyAC_AaBTn": {
+        "desc": 3584,
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI4ViewP4body4BodyQzvgTq": {
+        "desc": 3584,
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI4ViewPAAE05_makeC04view6inputsAA01_C7OutputsVAA11_GraphValueVyxG_AA01_C6InputsVtFZ": {
+        "desc": 3584,
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI4ViewPAAE05_makeC4List4view6inputsAA01_cE7OutputsVAA11_GraphValueVyxG_AA01_cE6InputsVtFZ": {
+        "desc": 3584,
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI4ViewPAAE14_viewListCount6inputsSiSgAA01_ceF6InputsV_tFZ": {
+        "desc": 3584,
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI5ColorVAA4ViewAAWP": {
+        "desc": 3584,
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI5ColorVMn": {
+        "desc": 3584,
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s8Dispatch0A13WorkItemFlagsVMa": {
+        "desc": 6912,
+        "provider": "/usr/lib/swift/libswiftDispatch.dylib",
+        "weak": false
+      },
+      "_$s8Dispatch0A13WorkItemFlagsVMn": {
+        "desc": 6912,
+        "provider": "/usr/lib/swift/libswiftDispatch.dylib",
+        "weak": false
+      },
+      "_$s8Dispatch0A13WorkItemFlagsVs10SetAlgebraAAMc": {
+        "desc": 6912,
+        "provider": "/usr/lib/swift/libswiftDispatch.dylib",
+        "weak": false
+      },
+      "_$s8Dispatch0A3QoSV11unspecifiedACvgZ": {
+        "desc": 6912,
+        "provider": "/usr/lib/swift/libswiftDispatch.dylib",
+        "weak": false
+      },
+      "_$s8Dispatch0A3QoSVMa": {
+        "desc": 6912,
+        "provider": "/usr/lib/swift/libswiftDispatch.dylib",
+        "weak": false
+      },
+      "_$sSS10FoundationE36_unconditionallyBridgeFromObjectiveCySSSo8NSStringCSgFZ": {
+        "desc": 7168,
+        "provider": "/usr/lib/swift/libswiftFoundation.dylib",
+        "weak": false
+      },
+      "_$sSa10FoundationE19_bridgeToObjectiveCSo7NSArrayCyF": {
+        "desc": 7168,
+        "provider": "/usr/lib/swift/libswiftFoundation.dylib",
+        "weak": false
+      },
+      "_$sSayxGSTsMc": {
+        "desc": 5120,
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_$sScM6sharedScMvgZ": {
+        "desc": 9472,
+        "provider": "/usr/lib/swift/libswift_Concurrency.dylib",
+        "weak": false
+      },
+      "_$sScMMa": {
+        "desc": 9472,
+        "provider": "/usr/lib/swift/libswift_Concurrency.dylib",
+        "weak": false
+      },
+      "_$sScMScAsMc": {
+        "desc": 9472,
+        "provider": "/usr/lib/swift/libswift_Concurrency.dylib",
+        "weak": false
+      },
+      "_$sSo17OS_dispatch_queueC8DispatchE4mainABvgZ": {
+        "desc": 6912,
+        "provider": "/usr/lib/swift/libswiftDispatch.dylib",
+        "weak": false
+      },
+      "_$sSo17OS_dispatch_queueC8DispatchE5async5group3qos5flags7executeySo0a1_b1_F0CSg_AC0D3QoSVAC0D13WorkItemFlagsVyyXBtF": {
+        "desc": 6912,
+        "provider": "/usr/lib/swift/libswiftDispatch.dylib",
+        "weak": false
+      },
+      "_$ss10SetAlgebraPyxqd__ncSTRd__7ElementQyd__ACRtzlufCTj": {
+        "desc": 5120,
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_$ss23_ContiguousArrayStorageCMn": {
+        "desc": 5120,
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_OBJC_CLASS_$_OS_dispatch_queue": {
+        "desc": 4608,
+        "provider": "/usr/lib/libSystem.B.dylib",
+        "weak": false
+      },
+      "__Block_copy": {
+        "desc": 4608,
+        "provider": "/usr/lib/libSystem.B.dylib",
+        "weak": false
+      },
+      "__Block_release": {
+        "desc": 4608,
+        "provider": "/usr/lib/libSystem.B.dylib",
+        "weak": false
+      },
+      "___chkstk_darwin": {
+        "desc": 4608,
+        "provider": "/usr/lib/libSystem.B.dylib",
+        "weak": false
+      },
+      "__swiftEmptyArrayStorage": {
+        "desc": 5120,
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "__swift_FORCE_LOAD_$_swiftCoreAudio": {
+        "desc": 5440,
+        "provider": "/usr/lib/swift/libswiftCoreAudio.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swiftCoreFoundation": {
+        "desc": 5696,
+        "provider": "/usr/lib/swift/libswiftCoreFoundation.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swiftCoreImage": {
+        "desc": 6208,
+        "provider": "/usr/lib/swift/libswiftCoreImage.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swiftCoreLocation": {
+        "desc": 6464,
+        "provider": "/usr/lib/swift/libswiftCoreLocation.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swiftDispatch": {
+        "desc": 6976,
+        "provider": "/usr/lib/swift/libswiftDispatch.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swiftFoundation": {
+        "desc": 7232,
+        "provider": "/usr/lib/swift/libswiftFoundation.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swiftMetal": {
+        "desc": 7488,
+        "provider": "/usr/lib/swift/libswiftMetal.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swiftOSLog": {
+        "desc": 7744,
+        "provider": "/usr/lib/swift/libswiftOSLog.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swiftObjectiveC": {
+        "desc": 8000,
+        "provider": "/usr/lib/swift/libswiftObjectiveC.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swiftQuartzCore": {
+        "desc": 8256,
+        "provider": "/usr/lib/swift/libswiftQuartzCore.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swiftSpatial": {
+        "desc": 8512,
+        "provider": "/usr/lib/swift/libswiftSpatial.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swiftUIKit": {
+        "desc": 8768,
+        "provider": "/usr/lib/swift/libswiftUIKit.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swiftUniformTypeIdentifiers": {
+        "desc": 9024,
+        "provider": "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swiftXPC": {
+        "desc": 9280,
+        "provider": "/usr/lib/swift/libswiftXPC.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swift_Builtin_float": {
+        "desc": 6720,
+        "provider": "/usr/lib/swift/libswiftDarwin.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swiftos": {
+        "desc": 9792,
+        "provider": "/usr/lib/swift/libswiftos.dylib",
+        "weak": true
+      },
+      "__swift_FORCE_LOAD_$_swiftsimd": {
+        "desc": 10048,
+        "provider": "/usr/lib/swift/libswiftsimd.dylib",
+        "weak": true
+      },
+      "_swift_beginAccess": {
+        "desc": 5120,
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_swift_getForeignTypeMetadata": {
+        "desc": 5120,
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_swift_getObjCClassMetadata": {
+        "desc": 5120,
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_swift_getOpaqueTypeConformance": {
+        "desc": 5120,
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_swift_retain": {
+        "desc": 5120,
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_swift_unknownObjectWeakDestroy": {
+        "desc": 5120,
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_swift_unknownObjectWeakInit": {
+        "desc": 5120,
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_swift_unknownObjectWeakLoadStrong": {
+        "desc": 5120,
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      }
+    },
+    "pure_count": 924,
+    "pure_only": [
+      "_$s7SwiftUI19UIHostingControllerC8rootViewACyxGx_tcfC",
+      "_$s7SwiftUI4ViewPAAE16allowsHitTestingyQrSbF",
+      "_$s7SwiftUI4ViewPAAE16allowsHitTestingyQrSbFQOMQ",
+      "_$s7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtF",
+      "_$s7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtFQOMQ",
+      "_$s7SwiftUI5ColorVN",
+      "_$s7SwiftUI7BindingVMn",
+      "_$sBoWV",
+      "_$sSRyxGSlsMc",
+      "_$sSS14_fromCodeUnits_8encoding6repairSS_Sb11repairsMadetSgx_q_mSbtSlRzs16_UnicodeEncodingR_0B4UnitQy_7ElementRtzr0_lFZ",
+      "_$ss6UInt16VMn",
+      "_$ss7UnicodeO5UTF16ON",
+      "_$ss7UnicodeO5UTF16Os01_A8EncodingsMc",
+      "_OBJC_CLASS_$__TtCs12_SwiftObject",
+      "_OBJC_METACLASS_$__TtCs12_SwiftObject",
+      "_posix_memalign",
+      "_swift_conformsToProtocol",
+      "_swift_deallocClassInstance",
+      "_swift_getGenericMetadata",
+      "_swift_getOpaqueTypeMetadata",
+      "_swift_release_n",
+      "_swift_retain_n"
+    ],
+    "pure_only_provider": {
+      "_$s7SwiftUI19UIHostingControllerC8rootViewACyxGx_tcfC": {
+        "desc": 3584,
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI4ViewPAAE16allowsHitTestingyQrSbF": {
+        "desc": 3584,
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI4ViewPAAE16allowsHitTestingyQrSbFQOMQ": {
+        "desc": 3584,
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtF": {
+        "desc": 3584,
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtFQOMQ": {
+        "desc": 3584,
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI5ColorVN": {
+        "desc": 3584,
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$s7SwiftUI7BindingVMn": {
+        "desc": 3584,
+        "provider": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+        "weak": false
+      },
+      "_$sBoWV": {
+        "desc": 5120,
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_$sSRyxGSlsMc": {
+        "desc": 5120,
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_$sSS14_fromCodeUnits_8encoding6repairSS_Sb11repairsMadetSgx_q_mSbtSlRzs16_UnicodeEncodingR_0B4UnitQy_7ElementRtzr0_lFZ": {
+        "desc": 5120,
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_$ss6UInt16VMn": {
+        "desc": 5120,
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_$ss7UnicodeO5UTF16ON": {
+        "desc": 5120,
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_$ss7UnicodeO5UTF16Os01_A8EncodingsMc": {
+        "desc": 5120,
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_OBJC_CLASS_$__TtCs12_SwiftObject": {
+        "desc": 5120,
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_OBJC_METACLASS_$__TtCs12_SwiftObject": {
+        "desc": 5120,
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_posix_memalign": {
+        "desc": 4608,
+        "provider": "/usr/lib/libSystem.B.dylib",
+        "weak": false
+      },
+      "_swift_conformsToProtocol": {
+        "desc": 5120,
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_swift_deallocClassInstance": {
+        "desc": 5120,
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_swift_getGenericMetadata": {
+        "desc": 5120,
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_swift_getOpaqueTypeMetadata": {
+        "desc": 5120,
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_swift_release_n": {
+        "desc": 5120,
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      },
+      "_swift_retain_n": {
+        "desc": 5120,
+        "provider": "/usr/lib/swift/libswiftCore.dylib",
+        "weak": false
+      }
+    }
+  }
+}
