@@ -1,4 +1,30 @@
-# Local iPhone acceptance: wait for coherent PRODUCT candidates
+# Local iPhone acceptance: use 3.47.9 PRODUCT r2, retain r1 as historical controls
+**2027-01-02 13:42 UTC+8 — 3.47.9 corrected PRODUCT r2 is ready for local signing and physical acceptance.** [Release](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/tag/lab-engine-v3.47.9-pure-linux-product-device-app-r2), [unsigned IPA](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.47.9-pure-linux-product-device-app-r2/OldFlutterEngineProbe-product-unsigned-r2.ipa), [signing helper](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.47.9-pure-linux-product-device-app-r2/sign-old3479-product-device-app.sh), [README](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.47.9-pure-linux-product-device-app-r2/README-SIGN-AND-TEST.md). Verified publication, exact complete Framework strict link and full linked AOT default feature-path match. Only Flutter Engine executable changed compared to r1 IPA; Runner/App AOT are identical. No physical device or GPU result is claimed. The unsigned r2 package requires your development signing and a profile covering your certificate, bundle ID and iPhone. Do not use r1 for physical acceptance. 3.50.3 hybrid r1 remains blocked by old snapshot mismatch pending separate corrected release.
+
+### Current r2 test procedure (Mac/Xcode, your local credentials only)
+
+Download the r2 IPA and helper into a new directory. Use a valid unexpired development provision with your registered test bundle ID and actual iPhone UDID. Enable Developer Mode and pair the iPhone; never upload a certificate, private key, signed app, device identifier or provisioning profile to the repository.
+
+```sh
+printf '%s  %s\n' 6d0c42942cf5c146dd082883d58f7c7ea717ddaaf6744f2efa0f024fb85c7351 OldFlutterEngineProbe-product-unsigned-r2.ipa | shasum -a 256 -c
+printf '%s  %s\n' 0e12ce0b1a601808675358d6e3c681821fb1acf3c327817ecef3924e2a0c844e sign-old3479-product-device-app.sh | shasum -a 256 -c
+security find-identity -v -p codesigning
+xcrun devicectl list devices
+BUNDLE_ID='your.registered.bundle.id'
+PROFILE='/path/to/development.mobileprovision'
+CERT_SHA1='YOUR_40_HEX_LOCAL_DEVELOPMENT_IDENTITY'
+IPHONE_UDID='YOUR_PROVISIONED_IPHONE_UDID'
+DEVICE_ID='YOUR_DEVICECTL_DEVICE_ID'
+bash sign-old3479-product-device-app.sh OldFlutterEngineProbe-product-unsigned-r2.ipa "$PROFILE" "$CERT_SHA1" ./signed-product "$BUNDLE_ID" "$IPHONE_UDID"
+xcrun devicectl device install app --device "$DEVICE_ID" ./signed-product/Payload/OldFlutterEngineProbe.app
+xcrun devicectl device process launch --device "$DEVICE_ID" --console "$BUNDLE_ID"
+```
+
+The helper requires an output directory that does not exist, validates exact IPA/Runner/Engine/App AOT hashes, certificate and provision, and signs nested frameworks before the app. Record actual process startup and first Flutter frame: **Flutter 3.47.9**, **Linux-built iOS Engine**, dark background and rounded blue-purple-orange gradient. Confirm asset text `Flutter 3.47.9 Linux-built Engine: exact old release asset.`, tap counter 0→2 and background/foreground (counter persists if process survives). Record Metal library/pipeline errors and real rendering behavior; collect exact version/model and sanitized crash/console logs on failure. No App Store submission or production use. If first frame fails, compare against a locally obtained same-pin official Framework swapped into the same unsigned Runner/App only as a separately controlled diagnostic, not a prerequisite or publishable stock asset.
+
+---
+
+## Historical r1 controls and prior procedure (not current acceptance instructions)
 
 **2027-01-02 12:22 UTC+8 — IMPORTANT static acceptance correction:** [official-vs-lab differential audit](docs/engine-comparison/README.md) directly compared both published Frameworks against exact version-matched official ARM64 iPhoneOS release and UUID-matched dSYM. Both existing IPA controls statically FAIL the Dart snapshot configuration check: actual ARM64 FeaturesString instructions load `release` and call AddString while actual App AOT snapshots require `product` ([3.47.9 proof](docs/engine-comparison/3.47.9/methods/snapshot-mode.json), [3.50.3 proof](docs/engine-comparison/3.50.3/methods/snapshot-mode.json)). Existing Frameworks are strict-link successes but not runtime-ready; defer signing/physical tests until corrected PRODUCT candidates. Both also contain a measured MTLB framing divergence (130/130 old,128/128 current shader metadata record length words; extra ENDT), both corrected source-derived framing-only strict relinks subsequently succeeded, but neither resolves the PRODUCT mismatch or supplies a corrected IPA. Original artifacts/notes are unchanged as historical controls; no physical failure observed. Current pure-Linux Translation ABI remains separate.
 
