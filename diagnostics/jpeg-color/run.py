@@ -48,6 +48,8 @@ checks={
     "FIConvertUtils.m":"051d9bed21464ae172d87c9646e856603b248cf1",
     "include/image_editor_common/EditorUIImageHandler.h":"aa40670ac15caf25637e4b8817cb3ea7ed93fe98",
     "include/image_editor_common/FIConvertUtils.h":"ae110b13bfa200c1ef291de99ae00a8e01f82d84",
+    "FIMerger.m":"938162d2156d7c8ce50d56ef1e3f3083bd5c8f62",
+    "include/image_editor_common/FIMerger.h":"3f3da37abe91600f9b75eef4f065fa958bc94ae5",
 }
 for name, expected in checks.items():
     path=source/name
@@ -97,42 +99,76 @@ runtime, device = selected
 udid = device["udid"]
 run(["xcrun", "simctl", "bootstatus", udid, "-b"], timeout=300,
     log="boot.log")
-bundle_id="org.cjl.imageeditor.jpegcolorprobe"
-app=temp/"Probe.app"
-app.mkdir()
-with (app/"Info.plist").open("wb") as f:
-    plistlib.dump({"CFBundleIdentifier":bundle_id,"CFBundleExecutable":"Probe","CFBundlePackageType":"APPL",
-        "CFBundleName":"Image Editor JPEG Color Probe","CFBundleVersion":"1","CFBundleShortVersionString":"1.0",
-        "MinimumOSVersion":"15.0","CFBundleSupportedPlatforms":["iPhoneSimulator"],"LSRequiresIPhoneOS":True,
-        "UIDeviceFamily":[1,2],"UILaunchScreen":{},"UIApplicationSceneManifest":{
-            "UIApplicationSupportsMultipleScenes":False,"UISceneConfigurations":{"UIWindowSceneSessionRoleApplication":[
-            {"UISceneConfigurationName":"Probe Configuration","UISceneClassName":"UIWindowScene",
-            "UISceneDelegateClassName":"ProbeSceneDelegate"}]}}},f)
-run(["xcrun","--sdk","iphonesimulator","clang","-fobjc-arc","-arch",arch,
-    "-mios-simulator-version-min=15.0","-isysroot",sdk,"-I",header,"-F",framework_root,
-    pathlib.Path(__file__).with_name("Probe.m"),source/"EditorUIImageHandler.m",source/"FIConvertUtils.m",
-    "-framework","UIKit","-framework","Foundation","-framework","CoreGraphics","-framework","CoreImage",
-    "-framework","ImageIO","-framework","MobileCoreServices","-o",app/"Probe"],timeout=180,log="compile.log")
-run(["codesign","--force","--sign","-",app],timeout=30)
-run(["xcrun","simctl","install",udid,app],timeout=60)
-data=pathlib.Path(run(["xcrun","simctl","get_app_container",udid,bundle_id,"data"]).strip())/"Documents"
-log=run(["xcrun","simctl","launch","--terminate-running-process","--console",udid,bundle_id],timeout=180,log="run.log")
-assert "JPEG_COLOR_PROBE_OK" in log,log[-500:]
-report=json.loads((data/"report.json").read_text())
-for row in report["rows"]:
-    name=row["file"]
-    assert re.fullmatch(r"[a-z0-9-]+\.(png|jpg)",name),name
-    p=data/name
-    assert p.stat().st_size==row["bytes"]
-    row["sha256"]=digest(p)
-    shutil.copyfile(p,receipt/name)
-assert {r["case"] for r in report["rows"]} >= {"srgb-direct","srgb-composed","displayp3-direct","displayp3-composed"}
-report.update(source_commit=commit,source_git_blobs=checks,flutter_header_engine=engine,
-              flutter_header_archive_sha256=expected_archive,architecture=arch,xcode=xcode,device_name=device["name"],
-              runtime=runtime,probe_executable_sha256=digest(app/"Probe"))
-(receipt/"summary.json").write_text(json.dumps(report,indent=2)+"\n")
-for row in report["rows"]:
-    print(row["case"],row["encoder"],row["quality"],row["input_space"],row["profile_name"],
-          "sRGB white:",row["srgb_samples"]["white_tl"],"sha256",row["sha256"])
-run(["xcrun","simctl","uninstall",udid,bundle_id],timeout=30,check=False)
+# Generate candidate versions by replacing only the duplicated JPEG branch.
+candidate_sources=temp/"candidate-source"
+candidate_sources.mkdir()
+helper=pathlib.Path(__file__).with_name("FIJPEGEncoding.h")
+for filename, argument in (("EditorUIImageHandler.m","outImage.CGImage"),("FIMerger.m","image.CGImage")):
+    baseline=(source/filename).read_text()
+    old=("        NSMutableData *data = [NSMutableData new];\n"
+        "        CGImageDestinationRef imageDestination = CGImageDestinationCreateWithData((__bridge CFMutableDataRef)data, kUTTypeJPEG, 1, NULL);\n"
+        "        NSDictionary *options = @{\n"
+        "            (id)kCGImageDestinationLossyCompressionQuality : @(((CGFloat)fmt.quality) / 100),\n"
+        "            (id)kCGImageDestinationOptimizeColorForSharing: (id)kCFBooleanTrue\n"
+        "        };\n"
+        f"        CGImageDestinationAddImage(imageDestination, {argument}, (CFDictionaryRef)options);\n"
+        "        CGImageDestinationFinalize(imageDestination);\n"
+        "        CFRelease(imageDestination);\n"
+        "        return data;")
+    replacement=f"        return FIEncodeJPEGWithColorManagement({argument}, ((CGFloat)fmt.quality) / 100);"
+    assert baseline.count(old)==1,filename
+    candidate=baseline.replace(old,replacement).replace("#import <MobileCoreServices/MobileCoreServices.h>","#import <MobileCoreServices/MobileCoreServices.h>\n#import \"FIJPEGEncoding.h\"")
+    (candidate_sources/filename).write_text(candidate)
+    (receipt/(filename+".diff")).write_text(run(["diff","-u",source/filename,candidate_sources/filename],check=False))
+summary={"source_commit":commit,"source_git_blobs":checks,
+    "candidate_sha256":{name:digest(candidate_sources/name) for name in ("EditorUIImageHandler.m","FIMerger.m")},
+    "helper_sha256":digest(helper),"flutter_header_engine":engine,"flutter_header_archive_sha256":expected_archive,
+    "architecture":arch,"xcode":xcode,"device_name":device["name"],"runtime":runtime,"variants":{}}
+for variant, handler_dir in [("baseline",source),("candidate",candidate_sources)]:
+    bundle_id=f"org.cjl.imageeditor.jpegcolorprobe.{variant}"
+    app=temp/(variant+".app")
+    app.mkdir()
+    with (app/"Info.plist").open("wb") as f:
+        plistlib.dump({"CFBundleIdentifier":bundle_id,"CFBundleExecutable":"Probe","CFBundlePackageType":"APPL",
+            "CFBundleName":"Image Editor JPEG Color Probe","CFBundleVersion":"1","CFBundleShortVersionString":"1.0",
+            "MinimumOSVersion":"15.0","CFBundleSupportedPlatforms":["iPhoneSimulator"],"LSRequiresIPhoneOS":True,
+            "UIDeviceFamily":[1,2],"UILaunchScreen":{},"UIApplicationSceneManifest":{
+                "UIApplicationSupportsMultipleScenes":False,"UISceneConfigurations":{"UIWindowSceneSessionRoleApplication":[
+                {"UISceneConfigurationName":"Probe Configuration","UISceneClassName":"UIWindowScene",
+                "UISceneDelegateClassName":"ProbeSceneDelegate"}]}}},f)
+    run(["xcrun","--sdk","iphonesimulator","clang","-fobjc-arc","-arch",arch,
+        "-mios-simulator-version-min=15.0","-isysroot",sdk,"-I",header,"-I",helper.parent,"-F",framework_root,
+        pathlib.Path(__file__).with_name("Probe.m"),handler_dir/"EditorUIImageHandler.m",handler_dir/"FIMerger.m",source/"FIConvertUtils.m",
+        "-framework","UIKit","-framework","Foundation","-framework","CoreGraphics","-framework","CoreImage",
+        "-framework","ImageIO","-framework","MobileCoreServices","-o",app/"Probe"],timeout=180,log=f"compile-{variant}.log")
+    run(["codesign","--force","--sign","-",app],timeout=30)
+    run(["xcrun","simctl","install",udid,app],timeout=60)
+    data=pathlib.Path(run(["xcrun","simctl","get_app_container",udid,bundle_id,"data"]).strip())/"Documents"
+    log=run(["xcrun","simctl","launch","--terminate-running-process","--console",udid,bundle_id],timeout=240,log=f"run-{variant}.log")
+    assert "JPEG_COLOR_PROBE_OK" in log,log[-500:]
+    report=json.loads((data/"report.json").read_text())
+    sub=receipt/variant;sub.mkdir()
+    for row in report["rows"]:
+        name=row["file"]
+        assert re.fullmatch(r"[a-z0-9-]+\.(png|jpg)",name),name
+        p=data/name
+        assert p.stat().st_size==row["bytes"]
+        row["sha256"]=digest(p)
+        shutil.copyfile(p,sub/name)
+    assert len(report["rows"])==288, len(report["rows"])
+    report["executable_sha256"]=digest(app/"Probe")
+    print(variant, len(report["rows"]), "outputs")
+    summary["variants"][variant]=report
+    run(["xcrun","simctl","uninstall",udid,bundle_id],timeout=30,check=False)
+(receipt/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+for variant in ("baseline","candidate"):
+    rows=summary["variants"][variant]["rows"]
+    v={(x["case"],x["encoder"],x["quality"]):x for x in rows}
+    for row in rows:
+        if row["encoder"]!="plugin":continue
+        control="imageio-on" if variant=="baseline" else "candidate"
+        other=v[(row["case"],control,row["quality"])]
+        print(variant,row["case"],row["quality"],row["input_space"],row["profile_name"],
+              "white",row["srgb_samples"]["white_tl"],"control_sha_match",row["sha256"]==other["sha256"])
+        assert row["sha256"]==other["sha256"], (variant,row,other)
 shutil.rmtree(temp)
