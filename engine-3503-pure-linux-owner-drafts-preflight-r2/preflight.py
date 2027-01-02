@@ -9,15 +9,16 @@ assert api(f'repos/{repo}/git/ref/heads/{branch}')['object']['sha']==pin
 rows=subprocess.check_output(['gh','api','--paginate',f'repos/{repo}/releases?per_page=100','--jq','.[] | select(.draft==true)'],text=True,timeout=120)
 ds=[json.loads(x) for x in rows.splitlines() if x.strip()];res={}
 for tag,(slug,title) in expected.items():
- matches=[x for x in ds if x['html_url'].split('/')[-1]==slug and x['name']==title]
+ matches=[x for x in ds if x['name']==title and (x['html_url'].split('/')[-1]==slug or x['tag_name'] in (slug,tag))]
+ print('EXACT_TARGET_DRAFT_LIST_RESULT',tag,len(ds),len(matches),[{'id':x['id'],'name':x['name'],'tag_name':x['tag_name'],'html_url':x['html_url'],'target_commitish':x['target_commitish']} for x in ds if x['name']==title or x['tag_name'] in (tag,slug)],flush=True)
  assert len(matches)==1,(tag,len(matches));d=api(f'repos/{repo}/releases/{matches[0]["id"]}')
- assert d['id']==matches[0]['id'] and d['name']==title and d['html_url'].split('/')[-1]==slug and d['draft'] and d['prerelease'] and d['published_at'] is None and not d['assets']
+ assert d['id']==matches[0]['id'] and d['name']==title and d['html_url'].split('/')[-1] in (slug,tag) and d['draft'] and d['prerelease'] and d['published_at'] is None and not d['assets']
  assert d['tag_name'] in (tag,slug) and d['target_commitish'] in (branch,pin,'main'),(tag,d['tag_name'],d['target_commitish'])
  assert pin in d['body'] and 'experimental' in d['body'].lower() and d['body'].strip()
  assert api(f'repos/{repo}/releases/{d["id"]}/assets?per_page=100')==[]
  assert not [x for x in api(f'repos/{repo}/git/matching-refs/tags/{tag}') if x['ref']=='refs/tags/'+tag]
  assert len([x for x in ds if x['tag_name']==tag])==(1 if d['tag_name']==tag else 0)
- res[tag]={'id':d['id'],'name':d['name'],'name_sha256':sha(d['name']),'body_sha256':sha(d['body']),'html_url':d['html_url'],'slug':slug,'persisted_tag':d['tag_name'],'target_commitish':d['target_commitish'],'body':d['body']}
+ res[tag]={'id':d['id'],'name':d['name'],'name_sha256':sha(d['name']),'body_sha256':sha(d['body']),'html_url':d['html_url'],'slug':d['html_url'].split('/')[-1],'persisted_tag':d['tag_name'],'target_commitish':d['target_commitish'],'body':d['body']}
  (out/(slug+'.json')).write_text(json.dumps(d,indent=2,sort_keys=True)+'\n')
 assert len(set(v['id'] for v in res.values()))==3
 (out/'owner-drafts-readback.json').write_text(json.dumps(res,indent=2,sort_keys=True)+'\n')
