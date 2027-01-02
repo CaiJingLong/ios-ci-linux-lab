@@ -20,7 +20,7 @@ xcrun devicectl device install app --device "$DEVICE_ID" ./signed-product/Payloa
 xcrun devicectl device process launch --device "$DEVICE_ID" --console "$BUNDLE_ID"
 ```
 
-The helper requires an output directory that does not exist, validates exact IPA/Runner/Engine/App AOT hashes, certificate and provision, and signs nested frameworks before the app. Record actual process startup and first Flutter frame: **Flutter 3.47.9**, **Linux-built iOS Engine**, dark background and rounded blue-purple-orange gradient. Confirm asset text `Flutter 3.47.9 Linux-built Engine: exact old release asset.`, tap counter 0→2 and background/foreground (counter persists if process survives). Record Metal library/pipeline errors and real rendering behavior; collect exact version/model and sanitized crash/console logs on failure. No App Store submission or production use. If first frame fails, compare against a locally obtained same-pin official Framework swapped into the same unsigned Runner/App only as a separately controlled diagnostic, not a prerequisite or publishable stock asset.
+The helper requires an output directory that does not exist, validates exact IPA/Runner/Engine/App AOT hashes, certificate and provision, and signs nested frameworks before the app. Record actual process startup and first Flutter frame: **Flutter 3.47.9**, **Linux-built iOS Engine**, dark background and rounded blue-purple-orange gradient. Confirm asset text `Flutter 3.47.9 Linux-built Engine: exact old release asset.`, tap counter 0→2 and background/foreground (counter persists if process survives). Record Metal library/pipeline errors and real rendering behavior; collect exact version/model and sanitized crash/console logs on failure. No App Store submission or production use. If first frame fails, the separate optional same-pin official Framework control below can isolate whether failure belongs to the experimental Engine. It is not a prerequisite or a publishable stock asset.
 
 ---
 
@@ -116,6 +116,20 @@ Only if actual rendering or shader-load evidence needs isolation, the [standalon
 The older attachment readmes refer to transient Actions staging or hardcoded sample IDs; the Release downloads and commands above supersede those instructions without modifying any r1 asset, tag or hash.
 
 ## 6. If a physical device crashes: match each exact binary image
+
+**Current r2 actual unsigned IPA readback (2027-01-02):** exact 6,417,266-byte IPA SHA-256 `6d0c42942cf5c146dd082883d58f7c7ea717ddaaf6744f2efa0f024fb85c7351`, ZIP CRC and actual single LC_UUID per ARM64 Mach-O independently verified. The Runner and App are byte-identical to r1 before signing; the new Engine has a distinct UUID.
+
+| Candidate | Image inside app bundle | UUID |
+|---|---|---|
+| 3.47.9 pure Linux PRODUCT r2 | `Runner` | `4C4C4487-5555-3144-A134-B5783258752A` |
+| 3.47.9 pure Linux PRODUCT r2 | `Frameworks/Flutter.framework/Flutter` | `4C4C442F-5555-3144-A1B1-E7A85333DCC8` |
+| 3.47.9 pure Linux PRODUCT r2 | `Frameworks/App.framework/App` | `FB62D0B6-EB32-8FDC-34DB-14A231C31947` |
+
+### Optional same-pin official Framework control — only if needed
+
+The r2 helper intentionally rejects modified IPA/Engine bytes before signing; **never bypass or loosen its integrity gate**. If a first-frame failure needs isolation, start with the unchanged r2 IPA and legitimate profile using the normal helper. Work on a separate local copy of its signed `.app`, capture the app's entitlements before making changes, and replace the entire Flutter.framework in the copy only with a locally obtained and independently SHA/UUID-verified **same-pin** official device ARM64 framework (Flutter 3.47.9 Engine `89c39edfdfae2949f6806e4a315c0c08522238b7`; verify original archive and member hashes in the version comparison config). Do not mix versions, copy simulator/extension-safe Frameworks, remove required resources, upload the stock binary, or alter historical Releases. Preserve Runner/App original pre-sign hashes and the same local registered bundle ID, profile, certificate and target device; do not share a signed app or its entitlements. Re-sign the replacement framework using the same local development identity, re-sign the parent app using the saved entitlements, and run `codesign --verify --deep --strict --verbose=2` before installing. Record official control hash/UUID separately and test sequentially; it will replace the same test bundle on-device. It is not a Linux-produced candidate and does not prove Linux Engine behavior.
+
+### Historical r1 UUIDs (for old crash receipts only)
 
 The published unsigned IPAs were independently downloaded again on 2027-01-02; both SHA-256 checks in Section 1 and both ZIP CRC checks passed. Parsed their actual 64-bit Mach-O load commands: all six images are arm64, with the following `LC_UUID` values. These identify the original unsigned release images, not a new build or a symbol archive.
 
