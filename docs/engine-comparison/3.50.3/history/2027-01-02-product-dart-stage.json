@@ -313,6 +313,59 @@
       "actual_provider": "libswiftCoreGraphics",
       "actual_same_pin_official_normal_and_extension_import_same_true": true,
       "next": "investigate genuine Swift toolchain provider path; no fake symbol or full static acceptance claim"
+    },
+    {
+      "run": 53258996171,
+      "job": 164933432695,
+      "artifact": 18449821470,
+      "artifact_sha256": "8ff27b4d47c9876bbcb0205cfb8275388cb7166891db11e76cef8a389cb82cc0",
+      "kind": "actual Xcode Swift public CGFloat metadata provider diagnosis",
+      "conclusion": "strict Swift driver link succeeds; strong original source descriptor becomes weak libswiftCoreGraphics import at selected deployment; direct strong SDK probe not established",
+      "actual_symbol": "_$s12CoreGraphics7CGFloatVMn",
+      "direct_strong_sdk_probe": false,
+      "actual_public_source_driver_link": true,
+      "actual_provider": "libswiftCoreGraphics",
+      "actual_import_strength": "weak"
+    },
+    {
+      "run": 53259389758,
+      "job": 164934675952,
+      "artifact": 18450560352,
+      "artifact_sha256": "3ad58842d03a035b57c1f4f576e8021883609c1c87d5dfc02ea4eaf12bf0b764",
+      "kind": "bounded genuine Swift driver deployment version/ref interface comparison",
+      "conclusion": "actual source driver link both deployment profiles; not same strong old provider proof",
+      "deployment15": {
+        "strength": "weak",
+        "provider": "libswiftCoreGraphics"
+      },
+      "deployment27": {
+        "strength": "strong",
+        "provider": "libswiftCoreFoundation"
+      },
+      "swiftcoregraphics_stub_bytes": 328,
+      "swiftcoregraphics_stub_reexports": "CoreGraphics.framework",
+      "direct_descriptor_not_in_both_stubs": true,
+      "actual_same_pin_official_strong_old_provider": true,
+      "actual_candidate_unchanged": true
+    },
+    {
+      "run": 53259175399,
+      "job": 164933997996,
+      "artifact": 18448914674,
+      "artifact_bytes": 7294002,
+      "artifact_sha256": "3a5ea8a0dad3059dc5528ab10c28ff8cd2e97990882e6bd8daa74a0210b7cffb",
+      "kind": "separate optional Translation physical test candidate",
+      "conclusion": "success",
+      "ipa_bytes": 7098301,
+      "ipa_sha256": "99757ce6b0e31f684cf4b4e1807b776cc99792463fa84975cc180a1e5ef5bb5f",
+      "ipa_only_runtime_replaced": true,
+      "unchanged_15_member_hash_and_modes": true,
+      "bundle_id": "com.example.ioscilinuxlab.translationprobe",
+      "sign_helper_sha256": "33a4342a15c59766a22a0dae78bb55d3ba8a08d0b5de795beabf0525d275ccfb",
+      "own_app_aot_uuid": "A2734A8F-718A-3382-37E8-050C6DC21B02",
+      "own_app_aot_sha256": "d76be34a2eef5a70590f29be72184b5d574766550f686b1c77ffc62f092a7b22",
+      "actual_native_own_aot_feature_gate": "PASS 102 instructions/10 exact tokens, default BSS flags zero, JIT negative",
+      "physical_translation_or_ipad_proven": false
     }
   ],
   "release": {
@@ -345,7 +398,7 @@
     ]
   },
   "limitations": [
-    "Actual final Native strict and AOT diagnostic passed; actual Linux unsigned candidate package verified. Genuine Mac reference 966/967 provider checks pending exact one CGFloat metadata import despite official binary same import; no current published r2 release.",
+    "Actual final Native strict and AOT diagnostic passed; actual regular and separate Translation unsigned candidates verified. Actual Mac reference 966/967 strong; shared official strong CGFloat old provider not verified by SDK stubs, public Swift driver deployment15 emits weak libswiftCoreGraphics vs deployment27 strong libswiftCoreFoundation. No fake alias/strength conversion; physical device validation required. No current public final candidate yet.",
     "Mixed strict success, actual inlined comparator observed only; no full feature emulation or runtime claim",
     "Sole genuine Mac Translation TU remains separate authentic pure-Linux boundary",
     "No physical device or GPU acceptance"
