@@ -211,6 +211,68 @@
       "unexpected_provider": 0,
       "six_column_class_table": 0,
       "next": "independently inspect actual machine-code feature path; preserve failed acceptance and separate dormant two-source repairs"
+    },
+    {
+      "run": 53257015455,
+      "job": 164927135226,
+      "artifact": 18448932100,
+      "artifact_bytes": 1082929,
+      "artifact_sha256": "1cf063ac6aac77415d7c5eadbdef662e91ebf98478da805b256fd231c88a1f59",
+      "kind": "two dormant actual source ABI repairs",
+      "conclusion": "success",
+      "targets": [
+        "ICU putil",
+        "Dart common_embedder_dart_io.platform_macos"
+      ],
+      "native_symbols_corrected": [
+        [
+          "_realpath",
+          "_realpath$DARWIN_EXTSN"
+        ],
+        [
+          "__Z12gettimeofdayP7timevalPv",
+          "_gettimeofday"
+        ]
+      ],
+      "all_other_symbols_unchanged": true
+    },
+    {
+      "run": 53257517592,
+      "job": 164928689988,
+      "artifact": 18449730809,
+      "artifact_bytes": 14575970,
+      "artifact_sha256": "53a8f55bdfd01eace62fc76954a4db4a1db44480a93635cf3be14b5aa0a39d8c",
+      "kind": "final exact six-replacement coherent PRODUCT native/mixed hybrid strict link and full native AOT diagnostic",
+      "conclusion": "success",
+      "production_inputs": 3034,
+      "product_source_slots": 604,
+      "prior_exact": 2423,
+      "remaining_verified_replacements_with_mac_translation": 7,
+      "final_bad_cabi_raw_scan": 0,
+      "native": {
+        "bytes": 17604864,
+        "sha256": "8ecca2ce00c7da4734078ae9dc56964042fcaf273402983a1d80c7687aff9025",
+        "undefined": 0,
+        "duplicates": 0,
+        "exports": 162,
+        "imports": 967,
+        "official_exports": 135,
+        "actual_aot_feature_path_instruction_count": 102,
+        "actual_tokens_match": 10,
+        "three_default_bss_flags_zero": true,
+        "jit_negative_differs": true
+      },
+      "mixed": {
+        "bytes": 16243904,
+        "sha256": "01e9e5dc6ab4efe9c1e9d6ad9ca31480856da5c6d58c15635a47ac896240fa97",
+        "undefined": 0,
+        "duplicates": 0,
+        "exports": 162,
+        "imports": 963,
+        "actual_live_inlined_features_path_observed": true,
+        "full_feature_emulated": false
+      },
+      "gate_false_negative_resolution": "Actual SnapshotHeaderReader::VerifyFeatures symbol not incorrectly named FullSnapshotReader::VerifyFeatures; actual linked version/snapshot pointer proof and exact source-backed ReadProgramSnapshot call-chain; retain earlier failure"
     }
   ],
   "release": {
@@ -243,9 +305,9 @@
     ]
   },
   "limitations": [
-    "Actual native/mixed hybrid strict links both zero unresolved, all135 official exports; actual full linked AOT machine-code gate remains failed under investigation. No completed runtime-ready Framework.",
-    "Genuine Translation compiled on Mac remains independent pure-current boundary",
-    "40 source dependency-only probes incomplete; actual 337 native candidate evidence retained",
-    "No physical device or GPU result"
+    "Actual final hybrid Native strict and full default AOT argument diagnostic passed; new Framework/IPA and genuine SDK static reference verification in progress",
+    "Mixed strict success, actual inlined comparator observed only; no full feature emulation or runtime claim",
+    "Sole genuine Mac Translation TU remains separate authentic pure-Linux boundary",
+    "No physical device or GPU acceptance"
   ]
 }
