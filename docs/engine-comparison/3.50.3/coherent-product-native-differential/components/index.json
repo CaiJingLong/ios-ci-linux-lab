@@ -1,0 +1,59 @@
+{
+  "baseline_map": "../../components/official-only-code-source-map.json",
+  "baseline_blob_sha": "036169ceb3f148a7eb7f4c3898aba3f52e02dc3f",
+  "official_dsym_uuid": "4C4C443D-5555-3144-A18A-DD06AD36C783",
+  "official_dsym_sha256": "30849bc29e9cf0ecf96d315b731f922b7470752b81c7da0cc51a21bad9cf05db",
+  "baseline_official_only_text_count": 492,
+  "final_official_only_text_count": 489,
+  "baseline_names_still_official_only": 487,
+  "newly_official_only": 2,
+  "baseline_names_now_common": [
+    "__ZN4dart11NativeEntry26BootstrapNativeCallWrapperEP21_Dart_NativeArgumentsPFvS2_E",
+    "__ZN4dartL13RehashObjectsEPNS_4ZoneERKNS_7LibraryERKNS_6ObjectE",
+    "__ZNK4dart5Class23GenerateUserVisibleNameEv",
+    "__ZNSt4__fleqB8nn210000I8SkStringNS_9allocatorIS1_EEEEbRKNS_6vectorIT_T0_EES9_",
+    "__ZZN4dart15CidIndexedTableIiJNS_8ClassPtrEjNS_18UnboxedFieldBitmapEEE21SetNumCidsAndCapacityEllENKUlDpRT_E_clIJNS3_3PtrIS1_EENS9_IjEENS9_IS2_EEEEEDaS6_"
+  ],
+  "groups": {
+    "Swift": {
+      "count": 321,
+      "path": "swift.json"
+    },
+    "unclassified/no arange": {
+      "count": 48,
+      "path": "unclassified-no-arange.json"
+    },
+    "FML": {
+      "count": 1,
+      "path": "fml.json"
+    },
+    "Flutter engine/embedder": {
+      "count": 21,
+      "path": "flutter-engine-embedder.json"
+    },
+    "Impeller": {
+      "count": 6,
+      "path": "impeller.json"
+    },
+    "Dart VM": {
+      "count": 2,
+      "path": "dart-vm.json"
+    },
+    "Skia": {
+      "count": 64,
+      "path": "skia.json"
+    },
+    "Third-party": {
+      "count": 21,
+      "path": "third-party.json"
+    },
+    "newly absent; no CU attribution": {
+      "count": 2,
+      "path": "newly-absent-no-cu-attribution.json"
+    },
+    "DisplayList": {
+      "count": 3,
+      "path": "displaylist.json"
+    }
+  }
+}

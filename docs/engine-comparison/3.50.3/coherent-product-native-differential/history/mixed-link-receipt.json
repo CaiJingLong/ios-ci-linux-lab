@@ -1,0 +1,262 @@
+{
+  "mode": "mixed",
+  "exit": 0,
+  "undefined": [],
+  "duplicates": [],
+  "other_errors": [],
+  "scope": "actual hybrid strict diagnostic, not SDK validation, not pure Linux, not actual device",
+  "bytes": 16243904,
+  "sha256": "01e9e5dc6ab4efe9c1e9d6ad9ca31480856da5c6d58c15635a47ac896240fa97",
+  "required_official_exports_count": 135,
+  "missing_official_exports": [],
+  "actual_exports": 162,
+  "actual_Dart_C_exports": [],
+  "actual_system_imports": 963,
+  "unexpected_observed_provider_imports": {},
+  "shader": {
+    "entity": {
+      "sha256": "a7110ca7d3d6ab0b4a5b9dc0263a631a0f666b69b8bee96ac97c2bf7d82170b2",
+      "bytes": 225117,
+      "entries": 57,
+      "data_symbol": "0x84e0f8",
+      "length_symbol": "0x885058"
+    },
+    "modern": {
+      "sha256": "61eca254c9bf3724eb414085af92ad848a8bb8a5ce18d136d6127a73de7d5ee4",
+      "bytes": 30954,
+      "entries": 5,
+      "data_symbol": "0x887b58",
+      "length_symbol": "0x88f448"
+    },
+    "framebuffer_blend": {
+      "sha256": "262a6a329a15ee95c29dedf0f8426db8fce4d4b9ce09f88570674a11e9fd3381",
+      "bytes": 10992,
+      "entries": 2,
+      "data_symbol": "0x885060",
+      "length_symbol": "0x887b50"
+    }
+  },
+  "features": {
+    "actual_features_product_reference": false,
+    "actual_features_release_reference": false,
+    "actual_verify_features_calls_features": false,
+    "actual_read_program_calls_verify": false,
+    "actual_features_calls_add_string": false,
+    "actual_snapshot_hash_offsets": [
+      8223975
+    ],
+    "actual_app_full_features_header": "6b959e9909a17b8e29b0663a6d99e646product no-asan no-msan no-tsan no-shared_data no-code_comments no-dwarf_stack_traces arm64 ios no-compressed-pointers",
+    "details": {
+      "features": [],
+      "verify": [
+        {
+          "name": "__ZN4dart20SnapshotHeaderReader14VerifyFeaturesEPNS_12IsolateGroupE",
+          "start": "0x66ef7c",
+          "calls": [
+            {
+              "pc": "0x66efc4",
+              "target": "0x789f08",
+              "word": "94046bd1"
+            },
+            {
+              "pc": "0x66efd8",
+              "target": "0x640e48",
+              "word": "97ff479c"
+            },
+            {
+              "pc": "0x66f020",
+              "target": "0x789d58",
+              "word": "94046b4e"
+            },
+            {
+              "pc": "0x66f098",
+              "target": "0x789d58",
+              "word": "94046b30"
+            },
+            {
+              "pc": "0x66f0f4",
+              "target": "0x789d58",
+              "word": "94046b19"
+            },
+            {
+              "pc": "0x66f150",
+              "target": "0x789d58",
+              "word": "94046b02"
+            },
+            {
+              "pc": "0x66f1d0",
+              "target": "0x789d58",
+              "word": "94046ae2"
+            },
+            {
+              "pc": "0x66f258",
+              "target": "0x789d58",
+              "word": "94046ac0"
+            },
+            {
+              "pc": "0x66f314",
+              "target": "0x789d58",
+              "word": "94046a91"
+            },
+            {
+              "pc": "0x66f368",
+              "target": "0x789d58",
+              "word": "94046a7c"
+            },
+            {
+              "pc": "0x66f38c",
+              "target": "0x789cd4",
+              "word": "94046a52"
+            },
+            {
+              "pc": "0x66f3d0",
+              "target": "0x789d58",
+              "word": "94046a62"
+            },
+            {
+              "pc": "0x66f42c",
+              "target": "0x789d58",
+              "word": "94046a4b"
+            },
+            {
+              "pc": "0x66f488",
+              "target": "0x789d58",
+              "word": "94046a34"
+            },
+            {
+              "pc": "0x66f544",
+              "target": "0x789d58",
+              "word": "94046a05"
+            },
+            {
+              "pc": "0x66f584",
+              "target": "0x789d58",
+              "word": "940469f5"
+            },
+            {
+              "pc": "0x66f604",
+              "target": "0x789d58",
+              "word": "940469d5"
+            },
+            {
+              "pc": "0x66f660",
+              "target": "0x789d58",
+              "word": "940469be"
+            },
+            {
+              "pc": "0x66f6bc",
+              "target": "0x789d58",
+              "word": "940469a7"
+            },
+            {
+              "pc": "0x66f718",
+              "target": "0x789d58",
+              "word": "94046990"
+            },
+            {
+              "pc": "0x66f738",
+              "target": "0x789cd4",
+              "word": "94046967"
+            },
+            {
+              "pc": "0x66f780",
+              "target": "0x78b420",
+              "word": "94046f28"
+            },
+            {
+              "pc": "0x66f7bc",
+              "target": "0x78ae44",
+              "word": "94046da2"
+            },
+            {
+              "pc": "0x66f7c8",
+              "target": "0x789cd4",
+              "word": "94046943"
+            },
+            {
+              "pc": "0x66f7f0",
+              "target": "0x789f08",
+              "word": "940469c6"
+            },
+            {
+              "pc": "0x66f804",
+              "target": "0x789d58",
+              "word": "94046955"
+            },
+            {
+              "pc": "0x66f81c",
+              "target": "0x641378",
+              "word": "97ff46d7"
+            },
+            {
+              "pc": "0x66f824",
+              "target": "0x789e54",
+              "word": "9404698c"
+            },
+            {
+              "pc": "0x66f82c",
+              "target": "0x789e54",
+              "word": "9404698a"
+            },
+            {
+              "pc": "0x66f834",
+              "target": "0x78b420",
+              "word": "94046efb"
+            },
+            {
+              "pc": "0x66f86c",
+              "target": "0x789e54",
+              "word": "9404697a"
+            },
+            {
+              "pc": "0x66f898",
+              "target": "0x784800",
+              "word": "940453da"
+            },
+            {
+              "pc": "0x66f89c",
+              "target": "0x789cec",
+              "word": "94046914"
+            }
+          ],
+          "literals": [
+            {
+              "pc": "0x66f010",
+              "add_pc": "0x66f014",
+              "literal_va": "0x7cc97f",
+              "literal": "product",
+              "instruction_words": [
+                "b0000ae1",
+                "9125fc21"
+              ]
+            }
+          ]
+        }
+      ],
+      "read": [],
+      "add": [
+        {
+          "name": "__ZN4dart14BaseTextBuffer9AddStringEPKc",
+          "start": "0x640d8c",
+          "calls": [
+            {
+              "pc": "0x640da8",
+              "target": "0x789cd4",
+              "word": "940523cb"
+            },
+            {
+              "pc": "0x640dec",
+              "target": "0x789cc8",
+              "word": "940523b7"
+            }
+          ],
+          "literals": []
+        }
+      ],
+      "version": []
+    },
+    "runtime_features_suffix_not_executed": true
+  },
+  "class_table_six_columns_observed": false,
+  "static_product_gate": false
+}

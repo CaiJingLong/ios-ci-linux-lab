@@ -1,0 +1,209 @@
+{
+  "differing": [
+    "Flutter"
+  ],
+  "lab": {
+    "Flutter": {
+      "bytes": 17604864,
+      "sha256": "8ecca2ce00c7da4734078ae9dc56964042fcaf273402983a1d80c7687aff9025"
+    },
+    "Headers/Flutter.h": {
+      "bytes": 921,
+      "sha256": "c1f5b26a03d82c2451dbec13b8645bb56df3df3d80592f98171ba204e15d4a36"
+    },
+    "Headers/FlutterAppDelegate.h": {
+      "bytes": 2283,
+      "sha256": "ebf60356f3456e2054548d873f08674ea2cdb5d7518d7530a328b5e81d867ba3"
+    },
+    "Headers/FlutterBinaryMessenger.h": {
+      "bytes": 3761,
+      "sha256": "1170e4e2dfbba82a724246abfaaf561ea63d6dc2bc7b2a210b0195b41261332f"
+    },
+    "Headers/FlutterCallbackCache.h": {
+      "bytes": 1724,
+      "sha256": "d21f7ebcae4afabf26a13b221817ecebe4ccf50a20d3cf5a7c7032de06dcc035"
+    },
+    "Headers/FlutterChannels.h": {
+      "bytes": 18414,
+      "sha256": "920d7de42def64b88e9fc29e150532ec3a15b80f55643a6aa012d59fae2e19a2"
+    },
+    "Headers/FlutterCodecs.h": {
+      "bytes": 15290,
+      "sha256": "672aa51d8b996e915ebd57a7cbd59d974ad51604bbb33232b2c4a20b269a7853"
+    },
+    "Headers/FlutterDartProject.h": {
+      "bytes": 3914,
+      "sha256": "53cabfd086edf6ae0ed8732c09d530213b49753c7c2e3865c7ed1a63cddf1fab"
+    },
+    "Headers/FlutterEngine.h": {
+      "bytes": 23508,
+      "sha256": "2f52275e6f7ea78d2f64cec81c2a1d398dc5b50b356b909de2daf1c96d2e8a25"
+    },
+    "Headers/FlutterEngineGroup.h": {
+      "bytes": 5208,
+      "sha256": "cfb8daa404297d734ef8020057a2f28209a52e3c77cbae0df127c3a4c2486dcd"
+    },
+    "Headers/FlutterHeadlessDartRunner.h": {
+      "bytes": 4151,
+      "sha256": "696d2cd8cafd5a0cc7083fc7e70bb52adcc84bb84c200426b9ed4966d25f3382"
+    },
+    "Headers/FlutterHourFormat.h": {
+      "bytes": 536,
+      "sha256": "43848b1528212ffe441493f22e0ecf362f49ff1a645557f3ae8d15422407b6b6"
+    },
+    "Headers/FlutterMacros.h": {
+      "bytes": 1823,
+      "sha256": "79b0551d265c52701b378851718ab7b6db7afbecf561b73c2954988554e80f99"
+    },
+    "Headers/FlutterPlatformViews.h": {
+      "bytes": 1966,
+      "sha256": "d1a53db8ce90729ce6669b8560e6e3f5d1a51849132a8c0f304449410745d8fe"
+    },
+    "Headers/FlutterPlugin.h": {
+      "bytes": 19548,
+      "sha256": "709fb42a1ee5d14a5dcf29cb6997326dfef1fa8d6c4d0a05b7e4b2483ed6837e"
+    },
+    "Headers/FlutterPluginAppLifeCycleDelegate.h": {
+      "bytes": 5318,
+      "sha256": "f8f327fb94838f655de9153c09022dfc9625dd3fbc0e1a7b1c89aa033a1ca0d9"
+    },
+    "Headers/FlutterSceneDelegate.h": {
+      "bytes": 893,
+      "sha256": "1bdbab65e137d7695d6b391e3ffeecbadd2dda103795f72ec47452b8b9a3fa06"
+    },
+    "Headers/FlutterSceneLifeCycle.h": {
+      "bytes": 8387,
+      "sha256": "b4d90b84efbe3ce2f8db38397e312fe7f0c97d0ad7bbca8763a24b6ebf2d2217"
+    },
+    "Headers/FlutterTexture.h": {
+      "bytes": 2308,
+      "sha256": "72b8d1f8a98590c3e811e3afa9576f10db10856d567dbbe5b50cfacb09f3a677"
+    },
+    "Headers/FlutterViewController.h": {
+      "bytes": 11005,
+      "sha256": "bebad7a723a607d47b393983efed7713f7a0c795c2f844a06fe7947c7ce4706d"
+    },
+    "Info.plist": {
+      "bytes": 1078,
+      "sha256": "e64bd27aaeb54344362900cf943e2626d2bd03601ba32570c156935ad6583105"
+    },
+    "Modules/module.modulemap": {
+      "bytes": 95,
+      "sha256": "d158eb891a59ec065968fff498c00f3093e18ba2e8301e0c857ccbe63db8b46b"
+    },
+    "PrivacyInfo.xcprivacy": {
+      "bytes": 845,
+      "sha256": "9f95d7e7862a4b56b66ed926bd6d622d2a6545a827d19847278b438d571d4212"
+    },
+    "icudtl.dat": {
+      "bytes": 864880,
+      "sha256": "325a86063d26334c2eabe1743cea073b612540fbf3d8fc2ef0b5708e3763a8c7"
+    }
+  },
+  "official": {
+    "Flutter": {
+      "bytes": 9442672,
+      "sha256": "7edde2cb037cba41063dbcb0713b7c092b06d9e4c75341ac16c8d2e728e31619"
+    },
+    "Headers/Flutter.h": {
+      "bytes": 921,
+      "sha256": "c1f5b26a03d82c2451dbec13b8645bb56df3df3d80592f98171ba204e15d4a36"
+    },
+    "Headers/FlutterAppDelegate.h": {
+      "bytes": 2283,
+      "sha256": "ebf60356f3456e2054548d873f08674ea2cdb5d7518d7530a328b5e81d867ba3"
+    },
+    "Headers/FlutterBinaryMessenger.h": {
+      "bytes": 3761,
+      "sha256": "1170e4e2dfbba82a724246abfaaf561ea63d6dc2bc7b2a210b0195b41261332f"
+    },
+    "Headers/FlutterCallbackCache.h": {
+      "bytes": 1724,
+      "sha256": "d21f7ebcae4afabf26a13b221817ecebe4ccf50a20d3cf5a7c7032de06dcc035"
+    },
+    "Headers/FlutterChannels.h": {
+      "bytes": 18414,
+      "sha256": "920d7de42def64b88e9fc29e150532ec3a15b80f55643a6aa012d59fae2e19a2"
+    },
+    "Headers/FlutterCodecs.h": {
+      "bytes": 15290,
+      "sha256": "672aa51d8b996e915ebd57a7cbd59d974ad51604bbb33232b2c4a20b269a7853"
+    },
+    "Headers/FlutterDartProject.h": {
+      "bytes": 3914,
+      "sha256": "53cabfd086edf6ae0ed8732c09d530213b49753c7c2e3865c7ed1a63cddf1fab"
+    },
+    "Headers/FlutterEngine.h": {
+      "bytes": 23508,
+      "sha256": "2f52275e6f7ea78d2f64cec81c2a1d398dc5b50b356b909de2daf1c96d2e8a25"
+    },
+    "Headers/FlutterEngineGroup.h": {
+      "bytes": 5208,
+      "sha256": "cfb8daa404297d734ef8020057a2f28209a52e3c77cbae0df127c3a4c2486dcd"
+    },
+    "Headers/FlutterHeadlessDartRunner.h": {
+      "bytes": 4151,
+      "sha256": "696d2cd8cafd5a0cc7083fc7e70bb52adcc84bb84c200426b9ed4966d25f3382"
+    },
+    "Headers/FlutterHourFormat.h": {
+      "bytes": 536,
+      "sha256": "43848b1528212ffe441493f22e0ecf362f49ff1a645557f3ae8d15422407b6b6"
+    },
+    "Headers/FlutterMacros.h": {
+      "bytes": 1823,
+      "sha256": "79b0551d265c52701b378851718ab7b6db7afbecf561b73c2954988554e80f99"
+    },
+    "Headers/FlutterPlatformViews.h": {
+      "bytes": 1966,
+      "sha256": "d1a53db8ce90729ce6669b8560e6e3f5d1a51849132a8c0f304449410745d8fe"
+    },
+    "Headers/FlutterPlugin.h": {
+      "bytes": 19548,
+      "sha256": "709fb42a1ee5d14a5dcf29cb6997326dfef1fa8d6c4d0a05b7e4b2483ed6837e"
+    },
+    "Headers/FlutterPluginAppLifeCycleDelegate.h": {
+      "bytes": 5318,
+      "sha256": "f8f327fb94838f655de9153c09022dfc9625dd3fbc0e1a7b1c89aa033a1ca0d9"
+    },
+    "Headers/FlutterSceneDelegate.h": {
+      "bytes": 893,
+      "sha256": "1bdbab65e137d7695d6b391e3ffeecbadd2dda103795f72ec47452b8b9a3fa06"
+    },
+    "Headers/FlutterSceneLifeCycle.h": {
+      "bytes": 8387,
+      "sha256": "b4d90b84efbe3ce2f8db38397e312fe7f0c97d0ad7bbca8763a24b6ebf2d2217"
+    },
+    "Headers/FlutterTexture.h": {
+      "bytes": 2308,
+      "sha256": "72b8d1f8a98590c3e811e3afa9576f10db10856d567dbbe5b50cfacb09f3a677"
+    },
+    "Headers/FlutterViewController.h": {
+      "bytes": 11005,
+      "sha256": "bebad7a723a607d47b393983efed7713f7a0c795c2f844a06fe7947c7ce4706d"
+    },
+    "Info.plist": {
+      "bytes": 1078,
+      "sha256": "e64bd27aaeb54344362900cf943e2626d2bd03601ba32570c156935ad6583105"
+    },
+    "Modules/module.modulemap": {
+      "bytes": 95,
+      "sha256": "d158eb891a59ec065968fff498c00f3093e18ba2e8301e0c857ccbe63db8b46b"
+    },
+    "PrivacyInfo.xcprivacy": {
+      "bytes": 845,
+      "sha256": "9f95d7e7862a4b56b66ed926bd6d622d2a6545a827d19847278b438d571d4212"
+    },
+    "_CodeSignature/CodeResources": {
+      "bytes": 7070,
+      "sha256": "f5fd0a0318801ec504a0307515e86d07fc774d649c130f57d856ffc2ded2fa2a"
+    },
+    "icudtl.dat": {
+      "bytes": 864880,
+      "sha256": "325a86063d26334c2eabe1743cea073b612540fbf3d8fc2ef0b5708e3763a8c7"
+    }
+  },
+  "only_lab": [],
+  "only_official": [
+    "_CodeSignature/CodeResources"
+  ]
+}

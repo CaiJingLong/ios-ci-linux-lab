@@ -1,0 +1,11 @@
+{
+  "actual_dart_object_sha256": "e114e3d683279104de93a2262a3268ea0b55ec340cb3d70f89091b90315fc690",
+  "product_globals": [
+    "@.str.37"
+  ],
+  "actual_product_FeaturesString_AddString_lines": [
+    "call void @_ZN4dart14BaseTextBuffer9AddStringEPKc(ptr noundef nonnull align 8 dereferenceable(32) %3, ptr noundef nonnull @.str.37) #21, !dbg !49884"
+  ],
+  "actual_app_full_features_header": "6b959e9909a17b8e29b0663a6d99e646product no-asan no-msan no-tsan no-shared_data no-code_comments no-dwarf_stack_traces arm64 ios no-compressed-pointers",
+  "app_sha256": "f69e82684bd9f9fbddae55b86f3cda1f1e7d480a4043ea83b873770cc424f4b2"
+}

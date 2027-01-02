@@ -1,0 +1,3537 @@
+{
+  "category": "Swift",
+  "scope": "Only official-only __TEXT code names; exact name intersection with baseline actual DWARF CU rows, not newly measured CU coverage or proof of absent behavior.",
+  "names": [
+    {
+      "name": "_$s10Foundation12NotificationVIeghn_So14NSNotificationCIeyBhy_TR",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5b4c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC010invalidateD20AnimationVSyncClientyyF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x7a98",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC010invalidateD20AnimationVSyncClientyyFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x7ae4",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC010targetViewE6Bottom12CoreGraphics7CGFloatVvg",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5dec",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC010targetViewE6Bottom12CoreGraphics7CGFloatVvgTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5dcc",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC010targetViewE6Bottom12CoreGraphics7CGFloatVvs",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5e1c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC010targetViewE6Bottom12CoreGraphics7CGFloatVvsTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5dfc",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC012shouldIgnoreD12NotificationySb10Foundation0I0VF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x65f0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC02isD28NotificationForDifferentViewySb10Foundation0H0VF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x6828",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC02isD31InOrTransitioningFromBackgroundSbvg",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x6068",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC02isD31InOrTransitioningFromBackgroundSbvgTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x6044",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC02isD31InOrTransitioningFromBackgroundSbvs",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x609c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC02isD31InOrTransitioningFromBackgroundSbvsTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x6078",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC04hideD11ImmediatelyyyF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x7998",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC04hideD11ImmediatelyyyFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x7a34",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC05setUpD20AnimationVsyncClientyyySdcSgF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x7ce8",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC05setUpD20AnimationVsyncClientyyySdcSgFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x80c4",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC05setUpD20AnimationVsyncClientyyySdcSgFySd_SdtcfU_",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x7ebc",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC05setUpD20AnimationVsyncClientyyySdcSgFySd_SdtcfU_TA",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x82e0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC05setUpD20AnimationVsyncClientyyySdcSgFySd_SdtcfU_yyScMYccfU_TA",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x831c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC05setUpD23SpringAnimationIfNeededyySo11CAAnimationCSgF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x7b88",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC05setUpD23SpringAnimationIfNeededyySo11CAAnimationCSgFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x7c94",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC06handleD12Notificationyy10Foundation0H0VF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x61dc",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC06handleD12Notificationyy10Foundation0H0VFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x654c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC06handleD17AnimationCallback14withTargetTimeySd_tF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x7754",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC06handleD17AnimationCallback14withTargetTimeySd_tFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x7960",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC06removeD13AnimationViewyyF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x7b0c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC06removeD13AnimationViewyyFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x7b60",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC09calculateD10AttachModeyAA0bdI0O10Foundation12NotificationVF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x6a30",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC09calculateD10AttachModeyAA0bdI0O10Foundation12NotificationVFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x6d74",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC09calculatedE0_12keyboardMode12CoreGraphics7CGFloatVSo6CGRectV_AA0bdI0OtF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x700c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC09calculatedE0_12keyboardMode12CoreGraphics7CGFloatVSo6CGRectV_AA0bdI0OtFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x714c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC10invalidateyyF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x7a5c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC10invalidateyyFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x7a70",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC21keyboardAnimationViewSo6UIViewCSgvg",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5f44",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC21keyboardAnimationViewSo6UIViewCSgvgTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5f24",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC21keyboardAnimationViewSo6UIViewCSgvs",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5fa8",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC21keyboardAnimationViewSo6UIViewCSgvsTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5f68",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC22startKeyBoardAnimationyySdF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x71b8",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC22startKeyBoardAnimationyySdFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x771c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC22startKeyBoardAnimationyySdFySbcfU1_",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x769c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC22startKeyBoardAnimationyySdFySbcfU1_TA",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8490",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC22startKeyBoardAnimationyySdFySdcfU_",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x7518",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC22startKeyBoardAnimationyySdFySdcfU_TA",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8454",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC22startKeyBoardAnimationyySdFyycfU0_",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x757c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC22startKeyBoardAnimationyySdFyycfU0_TA",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x845c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC23keyboardSpringAnimationSo0hI0CSgvg",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5fd4",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC23keyboardSpringAnimationSo0hI0CSgvgTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5fb4",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC23keyboardSpringAnimationSo0hI0CSgvs",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x6038",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC23keyboardSpringAnimationSo0hI0CSgvsTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5ff8",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC26keyboardAnimationIsShowingSbvg",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5ee0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC26keyboardAnimationIsShowingSbvgTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5ebc",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC26keyboardAnimationIsShowingSbvs",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5f14",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC26keyboardAnimationIsShowingSbvsTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5ef0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC28keyboardAnimationVSyncClientAA0iJ0CSgvg",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5e4c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC28keyboardAnimationVSyncClientAA0iJ0CSgvgTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5e2c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC28keyboardAnimationVSyncClientAA0iJ0CSgvs",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5eb0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC28keyboardAnimationVSyncClientAA0iJ0CSgvsTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5e70",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC30ensureViewportMetricsIsCorrectyyF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8150",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC30ensureViewportMetricsIsCorrectyyFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x81a0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC31calculateMultitaskingAdjustment_13keyboardFrame12CoreGraphics7CGFloatVSo6CGRectV_AJtF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x6e20",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC31calculateMultitaskingAdjustment_13keyboardFrame12CoreGraphics7CGFloatVSo6CGRectV_AJtFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x6f78",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC8delegate011displayLinkF0AcA0bdeF8Delegate_p_AA07DisplayiF0Ctcfc",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x60ac",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC8delegate011displayLinkF0AcA0bdeF8Delegate_p_AA07DisplayiF0CtcfcTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x6190",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC8delegateAA0bdeF8Delegate_pSgvg",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5d48",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC8delegateAA0bdeF8Delegate_pSgvgTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5d28",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC8delegateAA0bdeF8Delegate_pSgvs",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5d98",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC8delegateAA0bdeF8Delegate_pSgvsTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5d58",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerCACycfc",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x81c8",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerCACycfcTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x81f4",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerCMa",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x828c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerCfD",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8200",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B20KeyboardInsetManagerCfETo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8230",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift0B28KeyboardInsetManagerDelegate_pSgXwWOh",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8570",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift11VSyncClientC10invalidateyyF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xbc30",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift11VSyncClientC10invalidateyyFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xbd3c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift11VSyncClientC10invalidateyyFyycfU_TA",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xc108",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift11VSyncClientC10taskRunner28isVariableRefreshRateEnabled03maxjK08callbackACSo0b7FMLTaskG0C_SbSdySd_Sdtctcfc",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xb5ec",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift11VSyncClientC10taskRunner28isVariableRefreshRateEnabled03maxjK08callbackACSo0b7FMLTaskG0C_SbSdySd_SdtctcfcTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xb960",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift11VSyncClientC10taskRunner28isVariableRefreshRateEnabled03maxjK08callbackACSo0b7FMLTaskG0C_SbSdySd_SdtctcfcyycfU_",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xb890",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift11VSyncClientC10taskRunner28isVariableRefreshRateEnabled03maxjK08callbackACSo0b7FMLTaskG0C_SbSdySd_SdtctcfcyycfU_TA",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xc1b0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift11VSyncClientC11displayLinkSo09CADisplayG0CSgvg",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xb4bc",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift11VSyncClientC11displayLinkSo09CADisplayG0CSgvgTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xb49c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift11VSyncClientC11displayLinkSo09CADisplayG0CSgvs",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xb52c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift11VSyncClientC11displayLinkSo09CADisplayG0CSgvsTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xb4ec",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift11VSyncClientC11refreshRateSdvg",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xb564",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift11VSyncClientC11refreshRateSdvgTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xb544",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift11VSyncClientC13onDisplayLinkyySo09CADisplayH0CF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xbd64",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift11VSyncClientC13onDisplayLinkyySo09CADisplayH0CFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xbe7c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift11VSyncClientC17setMaxRefreshRateyySdF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xba90",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift11VSyncClientC17setMaxRefreshRateyySdFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xbb60",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift11VSyncClientC20allowPauseAfterVsyncSbvg",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xb5a8",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift11VSyncClientC20allowPauseAfterVsyncSbvgTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xb584",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift11VSyncClientC20allowPauseAfterVsyncSbvs",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xb5dc",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift11VSyncClientC20allowPauseAfterVsyncSbvsTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xb5b8",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift11VSyncClientC5awaityyF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xbb98",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift11VSyncClientC5awaityyFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xbbbc",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift11VSyncClientC5pauseyyF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xbbe4",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift11VSyncClientC5pauseyyFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xbc08",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift11VSyncClientCACycfc",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xbecc",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift11VSyncClientCACycfcTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xbef8",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift11VSyncClientCMa",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xbf04",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift11VSyncClientCfD",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xb9ec",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift11VSyncClientCfDTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xba20",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift11VSyncClientCfETo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xba44",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift12LaunchEngineC04takeE0So0bE0CSgyF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x887c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift12LaunchEngineC04takeE0So0bE0CSgyFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x88d8",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift12LaunchEngineC07acquireE0So0bE0CSgyF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8774",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift12LaunchEngineC07acquireE0So0bE0CSgyFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8848",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift12LaunchEngineC5State33_46F0FAB7C6E0C9E8E2DD7A9625F36076LLOMa",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8c0c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift12LaunchEngineC5State33_46F0FAB7C6E0C9E8E2DD7A9625F36076LLOWOe",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8c1c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift12LaunchEngineC5State33_46F0FAB7C6E0C9E8E2DD7A9625F36076LLOWOy",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8c2c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift12LaunchEngineC5State33_46F0FAB7C6E0C9E8E2DD7A9625F36076LLOwca",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8a24",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift12LaunchEngineC5State33_46F0FAB7C6E0C9E8E2DD7A9625F36076LLOwet",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8b20",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift12LaunchEngineC5State33_46F0FAB7C6E0C9E8E2DD7A9625F36076LLOwst",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8b74",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift12LaunchEngineC5State33_46F0FAB7C6E0C9E8E2DD7A9625F36076LLOwta",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8ac0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift12LaunchEngineC5State33_46F0FAB7C6E0C9E8E2DD7A9625F36076LLOwug",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8bd0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift12LaunchEngineC5State33_46F0FAB7C6E0C9E8E2DD7A9625F36076LLOwui",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8bec",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift12LaunchEngineC5State33_46F0FAB7C6E0C9E8E2DD7A9625F36076LLOwup",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8be8",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift12LaunchEngineC5State33_46F0FAB7C6E0C9E8E2DD7A9625F36076LLOwxx",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8a0c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift12LaunchEngineCACycfc",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x890c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift12LaunchEngineCACycfcTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x894c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift12LaunchEngineCMa",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x89b0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift12LaunchEngineCfD",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x896c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift12LaunchEngineCfETo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x89a0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift16VSyncClientRelay33_4C000CCDEA24BA588F820C2C72C44016LLC13onDisplayLinkyySo09CADisplayP0CF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xbfa0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift16VSyncClientRelay33_4C000CCDEA24BA588F820C2C72C44016LLC13onDisplayLinkyySo09CADisplayP0CFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xbfec",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift16VSyncClientRelay33_4C000CCDEA24BA588F820C2C72C44016LLC6targetAdA0dE0C_tcfc",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xbf24",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift16VSyncClientRelay33_4C000CCDEA24BA588F820C2C72C44016LLCADycfc",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xc03c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift16VSyncClientRelay33_4C000CCDEA24BA588F820C2C72C44016LLCADycfcTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xc068",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift16VSyncClientRelay33_4C000CCDEA24BA588F820C2C72C44016LLCMa",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xc0cc",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift16VSyncClientRelay33_4C000CCDEA24BA588F820C2C72C44016LLCfD",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xc088",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift16VSyncClientRelay33_4C000CCDEA24BA588F820C2C72C44016LLCfETo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xc0bc",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift18DisplayLinkManagerC014startObservingD20ConfigurationChanges33_011AC6A13EEDE022B8D02BD2A1B7119CLLyyF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x55f0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift18DisplayLinkManagerC014startObservingD20ConfigurationChanges33_011AC6A13EEDE022B8D02BD2A1B7119CLLyyFy10Foundation12NotificationVcfU_",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5ab0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift18DisplayLinkManagerC014startObservingD20ConfigurationChanges33_011AC6A13EEDE022B8D02BD2A1B7119CLLyyFy10Foundation12NotificationVcfU_TA",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5ce8",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift18DisplayLinkManagerC18displayRefreshRateSdvg",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5310",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift18DisplayLinkManagerC18displayRefreshRateSdvgTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x52d4",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift18DisplayLinkManagerC18displayRefreshRateSdvs",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x53b0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift18DisplayLinkManagerC18displayRefreshRateSdvsTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5378",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift18DisplayLinkManagerC29maxRefreshRateEnabledOnIPhoneSbvg",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x52c4",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift18DisplayLinkManagerC29maxRefreshRateEnabledOnIPhoneSbvgTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x52a0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift18DisplayLinkManagerC6sharedACvgZ",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x524c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift18DisplayLinkManagerC6sharedACvgZTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x528c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift18DisplayLinkManagerC6shared_WZ",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5220",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift18DisplayLinkManagerCACyc33_011AC6A13EEDE022B8D02BD2A1B7119CLlfc",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5414",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift18DisplayLinkManagerCACyc33_011AC6A13EEDE022B8D02BD2A1B7119CLlfcTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5a90",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift18DisplayLinkManagerCMa",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5c5c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift18DisplayLinkManagerCfD",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5bf0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift18DisplayLinkManagerCfETo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5c24",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift19SplashScreenManagerC011loadDefaultdE4ViewSbyF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x90b4",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift19SplashScreenManagerC011loadDefaultdE4ViewSbyFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x9478",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift19SplashScreenManagerC06removedE010completionyyycSg_tF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8e08",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift19SplashScreenManagerC06removedE010completionyyycSg_tFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x9544",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift19SplashScreenManagerC06removedE010completionyyycSg_tFySbcfU0_TA",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x97dc",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift19SplashScreenManagerC06removedE010completionyyycSg_tFyycfU_TA",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x977c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift19SplashScreenManagerC06splashE14FromStoryboard33_6DF43585FE540DB933076515F8041F98LL4nameSo6UIViewCSgSS_tF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x9230",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift19SplashScreenManagerC06splashE4ViewSo6UIViewCSgvg",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8d20",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift19SplashScreenManagerC06splashE4ViewSo6UIViewCSgvgTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8d00",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift19SplashScreenManagerC06splashE4ViewSo6UIViewCSgvs",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8d8c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift19SplashScreenManagerC06splashE4ViewSo6UIViewCSgvsTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8d4c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift19SplashScreenManagerC06splashE7FromXib33_6DF43585FE540DB933076515F8041F98LL4nameSo6UIViewCSgSS_tF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x9328",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift19SplashScreenManagerC07installdE4View11asSubviewOfySo6UIViewC_tF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x95d0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift19SplashScreenManagerC07installdE4View11asSubviewOfySo6UIViewC_tFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x9640",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift19SplashScreenManagerC6bundleACSo8NSBundleC_tcfC",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8f94",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift19SplashScreenManagerC6bundleACSo8NSBundleC_tcfc",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8fc0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift19SplashScreenManagerC6bundleACSo8NSBundleC_tcfcTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x9018",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift19SplashScreenManagerCACycfc",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x9040",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift19SplashScreenManagerCACycfcTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x9094",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift19SplashScreenManagerCMa",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x96f8",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift19SplashScreenManagerCfD",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x9690",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift19SplashScreenManagerCfETo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x96c4",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift20ConnectionCollectionC07acquireD010forChannels5Int64VSS_tF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x4c28",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/ConnectionCollection.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift20ConnectionCollectionC07acquireD010forChannels5Int64VSS_tFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x4cb8",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/ConnectionCollection.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift20ConnectionCollectionC07cleanupD06withIDSSs5Int64V_tF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x4d20",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/ConnectionCollection.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift20ConnectionCollectionC07cleanupD06withIDSSs5Int64V_tFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x4ef0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/ConnectionCollection.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift20ConnectionCollectionC09makeErrorD09errorCodes5Int64VAG_tFZ",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x4f50",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/ConnectionCollection.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift20ConnectionCollectionC09makeErrorD09errorCodes5Int64VAG_tFZTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x4f64",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/ConnectionCollection.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift20ConnectionCollectionCACycfc",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x4f7c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/ConnectionCollection.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift20ConnectionCollectionCACycfcTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x4ff0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/ConnectionCollection.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift20ConnectionCollectionCMa",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5050",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/ConnectionCollection.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift20ConnectionCollectionCfD",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5010",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/ConnectionCollection.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift20ConnectionCollectionCfETo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5040",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/ConnectionCollection.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC17isBoldTextEnabledSbyF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x460c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC17isBoldTextEnabledSbyFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x4620",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC18isVoiceOverRunningSbyF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x4468",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC18isVoiceOverRunningSbyFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x447c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC20isSpeakScreenEnabledSbyF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x4510",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC20isSpeakScreenEnabledSbyFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x4524",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC21isInvertColorsEnabledSbyF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x4564",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC21isInvertColorsEnabledSbyFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x4578",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC21isReduceMotionEnabledSbyF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x45b8",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC21isReduceMotionEnabledSbyFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x45cc",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC22isSwitchControlRunningSbyF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x44bc",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC22isSwitchControlRunningSbyFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x44d0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC23isVideosAutoPlayEnabledSbyF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x4774",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC23isVideosAutoPlayEnabledSbyFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x4788",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC25observedNotificationNamesSaySSGvg",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x413c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC25observedNotificationNamesSaySSGvgTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x40ec",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC26isOnOffSwitchLabelsEnabledSbyF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x46b4",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC26isOnOffSwitchLabelsEnabledSbyFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x46c8",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC27isDarkerSystemColorsEnabledSbyF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x4660",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC27isDarkerSystemColorsEnabledSbyFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x4674",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC28isDeterministicCursorEnabledSbyF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x47fc",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC28isDeterministicCursorEnabledSbyFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x481c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC31isAnimatedImagesAutoPlayEnabledSbyF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x4708",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC31isAnimatedImagesAutoPlayEnabledSbyFTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x4734",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC35boldTextStatusDidChangeNotificationSSvgZ",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x430c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC36voiceOverStatusDidChangeNotificationSSvgZ",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x42bc",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC38onOffSwitchLabelsDidChangeNotificationSSvgZ",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x432c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC38speakScreenStatusDidChangeNotificationSSvgZ",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x42dc",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC39invertColorsStatusDidChangeNotificationSSvgZ",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x42ec",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC39reduceMotionStatusDidChangeNotificationSSvgZ",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x42fc",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC40switchControlStatusDidChangeNotificationSSvgZ",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x42cc",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC41videosAutoPlayStatusDidChangeNotificationSSvgZ",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x433c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC45darkerSystemColorsStatusDidChangeNotificationSSvgZ",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x431c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC46deterministicCursorStatusDidChangeNotificationSSvgZ",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x4390",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC49animatedImagesAutoPlayStatusDidChangeNotificationSSvgZ",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x434c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC5flagss5Int32Vvg",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x4034",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesC5flagss5Int32VvgTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x4000",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesCACycfc",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x4850",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesCACycfcTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x4880",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesCMa",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x48d0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift21AccessibilityFeaturesCfD",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x48a0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift23TranslateViewControllerC04maked7HostingF033_F1C3048F74F4B47354D8C7308A07E04DLL06termToD0So06UIViewF0CSS_tF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xa118",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/TranslateViewController.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s20InternalFlutterSwift23TranslateViewControllerC04maked7HostingF033_F1C3048F74F4B47354D8C7308A07E04DLL06termToD0So06UIViewF0CSS_tFyycfU_yyScMYccfU_",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xa4c8",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/TranslateViewController.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon10TraceScopeCACycfc",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x19d94",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Tracing+TraceScope.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon10TraceScopeCACycfcTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x19dc0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Tracing+TraceScope.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon18StdoutOutputWriterC9writeLine5level_yAA8LogLevelO_SStF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x198e4",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon18StdoutOutputWriterCMa",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x199c4",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon18StdoutOutputWriterCfD",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x199b4",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon18SyslogOutputWriterC9writeLine5level_yAA8LogLevelO_SStF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x19760",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon18SyslogOutputWriterC9writeLine5level_yAA8LogLevelO_SStFySPys4Int8VGXEfU_",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x19790",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon18SyslogOutputWriterCMa",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x198c4",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon6LoggerC11objcLogInfoyySSFZ",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x1924c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon6LoggerC12objcLogErroryySSFZ",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x194f8",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon6LoggerC12objcLogFatalyySSFZ",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x195dc",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon6LoggerC12objcLogFatalyySSFZTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x196b8",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon6LoggerC12outputWriter8logLevelAcA06OutputG0_p_AA03LogI0OtcfcTf4enn_nAA06SyslogjG0C_Tg5",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x19acc",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon6LoggerC12outputWriterAA06OutputG0_pvgZ",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x19080",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon6LoggerC12outputWriterAA06OutputG0_pvgZTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x1906c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon6LoggerC12outputWriterAA06OutputG0_pvs",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x18de0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon6LoggerC12outputWriterAA06OutputG0_pvsZTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x19114",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon6LoggerC14objcLogWarningyySSFZ",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x19414",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon6LoggerC16objcLogImportantyySSFZ",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x19330",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon6LoggerC6shared33_D7B6657355C547CF890E2009C59CC13FLL_WZ",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x18d34",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon6LoggerC8logLevelAA03LogG0OvgZ",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x1914c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon6LoggerC8logLevelAA03LogG0OvgZTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x19138",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon6LoggerC8logLevelAA03LogG0Ovs",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x18e40",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon6LoggerC8logLevelAA03LogG0OvsZTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x191d8",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon6LoggerC9logDirectyySSF",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x18f34",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon6LoggerC9logDirectyySSFZ",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x196cc",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon6LoggerCACycfc",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x18ea8",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon6LoggerCACycfcTo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x18f14",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon6LoggerCMa",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x1904c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon6LoggerCfD",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x18fe0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon6LoggerCfETo",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x19014",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon8LogLevelO8rawValueACSgSi_tcfC",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x18c10",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon8LogLevelOACSQAAWl",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x199f8",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon8LogLevelOMa",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x199e4",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon8LogLevelOSHAASH13_rawHashValue4seedS2i_tFTW",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x18cb0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon8LogLevelOSHAASH4hash4intoys6HasherVz_tFTW",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x18c84",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon8LogLevelOSHAASH9hashValueSivgTW",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x18c38",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon8LogLevelOSHAASQWb",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x199f4",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon8LogLevelOSQAASQ2eeoiySbx_xtFZTW",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x18c20",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon8LogLevelOSYAASY8rawValue03RawH0QzvgTW",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x18d28",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s26InternalFlutterSwiftCommon8LogLevelOSYAASY8rawValuexSg03RawH0Qz_tcfCTW",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x18cf8",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s7SwiftUI15ModifiedContentVyACyAA5ColorVAA16_FlexFrameLayoutVGAA25_AllowsHitTestingModifierVGWOh",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xaf10",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/TranslateViewController.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$s8Dispatch0A13WorkItemFlagsVACs10SetAlgebraAAWl",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8358",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$sIeg_SgWOe",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x9718",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$sIeg_SgWOy",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x980c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$sIeyB_Ieg_TRTA",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x974c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$sS2dIeyByy_S2dIegyy_TRTA",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xc14c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$sSD8_VariantV8setValue_6forKeyyq_n_xtFSS_s5Int64VTg5",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x50b8",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/ConnectionCollection.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$sSPys4Int8VGSPyxGs7CVarArgsWl",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x19a38",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$sSS11withCStringyxxSPys4Int8VGKXEKlFyt_Tg5092$s26InternalFlutterSwiftCommon18SyslogOutputWriterC9writeLine5level_yAA8LogLevelO_SStFySPys4C7VGXEfU_Tf1ncn_n",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x19850",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$sSYsSHRzSH8RawValueSYRpzrlE04hashB0Sivg26InternalFlutterSwiftCommon8LogLevelO_Tg5",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x18c40",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$sSYsSHRzSH8RawValueSYRpzrlE08_rawHashB04seedS2i_tF26InternalFlutterSwiftCommon8LogLevelO_Tg5",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x18cb8",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$sSYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF26InternalFlutterSwiftCommon8LogLevelO_Tg5",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x18c8c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$sSa20_reserveCapacityImpl07minimumB013growForAppendySi_SbtFSS_Tg5",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x49d0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$sSa6append10contentsOfyqd__n_t7ElementQyd__RszSTRd__lFSS_SaySSGTg5",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x43a0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$sSbIegy_SbIeyBy_TR",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8cc4",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$sSdIegy_SgWOe",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x82ac",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$sSdIegy_SgWOy",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x82e8",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$sSdIeyBy_SdIegy_TRTA",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8564",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$sSlsE5first7ElementQzSgvgSayypG_Tg5",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x9524",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$sSo13CADisplayLinkC6target8selectorAByp_10ObjectiveC8SelectorVtcfCTO",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xb814",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$sSo13CADisplayLinkCMa",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xc158",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$sSo13FlutterEngineC4name7project22allowHeadlessExecution18restorationEnabledABSS_So0A11DartProjectCSgS2btcfcTO",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8c3c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$sSo8NSBundleC4path11forResource6ofTypeSSSgAF_AFtFToTembgbnb_",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x9a20",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$sSo9NSLockingP10FoundationE8withLockyqd__qd__yKXEKlFSo6NSLockC_ytTg575$s26InternalFlutterSwiftCommon6LoggerC12outputWriterAA06OutputG0_pvsyyXEfU_0ghI6Common0K0CAH0oM0_pTf1ncn_n",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x18d60",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$ss11AnyHashableVWOc",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x9b08",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$ss11AnyHashableVWOh",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8498",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$ss12_ArrayBufferV20_consumeAndCreateNew14bufferIsUnique15minimumCapacity13growForAppendAByxGSb_SiSbtFSS_Tg5",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x4a34",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$ss17_NativeDictionaryV12makeIteratorAB0D0Vyxq__GyFSS_s5Int64VTg5",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x51e0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/ConnectionCollection.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$ss17_NativeDictionaryV7_insert2at3key5valueys10_HashTableV6BucketV_xnq_ntFSS_s5Int64VTg5",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5070",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/ConnectionCollection.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$ss22__RawDictionaryStorageC4find_9hashValues10_HashTableV6BucketV6bucket_Sb5foundtx_SitSHRzlFSS_Tg5",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x98b0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$ss22__RawDictionaryStorageC4find_9hashValues10_HashTableV6BucketV6bucket_Sb5foundtx_SitSHRzlFs11AnyHashableV_Tg5",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x9960",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$ss22__RawDictionaryStorageC4findys10_HashTableV6BucketV6bucket_Sb5foundtxSHRzlFSS_Tg5",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x981c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$ss22__RawDictionaryStorageC4findys10_HashTableV6BucketV6bucket_Sb5foundtxSHRzlFs11AnyHashableV_Tg5",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x9880",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$ss23_ContiguousArrayStorageCfds7CVarArg_p_Tg5",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x19a88",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$ss2eeoiySbx_xtSYRzSQ8RawValueRpzlF26InternalFlutterSwiftCommon8LogLevelO_Tg5",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x18c2c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$sypSgWOh",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x5c7c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_$sypWOc",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8504",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_OUTLINED_FUNCTION_26",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x86c8",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_OUTLINED_FUNCTION_27",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x86d8",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_OUTLINED_FUNCTION_28",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x86e0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_OUTLINED_FUNCTION_29",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x86e8",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_OUTLINED_FUNCTION_30",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x86f0",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_OUTLINED_FUNCTION_31",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x86f8",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_OUTLINED_FUNCTION_32",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8704",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_OUTLINED_FUNCTION_33",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x870c",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_OUTLINED_FUNCTION_34",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8718",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_OUTLINED_FUNCTION_35",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8720",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_OUTLINED_FUNCTION_36",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8728",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_OUTLINED_FUNCTION_37",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8730",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_OUTLINED_FUNCTION_38",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8744",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "_OUTLINED_FUNCTION_39",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8758",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "___swift_destroy_boxed_opaque_existential_0",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xc1dc",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "___swift_memcpy8_8",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0x8ab4",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+          "category": "Swift"
+        }
+      ]
+    },
+    {
+      "name": "___swift_project_boxed_opaque_existential_0",
+      "attribution": "exact name intersect; same official dSYM UUID; baseline source attribution reused",
+      "baseline_cu_rows": [
+        {
+          "address": "0xc1b8",
+          "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+          "category": "Swift"
+        }
+      ]
+    }
+  ]
+}

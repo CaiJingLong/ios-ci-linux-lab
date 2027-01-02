@@ -1,0 +1,14 @@
+{
+  "category": "newly absent; no CU attribution",
+  "scope": "Only official-only __TEXT code names; exact name intersection with baseline actual DWARF CU rows, not newly measured CU coverage or proof of absent behavior.",
+  "names": [
+    {
+      "name": "__ZL15read_mft_commonPK16mft_CommonLayoutP9skcms_B2A",
+      "attribution": "newly absent; not present in baseline exact-name CU map"
+    },
+    {
+      "name": "__ZNSt4__fl5dequeIN4skia10textlayout13OneLineShaper8RunBlockENS_9allocatorIS4_EEE9pop_frontEv",
+      "attribution": "newly absent; not present in baseline exact-name CU map"
+    }
+  ]
+}
