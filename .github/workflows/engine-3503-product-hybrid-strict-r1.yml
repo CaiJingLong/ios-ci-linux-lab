@@ -1,4 +1,4 @@
-name: Flutter 3.50.3 coherent PRODUCT hybrid strict diagnostic after C ABI repair
+name: Flutter 3.50.3 coherent PRODUCT hybrid strict diagnostic and actual AOT feature proof
 on:
   push:
     branches: [engine-3503-product-hybrid-strict-r1]
@@ -27,6 +27,14 @@ jobs:
         run: |
           python3 -m py_compile engine-3503-product-hybrid-strict-r1/*.py
           python3 -u engine-3503-product-hybrid-strict-r1/link.py engine-3503-product-hybrid-strict-r1/config.json "$RUNNER_TEMP/coherent" lab-output/coherent-product-hybrid "$RUNNER_TEMP/llvm/bin"
+      - name: Actual native ARM64 snapshot call chain and bounded full AOT arguments
+        run: |
+          printf '%s\n' 'unicorn==2.1.4 --hash=sha256:9d6e6dea140560de4ebd8446661f7ef84a357d428c14a3ef09dacd306ec8c239' > "$RUNNER_TEMP/feature-proof-requirements.txt"
+          python3 -m pip install --disable-pip-version-check --require-hashes --target "$RUNNER_TEMP/proof-python" -r "$RUNNER_TEMP/feature-proof-requirements.txt"
+          curl -fLsS --retry 2 --max-time 120 https://raw.githubusercontent.com/dart-lang/sdk/a1c36d80a694895d4174b7229251261d7d524d2d/runtime/vm/snapshot.h -o "$RUNNER_TEMP/pinned-snapshot.h"
+          curl -fLsS --retry 2 --max-time 120 https://raw.githubusercontent.com/dart-lang/sdk/a1c36d80a694895d4174b7229251261d7d524d2d/runtime/vm/app_snapshot.cc -o "$RUNNER_TEMP/pinned-app-snapshot.cc"
+          python3 engine-3503-product-hybrid-strict-r1/call-proof.py lab-output/coherent-product-hybrid/native-PRODUCT-hybrid-diagnostic.dylib lab-output/coherent-product-hybrid/native-link-receipt.json "$RUNNER_TEMP/pinned-app-snapshot.cc" lab-output/coherent-product-hybrid/native-snapshot-call-proof.json
+          PYTHONPATH="$RUNNER_TEMP/proof-python" python3 engine-3503-product-hybrid-strict-r1/feature-proof.py lab-output/coherent-product-hybrid/native-PRODUCT-hybrid-diagnostic.dylib lab-output/coherent-product-hybrid/native-link-receipt.json "$RUNNER_TEMP/coherent/HybridFlutter-unsigned.ipa" "$RUNNER_TEMP/pinned-snapshot.h" lab-output/coherent-product-hybrid/native-feature-proof
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

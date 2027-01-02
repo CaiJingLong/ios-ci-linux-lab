@@ -77,7 +77,25 @@ with tarfile.open(fileobj=io.BytesIO(cabi_tar)) as t:
   assert n in product and product[n]['sha256']==x['old_raw_sha256'] and x['raw_delta']['all_other_external_symbols_same']
   del product[n];materialize(n,b,product,'exact PRODUCT graph public C ABI repair artifact')
 assert len(repair_targets)==4 and len(product)==604
-write('exact-cabi-replacements.json',cabirec)
+# Two additional actual dormant references found by independent all-604 raw scan.
+dor=art(*cfg['cabi_dormant_artifact'][:3]);drec=json.loads(dor.read('cabi-receipt.json'));assert drec['verified']==2 and drec['all_other_external_symbols_same']
+dtar=check(dor.read('cabi-objects.tar.gz'),cfg['cabi_dormant_artifact'][3])
+with tarfile.open(fileobj=io.BytesIO(dtar)) as t:
+ assert len(t.getmembers())==5
+ for x in drec['objects']:
+  n=x['target'];assert n in product and n not in repair_targets and x['raw_delta']['all_other_external_symbols_same'] and x['native_delta']['all_other_external_symbols_same']
+  assert n in ('obj/flutter/third_party/icu/source/common/icuuc.putil.o','obj/flutter/third_party/dart/runtime/bin/common_embedder_dart_io.platform_macos.o') and product[n]['sha256']==x['old_raw_sha256']
+  b=check(t.extractfile(n).read(),x['new_raw_sha256'],x['new_raw_bytes']);nb=check(t.extractfile(x['native_member']).read(),x['new_native_sha256'])
+  repair_targets.add(n);del product[n];materialize(n,b,product,'exact PRODUCT graph dormant public C ABI repair artifact')
+assert len(repair_targets)==6 and len(product)==604
+# Recheck all 604 final raw/native slots; all measured erroneous names gone.
+bad={'__Z12gettimeofdayP7timevalPv','__Z4openPKciz','__Z5fcntliiz','__Z6utimesPKcPK7timeval','_realpath'}
+def badnames(v):
+ return sorted(set(l.split()[0] for l in subprocess.check_output([str(tools/'llvm-nm'),'--format=posix','--extern-only','--undefined-only',str(v['path'])],text=True).splitlines() if l.strip()) & bad)
+with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+ results=dict(zip(product,ex.map(badnames,product.values())))
+assert not any(results.values()),{n:v for n,v in results.items() if v}
+write('exact-cabi-replacements.json',{'live':cabirec,'dormant':drec,'all_604_final_raw_bad_symbol_scan_empty':True,'measured_bad_symbols':sorted(bad)})
 # Same actual 3038 expanded graph minus four measured test-only compute rows.
 expanded=rsp['ordered_expanded'];test=set(cfg['test_only']);assert len(expanded)==3038 and len(test)==4 and test<=set(expanded)
 production=[n for n in expanded if n not in test];assert len(production)==len(set(production))==3034 and set(product)<=set(production)
@@ -205,7 +223,7 @@ def str_at(b,sections,va):
 def signed(x,n):return x-(1<<n) if x&(1<<(n-1)) else x
 def feature_machine(b,sections,syms):
  funcs={n:v for n,v in syms.items() if v[1]['name']=='__text' and (n.startswith('__Z') or n.startswith('_Dart'))}
- wanted={k:[(n,v[0]) for n,v in funcs.items() if frag in n] for k,frag in [('features','Dart14FeaturesString'),('verify','FullSnapshotReader14VerifyFeatures'),('read','FullSnapshotReader19ReadProgramSnapshot'),('add','BaseTextBuffer9AddString'),('version','Version14SnapshotString')]}
+ wanted={k:[(n,v[0]) for n,v in funcs.items() if frag in n] for k,frag in [('features','Dart14FeaturesString'),('verify','SnapshotHeaderReader14VerifyFeatures'),('read','FullSnapshotReader19ReadProgramSnapshot'),('add','BaseTextBuffer9AddString'),('version','Version14SnapshotString')]}
  def inspect(pair):
   n,va=pair;nexts=[v[0] for v in funcs.values() if v[0]>va];end=min([va+16384]+nexts);raw=address(b,sections,va,end-va);words=[struct.unpack_from('<I',raw,i)[0] for i in range(0,len(raw)-3,4)];calls=[];lits=[]
   for i,w in enumerate(words):
