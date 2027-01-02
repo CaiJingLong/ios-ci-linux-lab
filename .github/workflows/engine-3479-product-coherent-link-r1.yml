@@ -1,0 +1,30 @@
+name: Old Flutter 3.47.9 coherent PRODUCT native link with actual corrected shader data
+on:
+  push:
+    branches: [engine-3479-product-coherent-link-r1]
+    paths: ['.github/workflows/engine-3479-product-coherent-link-r1.yml','engine-3479-product-coherent-link/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  strict-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify exact corrected graph, measured fresh source receipts and source-data artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine-3479-product-coherent-link/hydrate.sh
+      - name: Strict coherent PRODUCT native link and actual linked feature/shader/ABI proofs
+        run: python3 engine-3479-product-coherent-link/link.py
+      - name: Preserve diagnostic candidate and complete actual receipts or exact failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: engine-3479-product-coherent-link-r1
+          path: lab-output/old3479-product-coherent-link/
+          if-no-files-found: warn
+          retention-days: 30
