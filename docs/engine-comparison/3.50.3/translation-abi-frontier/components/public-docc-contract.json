@@ -1,0 +1,18 @@
+{
+  "source": "https://developer.apple.com/tutorials/data/documentation/swiftui/",
+  "method": "Read only public DocC JSON/endpoints; no Apple SDK/header/module/source copied",
+  "http_status": {
+    "view.json": 200,
+    "binding.json": 200,
+    "view/body-swift.associatedtype.json": 200,
+    "view/_makeview(view:inputs:).json": 404,
+    "_graphvalue.json": 404,
+    "_viewinputs.json": 404,
+    "_viewoutputs.json": 404,
+    "_viewlistinputs.json": 404,
+    "_viewlistoutputs.json": 404
+  },
+  "view_public_declaration": "@MainActor @preconcurrency protocol View",
+  "view_reference_matches_for_underscore_requirements": [],
+  "conclusion": "Public DocC pages do not alone supply the actual full underlying protocol ordering, descriptor metadata, generic and opaque identities needed for independent compile. This is not an assertion that the symbols do not exist."
+}

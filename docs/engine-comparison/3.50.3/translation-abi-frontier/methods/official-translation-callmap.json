@@ -1,0 +1,1538 @@
+{
+  "schema": 1,
+  "uuid": "4c4c443d55553144a18add06ad36c783",
+  "official_binary_sha256": "7edde2cb037cba41063dbcb0713b7c092b06d9e4c75341ac16c8d2e728e31619",
+  "official_dsym_sha256": "30849bc29e9cf0ecf96d315b731f922b7470752b81c7da0cc51a21bad9cf05db",
+  "binding_symbols": {
+    "_$s7SwiftUI19UIHostingControllerC8rootViewACyxGx_tcfc": {
+      "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "weak": false
+    },
+    "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtF": {
+      "library": "/System/Library/Frameworks/_Translation_SwiftUI.framework/_Translation_SwiftUI",
+      "weak": true
+    },
+    "_$s7SwiftUI23PopoverAttachmentAnchorO4rectyAcA0E0V6SourceVySo6CGRectV_GcACmFWC": {
+      "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "weak": false
+    },
+    "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE4rectyAEyAG_GAGFZ": {
+      "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "weak": false
+    },
+    "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE6boundsAEyAG_GvgZ": {
+      "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "weak": false
+    },
+    "_$s7SwiftUI7BindingV3get3setACyxGxyc_yxctcfC": {
+      "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "weak": false
+    },
+    "_$s7SwiftUI16_FlexFrameLayoutV8minWidth05idealG003maxG00F6Height0hJ00iJ09alignmentAC12CoreGraphics7CGFloatVSg_A5nA9AlignmentVtcfC": {
+      "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "weak": false
+    },
+    "_$s7SwiftUI9AlignmentV6centerACvgZ": {
+      "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "weak": false
+    },
+    "_$s7SwiftUI5ColorV5clearACvgZ": {
+      "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "weak": false
+    },
+    "_$s7SwiftUI23PopoverAttachmentAnchorOMa": {
+      "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "weak": false
+    },
+    "_$s7SwiftUI4ViewPAAE05_makeC04view6inputsAA01_C7OutputsVAA11_GraphValueVyxG_AA01_C6InputsVtFZ": {
+      "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "weak": false
+    },
+    "_$s7SwiftUI4ViewPAAE05_makeC4List4view6inputsAA01_cE7OutputsVAA11_GraphValueVyxG_AA01_cE6InputsVtFZ": {
+      "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "weak": false
+    },
+    "_$s7SwiftUI4ViewPAAE14_viewListCount6inputsSiSgAA01_ceF6InputsV_tFZ": {
+      "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "weak": false
+    },
+    "_$s7SwiftUI15ModifiedContentVyxq_GAA4ViewA2aERzAA0E8ModifierR_rlMc": {
+      "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "weak": false
+    },
+    "_$s7SwiftUI25_AllowsHitTestingModifierVAA04ViewF0AAWP": {
+      "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "weak": false
+    },
+    "_$s7SwiftUI16_FlexFrameLayoutVAA12ViewModifierAAWP": {
+      "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "weak": false
+    },
+    "_$s7SwiftUI5ColorVAA4ViewAAWP": {
+      "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "weak": false
+    },
+    "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtFQOMQ": {
+      "library": "/System/Library/Frameworks/_Translation_SwiftUI.framework/_Translation_SwiftUI",
+      "weak": true
+    },
+    "_$s7SwiftUI19UIHostingControllerCMn": {
+      "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "weak": false
+    },
+    "_$s7SwiftUI25_AllowsHitTestingModifierVMn": {
+      "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "weak": false
+    },
+    "_$s7SwiftUI16_FlexFrameLayoutVMn": {
+      "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "weak": false
+    },
+    "_$s7SwiftUI5ColorVMn": {
+      "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "weak": false
+    },
+    "_$s7SwiftUI15ModifiedContentVMn": {
+      "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "weak": false
+    },
+    "_$s7SwiftUI4ViewMp": {
+      "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "weak": false
+    },
+    "_$s7SwiftUI4ViewP4BodyAC_AaBTn": {
+      "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "weak": false
+    },
+    "_$s4Body7SwiftUI4ViewPTl": {
+      "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "weak": false
+    },
+    "_$s7SwiftUI4ViewP05_makeC04view6inputsAA01_C7OutputsVAA11_GraphValueVyxG_AA01_C6InputsVtFZTq": {
+      "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "weak": false
+    },
+    "_$s7SwiftUI4ViewP05_makeC4List4view6inputsAA01_cE7OutputsVAA11_GraphValueVyxG_AA01_cE6InputsVtFZTq": {
+      "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "weak": false
+    },
+    "_$s7SwiftUI4ViewP14_viewListCount6inputsSiSgAA01_ceF6InputsV_tFZTq": {
+      "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "weak": false
+    },
+    "_$s7SwiftUI4ViewP4body4BodyQzvgTq": {
+      "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+      "weak": false
+    }
+  },
+  "functions": [
+    {
+      "function": [
+        "-[FlutterPlatformPlugin showTranslateViewControllerForTerm:]"
+      ],
+      "address": "0x35ab4",
+      "end": "0x35e08",
+      "named_direct_branch_targets": [
+        {
+          "address": "0x35ae0",
+          "target": "0x6d4200",
+          "call": "BL",
+          "symbol": "_objc_retain",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35af4",
+          "target": "0x19df4",
+          "call": "BL",
+          "symbol": [
+            "___isPlatformVersionAtLeast"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0x35b08",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35b1c",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35b24",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35b34",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35b3c",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35b48",
+          "target": "0x6d41f4",
+          "call": "BL",
+          "symbol": "_objc_release",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35b68",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35b70",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35b8c",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35b9c",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35ba4",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35bb0",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35bbc",
+          "target": "0x6d41f4",
+          "call": "BL",
+          "symbol": "_objc_release",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35bc4",
+          "target": "0x6d41f4",
+          "call": "BL",
+          "symbol": "_objc_release",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35bdc",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35bf8",
+          "target": "0x6d4878",
+          "call": "BL",
+          "symbol": "_objc_alloc",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35c18",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35c24",
+          "target": "0x6d41f4",
+          "call": "BL",
+          "symbol": "_objc_release",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35c34",
+          "target": "0x6d4878",
+          "call": "BL",
+          "symbol": "_objc_alloc",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35c48",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35c60",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35c68",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35c78",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35c94",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35c9c",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35cbc",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35cc4",
+          "target": "0x6d41f4",
+          "call": "BL",
+          "symbol": "_objc_release",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35ccc",
+          "target": "0x6d41f4",
+          "call": "BL",
+          "symbol": "_objc_release",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35ce0",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35cec",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35cf4",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35d04",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35d0c",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35d24",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35d2c",
+          "target": "0x6d41f4",
+          "call": "BL",
+          "symbol": "_objc_release",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35d34",
+          "target": "0x6d41f4",
+          "call": "BL",
+          "symbol": "_objc_release",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35d48",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35d50",
+          "target": "0x6d41f4",
+          "call": "BL",
+          "symbol": "_objc_release",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35d58",
+          "target": "0x6d41f4",
+          "call": "BL",
+          "symbol": "_objc_release",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35d7c",
+          "target": "0x6d41f4",
+          "call": "B",
+          "symbol": "_objc_release",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35d88",
+          "target": "0x6d41f4",
+          "call": "BL",
+          "symbol": "_objc_release",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35da8",
+          "target": "0x6d41f4",
+          "call": "BL",
+          "symbol": "_objc_release",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35dd4",
+          "target": "0x6d41f4",
+          "call": "BL",
+          "symbol": "_objc_release",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35dec",
+          "target": "0x6d41f4",
+          "call": "BL",
+          "symbol": "_objc_release",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35df4",
+          "target": "0x6d41f4",
+          "call": "BL",
+          "symbol": "_objc_release",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35dfc",
+          "target": "0x6d41f4",
+          "call": "BL",
+          "symbol": "_objc_release",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x35e04",
+          "target": "0x6d483c",
+          "call": "BL",
+          "symbol": "__Unwind_Resume",
+          "via_indirect_symbol_stub": true
+        }
+      ]
+    },
+    {
+      "function": [
+        "_$s20InternalFlutterSwift23TranslateViewControllerC11viewDidLoadyyF"
+      ],
+      "address": "0x9d70",
+      "end": "0xa118",
+      "named_direct_branch_targets": [
+        {
+          "address": "0x9d90",
+          "target": "0xaff4",
+          "call": "BL",
+          "symbol": [
+            "_OUTLINED_FUNCTION_6"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0x9da4",
+          "target": "0x6d42fc",
+          "call": "BL",
+          "symbol": "_objc_msgSendSuper2",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9db8",
+          "target": "0xa118",
+          "call": "BL",
+          "symbol": [
+            "_$s20InternalFlutterSwift23TranslateViewControllerC04maked7HostingF033_F1C3048F74F4B47354D8C7308A07E04DLL06termToD0So06UIViewF0CSS_tF"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0x9dd0",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9dd8",
+          "target": "0xafb8",
+          "call": "BL",
+          "symbol": [
+            "_OUTLINED_FUNCTION_1"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0x9de0",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9dec",
+          "target": "0xafac",
+          "call": "BL",
+          "symbol": [
+            "_OUTLINED_FUNCTION_0"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0x9df4",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9e10",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9e18",
+          "target": "0x6d41f4",
+          "call": "BL",
+          "symbol": "_objc_release",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9e20",
+          "target": "0x6d41f4",
+          "call": "BL",
+          "symbol": "_objc_release",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9e24",
+          "target": "0xafac",
+          "call": "BL",
+          "symbol": [
+            "_OUTLINED_FUNCTION_0"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0x9e2c",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9e44",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9e4c",
+          "target": "0x6d41f4",
+          "call": "BL",
+          "symbol": "_objc_release",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9e50",
+          "target": "0xa91c",
+          "call": "BL",
+          "symbol": [
+            "_$ss29getContiguousArrayStorageType3fors01_bcD0CyxGmxm_tlFSo18NSLayoutConstraintC_Ttg5"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0x9e6c",
+          "target": "0x6d42cc",
+          "call": "BL",
+          "symbol": "_swift_allocObject",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9e80",
+          "target": "0xafac",
+          "call": "BL",
+          "symbol": [
+            "_OUTLINED_FUNCTION_0"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0x9e88",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9e9c",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9ea4",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9eac",
+          "target": "0xafec",
+          "call": "BL",
+          "symbol": [
+            "_OUTLINED_FUNCTION_5"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0x9eb0",
+          "target": "0xafb8",
+          "call": "BL",
+          "symbol": [
+            "_OUTLINED_FUNCTION_1"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0x9eb8",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9ec8",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9ed0",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9ed4",
+          "target": "0xafd4",
+          "call": "BL",
+          "symbol": [
+            "_OUTLINED_FUNCTION_3"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0x9edc",
+          "target": "0xafc4",
+          "call": "BL",
+          "symbol": [
+            "_OUTLINED_FUNCTION_2"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0x9ee4",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9ee8",
+          "target": "0xafe0",
+          "call": "BL",
+          "symbol": [
+            "_OUTLINED_FUNCTION_4"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0x9eec",
+          "target": "0xb00c",
+          "call": "BL",
+          "symbol": [
+            "_OUTLINED_FUNCTION_8"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0x9ef4",
+          "target": "0xafac",
+          "call": "BL",
+          "symbol": [
+            "_OUTLINED_FUNCTION_0"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0x9efc",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9f10",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9f18",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9f20",
+          "target": "0xafec",
+          "call": "BL",
+          "symbol": [
+            "_OUTLINED_FUNCTION_5"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0x9f24",
+          "target": "0xafb8",
+          "call": "BL",
+          "symbol": [
+            "_OUTLINED_FUNCTION_1"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0x9f2c",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9f3c",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9f44",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9f48",
+          "target": "0xafd4",
+          "call": "BL",
+          "symbol": [
+            "_OUTLINED_FUNCTION_3"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0x9f4c",
+          "target": "0xafc4",
+          "call": "BL",
+          "symbol": [
+            "_OUTLINED_FUNCTION_2"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0x9f54",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9f58",
+          "target": "0xafe0",
+          "call": "BL",
+          "symbol": [
+            "_OUTLINED_FUNCTION_4"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0x9f5c",
+          "target": "0xb00c",
+          "call": "BL",
+          "symbol": [
+            "_OUTLINED_FUNCTION_8"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0x9f64",
+          "target": "0xafac",
+          "call": "BL",
+          "symbol": [
+            "_OUTLINED_FUNCTION_0"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0x9f6c",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9f80",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9f88",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9f90",
+          "target": "0xafec",
+          "call": "BL",
+          "symbol": [
+            "_OUTLINED_FUNCTION_5"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0x9f94",
+          "target": "0xafb8",
+          "call": "BL",
+          "symbol": [
+            "_OUTLINED_FUNCTION_1"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0x9f9c",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9fac",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9fb4",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9fb8",
+          "target": "0xafd4",
+          "call": "BL",
+          "symbol": [
+            "_OUTLINED_FUNCTION_3"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0x9fbc",
+          "target": "0xafc4",
+          "call": "BL",
+          "symbol": [
+            "_OUTLINED_FUNCTION_2"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0x9fc4",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9fc8",
+          "target": "0xafe0",
+          "call": "BL",
+          "symbol": [
+            "_OUTLINED_FUNCTION_4"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0x9fcc",
+          "target": "0xb00c",
+          "call": "BL",
+          "symbol": [
+            "_OUTLINED_FUNCTION_8"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0x9fd4",
+          "target": "0xafac",
+          "call": "BL",
+          "symbol": [
+            "_OUTLINED_FUNCTION_0"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0x9fdc",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9ff0",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9ff8",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0x9ffc",
+          "target": "0xafe0",
+          "call": "BL",
+          "symbol": [
+            "_OUTLINED_FUNCTION_4"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0xa000",
+          "target": "0xafb8",
+          "call": "BL",
+          "symbol": [
+            "_OUTLINED_FUNCTION_1"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0xa008",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa020",
+          "target": "0x6d4308",
+          "call": "BL",
+          "symbol": "_objc_opt_self",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa030",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa038",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa040",
+          "target": "0xb00c",
+          "call": "BL",
+          "symbol": [
+            "_OUTLINED_FUNCTION_8"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0xa050",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa058",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa05c",
+          "target": "0xafd4",
+          "call": "BL",
+          "symbol": [
+            "_OUTLINED_FUNCTION_3"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0xa064",
+          "target": "0x6d41f4",
+          "call": "BL",
+          "symbol": "_objc_release",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa07c",
+          "target": "0xaa10",
+          "call": "BL",
+          "symbol": [
+            "_$sSo18NSLayoutConstraintCMaTm"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0xa088",
+          "target": "0x6d429c",
+          "call": "BL",
+          "symbol": "_$sSa10FoundationE19_bridgeToObjectiveCSo7NSArrayCyF",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa094",
+          "target": "0x6d4290",
+          "call": "BL",
+          "symbol": "_swift_bridgeObjectRelease",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa0a8",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa0ac",
+          "target": "0xafec",
+          "call": "BL",
+          "symbol": [
+            "_OUTLINED_FUNCTION_5"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0xa0c0",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa0c8",
+          "target": "0x6d41f4",
+          "call": "BL",
+          "symbol": "_objc_release",
+          "via_indirect_symbol_stub": true
+        }
+      ]
+    },
+    {
+      "function": [
+        "_$s20InternalFlutterSwift23TranslateViewControllerC04maked7HostingF033_F1C3048F74F4B47354D8C7308A07E04DLL06termToD0So06UIViewF0CSS_tF"
+      ],
+      "address": "0xa118",
+      "end": "0xa2ac",
+      "named_direct_branch_targets": [
+        {
+          "address": "0xa16c",
+          "target": "0x6d42cc",
+          "call": "BL",
+          "symbol": "_swift_allocObject",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa17c",
+          "target": "0x6d4434",
+          "call": "BL",
+          "symbol": "_swift_unknownObjectWeakInit",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa1ac",
+          "target": "0x6d4638",
+          "call": "BL",
+          "symbol": "_memcpy",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa1c0",
+          "target": "0x498c",
+          "call": "BL",
+          "symbol": [
+            "___swift_instantiateConcreteTypeFromMangledNameV2"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0xa1c4",
+          "target": "0x6d43c8",
+          "call": "BL",
+          "symbol": "_objc_allocWithZone",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa1d0",
+          "target": "0x6d4374",
+          "call": "BL",
+          "symbol": "_swift_bridgeObjectRetain",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa1dc",
+          "target": "0xa9b0",
+          "call": "BL",
+          "symbol": [
+            "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLVWOc"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0xa1e4",
+          "target": "0x6d462c",
+          "call": "BL",
+          "symbol": "_$s7SwiftUI19UIHostingControllerC8rootViewACyxGx_tcfc",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa1e8",
+          "target": "0x6d4200",
+          "call": "BL",
+          "symbol": "_objc_retain",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa1f8",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa200",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa214",
+          "target": "0x6d4308",
+          "call": "BL",
+          "symbol": "_objc_opt_self",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa220",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa228",
+          "target": "0x6d43e0",
+          "call": "BL",
+          "symbol": "_objc_retainAutoreleasedReturnValue",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa240",
+          "target": "0x6d43bc",
+          "call": "BL",
+          "symbol": "_objc_msgSend",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa248",
+          "target": "0x6d41f4",
+          "call": "BL",
+          "symbol": "_objc_release",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa250",
+          "target": "0x6d41f4",
+          "call": "BL",
+          "symbol": "_objc_release",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa258",
+          "target": "0x6d41f4",
+          "call": "BL",
+          "symbol": "_objc_release",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa280",
+          "target": "0xa9e4",
+          "call": "BL",
+          "symbol": [
+            "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLVWOh"
+          ],
+          "via_indirect_symbol_stub": false
+        }
+      ]
+    },
+    {
+      "function": [
+        "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLV4bodyQrvg"
+      ],
+      "address": "0xa638",
+      "end": "0xa8bc",
+      "named_direct_branch_targets": [
+        {
+          "address": "0xa668",
+          "target": "0x6d46b0",
+          "call": "BL",
+          "symbol": "_$s7SwiftUI23PopoverAttachmentAnchorOMa",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa69c",
+          "target": "0x6d46a4",
+          "call": "BL",
+          "symbol": "_$s7SwiftUI5ColorV5clearACvgZ",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa6a4",
+          "target": "0x6d4698",
+          "call": "BL",
+          "symbol": "_$s7SwiftUI9AlignmentV6centerACvgZ",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa6f0",
+          "target": "0x6d468c",
+          "call": "BL",
+          "symbol": "_$s7SwiftUI16_FlexFrameLayoutV8minWidth05idealG003maxG00F6Height0hJ00iJ09alignmentAC12CoreGraphics7CGFloatVSg_A5nA9AlignmentVtcfC",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa704",
+          "target": "0x6d4680",
+          "call": "BL",
+          "symbol": "_$sScMMa",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa714",
+          "target": "0x6d4674",
+          "call": "BL",
+          "symbol": "_$sScM6sharedScMvgZ",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa730",
+          "target": "0xad4c",
+          "call": "BL",
+          "symbol": [
+            "_$s8Dispatch0A13WorkItemFlagsVACs10SetAlgebraAAWlTm"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0xa748",
+          "target": "0x6d42cc",
+          "call": "BL",
+          "symbol": "_swift_allocObject",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa75c",
+          "target": "0xa9b0",
+          "call": "BL",
+          "symbol": [
+            "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLVWOc"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0xa760",
+          "target": "0x6d4674",
+          "call": "BL",
+          "symbol": "_$sScM6sharedScMvgZ",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa778",
+          "target": "0x6d42cc",
+          "call": "BL",
+          "symbol": "_swift_allocObject",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa790",
+          "target": "0x6d4638",
+          "call": "BL",
+          "symbol": "_memcpy",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa7b8",
+          "target": "0x6d4668",
+          "call": "BL",
+          "symbol": "_$s7SwiftUI7BindingV3get3setACyxGxyc_yxctcfC",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa7d0",
+          "target": "0x6d465c",
+          "call": "BL",
+          "symbol": "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE6boundsAEyAG_GvgZ",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa7e0",
+          "target": "0x6d4650",
+          "call": "BL",
+          "symbol": "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE4rectyAEyAG_GAGFZ",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa818",
+          "target": "0x498c",
+          "call": "BL",
+          "symbol": [
+            "___swift_instantiateConcreteTypeFromMangledNameV2"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0xa824",
+          "target": "0xae28",
+          "call": "BL",
+          "symbol": [
+            "_$s7SwiftUI15ModifiedContentVyACyAA5ColorVAA16_FlexFrameLayoutVGAA25_AllowsHitTestingModifierVGACyxq_GAA4ViewA2aMRzAA0mL0R_rlWl"
+          ],
+          "via_indirect_symbol_stub": false
+        },
+        {
+          "address": "0xa85c",
+          "target": "0x6d4644",
+          "call": "BL",
+          "symbol": "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtF",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa868",
+          "target": "0x6d4368",
+          "call": "BL",
+          "symbol": "_swift_release",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa870",
+          "target": "0x6d4368",
+          "call": "BL",
+          "symbol": "_swift_release",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa890",
+          "target": "0x6d4638",
+          "call": "BL",
+          "symbol": "_memcpy",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa898",
+          "target": "0xaf10",
+          "call": "BL",
+          "symbol": [
+            "_$s7SwiftUI15ModifiedContentVyACyAA5ColorVAA16_FlexFrameLayoutVGAA25_AllowsHitTestingModifierVGWOh"
+          ],
+          "via_indirect_symbol_stub": false
+        }
+      ]
+    },
+    {
+      "function": [
+        "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLV0C2UI0F0AaeFP05_makeF04view6inputsAE01_F7OutputsVAE11_GraphValueVyxG_AE01_F6InputsVtFZTW"
+      ],
+      "address": "0xa8bc",
+      "end": "0xa8c0",
+      "named_direct_branch_targets": [
+        {
+          "address": "0xa8bc",
+          "target": "0x6d46bc",
+          "call": "B",
+          "symbol": "_$s7SwiftUI4ViewPAAE05_makeC04view6inputsAA01_C7OutputsVAA11_GraphValueVyxG_AA01_C6InputsVtFZ",
+          "via_indirect_symbol_stub": true
+        }
+      ]
+    },
+    {
+      "function": [
+        "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLV0C2UI0F0AaeFP05_makeF4List4view6inputsAE01_fR7OutputsVAE11_GraphValueVyxG_AE01_fR6InputsVtFZTW"
+      ],
+      "address": "0xa8c0",
+      "end": "0xa8c4",
+      "named_direct_branch_targets": [
+        {
+          "address": "0xa8c0",
+          "target": "0x6d46c8",
+          "call": "B",
+          "symbol": "_$s7SwiftUI4ViewPAAE05_makeC4List4view6inputsAA01_cE7OutputsVAA11_GraphValueVyxG_AA01_cE6InputsVtFZ",
+          "via_indirect_symbol_stub": true
+        }
+      ]
+    },
+    {
+      "function": [
+        "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLV0C2UI0F0AaeFP14_viewListCount6inputsSiSgAE01_frS6InputsV_tFZTW"
+      ],
+      "address": "0xa8c4",
+      "end": "0xa8dc",
+      "named_direct_branch_targets": [
+        {
+          "address": "0xa8cc",
+          "target": "0x6d46d4",
+          "call": "BL",
+          "symbol": "_$s7SwiftUI4ViewPAAE14_viewListCount6inputsSiSgAA01_ceF6InputsV_tFZ",
+          "via_indirect_symbol_stub": true
+        }
+      ]
+    },
+    {
+      "function": [
+        "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLV0C2UI0F0AaeFP4body4BodyQzvgTW"
+      ],
+      "address": "0xa8dc",
+      "end": "0xa91c",
+      "named_direct_branch_targets": [
+        {
+          "address": "0xa8fc",
+          "target": "0x6d4638",
+          "call": "BL",
+          "symbol": "_memcpy",
+          "via_indirect_symbol_stub": true
+        },
+        {
+          "address": "0xa908",
+          "target": "0xa638",
+          "call": "BL",
+          "symbol": [
+            "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLV4bodyQrvg"
+          ],
+          "via_indirect_symbol_stub": false
+        }
+      ]
+    },
+    {
+      "function": [
+        "_$s20InternalFlutterSwift20TranslateContentView33_F1C3048F74F4B47354D8C7308A07E04DLLV0C2UI0F0AA4BodyAeFP_AHWT"
+      ],
+      "address": "0xad3c",
+      "end": "0xad4c",
+      "named_direct_branch_targets": [
+        {
+          "address": "0xad48",
+          "target": "0x6d46e0",
+          "call": "B",
+          "symbol": "_swift_getOpaqueTypeConformance",
+          "via_indirect_symbol_stub": true
+        }
+      ]
+    }
+  ]
+}

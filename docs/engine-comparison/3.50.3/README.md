@@ -7,3 +7,7 @@
 The lab hybrid contains a genuine Mac-compiled Translation TU and remaining Linux-generated objects. Strict link success does not imply the pure-current route is solved or that system Translation or physical GPU works.
 
 **P0 static failure:** [actual engine machine-code feature string and App snapshot mode](methods/snapshot-mode.json) prove that the old candidate runtime uses release while the AOT snapshot requires product. Do not spend physical-device time on these historical baseline IPAs before corrected PRODUCT-mode candidates are available. This is a measured static mismatch, not an observed iPhone crash.
+
+## Pure Linux Translation research frontier
+
+[Independent actual symbolic call path, Apple-local numerical ABI reference and self-owned Linux x86/ARM64 adapter controls](translation-abi-frontier/README.md). [Flattened/AnyView public expression static reference](translation-abi-frontier/methods/mac-flattened-public-reference-facts.json) eliminates ten custom View witness dependencies; [remaining exact contract](translation-abi-frontier/components/minimum-contract.md) is not yet satisfied. No authentic pure-Linux Translation target or device compatibility claim.
