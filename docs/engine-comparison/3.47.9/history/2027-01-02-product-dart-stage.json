@@ -168,6 +168,63 @@
         }
       ],
       "next": "repair exact public Darwin C declaration linkage only; retain original r1 stage; narrow 3-object relink"
+    },
+    {
+      "run": 53253703858,
+      "kind": "three measured C-linkage repair builds",
+      "conclusion": "success",
+      "verified_targets": 3,
+      "actual_native_import_delta_only": true,
+      "artifacts": [
+        {
+          "artifact": 18447588329,
+          "sha256": "caa61f010d70469db05017d2c0271526fbeda271f1c94c30f8f71d0bc3a43efa",
+          "native_sha256": "1db3d80be1c65c4749b47ff11e8a9ef0fde2a47e65dd7781769439753573762b"
+        },
+        {
+          "artifact": 18447128225,
+          "sha256": "825850e72408c2c7e4e7399d76c39738901bf225135caab2c8640e14aea74497",
+          "native_sha256": "68262ed7c80b8ef6dd24cfff2d037b5570945d607848ea3f4fc3247fec6d9d43"
+        },
+        {
+          "artifact": 18447527577,
+          "sha256": "054c7cbe018953e4069a915d2ef6e0796da9e0de47d83d63af393b54ce874f9f",
+          "native_sha256": "72a9d0e15208cf03101182cbb3acaeb1c7b8f19bb6af11cdd86af91a6ce18985"
+        }
+      ]
+    },
+    {
+      "run": 53254020897,
+      "job": 164917600136,
+      "artifact": 18447848141,
+      "artifact_bytes": 12389633,
+      "artifact_sha256": "7becfa4bf9b459b98b566176c92de48dd40c79b00128323dc64d36643fe39d37",
+      "kind": "actual coherent native PRODUCT strict link with three exact ABI repairs and corrected Metal framing",
+      "conclusion": "success",
+      "production_inputs": 3030,
+      "fresh_objects": 630,
+      "audited_reuse_objects": 2400,
+      "unresolved": 0,
+      "other_errors": 0,
+      "ld64_elapsed_s": 0.421,
+      "peak_memory_mb": 846,
+      "required_public_abi": 57,
+      "total_exports": 254,
+      "dynamic_imports": 924,
+      "actual_feature_literal": "product",
+      "features_string_va": "0x5dd198",
+      "add_string_va": "0x5b10b0",
+      "first_bl": "0x5dd1c8",
+      "product_literal_va": "0x74767c",
+      "class_table_four_column_symbols": 3,
+      "class_table_six_column_symbols": 0,
+      "shader_data_and_lengths_verified": 3,
+      "framework_members_verified": 29,
+      "dylib_bytes": 16033016,
+      "dylib_sha256": "7a0ec59704ff455ed056fb935dc6ed07a24f14cd3ec19d9a506661de285dfad3",
+      "framework_tar_bytes": 5429678,
+      "framework_tar_sha256": "ee04da6d24fa3a244919d448a6eb4687e5daa50003063e974a7d8f7198256f63",
+      "full_aot_feature_match_pending": true
     }
   ],
   "release": {
@@ -180,9 +237,9 @@
     "public_download_verification": true
   },
   "limitations": [
-    "Not a complete Flutter.framework or IPA",
-    "No physical runtime or Metal result",
-    "Do not mix non-PRODUCT VM input with new objects",
-    "Coherent full link with corrected shader inputs; exact full AOT feature compatibility and physical iPhone runtime pending."
+    "Complete strict-linked PRODUCT Framework now verified; no new IPA or public final candidate yet",
+    "Full conditional AOT feature string matching still pending; first product literal alone insufficient",
+    "No physical device runtime or Metal GPU result",
+    "Original non-PRODUCT r1 controls and AOT stage remain unchanged; updated os_macos object is an independently tracked direct VM input"
   ]
 }
