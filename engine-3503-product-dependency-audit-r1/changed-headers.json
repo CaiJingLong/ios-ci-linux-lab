@@ -1,0 +1,44 @@
+{
+  "io8": [
+    "copyfile.h",
+    "fcntl.h",
+    "limits.h",
+    "netinet/in.h",
+    "signal.h",
+    "sys/ioctl.h",
+    "sys/mman.h",
+    "sys/socket.h",
+    "sys/stat.h",
+    "sys/types.h",
+    "utime.h"
+  ],
+  "thread": [
+    "mach/mach_traps.h",
+    "mach/mach_types.h",
+    "mach/mach_voucher_types.h",
+    "mach/std_types.h",
+    "mach/time_value.h",
+    "mach/vm_purgable.h",
+    "machine/_types.h",
+    "sys/_endian.h",
+    "sys/_pthread/_pthread_types.h",
+    "sys/_types.h",
+    "sys/_types/_uuid_t.h",
+    "sys/cdefs.h",
+    "sys/errno.h"
+  ],
+  "security": [
+    "Availability.h",
+    "AvailabilityInternal.h",
+    "AvailabilityInternalLegacy.h",
+    "AvailabilityMacros.h",
+    "AvailabilityVersions.h",
+    "CFArray.h",
+    "CFBase.h",
+    "SecBase.h",
+    "SecCertificate.h",
+    "SecPolicy.h",
+    "SecTrust.h",
+    "os/availability.h"
+  ]
+}
