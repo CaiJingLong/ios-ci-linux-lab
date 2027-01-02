@@ -7,7 +7,11 @@ for part in re.split(r'(?m)^Load command \d+\s*$',data):
  name=re.search(r'(?m)^\s*name (.+?) \(offset \d+\)',part);curr=re.search(r'(?m)^\s*current version (\S+)',part);compat=re.search(r'(?m)^\s*compatibility version (\S+)',part)
  assert name and curr and compat
  install=name[1];base=install.rsplit('/',1)[-1].removesuffix('.dylib')
+ # Darwin nm displays libobjc/libSystem/libc++ without actual install-name suffix.
+ aliases={'libobjc.A':'libobjc','libSystem.B':'libSystem','libc++.1':'libc++'}
+ base=aliases.get(base,base)
  loads.append({'command':cmd[1],'install_name':install,'provider_basename':base,'current_version':curr[1],'compatibility_version':compat[1],'weak_load':cmd[1]=='LC_LOAD_WEAK_DYLIB'})
+(out/'actual-load-commands.json').write_text(json.dumps(loads,indent=2)+'\n')
 mapping={x['provider_basename']:x for x in loads};assert len(mapping)==len(loads)
 symbols=[]
 for l in (w/'nm').read_text().splitlines():
