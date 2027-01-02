@@ -1,0 +1,60 @@
+{
+  "Framework": {
+    "actual": {
+      "bytes": 5991161,
+      "sha256": "e14d02a4ed22fd9796c89b2945142c65b65df96cc6baa356ed7fb7d75a5ab27f"
+    },
+    "all_nonruntime_recipe_members_exact": true,
+    "byte_exact": false,
+    "gzip_header_mtime_actual": 1798885537,
+    "gzip_header_mtime_published": 1798875162,
+    "published": {
+      "bytes": 5991161,
+      "sha256": "2c56eeebd29ccdd3afe105d7bb867af0c2354b43404181f093a1201e93844875"
+    },
+    "tar_payload_exact": true
+  },
+  "actual_candidate": {
+    "bytes": 17586744,
+    "sha256": "ac1655f69c661e9b468ef26912249a548aebacaeb98b6dcd535d2739eb6f0fe9",
+    "uuid": "4C4C44D7-5555-3144-A117-CBA8D10E189F"
+  },
+  "actual_native_feature_proof": true,
+  "candidate_byte_exact": true,
+  "ordinary_ipa": {
+    "actual": {
+      "bytes": 6996803,
+      "sha256": "accc5d15eeee67b4d3293680905a44c7d1f52b48483d506877479d22d5a32ca6"
+    },
+    "all_15_nonruntime_bytes_modes_exact": true,
+    "byte_exact": true,
+    "published": {
+      "bytes": 6996803,
+      "sha256": "accc5d15eeee67b4d3293680905a44c7d1f52b48483d506877479d22d5a32ca6"
+    },
+    "runtime_produced_by_replay": true
+  },
+  "original_translation_template_sha256": "9c7fea9115d522224a1529c3be20b73e3fd81607aa4c32dc25e09d7871c7e534",
+  "physical_runtime_verified": false,
+  "published_reference": {
+    "bytes": 17586744,
+    "sha256": "ac1655f69c661e9b468ef26912249a548aebacaeb98b6dcd535d2739eb6f0fe9",
+    "uuid": "4C4C44D7-5555-3144-A117-CBA8D10E189F"
+  },
+  "scope": "Actual fresh Linux strict Native candidate packaged again from exact public resource members; original pure binary used ONLY for comparison; no SDK/Actions/cache inputs",
+  "section_differences": {},
+  "source_recipe_commit": "14cc118949c1c3ecdf43e86e3c84c7d0892ab869",
+  "translation_ipa": {
+    "actual": {
+      "bytes": 7093846,
+      "sha256": "be7f08566a3487eaf528c3b3f9c269a12f2db68d9581ad8eaf9e9cb9e748082c"
+    },
+    "all_15_nonruntime_bytes_modes_exact": true,
+    "byte_exact": true,
+    "published": {
+      "bytes": 7093846,
+      "sha256": "be7f08566a3487eaf528c3b3f9c269a12f2db68d9581ad8eaf9e9cb9e748082c"
+    },
+    "runtime_produced_by_replay": true
+  }
+}

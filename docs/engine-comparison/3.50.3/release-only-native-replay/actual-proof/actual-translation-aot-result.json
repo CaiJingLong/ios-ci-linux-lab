@@ -1,0 +1,39 @@
+{
+  "actual_AOT_instruction_count": 102,
+  "actual_AOT_token_count": 10,
+  "actual_JIT_different_negative_control": true,
+  "actual_app_aot_snapshot_kind": 2,
+  "actual_app_feature_string": "product no-asan no-msan no-tsan no-shared_data no-code_comments no-dwarf_stack_traces arm64 ios no-compressed-pointers",
+  "actual_isolate_group_nonnull_or_runtime_flag_mutations_tested": false,
+  "actual_linked_AOT_default_path_observed_feature_string": "product no-asan no-msan no-tsan no-shared_data no-code_comments no-dwarf_stack_traces arm64 ios no-compressed-pointers",
+  "actual_linked_default_flag_memory_reads": [
+    {
+      "actual_bytes_hex": "00",
+      "function_instruction_va": "0x6c5cd0",
+      "image_va": "0xa77eab",
+      "source_mapping": "zero-fill Mach-O segment",
+      "symbol": "__ZN4dart29FLAG_experimental_shared_dataE"
+    },
+    {
+      "actual_bytes_hex": "00",
+      "function_instruction_va": "0x6c5e58",
+      "image_va": "0xa77e22",
+      "source_mapping": "zero-fill Mach-O segment",
+      "symbol": "__ZN4dart18FLAG_code_commentsE"
+    },
+    {
+      "actual_bytes_hex": "00",
+      "function_instruction_va": "0x6c5e88",
+      "image_va": "0xa77e23",
+      "source_mapping": "zero-fill Mach-O segment",
+      "symbol": "__ZN4dart28FLAG_dwarf_stack_traces_modeE"
+    }
+  ],
+  "candidate_sha256": "ac1655f69c661e9b468ef26912249a548aebacaeb98b6dcd535d2739eb6f0fe9",
+  "diagnostic_scope": "actual linked ARM64 feature-function branch path executed, null-isolate-group default flags from original mapped image; intercept text-buffer management calls only to observe actual arguments, not runtime buffer implementation; no Apple system, SDK or device behavior",
+  "emulator_version": "2.1.4",
+  "exact_bytes_equal": true,
+  "original_app_sha256": "d76be34a2eef5a70590f29be72184b5d574766550f686b1c77ffc62f092a7b22",
+  "physical_runtime_verified": false,
+  "snapshot_version": "6b959e9909a17b8e29b0663a6d99e646"
+}

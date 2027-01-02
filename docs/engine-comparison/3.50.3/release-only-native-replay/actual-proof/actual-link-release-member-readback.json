@@ -1,0 +1,576 @@
+{
+  "scope": "Public Release assets original exact members only; never Actions download or cache",
+  "source_manifest_sha256": "402431d5e37a9654c74fcd015c9b8ea6ccbe1047b97a1510072cd7493879b909",
+  "delta_sha256": "b4b3b1dfa493cfb7b6eedcc81ede83e59bf4e203b307562b2621a56ecb6fc8b5",
+  "fetched_assets": [
+    {
+      "tag": "lab-engine-v3.50.3-pure-linux-product-native-replay-inputs-r1",
+      "asset": "release-only-input-inventory.json",
+      "sha256": "402431d5e37a9654c74fcd015c9b8ea6ccbe1047b97a1510072cd7493879b909",
+      "bytes": 39926
+    },
+    {
+      "tag": "lab-engine-v3.50.3-pure-linux-product-native-replay-inputs-r1",
+      "asset": "flutter3503-product-pure-linux-replay-delta-r1.tar.gz",
+      "sha256": "b4b3b1dfa493cfb7b6eedcc81ede83e59bf4e203b307562b2621a56ecb6fc8b5",
+      "bytes": 2494642
+    },
+    {
+      "tag": "lab-engine-v3.50.3-pure-linux-product-cabi-overlay-r1",
+      "asset": "cabi-source-receipts.zip",
+      "sha256": "3084a5c289bfeb39f5fe172fc8a96ef16169b5f0330e42715a8557c7b2616c33",
+      "bytes": 11523
+    },
+    {
+      "tag": "lab-engine-v3.50.3-pure-linux-product-cabi-overlay-r1",
+      "asset": "product-six-target-cabi-overlay.tar.gz",
+      "sha256": "054c96a4ddb6b53e451eb808173b574de4fce8440cd608df54b2b3c3e06b8232",
+      "bytes": 1238923
+    },
+    {
+      "tag": "lab-engine-v3.50.3-hybrid-product-framework-r2",
+      "asset": "native-product-diagnostic-receipts.zip",
+      "sha256": "ba1fbd5a6f8ba7b3eab28c20548cd98d87508455ee84b9e09bc9b94bd890cdae",
+      "bytes": 470128
+    }
+  ],
+  "actual_member_reads": [
+    {
+      "logical_member": "18446520965:product-io-receipt.json",
+      "sha256": "b2d16d3e09416569f9fc72f3dcf6343b9655f982df49cb9e10172d48a0b4571f",
+      "bytes": 35589,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18446520965/product-io-receipt.json"
+      }
+    },
+    {
+      "logical_member": "18446520965:product-io-targets.tar.gz",
+      "sha256": "bdc931c8463373819d6384203360c27b1046efd5b19bbc9c668660c1f86f8e31",
+      "bytes": 1615033,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18446520965/product-io-targets.tar.gz"
+      }
+    },
+    {
+      "logical_member": "18447026410:product-io-receipt.json",
+      "sha256": "137cc8a88b52635677eef4d1df9854b9ef2a86471758d29550c50f500774da4e",
+      "bytes": 3056,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18447026410/product-io-receipt.json"
+      }
+    },
+    {
+      "logical_member": "18447026410:product-io-targets.tar.gz",
+      "sha256": "310d2e9725058c19793b6b0e6f0d45abb32afbece3daf76744d4e0cc1882729a",
+      "bytes": 508519,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18447026410/product-io-targets.tar.gz"
+      }
+    },
+    {
+      "logical_member": "18446122755:product-io-receipt.json",
+      "sha256": "9afd6a8449030680f024ac42b92f70c52d6dd8623f247fea3a04dc465284a4f0",
+      "bytes": 742,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18446122755/product-io-receipt.json"
+      }
+    },
+    {
+      "logical_member": "18446122755:product-io-targets.tar.gz",
+      "sha256": "08100faa14782c69bbdfa37404dd270f1d7f1efdfd8d6d9c1c34ac701f818ba0",
+      "bytes": 67066,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18446122755/product-io-targets.tar.gz"
+      }
+    },
+    {
+      "logical_member": "18447280614:product-io-receipt.json",
+      "sha256": "e8cb68ca7e60ee3bf640e3f0b54ee4faa1e2bfdb2fc0363f2fd2cc1b43ab207b",
+      "bytes": 724,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18447280614/product-io-receipt.json"
+      }
+    },
+    {
+      "logical_member": "18447280614:product-io-targets.tar.gz",
+      "sha256": "b9ab7bbc4a60c3be27ae0b7384c6ae4a27315320a02ca397cd67e246954f3729",
+      "bytes": 12570,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18447280614/product-io-targets.tar.gz"
+      }
+    },
+    {
+      "logical_member": "18449241637:cabi-receipt.json",
+      "sha256": "2503e86c90776acf3a2d8561fd933c6747b4969f5cfd0ca54c6c322a55e1f9af",
+      "bytes": 8634,
+      "source": {
+        "asset": "cabi-source-receipts.zip",
+        "asset_bytes": 11523,
+        "asset_sha256": "3084a5c289bfeb39f5fe172fc8a96ef16169b5f0330e42715a8557c7b2616c33",
+        "format": "zip",
+        "kind": "release",
+        "member": "cabi_live/cabi-receipt.json",
+        "tag": "lab-engine-v3.50.3-pure-linux-product-cabi-overlay-r1"
+      }
+    },
+    {
+      "logical_member": "18449241637:cabi-objects.tar.gz:obj/flutter/third_party/dart/runtime/bin/libdart_builtin.fdutils_macos.o",
+      "sha256": "550653a9edcf8c0da7fd69ebfdacdcd5de302aff2764ff197b625e8a6ff079f7",
+      "bytes": 22128,
+      "source": {
+        "asset": "product-six-target-cabi-overlay.tar.gz",
+        "asset_bytes": 1238923,
+        "asset_sha256": "054c96a4ddb6b53e451eb808173b574de4fce8440cd608df54b2b3c3e06b8232",
+        "format": "tar",
+        "kind": "release",
+        "member": "obj/flutter/third_party/dart/runtime/bin/libdart_builtin.fdutils_macos.o",
+        "tag": "lab-engine-v3.50.3-pure-linux-product-cabi-overlay-r1"
+      }
+    },
+    {
+      "logical_member": "18449241637:cabi-objects.tar.gz:native/obj/flutter/third_party/dart/runtime/bin/libdart_builtin.fdutils_macos.o",
+      "sha256": "a29cb5534fbf78db9017162f4a128da86dd165224e92c6b0d2540dfd68d05c5c",
+      "bytes": 19872,
+      "source": {
+        "asset": "product-six-target-cabi-overlay.tar.gz",
+        "asset_bytes": 1238923,
+        "asset_sha256": "054c96a4ddb6b53e451eb808173b574de4fce8440cd608df54b2b3c3e06b8232",
+        "format": "tar",
+        "kind": "release",
+        "member": "native/obj/flutter/third_party/dart/runtime/bin/libdart_builtin.fdutils_macos.o",
+        "tag": "lab-engine-v3.50.3-pure-linux-product-cabi-overlay-r1"
+      }
+    },
+    {
+      "logical_member": "18449241637:cabi-objects.tar.gz:obj/flutter/third_party/dart/runtime/bin/libdart_builtin.file_macos.o",
+      "sha256": "dac7cfa033f1bf8173a0fa685dce6ad15f762e4dabde76df793a211d188d4b87",
+      "bytes": 147216,
+      "source": {
+        "asset": "product-six-target-cabi-overlay.tar.gz",
+        "asset_bytes": 1238923,
+        "asset_sha256": "054c96a4ddb6b53e451eb808173b574de4fce8440cd608df54b2b3c3e06b8232",
+        "format": "tar",
+        "kind": "release",
+        "member": "obj/flutter/third_party/dart/runtime/bin/libdart_builtin.file_macos.o",
+        "tag": "lab-engine-v3.50.3-pure-linux-product-cabi-overlay-r1"
+      }
+    },
+    {
+      "logical_member": "18449241637:cabi-objects.tar.gz:native/obj/flutter/third_party/dart/runtime/bin/libdart_builtin.file_macos.o",
+      "sha256": "88b8e42aedfe13ab78ede3dfe06110b306d3a8420beee4a7f8c259bcce8bf2b8",
+      "bytes": 128264,
+      "source": {
+        "asset": "product-six-target-cabi-overlay.tar.gz",
+        "asset_bytes": 1238923,
+        "asset_sha256": "054c96a4ddb6b53e451eb808173b574de4fce8440cd608df54b2b3c3e06b8232",
+        "format": "tar",
+        "kind": "release",
+        "member": "native/obj/flutter/third_party/dart/runtime/bin/libdart_builtin.file_macos.o",
+        "tag": "lab-engine-v3.50.3-pure-linux-product-cabi-overlay-r1"
+      }
+    },
+    {
+      "logical_member": "18449241637:cabi-objects.tar.gz:obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.os_macos.o",
+      "sha256": "8d45d20bfc94e5ae8ab87ceaf2442a99cdcd55581f14a1debb6d66f5e7bfef0f",
+      "bytes": 1602096,
+      "source": {
+        "asset": "product-six-target-cabi-overlay.tar.gz",
+        "asset_bytes": 1238923,
+        "asset_sha256": "054c96a4ddb6b53e451eb808173b574de4fce8440cd608df54b2b3c3e06b8232",
+        "format": "tar",
+        "kind": "release",
+        "member": "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.os_macos.o",
+        "tag": "lab-engine-v3.50.3-pure-linux-product-cabi-overlay-r1"
+      }
+    },
+    {
+      "logical_member": "18449241637:cabi-objects.tar.gz:native/obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.os_macos.o",
+      "sha256": "a5fe650ec8bd01f8da697fb9f327cd26cbc68d36030e8cad5bc299da14e0b554",
+      "bytes": 1183608,
+      "source": {
+        "asset": "product-six-target-cabi-overlay.tar.gz",
+        "asset_bytes": 1238923,
+        "asset_sha256": "054c96a4ddb6b53e451eb808173b574de4fce8440cd608df54b2b3c3e06b8232",
+        "format": "tar",
+        "kind": "release",
+        "member": "native/obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.os_macos.o",
+        "tag": "lab-engine-v3.50.3-pure-linux-product-cabi-overlay-r1"
+      }
+    },
+    {
+      "logical_member": "18449241637:cabi-objects.tar.gz:obj/flutter/third_party/icu/source/common/icuuc.umapfile.o",
+      "sha256": "37d20db64aefe1f75cb744f36b06a2d91473f8bb37510e618429d5936f3ec8b4",
+      "bytes": 20752,
+      "source": {
+        "asset": "product-six-target-cabi-overlay.tar.gz",
+        "asset_bytes": 1238923,
+        "asset_sha256": "054c96a4ddb6b53e451eb808173b574de4fce8440cd608df54b2b3c3e06b8232",
+        "format": "tar",
+        "kind": "release",
+        "member": "obj/flutter/third_party/icu/source/common/icuuc.umapfile.o",
+        "tag": "lab-engine-v3.50.3-pure-linux-product-cabi-overlay-r1"
+      }
+    },
+    {
+      "logical_member": "18449241637:cabi-objects.tar.gz:native/obj/flutter/third_party/icu/source/common/icuuc.umapfile.o",
+      "sha256": "4aae4ad23a4155d281eef02da7895da7cd6378a62422883a811ebf19f172ddaa",
+      "bytes": 16216,
+      "source": {
+        "asset": "product-six-target-cabi-overlay.tar.gz",
+        "asset_bytes": 1238923,
+        "asset_sha256": "054c96a4ddb6b53e451eb808173b574de4fce8440cd608df54b2b3c3e06b8232",
+        "format": "tar",
+        "kind": "release",
+        "member": "native/obj/flutter/third_party/icu/source/common/icuuc.umapfile.o",
+        "tag": "lab-engine-v3.50.3-pure-linux-product-cabi-overlay-r1"
+      }
+    },
+    {
+      "logical_member": "18448932100:cabi-receipt.json",
+      "sha256": "707e19ee91c9fafbc18ebc9c956f54dc44bcf75bfe2fb1364c4044f1199e8f75",
+      "bytes": 4312,
+      "source": {
+        "asset": "cabi-source-receipts.zip",
+        "asset_bytes": 11523,
+        "asset_sha256": "3084a5c289bfeb39f5fe172fc8a96ef16169b5f0330e42715a8557c7b2616c33",
+        "format": "zip",
+        "kind": "release",
+        "member": "cabi_dormant/cabi-receipt.json",
+        "tag": "lab-engine-v3.50.3-pure-linux-product-cabi-overlay-r1"
+      }
+    },
+    {
+      "logical_member": "18448932100:cabi-objects.tar.gz:obj/flutter/third_party/dart/runtime/bin/common_embedder_dart_io.platform_macos.o",
+      "sha256": "96e6196e20a4933fd90f502bd0df7ed97739d219bc22ecf33fa4ac1ae89de1b6",
+      "bytes": 126784,
+      "source": {
+        "asset": "product-six-target-cabi-overlay.tar.gz",
+        "asset_bytes": 1238923,
+        "asset_sha256": "054c96a4ddb6b53e451eb808173b574de4fce8440cd608df54b2b3c3e06b8232",
+        "format": "tar",
+        "kind": "release",
+        "member": "obj/flutter/third_party/dart/runtime/bin/common_embedder_dart_io.platform_macos.o",
+        "tag": "lab-engine-v3.50.3-pure-linux-product-cabi-overlay-r1"
+      }
+    },
+    {
+      "logical_member": "18448932100:cabi-objects.tar.gz:native/obj/flutter/third_party/dart/runtime/bin/common_embedder_dart_io.platform_macos.o",
+      "sha256": "e0b9fc4537355c82465a12773957863f55f311566f680ec95d056a7bb06b0d68",
+      "bytes": 97120,
+      "source": {
+        "asset": "product-six-target-cabi-overlay.tar.gz",
+        "asset_bytes": 1238923,
+        "asset_sha256": "054c96a4ddb6b53e451eb808173b574de4fce8440cd608df54b2b3c3e06b8232",
+        "format": "tar",
+        "kind": "release",
+        "member": "native/obj/flutter/third_party/dart/runtime/bin/common_embedder_dart_io.platform_macos.o",
+        "tag": "lab-engine-v3.50.3-pure-linux-product-cabi-overlay-r1"
+      }
+    },
+    {
+      "logical_member": "18448932100:cabi-objects.tar.gz:obj/flutter/third_party/icu/source/common/icuuc.putil.o",
+      "sha256": "08b1177f36ca79f6ebb3c4a891170b8137c4665573d601073c7601d0128d9f54",
+      "bytes": 254016,
+      "source": {
+        "asset": "product-six-target-cabi-overlay.tar.gz",
+        "asset_bytes": 1238923,
+        "asset_sha256": "054c96a4ddb6b53e451eb808173b574de4fce8440cd608df54b2b3c3e06b8232",
+        "format": "tar",
+        "kind": "release",
+        "member": "obj/flutter/third_party/icu/source/common/icuuc.putil.o",
+        "tag": "lab-engine-v3.50.3-pure-linux-product-cabi-overlay-r1"
+      }
+    },
+    {
+      "logical_member": "18448932100:cabi-objects.tar.gz:native/obj/flutter/third_party/icu/source/common/icuuc.putil.o",
+      "sha256": "2aeb2de517c9410d96e87f548a68a0c9a80d0094b5c6b011e78d5985537f6cf1",
+      "bytes": 198096,
+      "source": {
+        "asset": "product-six-target-cabi-overlay.tar.gz",
+        "asset_bytes": 1238923,
+        "asset_sha256": "054c96a4ddb6b53e451eb808173b574de4fce8440cd608df54b2b3c3e06b8232",
+        "format": "tar",
+        "kind": "release",
+        "member": "native/obj/flutter/third_party/icu/source/common/icuuc.putil.o",
+        "tag": "lab-engine-v3.50.3-pure-linux-product-cabi-overlay-r1"
+      }
+    },
+    {
+      "logical_member": "18449730809:native-selection-receipt.json",
+      "sha256": "5639e91d6acd2aa22ebd25b8b07ad235843152cf47a410058892b5c7a91e6e50",
+      "bytes": 1019169,
+      "source": {
+        "asset": "native-product-diagnostic-receipts.zip",
+        "asset_bytes": 470128,
+        "asset_sha256": "ba1fbd5a6f8ba7b3eab28c20548cd98d87508455ee84b9e09bc9b94bd890cdae",
+        "format": "zip",
+        "kind": "release",
+        "member": "link/native-selection-receipt.json",
+        "tag": "lab-engine-v3.50.3-hybrid-product-framework-r2"
+      }
+    },
+    {
+      "logical_member": "18449730809:native-link-receipt.json",
+      "sha256": "61f89ac29998472b00a5b5ed06b94d397c931380d8c7b6ecbd5d8aa97d3532c7",
+      "bytes": 9936,
+      "source": {
+        "asset": "native-product-diagnostic-receipts.zip",
+        "asset_bytes": 470128,
+        "asset_sha256": "ba1fbd5a6f8ba7b3eab28c20548cd98d87508455ee84b9e09bc9b94bd890cdae",
+        "format": "zip",
+        "kind": "release",
+        "member": "link/native-link-receipt.json",
+        "tag": "lab-engine-v3.50.3-hybrid-product-framework-r2"
+      }
+    },
+    {
+      "logical_member": "18449730809:native-feature-proof/result.json",
+      "sha256": "9988b3f163391827780fbe5d698e95f6879384bb174982e5c55182558900d1cd",
+      "bytes": 1936,
+      "source": {
+        "asset": "native-product-diagnostic-receipts.zip",
+        "asset_bytes": 470128,
+        "asset_sha256": "ba1fbd5a6f8ba7b3eab28c20548cd98d87508455ee84b9e09bc9b94bd890cdae",
+        "format": "zip",
+        "kind": "release",
+        "member": "link/native-feature-proof/result.json",
+        "tag": "lab-engine-v3.50.3-hybrid-product-framework-r2"
+      }
+    },
+    {
+      "logical_member": "18379292020:FlutterConnectionCollection.o",
+      "sha256": "dfa3458610dcc136a072963f4b2ac2b8ca00971d0790fbba3571fafab2a34ecd",
+      "bytes": 8800,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18379292020/FlutterConnectionCollection.o"
+      }
+    },
+    {
+      "logical_member": "18378289424:UIPressProxy.o",
+      "sha256": "b7859fc9c844e2af27b8f8a4b73c731c3df082080e85ca194760c4ada73ad5e9",
+      "bytes": 14680,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18378289424/UIPressProxy.o"
+      }
+    },
+    {
+      "logical_member": "18451814297:wrapper-object-facts.json",
+      "sha256": "90df6e29e54816a8966f5714064890359ff620b6a927a29af9b2c6a06c7ba1a4",
+      "bytes": 13355,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18451814297/wrapper-object-facts.json"
+      }
+    },
+    {
+      "logical_member": "18451144314:result.txt",
+      "sha256": "d045898bc3079fba9a5a8bc77af53c44c9e19f8dcbc1747d0ca28b73f0e2bfa1",
+      "bytes": 87,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18451144314/result.txt"
+      }
+    },
+    {
+      "logical_member": "18451144314:negative-link.txt",
+      "sha256": "f02e74f7255a8c4421b44fa840b386a4fc6f99b846ab99999eb85b7f50b1f601",
+      "bytes": 35,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18451144314/negative-link.txt"
+      }
+    },
+    {
+      "logical_member": "18451144314:input-verification.txt",
+      "sha256": "3f585d25714bb425dabdc174a7caec01e0092a7927ab84033fb22c8bae9ba706",
+      "bytes": 77,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18451144314/input-verification.txt"
+      }
+    },
+    {
+      "logical_member": "18451144314:linked-digest.txt",
+      "sha256": "781d778897a213b54dc8d3a1dad54cfb1c6c5976385dac5bbbf8c5ebf67f96b3",
+      "bytes": 65,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18451144314/linked-digest.txt"
+      }
+    },
+    {
+      "logical_member": "18451814297:expression.o",
+      "sha256": "dda376c5efd0e007919112f46548136cc09ce3673aef88eb3002c913d20d38ed",
+      "bytes": 5192,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18451814297/expression.o"
+      }
+    },
+    {
+      "logical_member": "18451814297:allocator.o",
+      "sha256": "f0709f982ae3e8ec7109676d76e906d0bd31e68221cc8c7e797f95c480616637",
+      "bytes": 1232,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18451814297/allocator.o"
+      }
+    },
+    {
+      "logical_member": "18451814297:bridge.o",
+      "sha256": "5affd8a1f06b5af0240d41324478f6a115a81a78734be1ba8d0863d7aa0f6ff6",
+      "bytes": 10336,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18451814297/bridge.o"
+      }
+    },
+    {
+      "logical_member": "18451814297:adapter.o",
+      "sha256": "3258cacefd40aff5b2e9cf2f46bcf29167bdf95c1ecec1d249a2dd54d1011d1a",
+      "bytes": 1232,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18451814297/adapter.o"
+      }
+    },
+    {
+      "logical_member": "18451814297:controller.o",
+      "sha256": "4454568fe0e3901b38236d14483815cd3d64d61930f6f3641d4f0b61230a466a",
+      "bytes": 16048,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18451814297/controller.o"
+      }
+    },
+    {
+      "logical_member": "18446140555:generated-shader-framing-data/entity.o",
+      "sha256": "8b772a0bc25f21ddfcf64f5621fdbc54f3e428e6fa212d074d7c5ef85e502b52",
+      "bytes": 225664,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18446140555/generated-shader-framing-data/entity.o"
+      }
+    },
+    {
+      "logical_member": "18446140555:generated-shader-framing-data/entity.metallib",
+      "sha256": "a7110ca7d3d6ab0b4a5b9dc0263a631a0f666b69b8bee96ac97c2bf7d82170b2",
+      "bytes": 225117,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18446140555/generated-shader-framing-data/entity.metallib"
+      }
+    },
+    {
+      "logical_member": "18446140555:generated-shader-framing-data/modern.o",
+      "sha256": "472b35ed75fddb43111cb79103b00c8369b5c1a521077e6c3f048a7767b11d0a",
+      "bytes": 31504,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18446140555/generated-shader-framing-data/modern.o"
+      }
+    },
+    {
+      "logical_member": "18446140555:generated-shader-framing-data/modern.metallib",
+      "sha256": "61eca254c9bf3724eb414085af92ad848a8bb8a5ce18d136d6127a73de7d5ee4",
+      "bytes": 30954,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18446140555/generated-shader-framing-data/modern.metallib"
+      }
+    },
+    {
+      "logical_member": "18446140555:generated-shader-framing-data/framebuffer_blend.o",
+      "sha256": "16ee9fe9d8c98fdfeb2cc6c0679f32597f03ce559201183a59b1010b1eb3884e",
+      "bytes": 11560,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18446140555/generated-shader-framing-data/framebuffer_blend.o"
+      }
+    },
+    {
+      "logical_member": "18446140555:generated-shader-framing-data/framebuffer_blend.metallib",
+      "sha256": "262a6a329a15ee95c29dedf0f8426db8fce4d4b9ce09f88570674a11e9fd3381",
+      "bytes": 10992,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18446140555/generated-shader-framing-data/framebuffer_blend.metallib"
+      }
+    },
+    {
+      "logical_member": "18446140555:actual-selected-ax-selector-only-replacement.json",
+      "sha256": "624e522f27fb5659cd2d662da71d306c0bb66705dc66a719b8bd9c4627a2c776",
+      "bytes": 20873,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18446140555/actual-selected-ax-selector-only-replacement.json"
+      }
+    },
+    {
+      "logical_member": "18446140555:independent-provider-link-interfaces.json",
+      "sha256": "244006f8c716beb9d75e67d6faef9b09ea8328ee65cf585f980fd6e8a9974248",
+      "bytes": 8595189,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18446140555/independent-provider-link-interfaces.json"
+      }
+    },
+    {
+      "logical_member": "18446140555:strict-partial-summary.json",
+      "sha256": "2eae0e9462f15014746b24ee9400317861d6cd028ed21ed79c2195d6bae1d91a",
+      "bytes": 54941,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18446140555/strict-partial-summary.json"
+      }
+    },
+    {
+      "logical_member": "18451144314:linked-undefined.txt",
+      "sha256": "b600f8617cfd180e0157c5dcbb108fceaa63f6e931ed4c2c17922aa6691e9ae2",
+      "bytes": 9752,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18451144314/linked-undefined.txt"
+      }
+    },
+    {
+      "logical_member": "18451619324:provider-facts.json",
+      "sha256": "fcc4a2a09ef4e6a906c94509baadfb61200bb3426c453604ffe480c44fbffe5d",
+      "bytes": 40478,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18451619324/provider-facts.json"
+      }
+    },
+    {
+      "logical_member": "18451144314:linked-digest.txt",
+      "sha256": "781d778897a213b54dc8d3a1dad54cfb1c6c5976385dac5bbbf8c5ebf67f96b3",
+      "bytes": 65,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18451144314/linked-digest.txt"
+      }
+    },
+    {
+      "logical_member": "18446140555:raw-ir-batched-source-profile.actual-exports.txt",
+      "sha256": "d4dc53bba9154c0cd8cac46dd3649c0849bea4fe343d85f75b2c490ceaca1f7c",
+      "bytes": 19582,
+      "source": {
+        "kind": "delta",
+        "member": "artifacts/18446140555/raw-ir-batched-source-profile.actual-exports.txt"
+      }
+    }
+  ],
+  "no_actions_artifact_downloads": true,
+  "no_cache": true
+}

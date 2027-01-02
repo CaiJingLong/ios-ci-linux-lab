@@ -1,0 +1,15 @@
+{
+  "actual_header_hex": "f5f5dcdc9fb40500000000000200000000000000366239353965393930396131376238653239623036363361366439396536343670726f64756374206e6f2d6173616e206e6f2d6d73616e206e6f2d7473616e206e6f2d7368617265645f64617461206e6f2d636f64655f636f6d6d656e7473206e6f2d64776172665f737461636b5f7472616365732061726d363420696f73206e6f2d636f6d707265737365642d706f696e7465727300",
+  "app_binary_sha256": "d76be34a2eef5a70590f29be72184b5d574766550f686b1c77ffc62f092a7b22",
+  "app_path": "Payload/HybridFlutter.app/Frameworks/App.framework/App",
+  "features": "product no-asan no-msan no-tsan no-shared_data no-code_comments no-dwarf_stack_traces arm64 ios no-compressed-pointers",
+  "historical_original_ipa_sha256": "9c7fea9115d522224a1529c3be20b73e3fd81607aa4c32dc25e09d7871c7e534",
+  "magic": "0xdcdcf5f5",
+  "public_resource_template_ipa_sha256": "be7f08566a3487eaf528c3b3f9c269a12f2db68d9581ad8eaf9e9cb9e748082c",
+  "snapshot_kind": 2,
+  "snapshot_kind_name": "kFullAOT",
+  "snapshot_length_field": 373919,
+  "source_snapshot_kind_pin": "a1c36d80a694895d4174b7229251261d7d524d2d",
+  "version": "6b959e9909a17b8e29b0663a6d99e646",
+  "version_offset": 1163284
+}
