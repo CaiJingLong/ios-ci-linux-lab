@@ -1,0 +1,27 @@
+{
+  "all_42_names_and_sizes_equal": true,
+  "changed_byte_sections": [
+    "__DATA_CONST,__const",
+    "__TEXT,__const",
+    "__TEXT,__text"
+  ],
+  "changed_section_sizes": [],
+  "same_run_control_sha256": "1eed45cac5bf9c7457d28ce722790cef56923da461f4b36f39e07ab78fa0193a",
+  "changed_text_words": 262,
+  "immediate_masks_only": {
+    "ADD_-24": 245,
+    "ADD_-8": 4,
+    "ADD_-16": 4,
+    "ADD_plus_4072": 1,
+    "ADRP_page_-4096": 1,
+    "unsigned_load_store_scaled_immediate_-3": 7
+  },
+  "other_changed_text_words": 0,
+  "independent_archive_crc_and_package_hash_verified": true,
+  "framework_members": 29,
+  "changed_framework_members": [
+    "Flutter.framework/Flutter",
+    "README-DIAGNOSTIC.txt",
+    "diagnostic-package-manifest.json"
+  ]
+}

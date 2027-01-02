@@ -1,0 +1,83 @@
+{
+  "extension_comparison": {
+    "chain_imports": true,
+    "export_names": true,
+    "exports": true,
+    "load": true,
+    "sections": true,
+    "strings": true,
+    "undefs": true
+  },
+  "lab": {
+    "UUID": "4C4C4484-5555-3144-A113-2E94AF641BE8",
+    "build_version": [
+      [
+        2,
+        983040,
+        983040
+      ]
+    ],
+    "bytes": 18881520,
+    "install_name": [
+      "@rpath/Flutter.framework/Flutter"
+    ],
+    "sha": "607ae7e4f16e2b14c48b788c1127b8cd6617fe2784d612383170d0a65ca3168e"
+  },
+  "official": {
+    "UUID": "4C4C443D-5555-3144-A18A-DD06AD36C783",
+    "build_version": [
+      [
+        2,
+        983040,
+        1704448
+      ]
+    ],
+    "bytes": 9442672,
+    "install_name": [
+      "@rpath/Flutter.framework/Flutter"
+    ],
+    "sha": "7edde2cb037cba41063dbcb0713b7c092b06d9e4c75341ac16c8d2e728e31619"
+  },
+  "source_config": {
+    "app_control": {
+      "sha256": "229e6b7a3eb1cf5cb7b62e2f8e1e247a03016248d71a1ff6b19ed8956255d346",
+      "tag": "lab-engine-v3.50.3-hybrid-device-app-r1",
+      "url": "https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-hybrid-device-app-r1/HybridFlutter-unsigned.ipa"
+    },
+    "engine_revision": "95122026668d749d712dbdb069255e7385e5029f",
+    "lab": {
+      "archive_bytes": 6400615,
+      "archive_name": "hybrid-flutter-3.50.3-ios-arm64-typed-shader-ax-v3-diagnostic.tar.gz",
+      "archive_sha256": "5ad3311f9555bca78375bdbbf6dddc2b87ae254dc599aca409c67cc99a6056fe",
+      "framework_prefix": "Flutter.framework/",
+      "framework_sha256": "607ae7e4f16e2b14c48b788c1127b8cd6617fe2784d612383170d0a65ca3168e",
+      "members": {
+        "framework": "Flutter.framework/Flutter"
+      },
+      "producer_job": 164658647424,
+      "producer_run": 53172830306,
+      "profile": "Hybrid v3; genuine Translation object built on Mac only",
+      "tag": "lab-engine-v3.50.3-hybrid-framework-r1",
+      "url": "https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-hybrid-framework-r1/hybrid-flutter-3.50.3-ios-arm64-typed-shader-ax-v3-diagnostic.tar.gz"
+    },
+    "official": {
+      "archive_bytes": 133043966,
+      "archive_name": "official-3.50.3.zip",
+      "archive_sha256": "5abf16a0a11c722414637b7e0bf448c4bb81cbe648f041786b99a4eec9ce1bed",
+      "dsym_sha256": "30849bc29e9cf0ecf96d315b731f922b7470752b81c7da0cc51a21bad9cf05db",
+      "extension_sha256": "bc621bba42eae12a9c1364b00f090799a934e31213bb33c2de011492074281e3",
+      "framework_prefix": "Flutter.xcframework/ios-arm64/Flutter.framework/",
+      "framework_sha256": "7edde2cb037cba41063dbcb0713b7c092b06d9e4c75341ac16c8d2e728e31619",
+      "members": {
+        "dsym": "Flutter.xcframework/ios-arm64/dSYMs/Flutter.framework.dSYM/Contents/Resources/DWARF/Flutter",
+        "extension": "extension_safe/Flutter.xcframework/ios-arm64/Flutter.framework/Flutter",
+        "framework": "Flutter.xcframework/ios-arm64/Flutter.framework/Flutter"
+      },
+      "url": "https://storage.googleapis.com/flutter_infra_release/flutter/95122026668d749d712dbdb069255e7385e5029f/ios-release/artifacts.zip"
+    },
+    "schema": 1,
+    "target": "arm64-apple-ios15.0 device",
+    "version": "3.50.3"
+  },
+  "version": "3.50.3"
+}

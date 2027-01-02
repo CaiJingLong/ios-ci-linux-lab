@@ -1,0 +1,18 @@
+{
+  "ipa_sha256": "95548ca47b30b76498fe260213c783c758ca91cb2b48f4896dd03968af4362b4",
+  "engine_sha256": "cd95f7da464d5a08b16739f5b9ed3ed0d536fce88cd68dd102aa2b05f837b53c",
+  "app_sha256": "98b92e924ec6d850ab020fa0fbe716cb159ef02066478f55599d87c365662a38",
+  "features_function": "__ZN4dart4Dart14FeaturesStringEPNS_12IsolateGroupENS_8Snapshot4KindE",
+  "features_function_address": "0x5e2ef0",
+  "actual_engine_feature_literal": {
+    "instruction_address": "0x5e2f14",
+    "instruction_bytes": "610f00d0214c2291e0030091dd3bff97",
+    "literal_address": "0x7d0893",
+    "literal": "release",
+    "call_target": "0x5b1e94"
+  },
+  "actual_app_header_offset": "0xfc014",
+  "actual_app_header": "0451907c2eaa8467e848c0067bfe8ed4product no-asan no-msan no-tsan no-shared_data no-code_comments no-dwarf_stack_traces arm64 ios no-compressed-pointers",
+  "mode_match": false,
+  "physical_runtime_verified": false
+}

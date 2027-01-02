@@ -1,0 +1,43 @@
+name: Read-only Engine differential audit (not an acceptance gate)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['3.47.9', '3.50.3']
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Compare pinned framework and dSYM without rebuilding
+        env:
+          VERSION: ${{ matrix.version }}
+        run: |
+          set -euo pipefail
+          unset GH_TOKEN GITHUB_TOKEN
+          cfg="docs/engine-comparison/$VERSION/config.json"
+          cache="$RUNNER_TEMP/engine-comparison-inputs"
+          out="$RUNNER_TEMP/engine-comparison-output"
+          python3 docs/engine-comparison/tools/compare.py "$cfg" --cache "$cache" --out "$out"
+          python3 -m venv "$RUNNER_TEMP/comparison-venv"
+          "$RUNNER_TEMP/comparison-venv/bin/pip" install -r docs/engine-comparison/tools/requirements.txt
+          "$RUNNER_TEMP/comparison-venv/bin/python" docs/engine-comparison/tools/dwarf_source_map.py "$cache/$VERSION-official-dsym.macho" "$out/internal-symbols.json" "$out/official-only-code-source-map.json"
+          url="$(jq -r .app_control.url "$cfg")"
+          curl -fLsS --retry 2 --max-time 120 "$url" -o "$cache/control.ipa"
+          python3 docs/engine-comparison/tools/snapshot_gate.py "$cache/control.ipa" --ipa-sha256 "$(jq -r .app_control.sha256 "$cfg")" --engine-sha256 "$(jq -r .lab.framework_sha256 "$cfg")" --output "$out/snapshot-mode.json"
+          # The historical baseline mismatch is an audit finding, not a pass.
+          jq '{mode_match, physical_runtime_verified}' "$out/snapshot-mode.json"
+      - name: Save only comparison receipts, no official binary or dSYM
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: framework-audit-${{ matrix.version }}
+          path: ${{ runner.temp }}/engine-comparison-output/*.json
+          if-no-files-found: error
+          retention-days: 30

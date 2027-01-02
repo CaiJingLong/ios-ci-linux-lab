@@ -1,5 +1,7 @@
 # Local iPhone acceptance: use the immutable r1 IPA releases
 
+**2027-01-02 12:22 UTC+8 — IMPORTANT static acceptance correction:** [official-vs-lab differential audit](docs/engine-comparison/README.md) directly compared both published Frameworks against exact version-matched official ARM64 iPhoneOS release and UUID-matched dSYM. Both existing IPA controls statically FAIL the Dart snapshot configuration check: actual ARM64 FeaturesString instructions load `release` and call AddString while actual App AOT snapshots require `product` ([3.47.9 proof](docs/engine-comparison/3.47.9/methods/snapshot-mode.json), [3.50.3 proof](docs/engine-comparison/3.50.3/methods/snapshot-mode.json)). Existing Frameworks are strict-link successes but not runtime-ready; defer signing/physical tests until corrected PRODUCT candidates. Both also contain a measured MTLB framing divergence (130/130 old,128/128 current shader metadata record length words; extra ENDT), local corrected source-derived containers validated, actual independent relink pending. Original artifacts/notes are unchanged as historical controls; no physical failure observed. Current pure-Linux Translation ABI remains separate.
+
 Updated 2027-01-02 (UTC+8). This is a documentation correction and local procedure, not a new Engine build or verified iPhone result. Preserve the original unsigned files and their published checksums. The published signing readmes are historical immutable attachments; use this page as the current guide instead of an expiring Actions ZIP.
 
 ## 1. Choose the exact candidate

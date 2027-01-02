@@ -1,0 +1,281 @@
+{
+  "obj/BUILD_DIR/gen/flutter/impeller/entity/mtl/embed_mtl_entity_shaders.entity_shaders.o": {
+    "actual_data_only": true,
+    "actual_metadata_TLV_and_AIR_unchanged": true,
+    "compile_argv": [
+      "/home/runner/work/_temp/old3479-release-only-lto/llvm/bin/clang",
+      "-target",
+      "arm64-apple-ios15.0",
+      "-c",
+      "-x",
+      "assembler",
+      "/home/runner/work/ios-ci-linux-lab/ios-ci-linux-lab/lab-output/old3479-release-only-bounded-lto/framing-corrected-data/entity.s",
+      "-o",
+      "/home/runner/work/ios-ci-linux-lab/ios-ci-linux-lab/lab-output/old3479-release-only-bounded-lto/framing-corrected-data/entity.o"
+    ],
+    "entries": 59,
+    "historical_debug_relocation_count": 2,
+    "historical_debug_section_only": true,
+    "new_layout": {
+      "_impeller_entity_shaders_data": {
+        "desc": 0,
+        "position": 392,
+        "section": {
+          "address": 0,
+          "alignment": 3,
+          "flags": 0,
+          "name": "__const",
+          "offset": 392,
+          "relocations": 0,
+          "segment": "__TEXT",
+          "size": 231344
+        },
+        "type": 31,
+        "value": 0
+      },
+      "_impeller_entity_shaders_length": {
+        "desc": 0,
+        "position": 231728,
+        "section": {
+          "address": 0,
+          "alignment": 3,
+          "flags": 0,
+          "name": "__const",
+          "offset": 392,
+          "relocations": 0,
+          "segment": "__TEXT",
+          "size": 231344
+        },
+        "type": 31,
+        "value": 231336
+      }
+    },
+    "new_native_sha256": "9f7653dfc9338dc2cf69a74e10eb85267b62a16842d8d8cbfef16be58fdb7864",
+    "new_payload_bytes": 231335,
+    "new_payload_sha256": "ab4d8fa97488ef20eefa9e5b3a72e78aef5bd3c6062ce5f8c6b0b83b0eaf1566",
+    "old_layout": {
+      "_impeller_entity_shaders_data": {
+        "desc": 0,
+        "position": 1032,
+        "section": {
+          "address": 0,
+          "alignment": 3,
+          "flags": 0,
+          "name": "__const",
+          "offset": 1032,
+          "relocations": 0,
+          "segment": "__TEXT",
+          "size": 231352
+        },
+        "type": 31,
+        "value": 0
+      },
+      "_impeller_entity_shaders_length": {
+        "desc": 0,
+        "position": 232376,
+        "section": {
+          "address": 0,
+          "alignment": 3,
+          "flags": 0,
+          "name": "__const",
+          "offset": 1032,
+          "relocations": 0,
+          "segment": "__TEXT",
+          "size": 231352
+        },
+        "type": 31,
+        "value": 231344
+      }
+    },
+    "old_native_sha256": "ec3d2791956edda63a188bb335f57689db062fba84813a6224a663177df8959f",
+    "old_payload_bytes": 231339,
+    "old_payload_sha256": "4ac23e7de2dc4e55df8d636cce015c826baef497b910a87bbc1cc1b42da9b33f",
+    "physical_runtime_verified": false
+  },
+  "obj/BUILD_DIR/gen/flutter/impeller/entity/mtl/embed_mtl_framebuffer_blend_entity_shaders.framebuffer_blend_shaders.o": {
+    "actual_data_only": true,
+    "actual_metadata_TLV_and_AIR_unchanged": true,
+    "compile_argv": [
+      "/home/runner/work/_temp/old3479-release-only-lto/llvm/bin/clang",
+      "-target",
+      "arm64-apple-ios15.0",
+      "-c",
+      "-x",
+      "assembler",
+      "/home/runner/work/ios-ci-linux-lab/ios-ci-linux-lab/lab-output/old3479-release-only-bounded-lto/framing-corrected-data/framebuffer_blend.s",
+      "-o",
+      "/home/runner/work/ios-ci-linux-lab/ios-ci-linux-lab/lab-output/old3479-release-only-bounded-lto/framing-corrected-data/framebuffer_blend.o"
+    ],
+    "entries": 2,
+    "historical_debug_relocation_count": 2,
+    "historical_debug_section_only": true,
+    "new_layout": {
+      "_impeller_framebuffer_blend_shaders_data": {
+        "desc": 0,
+        "position": 392,
+        "section": {
+          "address": 0,
+          "alignment": 3,
+          "flags": 0,
+          "name": "__const",
+          "offset": 392,
+          "relocations": 0,
+          "segment": "__TEXT",
+          "size": 11000
+        },
+        "type": 31,
+        "value": 0
+      },
+      "_impeller_framebuffer_blend_shaders_length": {
+        "desc": 0,
+        "position": 11384,
+        "section": {
+          "address": 0,
+          "alignment": 3,
+          "flags": 0,
+          "name": "__const",
+          "offset": 392,
+          "relocations": 0,
+          "segment": "__TEXT",
+          "size": 11000
+        },
+        "type": 31,
+        "value": 10992
+      }
+    },
+    "new_native_sha256": "9863bdf7da4ac265f699ada9e9fad875fc0dc5bed9460177585fa69b8f28e48b",
+    "new_payload_bytes": 10992,
+    "new_payload_sha256": "262a6a329a15ee95c29dedf0f8426db8fce4d4b9ce09f88570674a11e9fd3381",
+    "old_layout": {
+      "_impeller_framebuffer_blend_shaders_data": {
+        "desc": 0,
+        "position": 1032,
+        "section": {
+          "address": 0,
+          "alignment": 3,
+          "flags": 0,
+          "name": "__const",
+          "offset": 1032,
+          "relocations": 0,
+          "segment": "__TEXT",
+          "size": 11008
+        },
+        "type": 31,
+        "value": 0
+      },
+      "_impeller_framebuffer_blend_shaders_length": {
+        "desc": 0,
+        "position": 12032,
+        "section": {
+          "address": 0,
+          "alignment": 3,
+          "flags": 0,
+          "name": "__const",
+          "offset": 1032,
+          "relocations": 0,
+          "segment": "__TEXT",
+          "size": 11008
+        },
+        "type": 31,
+        "value": 11000
+      }
+    },
+    "old_native_sha256": "61a96a8701b9acf73dcd51fd3b643c68e388e846d9d88c6b73d663e27b0b8491",
+    "old_payload_bytes": 10996,
+    "old_payload_sha256": "245eb3460b96297b5557ac662f88021cfbcf0e1cb370f9963ef2b1bfe1b9631f",
+    "physical_runtime_verified": false
+  },
+  "obj/BUILD_DIR/gen/flutter/impeller/entity/mtl/embed_mtl_modern_entity_shaders.modern_shaders.o": {
+    "actual_data_only": true,
+    "actual_metadata_TLV_and_AIR_unchanged": true,
+    "compile_argv": [
+      "/home/runner/work/_temp/old3479-release-only-lto/llvm/bin/clang",
+      "-target",
+      "arm64-apple-ios15.0",
+      "-c",
+      "-x",
+      "assembler",
+      "/home/runner/work/ios-ci-linux-lab/ios-ci-linux-lab/lab-output/old3479-release-only-bounded-lto/framing-corrected-data/modern.s",
+      "-o",
+      "/home/runner/work/ios-ci-linux-lab/ios-ci-linux-lab/lab-output/old3479-release-only-bounded-lto/framing-corrected-data/modern.o"
+    ],
+    "entries": 4,
+    "historical_debug_relocation_count": 2,
+    "historical_debug_section_only": true,
+    "new_layout": {
+      "_impeller_modern_shaders_data": {
+        "desc": 0,
+        "position": 392,
+        "section": {
+          "address": 0,
+          "alignment": 3,
+          "flags": 0,
+          "name": "__const",
+          "offset": 392,
+          "relocations": 0,
+          "segment": "__TEXT",
+          "size": 20112
+        },
+        "type": 31,
+        "value": 0
+      },
+      "_impeller_modern_shaders_length": {
+        "desc": 0,
+        "position": 20496,
+        "section": {
+          "address": 0,
+          "alignment": 3,
+          "flags": 0,
+          "name": "__const",
+          "offset": 392,
+          "relocations": 0,
+          "segment": "__TEXT",
+          "size": 20112
+        },
+        "type": 31,
+        "value": 20104
+      }
+    },
+    "new_native_sha256": "e4acde95d17a200f6e9ba29be763e35cde6ac3907d454b3e99b5b7695bbe06e7",
+    "new_payload_bytes": 20101,
+    "new_payload_sha256": "aa8b69b00676f61deade6e82d4c5ab710551e7cacc8f2b8d7db737753bc36d22",
+    "old_layout": {
+      "_impeller_modern_shaders_data": {
+        "desc": 0,
+        "position": 1032,
+        "section": {
+          "address": 0,
+          "alignment": 3,
+          "flags": 0,
+          "name": "__const",
+          "offset": 1032,
+          "relocations": 0,
+          "segment": "__TEXT",
+          "size": 20120
+        },
+        "type": 31,
+        "value": 0
+      },
+      "_impeller_modern_shaders_length": {
+        "desc": 0,
+        "position": 21144,
+        "section": {
+          "address": 0,
+          "alignment": 3,
+          "flags": 0,
+          "name": "__const",
+          "offset": 1032,
+          "relocations": 0,
+          "segment": "__TEXT",
+          "size": 20120
+        },
+        "type": 31,
+        "value": 20112
+      }
+    },
+    "old_native_sha256": "93be66f8b3aea3add9838afc1828b1b9109d4356baea0b170e1735aebb02fb1a",
+    "old_payload_bytes": 20105,
+    "old_payload_sha256": "e94fe523376434cc27e5344252f07af2c7fadd6989aa369d8dcbd24a6246b919",
+    "physical_runtime_verified": false
+  }
+}

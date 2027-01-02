@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "version": "3.47.9",
+  "engine_revision": "89c39edfdfae2949f6806e4a315c0c08522238b7",
+  "target": "arm64-apple-ios15.0 device",
+  "official": {
+    "url": "https://storage.googleapis.com/flutter_infra_release/flutter/89c39edfdfae2949f6806e4a315c0c08522238b7/ios-release/artifacts.zip",
+    "archive_name": "official-3.47.9.zip",
+    "archive_bytes": 140946363,
+    "archive_sha256": "74ae4aafa7dcef5a96d0a7bddd727fb8c2bf73617d45cb01440c5820952cbf43",
+    "framework_prefix": "Flutter.xcframework/ios-arm64/Flutter.framework/",
+    "members": {
+      "framework": "Flutter.xcframework/ios-arm64/Flutter.framework/Flutter",
+      "extension": "extension_safe/Flutter.xcframework/ios-arm64/Flutter.framework/Flutter",
+      "dsym": "Flutter.xcframework/ios-arm64/dSYMs/Flutter.framework.dSYM/Contents/Resources/DWARF/Flutter"
+    },
+    "framework_sha256": "6ea9b99400feb60dd0638c92a4375955d0e02b5ce22be4b4147cc00cf1af6fff",
+    "extension_sha256": "c5a4fb7b1a5a05532797b40419c0a51b609b7128ccd5292adffec17091a66664",
+    "dsym_sha256": "4d10206dd151873c066b695715db56a74abc4d91f062cdd249f19db87ea2efd6"
+  },
+  "lab": {
+    "url": "https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.47.9-pure-linux-framework-r1/flutter-3.47.9-ios-arm64-linux-source-profile-diagnostic.tar.gz",
+    "archive_name": "flutter-3.47.9-ios-arm64-linux-source-profile-diagnostic.tar.gz",
+    "archive_bytes": 5737747,
+    "archive_sha256": "dee16d846278fbbebc9650dd6196309625279d46c7d5b2984af56845593a3121",
+    "framework_prefix": "Flutter.framework/",
+    "members": {
+      "framework": "Flutter.framework/Flutter"
+    },
+    "framework_sha256": "cd95f7da464d5a08b16739f5b9ed3ed0d536fce88cd68dd102aa2b05f837b53c",
+    "tag": "lab-engine-v3.47.9-pure-linux-framework-r1",
+    "producer_run": 53179891496,
+    "producer_job": 164680966703,
+    "profile": "pure Linux selected source-port"
+  },
+  "app_control": {
+    "url": "https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.47.9-pure-linux-device-app-r1/OldFlutterEngineProbe-unsigned.ipa",
+    "sha256": "95548ca47b30b76498fe260213c783c758ca91cb2b48f4896dd03968af4362b4",
+    "tag": "lab-engine-v3.47.9-pure-linux-device-app-r1"
+  }
+}

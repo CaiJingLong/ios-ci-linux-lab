@@ -1,0 +1,309 @@
+{
+  "entity": {
+    "entries": 57,
+    "before_bytes": 225121,
+    "before_sha256": "cb4bb00d396a30611975994ba39786e34d9fd38a9e7abba44aacce0f36169f6e",
+    "after_bytes": 225117,
+    "after_sha256": "a7110ca7d3d6ab0b4a5b9dc0263a631a0f666b69b8bee96ac97c2bf7d82170b2",
+    "same_function_tags_and_AIR": true,
+    "same_public_private_body": true,
+    "strict_negative_controls": {
+      "legacy_rejected_in_new_mode": true,
+      "corrected_rejected_as_legacy": true,
+      "zero_metadata_size_rejected": true
+    },
+    "physical_gpu_verified": false,
+    "air_hashes": [
+      {
+        "name": "imp_advanced_blend_vertex_main",
+        "sha256": "c4b1d905c04a33347eb67df06d9a44b09a32759b0134768806b3b712b3ab1edc"
+      },
+      {
+        "name": "imp_porter_duff_blend_fragment_main",
+        "sha256": "937051e112296c7ed7a4daafa3a05943148a62b00edadbd4ecbc149b6e235409"
+      },
+      {
+        "name": "imp_clip_fragment_main",
+        "sha256": "b15382a9ac0bb8a71d08ab5436ee00a360e0d0554555bf3e5c3935a6b1c40be5"
+      },
+      {
+        "name": "imp_advanced_blend_fragment_main",
+        "sha256": "05fc5b2aacb6f3ad7db8c2dae65e08d7e4a27a961425303573367c360e67a897"
+      },
+      {
+        "name": "imp_tiled_texture_fill_external_fragment_main",
+        "sha256": "d4b389ee09a9e821527504a7fa72fa8d495b388838d84fc1c5316adea970fc6d"
+      },
+      {
+        "name": "imp_solid_fill_vertex_main",
+        "sha256": "0df3d201769a144ac39acf302b6795192c06236d2ee13317f12bfa92d5079dc5"
+      },
+      {
+        "name": "imp_texture_uv_fill_vertex_main",
+        "sha256": "9321be4680d3606189ecc4d2293f926366ee2e8c2ea598e2528aeb40e4eac522"
+      },
+      {
+        "name": "imp_vertices_uber_1_fragment_main",
+        "sha256": "787e8605d1bf6be763ddcec6c86cb1c4c9b97e4b14bf8c1ffb645ccf5dd5626e"
+      },
+      {
+        "name": "imp_shadow_vertices_vertex_main",
+        "sha256": "a2fc15ec966f7b47a7f73757b6485707c50717f11a282f4a5668378f755c6cf6"
+      },
+      {
+        "name": "imp_fast_gradient_fragment_main",
+        "sha256": "0278666c9c809e7f0a63450291a0ce4dc2eef078695a98fb3069d7bf37ed6d81"
+      },
+      {
+        "name": "imp_circle_vertex_main",
+        "sha256": "b2fd8e1fc2d5d6a14761c5ebf8a81bc1719ff64692f77844e8dd8b45682dd339"
+      },
+      {
+        "name": "imp_complex_rse_fragment_main",
+        "sha256": "d1d31a0465ca83d843617028e5f91807867d185f89f6b0dd292ed07534dec298"
+      },
+      {
+        "name": "imp_rsuperellipse_blur_fragment_main",
+        "sha256": "9237db52a0c9557318fdc159fa1d8db8f883315034d7175eb79c97ae4f80b41a"
+      },
+      {
+        "name": "imp_filter_position_vertex_main",
+        "sha256": "2e771b1502d237bec1204c6d6680cbd5c5d08f57fa954102b5a219080d7c90e8"
+      },
+      {
+        "name": "imp_conical_gradient_fill_strip_radial_fragment_main",
+        "sha256": "728bcc14f9447fe788f556f9419ff47e52088e6277812bfd0ad69a0301e08e67"
+      },
+      {
+        "name": "imp_shadow_vertices_fragment_main",
+        "sha256": "1202f2605d5f4b5792a236b025aea6b0c499ce327cc7971458cb77b57abe2958"
+      },
+      {
+        "name": "imp_texture_downsample_fragment_main",
+        "sha256": "efebf1bb15c569fcac81a366b07af0c2ae165937b849b62e14306643a1d75764"
+      },
+      {
+        "name": "imp_linear_to_srgb_filter_fragment_main",
+        "sha256": "e468d447f80e9364ec74faadd5d4be88359b6fad05f330c15ec29fe063b232b6"
+      },
+      {
+        "name": "imp_circle_fragment_main",
+        "sha256": "1fd612e09e27996bcbd4dbeb09d27c4150aac0efce9d3ca53873b2386a849327"
+      },
+      {
+        "name": "imp_sweep_gradient_uniform_fill_fragment_main",
+        "sha256": "5a41887209e63aca8105d32d375ce96acb80f5d1b1b6d7d8a5b7ee6d5edff227"
+      },
+      {
+        "name": "imp_conical_gradient_uniform_fill_radial_fragment_main",
+        "sha256": "af87d8197451fea78e7fdeb8a38e2712b242ab8fb3a66624e7817f29779b5981"
+      },
+      {
+        "name": "imp_conical_gradient_fill_radial_fragment_main",
+        "sha256": "98d31602beb8c3ab9f8e8b3f9481b2098d16a2e5604e66a1c6d895bc8f7ce0ea"
+      },
+      {
+        "name": "imp_texture_fill_strict_src_fragment_main",
+        "sha256": "7962c46bd483f29f0570ae4aacd4a0c69ef29bb6d0302046174f012b7e48bb3c"
+      },
+      {
+        "name": "imp_texture_fill_fragment_main",
+        "sha256": "958a9bf3913399704cf101db13fe4870da8e619b183853e98545dc1a686d4c0b"
+      },
+      {
+        "name": "imp_gaussian_fragment_main",
+        "sha256": "296172a87c6fba0b448b1a07bc2291f14af41bdca729ad6ae235bf4445849473"
+      },
+      {
+        "name": "imp_conical_gradient_fill_strip_fragment_main",
+        "sha256": "dc7f8d1eb4308044a2b3b30459822382143918693e3788b181f9195324a4df3a"
+      },
+      {
+        "name": "imp_radial_gradient_uniform_fill_fragment_main",
+        "sha256": "be1ab8aeb93088697cb978b392769d6508fb1fa057c798776f0212a62b40b0ca"
+      },
+      {
+        "name": "imp_glyph_atlas_vertex_main",
+        "sha256": "3687c1ad1c4109d1326902f229a113eb3a582d8e17ece9b32ff44849cd039494"
+      },
+      {
+        "name": "imp_conical_gradient_uniform_fill_conical_fragment_main",
+        "sha256": "a782acfaa4618806e5ce829334ee3feb24b1b023ca6f046528e93fef20131eb0"
+      },
+      {
+        "name": "imp_fast_gradient_vertex_main",
+        "sha256": "ca60701f7062a387e89eb716b36fac1e7d53f05ba2c8d01e5de430736a9972a5"
+      },
+      {
+        "name": "imp_tiled_texture_fill_fragment_main",
+        "sha256": "3e972c1dc5d37ad31d5201cc1b23bccd32e69c57f5f217636587390cbe9fba69"
+      },
+      {
+        "name": "imp_uber_sdf_fragment_main",
+        "sha256": "611d1b11854795c6a4ec5c03ff56cc4ae433a72507ce9afbeca817f016feb6b3"
+      },
+      {
+        "name": "imp_texture_downsample_bounded_fragment_main",
+        "sha256": "41c25594d5f2a4518d4d03f5f1228fe3098cac6c3dc3df02e34ab2a1d35cde00"
+      },
+      {
+        "name": "imp_linear_gradient_uniform_fill_fragment_main",
+        "sha256": "58d3e648455afb86fd8884cea8b6579a174ba40fc6e8652809228dd7c5a63370"
+      },
+      {
+        "name": "imp_vertices_uber_2_fragment_main",
+        "sha256": "9bfdeb16d51100d3c178d49b1df2ac87041b84a2e74f90fe830a4fcc16c09605"
+      },
+      {
+        "name": "imp_rrect_blur_fragment_main",
+        "sha256": "c7e6edf31d91e48467b4e581928f04dd9f9edc9fa23655604df79e961d3826f8"
+      },
+      {
+        "name": "imp_morphology_filter_fragment_main",
+        "sha256": "a2c53e4ec4e7e3898e4bbb1f5d8621f9669910addc8ad036e54676a50ccbd6b0"
+      },
+      {
+        "name": "imp_sweep_gradient_fill_fragment_main",
+        "sha256": "684c3e5dfb95ee5377c892ae97688d01deb535d62e56baae75d15f98b5d00338"
+      },
+      {
+        "name": "imp_glyph_atlas_fragment_main",
+        "sha256": "2ca03beb68adf7643a8dc7e4c0b725061411456c733a6c7db9e2a64b6f2cbb6c"
+      },
+      {
+        "name": "imp_runtime_effect_vertex_main",
+        "sha256": "131324e83f5252247471018cb9da30e39d122ad936659c4b8ffc2a3ce55f6152"
+      },
+      {
+        "name": "imp_conical_gradient_uniform_fill_strip_fragment_main",
+        "sha256": "fe2a3a79b68c2a3c7d13d0784a0768205c0c97aef6cc821803873e06f7b568ce"
+      },
+      {
+        "name": "imp_border_mask_blur_fragment_main",
+        "sha256": "f622b83dd5d8f9a99be1e23b674008844b2ab78a5f3b61d18d92d39ff8b2e51f"
+      },
+      {
+        "name": "imp_gradient_fill_vertex_main",
+        "sha256": "27e56a699a55659fd94290716a0e15d263e4d74e7003ebbeb02e7ae25ce52b49"
+      },
+      {
+        "name": "imp_radial_gradient_fill_fragment_main",
+        "sha256": "0e032fc5fb6fdac1fd5ecc2809d738c86747b3aaf591a8d8b33642cd70040841"
+      },
+      {
+        "name": "imp_solid_fill_fragment_main",
+        "sha256": "b4af12d2d99c51f96733220a21c8432001fa8dd7aaeb8c827984c2e7398764fc"
+      },
+      {
+        "name": "imp_texture_fill_vertex_main",
+        "sha256": "e10e8d2b06f75969d2b0eb20328b07c409ac29c7654457a8b7b8f346e2725fb3"
+      },
+      {
+        "name": "imp_texture_downsample_gles_fragment_main",
+        "sha256": "5f975efd7ddeccb2fd91ef4f7747d852809ef25c180aed5e70bb1289659bced1"
+      },
+      {
+        "name": "imp_conical_gradient_fill_conical_fragment_main",
+        "sha256": "91deff4341b1c1596a94e403b2a1c3a6f984de46c684493285f085d3f5a73dd3"
+      },
+      {
+        "name": "imp_yuv_to_rgb_filter_fragment_main",
+        "sha256": "6643267e7100ee9cbbfdfb84473db1e4da82c697857c6d1618adbfc456ab7dc1"
+      },
+      {
+        "name": "imp_conical_gradient_uniform_fill_strip_radial_fragment_main",
+        "sha256": "eb65ca698d8462d1db1eb206266e8df0aac43bad59ce65a851e2c2b13468b00e"
+      },
+      {
+        "name": "imp_linear_gradient_fill_fragment_main",
+        "sha256": "ad8d47ecca97821327662a78b984131b900f14c6a07ed3b09a26dc3cac75f423"
+      },
+      {
+        "name": "imp_porter_duff_blend_vertex_main",
+        "sha256": "3ec1be24d15f236b2e730a9573bf56947897511013da5430c66203685625166b"
+      },
+      {
+        "name": "imp_srgb_to_linear_filter_fragment_main",
+        "sha256": "e9caafd873486534163a8c71b4a7042108d5d1288a1951dd7259586084ee1e55"
+      },
+      {
+        "name": "imp_filter_position_uv_vertex_main",
+        "sha256": "2d2249a2f265c2bc0190df3ac231ae5fbbe110308c2a4178d423a72c1537f28b"
+      },
+      {
+        "name": "imp_clip_vertex_main",
+        "sha256": "1b71ab5f5b5c32bd5206c963d372a030f79725b13838ab119c5c0470838bca1f"
+      },
+      {
+        "name": "imp_color_matrix_color_filter_fragment_main",
+        "sha256": "e9736596eba4b7c181c41e2aaf00b14f3ead3ecdb49ee81ef1bda005c3559441"
+      },
+      {
+        "name": "imp_rrect_like_blur_vertex_main",
+        "sha256": "74e7915754684619ebf53707eac6a51bf716a5d938fcf9ea044f10d4ce766347"
+      }
+    ]
+  },
+  "modern": {
+    "entries": 5,
+    "before_bytes": 30958,
+    "before_sha256": "043eaa2fc5a448b419d3777048ca2798c883af3d266977321a80040ff6262c1d",
+    "after_bytes": 30954,
+    "after_sha256": "61eca254c9bf3724eb414085af92ad848a8bb8a5ce18d136d6127a73de7d5ee4",
+    "same_function_tags_and_AIR": true,
+    "same_public_private_body": true,
+    "strict_negative_controls": {
+      "legacy_rejected_in_new_mode": true,
+      "corrected_rejected_as_legacy": true,
+      "zero_metadata_size_rejected": true
+    },
+    "physical_gpu_verified": false,
+    "air_hashes": [
+      {
+        "name": "imp_linear_gradient_ssbo_fill_fragment_main",
+        "sha256": "e6570177932c0f49a092c8611339184cac06b23bf741dddf0954c569aed887a4"
+      },
+      {
+        "name": "imp_conical_gradient_ssbo_fill_fragment_main",
+        "sha256": "98ccf885bc40fd634e012a8d9083be06fcf149c4d3556e769cf3e0d520c9fbe0"
+      },
+      {
+        "name": "imp_radial_gradient_ssbo_fill_fragment_main",
+        "sha256": "25642e287ce202a8c0925b92f8e869a2661d854f8332496ea0baa9487c17b246"
+      },
+      {
+        "name": "imp_sweep_gradient_ssbo_fill_fragment_main",
+        "sha256": "dce67e2a7a6c1673922ff641ee584ff3a3eda5ba5187244dba16b1b444c91228"
+      },
+      {
+        "name": "imp_uber_sdf_ssbo_fragment_main",
+        "sha256": "a026335f4ab0d267818a68b42ed13e0fd1e8b8c2a6670cf3f85b86f32d496e85"
+      }
+    ]
+  },
+  "framebuffer": {
+    "entries": 2,
+    "before_bytes": 10996,
+    "before_sha256": "245eb3460b96297b5557ac662f88021cfbcf0e1cb370f9963ef2b1bfe1b9631f",
+    "after_bytes": 10992,
+    "after_sha256": "262a6a329a15ee95c29dedf0f8426db8fce4d4b9ce09f88570674a11e9fd3381",
+    "same_function_tags_and_AIR": true,
+    "same_public_private_body": true,
+    "strict_negative_controls": {
+      "legacy_rejected_in_new_mode": true,
+      "corrected_rejected_as_legacy": true,
+      "zero_metadata_size_rejected": true
+    },
+    "physical_gpu_verified": false,
+    "air_hashes": [
+      {
+        "name": "imp_framebuffer_blend_fragment_main",
+        "sha256": "e53239ca5739ac43c401c0bf5199a39efb683551bd36dd9fca7643eba0d102e6"
+      },
+      {
+        "name": "imp_framebuffer_blend_vertex_main",
+        "sha256": "6e1e55535b64ec9712381f1a8671935cb7b9c74e98ab6e0782b1251807a13422"
+      }
+    ]
+  }
+}

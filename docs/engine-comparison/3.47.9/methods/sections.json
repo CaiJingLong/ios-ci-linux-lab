@@ -1,0 +1,704 @@
+{
+  "lab": {
+    "__DATA:__bss": {
+      "address": 9956032,
+      "flags": 1,
+      "offset": 0,
+      "size": 48768
+    },
+    "__DATA:__common": {
+      "address": 10004800,
+      "flags": 1,
+      "offset": 0,
+      "size": 119147
+    },
+    "__DATA:__data": {
+      "address": 9933248,
+      "flags": 0,
+      "offset": 9933248,
+      "size": 21449
+    },
+    "__DATA:__objc_classrefs": {
+      "address": 9873368,
+      "flags": 268435456,
+      "offset": 9873368,
+      "size": 3528
+    },
+    "__DATA:__objc_const": {
+      "address": 9878496,
+      "flags": 0,
+      "offset": 9878496,
+      "size": 54752
+    },
+    "__DATA:__objc_data": {
+      "address": 9830400,
+      "flags": 0,
+      "offset": 9830400,
+      "size": 9928
+    },
+    "__DATA:__objc_ivar": {
+      "address": 9876896,
+      "flags": 0,
+      "offset": 9876896,
+      "size": 1600
+    },
+    "__DATA:__objc_protorefs": {
+      "address": 9954704,
+      "flags": 268435467,
+      "offset": 9954704,
+      "size": 72
+    },
+    "__DATA:__objc_selrefs": {
+      "address": 9840912,
+      "flags": 268435461,
+      "offset": 9840912,
+      "size": 32456
+    },
+    "__DATA:__objc_superrefs": {
+      "address": 9840328,
+      "flags": 268435456,
+      "offset": 9840328,
+      "size": 584
+    },
+    "__DATA:__s_async_hook": {
+      "address": 9955256,
+      "flags": 0,
+      "offset": 9955256,
+      "size": 416
+    },
+    "__DATA:__swift56_hooks": {
+      "address": 9955672,
+      "flags": 0,
+      "offset": 9955672,
+      "size": 176
+    },
+    "__DATA:__thread_bss": {
+      "address": 9955848,
+      "flags": 18,
+      "offset": 0,
+      "size": 184
+    },
+    "__DATA:__thread_vars": {
+      "address": 9954776,
+      "flags": 19,
+      "offset": 9954776,
+      "size": 480
+    },
+    "__DATA_CONST:__cfstring": {
+      "address": 9800976,
+      "flags": 0,
+      "offset": 9800976,
+      "size": 15808
+    },
+    "__DATA_CONST:__const": {
+      "address": 9459952,
+      "flags": 0,
+      "offset": 9459952,
+      "size": 341024
+    },
+    "__DATA_CONST:__got": {
+      "address": 9453568,
+      "flags": 6,
+      "offset": 9453568,
+      "size": 6376
+    },
+    "__DATA_CONST:__objc_catlist": {
+      "address": 9818016,
+      "flags": 268435456,
+      "offset": 9818016,
+      "size": 56
+    },
+    "__DATA_CONST:__objc_classlist": {
+      "address": 9817176,
+      "flags": 268435456,
+      "offset": 9817176,
+      "size": 840
+    },
+    "__DATA_CONST:__objc_imageinfo": {
+      "address": 9818072,
+      "flags": 0,
+      "offset": 9818072,
+      "size": 8
+    },
+    "__DATA_CONST:__objc_protolist": {
+      "address": 9816784,
+      "flags": 268435467,
+      "offset": 9816784,
+      "size": 392
+    },
+    "__TEXT:__const": {
+      "address": 8384384,
+      "flags": 0,
+      "offset": 8384384,
+      "size": 1031820
+    },
+    "__TEXT:__constg_swiftt": {
+      "address": 9416204,
+      "flags": 0,
+      "offset": 9416204,
+      "size": 652
+    },
+    "__TEXT:__cstring": {
+      "address": 7941408,
+      "flags": 2,
+      "offset": 7941408,
+      "size": 349426
+    },
+    "__TEXT:__eh_frame": {
+      "address": 9447016,
+      "flags": 1610612747,
+      "offset": 9447016,
+      "size": 616
+    },
+    "__TEXT:__gcc_except_tab": {
+      "address": 7874476,
+      "flags": 0,
+      "offset": 7874476,
+      "size": 55176
+    },
+    "__TEXT:__init_offsets": {
+      "address": 7872936,
+      "flags": 22,
+      "offset": 7872936,
+      "size": 1540
+    },
+    "__TEXT:__lcxx_override": {
+      "address": 7865440,
+      "flags": 2147484672,
+      "offset": 7865440,
+      "size": 32
+    },
+    "__TEXT:__literals": {
+      "address": 7929664,
+      "flags": 0,
+      "offset": 7929664,
+      "size": 11732
+    },
+    "__TEXT:__objc_methlist": {
+      "address": 8361672,
+      "flags": 268435456,
+      "offset": 8361672,
+      "size": 22624
+    },
+    "__TEXT:__objc_methname": {
+      "address": 8290848,
+      "flags": 2,
+      "offset": 8290848,
+      "size": 70823
+    },
+    "__TEXT:__stubs": {
+      "address": 7865472,
+      "flags": 2147484680,
+      "offset": 7865472,
+      "size": 7464
+    },
+    "__TEXT:__swift5_assocty": {
+      "address": 9419912,
+      "flags": 0,
+      "offset": 9419912,
+      "size": 24
+    },
+    "__TEXT:__swift5_builtin": {
+      "address": 9419936,
+      "flags": 0,
+      "offset": 9419936,
+      "size": 20
+    },
+    "__TEXT:__swift5_fieldmd": {
+      "address": 9417216,
+      "flags": 0,
+      "offset": 9417216,
+      "size": 288
+    },
+    "__TEXT:__swift5_proto": {
+      "address": 9419956,
+      "flags": 0,
+      "offset": 9419956,
+      "size": 12
+    },
+    "__TEXT:__swift5_reflstr": {
+      "address": 9417103,
+      "flags": 0,
+      "offset": 9417103,
+      "size": 110
+    },
+    "__TEXT:__swift5_typeref": {
+      "address": 9416856,
+      "flags": 0,
+      "offset": 9416856,
+      "size": 247
+    },
+    "__TEXT:__swift5_types": {
+      "address": 9417504,
+      "flags": 0,
+      "offset": 9417504,
+      "size": 36
+    },
+    "__TEXT:__text": {
+      "address": 16384,
+      "flags": 2147484672,
+      "offset": 16384,
+      "size": 7849056
+    },
+    "__TEXT:__unwind_info": {
+      "address": 9419968,
+      "flags": 0,
+      "offset": 9419968,
+      "size": 27048
+    },
+    "__TEXT:__ustring": {
+      "address": 9417540,
+      "flags": 0,
+      "offset": 9417540,
+      "size": 2372
+    }
+  },
+  "lab_stabs": 100608,
+  "lab_symbols": 155821,
+  "metadata_name_deltas": {
+    "__objc_classname": {
+      "common_count": 0,
+      "lab_count": 0,
+      "lab_only": [],
+      "official_count": 0,
+      "official_only": []
+    },
+    "__objc_methname": {
+      "common_count": 2747,
+      "lab_count": 2782,
+      "lab_only": [
+        "T@\"<FlutterOutputWriter>\",N,&",
+        "T@\"CADisplayLink\",&,N,V_displayLink",
+        "T@\"NSArray\",R,N",
+        "T@\"UIKey\",N,R",
+        "TB,?,R,N,GisTransparentFocusItem",
+        "TB,N,V_allowPauseAfterVsync",
+        "TQ,?,N",
+        "Td,N,R",
+        "Td,R",
+        "Ti,R,N",
+        "Tq,N",
+        "Tq,N,R",
+        "T{?=CCCC},R",
+        "T{?=Q},R",
+        "T{CGRect={CGPoint=dd}{CGSize=dd}},?,R,N",
+        "_allowPauseAfterVsync",
+        "_bundle",
+        "_currentRefreshRate",
+        "_isVariableRefreshRateEnabled",
+        "_splashScreenView",
+        "counter",
+        "event",
+        "grammarCheckingType",
+        "initWithTarget:",
+        "isEnded",
+        "isEqualToNumber:",
+        "press",
+        "raise:format:",
+        "setGrammarCheckingType:",
+        "setPreferredFramesPerSecond:",
+        "setStatusBarHidden:animated:",
+        "setStatusBarStyle:animated:",
+        "supportedInterfaceOrientationsForWindowScene:",
+        "transparentFocusItem",
+        "unobscuredContentRect"
+      ],
+      "official_count": 2787,
+      "official_only": [
+        "T@\"<MTLResource>\",R",
+        "T@\"UIView\",?,R,W,N",
+        "TB,?,R,N",
+        "TB,?,R,N,GisEditable",
+        "TQ,?",
+        "TQ,R,N",
+        "T^{__IOSurface=},R",
+        "Tq,?",
+        "T{?=CCCC},R,N",
+        "T{MTLResourceID=Q},R",
+        "application:didChangeStatusBarFrame:",
+        "application:didChangeStatusBarOrientation:",
+        "application:handleActionWithIdentifier:forLocalNotification:completionHandler:",
+        "application:handleActionWithIdentifier:forLocalNotification:withResponseInfo:completionHandler:",
+        "application:handleActionWithIdentifier:forRemoteNotification:completionHandler:",
+        "application:handleActionWithIdentifier:forRemoteNotification:withResponseInfo:completionHandler:",
+        "application:handleWatchKitExtensionRequest:reply:",
+        "application:shouldAllowExtensionPointIdentifier:",
+        "application:willChangeStatusBarFrame:",
+        "application:willChangeStatusBarOrientation:duration:",
+        "currentHandler",
+        "editable",
+        "firstMipmapInTail",
+        "handleFailureInFunction:file:lineNumber:description:",
+        "handleFailureInMethod:object:file:lineNumber:description:",
+        "iosurface",
+        "iosurfacePlane",
+        "isEditable",
+        "isSparse",
+        "newSharedTextureHandle",
+        "newTextureViewWithDescriptor:",
+        "newTextureViewWithPixelFormat:textureType:levels:slices:swizzle:",
+        "preferredFocusedView",
+        "replaceRange:withAttributedText:",
+        "setOwnerWithIdentity:",
+        "setStatusBarHidden:",
+        "soundIdentifierForFocusUpdateInContext:",
+        "sparseTextureTier",
+        "tailSizeInBytes",
+        "windowScene:didUpdateEffectiveGeometry:"
+      ]
+    },
+    "__objc_methtype": {
+      "common_count": 0,
+      "lab_count": 0,
+      "lab_only": [],
+      "official_count": 0,
+      "official_only": []
+    },
+    "__swift5_reflstr": {
+      "common_count": 13,
+      "lab_count": 13,
+      "lab_only": [],
+      "official_count": 25,
+      "official_only": [
+        "ArrayLiteralElement",
+        "Element",
+        "_refreshRate",
+        "_splashScreenView",
+        "allowPauseAfterVsync",
+        "bundle",
+        "callback",
+        "displayLink",
+        "isVariableRefreshRateEnabled",
+        "rawValue",
+        "target",
+        "taskRunner"
+      ]
+    },
+    "__swift5_typeref": {
+      "common_count": 11,
+      "lab_count": 21,
+      "lab_only": [
+        "\u0001m\ufffd\ufffd\ufffd",
+        "\u0001o\ufffd\ufffd\ufffd",
+        "\u0001q\ufffd\ufffd\ufffd",
+        "\u0001\u007f\ufffd\ufffd\ufffd",
+        "\u0001\ufffd\ufffd\ufffd\ufffd",
+        "\u0002y\ufffd",
+        "\u0002\ufffd\ufffd",
+        "SDySS\u0002x\ufffd",
+        "ySS\u0002i\ufffd",
+        "\ufffd\u0007b\u0016\ufffd\ufffd"
+      ],
+      "official_count": 56,
+      "official_only": [
+        "\u0001\u001b\u000f\u0011",
+        "\u0001W\u000e\u0011",
+        "\u0001_\u000e\u0011",
+        "\u0001i\u000e\u0011",
+        "\u0001i\u000f\u0011",
+        "\u0001}\u000e\u0011",
+        "\u0001\ufffd\r\u0011",
+        "\u0001\ufffd\u000e\u0011",
+        "\u0001\ufffd\u000f\u0011",
+        "\u0002cM\u0018",
+        "\u0002wM\u0018",
+        "\u0002\ufffdL\u0018",
+        "$ss10SetAlgebraP",
+        "$ss25ExpressibleByArrayLiteralP",
+        "$ss9OptionSetP",
+        "Ieg_Sg",
+        "IeyB_",
+        "S2dIeyByy_",
+        "SDySS\u0002\ufffdL\u0018",
+        "SPy\u0002`M\u0018",
+        "SS_\u0002|M\u0018",
+        "SaySSG",
+        "SayypG",
+        "Sd",
+        "SgXw",
+        "So13CADisplayLinkC",
+        "So13CADisplayLinkCSg",
+        "So20FlutterFMLTaskRunnerC",
+        "So6UIViewC",
+        "So6UIViewCSg",
+        "So8NSBundleC",
+        "Su",
+        "_p",
+        "m",
+        "t",
+        "ySd_Sdtc",
+        "\ufffd\u0007\nw\ufffd\ufffd",
+        "\ufffd\u00070v\ufffd\ufffd",
+        "\ufffd\u0007Pu\ufffd\ufffd",
+        "\ufffd\u0007z\u0754\ufffd",
+        "\ufffd\u0007~w\ufffd\ufffd",
+        "\ufffd\u0007\ufffdt\ufffd\ufffd",
+        "\ufffd\u0007\ufffdu\ufffd\ufffd",
+        "\ufffd\u0007\ufffdv\ufffd\ufffd",
+        "\ufffd\u0007\ufffdw\ufffd\ufffd"
+      ]
+    }
+  },
+  "official": {
+    "__DATA:__bss": {
+      "address": 9183104,
+      "flags": 1,
+      "offset": 0,
+      "size": 50688
+    },
+    "__DATA:__common": {
+      "address": 9182976,
+      "flags": 1,
+      "offset": 0,
+      "size": 80
+    },
+    "__DATA:__data": {
+      "address": 9060352,
+      "flags": 0,
+      "offset": 9060352,
+      "size": 16161
+    },
+    "__DATA:__objc_classrefs": {
+      "address": 9176112,
+      "flags": 268435456,
+      "offset": 9176112,
+      "size": 3488
+    },
+    "__DATA:__objc_const": {
+      "address": 9120624,
+      "flags": 0,
+      "offset": 9120624,
+      "size": 55488
+    },
+    "__DATA:__objc_data": {
+      "address": 9108536,
+      "flags": 0,
+      "offset": 9108536,
+      "size": 12088
+    },
+    "__DATA:__objc_ivar": {
+      "address": 9180232,
+      "flags": 0,
+      "offset": 9180232,
+      "size": 1564
+    },
+    "__DATA:__objc_protorefs": {
+      "address": 9179600,
+      "flags": 268435467,
+      "offset": 9179600,
+      "size": 72
+    },
+    "__DATA:__objc_selrefs": {
+      "address": 9076520,
+      "flags": 268435461,
+      "offset": 9076520,
+      "size": 32016
+    },
+    "__DATA:__objc_superrefs": {
+      "address": 9179672,
+      "flags": 268435456,
+      "offset": 9179672,
+      "size": 560
+    },
+    "__DATA:__s_async_hook": {
+      "address": 9182232,
+      "flags": 0,
+      "offset": 9182232,
+      "size": 400
+    },
+    "__DATA:__swift56_hooks": {
+      "address": 9182632,
+      "flags": 0,
+      "offset": 9182632,
+      "size": 176
+    },
+    "__DATA:__thread_bss": {
+      "address": 9182808,
+      "flags": 18,
+      "offset": 0,
+      "size": 168
+    },
+    "__DATA:__thread_vars": {
+      "address": 9181800,
+      "flags": 19,
+      "offset": 9181800,
+      "size": 432
+    },
+    "__DATA_CONST:__cfstring": {
+      "address": 9040200,
+      "flags": 0,
+      "offset": 9040200,
+      "size": 16160
+    },
+    "__DATA_CONST:__const": {
+      "address": 8739488,
+      "flags": 0,
+      "offset": 8739488,
+      "size": 299424
+    },
+    "__DATA_CONST:__got": {
+      "address": 8732672,
+      "flags": 6,
+      "offset": 8732672,
+      "size": 6816
+    },
+    "__DATA_CONST:__objc_catlist": {
+      "address": 9040144,
+      "flags": 268435456,
+      "offset": 9040144,
+      "size": 56
+    },
+    "__DATA_CONST:__objc_classlist": {
+      "address": 9038912,
+      "flags": 268435456,
+      "offset": 9038912,
+      "size": 840
+    },
+    "__DATA_CONST:__objc_imageinfo": {
+      "address": 9056360,
+      "flags": 0,
+      "offset": 9056360,
+      "size": 8
+    },
+    "__DATA_CONST:__objc_protolist": {
+      "address": 9039752,
+      "flags": 268435467,
+      "offset": 9039752,
+      "size": 392
+    },
+    "__TEXT:__const": {
+      "address": 7141248,
+      "flags": 0,
+      "offset": 7141248,
+      "size": 1045504
+    },
+    "__TEXT:__constg_swiftt": {
+      "address": 8258204,
+      "flags": 0,
+      "offset": 8258204,
+      "size": 1236
+    },
+    "__TEXT:__cstring": {
+      "address": 8260288,
+      "flags": 2,
+      "offset": 8260288,
+      "size": 304274
+    },
+    "__TEXT:__eh_frame": {
+      "address": 8724024,
+      "flags": 1610612747,
+      "offset": 8724024,
+      "size": 916
+    },
+    "__TEXT:__gcc_except_tab": {
+      "address": 8573380,
+      "flags": 0,
+      "offset": 8573380,
+      "size": 47796
+    },
+    "__TEXT:__init_offsets": {
+      "address": 7139048,
+      "flags": 22,
+      "offset": 7139048,
+      "size": 1512
+    },
+    "__TEXT:__lcxx_override": {
+      "address": 7131116,
+      "flags": 2147484672,
+      "offset": 7131116,
+      "size": 36
+    },
+    "__TEXT:__literals": {
+      "address": 8564944,
+      "flags": 0,
+      "offset": 8564944,
+      "size": 8336
+    },
+    "__TEXT:__objc_methlist": {
+      "address": 8621176,
+      "flags": 268435456,
+      "offset": 8621176,
+      "size": 21964
+    },
+    "__TEXT:__objc_methname": {
+      "address": 8186752,
+      "flags": 2,
+      "offset": 8186752,
+      "size": 71450
+    },
+    "__TEXT:__stubs": {
+      "address": 7131152,
+      "flags": 2147484680,
+      "offset": 7131152,
+      "size": 7896
+    },
+    "__TEXT:__swift5_assocty": {
+      "address": 8564604,
+      "flags": 0,
+      "offset": 8564604,
+      "size": 216
+    },
+    "__TEXT:__swift5_builtin": {
+      "address": 8564564,
+      "flags": 0,
+      "offset": 8564564,
+      "size": 40
+    },
+    "__TEXT:__swift5_capture": {
+      "address": 8573280,
+      "flags": 0,
+      "offset": 8573280,
+      "size": 100
+    },
+    "__TEXT:__swift5_fieldmd": {
+      "address": 8259752,
+      "flags": 0,
+      "offset": 8259752,
+      "size": 532
+    },
+    "__TEXT:__swift5_proto": {
+      "address": 8564820,
+      "flags": 0,
+      "offset": 8564820,
+      "size": 52
+    },
+    "__TEXT:__swift5_reflstr": {
+      "address": 8259440,
+      "flags": 0,
+      "offset": 8259440,
+      "size": 312
+    },
+    "__TEXT:__swift5_typeref": {
+      "address": 7140560,
+      "flags": 0,
+      "offset": 7140560,
+      "size": 624
+    },
+    "__TEXT:__swift5_types": {
+      "address": 8564872,
+      "flags": 0,
+      "offset": 8564872,
+      "size": 64
+    },
+    "__TEXT:__text": {
+      "address": 16384,
+      "flags": 2147484672,
+      "offset": 16384,
+      "size": 7114732
+    },
+    "__TEXT:__unwind_info": {
+      "address": 8645416,
+      "flags": 0,
+      "offset": 8645416,
+      "size": 78608
+    },
+    "__TEXT:__ustring": {
+      "address": 8643140,
+      "flags": 0,
+      "offset": 8643140,
+      "size": 2274
+    }
+  },
+  "official_stabs": 1,
+  "official_symbols": 1381
+}

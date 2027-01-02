@@ -1,0 +1,124 @@
+{
+  "scope": "Real official current Release Engine versus published hybrid candidate; actual static incompatible snapshot profile; no real device test.",
+  "engine_pin": "95122026668d749d712dbdb069255e7385e5029f",
+  "dart_pin": "a1c36d80a694895d4174b7229251261d7d524d2d",
+  "historical_actual_GN": {
+    "artifact": 18211566186,
+    "artifact_sha256": "375dbeaf87ba198f5995189c3441b584fbaf02a8992b650fe879eccde6402668",
+    "run": 52679155904,
+    "head": "39a63c7aeacbd389f03c2d361044ff47c1fc38ab",
+    "commands_sha256": "214ba62364908b14349d1de70a3371ccd8c22d9d207f5da32ceb2937f248185b",
+    "args_sha256": "933a4c75ff1f4c8176dd34df517a8e4224f63813dd5a73d6a09b0f1879d9d3da",
+    "actual_args": "target_os = \"ios\"\ntarget_cpu = \"arm64\"\ndart_target_arch = \"arm64\"\nis_debug = false\nflutter_runtime_mode = \"release\"\nuse_ios_simulator = false\nios_use_simulator = false\nbuildtools_path = \"//flutter/buildtools\"\nenable_unittests = false\nis_clang = true\nuse_rbe = false\nios_sdk_path =\n    \"/home/runner/work/_temp/engine-gn-port/isim-0.36.0-linux-x86_64/sdk\"\nengine_version = \"95122026668d749d712dbdb069255e7385e5029f\"\ncontent_hash = \"c2f14115add05f48beb96e5b5fbd13086b6e8dd7\"\nskia_version = \"0e5d8d1be81b22f5529a41cf4810dd89b63527ba\"\ndart_version = \"a1c36d80a694895d4174b7229251261d7d524d2d\"\nshell_enable_metal = true\nskia_use_metal = true\nshell_enable_gl = false\nskia_use_gl = false\nslimpeller = true\nskia_enable_ganesh = false\nskia_enable_graphite = false\nskia_gl_standard = \"gles\"\n",
+    "runtime_compile_rows": 283,
+    "PRODUCT": 0,
+    "DART_PRECOMPILED_RUNTIME": 283,
+    "DART_SHARED_LIB": 3,
+    "proof_targets": [
+      {
+        "target": "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.class_table.o",
+        "sha256": "c7df04fed6990902297616072909c9e5dde226c120f6b0e4a741bf600320f94a",
+        "flags": [
+          "-D__STDC_CONSTANT_MACROS",
+          "-D__STDC_FORMAT_MACROS",
+          "-D_FORTIFY_SOURCE=2",
+          "-D_LIBCPP_DISABLE_AVAILABILITY=1",
+          "-D_LIBCPP_DISABLE_VISIBILITY_ANNOTATIONS",
+          "-D_LIBCPP_ENABLE_THREAD_SAFETY_ANNOTATIONS",
+          "-DNDEBUG",
+          "-DNVALGRIND",
+          "-DDYNAMIC_ANNOTATIONS_ENABLED=0",
+          "-DTARGET_ARCH_ARM64",
+          "-DSUPPORT_PERFETTO",
+          "-DEXPERIMENTAL_VM_SERVICE",
+          "-DDART_TARGET_OS_MACOS",
+          "-DDART_TARGET_OS_MACOS_IOS",
+          "-DDART_PRECOMPILED_RUNTIME",
+          "-DEXCLUDE_CFE_AND_KERNEL_PLATFORM",
+          "-DU_USING_ICU_NAMESPACE=0",
+          "-DU_ENABLE_DYLOAD=0",
+          "-DUSE_CHROMIUM_ICU=1",
+          "-DU_ENABLE_TRACING=1",
+          "-DU_ENABLE_RESOURCE_TRACING=0",
+          "-DU_STATIC_IMPLEMENTATION",
+          "-DICU_UTIL_DATA_IMPL=ICU_UTIL_DATA_FILE"
+        ]
+      },
+      {
+        "target": "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.dart.o",
+        "sha256": "de0b756560d767df5c08f324cc14a7c9088a63535e5c8fbda345c508228ba0ee",
+        "flags": [
+          "-D__STDC_CONSTANT_MACROS",
+          "-D__STDC_FORMAT_MACROS",
+          "-D_FORTIFY_SOURCE=2",
+          "-D_LIBCPP_DISABLE_AVAILABILITY=1",
+          "-D_LIBCPP_DISABLE_VISIBILITY_ANNOTATIONS",
+          "-D_LIBCPP_ENABLE_THREAD_SAFETY_ANNOTATIONS",
+          "-DNDEBUG",
+          "-DNVALGRIND",
+          "-DDYNAMIC_ANNOTATIONS_ENABLED=0",
+          "-DTARGET_ARCH_ARM64",
+          "-DSUPPORT_PERFETTO",
+          "-DEXPERIMENTAL_VM_SERVICE",
+          "-DDART_TARGET_OS_MACOS",
+          "-DDART_TARGET_OS_MACOS_IOS",
+          "-DDART_PRECOMPILED_RUNTIME",
+          "-DEXCLUDE_CFE_AND_KERNEL_PLATFORM",
+          "-DU_USING_ICU_NAMESPACE=0",
+          "-DU_ENABLE_DYLOAD=0",
+          "-DUSE_CHROMIUM_ICU=1",
+          "-DU_ENABLE_TRACING=1",
+          "-DU_ENABLE_RESOURCE_TRACING=0",
+          "-DU_STATIC_IMPLEMENTATION",
+          "-DICU_UTIL_DATA_IMPL=ICU_UTIL_DATA_FILE"
+        ]
+      }
+    ],
+    "job": 163028769139,
+    "ordinary_plus_generated_Dart_compile_count": 284,
+    "ordinary_plus_generated_PRODUCT": 0,
+    "ordinary_plus_generated_DART_SHARED_LIB": 4
+  },
+  "actual_VM": {
+    "hybrid_engine_sha256": "607ae7e4f16e2b14c48b788c1127b8cd6617fe2784d612383170d0a65ca3168e",
+    "function": "__ZN4dart4Dart14FeaturesStringEPNS_12IsolateGroupENS_8Snapshot4KindE",
+    "function_va": "0x639d80",
+    "code_words_hex": "211a00b021bc139125c6fe97",
+    "instruction_trace": [
+      "0x639dac adrp x1, #0x97e000",
+      "0x639db0 add x1,x1,#0x4ef",
+      "0x639db4 bl #0x5eb648"
+    ],
+    "literal_va": "0x97e4ef",
+    "literal": "release",
+    "actual_target_nlist": "__ZN4dart14BaseTextBuffer9AddStringEPKc",
+    "source": "https://github.com/dart-lang/sdk/blob/a1c36d80a694895d4174b7229251261d7d524d2d/runtime/vm/dart.cc#L904-L914"
+  },
+  "actual_AOT": {
+    "ipa_sha256": "229e6b7a3eb1cf5cb7b62e2f8e1e247a03016248d71a1ff6b19ed8956255d346",
+    "app_SHA256": "f69e82684bd9f9fbddae55b86f3cda1f1e7d480a4043ea83b873770cc424f4b2",
+    "header_offset": "0x100014",
+    "version_and_features": "6b959e9909a17b8e29b0663a6d99e646product no-asan no-msan no-tsan no-shared_data no-code_comments no-dwarf_stack_traces arm64 ios no-compressed-pointers"
+  },
+  "source_gate": "https://github.com/dart-lang/sdk/blob/a1c36d80a694895d4174b7229251261d7d524d2d/runtime/vm/app_snapshot.cc#L9847-L9874",
+  "root_cause": {
+    "actual_lab_script": "https://github.com/CaiJingLong/ios-ci-linux-lab/blob/39a63c7aeacbd389f03c2d361044ff47c1fc38ab/scripts/linux-engine-gn-port.sh#L58",
+    "actual_lab_script_sha256": "29a32907d2d5b098c34ce1f1a2d6273d4ba646e1953ce90218ce4016ae307865",
+    "official_argument_mapping": "https://github.com/flutter/flutter/blob/95122026668d749d712dbdb069255e7385e5029f/engine/src/flutter/tools/gn#L578-L590",
+    "dart_config_default": "https://github.com/dart-lang/sdk/blob/a1c36d80a694895d4174b7229251261d7d524d2d/runtime/runtime_args.gni#L12-L96",
+    "dart_product_define": "https://github.com/dart-lang/sdk/blob/a1c36d80a694895d4174b7229251261d7d524d2d/runtime/BUILD.gn#L18-L49",
+    "dart_export_define": "https://github.com/dart-lang/sdk/blob/a1c36d80a694895d4174b7229251261d7d524d2d/runtime/BUILD.gn#L343-L347",
+    "class_table_columns": "https://github.com/dart-lang/sdk/blob/a1c36d80a694895d4174b7229251261d7d524d2d/runtime/vm/class_table.h#L570-L588",
+    "actual_class_table_selected_native_sha256": "787a2ea46a2fcf091a77b810064b62dc726de8eb4a551c120f78fc7098eaabd8",
+    "actual_dart_symbol_nonproduct": "CidIndexedTable<int, dart::ClassPtr, unsigned int, dart::UnboxedFieldBitmap, unsigned char, char const*>",
+    "actual_official_symbol_product": "CidIndexedTable<int, dart::ClassPtr, unsigned int, dart::UnboxedFieldBitmap>",
+    "other_lab_only_ClassTable": [
+      "AllocationProfilePrintJSON",
+      "PrintToJSONObject",
+      "PopulateUserVisibleNames"
+    ],
+    "current_product_graph_branch": "engine-3503-product-graph-r1",
+    "current_product_graph_new_head": "11ad6d6a6cc81c1b3ba90040d8335c0f453daebc"
+  },
+  "next": "Explicit dart_runtime_mode=release and dart_lib_export_symbols=false, fresh GN graph/RSP, invalidate affected object and generated dependencies, verify exact snapshot features and real app/VM link then device. Perfetto disable changes closure. Do not mix stale non-PRODUCT object profiles or patch strings to bypass check."
+}

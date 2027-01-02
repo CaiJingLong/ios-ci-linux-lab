@@ -1,0 +1,66 @@
+{
+  "base_ipa_sha256": "229e6b7a3eb1cf5cb7b62e2f8e1e247a03016248d71a1ff6b19ed8956255d346",
+  "changed_files": [
+    "Payload/HybridFlutter.app/Frameworks/App.framework/App",
+    "Payload/HybridFlutter.app/Frameworks/App.framework/flutter_assets/.last_build_id",
+    "Payload/HybridFlutter.app/Info.plist"
+  ],
+  "engine_revision": "95122026668d749d712dbdb069255e7385e5029f",
+  "flutter": {
+    "bytes": 18881520,
+    "install_names": [
+      "@rpath/Flutter.framework/Flutter"
+    ],
+    "platform": [
+      2,
+      983040,
+      983040
+    ],
+    "sha256": "607ae7e4f16e2b14c48b788c1127b8cd6617fe2784d612383170d0a65ca3168e",
+    "uuid": "4c4c4484-5555-3144-a113-2e94af641be8"
+  },
+  "mac_runner_used": false,
+  "new_aot": {
+    "bytes": 2771792,
+    "install_names": [
+      "@rpath/App.framework/App"
+    ],
+    "platform": [
+      2,
+      983040,
+      983040
+    ],
+    "sha256": "d76be34a2eef5a70590f29be72184b5d574766550f686b1c77ffc62f092a7b22",
+    "uuid": "a2734a8f-718a-3382-37e8-050c6dc21b02"
+  },
+  "new_ipa_bytes": 7503882,
+  "new_ipa_sha256": "9c7fea9115d522224a1529c3be20b73e3fd81607aa4c32dc25e09d7871c7e534",
+  "old_aot": {
+    "bytes": 2508304,
+    "install_names": [
+      "@rpath/App.framework/App"
+    ],
+    "platform": [
+      2,
+      983040,
+      983040
+    ],
+    "sha256": "f69e82684bd9f9fbddae55b86f3cda1f1e7d480a4043ea83b873770cc424f4b2",
+    "uuid": "4e625f26-d364-571b-7fbf-2a7b99702b84"
+  },
+  "physical_gpu_verified": false,
+  "physical_translation_verified": false,
+  "runner": {
+    "bytes": 67704,
+    "install_names": [],
+    "platform": [
+      2,
+      983040,
+      983040
+    ],
+    "sha256": "25c11f00ef93ad964e3d9a74cf514649fa4e1fa727e22ccc931559cba0f3998d",
+    "uuid": "4c4c4430-5555-3144-a124-f15ad6f2adc9"
+  },
+  "source_engine_recompiled": false,
+  "unsigned": true
+}

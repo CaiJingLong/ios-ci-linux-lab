@@ -1,0 +1,748 @@
+{
+  "categories": {
+    "common_count": 7,
+    "lab_count": 7,
+    "lab_only": [],
+    "method_changes": {},
+    "official_count": 7,
+    "official_only": [],
+    "totals_by_method_kind": {
+      "+": {
+        "lab_records": 10,
+        "lab_unique": 10,
+        "official_records": 10,
+        "official_unique": 10
+      },
+      "-": {
+        "lab_records": 24,
+        "lab_unique": 24,
+        "official_records": 24,
+        "official_unique": 24
+      }
+    }
+  },
+  "classes": {
+    "common_count": 104,
+    "lab_count": 105,
+    "lab_only": [
+      "FlutterVSyncClientRelay"
+    ],
+    "method_changes": {
+      "FlutterAccessibilityFeatures": {
+        "-": {
+          "lab_only": {},
+          "official_only": {
+            "init": [
+              "@16@0:8"
+            ]
+          },
+          "type_changes": {}
+        }
+      },
+      "FlutterDisplayLinkManager": {
+        "-": {
+          "lab_only": {},
+          "official_only": {
+            ".cxx_destruct": [
+              "v16@0:8"
+            ],
+            "init": [
+              "@16@0:8"
+            ]
+          },
+          "type_changes": {}
+        }
+      },
+      "FlutterVSyncClient": {
+        "-": {
+          "lab_only": {},
+          "official_only": {
+            "init": [
+              "@16@0:8"
+            ]
+          },
+          "type_changes": {}
+        }
+      }
+    },
+    "official_count": 105,
+    "official_only": [
+      "_TtC20InternalFlutterSwiftP33_4C000CCDEA24BA588F820C2C72C4401616VSyncClientRelay"
+    ],
+    "totals_by_method_kind": {
+      "+": {
+        "lab_records": 86,
+        "lab_unique": 86,
+        "official_records": 86,
+        "official_unique": 86
+      },
+      "-": {
+        "lab_records": 1715,
+        "lab_unique": 1715,
+        "official_records": 1719,
+        "official_unique": 1719
+      }
+    }
+  },
+  "layout_changes": {
+    "FlutterAccessibilityFeatures": {
+      "properties": [
+        {
+          "flags": "Ti,N,R",
+          "observedNotificationNames": "T@\"NSArray\",N,R"
+        },
+        {
+          "flags": "Ti,R,N",
+          "observedNotificationNames": "T@\"NSArray\",R,N"
+        }
+      ]
+    },
+    "FlutterDrawable": {
+      "properties": [
+        {
+          "debugDescription": "T@\"NSString\",?,R,C",
+          "description": "T@\"NSString\",R,C",
+          "drawableID": "TQ,R,N",
+          "hash": "TQ,R",
+          "layer": "T@\"CAMetalLayer\",R",
+          "presentedTime": "Td,R,N",
+          "superclass": "T#,R",
+          "texture": "T@\"<MTLTexture>\",R"
+        },
+        {
+          "debugDescription": "T@\"NSString\",?,R,C",
+          "description": "T@\"NSString\",R,C",
+          "drawableID": "TQ,R",
+          "hash": "TQ,R",
+          "layer": "T@\"CAMetalLayer\",R",
+          "presentedTime": "Td,R",
+          "superclass": "T#,R",
+          "texture": "T@\"<MTLTexture>\",R"
+        }
+      ]
+    },
+    "FlutterInactiveTextInput": {
+      "properties": [
+        {
+          "allowedWritingToolsResultOptions": "TQ,?",
+          "allowsNumberPadPopover": "TB,?,N",
+          "autocapitalizationType": "Tq,?,N",
+          "autocorrectionType": "Tq,?,N",
+          "beginningOfDocument": "T@\"UITextPosition\",R,N,V_beginningOfDocument",
+          "conversationContext": "T@\"UIConversationContext\",?,&,N",
+          "debugDescription": "T@\"NSString\",?,R,C",
+          "description": "T@\"NSString\",R,C",
+          "editable": "TB,?,R,N,GisEditable",
+          "enablesReturnKeyAutomatically": "TB,?,N",
+          "endOfDocument": "T@\"UITextPosition\",R,N,V_endOfDocument",
+          "hasText": "TB,R,N",
+          "hash": "TQ,R",
+          "inlinePredictionType": "Tq,?,N",
+          "inputDelegate": "T@\"<UITextInputDelegate>\",W,N,V_inputDelegate",
+          "insertDictationResultPlaceholder": "T@,?,R,N",
+          "keyboardAppearance": "Tq,?,N",
+          "keyboardType": "Tq,?,N",
+          "markedTextRange": "T@\"UITextRange\",R,N,V_markedTextRange",
+          "markedTextStyle": "T@\"NSDictionary\",C,N,V_markedTextStyle",
+          "mathExpressionCompletionType": "Tq,?,N",
+          "passwordRules": "T@\"UITextInputPasswordRules\",?,C,N",
+          "returnKeyType": "Tq,?,N",
+          "secureTextEntry": "TB,?,N,GisSecureTextEntry",
+          "selectedTextRange": "T@\"UITextRange\",C,V_selectedTextRange",
+          "selectionAffinity": "Tq,?,N",
+          "smartDashesType": "Tq,?,N",
+          "smartInsertDeleteType": "Tq,?,N",
+          "smartQuotesType": "Tq,?,N",
+          "spellCheckingType": "Tq,?,N",
+          "superclass": "T#,R",
+          "supportsAdaptiveImageGlyph": "TB,?,N",
+          "text": "T@\"NSString\",C,N,V_text",
+          "textContentType": "T@\"NSString\",?,C,N",
+          "textInputView": "T@\"UIView\",?,R,N",
+          "tokenizer": "T@\"<UITextInputTokenizer>\",R,N,V_tokenizer",
+          "writingToolsBehavior": "Tq,?"
+        },
+        {
+          "allowedWritingToolsResultOptions": "TQ,?,N",
+          "allowsNumberPadPopover": "TB,?,N",
+          "autocapitalizationType": "Tq,?,N",
+          "autocorrectionType": "Tq,?,N",
+          "beginningOfDocument": "T@\"UITextPosition\",R,N,V_beginningOfDocument",
+          "conversationContext": "T@\"UIConversationContext\",?,&,N",
+          "debugDescription": "T@\"NSString\",?,R,C",
+          "description": "T@\"NSString\",R,C",
+          "enablesReturnKeyAutomatically": "TB,?,N",
+          "endOfDocument": "T@\"UITextPosition\",R,N,V_endOfDocument",
+          "grammarCheckingType": "Tq,?,N",
+          "hasText": "TB,R,N",
+          "hash": "TQ,R",
+          "inlinePredictionType": "Tq,?,N",
+          "inputDelegate": "T@\"<UITextInputDelegate>\",W,N,V_inputDelegate",
+          "insertDictationResultPlaceholder": "T@,?,R,N",
+          "keyboardAppearance": "Tq,?,N",
+          "keyboardType": "Tq,?,N",
+          "markedTextRange": "T@\"UITextRange\",R,N,V_markedTextRange",
+          "markedTextStyle": "T@\"NSDictionary\",C,N,V_markedTextStyle",
+          "mathExpressionCompletionType": "Tq,?,N",
+          "passwordRules": "T@\"UITextInputPasswordRules\",?,C,N",
+          "returnKeyType": "Tq,?,N",
+          "secureTextEntry": "TB,?,N,GisSecureTextEntry",
+          "selectedTextRange": "T@\"UITextRange\",C,V_selectedTextRange",
+          "selectionAffinity": "Tq,?,N",
+          "smartDashesType": "Tq,?,N",
+          "smartInsertDeleteType": "Tq,?,N",
+          "smartQuotesType": "Tq,?,N",
+          "spellCheckingType": "Tq,?,N",
+          "superclass": "T#,R",
+          "supportsAdaptiveImageGlyph": "TB,?,N",
+          "text": "T@\"NSString\",C,N,V_text",
+          "textContentType": "T@\"NSString\",?,C,N",
+          "textInputView": "T@\"UIView\",?,R,N",
+          "tokenizer": "T@\"<UITextInputTokenizer>\",R,N,V_tokenizer",
+          "unobscuredContentRect": "T{CGRect={CGPoint=dd}{CGSize=dd}},?,R,N",
+          "writingToolsBehavior": "Tq,?,N"
+        }
+      ]
+    },
+    "FlutterSplashScreenManager": {
+      "ivars": [
+        {
+          "_splashScreenView": {
+            "alignment": 3,
+            "offset": 16,
+            "size": 8,
+            "type": ""
+          },
+          "bundle": {
+            "alignment": 3,
+            "offset": 8,
+            "size": 8,
+            "type": ""
+          }
+        },
+        {
+          "_bundle": {
+            "alignment": 3,
+            "offset": 8,
+            "size": 8,
+            "type": "@\"NSBundle\""
+          },
+          "_splashScreenView": {
+            "alignment": 3,
+            "offset": 16,
+            "size": 8,
+            "type": "@\"UIView\""
+          }
+        }
+      ],
+      "properties": [
+        {
+          "splashScreenView": "T@\"UIView\",N,&"
+        },
+        {
+          "splashScreenView": "T@\"UIView\",&,N"
+        }
+      ]
+    },
+    "FlutterTextInputView": {
+      "properties": [
+        {
+          "accessibilityEnabled": "TB,N,V_accessibilityEnabled",
+          "allowedWritingToolsResultOptions": "TQ,?",
+          "allowsNumberPadPopover": "TB,?,N",
+          "autocapitalizationType": "Tq,N,V_autocapitalizationType",
+          "autocorrectionType": "Tq,N,V_autocorrectionType",
+          "autofillId": "T@\"NSString\",C,N,V_autofillId",
+          "backingTextInputAccessibilityObject": "T@\"UIAccessibilityElement\",W,N,V_backingTextInputAccessibilityObject",
+          "beginningOfDocument": "T@\"UITextPosition\",R,N",
+          "conversationContext": "T@\"UIConversationContext\",?,&,N",
+          "debugDescription": "T@\"NSString\",?,R,C",
+          "description": "T@\"NSString\",R,C",
+          "editMenuInteraction": "T@\"UIEditMenuInteraction\",&,N,V_editMenuInteraction",
+          "editMenuItems": "T@\"NSArray\",&,N,V_editMenuItems",
+          "editMenuTargetRect": "T{CGRect={CGPoint=dd}{CGSize=dd}},N,V_editMenuTargetRect",
+          "editable": "TB,?,R,N,GisEditable",
+          "editableTransform": "T{CATransform3D=dddddddddddddddd},R,N,V_editableTransform",
+          "enableDeltaModel": "TB,N,GisEnableDeltaModel,V_enableDeltaModel",
+          "enablesReturnKeyAutomatically": "TB,N,V_enablesReturnKeyAutomatically",
+          "endOfDocument": "T@\"UITextPosition\",R,N",
+          "hasText": "TB,R,N",
+          "hash": "TQ,R",
+          "inlinePredictionType": "Tq,N,V_inlinePredictionType",
+          "inputDelegate": "T@\"<UITextInputDelegate>\",W,N,V_inputDelegate",
+          "insertDictationResultPlaceholder": "T@,?,R,N",
+          "isVisibleToAutofill": "TB,N",
+          "keyboardAppearance": "Tq,N,V_keyboardAppearance",
+          "keyboardType": "Tq,N,V_keyboardType",
+          "markedRect": "T{CGRect={CGPoint=dd}{CGSize=dd}},N,V_markedRect",
+          "markedTextRange": "T@\"UITextRange\",&,N,V_markedTextRange",
+          "markedTextStyle": "T@\"NSDictionary\",C,N,V_markedTextStyle",
+          "mathExpressionCompletionType": "Tq,?,N",
+          "passwordRules": "T@\"UITextInputPasswordRules\",?,C,N",
+          "pendingDeltas": "T@\"NSMutableArray\",&,N,V_pendingDeltas",
+          "preventCursorDismissWhenResignFirstResponder": "TB,N,V_preventCursorDismissWhenResignFirstResponder",
+          "returnKeyType": "Tq,N,V_returnKeyType",
+          "scribbleFocusStatus": "Tq,N,V_scribbleFocusStatus",
+          "secureTextEntry": "TB,N,GisSecureTextEntry,V_secureTextEntry",
+          "selectedTextRange": "T@\"UITextRange\",C",
+          "selectionAffinity": "Tq,?,N",
+          "selectionRects": "T@\"NSArray\",&,N,V_selectionRects",
+          "smartDashesType": "Tq,N,V_smartDashesType",
+          "smartInsertDeleteType": "Tq,?,N",
+          "smartQuotesType": "Tq,N,V_smartQuotesType",
+          "spellCheckingType": "Tq,N,V_spellCheckingType",
+          "superclass": "T#,R",
+          "supportsAdaptiveImageGlyph": "TB,?,N",
+          "temporarilyDeletedComposedCharacter": "T@\"NSString\",C,N,V_temporarilyDeletedComposedCharacter",
+          "text": "T@\"NSMutableString\",R,N,V_text",
+          "textContentType": "T@\"NSString\",C,N,V_textContentType",
+          "textInputClient": "Ti,N,V_textInputClient",
+          "textInputPlugin": "T@\"FlutterTextInputPlugin\",R,W,N,V_textInputPlugin",
+          "textInputView": "T@\"UIView\",?,R,N",
+          "tokenizer": "T@\"<UITextInputTokenizer>\",R,N,V_tokenizer",
+          "viewResponder": "T@\"<FlutterViewResponder>\",W,N,V_viewResponder",
+          "writingToolsBehavior": "Tq,?"
+        },
+        {
+          "accessibilityEnabled": "TB,N,V_accessibilityEnabled",
+          "allowedWritingToolsResultOptions": "TQ,?,N",
+          "allowsNumberPadPopover": "TB,?,N",
+          "autocapitalizationType": "Tq,N,V_autocapitalizationType",
+          "autocorrectionType": "Tq,N,V_autocorrectionType",
+          "autofillId": "T@\"NSString\",C,N,V_autofillId",
+          "backingTextInputAccessibilityObject": "T@\"UIAccessibilityElement\",W,N,V_backingTextInputAccessibilityObject",
+          "beginningOfDocument": "T@\"UITextPosition\",R,N",
+          "conversationContext": "T@\"UIConversationContext\",?,&,N",
+          "debugDescription": "T@\"NSString\",?,R,C",
+          "description": "T@\"NSString\",R,C",
+          "editMenuInteraction": "T@\"UIEditMenuInteraction\",&,N,V_editMenuInteraction",
+          "editMenuItems": "T@\"NSArray\",&,N,V_editMenuItems",
+          "editMenuTargetRect": "T{CGRect={CGPoint=dd}{CGSize=dd}},N,V_editMenuTargetRect",
+          "editableTransform": "T{CATransform3D=dddddddddddddddd},R,N,V_editableTransform",
+          "enableDeltaModel": "TB,N,GisEnableDeltaModel,V_enableDeltaModel",
+          "enablesReturnKeyAutomatically": "TB,N,V_enablesReturnKeyAutomatically",
+          "endOfDocument": "T@\"UITextPosition\",R,N",
+          "grammarCheckingType": "Tq,?,N",
+          "hasText": "TB,R,N",
+          "hash": "TQ,R",
+          "inlinePredictionType": "Tq,N,V_inlinePredictionType",
+          "inputDelegate": "T@\"<UITextInputDelegate>\",W,N,V_inputDelegate",
+          "insertDictationResultPlaceholder": "T@,?,R,N",
+          "isVisibleToAutofill": "TB,N",
+          "keyboardAppearance": "Tq,N,V_keyboardAppearance",
+          "keyboardType": "Tq,N,V_keyboardType",
+          "markedRect": "T{CGRect={CGPoint=dd}{CGSize=dd}},N,V_markedRect",
+          "markedTextRange": "T@\"UITextRange\",&,N,V_markedTextRange",
+          "markedTextStyle": "T@\"NSDictionary\",C,N,V_markedTextStyle",
+          "mathExpressionCompletionType": "Tq,?,N",
+          "passwordRules": "T@\"UITextInputPasswordRules\",?,C,N",
+          "pendingDeltas": "T@\"NSMutableArray\",&,N,V_pendingDeltas",
+          "preventCursorDismissWhenResignFirstResponder": "TB,N,V_preventCursorDismissWhenResignFirstResponder",
+          "returnKeyType": "Tq,N,V_returnKeyType",
+          "scribbleFocusStatus": "Tq,N,V_scribbleFocusStatus",
+          "secureTextEntry": "TB,N,GisSecureTextEntry,V_secureTextEntry",
+          "selectedTextRange": "T@\"UITextRange\",C",
+          "selectionAffinity": "Tq,?,N",
+          "selectionRects": "T@\"NSArray\",&,N,V_selectionRects",
+          "smartDashesType": "Tq,N,V_smartDashesType",
+          "smartInsertDeleteType": "Tq,?,N",
+          "smartQuotesType": "Tq,N,V_smartQuotesType",
+          "spellCheckingType": "Tq,N,V_spellCheckingType",
+          "superclass": "T#,R",
+          "supportsAdaptiveImageGlyph": "TB,?,N",
+          "temporarilyDeletedComposedCharacter": "T@\"NSString\",C,N,V_temporarilyDeletedComposedCharacter",
+          "text": "T@\"NSMutableString\",R,N,V_text",
+          "textContentType": "T@\"NSString\",C,N,V_textContentType",
+          "textInputClient": "Ti,N,V_textInputClient",
+          "textInputPlugin": "T@\"FlutterTextInputPlugin\",R,W,N,V_textInputPlugin",
+          "textInputView": "T@\"UIView\",?,R,N",
+          "tokenizer": "T@\"<UITextInputTokenizer>\",R,N,V_tokenizer",
+          "unobscuredContentRect": "T{CGRect={CGPoint=dd}{CGSize=dd}},?,R,N",
+          "viewResponder": "T@\"<FlutterViewResponder>\",W,N,V_viewResponder",
+          "writingToolsBehavior": "Tq,?,N"
+        }
+      ]
+    },
+    "FlutterVSyncClient": {
+      "instance_size": [
+        57,
+        56
+      ],
+      "ivars": [
+        {
+          "_refreshRate": {
+            "alignment": 3,
+            "offset": 48,
+            "size": 8,
+            "type": ""
+          },
+          "allowPauseAfterVsync": {
+            "alignment": 0,
+            "offset": 56,
+            "size": 1,
+            "type": "B"
+          },
+          "callback": {
+            "alignment": 3,
+            "offset": 24,
+            "size": 16,
+            "type": ""
+          },
+          "displayLink": {
+            "alignment": 3,
+            "offset": 40,
+            "size": 8,
+            "type": "@\"CADisplayLink\""
+          },
+          "isVariableRefreshRateEnabled": {
+            "alignment": 0,
+            "offset": 16,
+            "size": 1,
+            "type": ""
+          },
+          "taskRunner": {
+            "alignment": 3,
+            "offset": 8,
+            "size": 8,
+            "type": ""
+          }
+        },
+        {
+          "_allowPauseAfterVsync": {
+            "alignment": 0,
+            "offset": 40,
+            "size": 1,
+            "type": "B"
+          },
+          "_callback": {
+            "alignment": 3,
+            "offset": 24,
+            "size": 8,
+            "type": "@?"
+          },
+          "_currentRefreshRate": {
+            "alignment": 3,
+            "offset": 32,
+            "size": 8,
+            "type": "d"
+          },
+          "_displayLink": {
+            "alignment": 3,
+            "offset": 48,
+            "size": 8,
+            "type": "@\"CADisplayLink\""
+          },
+          "_isVariableRefreshRateEnabled": {
+            "alignment": 0,
+            "offset": 16,
+            "size": 1,
+            "type": "B"
+          },
+          "_taskRunner": {
+            "alignment": 3,
+            "offset": 8,
+            "size": 8,
+            "type": "@\"FlutterFMLTaskRunner\""
+          }
+        }
+      ],
+      "properties": [
+        {
+          "allowPauseAfterVsync": "TB,N,VallowPauseAfterVsync",
+          "displayLink": "T@\"CADisplayLink\",N,&,VdisplayLink",
+          "refreshRate": "Td,N,R"
+        },
+        {
+          "allowPauseAfterVsync": "TB,N,V_allowPauseAfterVsync",
+          "displayLink": "T@\"CADisplayLink\",&,N,V_displayLink",
+          "refreshRate": "Td,R,N"
+        }
+      ]
+    },
+    "TextInputSemanticsObject": {
+      "properties": [
+        {
+          "allowedWritingToolsResultOptions": "TQ,?",
+          "allowsNumberPadPopover": "TB,?,N",
+          "autocapitalizationType": "Tq,?,N",
+          "autocorrectionType": "Tq,?,N",
+          "beginningOfDocument": "T@\"UITextPosition\",R,N",
+          "conversationContext": "T@\"UIConversationContext\",?,&,N",
+          "debugDescription": "T@\"NSString\",?,R,C",
+          "description": "T@\"NSString\",R,C",
+          "editable": "TB,?,R,N,GisEditable",
+          "enablesReturnKeyAutomatically": "TB,?,N",
+          "endOfDocument": "T@\"UITextPosition\",R,N",
+          "hasText": "TB,R,N",
+          "hash": "TQ,R",
+          "inlinePredictionType": "Tq,?,N",
+          "inputDelegate": "T@\"<UITextInputDelegate>\",W,N",
+          "insertDictationResultPlaceholder": "T@,?,R,N",
+          "keyboardAppearance": "Tq,?,N",
+          "keyboardType": "Tq,?,N",
+          "markedTextRange": "T@\"UITextRange\",R,N",
+          "markedTextStyle": "T@\"NSDictionary\",C,N",
+          "mathExpressionCompletionType": "Tq,?,N",
+          "passwordRules": "T@\"UITextInputPasswordRules\",?,C,N",
+          "returnKeyType": "Tq,?,N",
+          "secureTextEntry": "TB,?,N,GisSecureTextEntry",
+          "selectedTextRange": "T@\"UITextRange\",C",
+          "selectionAffinity": "Tq,?,N",
+          "smartDashesType": "Tq,?,N",
+          "smartInsertDeleteType": "Tq,?,N",
+          "smartQuotesType": "Tq,?,N",
+          "spellCheckingType": "Tq,?,N",
+          "superclass": "T#,R",
+          "supportsAdaptiveImageGlyph": "TB,?,N",
+          "textContentType": "T@\"NSString\",?,C,N",
+          "textInputView": "T@\"UIView\",?,R,N",
+          "tokenizer": "T@\"<UITextInputTokenizer>\",R,N",
+          "writingToolsBehavior": "Tq,?"
+        },
+        {
+          "allowedWritingToolsResultOptions": "TQ,?,N",
+          "allowsNumberPadPopover": "TB,?,N",
+          "autocapitalizationType": "Tq,?,N",
+          "autocorrectionType": "Tq,?,N",
+          "beginningOfDocument": "T@\"UITextPosition\",R,N",
+          "conversationContext": "T@\"UIConversationContext\",?,&,N",
+          "debugDescription": "T@\"NSString\",?,R,C",
+          "description": "T@\"NSString\",R,C",
+          "enablesReturnKeyAutomatically": "TB,?,N",
+          "endOfDocument": "T@\"UITextPosition\",R,N",
+          "grammarCheckingType": "Tq,?,N",
+          "hasText": "TB,R,N",
+          "hash": "TQ,R",
+          "inlinePredictionType": "Tq,?,N",
+          "inputDelegate": "T@\"<UITextInputDelegate>\",W,N",
+          "insertDictationResultPlaceholder": "T@,?,R,N",
+          "keyboardAppearance": "Tq,?,N",
+          "keyboardType": "Tq,?,N",
+          "markedTextRange": "T@\"UITextRange\",R,N",
+          "markedTextStyle": "T@\"NSDictionary\",C,N",
+          "mathExpressionCompletionType": "Tq,?,N",
+          "passwordRules": "T@\"UITextInputPasswordRules\",?,C,N",
+          "returnKeyType": "Tq,?,N",
+          "secureTextEntry": "TB,?,N,GisSecureTextEntry",
+          "selectedTextRange": "T@\"UITextRange\",C",
+          "selectionAffinity": "Tq,?,N",
+          "smartDashesType": "Tq,?,N",
+          "smartInsertDeleteType": "Tq,?,N",
+          "smartQuotesType": "Tq,?,N",
+          "spellCheckingType": "Tq,?,N",
+          "superclass": "T#,R",
+          "supportsAdaptiveImageGlyph": "TB,?,N",
+          "textContentType": "T@\"NSString\",?,C,N",
+          "textInputView": "T@\"UIView\",?,R,N",
+          "tokenizer": "T@\"<UITextInputTokenizer>\",R,N",
+          "unobscuredContentRect": "T{CGRect={CGPoint=dd}{CGSize=dd}},?,R,N",
+          "writingToolsBehavior": "Tq,?,N"
+        }
+      ]
+    }
+  },
+  "protocols": {
+    "common_count": 49,
+    "lab_count": 49,
+    "lab_only": [],
+    "method_changes": {
+      "MTLResource": {
+        "required_instance": {
+          "lab_only": {},
+          "official_only": {
+            "allocatedSize": [
+              "Q16@0:8"
+            ],
+            "setOwnerWithIdentity:": [
+              "i20@0:8I16"
+            ]
+          },
+          "type_changes": {}
+        }
+      },
+      "MTLTexture": {
+        "required_instance": {
+          "lab_only": {},
+          "official_only": {
+            "firstMipmapInTail": [
+              "Q16@0:8"
+            ],
+            "iosurface": [
+              "^{__IOSurface=}16@0:8"
+            ],
+            "iosurfacePlane": [
+              "Q16@0:8"
+            ],
+            "isSparse": [
+              "B16@0:8"
+            ],
+            "newSharedTextureHandle": [
+              "@16@0:8"
+            ],
+            "newTextureViewWithDescriptor:": [
+              "@24@0:8@16"
+            ],
+            "newTextureViewWithPixelFormat:textureType:levels:slices:swizzle:": [
+              "@68@0:8Q16Q24{_NSRange=QQ}32{_NSRange=QQ}48{?=CCCC}64"
+            ],
+            "sparseTextureTier": [
+              "q16@0:8"
+            ],
+            "tailSizeInBytes": [
+              "Q16@0:8"
+            ]
+          },
+          "type_changes": {
+            "gpuResourceID": [
+              [
+                "{MTLResourceID=Q}16@0:8"
+              ],
+              [
+                "{?=Q}16@0:8"
+              ]
+            ]
+          }
+        }
+      },
+      "UIApplicationDelegate": {
+        "optional_instance": {
+          "lab_only": {},
+          "official_only": {
+            "application:didChangeStatusBarFrame:": [
+              "v56@0:8@16{CGRect={CGPoint=dd}{CGSize=dd}}24"
+            ],
+            "application:didChangeStatusBarOrientation:": [
+              "v32@0:8@16q24"
+            ],
+            "application:didReceiveLocalNotification:": [
+              "v32@0:8@16@24"
+            ],
+            "application:didRegisterUserNotificationSettings:": [
+              "v32@0:8@16@24"
+            ],
+            "application:handleActionWithIdentifier:forLocalNotification:completionHandler:": [
+              "v48@0:8@16@24@32@?40"
+            ],
+            "application:handleActionWithIdentifier:forLocalNotification:withResponseInfo:completionHandler:": [
+              "v56@0:8@16@24@32@40@?48"
+            ],
+            "application:handleActionWithIdentifier:forRemoteNotification:completionHandler:": [
+              "v48@0:8@16@24@32@?40"
+            ],
+            "application:handleActionWithIdentifier:forRemoteNotification:withResponseInfo:completionHandler:": [
+              "v56@0:8@16@24@32@40@?48"
+            ],
+            "application:handleOpenURL:": [
+              "B32@0:8@16@24"
+            ],
+            "application:handleWatchKitExtensionRequest:reply:": [
+              "v40@0:8@16@24@?32"
+            ],
+            "application:openURL:sourceApplication:annotation:": [
+              "B48@0:8@16@24@32@40"
+            ],
+            "application:shouldAllowExtensionPointIdentifier:": [
+              "B32@0:8@16@24"
+            ],
+            "application:willChangeStatusBarFrame:": [
+              "v56@0:8@16{CGRect={CGPoint=dd}{CGSize=dd}}24"
+            ],
+            "application:willChangeStatusBarOrientation:duration:": [
+              "v40@0:8@16q24d32"
+            ]
+          },
+          "type_changes": {}
+        }
+      },
+      "UIFocusEnvironment": {
+        "optional_instance": {
+          "lab_only": {},
+          "official_only": {
+            "preferredFocusedView": [
+              "@16@0:8"
+            ],
+            "soundIdentifierForFocusUpdateInContext:": [
+              "@24@0:8@16"
+            ]
+          },
+          "type_changes": {}
+        }
+      },
+      "UITextInput": {
+        "optional_instance": {
+          "lab_only": {
+            "unobscuredContentRect": [
+              "{CGRect={CGPoint=dd}{CGSize=dd}}16@0:8"
+            ]
+          },
+          "official_only": {
+            "isEditable": [
+              "B16@0:8"
+            ],
+            "replaceRange:withAttributedText:": [
+              "v32@0:8@16@24"
+            ]
+          },
+          "type_changes": {}
+        }
+      },
+      "UITextInputTraits": {
+        "optional_instance": {
+          "lab_only": {
+            "grammarCheckingType": [
+              "q16@0:8"
+            ],
+            "setGrammarCheckingType:": [
+              "v24@0:8q16"
+            ]
+          },
+          "official_only": {},
+          "type_changes": {}
+        }
+      },
+      "UIWindowSceneDelegate": {
+        "optional_instance": {
+          "lab_only": {
+            "supportedInterfaceOrientationsForWindowScene:": [
+              "Q24@0:8@16"
+            ]
+          },
+          "official_only": {
+            "windowScene:didUpdateEffectiveGeometry:": [
+              "v32@0:8@16@24"
+            ]
+          },
+          "type_changes": {}
+        }
+      }
+    },
+    "official_count": 49,
+    "official_only": [],
+    "totals_by_method_kind": {
+      "optional_class": {
+        "lab_records": 0,
+        "lab_unique": 0,
+        "official_records": 0,
+        "official_unique": 0
+      },
+      "optional_instance": {
+        "lab_records": 187,
+        "lab_unique": 187,
+        "official_records": 202,
+        "official_unique": 202
+      },
+      "required_class": {
+        "lab_records": 2,
+        "lab_unique": 2,
+        "official_records": 2,
+        "official_unique": 2
+      },
+      "required_instance": {
+        "lab_records": 203,
+        "lab_unique": 203,
+        "official_records": 214,
+        "official_unique": 214
+      }
+    }
+  }
+}

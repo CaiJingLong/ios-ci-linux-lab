@@ -1,0 +1,2201 @@
+{
+  "2": {
+    "lab": {
+      "bytes": 10996,
+      "function_table_bytes": 304,
+      "function_table_gap_hex": "454e4454",
+      "offset": 9292768,
+      "sha256": "245eb3460b96297b5557ac662f88021cfbcf0e1cb370f9963ef2b1bfe1b9631f"
+    },
+    "official": {
+      "bytes": 12272,
+      "function_table_bytes": 304,
+      "function_table_gap_hex": "",
+      "offset": 8154696,
+      "sha256": "a9aa18357beafccff9a320d08a487b753ceb162b46f871a9985da9a3b78db46b"
+    },
+    "records": [
+      {
+        "lab_code_hash": "e53239ca5739ac43c401c0bf5199a39efb683551bd36dd9fca7643eba0d102e6",
+        "name": "imp_framebuffer_blend_fragment_main",
+        "official_code_hash": "d4933b90f4a7dad21b4523caed8fcb1035ef545c0b75b103681ea9675a13b4aa",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 0
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 0
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 58,
+            "body_sha256": "270c3690f63a8b24de27f139b9c84de4bdf2f2f068b6e1bdab867064c4fb64ba",
+            "declared": 54,
+            "offset": 0
+          },
+          "official": {
+            "actual_including_length": 58,
+            "body_sha256": "270c3690f63a8b24de27f139b9c84de4bdf2f2f068b6e1bdab867064c4fb64ba",
+            "declared": 58,
+            "offset": 0
+          }
+        }
+      },
+      {
+        "lab_code_hash": "6e1e55535b64ec9712381f1a8671935cb7b9c74e98ab6e0782b1251807a13422",
+        "name": "imp_framebuffer_blend_vertex_main",
+        "official_code_hash": "0ccae078cb83e7bdf170ed77fb2fcaab870346e5657c48e7abd18ed4b77f989d",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 8
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 8
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 58,
+            "body_sha256": "10bde392079b2290dff9ccc7ce731e7eba5e6d3569c684cf5b70a130c5b4094f",
+            "declared": 54,
+            "offset": 58
+          },
+          "official": {
+            "actual_including_length": 58,
+            "body_sha256": "10bde392079b2290dff9ccc7ce731e7eba5e6d3569c684cf5b70a130c5b4094f",
+            "declared": 58,
+            "offset": 58
+          }
+        }
+      }
+    ]
+  },
+  "4": {
+    "lab": {
+      "bytes": 20105,
+      "function_table_bytes": 644,
+      "function_table_gap_hex": "454e4454",
+      "offset": 9303776,
+      "sha256": "e94fe523376434cc27e5344252f07af2c7fadd6989aa369d8dcbd24a6246b919"
+    },
+    "official": {
+      "bytes": 23045,
+      "function_table_bytes": 644,
+      "function_table_gap_hex": "",
+      "offset": 8131648,
+      "sha256": "be0701cc3308c5770bc13bb566e6ba8d6d5f33f0814c5f56bd00c9375861aa0e"
+    },
+    "records": [
+      {
+        "lab_code_hash": "65d36a8883a96bc71bd4c56bcd3d019afffdc5316c55fec7adce0cfc04488e6d",
+        "name": "imp_linear_gradient_ssbo_fill_fragment_main",
+        "official_code_hash": "b67b39147b845535fa7738fd02a36039e926206bca123ca0fcbeba30722c5ef6",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 0
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 0
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 0
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 0
+          }
+        }
+      },
+      {
+        "lab_code_hash": "7ec74fe9710555f7a6193362e27d1fb7b460da8712b2fee282af77febdf3cbb4",
+        "name": "imp_conical_gradient_ssbo_fill_fragment_main",
+        "official_code_hash": "f0ff60d81694c443278ff30ddfc2de74a88de3ff5a3a07c356de90ed9e494ca5",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 8
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 8
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 29,
+            "body_sha256": "a3df61a600ca9d8a2dd80d2ac5b28b0ab5f0cdcebd40ea12f2db50cffc21e49b",
+            "declared": 25,
+            "offset": 8
+          },
+          "official": {
+            "actual_including_length": 29,
+            "body_sha256": "a3df61a600ca9d8a2dd80d2ac5b28b0ab5f0cdcebd40ea12f2db50cffc21e49b",
+            "declared": 29,
+            "offset": 8
+          }
+        }
+      },
+      {
+        "lab_code_hash": "1121c479e3a044492d936140378f0ab60dbdac9b53acf801048fcd89a9769df5",
+        "name": "imp_radial_gradient_ssbo_fill_fragment_main",
+        "official_code_hash": "c7b3862187b8e6c04e241455f52ad9e5aa0430b0f3b49cc22a89b18a0f518c00",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 16
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 16
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 37
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 37
+          }
+        }
+      },
+      {
+        "lab_code_hash": "9d02fc81355ba78a952325bffcbf76700836f486f50237bb6faca92ccb9cc974",
+        "name": "imp_sweep_gradient_ssbo_fill_fragment_main",
+        "official_code_hash": "2baea611e668b0920d3eeb353056635f05bfb656535ffb6b1c71a1a253b42352",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 24
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 24
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 45
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 45
+          }
+        }
+      }
+    ]
+  },
+  "59": {
+    "lab": {
+      "bytes": 231339,
+      "function_table_bytes": 9041,
+      "function_table_gap_hex": "454e4454",
+      "offset": 9061416,
+      "sha256": "4ac23e7de2dc4e55df8d636cce015c826baef497b910a87bbc1cc1b42da9b33f"
+    },
+    "official": {
+      "bytes": 265655,
+      "function_table_bytes": 9041,
+      "function_table_gap_hex": "",
+      "offset": 7865992,
+      "sha256": "7502a3e4aa9166f7ca739f7b8218dc6d5a32c5ec17fe865889445aabcd82bbe5"
+    },
+    "records": [
+      {
+        "lab_code_hash": "c4b1d905c04a33347eb67df06d9a44b09a32759b0134768806b3b712b3ab1edc",
+        "name": "imp_advanced_blend_vertex_main",
+        "official_code_hash": "e0b10918ae0df977481f230b326ff58e916b6816c21990cce6482cb52dcb4bb5",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 0
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 0
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 80,
+            "body_sha256": "ad979c59cf96b4ea95925fce057129c43d18a5bd68a5d6e11adab04911ec7de8",
+            "declared": 76,
+            "offset": 0
+          },
+          "official": {
+            "actual_including_length": 80,
+            "body_sha256": "ad979c59cf96b4ea95925fce057129c43d18a5bd68a5d6e11adab04911ec7de8",
+            "declared": 80,
+            "offset": 0
+          }
+        }
+      },
+      {
+        "lab_code_hash": "937051e112296c7ed7a4daafa3a05943148a62b00edadbd4ecbc149b6e235409",
+        "name": "imp_porter_duff_blend_fragment_main",
+        "official_code_hash": "f0026b5e5bffb2d1ac80b2cc448f8a9be545856086f761ad5a0fd6cb3d6d6aa1",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 8
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 8
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 159,
+            "body_sha256": "8d30c7d14a6337e17b0dbb59c65c165e8ecd023b65b1940536a7cea3361b761a",
+            "declared": 155,
+            "offset": 80
+          },
+          "official": {
+            "actual_including_length": 159,
+            "body_sha256": "8d30c7d14a6337e17b0dbb59c65c165e8ecd023b65b1940536a7cea3361b761a",
+            "declared": 159,
+            "offset": 80
+          }
+        }
+      },
+      {
+        "lab_code_hash": "b15382a9ac0bb8a71d08ab5436ee00a360e0d0554555bf3e5c3935a6b1c40be5",
+        "name": "imp_clip_fragment_main",
+        "official_code_hash": "02f5f8418668c520f5a74938692644587215aa3836fcb24da1fb68059bb112ef",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 16
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 16
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 239
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 239
+          }
+        }
+      },
+      {
+        "lab_code_hash": "05fc5b2aacb6f3ad7db8c2dae65e08d7e4a27a961425303573367c360e67a897",
+        "name": "imp_advanced_blend_fragment_main",
+        "official_code_hash": "a6b6a9527be84d18c5838e9124897f3d99c7e6da521116fc4853cf2821eb4609",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 24
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 24
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 58,
+            "body_sha256": "270c3690f63a8b24de27f139b9c84de4bdf2f2f068b6e1bdab867064c4fb64ba",
+            "declared": 54,
+            "offset": 247
+          },
+          "official": {
+            "actual_including_length": 58,
+            "body_sha256": "270c3690f63a8b24de27f139b9c84de4bdf2f2f068b6e1bdab867064c4fb64ba",
+            "declared": 58,
+            "offset": 247
+          }
+        }
+      },
+      {
+        "lab_code_hash": "d4b389ee09a9e821527504a7fa72fa8d495b388838d84fc1c5316adea970fc6d",
+        "name": "imp_tiled_texture_fill_external_fragment_main",
+        "official_code_hash": "15f55f651b833b6e210a62df1a0fe8304c7dd6d0da8c6db1f4f8513f82d9597b",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 32
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 32
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 305
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 305
+          }
+        }
+      },
+      {
+        "lab_code_hash": "0df3d201769a144ac39acf302b6795192c06236d2ee13317f12bfa92d5079dc5",
+        "name": "imp_solid_fill_vertex_main",
+        "official_code_hash": "a397b004929813636c83ca0a8258e1f55344da05faf95f13cddfd4a318eee9fe",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 40
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 40
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 36,
+            "body_sha256": "acab8bcbfc4bed0e38dc5c3954dcf37d45d737b09b5452341f2664b30e9566d5",
+            "declared": 32,
+            "offset": 313
+          },
+          "official": {
+            "actual_including_length": 36,
+            "body_sha256": "acab8bcbfc4bed0e38dc5c3954dcf37d45d737b09b5452341f2664b30e9566d5",
+            "declared": 36,
+            "offset": 313
+          }
+        }
+      },
+      {
+        "lab_code_hash": "9321be4680d3606189ecc4d2293f926366ee2e8c2ea598e2528aeb40e4eac522",
+        "name": "imp_texture_uv_fill_vertex_main",
+        "official_code_hash": "df4a5469ddc5cb54a3816290bf324d6bcf1f70fda3db2c767c6d38a22ef43c61",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 48
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 48
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 36,
+            "body_sha256": "acab8bcbfc4bed0e38dc5c3954dcf37d45d737b09b5452341f2664b30e9566d5",
+            "declared": 32,
+            "offset": 349
+          },
+          "official": {
+            "actual_including_length": 36,
+            "body_sha256": "acab8bcbfc4bed0e38dc5c3954dcf37d45d737b09b5452341f2664b30e9566d5",
+            "declared": 36,
+            "offset": 349
+          }
+        }
+      },
+      {
+        "lab_code_hash": "787e8605d1bf6be763ddcec6c86cb1c4c9b97e4b14bf8c1ffb645ccf5dd5626e",
+        "name": "imp_vertices_uber_1_fragment_main",
+        "official_code_hash": "d4484a9913c020c2dd434745928fcfa221e389715ef79238a949b9276b85fa3d",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 56
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 56
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 39,
+            "body_sha256": "c6096798c127a07bae2452760eba71114f74a279a44e454de2ac17abbe5a118d",
+            "declared": 35,
+            "offset": 385
+          },
+          "official": {
+            "actual_including_length": 39,
+            "body_sha256": "c6096798c127a07bae2452760eba71114f74a279a44e454de2ac17abbe5a118d",
+            "declared": 39,
+            "offset": 385
+          }
+        }
+      },
+      {
+        "lab_code_hash": "a2fc15ec966f7b47a7f73757b6485707c50717f11a282f4a5668378f755c6cf6",
+        "name": "imp_shadow_vertices_vertex_main",
+        "official_code_hash": "aedd90f7f3d548f52a84eb7033bdf8ed00c57711088bdaa194d30e3763fcac3f",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 64
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 64
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 48,
+            "body_sha256": "5c6c44fc009e990f3748b767bf4b0bf50aee51253f466b15ccec32dbd3a7cf5e",
+            "declared": 44,
+            "offset": 424
+          },
+          "official": {
+            "actual_including_length": 48,
+            "body_sha256": "5c6c44fc009e990f3748b767bf4b0bf50aee51253f466b15ccec32dbd3a7cf5e",
+            "declared": 48,
+            "offset": 424
+          }
+        }
+      },
+      {
+        "lab_code_hash": "0278666c9c809e7f0a63450291a0ce4dc2eef078695a98fb3069d7bf37ed6d81",
+        "name": "imp_fast_gradient_fragment_main",
+        "official_code_hash": "6ee9f5823ed8640957d7b774dca9dd1b15a8c3ed58dd330aed1101b9e3c69410",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 72
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 72
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 472
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 472
+          }
+        }
+      },
+      {
+        "lab_code_hash": "b2fd8e1fc2d5d6a14761c5ebf8a81bc1719ff64692f77844e8dd8b45682dd339",
+        "name": "imp_circle_vertex_main",
+        "official_code_hash": "94c43a65cde2bc27aae856c8f96892ff8c4b525e12820c86c239235cae5eb2ab",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 80
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 80
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 36,
+            "body_sha256": "acab8bcbfc4bed0e38dc5c3954dcf37d45d737b09b5452341f2664b30e9566d5",
+            "declared": 32,
+            "offset": 480
+          },
+          "official": {
+            "actual_including_length": 36,
+            "body_sha256": "acab8bcbfc4bed0e38dc5c3954dcf37d45d737b09b5452341f2664b30e9566d5",
+            "declared": 36,
+            "offset": 480
+          }
+        }
+      },
+      {
+        "lab_code_hash": "06c81d5208bb73e19bdd57554dab9511de2e5bcdb28db8862865c20c412b0f45",
+        "name": "imp_complex_rse_fragment_main",
+        "official_code_hash": "563e0135e97fa1965527d99d756619dc224a6ad76e4fdfae9e258884140728b4",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 88
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 88
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 516
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 516
+          }
+        }
+      },
+      {
+        "lab_code_hash": "a47faf6ffea99a5f00e90acb73a762db4ef4d2a337bfc18f2269a5268944949c",
+        "name": "imp_rsuperellipse_blur_fragment_main",
+        "official_code_hash": "5ee845a5ded9d5517a27cd7aea657096df1e855b4b21cf06607eeb39e5d5b40f",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 96
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 96
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 524
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 524
+          }
+        }
+      },
+      {
+        "lab_code_hash": "2e771b1502d237bec1204c6d6680cbd5c5d08f57fa954102b5a219080d7c90e8",
+        "name": "imp_filter_position_vertex_main",
+        "official_code_hash": "ba5f8e9a5beca4b0558a302119fe3466d58b7ad3a72bdb86032cd35e7269072e",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 104
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 104
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 36,
+            "body_sha256": "acab8bcbfc4bed0e38dc5c3954dcf37d45d737b09b5452341f2664b30e9566d5",
+            "declared": 32,
+            "offset": 532
+          },
+          "official": {
+            "actual_including_length": 36,
+            "body_sha256": "acab8bcbfc4bed0e38dc5c3954dcf37d45d737b09b5452341f2664b30e9566d5",
+            "declared": 36,
+            "offset": 532
+          }
+        }
+      },
+      {
+        "lab_code_hash": "728bcc14f9447fe788f556f9419ff47e52088e6277812bfd0ad69a0301e08e67",
+        "name": "imp_conical_gradient_fill_strip_radial_fragment_main",
+        "official_code_hash": "e210e67923082b3fe36696449065841771a2fc20b733cb9021f54c55fa137d7d",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 112
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 112
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 568
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 568
+          }
+        }
+      },
+      {
+        "lab_code_hash": "1202f2605d5f4b5792a236b025aea6b0c499ce327cc7971458cb77b57abe2958",
+        "name": "imp_shadow_vertices_fragment_main",
+        "official_code_hash": "d11240326bd5a05d672ac68895ad27cd3757346169ff4fc7d46f7a5792db6a46",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 120
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 120
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 576
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 576
+          }
+        }
+      },
+      {
+        "lab_code_hash": "efebf1bb15c569fcac81a366b07af0c2ae165937b849b62e14306643a1d75764",
+        "name": "imp_texture_downsample_fragment_main",
+        "official_code_hash": "6f254de74108f62906e5e6eacdfafcdcf16996717c10df3b631cf2969fc30156",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 128
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 128
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 584
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 584
+          }
+        }
+      },
+      {
+        "lab_code_hash": "e468d447f80e9364ec74faadd5d4be88359b6fad05f330c15ec29fe063b232b6",
+        "name": "imp_linear_to_srgb_filter_fragment_main",
+        "official_code_hash": "2fefb52e9aefa6ba5a1dc23d795f85dad0e34433cd9274dceaa426836bbe02fa",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 136
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 136
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 592
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 592
+          }
+        }
+      },
+      {
+        "lab_code_hash": "1fd612e09e27996bcbd4dbeb09d27c4150aac0efce9d3ca53873b2386a849327",
+        "name": "imp_circle_fragment_main",
+        "official_code_hash": "915fa5aefafd62ed7466aea2aa41520b5f48a86bc9d0e0ffedaa7e8aa8f052a7",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 144
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 144
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 600
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 600
+          }
+        }
+      },
+      {
+        "lab_code_hash": "2649c87d14b2a7e658f001eac054f3657a135df6c6029f5e57c8f8608a73ab38",
+        "name": "imp_line_vertex_main",
+        "official_code_hash": "3403a9cacd04e3df00cf7eb8cf2b095bd06e48931f1692a27bd36f04f3aec7d0",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 152
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 152
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 60,
+            "body_sha256": "9b550bd49d35eb4b57bc98ba159fcadffcdf1e38602f9474478540b5787f6dce",
+            "declared": 56,
+            "offset": 608
+          },
+          "official": {
+            "actual_including_length": 60,
+            "body_sha256": "9b550bd49d35eb4b57bc98ba159fcadffcdf1e38602f9474478540b5787f6dce",
+            "declared": 60,
+            "offset": 608
+          }
+        }
+      },
+      {
+        "lab_code_hash": "5a41887209e63aca8105d32d375ce96acb80f5d1b1b6d7d8a5b7ee6d5edff227",
+        "name": "imp_sweep_gradient_uniform_fill_fragment_main",
+        "official_code_hash": "32af08f1e4f87485b33d3930cfd26ebb7119846a8493a1e1bc154217f9ad26dd",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 160
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 160
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 668
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 668
+          }
+        }
+      },
+      {
+        "lab_code_hash": "af87d8197451fea78e7fdeb8a38e2712b242ab8fb3a66624e7817f29779b5981",
+        "name": "imp_conical_gradient_uniform_fill_radial_fragment_main",
+        "official_code_hash": "fd912c2f9274a827c631bfa2b52a0092c68ad2157f802040b9033ce1bfcd4219",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 168
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 168
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 676
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 676
+          }
+        }
+      },
+      {
+        "lab_code_hash": "632a63e9674ebd21429badacdd34ab42477df7739c088be313e0df96417a8ced",
+        "name": "imp_conical_gradient_fill_radial_fragment_main",
+        "official_code_hash": "b779c6ee3f41edf5fd7b31a5149124822252c2fc485d354cffb2143ac13d33fb",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 176
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 176
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 684
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 684
+          }
+        }
+      },
+      {
+        "lab_code_hash": "7962c46bd483f29f0570ae4aacd4a0c69ef29bb6d0302046174f012b7e48bb3c",
+        "name": "imp_texture_fill_strict_src_fragment_main",
+        "official_code_hash": "bf0cecfd92238edcc225e27423a941c2c99a6085819034c85ce97167fd27aa3d",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 184
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 184
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 692
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 692
+          }
+        }
+      },
+      {
+        "lab_code_hash": "958a9bf3913399704cf101db13fe4870da8e619b183853e98545dc1a686d4c0b",
+        "name": "imp_texture_fill_fragment_main",
+        "official_code_hash": "e07e40bc0e7a320df6418df6c714a1b911d524cf381197a9f63a102e0dd7f12c",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 192
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 192
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 700
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 700
+          }
+        }
+      },
+      {
+        "lab_code_hash": "296172a87c6fba0b448b1a07bc2291f14af41bdca729ad6ae235bf4445849473",
+        "name": "imp_gaussian_fragment_main",
+        "official_code_hash": "53f0d6851717d7682df9e45db533903cfac28eeaf3cf7bfef7f29e7da05b2a78",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 200
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 200
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 39,
+            "body_sha256": "c6096798c127a07bae2452760eba71114f74a279a44e454de2ac17abbe5a118d",
+            "declared": 35,
+            "offset": 708
+          },
+          "official": {
+            "actual_including_length": 39,
+            "body_sha256": "c6096798c127a07bae2452760eba71114f74a279a44e454de2ac17abbe5a118d",
+            "declared": 39,
+            "offset": 708
+          }
+        }
+      },
+      {
+        "lab_code_hash": "6e0f7a7777d5b60bb8e3df03e936f000e22b638ff13a675e45d603a816af1724",
+        "name": "imp_conical_gradient_fill_strip_fragment_main",
+        "official_code_hash": "610f171e1fae279bd46e721453251d68d10b42536c9beaca954607a4e3d0568f",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 208
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 208
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 747
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 747
+          }
+        }
+      },
+      {
+        "lab_code_hash": "be1ab8aeb93088697cb978b392769d6508fb1fa057c798776f0212a62b40b0ca",
+        "name": "imp_radial_gradient_uniform_fill_fragment_main",
+        "official_code_hash": "16e1d9c656e61156917ef192914a83f338526c7193ab4a80b573a1879bf511ec",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 216
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 216
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 755
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 755
+          }
+        }
+      },
+      {
+        "lab_code_hash": "3687c1ad1c4109d1326902f229a113eb3a582d8e17ece9b32ff44849cd039494",
+        "name": "imp_glyph_atlas_vertex_main",
+        "official_code_hash": "8ee9795e9bfd5c93ebfa568f293932cf9d19a6d0dd183028285aed31ded8a1d8",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 224
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 224
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 42,
+            "body_sha256": "cc5dafdef340237ca14d1a6e80aa4edf4d00e756c13b7bd135c39a1205b0d400",
+            "declared": 38,
+            "offset": 763
+          },
+          "official": {
+            "actual_including_length": 42,
+            "body_sha256": "cc5dafdef340237ca14d1a6e80aa4edf4d00e756c13b7bd135c39a1205b0d400",
+            "declared": 42,
+            "offset": 763
+          }
+        }
+      },
+      {
+        "lab_code_hash": "a782acfaa4618806e5ce829334ee3feb24b1b023ca6f046528e93fef20131eb0",
+        "name": "imp_conical_gradient_uniform_fill_conical_fragment_main",
+        "official_code_hash": "67e369f62b05c15e3f59ebe3ccc77095f82174d248656c37e0f4115295f06617",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 232
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 232
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 805
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 805
+          }
+        }
+      },
+      {
+        "lab_code_hash": "ca60701f7062a387e89eb716b36fac1e7d53f05ba2c8d01e5de430736a9972a5",
+        "name": "imp_fast_gradient_vertex_main",
+        "official_code_hash": "b893b0232e0e5679ebaab1c7096ffb85a415db1e2881a06d2e20b9d357fb4131",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 240
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 240
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 45,
+            "body_sha256": "4d8974860dce0478e92c45ca10add0f6dfc7767a73fe28e181b10894e5a75cb4",
+            "declared": 41,
+            "offset": 813
+          },
+          "official": {
+            "actual_including_length": 45,
+            "body_sha256": "4d8974860dce0478e92c45ca10add0f6dfc7767a73fe28e181b10894e5a75cb4",
+            "declared": 45,
+            "offset": 813
+          }
+        }
+      },
+      {
+        "lab_code_hash": "95cb652ec1978148c27173924a1f53f57d8d4785526b3bcb05c0510eb37cdf23",
+        "name": "imp_line_fragment_main",
+        "official_code_hash": "dd0c8b8b5d7c45b00d5ba4108ae66d7d831d3a9eb939e89bbfaee73d7edb46f9",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 248
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 248
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 858
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 858
+          }
+        }
+      },
+      {
+        "lab_code_hash": "3f97b135c9e1108e2b33c33f5a7f22b4a73048cfcced3e02253e6860a2471544",
+        "name": "imp_uber_sdf_fragment_main",
+        "official_code_hash": "5ada9c7a75057e6e4e377a449b6a053a36fdbef542dda25e335359611dc134c3",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 256
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 256
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 866
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 866
+          }
+        }
+      },
+      {
+        "lab_code_hash": "3e972c1dc5d37ad31d5201cc1b23bccd32e69c57f5f217636587390cbe9fba69",
+        "name": "imp_tiled_texture_fill_fragment_main",
+        "official_code_hash": "25ee5d8b76c5d06ef979829915b14cae523d091c5b5c5992239d60e865b7caad",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 264
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 264
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 39,
+            "body_sha256": "c6096798c127a07bae2452760eba71114f74a279a44e454de2ac17abbe5a118d",
+            "declared": 35,
+            "offset": 874
+          },
+          "official": {
+            "actual_including_length": 39,
+            "body_sha256": "c6096798c127a07bae2452760eba71114f74a279a44e454de2ac17abbe5a118d",
+            "declared": 39,
+            "offset": 874
+          }
+        }
+      },
+      {
+        "lab_code_hash": "58d3e648455afb86fd8884cea8b6579a174ba40fc6e8652809228dd7c5a63370",
+        "name": "imp_linear_gradient_uniform_fill_fragment_main",
+        "official_code_hash": "f7051c884974f852ef808b2adc495a4bde5618cb072dec707c4ca502669cea13",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 272
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 272
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 913
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 913
+          }
+        }
+      },
+      {
+        "lab_code_hash": "41c25594d5f2a4518d4d03f5f1228fe3098cac6c3dc3df02e34ab2a1d35cde00",
+        "name": "imp_texture_downsample_bounded_fragment_main",
+        "official_code_hash": "72de83bd6a201ab284b59f432a2e20a470485914ea3d76e01f1204394c4bebb9",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 280
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 280
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 921
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 921
+          }
+        }
+      },
+      {
+        "lab_code_hash": "9bfdeb16d51100d3c178d49b1df2ac87041b84a2e74f90fe830a4fcc16c09605",
+        "name": "imp_vertices_uber_2_fragment_main",
+        "official_code_hash": "1cd1b15de8179dd6f9fc4a20c00a5c09d9440b6f0cbcd383e19cbf489e53f7ab",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 288
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 288
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 39,
+            "body_sha256": "c6096798c127a07bae2452760eba71114f74a279a44e454de2ac17abbe5a118d",
+            "declared": 35,
+            "offset": 929
+          },
+          "official": {
+            "actual_including_length": 39,
+            "body_sha256": "c6096798c127a07bae2452760eba71114f74a279a44e454de2ac17abbe5a118d",
+            "declared": 39,
+            "offset": 929
+          }
+        }
+      },
+      {
+        "lab_code_hash": "e1e0d8824897d644978a10c28a733391ecc1cd00aae9ad075d88330b010ad469",
+        "name": "imp_rrect_blur_fragment_main",
+        "official_code_hash": "e773b244eb526ba90e2a4c90f6f864b9e2f2233f57a45838a71d6eb6981435c4",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 296
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 296
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 968
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 968
+          }
+        }
+      },
+      {
+        "lab_code_hash": "a2c53e4ec4e7e3898e4bbb1f5d8621f9669910addc8ad036e54676a50ccbd6b0",
+        "name": "imp_morphology_filter_fragment_main",
+        "official_code_hash": "2c52cf421a979ace2ebf9b6341738ca9a59e906cbdfb1751a57c0cb12d1963d2",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 304
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 304
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 39,
+            "body_sha256": "c6096798c127a07bae2452760eba71114f74a279a44e454de2ac17abbe5a118d",
+            "declared": 35,
+            "offset": 976
+          },
+          "official": {
+            "actual_including_length": 39,
+            "body_sha256": "c6096798c127a07bae2452760eba71114f74a279a44e454de2ac17abbe5a118d",
+            "declared": 39,
+            "offset": 976
+          }
+        }
+      },
+      {
+        "lab_code_hash": "8ff930684b7e3e4fc3f448f7eedb9e2ecc1dbc91fc38af79b449b912ead0f68d",
+        "name": "imp_sweep_gradient_fill_fragment_main",
+        "official_code_hash": "9a96333520b8b0d9b0989b105700975feb50a46ad3503f8ba2c9d18920ab1a86",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 312
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 312
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 1015
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 1015
+          }
+        }
+      },
+      {
+        "lab_code_hash": "2ca03beb68adf7643a8dc7e4c0b725061411456c733a6c7db9e2a64b6f2cbb6c",
+        "name": "imp_glyph_atlas_fragment_main",
+        "official_code_hash": "00da31a640573a0401d268fd90bd78e6dbecf66e0070c6f8471e5a959d4ebd2f",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 320
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 320
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 48,
+            "body_sha256": "7c1896b97b03710f803ef78f01eea2cbaad46ea786d435ef95a1f07f4102151d",
+            "declared": 44,
+            "offset": 1023
+          },
+          "official": {
+            "actual_including_length": 48,
+            "body_sha256": "7c1896b97b03710f803ef78f01eea2cbaad46ea786d435ef95a1f07f4102151d",
+            "declared": 48,
+            "offset": 1023
+          }
+        }
+      },
+      {
+        "lab_code_hash": "131324e83f5252247471018cb9da30e39d122ad936659c4b8ffc2a3ce55f6152",
+        "name": "imp_runtime_effect_vertex_main",
+        "official_code_hash": "05293f00ca8596d57d46dbe47e660f9401044a9804b40780de3c7671d6bbc1db",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 328
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 328
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 36,
+            "body_sha256": "acab8bcbfc4bed0e38dc5c3954dcf37d45d737b09b5452341f2664b30e9566d5",
+            "declared": 32,
+            "offset": 1071
+          },
+          "official": {
+            "actual_including_length": 36,
+            "body_sha256": "acab8bcbfc4bed0e38dc5c3954dcf37d45d737b09b5452341f2664b30e9566d5",
+            "declared": 36,
+            "offset": 1071
+          }
+        }
+      },
+      {
+        "lab_code_hash": "fe2a3a79b68c2a3c7d13d0784a0768205c0c97aef6cc821803873e06f7b568ce",
+        "name": "imp_conical_gradient_uniform_fill_strip_fragment_main",
+        "official_code_hash": "e4e79a2556792b27aa11134cc9bc9cb119e09ce8435d60af63c5e7bca691cfea",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 336
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 336
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 1107
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 1107
+          }
+        }
+      },
+      {
+        "lab_code_hash": "71626aea8cdba5ce3127046fe8f78b2012ba589a5051a23c4603678edd0f3885",
+        "name": "imp_border_mask_blur_fragment_main",
+        "official_code_hash": "8faeb2913ce114d5418a7a58793d885ff19b4d4518d8f4c46493f220d7d3907c",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 344
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 344
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 1115
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 1115
+          }
+        }
+      },
+      {
+        "lab_code_hash": "27e56a699a55659fd94290716a0e15d263e4d74e7003ebbeb02e7ae25ce52b49",
+        "name": "imp_gradient_fill_vertex_main",
+        "official_code_hash": "b04bdcced54068fac7694b7e90d4bcd9c2cac3ea39065511c2818a12b0fdf9fa",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 352
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 352
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 36,
+            "body_sha256": "acab8bcbfc4bed0e38dc5c3954dcf37d45d737b09b5452341f2664b30e9566d5",
+            "declared": 32,
+            "offset": 1123
+          },
+          "official": {
+            "actual_including_length": 36,
+            "body_sha256": "acab8bcbfc4bed0e38dc5c3954dcf37d45d737b09b5452341f2664b30e9566d5",
+            "declared": 36,
+            "offset": 1123
+          }
+        }
+      },
+      {
+        "lab_code_hash": "7eb19d2ab5b9358f044b17fff4122f14be10f9abd5edd9cf35be4f5e209ca2cb",
+        "name": "imp_radial_gradient_fill_fragment_main",
+        "official_code_hash": "4944cbac26a808e25a9064b532736b89d49089d92d1d7cc8661f6fd8788dc648",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 360
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 360
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 1159
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 1159
+          }
+        }
+      },
+      {
+        "lab_code_hash": "b4af12d2d99c51f96733220a21c8432001fa8dd7aaeb8c827984c2e7398764fc",
+        "name": "imp_solid_fill_fragment_main",
+        "official_code_hash": "40db4fc7188ad6f830cb89f0cb6d49967fdc2b3896db30bc0d332fda725d1172",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 368
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 368
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 1167
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 1167
+          }
+        }
+      },
+      {
+        "lab_code_hash": "e10e8d2b06f75969d2b0eb20328b07c409ac29c7654457a8b7b8f346e2725fb3",
+        "name": "imp_texture_fill_vertex_main",
+        "official_code_hash": "91be9f20d3ebe1d4c23503bde14dc70ffcea934c9976ff86558c295b49f079c3",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 376
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 376
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 54,
+            "body_sha256": "c61f7b82037795e437810fe066e455844b564234a23b4a462a698be4ae62fe11",
+            "declared": 50,
+            "offset": 1175
+          },
+          "official": {
+            "actual_including_length": 54,
+            "body_sha256": "c61f7b82037795e437810fe066e455844b564234a23b4a462a698be4ae62fe11",
+            "declared": 54,
+            "offset": 1175
+          }
+        }
+      },
+      {
+        "lab_code_hash": "5f975efd7ddeccb2fd91ef4f7747d852809ef25c180aed5e70bb1289659bced1",
+        "name": "imp_texture_downsample_gles_fragment_main",
+        "official_code_hash": "dfa91a035abbad88b2a409c911dc76831207b56d7067948317dfb458517c1f4e",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 384
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 384
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 1229
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 1229
+          }
+        }
+      },
+      {
+        "lab_code_hash": "5a460dd68706d713316eb421310b8f0316d7f494636e4244affef367ab1cf99a",
+        "name": "imp_conical_gradient_fill_conical_fragment_main",
+        "official_code_hash": "ec2d1def3e662f1aea19ff30b1d9d2f6d8fc38bada6dd9cd9f31e0ca700296bf",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 392
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 392
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 1237
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 1237
+          }
+        }
+      },
+      {
+        "lab_code_hash": "6643267e7100ee9cbbfdfb84473db1e4da82c697857c6d1618adbfc456ab7dc1",
+        "name": "imp_yuv_to_rgb_filter_fragment_main",
+        "official_code_hash": "44e3159dd41fe5e9d909666adb9e276b12d8bac47c3f31552703be0405e7ae92",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 400
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 400
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 1245
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 1245
+          }
+        }
+      },
+      {
+        "lab_code_hash": "eb65ca698d8462d1db1eb206266e8df0aac43bad59ce65a851e2c2b13468b00e",
+        "name": "imp_conical_gradient_uniform_fill_strip_radial_fragment_main",
+        "official_code_hash": "09d25f2d971ac5c947ff554c62983609d009a6d0894a99247324e1d87d76175c",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 408
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 408
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 1253
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 1253
+          }
+        }
+      },
+      {
+        "lab_code_hash": "ba90637174399ddd71a8141eb13a6c50c310c4aaf30ffd6d9090f35110b37daf",
+        "name": "imp_linear_gradient_fill_fragment_main",
+        "official_code_hash": "6756a62bf0d0a434711a1a37614f03d5d385e4b997c0a341d8f41f248e1e1208",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 416
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 416
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 1261
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 1261
+          }
+        }
+      },
+      {
+        "lab_code_hash": "3ec1be24d15f236b2e730a9573bf56947897511013da5430c66203685625166b",
+        "name": "imp_porter_duff_blend_vertex_main",
+        "official_code_hash": "a3241af72576ee970c7fdff3a6e21edafc7ba799204fdb77ca7eb745be504c46",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 424
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 424
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 63,
+            "body_sha256": "3021c813333d37a90b0ba858147a84648d61be61280278c9e40bac799f7a4e3e",
+            "declared": 59,
+            "offset": 1269
+          },
+          "official": {
+            "actual_including_length": 63,
+            "body_sha256": "3021c813333d37a90b0ba858147a84648d61be61280278c9e40bac799f7a4e3e",
+            "declared": 63,
+            "offset": 1269
+          }
+        }
+      },
+      {
+        "lab_code_hash": "e9caafd873486534163a8c71b4a7042108d5d1288a1951dd7259586084ee1e55",
+        "name": "imp_srgb_to_linear_filter_fragment_main",
+        "official_code_hash": "b00cb8344a9070a33a08044eb9ac0fa2a75a3bf89956f7e463bf4d00674efc57",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 432
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 432
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 1332
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 1332
+          }
+        }
+      },
+      {
+        "lab_code_hash": "2d2249a2f265c2bc0190df3ac231ae5fbbe110308c2a4178d423a72c1537f28b",
+        "name": "imp_filter_position_uv_vertex_main",
+        "official_code_hash": "1ad4a350fc2ec97a12a5cec0743d5b316dab91f6630e9a14c4c3c200c48fd9b5",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 440
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 440
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 54,
+            "body_sha256": "c61f7b82037795e437810fe066e455844b564234a23b4a462a698be4ae62fe11",
+            "declared": 50,
+            "offset": 1340
+          },
+          "official": {
+            "actual_including_length": 54,
+            "body_sha256": "c61f7b82037795e437810fe066e455844b564234a23b4a462a698be4ae62fe11",
+            "declared": 54,
+            "offset": 1340
+          }
+        }
+      },
+      {
+        "lab_code_hash": "1b71ab5f5b5c32bd5206c963d372a030f79725b13838ab119c5c0470838bca1f",
+        "name": "imp_clip_vertex_main",
+        "official_code_hash": "e7279b433e925b37f4138e0e5c618ca8ab402c2e5ff23921f3ecb301dd2cbb6a",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 448
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 448
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 36,
+            "body_sha256": "acab8bcbfc4bed0e38dc5c3954dcf37d45d737b09b5452341f2664b30e9566d5",
+            "declared": 32,
+            "offset": 1394
+          },
+          "official": {
+            "actual_including_length": 36,
+            "body_sha256": "acab8bcbfc4bed0e38dc5c3954dcf37d45d737b09b5452341f2664b30e9566d5",
+            "declared": 36,
+            "offset": 1394
+          }
+        }
+      },
+      {
+        "lab_code_hash": "e9736596eba4b7c181c41e2aaf00b14f3ead3ecdb49ee81ef1bda005c3559441",
+        "name": "imp_color_matrix_color_filter_fragment_main",
+        "official_code_hash": "49ab317687d65fade4c3e080fbd5852c94b06d2b02fb816025a287b87372ccb8",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 456
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 456
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 1430
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 1430
+          }
+        }
+      },
+      {
+        "lab_code_hash": "74e7915754684619ebf53707eac6a51bf716a5d938fcf9ea044f10d4ce766347",
+        "name": "imp_rrect_like_blur_vertex_main",
+        "official_code_hash": "3fb71cb159856095394a53766541880bf3d4e548995cf6562f228e33daf20f82",
+        "private_metadata": {
+          "lab": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 4,
+            "offset": 464
+          },
+          "official": {
+            "actual_including_length": 8,
+            "body_sha256": "c5f7b9a8cc5a2173e192be76c3aad9f704f52a50970fde3e68fda50e2d73def2",
+            "declared": 8,
+            "offset": 464
+          }
+        },
+        "public_metadata": {
+          "lab": {
+            "actual_including_length": 36,
+            "body_sha256": "acab8bcbfc4bed0e38dc5c3954dcf37d45d737b09b5452341f2664b30e9566d5",
+            "declared": 32,
+            "offset": 1438
+          },
+          "official": {
+            "actual_including_length": 36,
+            "body_sha256": "acab8bcbfc4bed0e38dc5c3954dcf37d45d737b09b5452341f2664b30e9566d5",
+            "declared": 36,
+            "offset": 1438
+          }
+        }
+      }
+    ]
+  }
+}

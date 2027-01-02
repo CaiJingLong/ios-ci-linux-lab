@@ -1,0 +1,21 @@
+{
+  "actual_Apple_SDK_used": false,
+  "actual_dynamic_imports": 931,
+  "actual_exports": 567,
+  "actual_metal_name_type_and_AIR_preserved": 65,
+  "actual_old_exports_and_imports_unchanged": true,
+  "actual_private_metadata_records": 65,
+  "actual_public_metadata_records": 65,
+  "actual_required_public_exports_verified": 57,
+  "actual_strict_link_exit": 0,
+  "actual_weak_imports": 9,
+  "candidate_bytes": 17029720,
+  "candidate_sha256": "dc5fef97af3403aa1d4467b0e4b91f9fecf0cdc35c545391a948e8ff423fd896",
+  "framework_archive_bytes": 5736299,
+  "framework_archive_sha256": "197a33e0f3145c3912c0d7e6de7bff2d2e7234c01a7d406da55580fdd3125b54",
+  "other_engine_targets_recompiled": 0,
+  "physical_runtime_verified": false,
+  "published_release_modified": false,
+  "selected_profile": "old source-profile, existing Dart mode preserved intentionally (not official PRODUCT equivalence)",
+  "source_data_slots_recompiled": 3
+}

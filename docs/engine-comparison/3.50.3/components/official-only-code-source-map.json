@@ -1,0 +1,3466 @@
+{
+  "_$s10Foundation12NotificationVIeghn_So14NSNotificationCIeyBhy_TR": [
+    {
+      "address": "0x5b4c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC010invalidateD20AnimationVSyncClientyyF": [
+    {
+      "address": "0x7a98",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC010invalidateD20AnimationVSyncClientyyFTo": [
+    {
+      "address": "0x7ae4",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC010targetViewE6Bottom12CoreGraphics7CGFloatVvg": [
+    {
+      "address": "0x5dec",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC010targetViewE6Bottom12CoreGraphics7CGFloatVvgTo": [
+    {
+      "address": "0x5dcc",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC010targetViewE6Bottom12CoreGraphics7CGFloatVvs": [
+    {
+      "address": "0x5e1c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC010targetViewE6Bottom12CoreGraphics7CGFloatVvsTo": [
+    {
+      "address": "0x5dfc",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC012shouldIgnoreD12NotificationySb10Foundation0I0VF": [
+    {
+      "address": "0x65f0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC012shouldIgnoreD12NotificationySb10Foundation0I0VFTo": [
+    {
+      "address": "0x681c",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC012shouldIgnoreD12NotificationySb10Foundation0I0VFToTm": [
+    {
+      "address": "0x6984",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC02isD28NotificationForDifferentViewySb10Foundation0H0VF": [
+    {
+      "address": "0x6828",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC02isD28NotificationForDifferentViewySb10Foundation0H0VFTo": [
+    {
+      "address": "0x6978",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC02isD31InOrTransitioningFromBackgroundSbvg": [
+    {
+      "address": "0x6068",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC02isD31InOrTransitioningFromBackgroundSbvgTo": [
+    {
+      "address": "0x6044",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC02isD31InOrTransitioningFromBackgroundSbvs": [
+    {
+      "address": "0x609c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC02isD31InOrTransitioningFromBackgroundSbvsTo": [
+    {
+      "address": "0x6078",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC04hideD11ImmediatelyyyF": [
+    {
+      "address": "0x7998",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC04hideD11ImmediatelyyyFTo": [
+    {
+      "address": "0x7a34",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC05setUpD20AnimationVsyncClientyyySdcSgF": [
+    {
+      "address": "0x7ce8",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC05setUpD20AnimationVsyncClientyyySdcSgFTo": [
+    {
+      "address": "0x80c4",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC05setUpD20AnimationVsyncClientyyySdcSgFySd_SdtcfU_": [
+    {
+      "address": "0x7ebc",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC05setUpD20AnimationVsyncClientyyySdcSgFySd_SdtcfU_TA": [
+    {
+      "address": "0x82e0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC05setUpD20AnimationVsyncClientyyySdcSgFySd_SdtcfU_yyScMYccfU_TA": [
+    {
+      "address": "0x831c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC05setUpD23SpringAnimationIfNeededyySo11CAAnimationCSgF": [
+    {
+      "address": "0x7b88",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC05setUpD23SpringAnimationIfNeededyySo11CAAnimationCSgFTo": [
+    {
+      "address": "0x7c94",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC06handleD12Notificationyy10Foundation0H0VF": [
+    {
+      "address": "0x61dc",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC06handleD12Notificationyy10Foundation0H0VFTo": [
+    {
+      "address": "0x654c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC06handleD17AnimationCallback14withTargetTimeySd_tF": [
+    {
+      "address": "0x7754",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC06handleD17AnimationCallback14withTargetTimeySd_tFTo": [
+    {
+      "address": "0x7960",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC06removeD13AnimationViewyyF": [
+    {
+      "address": "0x7b0c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC06removeD13AnimationViewyyFTo": [
+    {
+      "address": "0x7b60",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC09calculateD10AttachModeyAA0bdI0O10Foundation12NotificationVF": [
+    {
+      "address": "0x6a30",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC09calculateD10AttachModeyAA0bdI0O10Foundation12NotificationVFTo": [
+    {
+      "address": "0x6d74",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC09calculatedE0_12keyboardMode12CoreGraphics7CGFloatVSo6CGRectV_AA0bdI0OtF": [
+    {
+      "address": "0x700c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC09calculatedE0_12keyboardMode12CoreGraphics7CGFloatVSo6CGRectV_AA0bdI0OtFTo": [
+    {
+      "address": "0x714c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC10invalidateyyF": [
+    {
+      "address": "0x7a5c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC10invalidateyyFTo": [
+    {
+      "address": "0x7a70",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC21keyboardAnimationViewSo6UIViewCSgvg": [
+    {
+      "address": "0x5f44",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC21keyboardAnimationViewSo6UIViewCSgvgTo": [
+    {
+      "address": "0x5f24",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC21keyboardAnimationViewSo6UIViewCSgvs": [
+    {
+      "address": "0x5fa8",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC21keyboardAnimationViewSo6UIViewCSgvsTo": [
+    {
+      "address": "0x5f68",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC22startKeyBoardAnimationyySdF": [
+    {
+      "address": "0x71b8",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC22startKeyBoardAnimationyySdFTo": [
+    {
+      "address": "0x771c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC22startKeyBoardAnimationyySdFySbcfU1_": [
+    {
+      "address": "0x769c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC22startKeyBoardAnimationyySdFySbcfU1_TA": [
+    {
+      "address": "0x8490",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC22startKeyBoardAnimationyySdFySdcfU_": [
+    {
+      "address": "0x7518",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC22startKeyBoardAnimationyySdFySdcfU_TA": [
+    {
+      "address": "0x8454",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC22startKeyBoardAnimationyySdFyycfU0_": [
+    {
+      "address": "0x757c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC22startKeyBoardAnimationyySdFyycfU0_TA": [
+    {
+      "address": "0x845c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC23keyboardSpringAnimationSo0hI0CSgvg": [
+    {
+      "address": "0x5fd4",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC23keyboardSpringAnimationSo0hI0CSgvgTo": [
+    {
+      "address": "0x5fb4",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC23keyboardSpringAnimationSo0hI0CSgvs": [
+    {
+      "address": "0x6038",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC23keyboardSpringAnimationSo0hI0CSgvsTo": [
+    {
+      "address": "0x5ff8",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC26keyboardAnimationIsShowingSbvg": [
+    {
+      "address": "0x5ee0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC26keyboardAnimationIsShowingSbvgTo": [
+    {
+      "address": "0x5ebc",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC26keyboardAnimationIsShowingSbvs": [
+    {
+      "address": "0x5f14",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC26keyboardAnimationIsShowingSbvsTo": [
+    {
+      "address": "0x5ef0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC28keyboardAnimationVSyncClientAA0iJ0CSgvg": [
+    {
+      "address": "0x5e4c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC28keyboardAnimationVSyncClientAA0iJ0CSgvgTo": [
+    {
+      "address": "0x5e2c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC28keyboardAnimationVSyncClientAA0iJ0CSgvs": [
+    {
+      "address": "0x5eb0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC28keyboardAnimationVSyncClientAA0iJ0CSgvsTo": [
+    {
+      "address": "0x5e70",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC30ensureViewportMetricsIsCorrectyyF": [
+    {
+      "address": "0x8150",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC30ensureViewportMetricsIsCorrectyyFTo": [
+    {
+      "address": "0x81a0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC31calculateMultitaskingAdjustment_13keyboardFrame12CoreGraphics7CGFloatVSo6CGRectV_AJtF": [
+    {
+      "address": "0x6e20",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC31calculateMultitaskingAdjustment_13keyboardFrame12CoreGraphics7CGFloatVSo6CGRectV_AJtFTo": [
+    {
+      "address": "0x6f78",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC8delegate011displayLinkF0AcA0bdeF8Delegate_p_AA07DisplayiF0Ctcfc": [
+    {
+      "address": "0x60ac",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC8delegate011displayLinkF0AcA0bdeF8Delegate_p_AA07DisplayiF0CtcfcTo": [
+    {
+      "address": "0x6190",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC8delegateAA0bdeF8Delegate_pSgvg": [
+    {
+      "address": "0x5d48",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC8delegateAA0bdeF8Delegate_pSgvgTo": [
+    {
+      "address": "0x5d28",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC8delegateAA0bdeF8Delegate_pSgvs": [
+    {
+      "address": "0x5d98",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerC8delegateAA0bdeF8Delegate_pSgvsTo": [
+    {
+      "address": "0x5d58",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerCACycfc": [
+    {
+      "address": "0x81c8",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerCACycfcTo": [
+    {
+      "address": "0x81f4",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerCMa": [
+    {
+      "address": "0x828c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerCfD": [
+    {
+      "address": "0x8200",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B20KeyboardInsetManagerCfETo": [
+    {
+      "address": "0x8230",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift0B28KeyboardInsetManagerDelegate_pSgXwWOh": [
+    {
+      "address": "0x8570",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift11VSyncClientC10invalidateyyF": [
+    {
+      "address": "0xbc30",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift11VSyncClientC10invalidateyyFTo": [
+    {
+      "address": "0xbd3c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift11VSyncClientC10invalidateyyFyycfU_TA": [
+    {
+      "address": "0xc108",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift11VSyncClientC10taskRunner28isVariableRefreshRateEnabled03maxjK08callbackACSo0b7FMLTaskG0C_SbSdySd_Sdtctcfc": [
+    {
+      "address": "0xb5ec",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift11VSyncClientC10taskRunner28isVariableRefreshRateEnabled03maxjK08callbackACSo0b7FMLTaskG0C_SbSdySd_SdtctcfcTo": [
+    {
+      "address": "0xb960",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift11VSyncClientC10taskRunner28isVariableRefreshRateEnabled03maxjK08callbackACSo0b7FMLTaskG0C_SbSdySd_SdtctcfcyycfU_": [
+    {
+      "address": "0xb890",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift11VSyncClientC10taskRunner28isVariableRefreshRateEnabled03maxjK08callbackACSo0b7FMLTaskG0C_SbSdySd_SdtctcfcyycfU_TA": [
+    {
+      "address": "0xc1b0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift11VSyncClientC11displayLinkSo09CADisplayG0CSgvg": [
+    {
+      "address": "0xb4bc",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift11VSyncClientC11displayLinkSo09CADisplayG0CSgvgTo": [
+    {
+      "address": "0xb49c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift11VSyncClientC11displayLinkSo09CADisplayG0CSgvs": [
+    {
+      "address": "0xb52c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift11VSyncClientC11displayLinkSo09CADisplayG0CSgvsTo": [
+    {
+      "address": "0xb4ec",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift11VSyncClientC11refreshRateSdvg": [
+    {
+      "address": "0xb564",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift11VSyncClientC11refreshRateSdvgTo": [
+    {
+      "address": "0xb544",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift11VSyncClientC13onDisplayLinkyySo09CADisplayH0CF": [
+    {
+      "address": "0xbd64",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift11VSyncClientC13onDisplayLinkyySo09CADisplayH0CFTo": [
+    {
+      "address": "0xbe7c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift11VSyncClientC17setMaxRefreshRateyySdF": [
+    {
+      "address": "0xba90",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift11VSyncClientC17setMaxRefreshRateyySdFTo": [
+    {
+      "address": "0xbb60",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift11VSyncClientC20allowPauseAfterVsyncSbvg": [
+    {
+      "address": "0xb5a8",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift11VSyncClientC20allowPauseAfterVsyncSbvgTo": [
+    {
+      "address": "0xb584",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift11VSyncClientC20allowPauseAfterVsyncSbvs": [
+    {
+      "address": "0xb5dc",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift11VSyncClientC20allowPauseAfterVsyncSbvsTo": [
+    {
+      "address": "0xb5b8",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift11VSyncClientC5awaityyF": [
+    {
+      "address": "0xbb98",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift11VSyncClientC5awaityyFTo": [
+    {
+      "address": "0xbbbc",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift11VSyncClientC5pauseyyF": [
+    {
+      "address": "0xbbe4",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift11VSyncClientC5pauseyyFTo": [
+    {
+      "address": "0xbc08",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift11VSyncClientCACycfc": [
+    {
+      "address": "0xbecc",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift11VSyncClientCACycfcTo": [
+    {
+      "address": "0xbef8",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift11VSyncClientCMa": [
+    {
+      "address": "0xbf04",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift11VSyncClientCfD": [
+    {
+      "address": "0xb9ec",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift11VSyncClientCfDTo": [
+    {
+      "address": "0xba20",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift11VSyncClientCfETo": [
+    {
+      "address": "0xba44",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift12LaunchEngineC04takeE0So0bE0CSgyF": [
+    {
+      "address": "0x887c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift12LaunchEngineC04takeE0So0bE0CSgyFTo": [
+    {
+      "address": "0x88d8",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift12LaunchEngineC07acquireE0So0bE0CSgyF": [
+    {
+      "address": "0x8774",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift12LaunchEngineC07acquireE0So0bE0CSgyFTo": [
+    {
+      "address": "0x8848",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift12LaunchEngineC5State33_46F0FAB7C6E0C9E8E2DD7A9625F36076LLOMa": [
+    {
+      "address": "0x8c0c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift12LaunchEngineC5State33_46F0FAB7C6E0C9E8E2DD7A9625F36076LLOWOe": [
+    {
+      "address": "0x8c1c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift12LaunchEngineC5State33_46F0FAB7C6E0C9E8E2DD7A9625F36076LLOWOy": [
+    {
+      "address": "0x8c2c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift12LaunchEngineC5State33_46F0FAB7C6E0C9E8E2DD7A9625F36076LLOwCP": [
+    {
+      "address": "0x8cc0",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_$s20InternalFlutterSwift12LaunchEngineC5State33_46F0FAB7C6E0C9E8E2DD7A9625F36076LLOwca": [
+    {
+      "address": "0x8a24",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift12LaunchEngineC5State33_46F0FAB7C6E0C9E8E2DD7A9625F36076LLOwcp": [
+    {
+      "address": "0x8cbc",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_$s20InternalFlutterSwift12LaunchEngineC5State33_46F0FAB7C6E0C9E8E2DD7A9625F36076LLOwet": [
+    {
+      "address": "0x8b20",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift12LaunchEngineC5State33_46F0FAB7C6E0C9E8E2DD7A9625F36076LLOwst": [
+    {
+      "address": "0x8b74",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift12LaunchEngineC5State33_46F0FAB7C6E0C9E8E2DD7A9625F36076LLOwta": [
+    {
+      "address": "0x8ac0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift12LaunchEngineC5State33_46F0FAB7C6E0C9E8E2DD7A9625F36076LLOwug": [
+    {
+      "address": "0x8bd0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift12LaunchEngineC5State33_46F0FAB7C6E0C9E8E2DD7A9625F36076LLOwui": [
+    {
+      "address": "0x8bec",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift12LaunchEngineC5State33_46F0FAB7C6E0C9E8E2DD7A9625F36076LLOwup": [
+    {
+      "address": "0x8be8",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift12LaunchEngineC5State33_46F0FAB7C6E0C9E8E2DD7A9625F36076LLOwxx": [
+    {
+      "address": "0x8a0c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift12LaunchEngineCACycfc": [
+    {
+      "address": "0x890c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift12LaunchEngineCACycfcTo": [
+    {
+      "address": "0x894c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift12LaunchEngineCMa": [
+    {
+      "address": "0x89b0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift12LaunchEngineCfD": [
+    {
+      "address": "0x896c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift12LaunchEngineCfETo": [
+    {
+      "address": "0x89a0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift16VSyncClientRelay33_4C000CCDEA24BA588F820C2C72C44016LLC13onDisplayLinkyySo09CADisplayP0CF": [
+    {
+      "address": "0xbfa0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift16VSyncClientRelay33_4C000CCDEA24BA588F820C2C72C44016LLC13onDisplayLinkyySo09CADisplayP0CFTo": [
+    {
+      "address": "0xbfec",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift16VSyncClientRelay33_4C000CCDEA24BA588F820C2C72C44016LLC6targetAdA0dE0C_tcfc": [
+    {
+      "address": "0xbf24",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift16VSyncClientRelay33_4C000CCDEA24BA588F820C2C72C44016LLCADycfc": [
+    {
+      "address": "0xc03c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift16VSyncClientRelay33_4C000CCDEA24BA588F820C2C72C44016LLCADycfcTo": [
+    {
+      "address": "0xc068",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift16VSyncClientRelay33_4C000CCDEA24BA588F820C2C72C44016LLCMa": [
+    {
+      "address": "0xc0cc",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift16VSyncClientRelay33_4C000CCDEA24BA588F820C2C72C44016LLCfD": [
+    {
+      "address": "0xc088",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift16VSyncClientRelay33_4C000CCDEA24BA588F820C2C72C44016LLCfETo": [
+    {
+      "address": "0xc0bc",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift18DisplayLinkManagerC014startObservingD20ConfigurationChanges33_011AC6A13EEDE022B8D02BD2A1B7119CLLyyF": [
+    {
+      "address": "0x55f0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift18DisplayLinkManagerC014startObservingD20ConfigurationChanges33_011AC6A13EEDE022B8D02BD2A1B7119CLLyyFy10Foundation12NotificationVcfU_": [
+    {
+      "address": "0x5ab0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift18DisplayLinkManagerC014startObservingD20ConfigurationChanges33_011AC6A13EEDE022B8D02BD2A1B7119CLLyyFy10Foundation12NotificationVcfU_TA": [
+    {
+      "address": "0x5ce8",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift18DisplayLinkManagerC18displayRefreshRateSdvg": [
+    {
+      "address": "0x5310",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift18DisplayLinkManagerC18displayRefreshRateSdvgTo": [
+    {
+      "address": "0x52d4",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift18DisplayLinkManagerC18displayRefreshRateSdvs": [
+    {
+      "address": "0x53b0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift18DisplayLinkManagerC18displayRefreshRateSdvsTo": [
+    {
+      "address": "0x5378",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift18DisplayLinkManagerC29maxRefreshRateEnabledOnIPhoneSbvg": [
+    {
+      "address": "0x52c4",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift18DisplayLinkManagerC29maxRefreshRateEnabledOnIPhoneSbvgTo": [
+    {
+      "address": "0x52a0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift18DisplayLinkManagerC6sharedACvgZ": [
+    {
+      "address": "0x524c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift18DisplayLinkManagerC6sharedACvgZTo": [
+    {
+      "address": "0x528c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift18DisplayLinkManagerC6shared_WZ": [
+    {
+      "address": "0x5220",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift18DisplayLinkManagerCACyc33_011AC6A13EEDE022B8D02BD2A1B7119CLlfc": [
+    {
+      "address": "0x5414",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift18DisplayLinkManagerCACyc33_011AC6A13EEDE022B8D02BD2A1B7119CLlfcTo": [
+    {
+      "address": "0x5a90",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift18DisplayLinkManagerCMa": [
+    {
+      "address": "0x5c5c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift18DisplayLinkManagerCfD": [
+    {
+      "address": "0x5bf0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift18DisplayLinkManagerCfETo": [
+    {
+      "address": "0x5c24",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift19SplashScreenManagerC011loadDefaultdE4ViewSbyF": [
+    {
+      "address": "0x90b4",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift19SplashScreenManagerC011loadDefaultdE4ViewSbyFTo": [
+    {
+      "address": "0x9478",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift19SplashScreenManagerC06removedE010completionyyycSg_tF": [
+    {
+      "address": "0x8e08",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift19SplashScreenManagerC06removedE010completionyyycSg_tFTo": [
+    {
+      "address": "0x9544",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift19SplashScreenManagerC06removedE010completionyyycSg_tFySbcfU0_TA": [
+    {
+      "address": "0x97dc",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift19SplashScreenManagerC06removedE010completionyyycSg_tFyycfU_TA": [
+    {
+      "address": "0x977c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift19SplashScreenManagerC06splashE14FromStoryboard33_6DF43585FE540DB933076515F8041F98LL4nameSo6UIViewCSgSS_tF": [
+    {
+      "address": "0x9230",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift19SplashScreenManagerC06splashE4ViewSo6UIViewCSgvg": [
+    {
+      "address": "0x8d20",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift19SplashScreenManagerC06splashE4ViewSo6UIViewCSgvgTo": [
+    {
+      "address": "0x8d00",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift19SplashScreenManagerC06splashE4ViewSo6UIViewCSgvs": [
+    {
+      "address": "0x8d8c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift19SplashScreenManagerC06splashE4ViewSo6UIViewCSgvsTo": [
+    {
+      "address": "0x8d4c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift19SplashScreenManagerC06splashE7FromXib33_6DF43585FE540DB933076515F8041F98LL4nameSo6UIViewCSgSS_tF": [
+    {
+      "address": "0x9328",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift19SplashScreenManagerC07installdE4View11asSubviewOfySo6UIViewC_tF": [
+    {
+      "address": "0x95d0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift19SplashScreenManagerC07installdE4View11asSubviewOfySo6UIViewC_tFTo": [
+    {
+      "address": "0x9640",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift19SplashScreenManagerC6bundleACSo8NSBundleC_tcfC": [
+    {
+      "address": "0x8f94",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift19SplashScreenManagerC6bundleACSo8NSBundleC_tcfc": [
+    {
+      "address": "0x8fc0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift19SplashScreenManagerC6bundleACSo8NSBundleC_tcfcTo": [
+    {
+      "address": "0x9018",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift19SplashScreenManagerCACycfc": [
+    {
+      "address": "0x9040",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift19SplashScreenManagerCACycfcTo": [
+    {
+      "address": "0x9094",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift19SplashScreenManagerCMa": [
+    {
+      "address": "0x96f8",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift19SplashScreenManagerCfD": [
+    {
+      "address": "0x9690",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift19SplashScreenManagerCfETo": [
+    {
+      "address": "0x96c4",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift20ConnectionCollectionC07acquireD010forChannels5Int64VSS_tF": [
+    {
+      "address": "0x4c28",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/ConnectionCollection.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift20ConnectionCollectionC07acquireD010forChannels5Int64VSS_tFTo": [
+    {
+      "address": "0x4cb8",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/ConnectionCollection.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift20ConnectionCollectionC07cleanupD06withIDSSs5Int64V_tF": [
+    {
+      "address": "0x4d20",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/ConnectionCollection.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift20ConnectionCollectionC07cleanupD06withIDSSs5Int64V_tFTo": [
+    {
+      "address": "0x4ef0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/ConnectionCollection.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift20ConnectionCollectionC09makeErrorD09errorCodes5Int64VAG_tFZ": [
+    {
+      "address": "0x4f50",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/ConnectionCollection.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift20ConnectionCollectionC09makeErrorD09errorCodes5Int64VAG_tFZTo": [
+    {
+      "address": "0x4f64",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/ConnectionCollection.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift20ConnectionCollectionCACycfc": [
+    {
+      "address": "0x4f7c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/ConnectionCollection.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift20ConnectionCollectionCACycfcTo": [
+    {
+      "address": "0x4ff0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/ConnectionCollection.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift20ConnectionCollectionCMa": [
+    {
+      "address": "0x5050",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/ConnectionCollection.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift20ConnectionCollectionCfD": [
+    {
+      "address": "0x5010",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/ConnectionCollection.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift20ConnectionCollectionCfETo": [
+    {
+      "address": "0x5040",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/ConnectionCollection.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC17isBoldTextEnabledSbyF": [
+    {
+      "address": "0x460c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC17isBoldTextEnabledSbyFTo": [
+    {
+      "address": "0x4620",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC18isVoiceOverRunningSbyF": [
+    {
+      "address": "0x4468",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC18isVoiceOverRunningSbyFTo": [
+    {
+      "address": "0x447c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC20isSpeakScreenEnabledSbyF": [
+    {
+      "address": "0x4510",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC20isSpeakScreenEnabledSbyFTo": [
+    {
+      "address": "0x4524",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC21isInvertColorsEnabledSbyF": [
+    {
+      "address": "0x4564",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC21isInvertColorsEnabledSbyFTo": [
+    {
+      "address": "0x4578",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC21isReduceMotionEnabledSbyF": [
+    {
+      "address": "0x45b8",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC21isReduceMotionEnabledSbyFTo": [
+    {
+      "address": "0x45cc",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC22isSwitchControlRunningSbyF": [
+    {
+      "address": "0x44bc",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC22isSwitchControlRunningSbyFTo": [
+    {
+      "address": "0x44d0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC23isVideosAutoPlayEnabledSbyF": [
+    {
+      "address": "0x4774",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC23isVideosAutoPlayEnabledSbyFTo": [
+    {
+      "address": "0x4788",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC25observedNotificationNamesSaySSGvg": [
+    {
+      "address": "0x413c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC25observedNotificationNamesSaySSGvgTo": [
+    {
+      "address": "0x40ec",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC26isOnOffSwitchLabelsEnabledSbyF": [
+    {
+      "address": "0x46b4",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC26isOnOffSwitchLabelsEnabledSbyFTo": [
+    {
+      "address": "0x46c8",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC27isDarkerSystemColorsEnabledSbyF": [
+    {
+      "address": "0x4660",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC27isDarkerSystemColorsEnabledSbyFTo": [
+    {
+      "address": "0x4674",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC28isDeterministicCursorEnabledSbyF": [
+    {
+      "address": "0x47fc",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC28isDeterministicCursorEnabledSbyFTo": [
+    {
+      "address": "0x481c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC31isAnimatedImagesAutoPlayEnabledSbyF": [
+    {
+      "address": "0x4708",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC31isAnimatedImagesAutoPlayEnabledSbyFTo": [
+    {
+      "address": "0x4734",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC35boldTextStatusDidChangeNotificationSSvgZ": [
+    {
+      "address": "0x430c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC35boldTextStatusDidChangeNotificationSSvgZTo": [
+    {
+      "address": "0x4600",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC36voiceOverStatusDidChangeNotificationSSvgZ": [
+    {
+      "address": "0x42bc",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC36voiceOverStatusDidChangeNotificationSSvgZTo": [
+    {
+      "address": "0x445c",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC36voiceOverStatusDidChangeNotificationSSvgZToTm": [
+    {
+      "address": "0x47c8",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC38onOffSwitchLabelsDidChangeNotificationSSvgZ": [
+    {
+      "address": "0x432c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC38onOffSwitchLabelsDidChangeNotificationSSvgZTo": [
+    {
+      "address": "0x46a8",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC38speakScreenStatusDidChangeNotificationSSvgZ": [
+    {
+      "address": "0x42dc",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC38speakScreenStatusDidChangeNotificationSSvgZTo": [
+    {
+      "address": "0x4504",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC39invertColorsStatusDidChangeNotificationSSvgZ": [
+    {
+      "address": "0x42ec",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC39invertColorsStatusDidChangeNotificationSSvgZTo": [
+    {
+      "address": "0x4558",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC39reduceMotionStatusDidChangeNotificationSSvgZ": [
+    {
+      "address": "0x42fc",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC39reduceMotionStatusDidChangeNotificationSSvgZTo": [
+    {
+      "address": "0x45ac",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC40switchControlStatusDidChangeNotificationSSvgZ": [
+    {
+      "address": "0x42cc",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC40switchControlStatusDidChangeNotificationSSvgZTo": [
+    {
+      "address": "0x44b0",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC41videosAutoPlayStatusDidChangeNotificationSSvgZ": [
+    {
+      "address": "0x433c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC41videosAutoPlayStatusDidChangeNotificationSSvgZTo": [
+    {
+      "address": "0x4768",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC45darkerSystemColorsStatusDidChangeNotificationSSvgZ": [
+    {
+      "address": "0x431c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC45darkerSystemColorsStatusDidChangeNotificationSSvgZTo": [
+    {
+      "address": "0x4654",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC46deterministicCursorStatusDidChangeNotificationSSvgZ": [
+    {
+      "address": "0x4390",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC46deterministicCursorStatusDidChangeNotificationSSvgZTo": [
+    {
+      "address": "0x47bc",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC49animatedImagesAutoPlayStatusDidChangeNotificationSSvgZ": [
+    {
+      "address": "0x434c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC49animatedImagesAutoPlayStatusDidChangeNotificationSSvgZTo": [
+    {
+      "address": "0x46fc",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC5flagss5Int32Vvg": [
+    {
+      "address": "0x4034",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesC5flagss5Int32VvgTo": [
+    {
+      "address": "0x4000",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesCACycfc": [
+    {
+      "address": "0x4850",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesCACycfcTo": [
+    {
+      "address": "0x4880",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesCMa": [
+    {
+      "address": "0x48d0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift21AccessibilityFeaturesCfD": [
+    {
+      "address": "0x48a0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift23TranslateViewControllerC04maked7HostingF033_F1C3048F74F4B47354D8C7308A07E04DLL06termToD0So06UIViewF0CSS_tF": [
+    {
+      "address": "0xa118",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/TranslateViewController.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s20InternalFlutterSwift23TranslateViewControllerC04maked7HostingF033_F1C3048F74F4B47354D8C7308A07E04DLL06termToD0So06UIViewF0CSS_tFyycfU_yyScMYccfU_": [
+    {
+      "address": "0xa4c8",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/TranslateViewController.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon10TraceScopeCACycfc": [
+    {
+      "address": "0x19d94",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Tracing+TraceScope.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon10TraceScopeCACycfcTo": [
+    {
+      "address": "0x19dc0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Tracing+TraceScope.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon18StdoutOutputWriterC9writeLine5level_yAA8LogLevelO_SStF": [
+    {
+      "address": "0x198e4",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon18StdoutOutputWriterC9writeLine5level_yAA8LogLevelO_SStFTo": [
+    {
+      "address": "0x19950",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon18StdoutOutputWriterCMa": [
+    {
+      "address": "0x199c4",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon18StdoutOutputWriterCfD": [
+    {
+      "address": "0x199b4",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon18SyslogOutputWriterC9writeLine5level_yAA8LogLevelO_SStF": [
+    {
+      "address": "0x19760",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon18SyslogOutputWriterC9writeLine5level_yAA8LogLevelO_SStFTo": [
+    {
+      "address": "0x198b8",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon18SyslogOutputWriterC9writeLine5level_yAA8LogLevelO_SStFToTm": [
+    {
+      "address": "0x1995c",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon18SyslogOutputWriterC9writeLine5level_yAA8LogLevelO_SStFySPys4Int8VGXEfU_": [
+    {
+      "address": "0x19790",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon18SyslogOutputWriterCMa": [
+    {
+      "address": "0x198c4",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon18SyslogOutputWriterCfD": [
+    {
+      "address": "0x19b60",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon6LoggerC11objcLogInfoyySSFZ": [
+    {
+      "address": "0x1924c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon6LoggerC11objcLogInfoyySSFZTo": [
+    {
+      "address": "0x19324",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon6LoggerC11objcLogInfoyySSFZToTm": [
+    {
+      "address": "0x19730",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon6LoggerC12objcLogErroryySSFZ": [
+    {
+      "address": "0x194f8",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon6LoggerC12objcLogErroryySSFZTo": [
+    {
+      "address": "0x195d0",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon6LoggerC12objcLogFatalyySSFZ": [
+    {
+      "address": "0x195dc",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon6LoggerC12objcLogFatalyySSFZTo": [
+    {
+      "address": "0x196b8",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon6LoggerC12outputWriter8logLevelAcA06OutputG0_p_AA03LogI0OtcfcTf4enn_nAA06SyslogjG0C_Tg5": [
+    {
+      "address": "0x19acc",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon6LoggerC12outputWriterAA06OutputG0_pvgZ": [
+    {
+      "address": "0x19080",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon6LoggerC12outputWriterAA06OutputG0_pvgZTo": [
+    {
+      "address": "0x1906c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon6LoggerC12outputWriterAA06OutputG0_pvs": [
+    {
+      "address": "0x18de0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon6LoggerC12outputWriterAA06OutputG0_pvsZTm": [
+    {
+      "address": "0x191f8",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon6LoggerC12outputWriterAA06OutputG0_pvsZTo": [
+    {
+      "address": "0x19114",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon6LoggerC14objcLogWarningyySSFZ": [
+    {
+      "address": "0x19414",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon6LoggerC14objcLogWarningyySSFZTo": [
+    {
+      "address": "0x194ec",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon6LoggerC16objcLogImportantyySSFZ": [
+    {
+      "address": "0x19330",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon6LoggerC16objcLogImportantyySSFZTo": [
+    {
+      "address": "0x19408",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon6LoggerC6shared33_D7B6657355C547CF890E2009C59CC13FLL_WZ": [
+    {
+      "address": "0x18d34",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon6LoggerC8logLevelAA03LogG0OvgZ": [
+    {
+      "address": "0x1914c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon6LoggerC8logLevelAA03LogG0OvgZTo": [
+    {
+      "address": "0x19138",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon6LoggerC8logLevelAA03LogG0Ovs": [
+    {
+      "address": "0x18e40",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon6LoggerC8logLevelAA03LogG0OvsZTo": [
+    {
+      "address": "0x191d8",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon6LoggerC9logDirectyySSF": [
+    {
+      "address": "0x18f34",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon6LoggerC9logDirectyySSFZ": [
+    {
+      "address": "0x196cc",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon6LoggerC9logDirectyySSFZTo": [
+    {
+      "address": "0x19724",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon6LoggerCACycfc": [
+    {
+      "address": "0x18ea8",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon6LoggerCACycfcTo": [
+    {
+      "address": "0x18f14",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon6LoggerCMa": [
+    {
+      "address": "0x1904c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon6LoggerCfD": [
+    {
+      "address": "0x18fe0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon6LoggerCfETo": [
+    {
+      "address": "0x19014",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon8LogLevelO8rawValueACSgSi_tcfC": [
+    {
+      "address": "0x18c10",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon8LogLevelOACSQAAWl": [
+    {
+      "address": "0x199f8",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon8LogLevelOMa": [
+    {
+      "address": "0x199e4",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon8LogLevelOSHAASH13_rawHashValue4seedS2i_tFTW": [
+    {
+      "address": "0x18cb0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon8LogLevelOSHAASH4hash4intoys6HasherVz_tFTW": [
+    {
+      "address": "0x18c84",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon8LogLevelOSHAASH9hashValueSivgTW": [
+    {
+      "address": "0x18c38",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon8LogLevelOSHAASQWb": [
+    {
+      "address": "0x199f4",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon8LogLevelOSQAASQ2eeoiySbx_xtFZTW": [
+    {
+      "address": "0x18c20",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon8LogLevelOSYAASY8rawValue03RawH0QzvgTW": [
+    {
+      "address": "0x18d28",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s26InternalFlutterSwiftCommon8LogLevelOSYAASY8rawValuexSg03RawH0Qz_tcfCTW": [
+    {
+      "address": "0x18cf8",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s7SwiftUI15ModifiedContentVyACyAA5ColorVAA16_FlexFrameLayoutVGAA25_AllowsHitTestingModifierVGWOh": [
+    {
+      "address": "0xaf10",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/TranslateViewController.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$s8Dispatch0A13WorkItemFlagsVACs10SetAlgebraAAWl": [
+    {
+      "address": "0x8358",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$sIeg_SgWOe": [
+    {
+      "address": "0x9718",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$sIeg_SgWOy": [
+    {
+      "address": "0x980c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$sIeyB_Ieg_TRTA": [
+    {
+      "address": "0x974c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$sS2dIeyByy_S2dIegyy_TRTA": [
+    {
+      "address": "0xc14c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$sSD8_VariantV8setValue_6forKeyyq_n_xtFSS_s5Int64VTg5": [
+    {
+      "address": "0x50b8",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/ConnectionCollection.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$sSPys4Int8VGSPyxGs7CVarArgsWl": [
+    {
+      "address": "0x19a38",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$sSS11withCStringyxxSPys4Int8VGKXEKlFyt_Tg5092$s26InternalFlutterSwiftCommon18SyslogOutputWriterC9writeLine5level_yAA8LogLevelO_SStFySPys4C7VGXEfU_Tf1ncn_n": [
+    {
+      "address": "0x19850",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$sSYsSHRzSH8RawValueSYRpzrlE04hashB0Sivg26InternalFlutterSwiftCommon8LogLevelO_Tg5": [
+    {
+      "address": "0x18c40",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$sSYsSHRzSH8RawValueSYRpzrlE08_rawHashB04seedS2i_tF26InternalFlutterSwiftCommon8LogLevelO_Tg5": [
+    {
+      "address": "0x18cb8",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$sSYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF26InternalFlutterSwiftCommon8LogLevelO_Tg5": [
+    {
+      "address": "0x18c8c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$sSa20_reserveCapacityImpl07minimumB013growForAppendySi_SbtFSS_Tg5": [
+    {
+      "address": "0x49d0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$sSa6append10contentsOfyqd__n_t7ElementQyd__RszSTRd__lFSS_SaySSGTg5": [
+    {
+      "address": "0x43a0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$sSbIegy_SbIeyBy_TR": [
+    {
+      "address": "0x8cc4",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$sSdIegy_SgWOe": [
+    {
+      "address": "0x82ac",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$sSdIegy_SgWOy": [
+    {
+      "address": "0x82e8",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$sSdIeyBy_SdIegy_TRTA": [
+    {
+      "address": "0x8564",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$sSlsE5first7ElementQzSgvgSayypG_Tg5": [
+    {
+      "address": "0x9524",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$sSo12UIStoryboardC4name6bundleABSS_So8NSBundleCSgtcfCTOTm": [
+    {
+      "address": "0x94ac",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_$sSo13CADisplayLinkC6target8selectorAByp_10ObjectiveC8SelectorVtcfCTO": [
+    {
+      "address": "0xb814",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$sSo13CADisplayLinkCMa": [
+    {
+      "address": "0xc158",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$sSo13FlutterEngineC4name7project22allowHeadlessExecution18restorationEnabledABSS_So0A11DartProjectCSgS2btcfcTO": [
+    {
+      "address": "0x8c3c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$sSo17OS_dispatch_queueCMaTm": [
+    {
+      "address": "0x84cc",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_$sSo5UINibCMaTm": [
+    {
+      "address": "0x9ad0",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_$sSo8NSBundleC4path11forResource6ofTypeSSSgAF_AFtFToTembgbnb_": [
+    {
+      "address": "0x9a20",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$sSo9NSLockingP10FoundationE8withLockyqd__qd__yKXEKlFSo6NSLockC_ytTg575$s26InternalFlutterSwiftCommon6LoggerC12outputWriterAA06OutputG0_pvsyyXEfU_0ghI6Common0K0CAH0oM0_pTf1ncn_n": [
+    {
+      "address": "0x18d60",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$ss11AnyHashableVWOc": [
+    {
+      "address": "0x9b08",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$ss11AnyHashableVWOh": [
+    {
+      "address": "0x8498",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$ss12_ArrayBufferV20_consumeAndCreateNew14bufferIsUnique15minimumCapacity13growForAppendAByxGSb_SiSbtFSS_Tg5": [
+    {
+      "address": "0x4a34",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/AccessibilityFeatures.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$ss17_NativeDictionaryV12makeIteratorAB0D0Vyxq__GyFSS_s5Int64VTg5": [
+    {
+      "address": "0x51e0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/ConnectionCollection.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$ss17_NativeDictionaryV7_insert2at3key5valueys10_HashTableV6BucketV_xnq_ntFSS_s5Int64VTg5": [
+    {
+      "address": "0x5070",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/ConnectionCollection.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$ss22__RawDictionaryStorageC4find_9hashValues10_HashTableV6BucketV6bucket_Sb5foundtx_SitSHRzlFSS_Tg5": [
+    {
+      "address": "0x98b0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$ss22__RawDictionaryStorageC4find_9hashValues10_HashTableV6BucketV6bucket_Sb5foundtx_SitSHRzlFs11AnyHashableV_Tg5": [
+    {
+      "address": "0x9960",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$ss22__RawDictionaryStorageC4findys10_HashTableV6BucketV6bucket_Sb5foundtxSHRzlFSS_Tg5": [
+    {
+      "address": "0x981c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$ss22__RawDictionaryStorageC4findys10_HashTableV6BucketV6bucket_Sb5foundtxSHRzlFs11AnyHashableV_Tg5": [
+    {
+      "address": "0x9880",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SplashScreenManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$ss23_ContiguousArrayStorageCfds7CVarArg_p_Tg5": [
+    {
+      "address": "0x19a88",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$ss2eeoiySbx_xtSYRzSQ8RawValueRpzlF26InternalFlutterSwiftCommon8LogLevelO_Tg5": [
+    {
+      "address": "0x18c2c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/common/framework/Source/Logger.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$sypSgWOh": [
+    {
+      "address": "0x5c7c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/DisplayLinkManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_$sypWOc": [
+    {
+      "address": "0x8504",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_OUTLINED_FUNCTION_26": [
+    {
+      "address": "0x86c8",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_OUTLINED_FUNCTION_27": [
+    {
+      "address": "0x86d8",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_OUTLINED_FUNCTION_28": [
+    {
+      "address": "0x86e0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_OUTLINED_FUNCTION_29": [
+    {
+      "address": "0x86e8",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_OUTLINED_FUNCTION_30": [
+    {
+      "address": "0x86f0",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_OUTLINED_FUNCTION_31": [
+    {
+      "address": "0x86f8",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_OUTLINED_FUNCTION_32": [
+    {
+      "address": "0x8704",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_OUTLINED_FUNCTION_33": [
+    {
+      "address": "0x870c",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_OUTLINED_FUNCTION_34": [
+    {
+      "address": "0x8718",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_OUTLINED_FUNCTION_35": [
+    {
+      "address": "0x8720",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_OUTLINED_FUNCTION_36": [
+    {
+      "address": "0x8728",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_OUTLINED_FUNCTION_37": [
+    {
+      "address": "0x8730",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_OUTLINED_FUNCTION_38": [
+    {
+      "address": "0x8744",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "_OUTLINED_FUNCTION_39": [
+    {
+      "address": "0x8758",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/KeyboardInsetManager.swift",
+      "category": "Swift"
+    }
+  ],
+  "__GLOBAL__sub_I_backtrace_stub.cc": [
+    {
+      "address": "0x6bb17c",
+      "cu_path": "../../../flutter/fml/backtrace_stub.cc",
+      "category": "FML"
+    }
+  ],
+  "__GLOBAL__sub_I_canvas.cc.36012": [
+    {
+      "address": "0x6c697c",
+      "cu_path": "../../../flutter/lib/ui/painting/canvas.cc",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "__GLOBAL__sub_I_color_filter.cc.36112": [
+    {
+      "address": "0x6c69d4",
+      "cu_path": "../../../flutter/lib/ui/painting/color_filter.cc",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "__GLOBAL__sub_I_compute_3d_test.comp.cc": [
+    {
+      "address": "0x6bb5a4",
+      "cu_path": "gen/flutter/impeller/renderer/compute_3d_test.comp.cc",
+      "category": "Impeller"
+    }
+  ],
+  "__GLOBAL__sub_I_image_filter.cc.36279": [
+    {
+      "address": "0x6c6b38",
+      "cu_path": "../../../flutter/lib/ui/painting/image_filter.cc",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "__GLOBAL__sub_I_log.cc.41755": [
+    {
+      "address": "0x6c8354",
+      "cu_path": "../../../flutter/third_party/dart/runtime/vm/log.cc",
+      "category": "Dart VM"
+    }
+  ],
+  "__GLOBAL__sub_I_paint.cc.36370": [
+    {
+      "address": "0x6c6bdc",
+      "cu_path": "../../../flutter/lib/ui/painting/paint.cc",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "__GLOBAL__sub_I_prefix_sum_test.comp.cc": [
+    {
+      "address": "0x6bb694",
+      "cu_path": "gen/flutter/impeller/renderer/prefix_sum_test.comp.cc",
+      "category": "Impeller"
+    }
+  ],
+  "__GLOBAL__sub_I_threadgroup_sizing_test.comp.cc": [
+    {
+      "address": "0x6bb878",
+      "cu_path": "gen/flutter/impeller/renderer/threadgroup_sizing_test.comp.cc",
+      "category": "Impeller"
+    }
+  ],
+  "__ZL11sk_error_fnP14png_struct_defPKc.25732": [
+    {
+      "address": "0x2a5a64",
+      "cu_path": "../../../flutter/third_party/skia/src/codec/SkPngCodec.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL12isAcceptablePvPKcS1_PK9UDataInfo.15048": [
+    {
+      "address": "0xfa84c",
+      "cu_path": "../../../flutter/third_party/icu/source/common/uresdata.cpp",
+      "category": "Third-party"
+    }
+  ],
+  "__ZL13dline_xy_at_tPK7SkPointfd.23598": [
+    {
+      "address": "0x25e8ec",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL13dquad_xy_at_tPK7SkPointfd.23570": [
+    {
+      "address": "0x25d3c8",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL13fline_xy_at_tPK7SkPointfd.23860": [
+    {
+      "address": "0x268980",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL13fquad_xy_at_tPK7SkPointfd.23861": [
+    {
+      "address": "0x2689c4",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL13parse_integerP6cbs_stPNSt4__fl10unique_ptrI9bignum_stN4bssl8internal7DeleterEEE.30394": [
+    {
+      "address": "0x427f34",
+      "cu_path": "../../../flutter/third_party/boringssl/src/crypto/dsa/dsa_asn1.cc",
+      "category": "Third-party"
+    }
+  ],
+  "__ZL14compute_normalRK7SkPointS1_fPS_": [
+    {
+      "address": "0x1ef744",
+      "cu_path": "../../../flutter/third_party/skia/src/utils/SkShadowTessellator.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL14dconic_xy_at_tPK7SkPointfd.23569": [
+    {
+      "address": "0x25d344",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL14dcubic_xy_at_tPK7SkPointfd.23568": [
+    {
+      "address": "0x25d2c8",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL14fconic_xy_at_tPK7SkPointfd.23862": [
+    {
+      "address": "0x268a24",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL14fcubic_xy_at_tPK7SkPointfd.23863": [
+    {
+      "address": "0x268aac",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL15dline_dxdy_at_tPK7SkPointfd.23548": [
+    {
+      "address": "0x258a0c",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpCoincidence.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL15dline_dxdy_at_tPK7SkPointfd.23594": [
+    {
+      "address": "0x25e7a4",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL15dline_dxdy_at_tPK7SkPointfd.23856": [
+    {
+      "address": "0x268838",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL15dquad_dxdy_at_tPK7SkPointfd.23549": [
+    {
+      "address": "0x258a24",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpCoincidence.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL15dquad_dxdy_at_tPK7SkPointfd.23595": [
+    {
+      "address": "0x25e7bc",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL15dquad_dxdy_at_tPK7SkPointfd.23857": [
+    {
+      "address": "0x268850",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL15marshal_integerP6cbb_stP9bignum_st.30395": [
+    {
+      "address": "0x427f9c",
+      "cu_path": "../../../flutter/third_party/boringssl/src/crypto/dsa/dsa_asn1.cc",
+      "category": "Third-party"
+    }
+  ],
+  "__ZL16dconic_dxdy_at_tPK7SkPointfd.23550": [
+    {
+      "address": "0x258a64",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpCoincidence.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL16dconic_dxdy_at_tPK7SkPointfd.23596": [
+    {
+      "address": "0x25e7fc",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL16dconic_dxdy_at_tPK7SkPointfd.23858": [
+    {
+      "address": "0x268890",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL16dcubic_dxdy_at_tPK7SkPointfd.23551": [
+    {
+      "address": "0x258b10",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpCoincidence.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL16dcubic_dxdy_at_tPK7SkPointfd.23597": [
+    {
+      "address": "0x25e8a8",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL16dcubic_dxdy_at_tPK7SkPointfd.23859": [
+    {
+      "address": "0x26893c",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL16line_intercept_hPK7SkPointffPd.23864": [
+    {
+      "address": "0x268b28",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL16line_intercept_vPK7SkPointffPd.23865": [
+    {
+      "address": "0x268b9c",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL16quad_intercept_hPK7SkPointffPd.23866": [
+    {
+      "address": "0x268c10",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL16quad_intercept_vPK7SkPointffPd.23867": [
+    {
+      "address": "0x268cac",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL17conic_intercept_hPK7SkPointffPd.23868": [
+    {
+      "address": "0x268d44",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL17conic_intercept_vPK7SkPointffPd.23869": [
+    {
+      "address": "0x268d88",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL17cubic_intercept_hPK7SkPointffPd.23870": [
+    {
+      "address": "0x268dcc",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL17cubic_intercept_vPK7SkPointffPd.23871": [
+    {
+      "address": "0x268e10",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL18SkPackARGB_as_BGRAjjjj.21378": [
+    {
+      "address": "0x203a10",
+      "cu_path": "../../../flutter/third_party/skia/src/codec/SkBmpStandardCodec.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL18SkPackARGB_as_BGRAjjjj.25716": [
+    {
+      "address": "0x2a3000",
+      "cu_path": "../../../flutter/third_party/skia/src/codec/SkPngCodecBase.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL18SkPackARGB_as_RGBAjjjj.21377": [
+    {
+      "address": "0x203a00",
+      "cu_path": "../../../flutter/third_party/skia/src/codec/SkBmpStandardCodec.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL18SkPackARGB_as_RGBAjjjj.25717": [
+    {
+      "address": "0x2a3014",
+      "cu_path": "../../../flutter/third_party/skia/src/codec/SkPngCodecBase.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL18line_intersect_rayPK7SkPointfRK7SkDLineP15SkIntersections.23544": [
+    {
+      "address": "0x2588f0",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpCoincidence.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL18line_intersect_rayPK7SkPointfRK7SkDLineP15SkIntersections.23590": [
+    {
+      "address": "0x25e688",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL18quad_intersect_rayPK7SkPointfRK7SkDLineP15SkIntersections.23545": [
+    {
+      "address": "0x25892c",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpCoincidence.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL18quad_intersect_rayPK7SkPointfRK7SkDLineP15SkIntersections.23591": [
+    {
+      "address": "0x25e6c4",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL19conic_intersect_rayPK7SkPointfRK7SkDLineP15SkIntersections.23546": [
+    {
+      "address": "0x258974",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpCoincidence.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL19conic_intersect_rayPK7SkPointfRK7SkDLineP15SkIntersections.23592": [
+    {
+      "address": "0x25e70c",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL19cubic_intersect_rayPK7SkPointfRK7SkDLineP15SkIntersections.23547": [
+    {
+      "address": "0x2589c0",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpCoincidence.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL19cubic_intersect_rayPK7SkPointfRK7SkDLineP15SkIntersections.23593": [
+    {
+      "address": "0x25e758",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL19dline_intersect_rayRK8SkDCurveRK7SkDLineP15SkIntersections.23700": [
+    {
+      "address": "0x262478",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsCurve.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL19dquad_intersect_rayRK8SkDCurveRK7SkDLineP15SkIntersections.23701": [
+    {
+      "address": "0x26248c",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsCurve.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL20dconic_intersect_rayRK8SkDCurveRK7SkDLineP15SkIntersections.23702": [
+    {
+      "address": "0x2624a0",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsCurve.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL20dcubic_intersect_rayRK8SkDCurveRK7SkDLineP15SkIntersections.23703": [
+    {
+      "address": "0x2624b4",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsCurve.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL24_enumPropertyStartsRangePKviij.12748": [
+    {
+      "address": "0xdb188",
+      "cu_path": "../../../flutter/third_party/icu/source/common/ucase.cpp",
+      "category": "Third-party"
+    }
+  ],
+  "__ZL24_enumPropertyStartsRangePKviij.12798": [
+    {
+      "address": "0xdc88c",
+      "cu_path": "../../../flutter/third_party/icu/source/common/uchar.cpp",
+      "category": "Third-party"
+    }
+  ],
+  "__ZL32_hb_glyph_info_set_unicode_propsP15hb_glyph_info_tP11hb_buffer_t.27199": [
+    {
+      "address": "0x320dc8",
+      "cu_path": "../../../flutter/third_party/harfbuzz/src/hb-ot-shape.cc",
+      "category": "Third-party"
+    }
+  ],
+  "__ZL8str_freePc.33217": [
+    {
+      "address": "0x457ef4",
+      "cu_path": "../../../flutter/third_party/boringssl/src/crypto/x509/x509_vpm.cc",
+      "category": "Third-party"
+    }
+  ],
+  "__ZN12_GLOBAL__N_118getEventCharactersEP8NSString18UIKeyboardHIDUsage.299": [
+    {
+      "address": "0x23618",
+      "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterEmbedderKeyResponder.mm",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "__ZN15SkIntersections12lineVerticalEPK7SkPointfffb": [
+    {
+      "address": "0x2514b8",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZN15SkIntersections12quadVerticalEPK7SkPointfffb": [
+    {
+      "address": "0x25185c",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZN15SkIntersections13conicVerticalEPK7SkPointffffb": [
+    {
+      "address": "0x251b54",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZN15SkIntersections13cubicVerticalEPK7SkPointfffb": [
+    {
+      "address": "0x251ddc",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZN15SkIntersections14lineHorizontalEPK7SkPointfffb": [
+    {
+      "address": "0x250948",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZN15SkIntersections14quadHorizontalEPK7SkPointfffb": [
+    {
+      "address": "0x250cb4",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZN15SkIntersections15conicHorizontalEPK7SkPointffffb": [
+    {
+      "address": "0x250fa8",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZN15SkIntersections15cubicHorizontalEPK7SkPointfffb": [
+    {
+      "address": "0x251230",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZN15SkIntersections8quadLineEPK7SkPointS2_": [
+    {
+      "address": "0x252068",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZN15SkIntersections9conicLineEPK7SkPointfS2_": [
+    {
+      "address": "0x25233c",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZN15SkIntersections9cubicLineEPK7SkPointS2_": [
+    {
+      "address": "0x2525d0",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZN4absl24synchronization_internal12_GLOBAL__N_118PthreadMutexHolderC1EP23_opaque_pthread_mutex_t": [
+    {
+      "address": "0x16495c",
+      "cu_path": "../../../third_party/abseil-cpp/absl/synchronization/internal/pthread_waiter.cc",
+      "category": "Third-party"
+    }
+  ],
+  "__ZN4dart11NativeEntry26BootstrapNativeCallWrapperEP21_Dart_NativeArgumentsPFvS2_E": [
+    {
+      "address": "0x5c30e0",
+      "cu_path": "../../../flutter/third_party/dart/runtime/vm/native_entry.cc",
+      "category": "Dart VM"
+    }
+  ],
+  "__ZN4dart3binL12DeleteFilterEPvS1_.37125": [
+    {
+      "address": "0x4ed33c",
+      "cu_path": "../../../flutter/third_party/dart/runtime/bin/secure_socket_filter.cc",
+      "category": "Dart VM"
+    }
+  ],
+  "__ZN4dartL13RehashObjectsEPNS_4ZoneERKNS_7LibraryERKNS_6ObjectE": [
+    {
+      "address": "0x5a3e00",
+      "cu_path": "../../../flutter/third_party/dart/runtime/vm/dart_entry.cc",
+      "category": "Dart VM"
+    }
+  ],
+  "__ZN5swift14VoucherManager9swapToJobEPNS_3JobE.cold.1": [
+    {
+      "address": "0x6cac68",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "__ZN5swift18restoreTaskVoucherEPNS_9AsyncTaskE.cold.1": [
+    {
+      "address": "0x6cac50",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "__ZN5swift19_swift_tsan_acquireEPv.cold.1": [
+    {
+      "address": "0x6cad70",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "__ZN5swift19_swift_tsan_releaseEPv.cold.1": [
+    {
+      "address": "0x6cad88",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "__ZN5swift31swift_task_escalateBackdeploy56EPNS_9AsyncTaskENS_11JobPriorityE.cold.1": [
+    {
+      "address": "0x6cb208",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "__ZN5swift45swift_task_exitThreadLocalContextBackdeploy56EPc.cold.1": [
+    {
+      "address": "0x6cb328",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "__ZN5swift46swift_task_enterThreadLocalContextBackdeploy56EPc.cold.1": [
+    {
+      "address": "0x6cb310",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "__ZN6SkRect13BoundsOrEmptyE6SkSpanIK7SkPointE": [
+    {
+      "address": "0x192eb8",
+      "cu_path": "../../../flutter/third_party/skia/src/core/SkDraw_vertices.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZN6icu_78L20compareUnicodeStringE8UElementS0_.14613": [
+    {
+      "address": "0xec6a4",
+      "cu_path": "../../../flutter/third_party/icu/source/common/uniset.cpp",
+      "category": "Third-party"
+    }
+  ],
+  "__ZN6icu_78L21compareElementStringsEPKvS1_S1_.12811": [
+    {
+      "address": "0xdd924",
+      "cu_path": "../../../flutter/third_party/icu/source/common/ucharstriebuilder.cpp",
+      "category": "Third-party"
+    }
+  ],
+  "__ZN6icu_78L8_set_addEP4USeti.14592": [
+    {
+      "address": "0xeb8a0",
+      "cu_path": "../../../flutter/third_party/icu/source/common/uniset_closure.cpp",
+      "category": "Third-party"
+    }
+  ],
+  "__ZN7flutter26DisplayListMatrixClipState17transform2DAffineEffffff": [
+    {
+      "address": "0x153914",
+      "cu_path": "../../../flutter/display_list/dl_builder.cc",
+      "category": "DisplayList"
+    }
+  ],
+  "__ZN8impeller6Matrix16MakeOrthographicIxEES0_NS_5TSizeIT_EE": [
+    {
+      "address": "0x2c37c0",
+      "cu_path": "../../../flutter/impeller/renderer/render_pass.cc",
+      "category": "Impeller"
+    }
+  ],
+  "__ZNK12_GLOBAL__N_117SkBlurImageFilter8mapSigmaERKN4skif7MappingE": [
+    {
+      "address": "0x1f9900",
+      "cu_path": "../../../flutter/third_party/skia/src/effects/imagefilters/SkBlurImageFilter.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZNK4dart5Class23GenerateUserVisibleNameEv": [
+    {
+      "address": "0x5d0100",
+      "cu_path": "../../../flutter/third_party/dart/runtime/vm/object.cc",
+      "category": "Dart VM"
+    }
+  ],
+  "__ZNK6SkPath10makeOffsetEff": [
+    {
+      "address": "0x15c680",
+      "cu_path": "../../../flutter/display_list/geometry/dl_path.cc",
+      "category": "DisplayList"
+    }
+  ],
+  "__ZNK8impeller5TRectIfE19IntersectionOrEmptyERKS1_": [
+    {
+      "address": "0x149598",
+      "cu_path": "../../../flutter/display_list/dl_builder.cc",
+      "category": "DisplayList"
+    }
+  ],
+  "__ZNSt4__fl10unique_ptrIN4SkSL2RP18DynamicIndexLValueENS_14default_deleteIS3_EEE5resetB8nn210000EPS3_": [
+    {
+      "address": "0x226ee4",
+      "cu_path": "../../../flutter/third_party/skia/src/sksl/codegen/SkSLRasterPipelineCodeGenerator.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZNSt4__fl15__refstring_imp12_GLOBAL__N_132compute_gcc_empty_string_storageEv.45901": [
+    {
+      "address": "0x680ce8",
+      "cu_path": "../../../flutter/third_party/libcxxabi/src/stdlib_stdexcept.cpp",
+      "category": "Third-party"
+    }
+  ],
+  "__ZNSt4__fl16__variant_detail6__ctorINS0_8__traitsIJ5sk_spIN7flutter11DisplayListEENS_10unique_ptrINS4_9LayerTreeENS_14default_deleteIS8_EEEEEEEE19__generic_constructB8nn210000INS0_18__move_constructorISC_LNS0_6_TraitE1EEEEEvRSD_OT_": [
+    {
+      "address": "0x4dafb8",
+      "cu_path": "../../../flutter/lib/ui/painting/display_list_deferred_image_gpu_impeller.cc",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "__ZNSt4__fleqB8nn210000I8SkStringNS_9allocatorIS1_EEEEbRKNS_6vectorIT_T0_EES9_": [
+    {
+      "address": "0x340564",
+      "cu_path": "../../../flutter/third_party/skia/modules/skparagraph/src/ParagraphCache.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZZN4SkSLL22simplify_componentwiseERKNS_7ContextENS_8PositionERKNS_10ExpressionENS_8OperatorES6_EN3$_08__invokeEdd": [
+    {
+      "address": "0x20c94c",
+      "cu_path": "../../../flutter/third_party/skia/src/sksl/SkSLConstantFolder.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZZN4SkSLL22simplify_componentwiseERKNS_7ContextENS_8PositionERKNS_10ExpressionENS_8OperatorES6_EN3$_18__invokeEdd": [
+    {
+      "address": "0x20c954",
+      "cu_path": "../../../flutter/third_party/skia/src/sksl/SkSLConstantFolder.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZZN4SkSLL22simplify_componentwiseERKNS_7ContextENS_8PositionERKNS_10ExpressionENS_8OperatorES6_EN3$_28__invokeEdd": [
+    {
+      "address": "0x20c95c",
+      "cu_path": "../../../flutter/third_party/skia/src/sksl/SkSLConstantFolder.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZZN4SkSLL22simplify_componentwiseERKNS_7ContextENS_8PositionERKNS_10ExpressionENS_8OperatorES6_EN3$_38__invokeEdd": [
+    {
+      "address": "0x20c964",
+      "cu_path": "../../../flutter/third_party/skia/src/sksl/SkSLConstantFolder.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZZN4dart15CidIndexedTableIiJNS_8ClassPtrEjNS_18UnboxedFieldBitmapEEE21SetNumCidsAndCapacityEllENKUlDpRT_E_clIJNS3_3PtrIS1_EENS9_IjEENS9_IS2_EEEEEDaS6_": [
+    {
+      "address": "0x5a0760",
+      "cu_path": "../../../flutter/third_party/dart/runtime/vm/class_table.cc",
+      "category": "Dart VM"
+    }
+  ],
+  "___30-[FlutterEngine setUpChannels]_block_invoke.394": [
+    {
+      "address": "0x2f7dc",
+      "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterEngine.mm",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "___42-[FlutterTextInputPlugin handlePointerUp:]_block_invoke.1152": [
+    {
+      "address": "0x5fad0",
+      "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterTextInputPlugin.mm",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "___44-[FlutterEngine waitForFirstFrame:callback:]_block_invoke.704": [
+    {
+      "address": "0x2df90",
+      "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterEngine.mm",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "___44-[FlutterEngine waitForFirstFrame:callback:]_block_invoke.705": [
+    {
+      "address": "0x2dfa0",
+      "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterEngine.mm",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "___49-[FlutterKeyboardManager handlePress:nextAction:]_block_invoke.17": [
+    {
+      "address": "0x31540",
+      "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterKeyboardManager.mm",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "___Block_byref_object_copy_.35144": [
+    {
+      "address": "0x49a990",
+      "cu_path": "../../../flutter/impeller/renderer/backend/metal/context_mtl.mm",
+      "category": "Impeller"
+    }
+  ],
+  "___Block_byref_object_copy_.39075": [
+    {
+      "address": "0x5482c0",
+      "cu_path": "../../../flutter/shell/platform/darwin/common/framework/Source/FlutterChannels.mm",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "___Block_byref_object_copy_.599": [
+    {
+      "address": "0x3152c",
+      "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterKeyboardManager.mm",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "___Block_byref_object_copy_.701": [
+    {
+      "address": "0x2ded4",
+      "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterEngine.mm",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "___Block_byref_object_dispose_.35145": [
+    {
+      "address": "0x49a9a8",
+      "cu_path": "../../../flutter/impeller/renderer/backend/metal/context_mtl.mm",
+      "category": "Impeller"
+    }
+  ],
+  "___Block_byref_object_dispose_.39076": [
+    {
+      "address": "0x5482e8",
+      "cu_path": "../../../flutter/shell/platform/darwin/common/framework/Source/FlutterChannels.mm",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "___Block_byref_object_dispose_.600": [
+    {
+      "address": "0x31538",
+      "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterKeyboardManager.mm",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "___Block_byref_object_dispose_.702": [
+    {
+      "address": "0x2defc",
+      "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterEngine.mm",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "____ZL39SetStreamHandlerMessageHandlerOnChannelPU31objcproto20FlutterStreamHandler8NSObjectP8NSStringPU33objcproto22FlutterBinaryMessengerS_PU29objcproto18FlutterMethodCodecS_PU27objcproto16FlutterTaskQueueS__block_invoke.185": [
+    {
+      "address": "0x5488b8",
+      "cu_path": "../../../flutter/shell/platform/darwin/common/framework/Source/FlutterChannels.mm",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "___copy_helper_block_ea8_32s40s48b56r64r72r": [
+    {
+      "address": "0x31620",
+      "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterKeyboardManager.mm",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "___cxx_global_array_dtor.16065": [
+    {
+      "address": "0x6bb358",
+      "cu_path": "../../../flutter/shell/common/switches.cc",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "___destroy_helper_block_ea8_32s40s48s56r64r72r": [
+    {
+      "address": "0x3168c",
+      "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterKeyboardManager.mm",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "___swift_destroy_boxed_opaque_existential_0": [
+    {
+      "address": "0xc1dc",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "___swift_memcpy8_8": [
+    {
+      "address": "0x8ab4",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/LaunchEngine.swift",
+      "category": "Swift"
+    }
+  ],
+  "___swift_project_boxed_opaque_existential_0": [
+    {
+      "address": "0xc1b8",
+      "cu_path": "/Volumes/Work/s/w/ir/cache/builder/engine/src/flutter/shell/platform/darwin/ios/framework/Source/VSyncClient.swift",
+      "category": "Swift"
+    }
+  ],
+  "_add_huff_table.46026": [
+    {
+      "address": "0x686e80",
+      "cu_path": "../../../flutter/third_party/libjpeg-turbo/src/jdhuff.c",
+      "category": "Third-party"
+    }
+  ],
+  "_armCPUInfo.25232": [
+    {
+      "address": "0x295ec8",
+      "cu_path": "../../../flutter/third_party/libwebp/src/dsp/cpu.c",
+      "category": "Third-party"
+    }
+  ],
+  "_block_copy_helper.1": [
+    {
+      "address": "0x5d08",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_block_copy_helper.16": [
+    {
+      "address": "0x8598",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_block_copy_helper.4": [
+    {
+      "address": "0x5d0c",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_block_copy_helper.7": [
+    {
+      "address": "0x5d10",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    },
+    {
+      "address": "0x9b44",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    },
+    {
+      "address": "0xc1fc",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_block_copy_helper.9": [
+    {
+      "address": "0x8594",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_block_destroy_helper.10": [
+    {
+      "address": "0x859c",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_block_destroy_helper.17": [
+    {
+      "address": "0x85a0",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_block_destroy_helper.2": [
+    {
+      "address": "0x5d14",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_block_destroy_helper.5": [
+    {
+      "address": "0x5d18",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_block_destroy_helper.8": [
+    {
+      "address": "0x5d1c",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    },
+    {
+      "address": "0x9b48",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    },
+    {
+      "address": "0xc200",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "_grayscale_convert.46019": [
+    {
+      "address": "0x684ec4",
+      "cu_path": "../../../flutter/third_party/libjpeg-turbo/src/jdcolor.c",
+      "category": "Third-party"
+    }
+  ],
+  "_null_convert.46022": [
+    {
+      "address": "0x6857f8",
+      "cu_path": "../../../flutter/third_party/libjpeg-turbo/src/jdcolor.c",
+      "category": "Third-party"
+    }
+  ],
+  "_process_data_simple_main.46036": [
+    {
+      "address": "0x689304",
+      "cu_path": "../../../flutter/third_party/libjpeg-turbo/src/jdmainct.c",
+      "category": "Third-party"
+    }
+  ],
+  "_rgb_gray_convert.46020": [
+    {
+      "address": "0x684f1c",
+      "cu_path": "../../../flutter/third_party/libjpeg-turbo/src/jdcolor.c",
+      "category": "Third-party"
+    }
+  ],
+  "_rgb_rgb_convert.46023": [
+    {
+      "address": "0x685948",
+      "cu_path": "../../../flutter/third_party/libjpeg-turbo/src/jdcolor.c",
+      "category": "Third-party"
+    }
+  ],
+  "_start_input_pass.46033": [
+    {
+      "address": "0x688068",
+      "cu_path": "../../../flutter/third_party/libjpeg-turbo/src/jdcoefct.c",
+      "category": "Third-party"
+    }
+  ],
+  "_start_pass_main.46035": [
+    {
+      "address": "0x688ecc",
+      "cu_path": "../../../flutter/third_party/libjpeg-turbo/src/jdmainct.c",
+      "category": "Third-party"
+    }
+  ]
+}
