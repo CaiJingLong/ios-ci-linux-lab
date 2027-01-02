@@ -1,6 +1,6 @@
 import struct,io,pathlib,json,collections,re,argparse,hashlib,uuid
 from elftools.dwarf.dwarfinfo import DWARFInfo, DebugSectionDescriptor, DwarfConfig
-p=argparse.ArgumentParser();p.add_argument('dsym',type=pathlib.Path);p.add_argument('internal_symbols',type=pathlib.Path);p.add_argument('output',type=pathlib.Path);args=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('dsym',type=pathlib.Path);p.add_argument('internal_symbols',type=pathlib.Path);p.add_argument('output',type=pathlib.Path);p.add_argument('--component-dir',type=pathlib.Path);args=p.parse_args()
 receipt=json.loads(args.internal_symbols.read_text());b=args.dsym.read_bytes();assert hashlib.sha256(b).hexdigest()==receipt['official_dsym_sha256'];h=struct.unpack_from('<IiiIIIII',b);assert h[:2]==(0xfeedfacf,0x100000c) and h[3]==10;off=32;sections={};sect=[];uid=None
 for i in range(h[4]):
  cmd,size=struct.unpack_from('<II',b,off)
@@ -63,4 +63,19 @@ for name,vals in [('all',rows),('missing',{k:v for k,v in rows.items() if k in m
 print('missing source candidates grouped')
 q=collections.Counter(y['cu_path'] for k in miss for y in rows[k]); print(q.most_common(35))
 assert miss<=set(rows)
-args.output.write_text(json.dumps({k:v for k,v in sorted(rows.items()) if k in miss},indent=2)+'\n')
+selected={k:v for k,v in sorted(rows.items()) if k in miss}
+args.output.write_text(json.dumps(selected,indent=2)+'\n')
+if args.component_dir:
+    groups={}
+    for name,records in selected.items():
+        for record in records:
+            groups.setdefault(record['category'],{}).setdefault(name,[]).append(record)
+    index={}
+    for category,group in sorted(groups.items()):
+        slug=re.sub(r'[^a-z0-9]+','-',category.lower()).strip('-')
+        folder=args.component_dir/slug;folder.mkdir(parents=True,exist_ok=True)
+        rel=f'{slug}/official-only-code.json'
+        (folder/'official-only-code.json').write_text(json.dumps(group,indent=2)+'\n')
+        index[category]={'distinct_names':len(group),'address_records':sum(map(len,group.values())),'path':rel}
+    (args.component_dir/'index.json').write_text(json.dumps(index,indent=2,sort_keys=True)+'\n')
+

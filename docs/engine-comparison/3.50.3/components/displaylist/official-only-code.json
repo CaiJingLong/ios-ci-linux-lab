@@ -1,0 +1,23 @@
+{
+  "__ZN7flutter26DisplayListMatrixClipState17transform2DAffineEffffff": [
+    {
+      "address": "0x153914",
+      "cu_path": "../../../flutter/display_list/dl_builder.cc",
+      "category": "DisplayList"
+    }
+  ],
+  "__ZNK6SkPath10makeOffsetEff": [
+    {
+      "address": "0x15c680",
+      "cu_path": "../../../flutter/display_list/geometry/dl_path.cc",
+      "category": "DisplayList"
+    }
+  ],
+  "__ZNK8impeller5TRectIfE19IntersectionOrEmptyERKS1_": [
+    {
+      "address": "0x149598",
+      "cu_path": "../../../flutter/display_list/dl_builder.cc",
+      "category": "DisplayList"
+    }
+  ]
+}

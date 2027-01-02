@@ -1,0 +1,422 @@
+{
+  "__ZL11sk_error_fnP14png_struct_defPKc.25870": [
+    {
+      "address": "0x2a8f84",
+      "cu_path": "../../../flutter/third_party/skia/src/codec/SkPngCodec.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL13dline_xy_at_tPK7SkPointfd.23729": [
+    {
+      "address": "0x261adc",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL13dquad_xy_at_tPK7SkPointfd.23701": [
+    {
+      "address": "0x2605c0",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL13fline_xy_at_tPK7SkPointfd.23991": [
+    {
+      "address": "0x26bcc4",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL13fquad_xy_at_tPK7SkPointfd.23992": [
+    {
+      "address": "0x26bd10",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL14compute_normalRK7SkPointS1_fPS_": [
+    {
+      "address": "0x1f4c20",
+      "cu_path": "../../../flutter/third_party/skia/src/utils/SkShadowTessellator.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL14dconic_xy_at_tPK7SkPointfd.23700": [
+    {
+      "address": "0x26053c",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL14dcubic_xy_at_tPK7SkPointfd.23699": [
+    {
+      "address": "0x2604c0",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL14fconic_xy_at_tPK7SkPointfd.23993": [
+    {
+      "address": "0x26bd78",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL14fcubic_xy_at_tPK7SkPointfd.23994": [
+    {
+      "address": "0x26be00",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL15dline_dxdy_at_tPK7SkPointfd.23679": [
+    {
+      "address": "0x25bb18",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpCoincidence.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL15dline_dxdy_at_tPK7SkPointfd.23725": [
+    {
+      "address": "0x261994",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL15dline_dxdy_at_tPK7SkPointfd.23987": [
+    {
+      "address": "0x26bb7c",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL15dquad_dxdy_at_tPK7SkPointfd.23680": [
+    {
+      "address": "0x25bb30",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpCoincidence.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL15dquad_dxdy_at_tPK7SkPointfd.23726": [
+    {
+      "address": "0x2619ac",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL15dquad_dxdy_at_tPK7SkPointfd.23988": [
+    {
+      "address": "0x26bb94",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL15read_mft_commonPK16mft_CommonLayoutP9skcms_B2A": [
+    {
+      "address": "0x695fc0",
+      "cu_path": "../../../flutter/third_party/skia/modules/skcms/skcms.cc",
+      "category": "Skia"
+    }
+  ],
+  "__ZL16dconic_dxdy_at_tPK7SkPointfd.23681": [
+    {
+      "address": "0x25bb70",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpCoincidence.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL16dconic_dxdy_at_tPK7SkPointfd.23727": [
+    {
+      "address": "0x2619ec",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL16dconic_dxdy_at_tPK7SkPointfd.23989": [
+    {
+      "address": "0x26bbd4",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL16dcubic_dxdy_at_tPK7SkPointfd.23682": [
+    {
+      "address": "0x25bc1c",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpCoincidence.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL16dcubic_dxdy_at_tPK7SkPointfd.23728": [
+    {
+      "address": "0x261a98",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL16dcubic_dxdy_at_tPK7SkPointfd.23990": [
+    {
+      "address": "0x26bc80",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL16line_intercept_hPK7SkPointffPd.23995": [
+    {
+      "address": "0x26be84",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL16line_intercept_vPK7SkPointffPd.23996": [
+    {
+      "address": "0x26bef8",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL16quad_intercept_hPK7SkPointffPd.23997": [
+    {
+      "address": "0x26bf6c",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL16quad_intercept_vPK7SkPointffPd.23998": [
+    {
+      "address": "0x26c008",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL17conic_intercept_hPK7SkPointffPd.23999": [
+    {
+      "address": "0x26c0a0",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL17conic_intercept_vPK7SkPointffPd.24000": [
+    {
+      "address": "0x26c0e4",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL17cubic_intercept_hPK7SkPointffPd.24001": [
+    {
+      "address": "0x26c128",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL17cubic_intercept_vPK7SkPointffPd.24002": [
+    {
+      "address": "0x26c16c",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsWinding.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL18SkPackARGB_as_BGRAjjjj.21506": [
+    {
+      "address": "0x208dac",
+      "cu_path": "../../../flutter/third_party/skia/src/codec/SkBmpStandardCodec.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL18SkPackARGB_as_BGRAjjjj.25852": [
+    {
+      "address": "0x2a63dc",
+      "cu_path": "../../../flutter/third_party/skia/src/codec/SkPngCodecBase.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL18SkPackARGB_as_RGBAjjjj.21505": [
+    {
+      "address": "0x208d9c",
+      "cu_path": "../../../flutter/third_party/skia/src/codec/SkBmpStandardCodec.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL18SkPackARGB_as_RGBAjjjj.25853": [
+    {
+      "address": "0x2a63f0",
+      "cu_path": "../../../flutter/third_party/skia/src/codec/SkPngCodecBase.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL18line_intersect_rayPK7SkPointfRK7SkDLineP15SkIntersections.23675": [
+    {
+      "address": "0x25b9fc",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpCoincidence.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL18line_intersect_rayPK7SkPointfRK7SkDLineP15SkIntersections.23721": [
+    {
+      "address": "0x261878",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL18quad_intersect_rayPK7SkPointfRK7SkDLineP15SkIntersections.23676": [
+    {
+      "address": "0x25ba38",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpCoincidence.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL18quad_intersect_rayPK7SkPointfRK7SkDLineP15SkIntersections.23722": [
+    {
+      "address": "0x2618b4",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL19conic_intersect_rayPK7SkPointfRK7SkDLineP15SkIntersections.23677": [
+    {
+      "address": "0x25ba80",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpCoincidence.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL19conic_intersect_rayPK7SkPointfRK7SkDLineP15SkIntersections.23723": [
+    {
+      "address": "0x2618fc",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL19cubic_intersect_rayPK7SkPointfRK7SkDLineP15SkIntersections.23678": [
+    {
+      "address": "0x25bacc",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpCoincidence.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL19cubic_intersect_rayPK7SkPointfRK7SkDLineP15SkIntersections.23724": [
+    {
+      "address": "0x261948",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkOpSegment.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL19dline_intersect_rayRK8SkDCurveRK7SkDLineP15SkIntersections.23831": [
+    {
+      "address": "0x2656c4",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsCurve.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL19dquad_intersect_rayRK8SkDCurveRK7SkDLineP15SkIntersections.23832": [
+    {
+      "address": "0x2656d8",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsCurve.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL20dconic_intersect_rayRK8SkDCurveRK7SkDLineP15SkIntersections.23833": [
+    {
+      "address": "0x2656ec",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsCurve.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZL20dcubic_intersect_rayRK8SkDCurveRK7SkDLineP15SkIntersections.23834": [
+    {
+      "address": "0x265700",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkPathOpsCurve.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZN15SkIntersections12lineVerticalEPK7SkPointfffb": [
+    {
+      "address": "0x254520",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZN15SkIntersections12quadVerticalEPK7SkPointfffb": [
+    {
+      "address": "0x2548d0",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZN15SkIntersections13conicVerticalEPK7SkPointffffb": [
+    {
+      "address": "0x254bcc",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZN15SkIntersections13cubicVerticalEPK7SkPointfffb": [
+    {
+      "address": "0x254e58",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZN15SkIntersections14lineHorizontalEPK7SkPointfffb": [
+    {
+      "address": "0x25399c",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZN15SkIntersections14quadHorizontalEPK7SkPointfffb": [
+    {
+      "address": "0x253d10",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZN15SkIntersections15conicHorizontalEPK7SkPointffffb": [
+    {
+      "address": "0x254008",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZN15SkIntersections15cubicHorizontalEPK7SkPointfffb": [
+    {
+      "address": "0x254294",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZN15SkIntersections8quadLineEPK7SkPointS2_": [
+    {
+      "address": "0x2550e8",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZN15SkIntersections9conicLineEPK7SkPointfS2_": [
+    {
+      "address": "0x2553a0",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZN15SkIntersections9cubicLineEPK7SkPointS2_": [
+    {
+      "address": "0x255608",
+      "cu_path": "../../../flutter/third_party/skia/src/pathops/SkAddIntersections.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZNSt4__fl5dequeIN4skia10textlayout13OneLineShaper8RunBlockENS_9allocatorIS4_EEE9pop_frontEv": [
+    {
+      "address": "0x33b7e0",
+      "cu_path": "../../../flutter/third_party/skia/modules/skparagraph/src/OneLineShaper.cpp",
+      "category": "Skia"
+    }
+  ],
+  "__ZNSt4__fl6vectorIN3txt9Paragraph7TextBoxENS_9allocatorIS3_EEE12emplace_backIJRK6SkRectNS1_13TextDirectionEEEERS3_DpOT_": [
+    {
+      "address": "0x1494a8",
+      "cu_path": "../../../flutter/txt/src/skia/paragraph_skia.cc",
+      "category": "Skia"
+    }
+  ]
+}

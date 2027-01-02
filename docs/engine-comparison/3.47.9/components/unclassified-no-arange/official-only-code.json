@@ -1,0 +1,51 @@
+{
+  "__ZN5swift14VoucherManager9swapToJobEPNS_3JobE.cold.1": [
+    {
+      "address": "0x6cc4b0",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "__ZN5swift18restoreTaskVoucherEPNS_9AsyncTaskE.cold.1": [
+    {
+      "address": "0x6cc498",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "__ZN5swift19_swift_tsan_acquireEPv.cold.1": [
+    {
+      "address": "0x6cc5b8",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "__ZN5swift19_swift_tsan_releaseEPv.cold.1": [
+    {
+      "address": "0x6cc5d0",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "__ZN5swift31swift_task_escalateBackdeploy56EPNS_9AsyncTaskENS_11JobPriorityE.cold.1": [
+    {
+      "address": "0x6cca50",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "__ZN5swift45swift_task_exitThreadLocalContextBackdeploy56EPc.cold.1": [
+    {
+      "address": "0x6ccb70",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ],
+  "__ZN5swift46swift_task_enterThreadLocalContextBackdeploy56EPc.cold.1": [
+    {
+      "address": "0x6ccb58",
+      "cu_path": null,
+      "category": "unclassified/no arange"
+    }
+  ]
+}

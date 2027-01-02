@@ -1,0 +1,156 @@
+{
+  "__GLOBAL__sub_I_canvas.cc.36237": [
+    {
+      "address": "0x6c82c4",
+      "cu_path": "../../../flutter/lib/ui/painting/canvas.cc",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "__GLOBAL__sub_I_color_filter.cc.36337": [
+    {
+      "address": "0x6c831c",
+      "cu_path": "../../../flutter/lib/ui/painting/color_filter.cc",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "__GLOBAL__sub_I_command_buffer.cc.38817": [
+    {
+      "address": "0x6c8aa0",
+      "cu_path": "../../../flutter/lib/gpu/command_buffer.cc",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "__GLOBAL__sub_I_image_filter.cc.36504": [
+    {
+      "address": "0x6c8480",
+      "cu_path": "../../../flutter/lib/ui/painting/image_filter.cc",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "__GLOBAL__sub_I_paint.cc.36595": [
+    {
+      "address": "0x6c8524",
+      "cu_path": "../../../flutter/lib/ui/painting/paint.cc",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "__GLOBAL__sub_I_render_pass.cc.38852": [
+    {
+      "address": "0x6c8b10",
+      "cu_path": "../../../flutter/lib/gpu/render_pass.cc",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "__GLOBAL__sub_I_shader.cc.38891": [
+    {
+      "address": "0x6c8b3c",
+      "cu_path": "../../../flutter/lib/gpu/shader.cc",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "__GLOBAL__sub_I_surface.cc.38933": [
+    {
+      "address": "0x6c8bb0",
+      "cu_path": "../../../flutter/lib/gpu/surface.cc",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "__ZN12_GLOBAL__N_118getEventCharactersEP8NSString18UIKeyboardHIDUsage.299": [
+    {
+      "address": "0x27908",
+      "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterEmbedderKeyResponder.mm",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "___30-[FlutterEngine setUpChannels]_block_invoke.371": [
+    {
+      "address": "0x33ac4",
+      "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterEngine.mm",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "___42-[FlutterTextInputPlugin handlePointerUp:]_block_invoke.1130": [
+    {
+      "address": "0x670d0",
+      "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterTextInputPlugin.mm",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "___44-[FlutterEngine waitForFirstFrame:callback:]_block_invoke.668": [
+    {
+      "address": "0x32144",
+      "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterEngine.mm",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "___49-[FlutterKeyboardManager handlePress:nextAction:]_block_invoke.17": [
+    {
+      "address": "0x378b0",
+      "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterKeyboardManager.mm",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "___65-[FlutterKeyboardInsetManager setUpKeyboardAnimationVsyncClient:]_block_invoke.148": [
+    {
+      "address": "0x36edc",
+      "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterKeyboardInsetManager.mm",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "___Block_byref_object_copy_.39284": [
+    {
+      "address": "0x540910",
+      "cu_path": "../../../flutter/shell/platform/darwin/common/framework/Source/FlutterChannels.mm",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "___Block_byref_object_copy_.760": [
+    {
+      "address": "0x3789c",
+      "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterKeyboardManager.mm",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "___Block_byref_object_dispose_.39285": [
+    {
+      "address": "0x540938",
+      "cu_path": "../../../flutter/shell/platform/darwin/common/framework/Source/FlutterChannels.mm",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "___Block_byref_object_dispose_.761": [
+    {
+      "address": "0x378a8",
+      "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterKeyboardManager.mm",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "____ZL39SetStreamHandlerMessageHandlerOnChannelPU31objcproto20FlutterStreamHandler8NSObjectP8NSStringPU33objcproto22FlutterBinaryMessengerS_PU29objcproto18FlutterMethodCodecS_PU27objcproto16FlutterTaskQueueS__block_invoke.185": [
+    {
+      "address": "0x540f10",
+      "cu_path": "../../../flutter/shell/platform/darwin/common/framework/Source/FlutterChannels.mm",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "___copy_helper_block_ea8_32s40s48b56r64r72r": [
+    {
+      "address": "0x37990",
+      "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterKeyboardManager.mm",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "___cxx_global_array_dtor.16207": [
+    {
+      "address": "0x6bce10",
+      "cu_path": "../../../flutter/shell/common/switches.cc",
+      "category": "Flutter engine/embedder"
+    }
+  ],
+  "___destroy_helper_block_ea8_32s40s48s56r64r72r": [
+    {
+      "address": "0x379fc",
+      "cu_path": "../../../flutter/shell/platform/darwin/ios/framework/Source/FlutterKeyboardManager.mm",
+      "category": "Flutter engine/embedder"
+    }
+  ]
+}

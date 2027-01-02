@@ -1,0 +1,23 @@
+{
+  "__GLOBAL__sub_I_pipeline.cc.26420": [
+    {
+      "address": "0x6bd084",
+      "cu_path": "../../../flutter/impeller/renderer/pipeline.cc",
+      "category": "Impeller"
+    }
+  ],
+  "___Block_byref_object_copy_.35387": [
+    {
+      "address": "0x4963f4",
+      "cu_path": "../../../flutter/impeller/renderer/backend/metal/context_mtl.mm",
+      "category": "Impeller"
+    }
+  ],
+  "___Block_byref_object_dispose_.35388": [
+    {
+      "address": "0x49640c",
+      "cu_path": "../../../flutter/impeller/renderer/backend/metal/context_mtl.mm",
+      "category": "Impeller"
+    }
+  ]
+}

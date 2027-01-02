@@ -1,0 +1,149 @@
+{
+  "__ZL12isAcceptablePvPKcS1_PK9UDataInfo.15173": [
+    {
+      "address": "0x1017d0",
+      "cu_path": "../../../flutter/third_party/icu/source/common/uresdata.cpp",
+      "category": "Third-party"
+    }
+  ],
+  "__ZL13parse_integerP6cbs_stPNSt4__fl10unique_ptrI9bignum_stN4bssl8internal7DeleterEEE.30600": [
+    {
+      "address": "0x424f3c",
+      "cu_path": "../../../flutter/third_party/boringssl/src/crypto/dsa/dsa_asn1.cc",
+      "category": "Third-party"
+    }
+  ],
+  "__ZL15marshal_integerP6cbb_stP9bignum_st.30601": [
+    {
+      "address": "0x424fa4",
+      "cu_path": "../../../flutter/third_party/boringssl/src/crypto/dsa/dsa_asn1.cc",
+      "category": "Third-party"
+    }
+  ],
+  "__ZL24_enumPropertyStartsRangePKviij.12888": [
+    {
+      "address": "0xe1f8c",
+      "cu_path": "../../../flutter/third_party/icu/source/common/ucase.cpp",
+      "category": "Third-party"
+    }
+  ],
+  "__ZL24_enumPropertyStartsRangePKviij.12938": [
+    {
+      "address": "0xe3690",
+      "cu_path": "../../../flutter/third_party/icu/source/common/uchar.cpp",
+      "category": "Third-party"
+    }
+  ],
+  "__ZL32_hb_glyph_info_set_unicode_propsP15hb_glyph_info_tP11hb_buffer_t.27322": [
+    {
+      "address": "0x322ec0",
+      "cu_path": "../../../flutter/third_party/harfbuzz/src/hb-ot-shape.cc",
+      "category": "Third-party"
+    }
+  ],
+  "__ZL8str_freePc.33444": [
+    {
+      "address": "0x454e94",
+      "cu_path": "../../../flutter/third_party/boringssl/src/crypto/x509/x509_vpm.cc",
+      "category": "Third-party"
+    }
+  ],
+  "__ZN4absl24synchronization_internal12_GLOBAL__N_118PthreadMutexHolderC1EP23_opaque_pthread_mutex_t": [
+    {
+      "address": "0x16aebc",
+      "cu_path": "../../../third_party/abseil-cpp/absl/synchronization/internal/pthread_waiter.cc",
+      "category": "Third-party"
+    }
+  ],
+  "__ZN6icu_78L20compareUnicodeStringE8UElementS0_.14738": [
+    {
+      "address": "0xf352c",
+      "cu_path": "../../../flutter/third_party/icu/source/common/uniset.cpp",
+      "category": "Third-party"
+    }
+  ],
+  "__ZN6icu_78L21compareElementStringsEPKvS1_S1_.12951": [
+    {
+      "address": "0xe4758",
+      "cu_path": "../../../flutter/third_party/icu/source/common/ucharstriebuilder.cpp",
+      "category": "Third-party"
+    }
+  ],
+  "__ZN6icu_78L8_set_addEP4USeti.14717": [
+    {
+      "address": "0xf2728",
+      "cu_path": "../../../flutter/third_party/icu/source/common/uniset_closure.cpp",
+      "category": "Third-party"
+    }
+  ],
+  "__ZNSt4__fl15__refstring_imp12_GLOBAL__N_132compute_gcc_empty_string_storageEv.46092": [
+    {
+      "address": "0x681c18",
+      "cu_path": "../../../flutter/third_party/libcxxabi/src/stdlib_stdexcept.cpp",
+      "category": "Third-party"
+    }
+  ],
+  "_add_huff_table.46217": [
+    {
+      "address": "0x688010",
+      "cu_path": "../../../flutter/third_party/libjpeg-turbo/src/jdhuff.c",
+      "category": "Third-party"
+    }
+  ],
+  "_armCPUInfo.25371": [
+    {
+      "address": "0x2990f4",
+      "cu_path": "../../../flutter/third_party/libwebp/src/dsp/cpu.c",
+      "category": "Third-party"
+    }
+  ],
+  "_grayscale_convert.46210": [
+    {
+      "address": "0x686010",
+      "cu_path": "../../../flutter/third_party/libjpeg-turbo/src/jdcolor.c",
+      "category": "Third-party"
+    }
+  ],
+  "_null_convert.46213": [
+    {
+      "address": "0x68696c",
+      "cu_path": "../../../flutter/third_party/libjpeg-turbo/src/jdcolor.c",
+      "category": "Third-party"
+    }
+  ],
+  "_process_data_simple_main.46227": [
+    {
+      "address": "0x68a488",
+      "cu_path": "../../../flutter/third_party/libjpeg-turbo/src/jdmainct.c",
+      "category": "Third-party"
+    }
+  ],
+  "_rgb_gray_convert.46211": [
+    {
+      "address": "0x686068",
+      "cu_path": "../../../flutter/third_party/libjpeg-turbo/src/jdcolor.c",
+      "category": "Third-party"
+    }
+  ],
+  "_rgb_rgb_convert.46214": [
+    {
+      "address": "0x686abc",
+      "cu_path": "../../../flutter/third_party/libjpeg-turbo/src/jdcolor.c",
+      "category": "Third-party"
+    }
+  ],
+  "_start_input_pass.46224": [
+    {
+      "address": "0x6891f8",
+      "cu_path": "../../../flutter/third_party/libjpeg-turbo/src/jdcoefct.c",
+      "category": "Third-party"
+    }
+  ],
+  "_start_pass_main.46226": [
+    {
+      "address": "0x68a064",
+      "cu_path": "../../../flutter/third_party/libjpeg-turbo/src/jdmainct.c",
+      "category": "Third-party"
+    }
+  ]
+}

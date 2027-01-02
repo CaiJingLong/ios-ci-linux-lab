@@ -92,7 +92,30 @@
     "literal_va": "0x97e4ef",
     "literal": "release",
     "actual_target_nlist": "__ZN4dart14BaseTextBuffer9AddStringEPKc",
-    "source": "https://github.com/dart-lang/sdk/blob/a1c36d80a694895d4174b7229251261d7d524d2d/runtime/vm/dart.cc#L904-L914"
+    "source": "https://github.com/dart-lang/sdk/blob/a1c36d80a694895d4174b7229251261d7d524d2d/runtime/vm/dart.cc#L904-L914",
+    "actual_static_call_chain": [
+      {
+        "caller": "dart::FullSnapshotReader::ReadProgramSnapshot",
+        "caller_va": "0x616ba8",
+        "callsite": "0x616c34",
+        "callee": "dart::SnapshotHeaderReader::VerifyFeatures",
+        "callee_va": "0x615418"
+      },
+      {
+        "caller": "dart::FullSnapshotReader::ReadUnitSnapshot",
+        "caller_va": "0x617078",
+        "callsite": "0x6170f4",
+        "callee": "dart::SnapshotHeaderReader::VerifyFeatures",
+        "callee_va": "0x615418"
+      },
+      {
+        "caller": "dart::SnapshotHeaderReader::VerifyFeatures",
+        "caller_va": "0x615418",
+        "callsite": "0x615448",
+        "callee": "dart::Dart::FeaturesString",
+        "callee_va": "0x639d80"
+      }
+    ]
   },
   "actual_AOT": {
     "ipa_sha256": "229e6b7a3eb1cf5cb7b62e2f8e1e247a03016248d71a1ff6b19ed8956255d346",

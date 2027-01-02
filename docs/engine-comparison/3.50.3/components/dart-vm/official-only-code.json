@@ -1,0 +1,44 @@
+{
+  "__GLOBAL__sub_I_log.cc.41755": [
+    {
+      "address": "0x6c8354",
+      "cu_path": "../../../flutter/third_party/dart/runtime/vm/log.cc",
+      "category": "Dart VM"
+    }
+  ],
+  "__ZN4dart11NativeEntry26BootstrapNativeCallWrapperEP21_Dart_NativeArgumentsPFvS2_E": [
+    {
+      "address": "0x5c30e0",
+      "cu_path": "../../../flutter/third_party/dart/runtime/vm/native_entry.cc",
+      "category": "Dart VM"
+    }
+  ],
+  "__ZN4dart3binL12DeleteFilterEPvS1_.37125": [
+    {
+      "address": "0x4ed33c",
+      "cu_path": "../../../flutter/third_party/dart/runtime/bin/secure_socket_filter.cc",
+      "category": "Dart VM"
+    }
+  ],
+  "__ZN4dartL13RehashObjectsEPNS_4ZoneERKNS_7LibraryERKNS_6ObjectE": [
+    {
+      "address": "0x5a3e00",
+      "cu_path": "../../../flutter/third_party/dart/runtime/vm/dart_entry.cc",
+      "category": "Dart VM"
+    }
+  ],
+  "__ZNK4dart5Class23GenerateUserVisibleNameEv": [
+    {
+      "address": "0x5d0100",
+      "cu_path": "../../../flutter/third_party/dart/runtime/vm/object.cc",
+      "category": "Dart VM"
+    }
+  ],
+  "__ZZN4dart15CidIndexedTableIiJNS_8ClassPtrEjNS_18UnboxedFieldBitmapEEE21SetNumCidsAndCapacityEllENKUlDpRT_E_clIJNS3_3PtrIS1_EENS9_IjEENS9_IS2_EEEEEDaS6_": [
+    {
+      "address": "0x5a0760",
+      "cu_path": "../../../flutter/third_party/dart/runtime/vm/class_table.cc",
+      "category": "Dart VM"
+    }
+  ]
+}

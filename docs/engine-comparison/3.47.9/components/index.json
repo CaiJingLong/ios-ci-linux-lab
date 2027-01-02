@@ -1,0 +1,47 @@
+{
+  "Dart VM": {
+    "address_records": 6,
+    "distinct_names": 6,
+    "path": "dart-vm/official-only-code.json"
+  },
+  "DisplayList": {
+    "address_records": 2,
+    "distinct_names": 2,
+    "path": "displaylist/official-only-code.json"
+  },
+  "FML": {
+    "address_records": 1,
+    "distinct_names": 1,
+    "path": "fml/official-only-code.json"
+  },
+  "Flutter engine/embedder": {
+    "address_records": 22,
+    "distinct_names": 22,
+    "path": "flutter-engine-embedder/official-only-code.json"
+  },
+  "Impeller": {
+    "address_records": 3,
+    "distinct_names": 3,
+    "path": "impeller/official-only-code.json"
+  },
+  "Skia": {
+    "address_records": 60,
+    "distinct_names": 60,
+    "path": "skia/official-only-code.json"
+  },
+  "Swift": {
+    "address_records": 388,
+    "distinct_names": 386,
+    "path": "swift/official-only-code.json"
+  },
+  "Third-party": {
+    "address_records": 21,
+    "distinct_names": 21,
+    "path": "third-party/official-only-code.json"
+  },
+  "unclassified/no arange": {
+    "address_records": 7,
+    "distinct_names": 7,
+    "path": "unclassified-no-arange/official-only-code.json"
+  }
+}

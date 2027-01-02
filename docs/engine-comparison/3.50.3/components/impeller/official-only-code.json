@@ -1,0 +1,44 @@
+{
+  "__GLOBAL__sub_I_compute_3d_test.comp.cc": [
+    {
+      "address": "0x6bb5a4",
+      "cu_path": "gen/flutter/impeller/renderer/compute_3d_test.comp.cc",
+      "category": "Impeller"
+    }
+  ],
+  "__GLOBAL__sub_I_prefix_sum_test.comp.cc": [
+    {
+      "address": "0x6bb694",
+      "cu_path": "gen/flutter/impeller/renderer/prefix_sum_test.comp.cc",
+      "category": "Impeller"
+    }
+  ],
+  "__GLOBAL__sub_I_threadgroup_sizing_test.comp.cc": [
+    {
+      "address": "0x6bb878",
+      "cu_path": "gen/flutter/impeller/renderer/threadgroup_sizing_test.comp.cc",
+      "category": "Impeller"
+    }
+  ],
+  "__ZN8impeller6Matrix16MakeOrthographicIxEES0_NS_5TSizeIT_EE": [
+    {
+      "address": "0x2c37c0",
+      "cu_path": "../../../flutter/impeller/renderer/render_pass.cc",
+      "category": "Impeller"
+    }
+  ],
+  "___Block_byref_object_copy_.35144": [
+    {
+      "address": "0x49a990",
+      "cu_path": "../../../flutter/impeller/renderer/backend/metal/context_mtl.mm",
+      "category": "Impeller"
+    }
+  ],
+  "___Block_byref_object_dispose_.35145": [
+    {
+      "address": "0x49a9a8",
+      "cu_path": "../../../flutter/impeller/renderer/backend/metal/context_mtl.mm",
+      "category": "Impeller"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "__GLOBAL__sub_I_backtrace_stub.cc": [
+    {
+      "address": "0x6bb17c",
+      "cu_path": "../../../flutter/fml/backtrace_stub.cc",
+      "category": "FML"
+    }
+  ]
+}
