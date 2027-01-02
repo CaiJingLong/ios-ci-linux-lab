@@ -1,0 +1,34 @@
+name: Prepare verified Flutter 3.50.3 PRODUCT Dart stage candidate and notices
+on:
+  push:
+    branches: [engine-3503-product-dart-stage-package-r1]
+    paths: ['.github/workflows/engine-3503-product-dart-stage-package-r1.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Download exact prior validated stage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18446980606/zip" > "$RUNNER_TEMP/product.zip"
+          echo "b5dee5f6c12a775de7ec41850c47678bc278f6bbd17149b69c25382202ffcc8d  $RUNNER_TEMP/product.zip" | sha256sum -c
+      - name: Exact object verification and public license inventory; no publication
+        run: |
+          python3 -m py_compile engine-3503-product-dart-stage-package-r1/package.py
+          python3 engine-3503-product-dart-stage-package-r1/package.py engine-3503-product-dart-stage-package-r1/config.json "$RUNNER_TEMP/product.zip" lab-output/product-stage-candidate engine-3503-product-dart-stage-package-r1/SOURCE-PROVENANCE.md
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: flutter3503-product-dart-stage-candidate-no-publication
+          path: lab-output/product-stage-candidate/
+          retention-days: 30
+          if-no-files-found: warn
+          compression-level: 0
