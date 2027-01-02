@@ -1,0 +1,29 @@
+name: Prepare four scoped verified Flutter 3.50.3 PRODUCT release asset sets
+on:
+  push:
+    branches: [engine-3503-product-release-asset-sets-r2]
+    paths: ['.github/workflows/engine-3503-product-release-asset-sets-r2.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-release-asset-sets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Rehydrate exact verified candidates, provider evidence and public-source notices (no publishing)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m py_compile engine-3503-product-release-asset-sets-r2/prepare.py
+          python3 -u engine-3503-product-release-asset-sets-r2/prepare.py "$RUNNER_TEMP/verified-product-assets" lab-output/verified-product-assets
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: flutter3503-four-verified-release-asset-sets-not-published
+          path: lab-output/verified-product-assets/
+          retention-days: 30
+          if-no-files-found: warn
