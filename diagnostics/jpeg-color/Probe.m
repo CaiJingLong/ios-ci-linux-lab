@@ -4,6 +4,18 @@
 #import <MobileCoreServices/MobileCoreServices.h>
 #import <objc/runtime.h>
 #import "EditorUIImageHandler.h"
+#import "FIMerger.h"
+#import "FIJPEGEncoding.h"
+
+@interface FIMerger (ProbeMethod)
+- (NSData *)outputMemory:(UIImage *)image;
+@end
+@interface CapturingMerger : FIMerger
+@property(nonatomic,strong) UIImage *captured;
+@end
+@implementation CapturingMerger
+- (NSData *)outputMemory:(UIImage *)image { self.captured=image;return [super outputMemory:image]; }
+@end
 
 static NSURL *directory;
 static NSMutableArray *rows;
@@ -14,7 +26,7 @@ static NSString *spaceName(CGImageRef image) {
     return name ? CFBridgingRelease(name) : @"unnamed";
 }
 
-static UIImage *fixture(CFStringRef colorSpace, BOOL overlay) {
+static UIImage *fixture(CFStringRef colorSpace, BOOL overlay, BOOL alpha) {
     size_t side=overlay ? 64:256;
     CGColorSpaceRef cs=CGColorSpaceCreateWithName(colorSpace);
     if (!cs) return nil;
@@ -35,6 +47,12 @@ static UIImage *fixture(CFStringRef colorSpace, BOOL overlay) {
         CGContextFillRect(c,CGRectMake(32,160,64,64));
         CGContextSetRGBFillColor(c,0,0,0,1);
         CGContextFillRect(c,CGRectMake(160,160,64,64));
+    }
+    if (alpha) {
+        CGContextClearRect(c,CGRectMake(120,16,48,48));
+        CGContextSetBlendMode(c,kCGBlendModeCopy);
+        CGContextSetRGBFillColor(c,0.8,0.1,0.7,0.5);
+        CGContextFillRect(c,CGRectMake(120,192,48,48));
     }
     CGImageRef image=CGBitmapContextCreateImage(c);
     UIImage *result=image ? [UIImage imageWithCGImage:image] : nil;
@@ -83,7 +101,7 @@ static void save(NSString *stem,NSString *encoder,NSData *data,int quality,NSStr
                       @"srgb_samples":@{@"white_tl":pointRGB(cg,16,16),@"white_br":pointRGB(cg,240,240),
                                          @"gray":pointRGB(cg,64,176),@"red":pointRGB(cg,192,176),
                                          @"green":pointRGB(cg,64,64),@"black":pointRGB(cg,192,64),
-                                         @"center":pointRGB(cg,128,128)}}];
+                                         @"center":pointRGB(cg,128,128),@"alpha_clear":pointRGB(cg,144,216),@"alpha_half":pointRGB(cg,144,40)}}];
     CGImageRelease(cg);CFRelease(src);
 }
 static void benchmark(void) {
@@ -91,14 +109,15 @@ static void benchmark(void) {
     rows=[NSMutableArray array];
     NSArray *spaces=@[@"srgb",@"generic",@"displayp3"];
     NSArray *profiles=@[(__bridge NSString *)kCGColorSpaceSRGB,(__bridge NSString *)kCGColorSpaceGenericRGB,(__bridge NSString *)kCGColorSpaceDisplayP3];
-    UIImage *overlay=fixture(kCGColorSpaceSRGB,YES);
+    UIImage *overlay=fixture(kCGColorSpaceSRGB,YES,NO);
     if (!overlay) exit(24);
     NSData *overlayPNG=UIImagePNGRepresentation(overlay);
     Ivar outIvar=class_getInstanceVariable([EditorUIImageHandler class],"outImage");
     if (!outIvar) exit(25);
     for (NSUInteger i=0;i<spaces.count;i++) {
         @autoreleasepool {
-            UIImage *input=fixture((__bridge CFStringRef)profiles[i],NO);
+            for (int alpha=0;alpha<=1;alpha++) {
+            UIImage *input=fixture((__bridge CFStringRef)profiles[i],NO,alpha);
             if (!input) { NSLog(@"unsupported source space %@",spaces[i]); continue;}
             for (int mix=0;mix<=1;mix++) {
                 @autoreleasepool {
@@ -115,7 +134,7 @@ static void benchmark(void) {
                     // This isolates the exact encoder input; the plugin implementation is not modified.
                     UIImage *out=object_getIvar(handler,outIvar);
                     if (![out isKindOfClass:[UIImage class]] || !out.CGImage) exit(26);
-                    NSString *stem=[NSString stringWithFormat:@"%@-%@",spaces[i],mix?@"composed":@"direct"];
+                    NSString *stem=[NSString stringWithFormat:@"%@%@-%@",spaces[i],alpha?@"-alpha":@"",mix?@"composed":@"direct"];
                     NSString *inputSpace=spaceName(out.CGImage);
                     format.format=0; format.quality=100;
                     save(stem,@"png",[handler outputMemory],100,inputSpace);
@@ -130,12 +149,38 @@ static void benchmark(void) {
                         save(stem,@"imageio-on",on,quality,inputSpace);
                         save(stem,@"imageio-off",off,quality,inputSpace);
                         save(stem,@"legacy-uikit",legacy,quality,inputSpace);
+                        save(stem,@"candidate",FIEncodeJPEGWithColorManagement(out.CGImage,quality/100.0),quality,inputSpace);
                     }
                 }
             }
+            @autoreleasepool {
+                // Exercise the same entry point used in #136: FIMerger.process.
+                CapturingMerger *merger=[CapturingMerger new];
+                FIMergeOption *opts=[FIMergeOption new];opts.size=CGSizeMake(256,256);
+                FIMergeImage *bg=[FIMergeImage new];bg.data=UIImagePNGRepresentation(input);bg.x=0;bg.y=0;bg.width=256;bg.height=256;
+                FIMergeImage *fg=[FIMergeImage new];fg.data=overlayPNG;fg.x=96;fg.y=96;fg.width=64;fg.height=64;
+                opts.images=@[bg,fg];FIFormatOption *fmt=[FIFormatOption new];opts.format=fmt;merger.option=opts;
+                NSString *stem=[NSString stringWithFormat:@"%@%@-merger",spaces[i],alpha?@"-alpha":@""];
+                fmt.format=0;fmt.quality=100;
+                NSData *png=[merger process];NSString *inputSpace=spaceName(merger.captured.CGImage);
+                save(stem,@"png",png,100,inputSpace);
+                fmt.format=1;
+                for (NSNumber *q in @[@80,@95,@100]) {
+                    int quality=q.intValue;fmt.quality=quality;
+                    NSData *current=[merger process];
+                    UIImage *out=merger.captured;
+                    if (!out.CGImage) exit(30);
+                    save(stem,@"plugin",current,quality,inputSpace);
+                    save(stem,@"imageio-on",imageIO(out.CGImage,quality,YES),quality,inputSpace);
+                    save(stem,@"imageio-off",imageIO(out.CGImage,quality,NO),quality,inputSpace);
+                    save(stem,@"legacy-uikit",UIImageJPEGRepresentation(out,quality/100.0),quality,inputSpace);
+                    save(stem,@"candidate",FIEncodeJPEGWithColorManagement(out.CGImage,quality/100.0),quality,inputSpace);
+                }
+            }
+            } // alpha cases
         }
     }
-    if (rows.count < 52) exit(27);
+    if (rows.count < 192) exit(27);
     NSDictionary *report=@{@"schema":@1,@"systemVersion":[UIDevice currentDevice].systemVersion,@"rows":rows};
     NSData *json=[NSJSONSerialization dataWithJSONObject:report options:NSJSONWritingPrettyPrinted error:nil];
     if (![json writeToURL:[directory URLByAppendingPathComponent:@"report.json"] atomically:YES]) exit(28);
