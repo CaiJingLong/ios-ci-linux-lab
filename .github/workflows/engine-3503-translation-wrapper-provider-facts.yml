@@ -1,0 +1,26 @@
+name: Apple-local exact Linux Translation component provider version facts
+on:
+  push:
+    branches: [engine-3503-translation-wrapper-provider-facts]
+    paths: [".github/workflows/engine-3503-translation-wrapper-provider-facts.yml", "engine-3503-translation-wrapper-provider-facts/**"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  mac-provider-facts:
+    runs-on: macos-26
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Exact existing Linux objects, strict link and public provider numeric facts only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine-3503-translation-wrapper-provider-facts/probe.sh
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: translation-wrapper-provider-facts
+          path: lab-output/translation-wrapper-provider-facts
+          retention-days: 90
