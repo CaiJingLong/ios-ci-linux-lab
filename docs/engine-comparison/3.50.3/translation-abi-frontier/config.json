@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "version": "3.50.3",
+  "profile": "translation-abi-frontier",
+  "engine_revision": "95122026668d749d712dbdb069255e7385e5029f",
+  "official": {
+    "archive_url": "https://storage.googleapis.com/flutter_infra_release/flutter/95122026668d749d712dbdb069255e7385e5029f/ios-release/artifacts.zip",
+    "archive_sha256": "5abf16a0a11c722414637b7e0bf448c4bb81cbe648f041786b99a4eec9ce1bed",
+    "binary_sha256": "7edde2cb037cba41063dbcb0713b7c092b06d9e4c75341ac16c8d2e728e31619",
+    "dsym_sha256": "30849bc29e9cf0ecf96d315b731f922b7470752b81c7da0cc51a21bad9cf05db",
+    "uuid": "4C4C443D55553144A18ADD06AD36C783"
+  },
+  "apple_reference": {
+    "run": 53183830210,
+    "source_sha": "05619f264022a61227d1a0c7aa340896a4de9bac",
+    "first_cancelled_job": 164693401243,
+    "success_job": 164925189417,
+    "artifact": 18449070993,
+    "zip_sha256": "7aba2a906795aed3372747e550f57e59b1cbe16af5c5206f23c8be670da730c5",
+    "actual_sdk": "26.5",
+    "actual_abi": {
+      "size": 17,
+      "stride": 24,
+      "alignment": 8,
+      "direct_types": [
+        "i64",
+        "ptr",
+        "i1"
+      ]
+    },
+    "optimized_reference_imports": 30,
+    "unoptimized_reference_imports": 32,
+    "actual_device_run": false
+  },
+  "x86_synthetic": {
+    "run": 53256339256,
+    "source_sha": "654f76fc5612428985ec2991bbb34b2b9bcd2a27",
+    "artifact": 18448377935,
+    "zip_sha256": "1ebaa40595e9d3f8105f179356df8568a7691abdea6534c800bb613ff7ce8e01",
+    "genuine_provider_and_adapted_runtime_pass": true
+  },
+  "arm64_synthetic": {
+    "first_failed_run": 53256740737,
+    "first_artifact": 18448263281,
+    "first_zip_sha256": "a09e3b6b87f46225a3e5d19c36bedfb58d83609a3bf6b5edd00633e7a9807a48",
+    "success_run": 53256925644,
+    "success_source_sha": "01336e258cd73d2abb70bc104b15932afb580b95",
+    "success_artifact": 18449590472,
+    "success_zip_sha256": "020b4b246cd630242dadc1b9927c0b381198bb70143e75f03c8a7c3918d591e8",
+    "genuine_provider_and_adapted_runtime_pass": true,
+    "layout": {
+      "size": 17,
+      "stride": 24,
+      "alignment": 8
+    },
+    "vwt_provider_owned": true,
+    "opaque_result_and_swiftself_preserved": true
+  },
+  "actual_translation_object_generated_on_linux": false,
+  "apple_sdk_or_interface_redistributed": false,
+  "flattened_public_reference": {
+    "run": 53257297141,
+    "job": 164928046254,
+    "source_sha": "c54c7dec263d75c0bf5754c15b51d7732987e5f6",
+    "artifact": 18448299278,
+    "zip_sha256": "20409e23f07df3c6e8befa4e4948a755812854f5de9a4d327ed810e192f8615d",
+    "all_six_strict_link": true,
+    "original_imports": {
+      "Osize": 30,
+      "Onone": 32
+    },
+    "flattened_imports": {
+      "Osize": 20,
+      "Onone": 22
+    },
+    "erased_imports": {
+      "Osize": 22,
+      "Onone": 24
+    },
+    "removed_custom_view_imports": 10,
+    "custom_defined_witness_symbols": 0,
+    "actual_device_behavior_verified": false
+  }
+}

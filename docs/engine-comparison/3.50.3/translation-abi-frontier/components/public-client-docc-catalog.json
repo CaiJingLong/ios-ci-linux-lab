@@ -1,0 +1,40 @@
+{
+  "source": "https://developer.apple.com/tutorials/data/documentation/swiftui/",
+  "scope": "Public documentation only, not SDK or private interfaces",
+  "public_declarations_http_200": [
+    "color.json",
+    "alignment.json",
+    "anchor/source.json",
+    "popoverattachmentanchor.json",
+    "edge.json",
+    "uihostingcontroller.json",
+    "modifiedcontent.json",
+    "viewmodifier.json",
+    "view/frame(minwidth:idealwidth:maxwidth:minheight:idealheight:maxheight:alignment:).json",
+    "view/allowshittesting(_:).json",
+    "view/translationpresentation(ispresented:text:attachmentanchor:arrowedge:replacementaction:).json",
+    "binding/init(get:set:).json",
+    "anyview.json"
+  ],
+  "public_opaque_some_view_results": [
+    "View.frame",
+    "View.allowsHitTesting",
+    "View.translationPresentation"
+  ],
+  "actual_hidden_provider_type_doc_endpoints_http_404": [
+    "_flexframelayout.json",
+    "_allowshittestingmodifier.json"
+  ],
+  "none_of_accessible_doc_reference_identifiers_contained": [
+    "_FlexFrameLayout",
+    "_AllowsHitTestingModifier",
+    "QOMQ",
+    "VMa",
+    "_makeView"
+  ],
+  "remaining_real_flattened_onone_imports": 22,
+  "remaining_hidden_nominal_descriptors_and_real_conformances": true,
+  "complete_lawful_client_contract_available": false,
+  "actual_linux_translation_object_built": false,
+  "conclusion": "Public source signatures and observed stock/Apple-local symbols alone do not yield the genuine provider opaque type descriptors, metadata identities, or complete ownership/call ABI. No invented framework declaration, private SPI or copied SDK. Stop actual Linux compile until complete legitimate contract."
+}

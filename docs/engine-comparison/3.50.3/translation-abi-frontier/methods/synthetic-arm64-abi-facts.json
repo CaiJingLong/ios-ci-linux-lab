@@ -1,0 +1,256 @@
+{
+  "makeFrozen": {
+    "provider": {
+      "name": "$s16LabOpaqueAdapter10makeFrozenyAA0E5ValueVs6UInt64V_AFSbtF",
+      "ret": [
+        "i64",
+        "ptr",
+        "i1"
+      ],
+      "args": [
+        "i64",
+        "i64",
+        "i1"
+      ],
+      "attrs": [
+        [],
+        [],
+        []
+      ],
+      "line": "define protected swiftcc { i64, ptr, i1 } @\"$s16LabOpaqueAdapter10makeFrozenyAA0E5ValueVs6UInt64V_AFSbtF\"(i64 %0, i64 %1, i1 %2) #11 {"
+    },
+    "reference": {
+      "name": "$s16LabOpaqueAdapter10makeFrozenyAA0E5ValueVs6UInt64V_AFSbtF",
+      "ret": [
+        "i64",
+        "ptr",
+        "i1"
+      ],
+      "args": [
+        "i64",
+        "i64",
+        "i1"
+      ],
+      "attrs": [
+        [],
+        [],
+        []
+      ],
+      "line": "declare swiftcc { i64, ptr, i1 } @\"$s16LabOpaqueAdapter10makeFrozenyAA0E5ValueVs6UInt64V_AFSbtF\"(i64, i64, i1) local_unnamed_addr #1"
+    },
+    "resilient": {
+      "name": "$s16LabOpaqueAdapter10makeFrozenyAA0E5ValueVs6UInt64V_AFSbtF",
+      "ret": "void",
+      "args": [
+        "ptr",
+        "i64",
+        "i64",
+        "i1"
+      ],
+      "attrs": [
+        [
+          "sret"
+        ],
+        [],
+        [],
+        []
+      ],
+      "line": "declare swiftcc void @\"$s16LabOpaqueAdapter10makeFrozenyAA0E5ValueVs6UInt64V_AFSbtF\"(ptr noalias sret(%swift.opaque), i64, i64, i1) local_unnamed_addr #1"
+    }
+  },
+  "copyFrozen": {
+    "provider": {
+      "name": "$s16LabOpaqueAdapter10copyFrozenyAA0E5ValueVADF",
+      "ret": [
+        "i64",
+        "ptr",
+        "i1"
+      ],
+      "args": [
+        "i64",
+        "ptr",
+        "i1"
+      ],
+      "attrs": [
+        [],
+        [],
+        []
+      ],
+      "line": "define protected swiftcc { i64, ptr, i1 } @\"$s16LabOpaqueAdapter10copyFrozenyAA0E5ValueVADF\"(i64 %0, ptr %1, i1 %2) #12 {"
+    },
+    "reference": {
+      "name": "$s16LabOpaqueAdapter10copyFrozenyAA0E5ValueVADF",
+      "ret": [
+        "i64",
+        "ptr",
+        "i1"
+      ],
+      "args": [
+        "i64",
+        "ptr",
+        "i1"
+      ],
+      "attrs": [
+        [],
+        [],
+        []
+      ],
+      "line": "declare swiftcc { i64, ptr, i1 } @\"$s16LabOpaqueAdapter10copyFrozenyAA0E5ValueVADF\"(i64, ptr, i1) local_unnamed_addr #1"
+    },
+    "resilient": {
+      "name": "$s16LabOpaqueAdapter10copyFrozenyAA0E5ValueVADF",
+      "ret": "void",
+      "args": [
+        "ptr",
+        "ptr"
+      ],
+      "attrs": [
+        [
+          "sret"
+        ],
+        []
+      ],
+      "line": "declare swiftcc void @\"$s16LabOpaqueAdapter10copyFrozenyAA0E5ValueVADF\"(ptr noalias sret(%swift.opaque), ptr noalias) local_unnamed_addr #1"
+    }
+  },
+  "readFrozen": {
+    "provider": {
+      "name": "$s16LabOpaqueAdapter10readFrozenys6UInt64VAA0E5ValueVF",
+      "ret": "i64",
+      "args": [
+        "i64",
+        "ptr",
+        "i1"
+      ],
+      "attrs": [
+        [],
+        [],
+        []
+      ],
+      "line": "define protected swiftcc i64 @\"$s16LabOpaqueAdapter10readFrozenys6UInt64VAA0E5ValueVF\"(i64 %0, ptr readonly captures(none) %1, i1 %2) #13 {"
+    },
+    "reference": {
+      "name": "$s16LabOpaqueAdapter10readFrozenys6UInt64VAA0E5ValueVF",
+      "ret": "i64",
+      "args": [
+        "i64",
+        "ptr",
+        "i1"
+      ],
+      "attrs": [
+        [],
+        [],
+        []
+      ],
+      "line": "declare swiftcc i64 @\"$s16LabOpaqueAdapter10readFrozenys6UInt64VAA0E5ValueVF\"(i64, ptr, i1) local_unnamed_addr #1"
+    },
+    "resilient": {
+      "name": "$s16LabOpaqueAdapter10readFrozenys6UInt64VAA0E5ValueVF",
+      "ret": "i64",
+      "args": [
+        "ptr"
+      ],
+      "attrs": [
+        []
+      ],
+      "line": "declare swiftcc i64 @\"$s16LabOpaqueAdapter10readFrozenys6UInt64VAA0E5ValueVF\"(ptr noalias) local_unnamed_addr #1"
+    }
+  },
+  "evaluateOpaque": {
+    "provider": {
+      "name": "$s16LabOpaqueAdapter7SubjectPAAE08evaluateB0_4bias9transformQrAA11FrozenValueV_s6UInt64VA2JcSgtF",
+      "ret": "void",
+      "args": [
+        "ptr",
+        "i64",
+        "ptr",
+        "i1",
+        "i64",
+        "i64",
+        "i64",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "attrs": [
+        [
+          "sret"
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          "swiftself"
+        ]
+      ],
+      "line": "define protected swiftcc void @\"$s16LabOpaqueAdapter7SubjectPAAE08evaluateB0_4bias9transformQrAA11FrozenValueV_s6UInt64VA2JcSgtF\"(ptr noalias writeonly sret(%swift.opaque) captures(none) %0, i64 %1, ptr readonly captures(none) %2, i1 %3, i64 %4, i64 %5, i64 %6, ptr %Self, ptr %Self.Subject, ptr noalias swiftself %7) #15 {"
+    },
+    "reference": {
+      "name": "$s16LabOpaqueAdapter7SubjectPAAE08evaluateB0_4bias9transformQrAA11FrozenValueV_s6UInt64VA2JcSgtF",
+      "ret": "void",
+      "args": [
+        "ptr",
+        "i64",
+        "ptr",
+        "i1",
+        "i64",
+        "i64",
+        "i64",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "attrs": [
+        [
+          "sret"
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          "swiftself"
+        ]
+      ],
+      "line": "declare swiftcc void @\"$s16LabOpaqueAdapter7SubjectPAAE08evaluateB0_4bias9transformQrAA11FrozenValueV_s6UInt64VA2JcSgtF\"(ptr noalias sret(%swift.opaque), i64, ptr, i1, i64, i64, i64, ptr, ptr, ptr noalias swiftself) local_unnamed_addr #1"
+    },
+    "resilient": {
+      "name": "$s16LabOpaqueAdapter7SubjectPAAE08evaluateB0_4bias9transformQrAA11FrozenValueV_s6UInt64VA2JcSgtF",
+      "ret": "void",
+      "args": [
+        "ptr",
+        "ptr",
+        "i64",
+        "i64",
+        "i64",
+        "ptr",
+        "ptr",
+        "ptr"
+      ],
+      "attrs": [
+        [
+          "sret"
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          "swiftself"
+        ]
+      ],
+      "line": "declare swiftcc void @\"$s16LabOpaqueAdapter7SubjectPAAE08evaluateB0_4bias9transformQrAA11FrozenValueV_s6UInt64VA2JcSgtF\"(ptr noalias sret(%swift.opaque), ptr noalias, i64, i64, i64, ptr, ptr, ptr noalias swiftself) local_unnamed_addr #1"
+    }
+  }
+}

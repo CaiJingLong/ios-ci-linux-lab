@@ -1,0 +1,648 @@
+{
+  "profiles": {
+    "ERASED-Onone": {
+      "actual_linked_overlay_imports": [
+        "(undefined) weak external _$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtF (from _Translation_SwiftUI)",
+        "(undefined) weak external _$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtFQOMQ (from _Translation_SwiftUI)"
+      ],
+      "actual_strict_link": true,
+      "added_provider_imports_vs_original": [
+        "_$s7SwiftUI7AnyViewVMn",
+        "_$s7SwiftUI7AnyViewVyACxcAA0D0RzlufC"
+      ],
+      "count": 24,
+      "custom_reference_view_symbol_eliminated": true,
+      "linked": {
+        "file_type": 6,
+        "platform": [
+          [
+            2,
+            983040,
+            983040
+          ]
+        ],
+        "provider_loads": [
+          {
+            "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+            "weak_load": false
+          },
+          {
+            "library": "/System/Library/Frameworks/_Translation_SwiftUI.framework/_Translation_SwiftUI",
+            "weak_load": true
+          }
+        ],
+        "swift_reflection_section_bytes": {
+          "__swift5_capture": 36,
+          "__swift5_typeref": 111
+        }
+      },
+      "object": {
+        "file_type": 1,
+        "platform": [
+          [
+            2,
+            983040,
+            1705216
+          ]
+        ],
+        "provider_loads": [],
+        "swift_reflection_section_bytes": {
+          "__swift5_capture": 36,
+          "__swift5_typeref": 111
+        }
+      },
+      "own_reference_view_defined_symbols": [],
+      "own_reference_view_witness_or_conformance_symbols": [],
+      "provider_imports": [
+        "_$s7SwiftUI15ModifiedContentVMn",
+        "_$s7SwiftUI15ModifiedContentVyxq_GAA4ViewA2aERzAA0E8ModifierR_rlMc",
+        "_$s7SwiftUI16_FlexFrameLayoutVAA12ViewModifierAAWP",
+        "_$s7SwiftUI16_FlexFrameLayoutVMn",
+        "_$s7SwiftUI19UIHostingControllerC8rootViewACyxGx_tcfC",
+        "_$s7SwiftUI19UIHostingControllerCMn",
+        "_$s7SwiftUI23PopoverAttachmentAnchorO4rectyAcA0E0V6SourceVySo6CGRectV_GcACmFWC",
+        "_$s7SwiftUI23PopoverAttachmentAnchorOMa",
+        "_$s7SwiftUI25_AllowsHitTestingModifierVAA04ViewF0AAWP",
+        "_$s7SwiftUI25_AllowsHitTestingModifierVMn",
+        "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtF",
+        "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtFQOMQ",
+        "_$s7SwiftUI4ViewPAAE16allowsHitTestingyQrSbF",
+        "_$s7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtF",
+        "_$s7SwiftUI5ColorV5clearACvgZ",
+        "_$s7SwiftUI5ColorVAA4ViewAAWP",
+        "_$s7SwiftUI5ColorVMn",
+        "_$s7SwiftUI5ColorVN",
+        "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE4rectyAEyAG_GAGFZ",
+        "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE6boundsAEyAG_GvgZ",
+        "_$s7SwiftUI7AnyViewVMn",
+        "_$s7SwiftUI7AnyViewVyACxcAA0D0RzlufC",
+        "_$s7SwiftUI7BindingV3get3setACyxGxyc_yxctcfC",
+        "_$s7SwiftUI9AlignmentV6centerACvgZ"
+      ],
+      "removed_provider_imports_vs_original": [
+        "_$s4Body7SwiftUI4ViewPTl",
+        "_$s7SwiftUI4ViewMp",
+        "_$s7SwiftUI4ViewP05_makeC04view6inputsAA01_C7OutputsVAA11_GraphValueVyxG_AA01_C6InputsVtFZTq",
+        "_$s7SwiftUI4ViewP05_makeC4List4view6inputsAA01_cE7OutputsVAA11_GraphValueVyxG_AA01_cE6InputsVtFZTq",
+        "_$s7SwiftUI4ViewP14_viewListCount6inputsSiSgAA01_ceF6InputsV_tFZTq",
+        "_$s7SwiftUI4ViewP4BodyAC_AaBTn",
+        "_$s7SwiftUI4ViewP4body4BodyQzvgTq",
+        "_$s7SwiftUI4ViewPAAE05_makeC04view6inputsAA01_C7OutputsVAA11_GraphValueVyxG_AA01_C6InputsVtFZ",
+        "_$s7SwiftUI4ViewPAAE05_makeC4List4view6inputsAA01_cE7OutputsVAA11_GraphValueVyxG_AA01_cE6InputsVtFZ",
+        "_$s7SwiftUI4ViewPAAE14_viewListCount6inputsSiSgAA01_ceF6InputsV_tFZ"
+      ]
+    },
+    "ERASED-Osize": {
+      "actual_linked_overlay_imports": [
+        "(undefined) weak external _$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtF (from _Translation_SwiftUI)",
+        "(undefined) weak external _$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtFQOMQ (from _Translation_SwiftUI)"
+      ],
+      "actual_strict_link": true,
+      "added_provider_imports_vs_original": [
+        "_$s7SwiftUI7AnyViewVMn",
+        "_$s7SwiftUI7AnyViewVyACxcAA0D0RzlufC"
+      ],
+      "count": 22,
+      "custom_reference_view_symbol_eliminated": true,
+      "linked": {
+        "file_type": 6,
+        "platform": [
+          [
+            2,
+            983040,
+            983040
+          ]
+        ],
+        "provider_loads": [
+          {
+            "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+            "weak_load": false
+          },
+          {
+            "library": "/System/Library/Frameworks/_Translation_SwiftUI.framework/_Translation_SwiftUI",
+            "weak_load": true
+          }
+        ],
+        "swift_reflection_section_bytes": {
+          "__swift5_capture": 36,
+          "__swift5_typeref": 111
+        }
+      },
+      "object": {
+        "file_type": 1,
+        "platform": [
+          [
+            2,
+            983040,
+            1705216
+          ]
+        ],
+        "provider_loads": [],
+        "swift_reflection_section_bytes": {
+          "__swift5_capture": 36,
+          "__swift5_typeref": 111
+        }
+      },
+      "own_reference_view_defined_symbols": [],
+      "own_reference_view_witness_or_conformance_symbols": [],
+      "provider_imports": [
+        "_$s7SwiftUI15ModifiedContentVMn",
+        "_$s7SwiftUI15ModifiedContentVyxq_GAA4ViewA2aERzAA0E8ModifierR_rlMc",
+        "_$s7SwiftUI16_FlexFrameLayoutV8minWidth05idealG003maxG00F6Height0hJ00iJ09alignmentAC12CoreGraphics7CGFloatVSg_A5nA9AlignmentVtcfC",
+        "_$s7SwiftUI16_FlexFrameLayoutVAA12ViewModifierAAWP",
+        "_$s7SwiftUI16_FlexFrameLayoutVMn",
+        "_$s7SwiftUI19UIHostingControllerC8rootViewACyxGx_tcfc",
+        "_$s7SwiftUI19UIHostingControllerCMn",
+        "_$s7SwiftUI23PopoverAttachmentAnchorO4rectyAcA0E0V6SourceVySo6CGRectV_GcACmFWC",
+        "_$s7SwiftUI23PopoverAttachmentAnchorOMa",
+        "_$s7SwiftUI25_AllowsHitTestingModifierVAA04ViewF0AAWP",
+        "_$s7SwiftUI25_AllowsHitTestingModifierVMn",
+        "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtF",
+        "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtFQOMQ",
+        "_$s7SwiftUI5ColorV5clearACvgZ",
+        "_$s7SwiftUI5ColorVAA4ViewAAWP",
+        "_$s7SwiftUI5ColorVMn",
+        "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE4rectyAEyAG_GAGFZ",
+        "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE6boundsAEyAG_GvgZ",
+        "_$s7SwiftUI7AnyViewVMn",
+        "_$s7SwiftUI7AnyViewVyACxcAA0D0RzlufC",
+        "_$s7SwiftUI7BindingV3get3setACyxGxyc_yxctcfC",
+        "_$s7SwiftUI9AlignmentV6centerACvgZ"
+      ],
+      "removed_provider_imports_vs_original": [
+        "_$s4Body7SwiftUI4ViewPTl",
+        "_$s7SwiftUI4ViewMp",
+        "_$s7SwiftUI4ViewP05_makeC04view6inputsAA01_C7OutputsVAA11_GraphValueVyxG_AA01_C6InputsVtFZTq",
+        "_$s7SwiftUI4ViewP05_makeC4List4view6inputsAA01_cE7OutputsVAA11_GraphValueVyxG_AA01_cE6InputsVtFZTq",
+        "_$s7SwiftUI4ViewP14_viewListCount6inputsSiSgAA01_ceF6InputsV_tFZTq",
+        "_$s7SwiftUI4ViewP4BodyAC_AaBTn",
+        "_$s7SwiftUI4ViewP4body4BodyQzvgTq",
+        "_$s7SwiftUI4ViewPAAE05_makeC04view6inputsAA01_C7OutputsVAA11_GraphValueVyxG_AA01_C6InputsVtFZ",
+        "_$s7SwiftUI4ViewPAAE05_makeC4List4view6inputsAA01_cE7OutputsVAA11_GraphValueVyxG_AA01_cE6InputsVtFZ",
+        "_$s7SwiftUI4ViewPAAE14_viewListCount6inputsSiSgAA01_ceF6InputsV_tFZ"
+      ]
+    },
+    "FLATTENED-Onone": {
+      "actual_linked_overlay_imports": [
+        "(undefined) weak external _$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtF (from _Translation_SwiftUI)",
+        "(undefined) weak external _$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtFQOMQ (from _Translation_SwiftUI)"
+      ],
+      "actual_strict_link": true,
+      "added_provider_imports_vs_original": [],
+      "count": 22,
+      "custom_reference_view_symbol_eliminated": true,
+      "linked": {
+        "file_type": 6,
+        "platform": [
+          [
+            2,
+            983040,
+            983040
+          ]
+        ],
+        "provider_loads": [
+          {
+            "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+            "weak_load": false
+          },
+          {
+            "library": "/System/Library/Frameworks/_Translation_SwiftUI.framework/_Translation_SwiftUI",
+            "weak_load": true
+          }
+        ],
+        "swift_reflection_section_bytes": {
+          "__swift5_capture": 36,
+          "__swift5_typeref": 142
+        }
+      },
+      "object": {
+        "file_type": 1,
+        "platform": [
+          [
+            2,
+            983040,
+            1705216
+          ]
+        ],
+        "provider_loads": [],
+        "swift_reflection_section_bytes": {
+          "__swift5_capture": 36,
+          "__swift5_typeref": 142
+        }
+      },
+      "own_reference_view_defined_symbols": [],
+      "own_reference_view_witness_or_conformance_symbols": [],
+      "provider_imports": [
+        "_$s7SwiftUI15ModifiedContentVMn",
+        "_$s7SwiftUI15ModifiedContentVyxq_GAA4ViewA2aERzAA0E8ModifierR_rlMc",
+        "_$s7SwiftUI16_FlexFrameLayoutVAA12ViewModifierAAWP",
+        "_$s7SwiftUI16_FlexFrameLayoutVMn",
+        "_$s7SwiftUI19UIHostingControllerC8rootViewACyxGx_tcfC",
+        "_$s7SwiftUI19UIHostingControllerCMn",
+        "_$s7SwiftUI23PopoverAttachmentAnchorO4rectyAcA0E0V6SourceVySo6CGRectV_GcACmFWC",
+        "_$s7SwiftUI23PopoverAttachmentAnchorOMa",
+        "_$s7SwiftUI25_AllowsHitTestingModifierVAA04ViewF0AAWP",
+        "_$s7SwiftUI25_AllowsHitTestingModifierVMn",
+        "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtF",
+        "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtFQOMQ",
+        "_$s7SwiftUI4ViewPAAE16allowsHitTestingyQrSbF",
+        "_$s7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtF",
+        "_$s7SwiftUI5ColorV5clearACvgZ",
+        "_$s7SwiftUI5ColorVAA4ViewAAWP",
+        "_$s7SwiftUI5ColorVMn",
+        "_$s7SwiftUI5ColorVN",
+        "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE4rectyAEyAG_GAGFZ",
+        "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE6boundsAEyAG_GvgZ",
+        "_$s7SwiftUI7BindingV3get3setACyxGxyc_yxctcfC",
+        "_$s7SwiftUI9AlignmentV6centerACvgZ"
+      ],
+      "removed_provider_imports_vs_original": [
+        "_$s4Body7SwiftUI4ViewPTl",
+        "_$s7SwiftUI4ViewMp",
+        "_$s7SwiftUI4ViewP05_makeC04view6inputsAA01_C7OutputsVAA11_GraphValueVyxG_AA01_C6InputsVtFZTq",
+        "_$s7SwiftUI4ViewP05_makeC4List4view6inputsAA01_cE7OutputsVAA11_GraphValueVyxG_AA01_cE6InputsVtFZTq",
+        "_$s7SwiftUI4ViewP14_viewListCount6inputsSiSgAA01_ceF6InputsV_tFZTq",
+        "_$s7SwiftUI4ViewP4BodyAC_AaBTn",
+        "_$s7SwiftUI4ViewP4body4BodyQzvgTq",
+        "_$s7SwiftUI4ViewPAAE05_makeC04view6inputsAA01_C7OutputsVAA11_GraphValueVyxG_AA01_C6InputsVtFZ",
+        "_$s7SwiftUI4ViewPAAE05_makeC4List4view6inputsAA01_cE7OutputsVAA11_GraphValueVyxG_AA01_cE6InputsVtFZ",
+        "_$s7SwiftUI4ViewPAAE14_viewListCount6inputsSiSgAA01_ceF6InputsV_tFZ"
+      ]
+    },
+    "FLATTENED-Osize": {
+      "actual_linked_overlay_imports": [
+        "(undefined) weak external _$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtF (from _Translation_SwiftUI)",
+        "(undefined) weak external _$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtFQOMQ (from _Translation_SwiftUI)"
+      ],
+      "actual_strict_link": true,
+      "added_provider_imports_vs_original": [],
+      "count": 20,
+      "custom_reference_view_symbol_eliminated": true,
+      "linked": {
+        "file_type": 6,
+        "platform": [
+          [
+            2,
+            983040,
+            983040
+          ]
+        ],
+        "provider_loads": [
+          {
+            "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+            "weak_load": false
+          },
+          {
+            "library": "/System/Library/Frameworks/_Translation_SwiftUI.framework/_Translation_SwiftUI",
+            "weak_load": true
+          }
+        ],
+        "swift_reflection_section_bytes": {
+          "__swift5_capture": 36,
+          "__swift5_typeref": 142
+        }
+      },
+      "object": {
+        "file_type": 1,
+        "platform": [
+          [
+            2,
+            983040,
+            1705216
+          ]
+        ],
+        "provider_loads": [],
+        "swift_reflection_section_bytes": {
+          "__swift5_capture": 36,
+          "__swift5_typeref": 142
+        }
+      },
+      "own_reference_view_defined_symbols": [],
+      "own_reference_view_witness_or_conformance_symbols": [],
+      "provider_imports": [
+        "_$s7SwiftUI15ModifiedContentVMn",
+        "_$s7SwiftUI15ModifiedContentVyxq_GAA4ViewA2aERzAA0E8ModifierR_rlMc",
+        "_$s7SwiftUI16_FlexFrameLayoutV8minWidth05idealG003maxG00F6Height0hJ00iJ09alignmentAC12CoreGraphics7CGFloatVSg_A5nA9AlignmentVtcfC",
+        "_$s7SwiftUI16_FlexFrameLayoutVAA12ViewModifierAAWP",
+        "_$s7SwiftUI16_FlexFrameLayoutVMn",
+        "_$s7SwiftUI19UIHostingControllerC8rootViewACyxGx_tcfc",
+        "_$s7SwiftUI19UIHostingControllerCMn",
+        "_$s7SwiftUI23PopoverAttachmentAnchorO4rectyAcA0E0V6SourceVySo6CGRectV_GcACmFWC",
+        "_$s7SwiftUI23PopoverAttachmentAnchorOMa",
+        "_$s7SwiftUI25_AllowsHitTestingModifierVAA04ViewF0AAWP",
+        "_$s7SwiftUI25_AllowsHitTestingModifierVMn",
+        "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtF",
+        "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtFQOMQ",
+        "_$s7SwiftUI5ColorV5clearACvgZ",
+        "_$s7SwiftUI5ColorVAA4ViewAAWP",
+        "_$s7SwiftUI5ColorVMn",
+        "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE4rectyAEyAG_GAGFZ",
+        "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE6boundsAEyAG_GvgZ",
+        "_$s7SwiftUI7BindingV3get3setACyxGxyc_yxctcfC",
+        "_$s7SwiftUI9AlignmentV6centerACvgZ"
+      ],
+      "removed_provider_imports_vs_original": [
+        "_$s4Body7SwiftUI4ViewPTl",
+        "_$s7SwiftUI4ViewMp",
+        "_$s7SwiftUI4ViewP05_makeC04view6inputsAA01_C7OutputsVAA11_GraphValueVyxG_AA01_C6InputsVtFZTq",
+        "_$s7SwiftUI4ViewP05_makeC4List4view6inputsAA01_cE7OutputsVAA11_GraphValueVyxG_AA01_cE6InputsVtFZTq",
+        "_$s7SwiftUI4ViewP14_viewListCount6inputsSiSgAA01_ceF6InputsV_tFZTq",
+        "_$s7SwiftUI4ViewP4BodyAC_AaBTn",
+        "_$s7SwiftUI4ViewP4body4BodyQzvgTq",
+        "_$s7SwiftUI4ViewPAAE05_makeC04view6inputsAA01_C7OutputsVAA11_GraphValueVyxG_AA01_C6InputsVtFZ",
+        "_$s7SwiftUI4ViewPAAE05_makeC4List4view6inputsAA01_cE7OutputsVAA11_GraphValueVyxG_AA01_cE6InputsVtFZ",
+        "_$s7SwiftUI4ViewPAAE14_viewListCount6inputsSiSgAA01_ceF6InputsV_tFZ"
+      ]
+    },
+    "ORIGINAL-Onone": {
+      "actual_linked_overlay_imports": [
+        "(undefined) weak external _$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtF (from _Translation_SwiftUI)",
+        "(undefined) weak external _$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtFQOMQ (from _Translation_SwiftUI)"
+      ],
+      "actual_strict_link": true,
+      "count": 32,
+      "linked": {
+        "file_type": 6,
+        "platform": [
+          [
+            2,
+            983040,
+            983040
+          ]
+        ],
+        "provider_loads": [
+          {
+            "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+            "weak_load": false
+          },
+          {
+            "library": "/System/Library/Frameworks/_Translation_SwiftUI.framework/_Translation_SwiftUI",
+            "weak_load": true
+          }
+        ],
+        "swift_reflection_section_bytes": {
+          "__swift5_assocty": 24,
+          "__swift5_builtin": 60,
+          "__swift5_capture": 36,
+          "__swift5_fieldmd": 172,
+          "__swift5_proto": 4,
+          "__swift5_reflstr": 54,
+          "__swift5_typeref": 188,
+          "__swift5_types": 16
+        }
+      },
+      "object": {
+        "file_type": 1,
+        "platform": [
+          [
+            2,
+            983040,
+            1705216
+          ]
+        ],
+        "provider_loads": [],
+        "swift_reflection_section_bytes": {
+          "__swift5_assocty": 24,
+          "__swift5_builtin": 60,
+          "__swift5_capture": 36,
+          "__swift5_fieldmd": 172,
+          "__swift5_proto": 4,
+          "__swift5_reflstr": 54,
+          "__swift5_typeref": 188,
+          "__swift5_types": 16
+        }
+      },
+      "own_reference_view_defined_symbols": [
+        "PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483).body.getter : some",
+        "closure #1 @Sendable () -> Swift.Bool in PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483).body.getter : some",
+        "partial apply forwarder for closure #1 @Sendable () -> Swift.Bool in PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483).body.getter : some",
+        "closure #2 @Sendable (Swift.Bool) -> () in PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483).body.getter : some",
+        "partial apply forwarder for closure #2 @Sendable (Swift.Bool) -> () in PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483).body.getter : some",
+        "opaque type descriptor for <<opaque return type of PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483).body : some>>",
+        "PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483).rect.getter : __C.CGRect?",
+        "PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483).init(text: Swift.String, rect: __C.CGRect?, dismissed: () -> ()) -> PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483).text.getter : Swift.String",
+        "associated type witness table accessor for SwiftUI.View.Body : SwiftUI.View in PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "reflection metadata associated type descriptor PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "protocol conformance descriptor for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "metadata instantiation cache for protocol conformance descriptor for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "protocol witness for static SwiftUI.View._makeView(view: SwiftUI._GraphValue<A>, inputs: SwiftUI._ViewInputs) -> SwiftUI._ViewOutputs in conformance PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "protocol witness for static SwiftUI.View._makeViewList(view: SwiftUI._GraphValue<A>, inputs: SwiftUI._ViewListInputs) -> SwiftUI._ViewListOutputs in conformance PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "protocol witness for static SwiftUI.View._viewListCount(inputs: SwiftUI._ViewListCountInputs) -> Swift.Int? in conformance PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "protocol witness for SwiftUI.View.body.getter : A.Body in conformance PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483).dismissed.getter : () -> ()",
+        "reflection metadata field descriptor PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "anonymous descriptor PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "type metadata accessor for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "full type metadata for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "nominal type descriptor for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "type metadata for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "outlined init with copy of PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "outlined destroy of PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "value witness table for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "initializeBufferWithCopyOfBuffer value witness for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "assignWithCopy value witness for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "initializeWithCopy value witness for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "getEnumTagSinglePayload value witness for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "storeEnumTagSinglePayload value witness for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "assignWithTake value witness for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "destroy value witness for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "mangled name ref for type metadata for SwiftUI.UIHostingController<PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)>",
+        "demangling cache variable for type metadata for SwiftUI.UIHostingController<PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)>",
+        "lprotocol conformance descriptor runtime record for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "lnominal type descriptor runtime record for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "l_.str.13.ReferenceView"
+      ],
+      "own_reference_view_witness_or_conformance_symbols": [
+        "associated type witness table accessor for SwiftUI.View.Body : SwiftUI.View in PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "reflection metadata associated type descriptor PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "protocol conformance descriptor for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "metadata instantiation cache for protocol conformance descriptor for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "protocol witness for static SwiftUI.View._makeView(view: SwiftUI._GraphValue<A>, inputs: SwiftUI._ViewInputs) -> SwiftUI._ViewOutputs in conformance PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "protocol witness for static SwiftUI.View._makeViewList(view: SwiftUI._GraphValue<A>, inputs: SwiftUI._ViewListInputs) -> SwiftUI._ViewListOutputs in conformance PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "protocol witness for static SwiftUI.View._viewListCount(inputs: SwiftUI._ViewListCountInputs) -> Swift.Int? in conformance PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "protocol witness for SwiftUI.View.body.getter : A.Body in conformance PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "lprotocol conformance descriptor runtime record for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference"
+      ],
+      "provider_imports": [
+        "_$s4Body7SwiftUI4ViewPTl",
+        "_$s7SwiftUI15ModifiedContentVMn",
+        "_$s7SwiftUI15ModifiedContentVyxq_GAA4ViewA2aERzAA0E8ModifierR_rlMc",
+        "_$s7SwiftUI16_FlexFrameLayoutVAA12ViewModifierAAWP",
+        "_$s7SwiftUI16_FlexFrameLayoutVMn",
+        "_$s7SwiftUI19UIHostingControllerC8rootViewACyxGx_tcfC",
+        "_$s7SwiftUI19UIHostingControllerCMn",
+        "_$s7SwiftUI23PopoverAttachmentAnchorO4rectyAcA0E0V6SourceVySo6CGRectV_GcACmFWC",
+        "_$s7SwiftUI23PopoverAttachmentAnchorOMa",
+        "_$s7SwiftUI25_AllowsHitTestingModifierVAA04ViewF0AAWP",
+        "_$s7SwiftUI25_AllowsHitTestingModifierVMn",
+        "_$s7SwiftUI4ViewMp",
+        "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtF",
+        "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtFQOMQ",
+        "_$s7SwiftUI4ViewP05_makeC04view6inputsAA01_C7OutputsVAA11_GraphValueVyxG_AA01_C6InputsVtFZTq",
+        "_$s7SwiftUI4ViewP05_makeC4List4view6inputsAA01_cE7OutputsVAA11_GraphValueVyxG_AA01_cE6InputsVtFZTq",
+        "_$s7SwiftUI4ViewP14_viewListCount6inputsSiSgAA01_ceF6InputsV_tFZTq",
+        "_$s7SwiftUI4ViewP4BodyAC_AaBTn",
+        "_$s7SwiftUI4ViewP4body4BodyQzvgTq",
+        "_$s7SwiftUI4ViewPAAE05_makeC04view6inputsAA01_C7OutputsVAA11_GraphValueVyxG_AA01_C6InputsVtFZ",
+        "_$s7SwiftUI4ViewPAAE05_makeC4List4view6inputsAA01_cE7OutputsVAA11_GraphValueVyxG_AA01_cE6InputsVtFZ",
+        "_$s7SwiftUI4ViewPAAE14_viewListCount6inputsSiSgAA01_ceF6InputsV_tFZ",
+        "_$s7SwiftUI4ViewPAAE16allowsHitTestingyQrSbF",
+        "_$s7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtF",
+        "_$s7SwiftUI5ColorV5clearACvgZ",
+        "_$s7SwiftUI5ColorVAA4ViewAAWP",
+        "_$s7SwiftUI5ColorVMn",
+        "_$s7SwiftUI5ColorVN",
+        "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE4rectyAEyAG_GAGFZ",
+        "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE6boundsAEyAG_GvgZ",
+        "_$s7SwiftUI7BindingV3get3setACyxGxyc_yxctcfC",
+        "_$s7SwiftUI9AlignmentV6centerACvgZ"
+      ]
+    },
+    "ORIGINAL-Osize": {
+      "actual_linked_overlay_imports": [
+        "(undefined) weak external _$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtF (from _Translation_SwiftUI)",
+        "(undefined) weak external _$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtFQOMQ (from _Translation_SwiftUI)"
+      ],
+      "actual_strict_link": true,
+      "count": 30,
+      "linked": {
+        "file_type": 6,
+        "platform": [
+          [
+            2,
+            983040,
+            983040
+          ]
+        ],
+        "provider_loads": [
+          {
+            "library": "/System/Library/Frameworks/SwiftUI.framework/SwiftUI",
+            "weak_load": false
+          },
+          {
+            "library": "/System/Library/Frameworks/_Translation_SwiftUI.framework/_Translation_SwiftUI",
+            "weak_load": true
+          }
+        ],
+        "swift_reflection_section_bytes": {
+          "__swift5_assocty": 24,
+          "__swift5_builtin": 60,
+          "__swift5_capture": 36,
+          "__swift5_fieldmd": 172,
+          "__swift5_proto": 4,
+          "__swift5_reflstr": 54,
+          "__swift5_typeref": 188,
+          "__swift5_types": 16
+        }
+      },
+      "object": {
+        "file_type": 1,
+        "platform": [
+          [
+            2,
+            983040,
+            1705216
+          ]
+        ],
+        "provider_loads": [],
+        "swift_reflection_section_bytes": {
+          "__swift5_assocty": 24,
+          "__swift5_builtin": 60,
+          "__swift5_capture": 36,
+          "__swift5_fieldmd": 172,
+          "__swift5_proto": 4,
+          "__swift5_reflstr": 54,
+          "__swift5_typeref": 188,
+          "__swift5_types": 16
+        }
+      },
+      "own_reference_view_defined_symbols": [
+        "PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483).body.getter : some",
+        "partial apply forwarder for closure #1 @Sendable () -> Swift.Bool in PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483).body.getter : some",
+        "partial apply forwarder for closure #2 @Sendable (Swift.Bool) -> () in PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483).body.getter : some",
+        "opaque type descriptor for <<opaque return type of PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483).body : some>>",
+        "associated type witness table accessor for SwiftUI.View.Body : SwiftUI.View in PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "reflection metadata associated type descriptor PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "protocol conformance descriptor for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "metadata instantiation cache for protocol conformance descriptor for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "protocol witness for static SwiftUI.View._makeView(view: SwiftUI._GraphValue<A>, inputs: SwiftUI._ViewInputs) -> SwiftUI._ViewOutputs in conformance PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "protocol witness for static SwiftUI.View._makeViewList(view: SwiftUI._GraphValue<A>, inputs: SwiftUI._ViewListInputs) -> SwiftUI._ViewListOutputs in conformance PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "protocol witness for static SwiftUI.View._viewListCount(inputs: SwiftUI._ViewListCountInputs) -> Swift.Int? in conformance PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "protocol witness for SwiftUI.View.body.getter : A.Body in conformance PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "reflection metadata field descriptor PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "anonymous descriptor PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "type metadata accessor for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "full type metadata for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "nominal type descriptor for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "outlined init with copy of PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "outlined destroy of PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "value witness table for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "initializeBufferWithCopyOfBuffer value witness for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "assignWithCopy value witness for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "initializeWithCopy value witness for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "getEnumTagSinglePayload value witness for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "storeEnumTagSinglePayload value witness for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "assignWithTake value witness for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "destroy value witness for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "mangled name ref for type metadata for SwiftUI.UIHostingController<PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)>",
+        "demangling cache variable for type metadata for SwiftUI.UIHostingController<PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)>",
+        "lprotocol conformance descriptor runtime record for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "lnominal type descriptor runtime record for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483)",
+        "l_.str.13.ReferenceView"
+      ],
+      "own_reference_view_witness_or_conformance_symbols": [
+        "associated type witness table accessor for SwiftUI.View.Body : SwiftUI.View in PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "reflection metadata associated type descriptor PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "protocol conformance descriptor for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "metadata instantiation cache for protocol conformance descriptor for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "protocol witness for static SwiftUI.View._makeView(view: SwiftUI._GraphValue<A>, inputs: SwiftUI._ViewInputs) -> SwiftUI._ViewOutputs in conformance PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "protocol witness for static SwiftUI.View._makeViewList(view: SwiftUI._GraphValue<A>, inputs: SwiftUI._ViewListInputs) -> SwiftUI._ViewListOutputs in conformance PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "protocol witness for static SwiftUI.View._viewListCount(inputs: SwiftUI._ViewListCountInputs) -> Swift.Int? in conformance PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "protocol witness for SwiftUI.View.body.getter : A.Body in conformance PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference",
+        "lprotocol conformance descriptor runtime record for PublicTreeReference.(ReferenceView in _431992954E1BA1B4B8781EA9D2D1B483) : SwiftUI.View in PublicTreeReference"
+      ],
+      "provider_imports": [
+        "_$s4Body7SwiftUI4ViewPTl",
+        "_$s7SwiftUI15ModifiedContentVMn",
+        "_$s7SwiftUI15ModifiedContentVyxq_GAA4ViewA2aERzAA0E8ModifierR_rlMc",
+        "_$s7SwiftUI16_FlexFrameLayoutV8minWidth05idealG003maxG00F6Height0hJ00iJ09alignmentAC12CoreGraphics7CGFloatVSg_A5nA9AlignmentVtcfC",
+        "_$s7SwiftUI16_FlexFrameLayoutVAA12ViewModifierAAWP",
+        "_$s7SwiftUI16_FlexFrameLayoutVMn",
+        "_$s7SwiftUI19UIHostingControllerC8rootViewACyxGx_tcfc",
+        "_$s7SwiftUI19UIHostingControllerCMn",
+        "_$s7SwiftUI23PopoverAttachmentAnchorO4rectyAcA0E0V6SourceVySo6CGRectV_GcACmFWC",
+        "_$s7SwiftUI23PopoverAttachmentAnchorOMa",
+        "_$s7SwiftUI25_AllowsHitTestingModifierVAA04ViewF0AAWP",
+        "_$s7SwiftUI25_AllowsHitTestingModifierVMn",
+        "_$s7SwiftUI4ViewMp",
+        "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtF",
+        "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtFQOMQ",
+        "_$s7SwiftUI4ViewP05_makeC04view6inputsAA01_C7OutputsVAA11_GraphValueVyxG_AA01_C6InputsVtFZTq",
+        "_$s7SwiftUI4ViewP05_makeC4List4view6inputsAA01_cE7OutputsVAA11_GraphValueVyxG_AA01_cE6InputsVtFZTq",
+        "_$s7SwiftUI4ViewP14_viewListCount6inputsSiSgAA01_ceF6InputsV_tFZTq",
+        "_$s7SwiftUI4ViewP4BodyAC_AaBTn",
+        "_$s7SwiftUI4ViewP4body4BodyQzvgTq",
+        "_$s7SwiftUI4ViewPAAE05_makeC04view6inputsAA01_C7OutputsVAA11_GraphValueVyxG_AA01_C6InputsVtFZ",
+        "_$s7SwiftUI4ViewPAAE05_makeC4List4view6inputsAA01_cE7OutputsVAA11_GraphValueVyxG_AA01_cE6InputsVtFZ",
+        "_$s7SwiftUI4ViewPAAE14_viewListCount6inputsSiSgAA01_ceF6InputsV_tFZ",
+        "_$s7SwiftUI5ColorV5clearACvgZ",
+        "_$s7SwiftUI5ColorVAA4ViewAAWP",
+        "_$s7SwiftUI5ColorVMn",
+        "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE4rectyAEyAG_GAGFZ",
+        "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE6boundsAEyAG_GvgZ",
+        "_$s7SwiftUI7BindingV3get3setACyxGxyc_yxctcfC",
+        "_$s7SwiftUI9AlignmentV6centerACvgZ"
+      ]
+    }
+  },
+  "scope": "Self-authored public API consumer, actual Apple-local compile/link only. No Apple SDK/modules/headers/objects/dylibs/IR exported. Not runtime or pure Linux build.",
+  "toolchain": [
+    "Xcode 26.6",
+    "Build version 17F113",
+    "26.5",
+    "Apple Swift version 6.3.3 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)",
+    "Target: arm64-apple-macosx26.0",
+    "arm64"
+  ]
+}
