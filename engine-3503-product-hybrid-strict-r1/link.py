@@ -1,0 +1,290 @@
+"""Coherent 3.50.3 PRODUCT hybrid strict diagnostic.
+Only actual rehydrated prior unchanged native/IR objects and latest verified
+source-port corrections; new PRODUCT604 replace all affected AOT/IO rows.
+Provider projections are exact prior observed link-interface metadata, no SDK.
+"""
+import collections,concurrent.futures,hashlib,io,json,pathlib,posixpath,re,shutil,struct,subprocess,sys,tarfile,zipfile,os,base64
+from prior_assemble import macho
+from mtlb_framing import parse as parse_mtlb
+cfg=json.loads(pathlib.Path(sys.argv[1]).read_text());work,out,tools=map(pathlib.Path,sys.argv[2:]);work=work.resolve();out=out.resolve();tools=tools.resolve();work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
+sha=lambda b:hashlib.sha256(b).hexdigest()
+def write(name,v):(out/name).write_text(json.dumps(v,indent=2)+'\n')
+def check(b,digest,size=None):
+ assert re.fullmatch(r'[0-9a-f]{64}',digest) and sha(b)==digest and (size is None or len(b)==size)
+ return b
+base='https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/'
+cache='lab-engine-v3.50.3-pure-linux-build-cache-r1';native='lab-engine-v3.50.3-pure-linux-native-objects-r1'
+def get(tag,name,size,digest):
+ p=work/name
+ subprocess.run(['curl','-fLsS','--retry','2','--max-time','300',base+tag+'/'+name,'-o',str(p)],check=True)
+ b=check(p.read_bytes(),digest,size)
+ print('PUBLIC_EXACT_INPUT',name,len(b),flush=True)
+ return b
+def art(aid,size,digest):
+ p=work/('artifact-'+str(aid)+'.zip')
+ with p.open('wb') as f:subprocess.run(['gh','api',f'repos/CaiJingLong/ios-ci-linux-lab/actions/artifacts/{aid}/zip'],stdout=f,check=True,timeout=300)
+ b=check(p.read_bytes(),digest,size);z=zipfile.ZipFile(io.BytesIO(b));assert z.testzip() is None
+ print('ACTION_EXACT_INPUT',aid,len(b),flush=True);return z
+def safe(n):
+ p=pathlib.PurePosixPath(n);assert not p.is_absolute() and '..' not in p.parts
+ return n
+def materialize(n,b,registry,origin):
+ safe(n);assert n not in registry
+ digest=sha(b);p=work/'input-objects'/(digest+'.o');p.parent.mkdir(exist_ok=True)
+ if p.exists():assert sha(p.read_bytes())==digest
+ else:p.write_bytes(b)
+ if b[:4] in (b'BC\xc0\xde',b'\xde\xc0\x17\x0b'):kind='ir'
+ elif b[:8]==b'!<arch>\n':kind='archive'
+ else:
+  assert len(b)>=32 and struct.unpack_from('<II',b)==(0xfeedfacf,0x0100000c) and struct.unpack_from('<I',b,12)[0]==1,(n,b[:8])
+  kind='native'
+ registry[n]={'path':p,'sha256':digest,'bytes':len(b),'kind':kind,'origin':origin}
+ return registry[n]
+# Verify published PRODUCT stage and all fresh RSP/member archives.
+stage=get(*cfg['stage'])
+with tarfile.open(fileobj=io.BytesIO(stage)) as t:
+ assert len(t.getmembers())==50
+ sm=json.load(t.extractfile('stage-manifest.json'));assert sm['objects']==495 and sm['payloads_changed']==157
+ for n,v in sm['files'].items():check(t.extractfile(n).read(),v['sha256'],v['bytes'])
+ aot=json.load(t.extractfile('stage/product-closure-receipt.json'));rsp=json.load(t.extractfile('stage/product-rsp-census.json'));archives=json.load(t.extractfile('stage/original-link-archives.json'))
+ direct_raw=t.extractfile('stage/libFlutter.dylib.rsp.exact-in_newline').read();assert sha(direct_raw)==rsp['direct_ordered_filelist_sha256']=='1110718fc92542ab767e3270c63e6470f8834eaeeebd56af126bdb0fbad80c2a'
+ aotraw=t.extractfile('stage/dart-aot-target-objects-and-archives.tar.gz').read();check(aotraw,aot['package_sha256'],aot['package_bytes'])
+product={}
+with tarfile.open(fileobj=io.BytesIO(aotraw)) as t:
+ assert len(t.getmembers())==501
+ for x in aot['all_object_receipts']:
+  n=x['target'];b=check(t.extractfile(n).read(),x['product_raw_sha256'],x['bytes']);materialize(n,b,product,'verified PRODUCT Dart AOT published stage')
+ aot_archive=aot['archives'][0];aot_archive_bytes=check(t.extractfile(aot_archive['path']).read(),aot_archive['sha256'])
+assert len(product)==495
+# Exact disjoint IO99+8+1+1. Do not import any old VM/IO object.
+for aid,size,digest,inner_digest,count in cfg['io']:
+ z=art(aid,size,digest);m=json.loads(z.read('product-io-receipt.json'));assert m['verified']==count and len(m['objects'])==count and not m['invalid']
+ b=check(z.read('product-io-targets.tar.gz'),inner_digest)
+ with tarfile.open(fileobj=io.BytesIO(b)) as t:
+  for x in m['objects']:
+   n=x['target'];materialize(n,check(t.extractfile(n).read(),x['sha256'],x['bytes']),product,'verified PRODUCT IO artifact '+str(aid))
+assert len(product)==604 and set(product)-{x['target'] for x in aot['all_object_receipts']}==set(aot['remaining_changed_framework_targets'])
+assert sum(v['kind']=='ir' for v in product.values())==603 and sum(v['kind']=='native' for v in product.values())==1
+# Same actual 3038 expanded graph minus four measured test-only compute rows.
+expanded=rsp['ordered_expanded'];test=set(cfg['test_only']);assert len(expanded)==3038 and len(test)==4 and test<=set(expanded)
+production=[n for n in expanded if n not in test];assert len(production)==len(set(production))==3034 and set(product)<=set(production)
+norm=posixpath.normpath
+direct=[norm(n) for n in direct_raw.decode().splitlines() if norm(n) not in test]
+assert len(direct)==2962 and len(set(direct))==2962
+archive_keys={norm(a):a for a in archives};actual_expanded=[]
+for n in direct:
+ if n in archive_keys:actual_expanded+=list(map(norm,archives[archive_keys[n]]['ordered_members']))
+ else:actual_expanded.append(n)
+assert actual_expanded==production and len(archives)==6 and sum(len(x['ordered_members']) for x in archives.values())==78
+relrsp='\n'.join(direct).encode();(out/'production-ordered-filelist.rsp').write_bytes(relrsp)
+# Exact current verified overlays, all ARM64 source-derived. Only Translation Mac.
+overlays={}
+for n,(aid,size,digest,member,h) in cfg['overlay'].items():
+ z=art(aid,size,digest);materialize(n,check(z.read(member),h),overlays,'verified latest source-profile artifact '+str(aid))
+ if n.endswith('TranslateViewController.o'):
+  t=json.loads(z.read('receipt.json'));assert t['native_object_sha256']==h and t['historical_native_target']==n and t['strict_isolated_sdk_link_success'] and not t['sdk_files_uploaded']
+frame=art(*cfg['frame_artifact'])
+for stem,(n,h,size,digest,count) in cfg['shader'].items():
+ materialize(n,check(frame.read('generated-shader-framing-data/'+stem+'.o'),h),overlays,'verified prior current MTLB framing artifact')
+ assert len(parse_mtlb(check(frame.read('generated-shader-framing-data/'+stem+'.metallib'),digest,size)))==count
+assert len(overlays)==7 and not set(overlays)&set(product) and set(overlays)<=set(production)
+# Reuse only unaffected historical selections; excluded old non-PRODUCT objects
+# are never staged into any final profile or archive.
+c=json.loads(get(cache,'current-cache-canonical-target-map.json',3579437,'effe7dcdb92872aafb3d3e32c31eee9443091bd7e3a55611aed30fb1cdbf9d1d'))
+n=json.loads(get(native,'pure-linux-native-replay-selection.json',910361,'29f04c80021f26c301ec28a3ed127951a1a726e039fb8ac803270b958c2e1da9'))
+prior=n['all_selection'];assert len(prior)==3072 and set(prior)-set(production)==set(rsp['removed_expanded']) and len(rsp['removed_expanded'])==39
+assert set(production)-set(prior)=={t for t in overlays if t.endswith('TranslateViewController.o')}
+for a in archives:assert archives[a]['ordered_members']==c['original_archives'][a]['ordered_members']
+unchanged={t:prior[t] for t in production if t not in product and t not in overlays};assert len(unchanged)==2423
+needed={v[k] for v in unchanged.values() for k in ('native','mixed')}|set(n['supplemental'].values())|{n['archive']}
+stored={};pidx=c['payload_index'];fidx=c['fallback']['objects'];comp=n['selected']
+assert needed<=set(pidx)|set(fidx)|set(comp)
+def scan_tar(b,asset):
+ with tarfile.open(fileobj=io.BytesIO(b),mode='r:gz') as t:
+  for x in t:
+   if not x.isfile():continue
+   h=pathlib.PurePosixPath(x.name).name.split('.')[0]
+   if h not in needed or h in stored:continue
+   body=check(t.extractfile(x).read(),h)
+   materialize(h,body,stored,asset+':'+x.name)
+for item in c['original_shards']:
+ if not item['essential']:continue
+ b=get(cache,item['asset'],item['zip_bytes'],item['zip_sha256'])
+ with zipfile.ZipFile(io.BytesIO(b)) as z:
+  assert z.testzip() is None
+  scan_tar(check(z.read('verified-retained-link-inputs.tar.gz'),item['inner_sha256']),item['asset'])
+scan_tar(get(cache,'current-cache-canonical-fallback-objects.tar.gz',37051872,'7886650af461c8ca26cad0ac32bdacb35972d2cfcb7e3280f3bb2756cd85ddf2'),'canonical fallback')
+scan_tar(get(native,'pure-linux-selected-native-objects.tar.gz',22540616,'95fcec3d94cd95ce78f177b7394cb42e6e86629e1fee6d3bd6d05a5bcdd6831d'),'native companion')
+assert set(stored)==needed,(len(stored),len(needed),sorted(needed-set(stored)))
+print('PRODUCT_INPUT_UNION',len(production),len(product),len(overlays),len(unchanged),'distinct unaffected content',len(stored),flush=True)
+# Render exact prior observed source-backed link interfaces ONLY with identical
+# serialized SHA. This is not Apple SDK/real system library validation.
+contract=json.loads(frame.read('independent-provider-link-interfaces.json'));oldsummary=json.loads(frame.read('strict-partial-summary.json'))
+weak=set(oldsummary['observed_weak_library_loads']);providers=contract['providers'];assert len(providers)==39
+interfaces=work/'observed-contracts';interfaces.mkdir();args=[];allowed={}
+ver=lambda v:f"{v>>16}.{(v>>8)&255}.{v&255}"
+for i,v in enumerate(providers):
+ path=v['install_name'];assert path.startswith(('/usr/lib/','/System/Library/Frameworks/'))
+ p=interfaces/f'contract-{i}.tbd';s='--- !tapi-tbd\ntbd-version: 4\ntargets: [ arm64-ios ]\ninstall-name: '+json.dumps(path)+'\ncurrent-version: '+ver(v['current_version'])+'\ncompatibility-version: '+ver(v['compatibility_version'])+'\nexports:\n  - targets: [ arm64-ios ]\n    symbols: [ '+', '.join(json.dumps(x) for x in sorted(v['symbols']))+' ]\n...\n'
+ check(s.encode(),v['interface_sha256']);p.write_text(s)
+ if path in weak:args.extend(['-weak_library',str(p)])
+ else:args.append(str(p))
+ for sym in v['symbols']:allowed.setdefault(sym,set()).add(path)
+write('diagnostic-provider-contracts.json',{'provider_artifact':cfg['frame_artifact'][0],'providers':[{k:v[k] for k in ('install_name','interface_sha256','current_version','compatibility_version')}|{'symbol_count':len(v['symbols'])} for v in providers],'weak_libraries':sorted(weak),'exact_prior_interface_bytes_recreated':True,'scope':'observed diagnostic only, no real SDK or provider binary validation'})
+# Source-pinned original unexported list exact historical bytes.
+url='https://llvm.googlesource.com/llvm-project/libcxxabi/+/a4dda1589d37a7e4b4f7a81ebad01b1083f2e726/lib/new-delete.exp?format=TEXT'
+exp=work/'new-delete.exp';exp.write_bytes(check(base64.b64decode(subprocess.check_output(['curl','-fLsS','--retry','2','--max-time','60',url])),'c91e6574491b8b45f003e85a18f201b4ad3df976b4294fd609295a5df67b1a11'))
+# Actual old framed export set minus measured official-comparison-only delta.
+old_exports={l.split()[0] for l in frame.read('raw-ir-batched-source-profile.actual-exports.txt').decode().splitlines() if l.strip()}
+delta=cfg['official_delta'];assert len(old_exports)==475 and len(delta['lab_only'])==340 and not delta['official_only'] and set(delta['lab_only'])<=old_exports
+required=old_exports-set(delta['lab_only']);assert len(required)==135
+# Actual unsigned App AOT sample snapshot header used only for comparison.
+ipa=get(*cfg['app'][:4])
+with zipfile.ZipFile(io.BytesIO(ipa)) as z:
+ names=[n for n in z.namelist() if n.endswith('/App.framework/App')];assert len(names)==1
+ app=check(z.read(names[0]),cfg['app'][4])
+header=app[0x100014:app.find(b'\0',0x100014)].decode();assert header=='6b959e9909a17b8e29b0663a6d99e646product no-asan no-msan no-tsan no-shared_data no-code_comments no-dwarf_stack_traces arm64 ios no-compressed-pointers'
+snapshot_hash=header[:32]
+# Exact raw product FeaturesString proof before link, never substitute literal.
+dart=product['obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.dart.o']
+assert dart['sha256']=='e114e3d683279104de93a2262a3268ea0b55ec340cb3d70f89091b90315fc690'
+ir=subprocess.check_output([str(tools/'clang'),'-target','arm64-apple-ios15.0','-Werror=override-module','-S','-emit-llvm','-x','ir',str(dart['path']),'-o','-'],text=True,timeout=90)
+globals_product=re.findall(r'(?m)^(@[^ ]+) = .*c"product\\00"',ir)
+funcs=re.findall(r'(?ms)^define [^\n]*@_ZN4dart4Dart14FeaturesString[^\n]*\{.*?^\}',ir)
+assert globals_product and len(funcs)==1 and any(g in funcs[0] for g in globals_product) and 'BaseTextBuffer9AddString' in funcs[0]
+write('raw-product-features-proof.json',{'actual_dart_object_sha256':dart['sha256'],'product_globals':globals_product,'actual_product_FeaturesString_AddString_lines':[l.strip() for l in funcs[0].splitlines() if 'BaseTextBuffer9AddString' in l and any(g in l for g in globals_product)],'actual_app_full_features_header':header,'app_sha256':cfg['app'][4]})
+# Actual Mach-O sections/symbols for static feature mode and shader linkage.
+def tables(b):
+ h=struct.unpack_from('<8I',b);assert h[:2]==(0xfeedfacf,0x100000c) and h[3]==6
+ off=32;sections=[];sym=None
+ for _ in range(h[4]):
+  c,sz=struct.unpack_from('<II',b,off);assert sz>=8 and off+sz<=32+h[5]
+  if c==0x19:
+   for j in range(struct.unpack_from('<I',b,off+64)[0]):
+    p=off+72+80*j;sn=b[p:p+16].rstrip(b'\0').decode();sg=b[p+16:p+32].rstrip(b'\0').decode()
+    va,size,fo,align,reloff,nrel,flags,r1,r2,r3=struct.unpack_from('<QQIIIIIIII',b,p+32);sections.append({'name':sn,'segment':sg,'va':va,'size':size,'offset':fo})
+  if c==2:sym=struct.unpack_from('<4I',b,off+8)
+  off+=sz
+ assert sym
+ so,ns,st,ss=sym;names={}
+ for i in range(ns):
+  ix,t,sect,desc,val=struct.unpack_from('<IBBHQ',b,so+16*i)
+  if not ix or t&0xe0 or t&0x0e!=0x0e or not 1<=sect<=len(sections):continue
+  name=b[st+ix:b.index(b'\0',st+ix,st+ss)].decode(errors='replace')
+  names[name]=(val,sections[sect-1])
+ return sections,names
+def address(b,sections,va,size):
+ for s in sections:
+  d=va-s['va']
+  if s['offset'] and 0<=d and d+size<=s['size']:return b[s['offset']+d:s['offset']+d+size]
+ return b''
+def str_at(b,sections,va):
+ for s in sections:
+  d=va-s['va']
+  if s['offset'] and 0<=d<s['size']:
+   return b[s['offset']+d:s['offset']+min(s['size'],d+128)].split(b'\0',1)[0]
+ return b''
+def signed(x,n):return x-(1<<n) if x&(1<<(n-1)) else x
+def feature_machine(b,sections,syms):
+ funcs={n:v for n,v in syms.items() if v[1]['name']=='__text' and (n.startswith('__Z') or n.startswith('_Dart'))}
+ wanted={k:[(n,v[0]) for n,v in funcs.items() if frag in n] for k,frag in [('features','Dart14FeaturesString'),('verify','FullSnapshotReader14VerifyFeatures'),('read','FullSnapshotReader19ReadProgramSnapshot'),('add','BaseTextBuffer9AddString'),('version','Version14SnapshotString')]}
+ def inspect(pair):
+  n,va=pair;nexts=[v[0] for v in funcs.values() if v[0]>va];end=min([va+16384]+nexts);raw=address(b,sections,va,end-va);words=[struct.unpack_from('<I',raw,i)[0] for i in range(0,len(raw)-3,4)];calls=[];lits=[]
+  for i,w in enumerate(words):
+   pc=va+4*i
+   if w&0xfc000000==0x94000000:calls.append({'pc':hex(pc),'target':hex(pc+signed(w&0x3ffffff,26)*4),'word':f'{w:08x}'})
+   if w&0x9f000000==0x90000000:
+    reg=w&31;off=signed(((w>>29)&3)|(((w>>5)&0x7ffff)<<2),21)<<12;page=(pc&~0xfff)+off
+    for j in range(i+1,min(i+8,len(words))):
+     q=words[j]
+     if q&0xffc00000==0x91000000 and ((q>>5)&31)==reg:
+      literal_va=page+((q>>10)&0xfff)*(4096 if (q>>22)&1 else 1);literal=str_at(b,sections,literal_va)
+      if literal in (b'product',b'release',snapshot_hash.encode()):lits.append({'pc':hex(pc),'add_pc':hex(va+4*j),'literal_va':hex(literal_va),'literal':literal.decode(),'instruction_words':[f'{w:08x}',f'{q:08x}']})
+   if w&0x9f000000==0x10000000:
+    off=signed(((w>>29)&3)|(((w>>5)&0x7ffff)<<2),21);literal_va=pc+off;literal=str_at(b,sections,literal_va)
+    if literal in (b'product',b'release',snapshot_hash.encode()):lits.append({'pc':hex(pc),'literal_va':hex(literal_va),'literal':literal.decode(),'instruction_words':[f'{w:08x}']})
+  return {'name':n,'start':hex(va),'calls':calls,'literals':lits}
+ details={k:[inspect(p) for p in v] for k,v in wanted.items()}
+ def call(a,b):return any(c['target']==hex(y[1]) for v in details[a] for c in v['calls'] for y in wanted[b])
+ product_ref=any(x['literal']=='product' for v in details['features'] for x in v['literals'])
+ release_ref=any(x['literal']=='release' for v in details['features'] for x in v['literals'])
+ snapshot_offsets=[m.start() for m in re.finditer(re.escape(snapshot_hash.encode()+b'\0'),b)]
+ returnable={'actual_features_product_reference':product_ref,'actual_features_release_reference':release_ref,'actual_verify_features_calls_features':call('verify','features'),'actual_read_program_calls_verify':call('read','verify'),'actual_features_calls_add_string':call('features','add'),'actual_snapshot_hash_offsets':snapshot_offsets,'actual_app_full_features_header':header,'details':details,'runtime_features_suffix_not_executed':True}
+ return returnable
+def verify_shaders(b,sections,syms):
+ r={}
+ for stem,(_n,_h,size,digest,count) in cfg['shader'].items():
+  data='_impeller_'+stem+'_shaders_data';length='_impeller_'+stem+'_shaders_length'
+  assert data in syms and length in syms
+  payload=check(address(b,sections,syms[data][0],size),digest,size);assert struct.unpack('<Q',address(b,sections,syms[length][0],8))[0]==size
+  assert len(parse_mtlb(payload))==count;r[stem]={'sha256':digest,'bytes':size,'entries':count,'data_symbol':hex(syms[data][0]),'length_symbol':hex(syms[length][0])}
+ return r
+# Native backend lowering of new raw inputs only; old unchanged objects not recompiled.
+lowered={}
+def lower(item):
+ n,v=item
+ if v['kind']=='native':return n,v
+ p=work/'lowered'/safe(n);p.parent.mkdir(parents=True,exist_ok=True)
+ command=[str(tools/'clang'),'-target','arm64-apple-ios15.0','-Werror=override-module','-c','-x','ir',str(v['path']),'-o',str(p)]
+ q=subprocess.run(command,text=True,capture_output=True,timeout=120)
+ if q.returncode:raise RuntimeError(n+': '+q.stderr[-5000:])
+ b=p.read_bytes();assert struct.unpack_from('<II',b)==(0xfeedfacf,0x100000c) and struct.unpack_from('<I',b,12)[0]==1
+ return n,{**v,'path':p,'sha256':sha(b),'bytes':len(b),'kind':'native','raw_source_sha256':v['sha256'],'origin':'actual pinned LLVM24 raw PRODUCT backend lowering'}
+def layout(mode):
+ root=work/mode;root.mkdir()
+ chosen={}
+ for t in production:
+  if t in product:v=product[t] if mode=='mixed' else lowered[t]
+  elif t in overlays:v=overlays[t]
+  else:v=stored[unchanged[t][mode]]
+  p=root/safe(t);p.parent.mkdir(parents=True,exist_ok=True);os.link(v['path'],p);check(p.read_bytes(),v['sha256'],v['bytes']);chosen[t]={k:v[k] for k in ('sha256','bytes','kind','origin')}
+ assert len(chosen)==3034
+ receipt=[]
+ ar=str(tools/'llvm-ar')
+ for a,key in archive_keys.items():
+  ms=list(map(norm,archives[key]['ordered_members']));p=root/safe(a);p.parent.mkdir(parents=True,exist_ok=True)
+  if mode=='mixed' and a==aot_archive['path']:p.write_bytes(aot_archive_bytes)
+  else:subprocess.run([ar,'--format=darwin','rcsD',str(p),*[str(root/m) for m in ms]],check=True,timeout=120)
+  listing=subprocess.check_output([ar,'t',str(p)],text=True).splitlines();assert listing==[pathlib.Path(m).name for m in ms]
+  for m,name in zip(ms,listing):check(subprocess.check_output([ar,'p',str(p),name]),chosen[m]['sha256'],chosen[m]['bytes'])
+  receipt.append({'archive':a,'sha256':sha(p.read_bytes()),'ordered_members':[{ 'target':m,'sha256':chosen[m]['sha256']} for m in ms]})
+ # Exact same independent supplemental object/archive order, outside GN count.
+ supplemental=[('supplemental-compiler-rt/os_version_check.ios-arm64.o',n['supplemental']['compiler-rt']),('supplemental-tracescope/TracePort.o',n['supplemental']['TracePort']),('supplemental-swiftCompatibility56/libswiftCompatibility56-candidate.a',n['archive'])]
+ for path,h in supplemental:
+  p=root/path;p.parent.mkdir(exist_ok=True);os.link(stored[h]['path'],p);check(p.read_bytes(),h)
+ filelist=root/'ordered-filelist.txt';filelist.write_text('\n'.join([str(root/x) for x in direct]+[str(root/x[0]) for x in supplemental])+'\n')
+ write(mode+'-selection-receipt.json',{'actual_slots':3034,'actual_product_slots':604,'actual_linux_overlays':6,'actual_mac_translation_slots':1,'archived_members':78,'direct_ordered_entries':2962,'supplemental':supplemental,'archives':receipt,'selection':chosen,'actual_relative_production_rsp_sha256':sha(relrsp)})
+ return filelist
+def link(mode):
+ rf=layout(mode);dest=work/(mode+'.dylib');mapfile=out/(mode+'.map')
+ cmd=[str(tools/'ld64.lld'),'-unexported_symbols_list',str(exp),'-arch','arm64','-platform_version','ios','15.0','15.0','-dylib','-application_extension','-install_name','@rpath/Flutter.framework/Flutter','-dead_strip','-undefined','error','--error-limit=0','-why_load','-filelist',str(rf),'-map',str(mapfile),*args,'-o',str(dest)]
+ write(mode+'-command.json',cmd)
+ try:
+  p=subprocess.run(cmd,capture_output=True,text=True,timeout=420);log=p.stdout+p.stderr;rc=p.returncode
+ except subprocess.TimeoutExpired as e:
+  log=(e.stdout or b'').decode(errors='replace')+(e.stderr or b'').decode(errors='replace');rc=124
+ (out/(mode+'.link.log')).write_text(log)
+ undefined=sorted(set(re.findall(r'undefined symbol: (.+)',log)));dups=sorted(set(re.findall(r'duplicate symbol: (.+)',log)))
+ rec={'mode':mode,'exit':rc,'undefined':undefined,'duplicates':dups,'other_errors':[l for l in log.splitlines() if 'error:' in l and 'undefined symbol:' not in l and 'duplicate symbol:' not in l][:40],'scope':'actual hybrid strict diagnostic, not SDK validation, not pure Linux, not actual device'}
+ if rc==0 and not undefined and not dups and dest.is_file():
+  b=dest.read_bytes();shutil.copyfile(dest,out/(mode+'-PRODUCT-hybrid-diagnostic.dylib'))
+  rec.update({'bytes':len(b),'sha256':sha(b)})
+  try:
+   observed=macho(b);sections,syms=tables(b);features=feature_machine(b,sections,syms);shader=verify_shaders(b,sections,syms)
+   missing=sorted(required-set(observed['exports']));unexpected_providers={s:p for s,p in observed['imports'].items() if p not in allowed.get(s,set())}
+   rec.update({'required_official_exports_count':len(required),'missing_official_exports':missing,'actual_exports':len(observed['exports']),'actual_Dart_C_exports':[s for s in observed['exports'] if s.startswith('_Dart_')],'actual_system_imports':len(observed['imports']),'unexpected_observed_provider_imports':unexpected_providers,'shader':shader,'features':features,'class_table_six_columns_observed':any('CidIndexedTableIiJNS_8ClassPtrEjNS_18UnboxedFieldBitmapEhPKc' in s for s in syms),'static_product_gate':features['actual_features_product_reference'] and not features['actual_features_release_reference'] and features['actual_verify_features_calls_features'] and features['actual_read_program_calls_verify'] and features['actual_features_calls_add_string'] and bool(features['actual_snapshot_hash_offsets']) and not missing and not unexpected_providers and not any('CidIndexedTableIiJNS_8ClassPtrEjNS_18UnboxedFieldBitmapEhPKc' in s for s in syms)})
+   write(mode+'-actual-macho.json',observed)
+  except Exception as e:rec['static_gate_error']=str(e);rec['static_product_gate']=False
+ write(mode+'-link-receipt.json',rec)
+ print('COHERENT_PRODUCT_LINK',json.dumps({k:v for k,v in rec.items() if k not in ('features','shader','actual_Dart_C_exports')},sort_keys=True),flush=True)
+ return rec
+reports=[link('mixed')]
+# Native backend lowering is a separate diagnostic, not source recompilation.
+with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+ for t,v in pool.map(lower,sorted(product.items())):
+  lowered[t]=v
+  if len(lowered)%100==0:print('PRODUCT_NATIVE_LOWERING',len(lowered),'/',len(product),flush=True)
+assert len(lowered)==604
+reports.append(link('native'))
+write('coherent-product-summary.json',{'status':'hybrid diagnostic; no full runtime acceptance','exact_product_objects':604,'fresh_graph_slots':3038,'production_slots':3034,'excluded_compute_test_slots':sorted(test),'latest_port_overlays':list(overlays),'source_audit_caveat':cfg['source_audit'],'profile_reports':reports,'no_real_device_test':True})
+assert any(x.get('exit')==0 and x.get('static_product_gate') for x in reports),'no complete static product guard: inspect retained diagnostics'
