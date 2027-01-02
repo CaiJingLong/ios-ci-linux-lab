@@ -80,5 +80,48 @@
     "removed_custom_view_imports": 10,
     "custom_defined_witness_symbols": 0,
     "actual_device_behavior_verified": false
+  },
+  "public_opaque_client_arm64": {
+    "initial_run": 53258281181,
+    "initial_artifact": 18449946153,
+    "success_run": 53258406312,
+    "success_source_sha": "635baebffd919eb2fd37bd27bee0c1829fc3017c",
+    "success_artifact": 18448484333,
+    "success_zip_sha256": "1876de592b44b9a3af5c99735f435c626bc96d1b7cb3580fb713541c55011088",
+    "runtime": "VALUE=85 CALLBACK=1 CREATED=1 DESTROYED=1",
+    "complete_public_interface_two_opaque_results": true,
+    "hidden_nominal_declarations": false
+  },
+  "public_provider_contract": {
+    "initial_run": 53258777612,
+    "initial_artifact": 18450121527,
+    "reexport_run": 53258940989,
+    "reexport_artifact": 18449632532,
+    "reexport_zip_sha256": "287643daf6c2c8d4c4932484f1b4ca03a6a1d78d89decef163d2effb285e0b56",
+    "observed_frame_and_hit_opaque_descriptors_present": true,
+    "known_public_positive_controls_present": true,
+    "actual_strict_link": true,
+    "auxiliary_gate_failed": true,
+    "no_sdk_content_exported": true
+  },
+  "public_abi_driver_arm64": {
+    "success_run": 53260976181,
+    "success_source_sha": "feeaf5c368214eece2809511d0c7dd5b9f27aa8d",
+    "success_artifact": 18450862460,
+    "success_zip_sha256": "ea2cb2162ed043612f64b26cca7c0cf7e99a669d1bceb0a0eb0909b2d2930ec7",
+    "actual_native_runtime_passed": true,
+    "actual_seed_witness_equal": true,
+    "actual_nested_witness_nonnull": true,
+    "actual_canonical_host_metadata_equal": true,
+    "public_abi_driver_imports_no_swift_interface": true,
+    "actual_got_slots_prel32": true,
+    "prior_runs": [
+      53259535172,
+      53259852172,
+      53260087606,
+      53260310928,
+      53260695580
+    ],
+    "actual_apple_object": false
   }
 }

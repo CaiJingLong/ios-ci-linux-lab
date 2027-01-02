@@ -1,0 +1,19 @@
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: aarch64-unknown-linux-gnu
+VALUE=85 CALLBACK=1 CREATED=1 DESTROYED=1
+VALUE=85 CALLBACK=1 CREATED=1 DESTROYED=1
+VALUE=85 CALLBACK=1 CREATED=1 DESTROYED=1
+VALUE=85 CALLBACK=1 CREATED=1 DESTROYED=1
+<runner>/engine-3503-swift-public-opaque-client-arm64/Client.swift:5:15: error: cannot find 'decorate' in scope
+   |               `- error: cannot find 'decorate' in scope
+public-Onone.o:public-Onone.o:function $s9LabClient5trial33_2CFAC5F010BEB9E3A1B16CAB75D58436LLs6UInt64VyF:(.text.$s9LabClient5trial33_2CFAC5F010BEB9E3A1B16CAB75D58436LLs6UInt64VyF+0xcc): error: undefined reference to '$s15LabOpaquePublic8makeSeedyQrs6UInt64VF'
+public-Onone.o:public-Onone.o:function $s9LabClient5trial33_2CFAC5F010BEB9E3A1B16CAB75D58436LLs6UInt64VyF:(.text.$s9LabClient5trial33_2CFAC5F010BEB9E3A1B16CAB75D58436LLs6UInt64VyF+0xd4): error: undefined reference to '$s15LabOpaquePublic8makeSeedyQrs6UInt64VFQOMQ'
+public-Onone.o:public-Onone.o:function $s9LabClient5trial33_2CFAC5F010BEB9E3A1B16CAB75D58436LLs6UInt64VyF:(.text.$s9LabClient5trial33_2CFAC5F010BEB9E3A1B16CAB75D58436LLs6UInt64VyF+0xd8): error: undefined reference to '$s15LabOpaquePublic8makeSeedyQrs6UInt64VFQOMQ'
+public-Onone.o:public-Onone.o:function $s9LabClient5trial33_2CFAC5F010BEB9E3A1B16CAB75D58436LLs6UInt64VyF:(.text.$s9LabClient5trial33_2CFAC5F010BEB9E3A1B16CAB75D58436LLs6UInt64VyF+0x104): error: undefined reference to '$s15LabOpaquePublic8decorate_9transformQrx_s6UInt64VAEctAA4NodeRzlF'
+public-Onone.o:public-Onone.o:function $s9LabClient5trial33_2CFAC5F010BEB9E3A1B16CAB75D58436LLs6UInt64VyF:(.text.$s9LabClient5trial33_2CFAC5F010BEB9E3A1B16CAB75D58436LLs6UInt64VyF+0x13c): error: undefined reference to '$s15LabOpaquePublic7HostingC4rootACyxGx_tcfC'
+public-Onone.o:public-Onone.o:function $s9LabClient5trial33_2CFAC5F010BEB9E3A1B16CAB75D58436LLs6UInt64VyF:(.text.$s9LabClient5trial33_2CFAC5F010BEB9E3A1B16CAB75D58436LLs6UInt64VyF+0x150): error: undefined reference to '$s15LabOpaquePublic7HostingC4reads6UInt64VyF'
+public-Onone.o:public-Onone.o:function $s9LabClient4MainV4mainyyFZ:(.text.$s9LabClient4MainV4mainyyFZ+0x2c): error: undefined reference to '$s15LabOpaquePublic15lifecycleCountss6UInt64VyF'
+public-Onone.o:public-Onone.o:function $s9LabClient4MainV4mainyyFZ:(.text.$s9LabClient4MainV4mainyyFZ+0x174): error: undefined reference to '$s15LabOpaquePublic15lifecycleCountss6UInt64VyF'
+public-Onone.o(.data.rel.ro+0x0): error: undefined reference to '$s15LabOpaquePublic8decorate_9transformQrx_s6UInt64VAEctAA4NodeRzlFQOMQ'
+public-Onone.o(.data.rel.ro+0x8): error: undefined reference to '$s15LabOpaquePublic8makeSeedyQrs6UInt64VFQOMQ'
+BOTH_PUBLIC_OPAQUE_RESULTS_AND_REAL_GENERIC_HOSTING_FLOW_VERIFIED

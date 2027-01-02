@@ -1,0 +1,5 @@
+{
+  "decorate_root": "borrowed",
+  "hosting_root": "consumed",
+  "source": "actual own provider SIL function signature"
+}

@@ -1,0 +1,1153 @@
+{
+  "actual_strict_link": true,
+  "actual_swift_runtime_lookup_names": [
+    "swift_getTypeByMangledNameInContext",
+    "swift_getWitnessTable"
+  ],
+  "actual_weak_overlay_imports": [
+    "(undefined) weak external _$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtF (from _Translation_SwiftUI)",
+    "(undefined) weak external _$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtFQOMQ (from _Translation_SwiftUI)"
+  ],
+  "providers": {
+    "SwiftUI": {
+      "exists": true,
+      "recognized_export_groups": 1,
+      "symbols": {
+        "Alignment_metadata_accessor": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI9AlignmentVMa"
+        },
+        "Alignment_nominal_descriptor": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI9AlignmentVMn"
+        },
+        "Anchor_Source_metadata_accessor": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI6AnchorV6SourceVMa"
+        },
+        "Anchor_metadata_accessor": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI6AnchorVMa"
+        },
+        "AnyView_metadata_accessor": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI7AnyViewVMa"
+        },
+        "Binding_metadata_accessor": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI7BindingVMa"
+        },
+        "Binding_nominal_descriptor": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI7BindingVMn"
+        },
+        "Color_View_witness": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI5ColorVAA4ViewAAWP"
+        },
+        "Color_metadata_accessor": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI5ColorVMa"
+        },
+        "Color_nominal_descriptor": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI5ColorVMn"
+        },
+        "Edge_metadata_accessor": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI4EdgeOMa"
+        },
+        "PopoverAttachmentAnchor_metadata_accessor": {
+          "export_group_targets": [
+            {
+              "section": "exports",
+              "targets": [
+                "arm64e-ios"
+              ]
+            }
+          ],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": true,
+          "present_in_file_anywhere": true,
+          "symbol": "_$s7SwiftUI23PopoverAttachmentAnchorOMa"
+        },
+        "UIHostingController_metadata_accessor": {
+          "export_group_targets": [
+            {
+              "section": "exports",
+              "targets": [
+                "arm64e-ios"
+              ]
+            }
+          ],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": true,
+          "present_in_file_anywhere": true,
+          "symbol": "_$s7SwiftUI19UIHostingControllerCMa"
+        },
+        "UIHostingController_nominal_descriptor": {
+          "export_group_targets": [
+            {
+              "section": "exports",
+              "targets": [
+                "arm64e-ios"
+              ]
+            }
+          ],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": true,
+          "present_in_file_anywhere": true,
+          "symbol": "_$s7SwiftUI19UIHostingControllerCMn"
+        },
+        "View_protocol_descriptor": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI4ViewMp"
+        },
+        "allows_hit_testing_opaque_descriptor": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI4ViewPAAE16allowsHitTestingyQrSbFQOMQ"
+        },
+        "frame_opaque_descriptor": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtFQOMQ"
+        },
+        "public_call_alignmentCenter": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI9AlignmentV6centerACvgZ"
+        },
+        "public_call_allowsHitTesting": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI4ViewPAAE16allowsHitTestingyQrSbF"
+        },
+        "public_call_anchorBounds": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE6boundsAEyAG_GvgZ"
+        },
+        "public_call_anchorEnumMetadata": {
+          "export_group_targets": [
+            {
+              "section": "exports",
+              "targets": [
+                "arm64e-ios"
+              ]
+            }
+          ],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": true,
+          "present_in_file_anywhere": true,
+          "symbol": "_$s7SwiftUI23PopoverAttachmentAnchorOMa"
+        },
+        "public_call_anchorRect": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE4rectyAEyAG_GAGFZ"
+        },
+        "public_call_bindingFactory": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI7BindingV3get3setACyxGxyc_yxctcfC"
+        },
+        "public_call_colorClear": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI5ColorV5clearACvgZ"
+        },
+        "public_call_frame": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtF"
+        },
+        "public_call_hostingAllocatingInit": {
+          "export_group_targets": [
+            {
+              "section": "exports",
+              "targets": [
+                "arm64e-ios"
+              ]
+            }
+          ],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": true,
+          "present_in_file_anywhere": true,
+          "symbol": "_$s7SwiftUI19UIHostingControllerC8rootViewACyxGx_tcfC"
+        },
+        "public_call_translationPresentation": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtF"
+        },
+        "translation_opaque_descriptor": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtFQOMQ"
+        }
+      }
+    },
+    "_Translation_SwiftUI": {
+      "exists": true,
+      "recognized_export_groups": 1,
+      "symbols": {
+        "Alignment_metadata_accessor": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI9AlignmentVMa"
+        },
+        "Alignment_nominal_descriptor": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI9AlignmentVMn"
+        },
+        "Anchor_Source_metadata_accessor": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI6AnchorV6SourceVMa"
+        },
+        "Anchor_metadata_accessor": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI6AnchorVMa"
+        },
+        "AnyView_metadata_accessor": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI7AnyViewVMa"
+        },
+        "Binding_metadata_accessor": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI7BindingVMa"
+        },
+        "Binding_nominal_descriptor": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI7BindingVMn"
+        },
+        "Color_View_witness": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI5ColorVAA4ViewAAWP"
+        },
+        "Color_metadata_accessor": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI5ColorVMa"
+        },
+        "Color_nominal_descriptor": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI5ColorVMn"
+        },
+        "Edge_metadata_accessor": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI4EdgeOMa"
+        },
+        "PopoverAttachmentAnchor_metadata_accessor": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI23PopoverAttachmentAnchorOMa"
+        },
+        "UIHostingController_metadata_accessor": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI19UIHostingControllerCMa"
+        },
+        "UIHostingController_nominal_descriptor": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI19UIHostingControllerCMn"
+        },
+        "View_protocol_descriptor": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI4ViewMp"
+        },
+        "allows_hit_testing_opaque_descriptor": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI4ViewPAAE16allowsHitTestingyQrSbFQOMQ"
+        },
+        "frame_opaque_descriptor": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtFQOMQ"
+        },
+        "public_call_alignmentCenter": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI9AlignmentV6centerACvgZ"
+        },
+        "public_call_allowsHitTesting": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI4ViewPAAE16allowsHitTestingyQrSbF"
+        },
+        "public_call_anchorBounds": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE6boundsAEyAG_GvgZ"
+        },
+        "public_call_anchorEnumMetadata": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI23PopoverAttachmentAnchorOMa"
+        },
+        "public_call_anchorRect": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE4rectyAEyAG_GAGFZ"
+        },
+        "public_call_bindingFactory": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI7BindingV3get3setACyxGxyc_yxctcfC"
+        },
+        "public_call_colorClear": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI5ColorV5clearACvgZ"
+        },
+        "public_call_frame": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtF"
+        },
+        "public_call_hostingAllocatingInit": {
+          "export_group_targets": [],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": false,
+          "present_in_file_anywhere": false,
+          "symbol": "_$s7SwiftUI19UIHostingControllerC8rootViewACyxGx_tcfC"
+        },
+        "public_call_translationPresentation": {
+          "export_group_targets": [
+            {
+              "section": "exports",
+              "targets": [
+                "arm64e-ios"
+              ]
+            }
+          ],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": true,
+          "present_in_file_anywhere": true,
+          "symbol": "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtF"
+        },
+        "translation_opaque_descriptor": {
+          "export_group_targets": [
+            {
+              "section": "exports",
+              "targets": [
+                "arm64e-ios"
+              ]
+            }
+          ],
+          "present_in_arm64_ios_export_group": false,
+          "present_in_export_group": true,
+          "present_in_file_anywhere": true,
+          "symbol": "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtFQOMQ"
+        }
+      }
+    }
+  },
+  "public_client_normalized_call_shapes": {
+    "alignmentCenter": {
+      "normalized_facts": [
+        {
+          "kind": "call",
+          "parameters": [],
+          "return": {
+            "attributes": [],
+            "type": [
+              "i64",
+              "i64"
+            ]
+          }
+        },
+        {
+          "kind": "declare",
+          "parameters": [],
+          "return": {
+            "attributes": [],
+            "type": [
+              "i64",
+              "i64"
+            ]
+          }
+        }
+      ],
+      "symbol": "_$s7SwiftUI9AlignmentV6centerACvgZ"
+    },
+    "allowsHitTesting": {
+      "normalized_facts": [
+        {
+          "kind": "call",
+          "parameters": [
+            {
+              "attributes": [
+                "sret",
+                "noalias"
+              ],
+              "type": "ptr"
+            },
+            {
+              "attributes": [],
+              "type": "i1"
+            },
+            {
+              "attributes": [],
+              "type": "ptr"
+            },
+            {
+              "attributes": [],
+              "type": "ptr"
+            },
+            {
+              "attributes": [
+                "swiftself",
+                "noalias"
+              ],
+              "type": "ptr"
+            }
+          ],
+          "return": {
+            "attributes": [],
+            "type": "void"
+          }
+        },
+        {
+          "kind": "declare",
+          "parameters": [
+            {
+              "attributes": [
+                "sret",
+                "noalias"
+              ],
+              "type": "ptr"
+            },
+            {
+              "attributes": [],
+              "type": "i1"
+            },
+            {
+              "attributes": [],
+              "type": "ptr"
+            },
+            {
+              "attributes": [],
+              "type": "ptr"
+            },
+            {
+              "attributes": [
+                "swiftself",
+                "noalias"
+              ],
+              "type": "ptr"
+            }
+          ],
+          "return": {
+            "attributes": [],
+            "type": "void"
+          }
+        }
+      ],
+      "symbol": "_$s7SwiftUI4ViewPAAE16allowsHitTestingyQrSbF"
+    },
+    "anchorBounds": {
+      "normalized_facts": [
+        {
+          "kind": "call",
+          "parameters": [],
+          "return": {
+            "attributes": [],
+            "type": "ptr"
+          }
+        },
+        {
+          "kind": "declare",
+          "parameters": [],
+          "return": {
+            "attributes": [],
+            "type": "ptr"
+          }
+        }
+      ],
+      "symbol": "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE6boundsAEyAG_GvgZ"
+    },
+    "anchorEnumMetadata": {
+      "normalized_facts": [
+        {
+          "kind": "call",
+          "parameters": [
+            {
+              "attributes": [],
+              "type": "i64"
+            }
+          ],
+          "return": {
+            "attributes": [],
+            "type": "named_type"
+          }
+        },
+        {
+          "kind": "declare",
+          "parameters": [
+            {
+              "attributes": [],
+              "type": "i64"
+            }
+          ],
+          "return": {
+            "attributes": [],
+            "type": "named_type"
+          }
+        }
+      ],
+      "symbol": "_$s7SwiftUI23PopoverAttachmentAnchorOMa"
+    },
+    "anchorRect": {
+      "normalized_facts": [
+        {
+          "kind": "call",
+          "parameters": [
+            {
+              "attributes": [],
+              "type": "double"
+            },
+            {
+              "attributes": [],
+              "type": "double"
+            },
+            {
+              "attributes": [],
+              "type": "double"
+            },
+            {
+              "attributes": [],
+              "type": "double"
+            }
+          ],
+          "return": {
+            "attributes": [],
+            "type": "ptr"
+          }
+        },
+        {
+          "kind": "declare",
+          "parameters": [
+            {
+              "attributes": [],
+              "type": "double"
+            },
+            {
+              "attributes": [],
+              "type": "double"
+            },
+            {
+              "attributes": [],
+              "type": "double"
+            },
+            {
+              "attributes": [],
+              "type": "double"
+            }
+          ],
+          "return": {
+            "attributes": [],
+            "type": "ptr"
+          }
+        }
+      ],
+      "symbol": "_$s7SwiftUI6AnchorV6SourceVAASo6CGRectVRszlE4rectyAEyAG_GAGFZ"
+    },
+    "bindingFactory": {
+      "normalized_facts": [
+        {
+          "kind": "call",
+          "parameters": [
+            {
+              "attributes": [
+                "sret",
+                "noalias"
+              ],
+              "type": "ptr"
+            },
+            {
+              "attributes": [],
+              "type": "ptr"
+            },
+            {
+              "attributes": [],
+              "type": "ptr"
+            },
+            {
+              "attributes": [],
+              "type": "ptr"
+            },
+            {
+              "attributes": [],
+              "type": "ptr"
+            },
+            {
+              "attributes": [],
+              "type": "ptr"
+            }
+          ],
+          "return": {
+            "attributes": [],
+            "type": "void"
+          }
+        },
+        {
+          "kind": "declare",
+          "parameters": [
+            {
+              "attributes": [
+                "sret",
+                "noalias"
+              ],
+              "type": "ptr"
+            },
+            {
+              "attributes": [],
+              "type": "ptr"
+            },
+            {
+              "attributes": [],
+              "type": "ptr"
+            },
+            {
+              "attributes": [],
+              "type": "ptr"
+            },
+            {
+              "attributes": [],
+              "type": "ptr"
+            },
+            {
+              "attributes": [],
+              "type": "ptr"
+            }
+          ],
+          "return": {
+            "attributes": [],
+            "type": "void"
+          }
+        }
+      ],
+      "symbol": "_$s7SwiftUI7BindingV3get3setACyxGxyc_yxctcfC"
+    },
+    "colorClear": {
+      "normalized_facts": [
+        {
+          "kind": "call",
+          "parameters": [],
+          "return": {
+            "attributes": [],
+            "type": "ptr"
+          }
+        },
+        {
+          "kind": "declare",
+          "parameters": [],
+          "return": {
+            "attributes": [],
+            "type": "ptr"
+          }
+        }
+      ],
+      "symbol": "_$s7SwiftUI5ColorV5clearACvgZ"
+    },
+    "frame": {
+      "normalized_facts": [
+        {
+          "kind": "call",
+          "parameters": [
+            {
+              "attributes": [
+                "sret",
+                "noalias"
+              ],
+              "type": "ptr"
+            },
+            {
+              "attributes": [],
+              "type": "i64"
+            },
+            {
+              "attributes": [],
+              "type": "i8"
+            },
+            {
+              "attributes": [],
+              "type": "i64"
+            },
+            {
+              "attributes": [],
+              "type": "i8"
+            },
+            {
+              "attributes": [],
+              "type": "i64"
+            },
+            {
+              "attributes": [],
+              "type": "i8"
+            },
+            {
+              "attributes": [],
+              "type": "i64"
+            },
+            {
+              "attributes": [],
+              "type": "i8"
+            },
+            {
+              "attributes": [],
+              "type": "i64"
+            },
+            {
+              "attributes": [],
+              "type": "i8"
+            },
+            {
+              "attributes": [],
+              "type": "i64"
+            },
+            {
+              "attributes": [],
+              "type": "i8"
+            },
+            {
+              "attributes": [],
+              "type": "i64"
+            },
+            {
+              "attributes": [],
+              "type": "i64"
+            },
+            {
+              "attributes": [],
+              "type": "ptr"
+            },
+            {
+              "attributes": [],
+              "type": "ptr"
+            },
+            {
+              "attributes": [
+                "swiftself",
+                "noalias"
+              ],
+              "type": "ptr"
+            }
+          ],
+          "return": {
+            "attributes": [],
+            "type": "void"
+          }
+        },
+        {
+          "kind": "declare",
+          "parameters": [
+            {
+              "attributes": [
+                "sret",
+                "noalias"
+              ],
+              "type": "ptr"
+            },
+            {
+              "attributes": [],
+              "type": "i64"
+            },
+            {
+              "attributes": [],
+              "type": "i8"
+            },
+            {
+              "attributes": [],
+              "type": "i64"
+            },
+            {
+              "attributes": [],
+              "type": "i8"
+            },
+            {
+              "attributes": [],
+              "type": "i64"
+            },
+            {
+              "attributes": [],
+              "type": "i8"
+            },
+            {
+              "attributes": [],
+              "type": "i64"
+            },
+            {
+              "attributes": [],
+              "type": "i8"
+            },
+            {
+              "attributes": [],
+              "type": "i64"
+            },
+            {
+              "attributes": [],
+              "type": "i8"
+            },
+            {
+              "attributes": [],
+              "type": "i64"
+            },
+            {
+              "attributes": [],
+              "type": "i8"
+            },
+            {
+              "attributes": [],
+              "type": "i64"
+            },
+            {
+              "attributes": [],
+              "type": "i64"
+            },
+            {
+              "attributes": [],
+              "type": "ptr"
+            },
+            {
+              "attributes": [],
+              "type": "ptr"
+            },
+            {
+              "attributes": [
+                "swiftself",
+                "noalias"
+              ],
+              "type": "ptr"
+            }
+          ],
+          "return": {
+            "attributes": [],
+            "type": "void"
+          }
+        }
+      ],
+      "symbol": "_$s7SwiftUI4ViewPAAE5frame8minWidth05idealF003maxF00E6Height0gI00hI09alignmentQr12CoreGraphics7CGFloatVSg_A5oA9AlignmentVtF"
+    },
+    "hostingAllocatingInit": {
+      "normalized_facts": [
+        {
+          "kind": "call",
+          "parameters": [
+            {
+              "attributes": [
+                "noalias"
+              ],
+              "type": "ptr"
+            },
+            {
+              "attributes": [
+                "swiftself"
+              ],
+              "type": "ptr"
+            }
+          ],
+          "return": {
+            "attributes": [],
+            "type": "ptr"
+          }
+        },
+        {
+          "kind": "declare",
+          "parameters": [
+            {
+              "attributes": [
+                "noalias"
+              ],
+              "type": "ptr"
+            },
+            {
+              "attributes": [
+                "swiftself"
+              ],
+              "type": "ptr"
+            }
+          ],
+          "return": {
+            "attributes": [],
+            "type": "ptr"
+          }
+        }
+      ],
+      "symbol": "_$s7SwiftUI19UIHostingControllerC8rootViewACyxGx_tcfC"
+    },
+    "translationPresentation": {
+      "normalized_facts": [
+        {
+          "kind": "call",
+          "parameters": [
+            {
+              "attributes": [
+                "sret",
+                "noalias"
+              ],
+              "type": "ptr"
+            },
+            {
+              "attributes": [],
+              "type": "i64"
+            },
+            {
+              "attributes": [],
+              "type": "ptr"
+            },
+            {
+              "attributes": [],
+              "type": "i1"
+            },
+            {
+              "attributes": [],
+              "type": "i64"
+            },
+            {
+              "attributes": [],
+              "type": "ptr"
+            },
+            {
+              "attributes": [
+                "noalias"
+              ],
+              "type": "ptr"
+            },
+            {
+              "attributes": [],
+              "type": "i8"
+            },
+            {
+              "attributes": [],
+              "type": "i64"
+            },
+            {
+              "attributes": [],
+              "type": "i64"
+            },
+            {
+              "attributes": [],
+              "type": "ptr"
+            },
+            {
+              "attributes": [],
+              "type": "ptr"
+            },
+            {
+              "attributes": [
+                "swiftself",
+                "noalias"
+              ],
+              "type": "ptr"
+            }
+          ],
+          "return": {
+            "attributes": [],
+            "type": "void"
+          }
+        },
+        {
+          "kind": "declare",
+          "parameters": [
+            {
+              "attributes": [
+                "sret",
+                "noalias"
+              ],
+              "type": "ptr"
+            },
+            {
+              "attributes": [],
+              "type": "i64"
+            },
+            {
+              "attributes": [],
+              "type": "ptr"
+            },
+            {
+              "attributes": [],
+              "type": "i1"
+            },
+            {
+              "attributes": [],
+              "type": "i64"
+            },
+            {
+              "attributes": [],
+              "type": "ptr"
+            },
+            {
+              "attributes": [
+                "noalias"
+              ],
+              "type": "ptr"
+            },
+            {
+              "attributes": [],
+              "type": "i8"
+            },
+            {
+              "attributes": [],
+              "type": "i64"
+            },
+            {
+              "attributes": [],
+              "type": "i64"
+            },
+            {
+              "attributes": [],
+              "type": "ptr"
+            },
+            {
+              "attributes": [],
+              "type": "ptr"
+            },
+            {
+              "attributes": [
+                "swiftself",
+                "noalias"
+              ],
+              "type": "ptr"
+            }
+          ],
+          "return": {
+            "attributes": [],
+            "type": "void"
+          }
+        }
+      ],
+      "symbol": "_$s7SwiftUI4ViewP013_Translation_aB0E23translationPresentation11isPresented4text16attachmentAnchor9arrowEdge17replacementActionQrAA7BindingVySbG_SSAA017PopoverAttachmentK0OAA0M0OySScSgtF"
+    }
+  },
+  "scope": "Actual Apple SDK local public expression compile + boolean exact exported symbol lookup. No SDK texts, module/header/source/raw IR or objects exported; not Linux or runtime behavior.",
+  "toolchain": [
+    "Xcode 26.6",
+    "Build version 17F113",
+    "26.5",
+    "Apple Swift version 6.3.3 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)",
+    "Target: arm64-apple-macosx26.0",
+    "arm64"
+  ]
+}

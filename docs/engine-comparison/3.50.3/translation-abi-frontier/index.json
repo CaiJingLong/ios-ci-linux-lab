@@ -2,24 +2,24 @@
   "schema": 1,
   "files": {
     "README.md": {
-      "bytes": 7985,
-      "sha256": "c246ebcc4ff73bd2a41c10896ee7d2debeb9e3c660600d0b435866c9107a90af"
+      "bytes": 9143,
+      "sha256": "ff23cbb397476a900f02965b34072bf1bca34ca36048952454e88aa3dd51e6f4"
     },
     "components/README.md": {
       "bytes": 2586,
       "sha256": "336c85317cc42d6ab8e4e4b72b40d69d75a0ab617c129d1e3d5bfe1e366b9417"
     },
     "components/minimum-contract.md": {
-      "bytes": 4305,
-      "sha256": "23eb9563bb657b55b9713bd9549e0671166f6f4132e109a646134f004266c4e3"
+      "bytes": 5782,
+      "sha256": "7783aaafd005739022b37bfdd212fa7e83bff9880e5d8497cd57d805fadd84eb"
     },
     "components/public-docc-contract.json": {
       "bytes": 872,
       "sha256": "aba4ff185d8b7e3110960a5f7f2a89541df48f25b9556ad52dc11791ae1219ec"
     },
     "config.json": {
-      "bytes": 2896,
-      "sha256": "9297f810d61974163b3f8f8e00c0e76b4eb17ad4ffda127bd0352b4ae33b9350"
+      "bytes": 4578,
+      "sha256": "b1079f5636859c2499b5725663099ba1f4ca515e87e5af42ff38ef923ab9f614"
     },
     "history/2027-01-02.md": {
       "bytes": 4740,
@@ -80,6 +80,162 @@
     "components/public-client-docc-catalog.json": {
       "bytes": 1658,
       "sha256": "923d8b6efcc5521713a52fc5c851a083c8dc5be6f329438fb5102103bf6c5a59"
+    },
+    "history/2027-01-02-public-abi-driver.md": {
+      "bytes": 2104,
+      "sha256": "a4fbf20afafdf2b41b329b394693aa1abeafaf54ff63247b6ddaf61c5d4135da"
+    },
+    "history/2027-01-02-public-opaque-client.md": {
+      "bytes": 839,
+      "sha256": "9c86c553c5bfa9716f4452d9fd7a78f3579a182981046f598f53b83fdaa79f93"
+    },
+    "history/2027-01-02-public-provider-contract.md": {
+      "bytes": 1128,
+      "sha256": "b178f33d0d34ae330a9b1aa4a4853c89d5feacea942c716af5a33a6670c2300a"
+    },
+    "methods/public-abi-driver-arm64/README.md": {
+      "bytes": 7400,
+      "sha256": "1689dd7ad675554fd1127692c99f03c003e4883a5b5828d11fd7a8eaa35b0d6d"
+    },
+    "methods/public-abi-driver-arm64/initial-driver-undefined.txt": {
+      "bytes": 843,
+      "sha256": "2d535834507ff8e63f19723fd07a0bba71826b9a38784328ed5832a959515037"
+    },
+    "methods/public-abi-driver-arm64/initial-driver.ll": {
+      "bytes": 4098,
+      "sha256": "4cf02700b1309833ba9e762c6b994e28bfdfd3464710cb0f99fc43aca889305c"
+    },
+    "methods/public-abi-driver-arm64/initial-failure.log": {
+      "bytes": 2338,
+      "sha256": "18ef2d660b71d3bc9e9a43a710d9694a277473959d7ba4022f95ef45d8d05e76"
+    },
+    "methods/public-abi-driver-arm64/initial-negative-link.log": {
+      "bytes": 1572,
+      "sha256": "41585a45f0827b228c05e4062bee38f81419a00194102cff20c8391f9c7f6198"
+    },
+    "methods/public-abi-driver-arm64/initial-ownership.json": {
+      "bytes": 121,
+      "sha256": "c7d5f6edb1f49be9991c304a0e8597d0c46456002b9e1cfe8e3f92174544742e"
+    },
+    "methods/public-abi-driver-arm64/initial-provider-abi-facts.json": {
+      "bytes": 2840,
+      "sha256": "d1ea802fc206bed261fad86da0b1e682e0b0a5dddf313130dfdfd6be7433592f"
+    },
+    "methods/public-abi-driver-arm64/linker-prerequisite-failure.log": {
+      "bytes": 279,
+      "sha256": "ad61a2bb9b5372bb5a6fd2d9c383d3a32f2538d0a5ee2cf4a616477728080ea5"
+    },
+    "methods/public-abi-driver-arm64/reference-Onone-opaque-lines.txt": {
+      "bytes": 4028,
+      "sha256": "12ed0dab220cae276ff71aa08113ae30f62083b0439b35c81422b0a9896de470"
+    },
+    "methods/public-abi-driver-arm64/reference-Osize-opaque-lines.txt": {
+      "bytes": 4081,
+      "sha256": "3ab5f9afdd02d37f0a0276efcb6b9a512ed82ded877bbaa6b3477b30d9306e19"
+    },
+    "methods/public-abi-driver-arm64/reference-ir.sha256": {
+      "bytes": 366,
+      "sha256": "d1833f65c81d8c0c88a675e915db790cd727648483121ae5f6cc4b023ed0c843"
+    },
+    "methods/public-abi-driver-arm64/second-gate-failure.log": {
+      "bytes": 456,
+      "sha256": "6d47eaf61c6176b78e24e5cebc4b6e6c3ea656cb533d55ca88d3006c373c7ab8"
+    },
+    "methods/public-abi-driver-arm64/success-driver-elf-relocations.txt": {
+      "bytes": 5980,
+      "sha256": "7c1ada9cc526c4270cb02af7243810797d8b8f200a151452a1c06066be37c575"
+    },
+    "methods/public-abi-driver-arm64/success-driver-undefined.txt": {
+      "bytes": 978,
+      "sha256": "ab944d5b77c87a97648f9ecb085e200d570de1fcb6af4b346ee8ddfe85c8ed1b"
+    },
+    "methods/public-abi-driver-arm64/success-driver.ll": {
+      "bytes": 6424,
+      "sha256": "400247fec0d54fc282fc7863523bf68d62842da1c620186ef553d24b6d4e0200"
+    },
+    "methods/public-abi-driver-arm64/success-inputs.sha256": {
+      "bytes": 311,
+      "sha256": "22e4e9a7d3897f84edf27ef00376317611bfd3099d55a6c38746c07d53f52aa1"
+    },
+    "methods/public-abi-driver-arm64/success-linker-version.txt": {
+      "bytes": 48,
+      "sha256": "1479084e18fdeec3181dd42501959b88ee5ba6093df14b89ffa418b07afadcd4"
+    },
+    "methods/public-abi-driver-arm64/success-ownership.json": {
+      "bytes": 121,
+      "sha256": "c7d5f6edb1f49be9991c304a0e8597d0c46456002b9e1cfe8e3f92174544742e"
+    },
+    "methods/public-abi-driver-arm64/success-provider-abi-facts.json": {
+      "bytes": 2840,
+      "sha256": "d1ea802fc206bed261fad86da0b1e682e0b0a5dddf313130dfdfd6be7433592f"
+    },
+    "methods/public-abi-driver-arm64/success-reference-witness-index.json": {
+      "bytes": 344,
+      "sha256": "35c058e26302c1b21979db8241cc8c2187ce26d01d5a969f2a6e4dbff5a5624a"
+    },
+    "methods/public-abi-driver-arm64/success-runtime.log": {
+      "bytes": 251,
+      "sha256": "ec9ac8b8ea44dc198db5d02cad1577d78242c3964a7f586ffbf417b4b2d66cb2"
+    },
+    "methods/public-abi-driver-arm64/symbolic-gold-failure.log": {
+      "bytes": 549,
+      "sha256": "d75ad6b09e31b4546a3d3c2d8b6427bc6a7c6a35b3ad132dccf5372985151919"
+    },
+    "methods/public-abi-driver-arm64/symbolic-reference-facts.json": {
+      "bytes": 344,
+      "sha256": "35c058e26302c1b21979db8241cc8c2187ce26d01d5a969f2a6e4dbff5a5624a"
+    },
+    "methods/public-opaque-client-arm64/README.md": {
+      "bytes": 3383,
+      "sha256": "a3014ccf070df3213ee2754c3ca301b6f1ca5ab8fb2ce5e86e31260dd89ce0e3"
+    },
+    "methods/public-opaque-client-arm64/facts.json": {
+      "bytes": 7646,
+      "sha256": "a62241f5299d522d6f9642844a9ffb4050e611f6ba86eee97f3c62b995641a4f"
+    },
+    "methods/public-opaque-client-arm64/initial-analysis-failure.log": {
+      "bytes": 2997,
+      "sha256": "82277a46d5d7424da4ee76e35cce4ad54618958032665e846540b0dd2210413a"
+    },
+    "methods/public-opaque-client-arm64/inputs.sha256": {
+      "bytes": 777,
+      "sha256": "081456a9be5745fe986b5962f5357b0bc3bab1b321f6ff1a7e54e0a46d0ed5b3"
+    },
+    "methods/public-opaque-client-arm64/negative-compile.log": {
+      "bytes": 357,
+      "sha256": "c2c0ef290374473221a9af8e8e2f9dcf4eb31a0dda0290572bb6f8a20fa6b1cb"
+    },
+    "methods/public-opaque-client-arm64/negative-link.log": {
+      "bytes": 2487,
+      "sha256": "a81b5f065070fd75fffef157d14613e42fe07a8b700031a7a10695cf7cd18bf6"
+    },
+    "methods/public-opaque-client-arm64/probe.log": {
+      "bytes": 2721,
+      "sha256": "79d87dd8c5291f1b1205dc3a0715186fef9dde045959e19c313e1a977b6f6777"
+    },
+    "methods/public-opaque-client-arm64/public-only.swiftinterface": {
+      "bytes": 1025,
+      "sha256": "eb7d1dbfd90cf9e1f7a21589f22609d0560f20c98b770bf5df9987e7d5fcaae1"
+    },
+    "methods/public-provider-contract/README.md": {
+      "bytes": 4101,
+      "sha256": "2940e894a8a04e41e796893797f42a772ada85a1042ac293eaf4e8eb96abc364"
+    },
+    "methods/public-provider-contract/initial-failed-gate.json": {
+      "bytes": 147,
+      "sha256": "09882f5982ecb8ce04448b4084de43cbf6b814c71c5e39dfcad35cf80f127235"
+    },
+    "methods/public-provider-contract/initial-provider-facts.json": {
+      "bytes": 34645,
+      "sha256": "28ba8f237ced8dc6ad8be17f0d14bebabdbbc55fae3ed91dfdc56721936b77bd"
+    },
+    "methods/public-provider-contract/reexport-failed-gate.json": {
+      "bytes": 147,
+      "sha256": "09882f5982ecb8ce04448b4084de43cbf6b814c71c5e39dfcad35cf80f127235"
+    },
+    "methods/public-provider-contract/reexport-provider-facts.json": {
+      "bytes": 51683,
+      "sha256": "48659eb396b5f04c19dcb78eb2e77f7f52513c64eaca6f1d81fb02605d43d9eb"
     }
   }
 }

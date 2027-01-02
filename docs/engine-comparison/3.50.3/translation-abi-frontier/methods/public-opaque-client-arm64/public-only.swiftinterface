@@ -1,0 +1,21 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Swift version 6.4.3 (swift-6.4.3-RELEASE)
+// swift-module-flags: -target aarch64-unknown-linux-gnu -disable-objc-interop -enable-library-evolution -language-mode 5 -Osize -module-name LabOpaquePublic
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.3
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+public protocol Node {
+  var value: Swift::UInt64 { get }
+}
+@inline(never) public func makeSeed(_ value: Swift::UInt64) -> some LabOpaquePublic::Node
+
+@inline(never) public func decorate<Root>(_ root: Root, transform: @escaping (Swift::UInt64) -> Swift::UInt64) -> some LabOpaquePublic::Node where Root : LabOpaquePublic::Node
+
+final public class Hosting<Content> where Content : LabOpaquePublic::Node {
+  public init(root: Content)
+  @inline(never) final public func read() -> Swift::UInt64
+  deinit
+}
+@inline(never) public func lifecycleCounts() -> Swift::UInt64

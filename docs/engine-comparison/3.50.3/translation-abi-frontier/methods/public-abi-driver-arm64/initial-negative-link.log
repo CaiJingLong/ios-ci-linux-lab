@@ -1,0 +1,13 @@
+error: link command failed with exit code 1 (use -v to see invocation)
+driver.o:driver.ll:function main:(.text+0x68): error: undefined reference to '$s15LabOpaquePublic8makeSeedyQrs6UInt64VFQOMQ'
+driver.o:driver.ll:function main:(.text+0x6c): error: undefined reference to '$s15LabOpaquePublic8makeSeedyQrs6UInt64VFQOMQ'
+driver.o:driver.ll:function main:(.text+0xb4): error: undefined reference to '$s15LabOpaquePublic8makeSeedyQrs6UInt64VF'
+driver.o:driver.ll:function main:(.text+0xd8): error: undefined reference to '$s15LabOpaquePublic8decorate_9transformQrx_s6UInt64VAEctAA4NodeRzlFQOMQ'
+driver.o:driver.ll:function main:(.text+0xdc): error: undefined reference to '$s15LabOpaquePublic8decorate_9transformQrx_s6UInt64VAEctAA4NodeRzlFQOMQ'
+driver.o:driver.ll:function main:(.text+0x134): error: undefined reference to '$s15LabOpaquePublic8decorate_9transformQrx_s6UInt64VAEctAA4NodeRzlF'
+driver.o:driver.ll:function main:(.text+0x164): error: undefined reference to '$s15LabOpaquePublic7HostingCMn'
+driver.o:driver.ll:function main:(.text+0x168): error: undefined reference to '$s15LabOpaquePublic7HostingCMn'
+driver.o:driver.ll:function main:(.text+0x180): error: undefined reference to '$s15LabOpaquePublic7HostingC4rootACyxGx_tcfC'
+driver.o:driver.ll:function main:(.text+0x194): error: undefined reference to '$s15LabOpaquePublic7HostingC4reads6UInt64VyF'
+driver.o:driver.ll:function main:(.text+0x1a8): error: undefined reference to '$s15LabOpaquePublic15lifecycleCountss6UInt64VyF'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
