@@ -1,0 +1,23 @@
+name: Self-owned ARM64 opaque descriptor index compiler evidence
+on:
+  push:
+    branches: [engine-3503-swift-opaque-index-reference-arm64]
+    paths: [".github/workflows/engine-3503-swift-opaque-index-reference-arm64.yml", "engine-3503-swift-opaque-index-reference-arm64/**"]
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Extract actual own compiler opaque-index dataflow (no execution)
+        run: bash engine-3503-swift-opaque-index-reference-arm64/probe.sh
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: swift-opaque-index-reference-arm64-own-ir
+          path: lab-output/swift-opaque-index-reference-arm64
+          retention-days: 90
