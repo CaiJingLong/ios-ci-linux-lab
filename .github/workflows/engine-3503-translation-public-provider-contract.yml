@@ -1,0 +1,23 @@
+name: Translation public provider contract (Apple-local metadata only)
+on:
+  push:
+    branches: [engine-3503-translation-public-provider-contract]
+    paths: [".github/workflows/engine-3503-translation-public-provider-contract.yml", "engine-3503-translation-public-provider-contract/**"]
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: macos-26
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify public ABI function shapes and exact provider opaque symbol availability
+        run: bash engine-3503-translation-public-provider-contract/probe.sh
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: translation-public-provider-contract-factual-json
+          path: lab-output/translation-public-provider-contract/*.json
+          retention-days: 90
