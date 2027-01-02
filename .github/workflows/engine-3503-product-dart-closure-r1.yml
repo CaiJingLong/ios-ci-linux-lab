@@ -1,0 +1,29 @@
+name: Flutter 3.50.3 actual PRODUCT Dart AOT closure and fresh ordered link graph
+on:
+  push:
+    branches: [engine-3503-product-dart-closure-r1]
+    paths: ['.github/workflows/engine-3503-product-dart-closure-r1.yml']
+permissions:
+  contents: read
+jobs:
+  product-dart-closure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Reproduce exact PRODUCT GN graph and compile actual libdart_aotruntime
+        run: |
+          bash -n scripts/linux-engine-gn-product-closure.sh
+          python3 -m py_compile engine-3503-product-closure-r1/fresh_rsp.py engine-3503-product-closure-r1/closure_receipt.py
+          bash scripts/linux-engine-gn-product-closure.sh
+      - name: Retain actual object/archives, graph and failure diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: flutter3503-product-dart-closure-and-fresh-rsp
+          path: lab-output/engine-3503-product-closure-r1/
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 0
