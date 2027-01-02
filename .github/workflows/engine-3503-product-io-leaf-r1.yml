@@ -1,0 +1,55 @@
+name: Flutter 3.50.3 PRODUCT IO Security and Thread public-profile repairs
+on:
+  push:
+    branches: [engine-3503-product-io-leaf-r1]
+    paths: ['.github/workflows/engine-3503-product-io-leaf-r1.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  product-io:
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        profile: [security, thread]
+    runs-on: ubuntu-24.04
+    env:
+      REPAIR_PROFILE: ${{ matrix.profile }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Restore exact prior generated public availability headers
+        if: matrix.profile == 'security'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18293620719/zip" > "$RUNNER_TEMP/availability-prior.zip"
+          echo '5bebc53b23040c43b9b37efd0396bbb0c6fa6b9af360fd4633e7bd631e28a2a8  '"$RUNNER_TEMP/availability-prior.zip" | sha256sum -c
+          mkdir "$RUNNER_TEMP/availability-prior"
+          for n in AvailabilityMacros.h AvailabilityVersions.h; do
+            entry=$(unzip -Z1 "$RUNNER_TEMP/availability-prior.zip" | grep -E "(^|/)public-availability-generated/$n$")
+            test "$(printf '%s\n' "$entry" | wc -l)" = 1
+            unzip -p "$RUNNER_TEMP/availability-prior.zip" "$entry" > "$RUNNER_TEMP/availability-prior/$n"
+            test -s "$RUNNER_TEMP/availability-prior/$n"
+          done
+      - name: Reproduce exact PRODUCT GN graph and compile one exact failed IO target
+        run: |
+          bash -n scripts/linux-engine-gn-product-io-leaf.sh
+          python3 -m py_compile engine-3503-product-io-leaf-r1/repair_receipt.py
+          bash scripts/linux-engine-gn-product-io-leaf.sh
+      - name: Retain actual object/archives, graph and failure diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: flutter3503-product-io-leaf-${{ matrix.profile }}
+          path: lab-output/engine-3503-product-io-leaf-r1/${{ matrix.profile }}/
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 0
+
+# Retry after exact two Swift timestamp fields were identified as variable.
+
+# Keep isolated object proof independent of ancillary RSP evidence gate.
