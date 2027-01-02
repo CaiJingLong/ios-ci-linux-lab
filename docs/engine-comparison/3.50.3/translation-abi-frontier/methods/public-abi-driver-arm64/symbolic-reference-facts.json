@@ -1,0 +1,12 @@
+{
+  "seed_conformance_argument_index": 1,
+  "layer_conformance_no_direct_lookup": true,
+  "actual_symbolic_type_lengths": {
+    "seed": 9,
+    "layer": 18,
+    "host": 25
+  },
+  "type_lookup": "swift_getTypeByMangledNameInContext2",
+  "actual_vwt_initializeWithCopy_destroy_calling_convention": "C",
+  "separate_reference_compiler_only": true
+}

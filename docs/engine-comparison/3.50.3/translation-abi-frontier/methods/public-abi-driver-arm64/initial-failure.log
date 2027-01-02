@@ -1,0 +1,27 @@
+Swift version 6.4.3 (swift-6.4.3-RELEASE)
+Target: aarch64-unknown-linux-gnu
+Ubuntu clang version 18.1.3 (1ubuntu1)
+Target: aarch64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /usr/bin
+OWN_PROVIDER_EXACT_PUBLIC_ABI_AND_OWNERSHIP_MEASURED
+
+*** Signal 11: Backtracing from 0xff384dfee6b8... done ***
+
+*** Program crashed: Bad pointer dereference at 0x000000000000020c ***
+
+Platform: arm64 Linux (Ubuntu 24.04.5 LTS)
+
+Thread 0 "driver" crashed:
+
+0      0x0000ff384dfee6b8 swift::MetadataCacheKey::areWitnessTablesEqual(swift::TargetWitnessTable<swift::InProcess> const*, swift::TargetWitnessTable<swift::InProcess> const*) + 40 in libswiftCore.so
+1 [ra] 0x0000ff384dff0be8 swift::MetadataCacheKey::operator==(swift::MetadataCacheKey const&) const + 571 in libswiftCore.so
+2 [ra] 0x0000ff384dff2d38 std::pair<swift::GenericCacheEntry*, bool> swift::StableAddressConcurrentReadableHashMap<swift::GenericCacheEntry, swift::TaggedMetadataAllocator<(unsigned short)14>, swift::Mutex>::getOrInsert<swift::MetadataCacheKey, swift::MetadataWaitQueue::Worker&, swift::MetadataRequest&, swift::TargetTypeContextDescriptor<swift::InProcess> const*&, void const* const*&>(swift::MetadataCacheKey, swift::MetadataWaitQueue::Worker&, swift::MetadataRequest&, swift::TargetTypeContextDescriptor<swift::InProcess> const*&, void const* const*&) + 99 in libswiftCore.so
+3 [ra] 0x0000ff384dff2a64 std::pair<swift::GenericCacheEntry*, swift::MetadataResponse> swift::LockingConcurrentMap<swift::GenericCacheEntry, swift::LockingConcurrentMapStorage<swift::GenericCacheEntry, (unsigned short)14> >::getOrInsert<swift::MetadataCacheKey, swift::MetadataRequest&, swift::TargetTypeContextDescriptor<swift::InProcess> const*&, void const* const*&>(swift::MetadataCacheKey, swift::MetadataRequest&, swift::TargetTypeContextDescriptor<swift::InProcess> const*&, void const* const*&) + 83 in libswiftCore.so
+4 [ra] 0x0000ff384dfe365c _swift_getGenericMetadata(swift::MetadataRequest, void const* const*, swift::TargetTypeContextDescriptor<swift::InProcess> const*) + 259 in libswiftCore.so
+5 [ra] 0x0000ff384db91be4 __swift_instantiateGenericMetadata + 31 in libLabOpaquePublic.so
+6 [ra] 0x0000ff384db91d14 decorate<A>(_:transform:) + 127 in libLabOpaquePublic.so
+7 [ra] 0x0000aadef5b912b0 main + 235 in driver
+8 [ra] 0x0000ff384d9f8598 <unknown> in libc.so.6
+
+

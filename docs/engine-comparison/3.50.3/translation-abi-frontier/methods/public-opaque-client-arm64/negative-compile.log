@@ -1,0 +1,7 @@
+<runner>/engine-3503-swift-public-opaque-client-arm64/Client.swift:5:15: error: cannot find 'decorate' in scope
+ 3 | @inline(never) private func trial() -> UInt64 {
+ 4 |   let seed=makeSeed(41)
+ 5 |   let content=decorate(seed,transform:{ value in
+   |               `- error: cannot find 'decorate' in scope
+ 6 |     callbacks+=1
+ 7 |     return value*2+3

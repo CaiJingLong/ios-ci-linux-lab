@@ -1,0 +1,16 @@
+                 U $s15LabOpaquePublic15lifecycleCountss6UInt64VyF
+                 U $s15LabOpaquePublic7HostingC4reads6UInt64VyF
+                 U $s15LabOpaquePublic7HostingC4rootACyxGx_tcfC
+                 U $s15LabOpaquePublic7HostingCMn
+                 U $s15LabOpaquePublic8decorate_9transformQrx_s6UInt64VAEctAA4NodeRzlF
+                 U $s15LabOpaquePublic8decorate_9transformQrx_s6UInt64VAEctAA4NodeRzlFQOMQ
+                 U $s15LabOpaquePublic8makeSeedyQrs6UInt64VF
+                 U $s15LabOpaquePublic8makeSeedyQrs6UInt64VFQOMQ
+                 U free
+                 U lab_allocate
+                 U lab_callback
+                 U lab_verify
+                 U swift_getGenericMetadata
+                 U swift_getOpaqueTypeConformance2
+                 U swift_getOpaqueTypeMetadata2
+                 U swift_release

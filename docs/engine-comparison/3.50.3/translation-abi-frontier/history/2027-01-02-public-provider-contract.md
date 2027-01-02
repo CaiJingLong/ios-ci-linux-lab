@@ -1,0 +1,5 @@
+# UTC+8 2027-01-02: public provider opaque availability correction
+
+Actual own public opaque ARM64 chain showed declarations-only public results can flow hidden provider-owned values into generic host and real runtime witnesses. Apple-local metadata-only public provider check then tested actual query names derived from public frame/hit function symbols plus QOMQ and real metadata accessor facts.
+
+Initial run53258777612 actual public expression compile/link succeeded, normalized ten calls; direct SwiftUI stub alone did not cover known positive controls, and actual SDK target group uses arm64e-ios. Corrected run53258940989 inspected SwiftUICore and exact arm64 family target groups. Both public frame and allowsHitTesting QOMQ present with actual public functions/accessors; actual SwiftUI Hosting and Popover metadata and weak Translation QOMQ present. Auxiliary reexport-reference regex was overescaped, so CI gate red even though verified exact symbol facts/actual strict link positive. Not a source/runtime failure; no extra retry to fix auxiliary regex. See [receipts](../methods/public-provider-contract/README.md).

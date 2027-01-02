@@ -1,0 +1,9 @@
+{
+  "errors": {
+    "compile-ir.log": [],
+    "compile-object.log": [],
+    "link.log": []
+  },
+  "exit": 1,
+  "no_raw_artifacts_uploaded": true
+}

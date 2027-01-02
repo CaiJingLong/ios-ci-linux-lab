@@ -1,0 +1,180 @@
+{
+  "scope": "Self-owned synthetic provider+public declaration-only client, real ARM64 runtime; no Apple module, SDK, names or code",
+  "public_interface_sha256": "eb7d1dbfd90cf9e1f7a21589f22609d0560f20c98b770bf5df9987e7d5fcaae1",
+  "public_interface_has_no_hidden_nominal_types": true,
+  "public_opaque_result_declarations": 2,
+  "profiles": {
+    "Onone": {
+      "reference": {
+        "actual_undefined": [
+          "$s15LabOpaquePublic15lifecycleCountss6UInt64VyF",
+          "$s15LabOpaquePublic7HostingC4reads6UInt64VyF",
+          "$s15LabOpaquePublic7HostingC4rootACyxGx_tcfC",
+          "$s15LabOpaquePublic7HostingCMn",
+          "$s15LabOpaquePublic8decorate_9transformQrx_s6UInt64VAEctAA4NodeRzlF",
+          "$s15LabOpaquePublic8decorate_9transformQrx_s6UInt64VAEctAA4NodeRzlFQOMQ",
+          "$s15LabOpaquePublic8makeSeedyQrs6UInt64VF",
+          "$s15LabOpaquePublic8makeSeedyQrs6UInt64VFQOMQ",
+          "$sSS21_builtinStringLiteral17utf8CodeUnitCount7isASCIISSBp_BwBi1_tcfC",
+          "$sSSN",
+          "$sSaMa",
+          "$ss17_assertionFailure__4file4line5flagss5NeverOs12StaticStringV_SSAHSus6UInt32VtF",
+          "$ss27_allocateUninitializedArrayySayxG_BptBwlFyp_Tg5",
+          "$ss5print_9separator10terminatoryypd_S2StF",
+          "$sypN",
+          "$sytWV",
+          "swift_beginAccess",
+          "swift_bridgeObjectRelease",
+          "swift_bridgeObjectRetain",
+          "swift_endAccess",
+          "swift_getOpaqueTypeConformance2",
+          "swift_getTypeByMangledNameInContext2",
+          "swift_release"
+        ],
+        "actual_opaque_descriptors": [
+          "$s15LabOpaquePublic8decorate_9transformQrx_s6UInt64VAEctAA4NodeRzlFQOMQ",
+          "$s15LabOpaquePublic8makeSeedyQrs6UInt64VFQOMQ"
+        ],
+        "actual_opaque_ir_facts": {
+          "actual_opaque_runtime_functions": [
+            "swift_getOpaqueTypeConformance2",
+            "swift_getTypeByMangledNameInContext2"
+          ],
+          "private_nominal_name_occurrences": {
+            "HiddenSeed": 0,
+            "HiddenLayer": 0,
+            "PayloadToken": 0
+          }
+        },
+        "runtime": "VALUE=85 CALLBACK=1 CREATED=1 DESTROYED=1",
+        "object_sha256": "d058567d3e1fcdbb3a9c449de38d481d76a709828f459a40474487e4b995958a"
+      },
+      "public": {
+        "actual_undefined": [
+          "$s15LabOpaquePublic15lifecycleCountss6UInt64VyF",
+          "$s15LabOpaquePublic7HostingC4reads6UInt64VyF",
+          "$s15LabOpaquePublic7HostingC4rootACyxGx_tcfC",
+          "$s15LabOpaquePublic7HostingCMn",
+          "$s15LabOpaquePublic8decorate_9transformQrx_s6UInt64VAEctAA4NodeRzlF",
+          "$s15LabOpaquePublic8decorate_9transformQrx_s6UInt64VAEctAA4NodeRzlFQOMQ",
+          "$s15LabOpaquePublic8makeSeedyQrs6UInt64VF",
+          "$s15LabOpaquePublic8makeSeedyQrs6UInt64VFQOMQ",
+          "$sSS21_builtinStringLiteral17utf8CodeUnitCount7isASCIISSBp_BwBi1_tcfC",
+          "$sSSN",
+          "$sSaMa",
+          "$ss17_assertionFailure__4file4line5flagss5NeverOs12StaticStringV_SSAHSus6UInt32VtF",
+          "$ss27_allocateUninitializedArrayySayxG_BptBwlFyp_Tg5",
+          "$ss5print_9separator10terminatoryypd_S2StF",
+          "$sypN",
+          "$sytWV",
+          "swift_beginAccess",
+          "swift_bridgeObjectRelease",
+          "swift_bridgeObjectRetain",
+          "swift_endAccess",
+          "swift_getOpaqueTypeConformance2",
+          "swift_getTypeByMangledNameInContext2",
+          "swift_release"
+        ],
+        "actual_opaque_descriptors": [
+          "$s15LabOpaquePublic8decorate_9transformQrx_s6UInt64VAEctAA4NodeRzlFQOMQ",
+          "$s15LabOpaquePublic8makeSeedyQrs6UInt64VFQOMQ"
+        ],
+        "actual_opaque_ir_facts": {
+          "actual_opaque_runtime_functions": [
+            "swift_getOpaqueTypeConformance2",
+            "swift_getTypeByMangledNameInContext2"
+          ],
+          "private_nominal_name_occurrences": {
+            "HiddenSeed": 0,
+            "HiddenLayer": 0,
+            "PayloadToken": 0
+          }
+        },
+        "runtime": "VALUE=85 CALLBACK=1 CREATED=1 DESTROYED=1",
+        "object_sha256": "2ac022afbaada8e386e026776af8f52c05fd5c92484f0f6fc6f9900eb1e1ad2b"
+      },
+      "exact_undefined_names_match": true,
+      "exact_opaque_descriptor_names_match": true
+    },
+    "Osize": {
+      "reference": {
+        "actual_undefined": [
+          "$s15LabOpaquePublic15lifecycleCountss6UInt64VyF",
+          "$s15LabOpaquePublic7HostingC4reads6UInt64VyF",
+          "$s15LabOpaquePublic7HostingC4rootACyxGx_tcfc",
+          "$s15LabOpaquePublic7HostingCMn",
+          "$s15LabOpaquePublic8decorate_9transformQrx_s6UInt64VAEctAA4NodeRzlF",
+          "$s15LabOpaquePublic8decorate_9transformQrx_s6UInt64VAEctAA4NodeRzlFQOMQ",
+          "$s15LabOpaquePublic8makeSeedyQrs6UInt64VF",
+          "$s15LabOpaquePublic8makeSeedyQrs6UInt64VFQOMQ",
+          "$sSSN",
+          "$ss23_ContiguousArrayStorageCMn",
+          "$ss5print_9separator10terminatoryypd_S2StF",
+          "$sytWV",
+          "swift_allocObject",
+          "swift_getOpaqueTypeConformance2",
+          "swift_getTypeByMangledNameInContext2",
+          "swift_release"
+        ],
+        "actual_opaque_descriptors": [
+          "$s15LabOpaquePublic8decorate_9transformQrx_s6UInt64VAEctAA4NodeRzlFQOMQ",
+          "$s15LabOpaquePublic8makeSeedyQrs6UInt64VFQOMQ"
+        ],
+        "actual_opaque_ir_facts": {
+          "actual_opaque_runtime_functions": [
+            "swift_getOpaqueTypeConformance2",
+            "swift_getTypeByMangledNameInContext2"
+          ],
+          "private_nominal_name_occurrences": {
+            "HiddenSeed": 0,
+            "HiddenLayer": 0,
+            "PayloadToken": 0
+          }
+        },
+        "runtime": "VALUE=85 CALLBACK=1 CREATED=1 DESTROYED=1",
+        "object_sha256": "09c6de510304d9612f4f7984635466c9ed4cc3a9fbe572253f9da5295ccc9f71"
+      },
+      "public": {
+        "actual_undefined": [
+          "$s15LabOpaquePublic15lifecycleCountss6UInt64VyF",
+          "$s15LabOpaquePublic7HostingC4reads6UInt64VyF",
+          "$s15LabOpaquePublic7HostingC4rootACyxGx_tcfc",
+          "$s15LabOpaquePublic7HostingCMn",
+          "$s15LabOpaquePublic8decorate_9transformQrx_s6UInt64VAEctAA4NodeRzlF",
+          "$s15LabOpaquePublic8decorate_9transformQrx_s6UInt64VAEctAA4NodeRzlFQOMQ",
+          "$s15LabOpaquePublic8makeSeedyQrs6UInt64VF",
+          "$s15LabOpaquePublic8makeSeedyQrs6UInt64VFQOMQ",
+          "$sSSN",
+          "$ss23_ContiguousArrayStorageCMn",
+          "$ss5print_9separator10terminatoryypd_S2StF",
+          "$sytWV",
+          "swift_allocObject",
+          "swift_getOpaqueTypeConformance2",
+          "swift_getTypeByMangledNameInContext2",
+          "swift_release"
+        ],
+        "actual_opaque_descriptors": [
+          "$s15LabOpaquePublic8decorate_9transformQrx_s6UInt64VAEctAA4NodeRzlFQOMQ",
+          "$s15LabOpaquePublic8makeSeedyQrs6UInt64VFQOMQ"
+        ],
+        "actual_opaque_ir_facts": {
+          "actual_opaque_runtime_functions": [
+            "swift_getOpaqueTypeConformance2",
+            "swift_getTypeByMangledNameInContext2"
+          ],
+          "private_nominal_name_occurrences": {
+            "HiddenSeed": 0,
+            "HiddenLayer": 0,
+            "PayloadToken": 0
+          }
+        },
+        "runtime": "VALUE=85 CALLBACK=1 CREATED=1 DESTROYED=1",
+        "object_sha256": "2c5c4e202c7403f6ac639384b957fbb2858ddec4d448510b5611be2c5d49e6d4"
+      },
+      "exact_undefined_names_match": true,
+      "exact_opaque_descriptor_names_match": true
+    }
+  },
+  "negative_public_declaration_removed_compile_rejected": true,
+  "negative_provider_absent_link_rejected": true
+}

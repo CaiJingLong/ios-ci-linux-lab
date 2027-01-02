@@ -1,0 +1,85 @@
+{
+  "make": {
+    "ret": "void",
+    "args": [
+      "ptr",
+      "i64"
+    ],
+    "attrs": [
+      [
+        "sret"
+      ],
+      []
+    ],
+    "own_sil_signature_lines": [
+      "sil [noinline] @$s15LabOpaquePublic8makeSeedyQrs6UInt64VF : $@convention(thin) @substituted <\u03c4_0_0> (UInt64) -> @out \u03c4_0_0 for <@_opaqueReturnTypeOf(\"$s15LabOpaquePublic8makeSeedyQrs6UInt64VF\", 0) __> {"
+    ],
+    "own_ir_signature_line": "define protected swiftcc void @\"$s15LabOpaquePublic8makeSeedyQrs6UInt64VF\"(ptr noalias writeonly sret(%T15LabOpaquePublic10HiddenSeed33_FC68516F036C796AAFA2C4629ECC9CF7LLV) captures(none) %0, i64 %1) #4 {"
+  },
+  "decorate": {
+    "ret": "void",
+    "args": [
+      "ptr",
+      "ptr",
+      "ptr",
+      "ptr",
+      "ptr",
+      "ptr"
+    ],
+    "attrs": [
+      [
+        "sret"
+      ],
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "own_sil_signature_lines": [
+      "sil [noinline] @$s15LabOpaquePublic8decorate_9transformQrx_s6UInt64VAEctAA4NodeRzlF : $@convention(thin) <Root where Root : Node> (@in_guaranteed Root, @guaranteed @callee_guaranteed (UInt64) -> UInt64) -> @out @_opaqueReturnTypeOf(\"$s15LabOpaquePublic8decorate_9transformQrx_s6UInt64VAEctAA4NodeRzlF\", 0) __<Root> {"
+    ],
+    "own_ir_signature_line": "define protected swiftcc void @\"$s15LabOpaquePublic8decorate_9transformQrx_s6UInt64VAEctAA4NodeRzlF\"(ptr noalias sret(%swift.opaque) %0, ptr noalias %1, ptr %2, ptr %3, ptr %Root, ptr %Root.Node) #7 {"
+  },
+  "hosting": {
+    "ret": "ptr",
+    "args": [
+      "ptr",
+      "ptr"
+    ],
+    "attrs": [
+      [],
+      [
+        "swiftself"
+      ]
+    ],
+    "own_sil_signature_lines": [
+      "sil [exact_self_class] @$s15LabOpaquePublic7HostingC4rootACyxGx_tcfC : $@convention(method) <Content where Content : Node> (@in Content, @thick Hosting<Content>.Type) -> @owned Hosting<Content> {"
+    ],
+    "own_ir_signature_line": "define protected swiftcc ptr @\"$s15LabOpaquePublic7HostingC4rootACyxGx_tcfC\"(ptr noalias %0, ptr swiftself %1) #3 {"
+  },
+  "read": {
+    "ret": "i64",
+    "args": [
+      "ptr"
+    ],
+    "attrs": [
+      [
+        "swiftself"
+      ]
+    ],
+    "own_sil_signature_lines": [
+      "sil [noinline] @$s15LabOpaquePublic7HostingC4reads6UInt64VyF : $@convention(method) <Content where Content : Node> (@guaranteed Hosting<Content>) -> UInt64 {"
+    ],
+    "own_ir_signature_line": "define protected swiftcc i64 @\"$s15LabOpaquePublic7HostingC4reads6UInt64VyF\"(ptr swiftself %0) #7 {"
+  },
+  "counts": {
+    "ret": "i64",
+    "args": [],
+    "attrs": [],
+    "own_sil_signature_lines": [
+      "sil [noinline] @$s15LabOpaquePublic15lifecycleCountss6UInt64VyF : $@convention(thin) () -> UInt64 {"
+    ],
+    "own_ir_signature_line": "define protected swiftcc i64 @\"$s15LabOpaquePublic15lifecycleCountss6UInt64VyF\"() #10 {"
+  }
+}
