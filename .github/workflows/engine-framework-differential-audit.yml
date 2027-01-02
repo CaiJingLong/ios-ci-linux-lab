@@ -27,7 +27,7 @@ jobs:
           python3 docs/engine-comparison/tools/compare.py "$cfg" --cache "$cache" --out "$out"
           python3 -m venv "$RUNNER_TEMP/comparison-venv"
           "$RUNNER_TEMP/comparison-venv/bin/pip" install -r docs/engine-comparison/tools/requirements.txt
-          "$RUNNER_TEMP/comparison-venv/bin/python" docs/engine-comparison/tools/dwarf_source_map.py "$cache/$VERSION-official-dsym.macho" "$out/internal-symbols.json" "$out/official-only-code-source-map.json"
+          "$RUNNER_TEMP/comparison-venv/bin/python" docs/engine-comparison/tools/dwarf_source_map.py "$cache/$VERSION-official-dsym.macho" "$out/internal-symbols.json" "$out/official-only-code-source-map.json" --component-dir "$out/components"
           url="$(jq -r .app_control.url "$cfg")"
           curl -fLsS --retry 2 --max-time 120 "$url" -o "$cache/control.ipa"
           python3 docs/engine-comparison/tools/snapshot_gate.py "$cache/control.ipa" --ipa-sha256 "$(jq -r .app_control.sha256 "$cfg")" --engine-sha256 "$(jq -r .lab.framework_sha256 "$cfg")" --output "$out/snapshot-mode.json"
@@ -38,6 +38,6 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: framework-audit-${{ matrix.version }}
-          path: ${{ runner.temp }}/engine-comparison-output/*.json
+          path: ${{ runner.temp }}/engine-comparison-output/
           if-no-files-found: error
           retention-days: 30
