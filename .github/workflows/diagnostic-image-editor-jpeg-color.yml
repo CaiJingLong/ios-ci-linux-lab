@@ -1,0 +1,27 @@
+name: Image Editor synthetic JPEG color diagnostic
+on:
+  push:
+    branches: [test/image-editor-jpeg-color]
+    paths:
+      - '.github/workflows/diagnostic-image-editor-jpeg-color.yml'
+      - 'diagnostics/jpeg-color/**'
+permissions:
+  contents: read
+jobs:
+  native-jpeg-probe:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Compare original native encoder with legacy and color-conversion controls
+        run: python3 -B diagnostics/jpeg-color/run.py
+      - name: Preserve diagnostic receipts and synthetic images
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: image-editor-jpeg-color
+          path: lab-output/image-editor-jpeg-color/
+          retention-days: 30
+          if-no-files-found: warn
