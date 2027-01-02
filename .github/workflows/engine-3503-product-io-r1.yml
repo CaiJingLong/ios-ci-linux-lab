@@ -27,3 +27,5 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
           compression-level: 0
+
+# Retry after exact two Swift timestamp fields were identified as variable.
