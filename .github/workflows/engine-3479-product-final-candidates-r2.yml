@@ -1,0 +1,28 @@
+name: Prepare only verified 3.47.9 PRODUCT Framework, IPA and C ABI overlay release candidates
+on:
+  push:
+    branches: [engine-3479-product-final-candidates-r2]
+    paths: ['.github/workflows/engine-3479-product-final-candidates-r2.yml','engine-3479-product-final-candidates/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  release-candidate-layout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify actual corrected Framework and full feature evidence, prepare exact unsigned IPA and notice bundles
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine-3479-product-final-candidates/prepare.sh
+      - name: Preserve candidate files and publication manifest without publishing
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: engine-3479-product-final-candidates-r2
+          path: lab-output/product-final-candidates/
+          if-no-files-found: warn
+          retention-days: 30
