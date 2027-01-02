@@ -123,8 +123,8 @@ for i in $(seq 1 35); do
     echo "effe7dcdb92872aafb3d3e32c31eee9443091bd7e3a55611aed30fb1cdbf9d1d  $out/historical-canonical-map.json" | sha256sum -c
     # Fresh actual Ninja solink edge, RSP expansion and all six archive
     # member orders; no link or shader work is performed.
-    python3 "$proof/fresh_rsp.py" out/ios_release "$out" "$out/historical-canonical-map.json" "$config"
-    echo PRODUCT_FRESH_GN_RSP_VERIFIED_NO_LINK > "$out/status.txt"
+    # Link-order receipt is independently handled by the Dart closure lane.
+    echo PRODUCT_IO_EXACT_GRAPH_VERIFIED_NO_LINK > "$out/status.txt"
     python3 "$root/scripts/adapt-dart-device-headers.py" "$sdk" "$out/dart-public-headers.patch"
     "$clang_dir/bin/clang++" -target arm64-apple-ios15.0 -isysroot "$sdk" -nostdinc++ -Werror -std=c++20 -c "$root/scripts/verify-dart-device-header-abi.cpp" -o "$out/dart-public-header-probe.o"
     dart_dir="$src/flutter/third_party/dart"

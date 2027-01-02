@@ -45,7 +45,10 @@ def scan(path):
         for w in e["outputs"]:
             assert w not in edges,(w,path);edges[w]=e
 scan(build/"build.ninja")
-link="libFlutter.dylib";assert link in edges
+links=[t for t in edges if pathlib.PurePosixPath(t).name=="libFlutter.dylib"]
+assert len(links)==1,links
+link=links[0]
+print("PRODUCT_REAL_NINJA_LINK_TARGET",link,flush=True)
 e=edges[link];r=rules[e["rule"]]
 write("real-link-edge.json",{"edge":e,"rule":r})
 # Ninja implements in_newline as explicit dependency vector only (graph.cc).

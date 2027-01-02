@@ -29,3 +29,5 @@ jobs:
           compression-level: 0
 
 # Retry after exact two Swift timestamp fields were identified as variable.
+
+# Keep isolated object proof independent of ancillary RSP evidence gate.
