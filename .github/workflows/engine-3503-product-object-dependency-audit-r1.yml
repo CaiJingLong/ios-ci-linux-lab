@@ -36,3 +36,5 @@ jobs:
           retention-days: 30
           if-no-files-found: warn
           compression-level: 6
+
+# Correct independently verified 64-digit native companion digest and inspect fallback-only members.

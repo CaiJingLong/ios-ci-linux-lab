@@ -9,6 +9,7 @@ repo='https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/'
 cache=repo+'lab-engine-v3.50.3-pure-linux-build-cache-r1/'
 native=repo+'lab-engine-v3.50.3-pure-linux-native-objects-r1/'
 def fetch(url,name,expected,size=None):
+ assert re.fullmatch(r'[0-9a-f]{64}',expected),name
  p=work/name;subprocess.run(['curl','-fLsS','--retry','2','--max-time','300',url,'-o',str(p)],check=True)
  b=p.read_bytes();assert sha(b)==expected and (size is None or len(b)==size),name
  return b
@@ -49,8 +50,11 @@ for item in canonical['original_shards']:
   scan_tar(t,item['asset'])
  print('OBJECT_CACHE_PROGRESS',item['asset'],len(found),len(wanted),flush=True)
 if set(found)!=wanted:
- b=fetch(native+'pure-linux-selected-native-objects.tar.gz','native-companion.tar.gz','95fcec3d94cd95ce78f177b7394cb42e6e86629e1fee6d05a5bcdd6831d')
+ b=fetch(native+'pure-linux-selected-native-objects.tar.gz','native-companion.tar.gz','95fcec3d94cd95ce78f177b7394cb42e6e86629e1fee6d3bd6d05a5bcdd6831d',22540616)
  scan_tar(b,'pure-linux-selected-native-objects.tar.gz')
+if set(found)!=wanted:
+ b=fetch(cache+'current-cache-canonical-fallback-objects.tar.gz','canonical-fallback.tar.gz','7886650af461c8ca26cad0ac32bdacb35972d2cfcb7e3280f3bb2756cd85ddf2',37051872)
+ scan_tar(b,'current-cache-canonical-fallback-objects.tar.gz')
 print('OBJECT_REHYDRATION',len(found),len(wanted),flush=True)
 def dwarf_paths(text):
  dirs={};files=[];pending=None
