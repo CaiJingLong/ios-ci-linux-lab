@@ -1,0 +1,28 @@
+name: Publish only owner-created corrected PRODUCT AOT stage draft after exact verification
+on:
+  push:
+    branches: [engine-3503-product-stage-publish-r1]
+    paths: ['.github/workflows/engine-3503-product-stage-publish-r1.yml','engine-3503-product-stage-publish/**']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  existing-draft:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify exact artifact and unique owner draft; upload and independently readback; then publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine-3503-product-stage-publish/publish.sh
+      - name: Preserve publish receipt or blocker
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: flutter3503-product-dart-aot-existing-draft-publication-receipt
+          path: lab-output/product-stage-publication/
+          if-no-files-found: warn
+          retention-days: 30
