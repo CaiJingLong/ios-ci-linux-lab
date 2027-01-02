@@ -1,0 +1,81 @@
+{
+  "artifact": 18211566186,
+  "artifact_sha256": "375dbeaf87ba198f5995189c3441b584fbaf02a8992b650fe879eccde6402668",
+  "run": 52679155904,
+  "head": "39a63c7aeacbd389f03c2d361044ff47c1fc38ab",
+  "commands_sha256": "214ba62364908b14349d1de70a3371ccd8c22d9d207f5da32ceb2937f248185b",
+  "args_sha256": "933a4c75ff1f4c8176dd34df517a8e4224f63813dd5a73d6a09b0f1879d9d3da",
+  "actual_args": "target_os = \"ios\"\ntarget_cpu = \"arm64\"\ndart_target_arch = \"arm64\"\nis_debug = false\nflutter_runtime_mode = \"release\"\nuse_ios_simulator = false\nios_use_simulator = false\nbuildtools_path = \"//flutter/buildtools\"\nenable_unittests = false\nis_clang = true\nuse_rbe = false\nios_sdk_path =\n    \"/home/runner/work/_temp/engine-gn-port/isim-0.36.0-linux-x86_64/sdk\"\nengine_version = \"95122026668d749d712dbdb069255e7385e5029f\"\ncontent_hash = \"c2f14115add05f48beb96e5b5fbd13086b6e8dd7\"\nskia_version = \"0e5d8d1be81b22f5529a41cf4810dd89b63527ba\"\ndart_version = \"a1c36d80a694895d4174b7229251261d7d524d2d\"\nshell_enable_metal = true\nskia_use_metal = true\nshell_enable_gl = false\nskia_use_gl = false\nslimpeller = true\nskia_enable_ganesh = false\nskia_enable_graphite = false\nskia_gl_standard = \"gles\"\n",
+  "runtime_compile_rows": 283,
+  "PRODUCT": 0,
+  "DART_PRECOMPILED_RUNTIME": 283,
+  "DART_SHARED_LIB": 3,
+  "proof_targets": [
+    {
+      "target": "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.class_table.o",
+      "sha256": "c7df04fed6990902297616072909c9e5dde226c120f6b0e4a741bf600320f94a",
+      "flags": [
+        "-D__STDC_CONSTANT_MACROS",
+        "-D__STDC_FORMAT_MACROS",
+        "-D_FORTIFY_SOURCE=2",
+        "-D_LIBCPP_DISABLE_AVAILABILITY=1",
+        "-D_LIBCPP_DISABLE_VISIBILITY_ANNOTATIONS",
+        "-D_LIBCPP_ENABLE_THREAD_SAFETY_ANNOTATIONS",
+        "-DNDEBUG",
+        "-DNVALGRIND",
+        "-DDYNAMIC_ANNOTATIONS_ENABLED=0",
+        "-DTARGET_ARCH_ARM64",
+        "-DSUPPORT_PERFETTO",
+        "-DEXPERIMENTAL_VM_SERVICE",
+        "-DDART_TARGET_OS_MACOS",
+        "-DDART_TARGET_OS_MACOS_IOS",
+        "-DDART_PRECOMPILED_RUNTIME",
+        "-DEXCLUDE_CFE_AND_KERNEL_PLATFORM",
+        "-DU_USING_ICU_NAMESPACE=0",
+        "-DU_ENABLE_DYLOAD=0",
+        "-DUSE_CHROMIUM_ICU=1",
+        "-DU_ENABLE_TRACING=1",
+        "-DU_ENABLE_RESOURCE_TRACING=0",
+        "-DU_STATIC_IMPLEMENTATION",
+        "-DICU_UTIL_DATA_IMPL=ICU_UTIL_DATA_FILE"
+      ]
+    },
+    {
+      "target": "obj/flutter/third_party/dart/runtime/vm/libdart_vm_aotruntime.dart.o",
+      "sha256": "de0b756560d767df5c08f324cc14a7c9088a63535e5c8fbda345c508228ba0ee",
+      "flags": [
+        "-D__STDC_CONSTANT_MACROS",
+        "-D__STDC_FORMAT_MACROS",
+        "-D_FORTIFY_SOURCE=2",
+        "-D_LIBCPP_DISABLE_AVAILABILITY=1",
+        "-D_LIBCPP_DISABLE_VISIBILITY_ANNOTATIONS",
+        "-D_LIBCPP_ENABLE_THREAD_SAFETY_ANNOTATIONS",
+        "-DNDEBUG",
+        "-DNVALGRIND",
+        "-DDYNAMIC_ANNOTATIONS_ENABLED=0",
+        "-DTARGET_ARCH_ARM64",
+        "-DSUPPORT_PERFETTO",
+        "-DEXPERIMENTAL_VM_SERVICE",
+        "-DDART_TARGET_OS_MACOS",
+        "-DDART_TARGET_OS_MACOS_IOS",
+        "-DDART_PRECOMPILED_RUNTIME",
+        "-DEXCLUDE_CFE_AND_KERNEL_PLATFORM",
+        "-DU_USING_ICU_NAMESPACE=0",
+        "-DU_ENABLE_DYLOAD=0",
+        "-DUSE_CHROMIUM_ICU=1",
+        "-DU_ENABLE_TRACING=1",
+        "-DU_ENABLE_RESOURCE_TRACING=0",
+        "-DU_STATIC_IMPLEMENTATION",
+        "-DICU_UTIL_DATA_IMPL=ICU_UTIL_DATA_FILE"
+      ]
+    }
+  ],
+  "job": 163028769139,
+  "generated_version_target": {
+    "target": "obj/BUILD_DIR/gen/flutter/third_party/dart/runtime/libdart_aotruntime.version.o",
+    "has_PRODUCT": false,
+    "has_DART_SHARED_LIB": true,
+    "has_DART_PRECOMPILED_RUNTIME": true
+  },
+  "ordinary_plus_generated_Dart_compile_count": 284
+}

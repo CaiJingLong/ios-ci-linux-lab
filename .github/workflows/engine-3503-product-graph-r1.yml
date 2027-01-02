@@ -1,0 +1,29 @@
+name: Flutter 3.50.3 actual Dart PRODUCT GN graph and two ARM64 device objects
+on:
+  push:
+    branches: [engine-3503-product-graph-r1]
+    paths: ['.github/workflows/engine-3503-product-graph-r1.yml']
+permissions:
+  contents: read
+jobs:
+  product-gn-graph:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Actual pinned old and corrected product GN graphs, only first two Dart objects
+        run: |
+          bash -n scripts/linux-engine-gn-product-proof.sh
+          python3 -m py_compile engine-3503-product-graph-r1/graph_delta.py engine-3503-product-graph-r1/verify_product.py
+          bash scripts/linux-engine-gn-product-proof.sh
+      - name: Retain graph commands, exact objects if built, proof and all failure diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: flutter3503-product-gn-graph-and-two-object-receipts
+          path: |
+            lab-output/engine-3503-product-graph-r1/
+          if-no-files-found: warn
+          retention-days: 30
