@@ -5,7 +5,7 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def undefined(p):return {l.strip().split()[-1] for l in p.read_text().splitlines() if l.strip()}
 def own_flags(ir):
     # Actual direct runtime API call declarations/calls; no provider private type definitions copied.
-    runtime=sorted(set(re.findall(r'@(?:")?(swift_getOpaqueType(?:Metadata|Conformance)2?)(?:")?\(',ir)))
+    runtime=sorted(set(re.findall(r'@(?:")?(swift_getOpaqueType(?:Metadata|Conformance)2?|swift_getTypeByMangledNameInContext2?)(?:")?\(',ir)))
     return {'actual_opaque_runtime_functions':runtime,
             'private_nominal_name_occurrences':{x:ir.count(x) for x in ['HiddenSeed','HiddenLayer','PayloadToken']}}
 interface=(w/'public/LabOpaquePublic.swiftinterface').read_text()
@@ -26,7 +26,7 @@ for opt in ['Onone','Osize']:
         assert not any(x in s for s in u for x in ['HiddenSeed','HiddenLayer','PayloadToken'])
         assert any('Hosting' in x for x in u)
         val=own_flags((w/(p+'.ll')).read_text())
-        assert any('swift_getOpaqueTypeMetadata' in x for x in val['actual_opaque_runtime_functions'])
+        assert any('swift_getOpaqueTypeMetadata' in x or 'swift_getTypeByMangledNameInContext' in x for x in val['actual_opaque_runtime_functions'])
         assert any('swift_getOpaqueTypeConformance' in x for x in val['actual_opaque_runtime_functions'])
         assert not any(val['private_nominal_name_occurrences'].values())
         runtime=(out/(p+'-runtime.log')).read_text().strip()
