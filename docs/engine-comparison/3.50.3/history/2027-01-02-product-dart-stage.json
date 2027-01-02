@@ -117,6 +117,55 @@
       "observed_rehydrated_candidates": 295,
       "planned": 337,
       "next": "retry exact published digest after independent verification"
+    },
+    {
+      "run": 53253782891,
+      "job": 164916844660,
+      "artifact": 18448385584,
+      "artifact_bytes": 138352,
+      "artifact_sha256": "edcfc1e0392869a99dbf245d6d6c6b15c1974f440e227244df61985b5dc3adc8",
+      "kind": "narrow exact native prior-selection object audit retry",
+      "conclusion": "success",
+      "audited": 337,
+      "rehydrated_essential": 295,
+      "rehydrated_companion": 30,
+      "rehydrated_fallback": 12,
+      "test_only_excluded": 4,
+      "actual_debug_paths": 337,
+      "vm_core_debug_hits": 0,
+      "internal_vm_core_undefined_symbols": 0,
+      "source_preprocess_incomplete": 40
+    },
+    {
+      "run": 53254980709,
+      "job": 164920660412,
+      "kind": "first coherent hybrid diagnostic rehydration",
+      "conclusion": "failed closed before linker",
+      "reason": "malformed 59-hex AX historical outer digest",
+      "actual_payload_recovered_from_published_sha_verified_companion": true
+    },
+    {
+      "run": 53255212034,
+      "job": 164921396394,
+      "artifact": 18448333230,
+      "artifact_sha256": "4458d1712869806ebade18c12e495b3df7491f55021e43648a70c68c2d43a768",
+      "kind": "actual coherent PRODUCT hybrid native and mixed strict link",
+      "production_inputs": 3034,
+      "fresh_product": 604,
+      "replacement_and_mac_translation": 7,
+      "unchanged_prior": 2423,
+      "raw_native_lowered": 603,
+      "conclusion": "both native and mixed failed",
+      "undefined_symbols": [
+        "__Z12gettimeofdayP7timevalPv",
+        "__Z4openPKciz",
+        "__Z5fcntliiz",
+        "__Z6utimesPKcPK7timeval",
+        "_realpath"
+      ],
+      "duplicates": 0,
+      "other_errors": 0,
+      "next": "exact target-specific public C ABI and realpath/provider provenance repairs; no fabricated aliases"
     }
   ],
   "release": {
@@ -149,10 +198,9 @@
     ]
   },
   "limitations": [
-    "Not a completed Engine/Framework/IPA",
-    "No genuine Mac Translation object in this stage",
-    "Authentic Translation still blocks fully pure-Linux current route",
-    "Full graph consumer closure and coherent PRODUCT link require independent validation",
-    "No real device or GPU runtime result"
+    "Actual hybrid diagnostic both native/mixed links reached, five unresolved imports, no complete current PRODUCT linked binary yet",
+    "Genuine Translation compiled on Mac remains independent pure-current boundary",
+    "40 source dependency-only probes incomplete; actual 337 native candidate evidence retained",
+    "No physical device or GPU result"
   ]
 }
