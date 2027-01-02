@@ -23,7 +23,7 @@ def shape(ir,needle,kind):
         return [a for a in ('sret','swiftself','swifterror','swiftasync','signext','zeroext','byval') if re.search(r'\b'+a+r'\b',x)]
     return {"name":m.group(2),"ret":typ(m.group(1)),"args":[typ(x) for x in params],"attrs":[attrs(x) for x in params],"line":ir[m.start():ir.index('\n',m.start())]}
 apis=['makeFrozen','copyFrozen','readFrozen','evaluateOpaque']
-d={a:{k:shape(ir,a,'define' if k=='provider' else 'declare') for k,ir in [('provider',old),('reference',ref),('resilient',dyn)]} for a in apis}
+d={a:{k:shape(ir,'evaluateB0_4bias9transform' if a=='evaluateOpaque' else a,'define' if k=='provider' else 'declare') for k,ir in [('provider',old),('reference',ref),('resilient',dyn)]} for a in apis}
 (out/'abi-facts.json').write_text(json.dumps(d,indent=2))
 def abi(x):return x['ret'],x['args'],x['attrs']
 for v in d.values():
