@@ -143,6 +143,31 @@
           "sha256": "fd21884d906a7836fed3669518d8230894283799bead8615c2d564a91e49102b"
         }
       ]
+    },
+    {
+      "run": 53253297715,
+      "artifact": 18447344117,
+      "sha256": "1f244ead94ec97f3313f0b0a40a231a60eb8e73f04bc84e8ae1bce65132af2ed",
+      "kind": "first coherent actual product native strict link",
+      "production_slots": 3030,
+      "fresh_native_slots": 630,
+      "immutable_audited_slots": 2400,
+      "conclusion": "failure",
+      "undefined_symbols": [
+        {
+          "symbol": "__Z4openPKciz",
+          "source": "Tonic file.cc"
+        },
+        {
+          "symbol": "__Z6utimesPKcPK7timeval",
+          "source": "Dart bin file_macos.cc"
+        },
+        {
+          "symbol": "__Z12gettimeofdayP7timevalPv",
+          "source": "PRODUCT Dart VM os_macos.cc"
+        }
+      ],
+      "next": "repair exact public Darwin C declaration linkage only; retain original r1 stage; narrow 3-object relink"
     }
   ],
   "release": {
