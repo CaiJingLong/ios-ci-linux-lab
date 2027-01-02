@@ -1,0 +1,46 @@
+name: Real Linux source-compiled Swift String and Binding callback bridge
+on:
+  push:
+    branches: [engine-3503-translation-source-bridge]
+    paths: [".github/workflows/engine-3503-translation-source-bridge.yml", "engine-3503-translation-source-bridge/**"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  linux-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Reuse exact public source-built module and compile real Swift source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash engine-3503-translation-source-bridge/linux.sh
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: translation-source-bridge-linux
+          path: lab-output/translation-source-bridge
+          retention-days: 90
+  mac-link:
+    needs: linux-source
+    runs-on: macos-26
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: translation-source-bridge-linux
+          path: lab-input/translation-source-bridge
+      - name: Official local SDK strict-link exact Linux objects only
+        run: bash engine-3503-translation-source-bridge/mac.sh
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: translation-source-bridge-mac-facts
+          path: lab-output/translation-source-bridge-mac
+          retention-days: 90
