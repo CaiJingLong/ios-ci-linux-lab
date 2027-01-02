@@ -96,10 +96,11 @@ with tarfile.open(fileobj=io.BytesIO(oldfw)) as t:
 assert set(oldfiles)==set(oldm['files']) and sha(oldfiles['Flutter.framework/Flutter'])==OLD
 consumer={n for n,v in proof['consumer_linked_binary']['actual_imports'].items() if v['provider']=='@rpath/Flutter.framework/Flutter'};assert len(consumer)==30
 required=consumer|{n.replace('_OBJC_CLASS_$_','_OBJC_METACLASS_$_') for n in consumer if n.startswith('_OBJC_CLASS_$_')};assert len(required)==57 and required<=set(cur['exports'])
-resources=[n for n in oldfiles if n.startswith('Flutter.framework/') and n!='Flutter.framework/Flutter'];assert len(resources)==22
+resources=[n for n in oldfiles if n.startswith('Flutter.framework/') and n!='Flutter.framework/Flutter'];assert len(resources)==23 and set(resources)=={'Flutter.framework/'+n for n in proof['source_resource_sha256']}|{'Flutter.framework/Info.plist'}
+assert all(sha(oldfiles['Flutter.framework/'+n])==h for n,h in proof['source_resource_sha256'].items())
 newfiles=dict(oldfiles);newfiles['Flutter.framework/Flutter']=nb
 newfiles['README-DIAGNOSTIC.txt']=b'Flutter 3.50.3 PRODUCT native-linked HYBRID diagnostic candidate. Translation source is genuine Mac-only object; all other selected Engine source-profile inputs Linux. Exact current runtime with corrected shader framing and six public C ABI corrections. Native actual full AOT default features and original App snapshot version verified, no physical device/GPU, no signing or actual Apple SDK acceptance at packaging time. Not a production or App Store validated binary.\n'
-manifest={'scope':'experimental PRODUCT hybrid native Framework candidate, not published or device verified','engine_revision':PIN,'chosen_profile':'native-product','source_link_run':53257517592,'source_link_job':164928689988,'source_link_artifact':18449730809,'runtime_verified':False,'mac_only_translation':True,'all_22_source_resources_unchanged':True,'public_exports_57':sorted(required),'files':{n:row(b,oldmodes[n]) for n,b in newfiles.items()}}
+manifest={'scope':'experimental PRODUCT hybrid native Framework candidate, not published or device verified','engine_revision':PIN,'chosen_profile':'native-product','source_link_run':53257517592,'source_link_job':164928689988,'source_link_artifact':18449730809,'runtime_verified':False,'mac_only_translation':True,'all_22_source_resources_unchanged':True,'generated_Info_plist_unchanged':True,'public_exports_57':sorted(required),'files':{n:row(b,oldmodes[n]) for n,b in newfiles.items()}}
 newfiles['diagnostic-package-manifest.json']=(json.dumps(manifest,indent=2,sort_keys=True)+'\n').encode();oldmodes['diagnostic-package-manifest.json']=0o644
 tar=O/'hybrid-flutter-3.50.3-ios-arm64-product-native-diagnostic.tar.gz'
 with tarfile.open(tar,'w:gz') as t:

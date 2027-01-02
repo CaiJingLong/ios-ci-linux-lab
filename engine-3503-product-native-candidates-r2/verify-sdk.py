@@ -80,11 +80,12 @@ with tarfile.open(fileobj=io.BytesIO(tdata),mode="r:gz") as t:
   p=pathlib.PurePosixPath(x.name);assert not p.is_absolute() and ".." not in p.parts
   b=t.extractfile(x).read();r=m["files"][x.name];assert H(b)==r["sha256"] and len(b)==r["bytes"] and oct(x.mode)==r["mode"]
   dst=root/x.name;dst.parent.mkdir(parents=True,exist_ok=True);dst.write_bytes(native if x.name=="Flutter.framework/Flutter" else b);dst.chmod(x.mode);restored.append(x.name)
- assert len(restored)==23
+ assert len(restored)==24 and set(restored)=={'Flutter.framework/'+k for k in prior['source_resource_sha256']}|{'Flutter.framework/Info.plist','Flutter.framework/Flutter'}
+ assert all(F(root/'Flutter.framework'/k)==h for k,h in prior['source_resource_sha256'].items())
 framework=root/"Flutter.framework"/"Flutter";assert F(framework)==H(native)
 n=nlist(native,6);assert n["install_name"]==["@rpath/Flutter.framework/Flutter"] and len(n["undefined"])==967 and all(x["provider"] for x in n["undefined"].values())
 original=json.loads(z.read("native-actual-macho.json"));assert {k:v["provider"] for k,v in n["undefined"].items()}==original["imports"]
-write("actual-final-framework-restored.json",{"artifact":meta,"prior_package_sha256":H(tdata),"current_framework_sha256":H(native),"exact_source_resources_unchanged":22,"actual_framework_imports":n["undefined"],"linux_candidate_not_rebuilt":True})
+write("actual-final-framework-restored.json",{"artifact":meta,"prior_package_sha256":H(tdata),"current_framework_sha256":H(native),"exact_source_resources_unchanged":22,"generated_Info_plist_unchanged":True,"actual_framework_imports":n["undefined"],"linux_candidate_not_rebuilt":True})
 os.environ.pop("GH_TOKEN",None);os.environ.pop("GITHUB_TOKEN",None)
 assert got("host-arch",["uname","-m"])=="arm64"
 got("actual-xcode-version",["xcodebuild","-version"])
