@@ -76,6 +76,10 @@
     "scripts/audit_official_translation.py": {
       "bytes": 2454,
       "sha256": "fc117131e379ce20d446757051d1d6598b78d9692fca57bc1f4e7ca95edfafb5"
+    },
+    "components/public-client-docc-catalog.json": {
+      "bytes": 1658,
+      "sha256": "923d8b6efcc5521713a52fc5c851a083c8dc5be6f329438fb5102103bf6c5a59"
     }
   }
 }
