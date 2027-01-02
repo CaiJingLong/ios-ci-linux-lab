@@ -16,7 +16,7 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
-          import os, json, urllib.request, hashlib
+          import os, json, urllib.request, hashlib, time
           repo = "CaiJingLong/ios-ci-linux-lab"
           api = "https://api.github.com/repos/" + repo
           token = os.environ["GH_TOKEN"]
@@ -33,7 +33,8 @@ jobs:
 
           """
           def req(url, auth=False, method="GET", data=None):
-              headers = {"Accept":"application/vnd.github+json","User-Agent":"ios-ci-linux-lab-note-correction","X-GitHub-Api-Version":"2022-11-28"}
+              if not auth and method == "GET": url += ("&" if "?" in url else "?") + "audit=" + str(time.time_ns())
+              headers = {"Cache-Control":"no-cache","Accept":"application/vnd.github+json","User-Agent":"ios-ci-linux-lab-note-correction","X-GitHub-Api-Version":"2022-11-28"}
               if auth: headers["Authorization"]="Bearer "+token
               if data is not None: headers["Content-Type"]="application/json"
               with urllib.request.urlopen(urllib.request.Request(url, headers=headers, method=method, data=None if data is None else json.dumps(data).encode()), timeout=75) as response:
@@ -69,8 +70,11 @@ jobs:
               if future!=body:
                   updated=req(api+"/releases/"+str(r["id"]),True,"PATCH",{"body":future})
                   assert stable(updated)==stable(r) and updated["body"]==future
-              public=req(api+"/releases/tags/"+tag)
-              assert stable(public)==stable(r) and public["body"]==future and public["body"].startswith("## "+marker)
+              for attempt in range(8):
+                  public=req(api+"/releases/tags/"+tag)
+                  if stable(public)==stable(r) and public["body"]==future and public["body"].startswith("## "+marker): break
+                  time.sleep(3)
+              else: raise AssertionError("Expected public release note not confirmed")
               assert resolve(tag)==commit
               print("Public note confirmed; original tag, assets, names and digests unchanged",tag,r["id"],flush=True)
           PY
