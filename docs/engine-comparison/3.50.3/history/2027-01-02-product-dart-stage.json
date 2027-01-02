@@ -20,7 +20,10 @@
     "additional_io_targets": 109,
     "scoped_verified": 604,
     "remaining": 2434,
-    "dependency_audit_run": 53251902490
+    "dependency_audit_run": 53251902490,
+    "production_link_slots": 3034,
+    "test_only_compute_slots": 4,
+    "dependency_remaining_incomplete": 40
   },
   "runs": [
     {
@@ -77,6 +80,43 @@
       "conclusion": "success",
       "artifact": 18446547711,
       "sha256": "ac319984c439df9c0d28c048dbece251ac81690842900808db9ac68275fdf14e"
+    },
+    {
+      "run": 53251902490,
+      "job": 164910874820,
+      "artifact": 18446689594,
+      "sha256": "1e4a67bed7318fb16a96b13e305ee5d90a8572384a5c4ae75d16489ef4cd86ed",
+      "kind": "dependency-only graph audit",
+      "conclusion": "success",
+      "remaining_c_cxx_scanned": 2423,
+      "readable": 2181,
+      "strict_dependency_rows": 723,
+      "total_dependency_rows": 826,
+      "unchanged_dart_users_strict": 123,
+      "unchanged_dart_users_incomplete": 99
+    },
+    {
+      "run": 53253103769,
+      "job": 164914706331,
+      "artifact": 18447417288,
+      "sha256": "7ec750633b5de71f5a7c539eea9f7f87dddf0bba6c9f97ac2111e58a8560df54",
+      "kind": "exact source/header recovery dependency followup",
+      "conclusion": "success",
+      "pinned_third_party_sources_recovered": 171,
+      "source_static_coverage": 2352,
+      "generated_unreadable_sources": 71,
+      "unchanged_dart_users_strict": 182,
+      "unchanged_dart_users_incomplete": 40,
+      "found_vm_core_headers": 0
+    },
+    {
+      "run": 53253397367,
+      "kind": "actual prior selection object audit",
+      "conclusion": "failed closed",
+      "reason": "native companion expected SHA literal omitted four hex chars; no observed artifact mismatch",
+      "observed_rehydrated_candidates": 295,
+      "planned": 337,
+      "next": "retry exact published digest after independent verification"
     }
   ],
   "release": {
