@@ -151,6 +151,19 @@ ABI
     mkdir -p "$out/base-cabi"
     python3 "$lane/repair-time.py" "$sdk" "$time_evidence" "$out/base-cabi"
     python3 "$lane/repair-realpath.py" "$sdk" "$time_evidence" "$out/base-cabi"
+    # Fetch two hash-pinned actual public XNU source releases; only measured missing signal names.
+    evidence="$out/public-signal-evidence"
+    mkdir -p "$evidence"
+    while read -r pin blob dest; do
+      curl -fLsS --retry 2 --max-time 120 "https://raw.githubusercontent.com/apple-oss-distributions/xnu/$pin/bsd/sys/signal.h" -o "$evidence/$dest"
+      test "$(git hash-object "$evidence/$dest")" = "$blob"
+      sha256sum "$evidence/$dest"
+    done <<'PUBLIC'
+f6217f891ac0bb64f3d375211650a4c1ff8ca1ea 9ecad9af653c7167650ce23a5066f2041d41e69c current-signal.h
+e7776783b89a353188416a9a346c6cdb4928faad 594d6a67049bf9df024fc002d9cf1ab57b096dd2 old-signal.h
+PUBLIC
+    python3 "$root/engine-dart-public-platform-signal1/public-signal.py" "$sdk" "$evidence" "$out"
+
     targets=(obj/flutter/third_party/icu/source/common/icuuc.putil.o obj/flutter/third_party/dart/runtime/bin/common_embedder_dart_io.platform_macos.o)
     ninja -C out/ios_release -t commands "${targets[@]}" > "$out/product-cabi-commands.txt"
     python3 "$lane/receipt.py" preflight "$out" out/ios_release "$clang_dir/bin"
