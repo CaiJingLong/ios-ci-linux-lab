@@ -1,0 +1,49 @@
+name: Flutter 3.50.3 PRODUCT native hybrid candidates and real Apple SDK verification
+on:
+  push:
+    branches: [engine-3503-product-native-candidates-r2]
+    paths: ['.github/workflows/engine-3503-product-native-candidates-r2.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  linux-native-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify actual native full AOT proof and assemble unchanged resources and unsigned IPA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m py_compile engine-3503-product-native-candidates-r2/package.py
+          python3 -u engine-3503-product-native-candidates-r2/package.py "$RUNNER_TEMP/current-native-candidate" lab-output/native-product-candidate
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: flutter3503-native-product-hybrid-unsigned-candidates-not-published
+          path: lab-output/native-product-candidate/
+          retention-days: 30
+          if-no-files-found: warn
+  actual-apple-sdk-validation:
+    runs-on: xcode-27
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Genuine unchanged native binary against actual Xcode SDK and all 967 provider references
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m py_compile engine-3503-product-native-candidates-r2/verify-sdk.py
+          python3 -u engine-3503-product-native-candidates-r2/verify-sdk.py "$RUNNER_TEMP/current-native-sdk" lab-output/native-product-sdk-validation
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: flutter3503-native-product-hybrid-actual-apple-sdk-evidence-only
+          path: lab-output/native-product-sdk-validation/
+          retention-days: 30
+          if-no-files-found: warn
