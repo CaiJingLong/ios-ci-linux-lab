@@ -86,3 +86,28 @@ Background/foreground each app, then confirm the screen returns and the counter 
 Only if actual rendering or shader-load evidence needs isolation, the [standalone Engine/GPU verifier Release](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/tag/lab-engine-v3.50.3-pure-linux-device-verifier-r1) provides a separate native app (no Flutter.framework) with a Metal compute positive control and actual buffer readback, runtime compilation of a source vertex shader, and separate historical Scion library/function admission. It is not a required third install, and a Scion rejection applies to that particular historical candidate rather than the libraries embedded in the two Flutter apps. Likewise, a positive control alone does not prove Flutter rendering. A successful install or SDK link is not evidence of first frame, GPU or all Swift behavior. The lab has not yet confirmed a real device runtime.
 
 The older attachment readmes refer to transient Actions staging or hardcoded sample IDs; the Release downloads and commands above supersede those instructions without modifying any r1 asset, tag or hash.
+
+## 6. If a physical device crashes: match each exact binary image
+
+The published unsigned IPAs were independently downloaded again on 2027-01-02; both SHA-256 checks in Section 1 and both ZIP CRC checks passed. Parsed their actual 64-bit Mach-O load commands: all six images are arm64, with the following `LC_UUID` values. These identify the original unsigned release images, not a new build or a symbol archive.
+
+| Candidate | Image inside app bundle | UUID |
+|---|---|---|
+| 3.47.9 pure Linux r1 | `Runner` | `4C4C4487-5555-3144-A134-B5783258752A` |
+| 3.47.9 pure Linux r1 | `Frameworks/Flutter.framework/Flutter` | `4C4C443D-5555-3144-A18B-561336E3EAC2` |
+| 3.47.9 pure Linux r1 | `Frameworks/App.framework/App` | `FB62D0B6-EB32-8FDC-34DB-14A231C31947` |
+| 3.50.3 hybrid v3 r1 | `Runner` | `4C4C4430-5555-3144-A124-F15AD6F2ADC9` |
+| 3.50.3 hybrid v3 r1 | `Frameworks/Flutter.framework/Flutter` | `4C4C4484-5555-3144-A113-2E94AF641BE8` |
+| 3.50.3 hybrid v3 r1 | `Frameworks/App.framework/App` | `4E625F26-D364-571B-7FBF-2A7B99702B84` |
+
+Retain the exact signed app locally. On the Mac, set `APP` to its extracted bundle path and verify each actual image with:
+
+```sh
+for image in Runner Frameworks/Flutter.framework/Flutter Frameworks/App.framework/App; do
+  xcrun dwarfdump --uuid "$APP/$image"
+done
+```
+
+If a launch/render failure produces an `.ips`, preserve the redacted report, candidate tag, stage of failure, OS and device model. For each relevant frame, record its `imageIndex` and `imageOffset`, plus the corresponding entry's UUID, architecture and load base from `usedImages`; do not match every frame against Runner. For a matching local binary or dSYM, check UUID and architecture before symbolication. A link map or matching binary may permit function-level diagnosis, while source-line resolution requires appropriate debug information. See Apple's [symbolication guidance](https://developer.apple.com/documentation/xcode/adding-identifiable-symbol-names-to-a-crash-report/) and [JSON crash report format](https://developer.apple.com/documentation/xcode/interpreting-the-json-format-of-a-crash-report).
+
+The older Release-only native relink [run 53189283791](https://github.com/CaiJingLong/ios-ci-linux-lab/actions/runs/53189283791) changed the Engine UUID solely by changing 1,798 N_OSO debug object paths and derived metadata, despite identical measured code/data. Do not use a replay or LTO dSYM for the original r1 IPA based on a matching version or code hash alone. No matching complete dSYM bundle has been verified for either published IPA. No crash or physical-device test has yet been observed.
