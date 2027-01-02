@@ -1,0 +1,79 @@
+name: Flutter 3.50.3 PRODUCT pure Linux Native strict link and package replay from public Releases only
+on:
+  push:
+    branches: [engine-3503-product-pure-linux-release-replay-r1]
+    paths: ['.github/workflows/engine-3503-product-pure-linux-release-replay-r1.yml']
+permissions:
+  contents: read
+jobs:
+  public-release-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Exact published stage gate and pinned Linux LLVM24, no SDK or Actions cache
+        run: |
+          test -z "${GH_TOKEN:-}"
+          test -z "${GITHUB_TOKEN:-}"
+          mkdir -p "$RUNNER_TEMP/llvm"
+          curl -fLsS --retry 2 --max-time 120 https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-pure-linux-product-native-replay-inputs-r1/asset-sha256.json -o "$RUNNER_TEMP/expected-release-assets.json"
+          echo '3c08876db272e2bb1e9409fe560bc6d425620873a15bd2878bc27250b71c0cf2  '"$RUNNER_TEMP/expected-release-assets.json" | sha256sum -c
+          curl -fLsS --retry 2 --max-time 600 https://chrome-infra-packages.appspot.com/dl/fuchsia/third_party/clang/linux-amd64/+/git_revision:07d67299a15ce03b053736e2d31a668ee0576987 -o "$RUNNER_TEMP/clang.zip"
+          echo "6b657ccd9ca05c6b9e4458181ec71f1dbaf7122a5e6df7aaaec381a31ab34bd3  $RUNNER_TEMP/clang.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/clang.zip" -d "$RUNNER_TEMP/llvm"
+          "$RUNNER_TEMP/llvm/bin/ld64.lld" --version
+      - name: Same native graph and exact public input bytes, deterministic PRODUCT backend lowering only
+        run: |
+          # No Actions artifact read permission or token. Block any accidental legacy gh access.
+          mkdir -p "$RUNNER_TEMP/no-gh"
+          printf '#!/bin/sh\necho "Actions access prohibited for release replay" >&2\nexit 97\n' > "$RUNNER_TEMP/no-gh/gh"
+          chmod +x "$RUNNER_TEMP/no-gh/gh"
+          export PATH="$RUNNER_TEMP/no-gh:$PATH"
+          python3 -m py_compile engine-3503-product-pure-linux-release-replay-r1/*.py engine-3503-product-hybrid-strict-r1/*.py
+          echo 'ad7d027b934329521ada5257b422b79ed98b8e86ff2cb411d258327e080a96d9  engine-3503-product-pure-linux-translation-native-r1/link.py' | sha256sum -c
+          echo '2583063061317f943c74bb73eb8ae9d49de3b21ceed442c47b924bec1c10aa98  engine-3503-product-pure-linux-release-replay-r1/config.json' | sha256sum -c
+          python3 -u engine-3503-product-pure-linux-release-replay-r1/link-release.py engine-3503-product-pure-linux-release-replay-r1/config.json "$RUNNER_TEMP/coherent" lab-output/pure-linux-product-release-replay "$RUNNER_TEMP/llvm/bin"
+      - name: Original ordinary and Translation-specific App AOT native bounded feature proofs
+        run: |
+          printf '%s\n' 'unicorn==2.1.4 --hash=sha256:9d6e6dea140560de4ebd8446661f7ef84a357d428c14a3ef09dacd306ec8c239' > "$RUNNER_TEMP/feature-proof-requirements.txt"
+          python3 -m pip install --disable-pip-version-check --require-hashes --target "$RUNNER_TEMP/proof-python" -r "$RUNNER_TEMP/feature-proof-requirements.txt"
+          curl -fLsS --retry 2 --max-time 120 https://raw.githubusercontent.com/dart-lang/sdk/a1c36d80a694895d4174b7229251261d7d524d2d/runtime/vm/snapshot.h -o "$RUNNER_TEMP/pinned-snapshot.h"
+          curl -fLsS --retry 2 --max-time 120 https://raw.githubusercontent.com/dart-lang/sdk/a1c36d80a694895d4174b7229251261d7d524d2d/runtime/vm/app_snapshot.cc -o "$RUNNER_TEMP/pinned-app-snapshot.cc"
+          curl -fLsS --retry 2 --max-time 120 https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-pure-linux-product-translation-probe-r2/PureLinuxTranslationProbe-PRODUCT-native-unsigned.ipa -o "$RUNNER_TEMP/translation-template.ipa"
+          echo 'be7f08566a3487eaf528c3b3f9c269a12f2db68d9581ad8eaf9e9cb9e748082c  '"$RUNNER_TEMP/translation-template.ipa" | sha256sum -c
+          out=lab-output/pure-linux-product-release-replay
+          python3 engine-3503-product-hybrid-strict-r1/call-proof.py "$out/native-PRODUCT-pure-linux-diagnostic.dylib" "$out/native-link-receipt.json" "$RUNNER_TEMP/pinned-app-snapshot.cc" "$out/native-snapshot-call-proof.json"
+          PYTHONPATH="$RUNNER_TEMP/proof-python" python3 engine-3503-product-hybrid-strict-r1/feature-proof.py "$out/native-PRODUCT-pure-linux-diagnostic.dylib" "$out/native-link-receipt.json" "$RUNNER_TEMP/coherent/HybridFlutter-unsigned.ipa" "$RUNNER_TEMP/pinned-snapshot.h" "$out/native-feature-proof"
+          PYTHONPATH="$RUNNER_TEMP/proof-python" python3 engine-3503-product-pure-linux-release-replay-r1/translation-feature-proof-release.py "$out/native-PRODUCT-pure-linux-diagnostic.dylib" "$out/native-link-receipt.json" "$RUNNER_TEMP/translation-template.ipa" "$RUNNER_TEMP/pinned-snapshot.h" "$out/native-translation-feature-proof"
+      - name: Recreate actual Framework and two IPAs, compare exact published hashes and member payloads
+        run: |
+          export PATH="$RUNNER_TEMP/no-gh:$PATH"
+          python3 -u engine-3503-product-pure-linux-release-replay-r1/package-replay.py lab-output/pure-linux-product-release-replay "$RUNNER_TEMP/package-replay" lab-output/release-only-package-replay
+      - name: Preserve exact replay proof and nonduplicate output only
+        if: always()
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, shutil
+          out=Path('lab-output/release-only-replay-proof'); out.mkdir(parents=True,exist_ok=True)
+          for name,root in [('link',Path('lab-output/pure-linux-product-release-replay')),('package',Path('lab-output/release-only-package-replay'))]:
+            if not root.is_dir():continue
+            for p in root.rglob('*'):
+              if p.is_file() and p.suffix in ('.json','.log','.rsp'):
+                dest=out/name/p.relative_to(root);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,dest)
+          report=Path('lab-output/release-only-package-replay/release-only-package-comparison.json')
+          if report.is_file():
+            x=json.loads(report.read_text())
+            if not x['candidate_byte_exact']:
+              shutil.copyfile('lab-output/pure-linux-product-release-replay/native-PRODUCT-pure-linux-diagnostic.dylib',out/'nonidentical-replay-native.dylib')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: actual-release-only-product-native-replay-proof-r1
+          path: lab-output/release-only-replay-proof/
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 6
