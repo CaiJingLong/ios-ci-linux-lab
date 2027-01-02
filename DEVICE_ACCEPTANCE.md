@@ -1,5 +1,5 @@
-# Local iPhone acceptance: use 3.47.9 PRODUCT r2, retain r1 as historical controls
-**2027-01-02 13:42 UTC+8 — 3.47.9 corrected PRODUCT r2 is ready for local signing and physical acceptance.** [Release](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/tag/lab-engine-v3.47.9-pure-linux-product-device-app-r2), [unsigned IPA](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.47.9-pure-linux-product-device-app-r2/OldFlutterEngineProbe-product-unsigned-r2.ipa), [signing helper](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.47.9-pure-linux-product-device-app-r2/sign-old3479-product-device-app.sh), [README](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.47.9-pure-linux-product-device-app-r2/README-SIGN-AND-TEST.md). Verified publication, exact complete Framework strict link and full linked AOT default feature-path match. Only Flutter Engine executable changed compared to r1 IPA; Runner/App AOT are identical. No physical device or GPU result is claimed. The unsigned r2 package requires your development signing and a profile covering your certificate, bundle ID and iPhone. Do not use r1 for physical acceptance. 3.50.3 hybrid r1 remains blocked by old snapshot mismatch pending separate corrected release.
+# Local iPhone acceptance: use PRODUCT r2 candidates, retain r1 as historical controls
+**2027-01-02 13:42 UTC+8 — 3.47.9 corrected PRODUCT r2 is ready for local signing and physical acceptance.** [Release](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/tag/lab-engine-v3.47.9-pure-linux-product-device-app-r2), [unsigned IPA](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.47.9-pure-linux-product-device-app-r2/OldFlutterEngineProbe-product-unsigned-r2.ipa), [signing helper](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.47.9-pure-linux-product-device-app-r2/sign-old3479-product-device-app.sh), [README](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.47.9-pure-linux-product-device-app-r2/README-SIGN-AND-TEST.md). Verified publication, exact complete Framework strict link and full linked AOT default feature-path match. Only Flutter Engine executable changed compared to r1 IPA; Runner/App AOT are identical. No physical device or GPU result is claimed. The unsigned r2 package requires your development signing and a profile covering your certificate, bundle ID and iPhone. Do not use r1 for physical acceptance. 3.50.3 hybrid r1 remains blocked by its historical snapshot mismatch; a separate corrected r2 is now documented below.
 
 ### Current r2 test procedure (Mac/Xcode, your local credentials only)
 
@@ -21,6 +21,50 @@ xcrun devicectl device process launch --device "$DEVICE_ID" --console "$BUNDLE_I
 ```
 
 The helper requires an output directory that does not exist, validates exact IPA/Runner/Engine/App AOT hashes, certificate and provision, and signs nested frameworks before the app. Record actual process startup and first Flutter frame: **Flutter 3.47.9**, **Linux-built iOS Engine**, dark background and rounded blue-purple-orange gradient. Confirm asset text `Flutter 3.47.9 Linux-built Engine: exact old release asset.`, tap counter 0→2 and background/foreground (counter persists if process survives). Record Metal library/pipeline errors and real rendering behavior; collect exact version/model and sanitized crash/console logs on failure. No App Store submission or production use. If first frame fails, the separate optional same-pin official Framework control below can isolate whether failure belongs to the experimental Engine. It is not a prerequisite or a publishable stock asset.
+
+## 3.50.3 Hybrid PRODUCT Native r2 — published 2027-01-02 14:44 UTC+8
+
+Choose the ordinary app for first-frame/assets/counter/resume/Metal testing. The independent Translation app is optional and tests the real Mac-compiled Translation feature within this otherwise Linux-built Hybrid. Both unsigned r2 candidates passed their **own** exact full AOT feature-path diagnostic. Strong-provider static SDK checks were 966/967: the only unconfirmed strong import is the shared official CGFloat metadata descriptor from libswiftCoreGraphics; actual source driver at min15 emits weak old-provider, at min27 strong libswiftCoreFoundation. No fake alias/weakening, no physical runtime result yet. The current old r1 is historical and statically incompatible. Use the corrected r2 only.
+
+### Ordinary 3.50.3 Hybrid r2
+
+[Release](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/tag/lab-engine-v3.50.3-hybrid-product-device-app-r2) · [IPA](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-hybrid-product-device-app-r2/HybridFlutter-PRODUCT-native-hybrid-unsigned.ipa) · [matching signing helper](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-hybrid-product-device-app-r2/sign-device-app.sh) · [README](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-hybrid-product-device-app-r2/README-RELEASE.md).
+
+In a fresh directory with the matching tag's IPA and helper, use the exact user-controlled signing credentials. Manually verify that certificate and actual device UDID are in its valid profile per the preflight in the historical section below (the helper does not itself independently verify the precise selected cert/UDID). Use a registered bundle ID, not the example unless actually registered. No signing profile/key uploaded. 
+
+```sh
+printf '%s  %s\n' 7dbdfc58177b7d2ed3935cb3e137e4e34e33703c42167c3c7c30e79aae49e0fb HybridFlutter-PRODUCT-native-hybrid-unsigned.ipa | shasum -a 256 -c
+printf '%s  %s\n' dff3bfa584c843bf108b51b705770a705961aa4118e684a04fe3a00d1dd3d71f sign-device-app.sh | shasum -a 256 -c
+unzip HybridFlutter-PRODUCT-native-hybrid-unsigned.ipa -d probe
+BUNDLE_ID='your.registered.hybrid.test.id'
+PROFILE='/path/dev.mobileprovision'
+CERT_SHA1='YOUR_40_HEX_LOCAL_DEVELOPMENT_IDENTITY'
+DEVICE_ID='YOUR_DEVICECTL_DEVICE_ID'
+bash sign-device-app.sh probe/Payload/HybridFlutter.app "$PROFILE" "$CERT_SHA1" "$BUNDLE_ID"
+xcrun devicectl device install app --device "$DEVICE_ID" probe/Payload/HybridFlutter.app
+xcrun devicectl device process launch --device "$DEVICE_ID" --console "$BUNDLE_ID"
+```
+
+Actual ordinary unsigned UUIDs: Runner `4C4C4430-5555-3144-A124-F15AD6F2ADC9`, Engine `4C4C44D0-5555-3144-A155-0D47C56C04DC`, App AOT `4E625F26-D364-571B-7FBF-2A7B99702B84`. First frame: Flutter built on Linux / iOS ARM64 release / device, bundled fixture text, counter 0→2 and resume; native/GPU logs if failure.
+
+### Optional separate Translation-specific r2
+
+[Release](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/tag/lab-engine-v3.50.3-hybrid-product-translation-probe-r2) · [IPA](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-hybrid-product-translation-probe-r2/HybridTranslationProbe-PRODUCT-native-hybrid-unsigned.ipa) · [its own signing helper](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-hybrid-product-translation-probe-r2/sign-device-app.sh) · [README](https://github.com/CaiJingLong/ios-ci-linux-lab/releases/download/lab-engine-v3.50.3-hybrid-product-translation-probe-r2/README-RELEASE.md).
+
+Download in a **separate directory**; both releases use a helper named sign-device-app.sh with different SHA-256. Use a different registered test bundle ID and matching development profile/device, manually verify certificate and UDID coverage. Do not reuse ordinary helper or overwrite a useful app.
+
+```sh
+printf '%s  %s\n' 99757ce6b0e31f684cf4b4e1807b776cc99792463fa84975cc180a1e5ef5bb5f HybridTranslationProbe-PRODUCT-native-hybrid-unsigned.ipa | shasum -a 256 -c
+printf '%s  %s\n' 33a4342a15c59766a22a0dae78bb55d3ba8a08d0b5de795beabf0525d275ccfb sign-device-app.sh | shasum -a 256 -c
+unzip HybridTranslationProbe-PRODUCT-native-hybrid-unsigned.ipa -d translation-probe
+BUNDLE_ID='your.registered.translation.test.id'
+PROFILE='/path/translation-dev.mobileprovision'
+bash sign-device-app.sh translation-probe/Payload/HybridFlutter.app "$PROFILE" "$CERT_SHA1" "$BUNDLE_ID"
+xcrun devicectl device install app --device "$DEVICE_ID" translation-probe/Payload/HybridFlutter.app
+xcrun devicectl device process launch --device "$DEVICE_ID" --console "$BUNDLE_ID"
+```
+
+Actual UUIDs: Runner and Flutter same as ordinary above; separate App AOT `A2734A8F-718A-3382-37E8-050C6DC21B02`. Verify real system translation sheet opens, closing returns control, reopen succeeds, taps/counter remain responsive; negative empty-string behavior separately. Actual language availability/network model download and translation content are separate from sheet/callback behavior; iPad popover requires separate physical device. No third install required from ordinary test.
 
 ---
 
