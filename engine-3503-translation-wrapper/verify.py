@@ -27,7 +27,7 @@ for name in ('expression.o','allocator.o','bridge.o','adapter.o','controller.o')
  rec,b,sects=parse(p/name);files[name]=rec
  if name=='controller.o':
   assert '_OBJC_CLASS_$_FlutterTranslateViewController' in rec['defined'] and '_OBJC_METACLASS_$_FlutterTranslateViewController' in rec['defined']
-  for n in ('_OBJC_CLASS_$_UIViewController','_OBJC_METACLASS_$_UIViewController','_lab_translation_host_from_utf16','_dispatch_async','__dispatch_main_q','_objc_initWeak','_objc_destroyWeak'):
+  for n in ('_OBJC_CLASS_$_UIViewController','_OBJC_METACLASS_$_UIViewController','_lab_translation_host_from_utf16','_dispatch_async','__dispatch_main_q','_objc_storeWeak','_objc_loadWeakRetained','_objc_destroyWeak'):
    assert n in rec['undefined'],n
   names=[]
   for seg,sect,off,size in sects:
